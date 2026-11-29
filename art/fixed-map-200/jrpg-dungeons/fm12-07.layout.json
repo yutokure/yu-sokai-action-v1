@@ -1,0 +1,425 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM12-07",
+  "id": "fm12-07",
+  "name": "毒沼洞窟",
+  "description": "緑の進入不能な毒沼を、乾いた弧状の道で越える。菌類は湿地の縁だけに繁殖し、中央島は空ける。",
+  "tags": [
+    "fixed-map-200",
+    "fm12",
+    "jrpg-dungeons"
+  ],
+  "visualScene": "fm12-07-scene",
+  "audioScene": "fantasy-shadow:audio-locale-wound",
+  "legend": {
+    "floor": {
+      "v": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-gravel"
+      },
+      "p": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-cobblestone"
+      },
+      "m": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-mud"
+      }
+    },
+    "wall": {
+      "#": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-stone"
+      },
+      "X": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-cave-rock"
+      },
+      "!": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-swamp-as-wall",
+        "appearance": {
+          "tint": "#98bc3c"
+        }
+      }
+    },
+    "object": {
+      "m": {
+        "asset": "core:obstacle-giant-mushroom",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#72844b",
+            "leaf": "#9caf65",
+            "stem": "#c0b38b",
+            "outline": "#263528"
+          }
+        }
+      }
+    },
+    "decoration": {
+      "p": {
+        "asset": "core:decor-small-mushroom"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm12",
+    "name": "Fixed Map 200 — JRPG Dungeons",
+    "version": "1.0.0",
+    "author": "Yu Sokai Action",
+    "description": "FM-12 authored dungeon content; certification pending.",
+    "imports": [
+      {
+        "pack": "yu-standard-tiles",
+        "version": "^1.1.0",
+        "required": true,
+        "allow": [
+          "materialSet:standard-materials"
+        ]
+      },
+      {
+        "pack": "fantasy-shadow",
+        "version": "^1.1.0",
+        "required": true,
+        "allow": [
+          "audioScene:audio-deep-catacombs",
+          "audioScene:audio-haunted-manor",
+          "audioScene:audio-lunar-mausoleum",
+          "audioScene:audio-locale-wound",
+          "audioScene:audio-locale-echo"
+        ]
+      }
+    ]
+  },
+  "scene": {
+    "id": "fm12-07-scene",
+    "name": "毒沼洞窟 — authored lighting",
+    "coreStyle": {
+      "theme": "core:scene-wetland-fungal",
+      "decorationDensity": 0
+    },
+    "lighting": {
+      "ambientColor": "#687083",
+      "ambientIntensity": 0.85,
+      "lights": [
+        {
+          "x": 20.5,
+          "y": 19.5,
+          "radius": 5,
+          "color": "#b8db72",
+          "intensity": 0.65,
+          "falloff": "smooth"
+        },
+        {
+          "x": 29.5,
+          "y": 20.5,
+          "radius": 5,
+          "color": "#b8db72",
+          "intensity": 0.65,
+          "falloff": "smooth"
+        },
+        {
+          "x": 24.5,
+          "y": 25.5,
+          "radius": 5,
+          "color": "#b8db72",
+          "intensity": 0.65,
+          "falloff": "smooth"
+        }
+      ]
+    }
+  },
+  "review": {
+    "sizeTier": "M",
+    "spatialStructure": "Organic / Hub",
+    "densityClass": "high",
+    "primaryLandmark": "菌傘の避難島",
+    "themeStatement": "緑の進入不能な毒沼を、乾いた弧状の道で越える。菌類は湿地の縁だけに繁殖し、中央島は空ける。",
+    "design": {
+      "fantasy": "緑の進入不能な毒沼を、乾いた弧状の道で越える。菌類は湿地の縁だけに繁殖し、中央島は空ける。",
+      "firstView": "実spawnは中心に最も近い床。中心部を中継の戦闘空間として確保し、近い記念物から探索方向を読む。",
+      "entrance": [
+        7,
+        37
+      ],
+      "mainRoute": "入口→主景接近点→内部の出口注釈。出口は外周を開けない。",
+      "sightline": "菌傘の避難島",
+      "decorationLanguage": "機能と地形に沿う固定配置。儀礼具は祭壇、晶片は晶脈、菌類は沼縁、蝋燭は埋葬列。",
+      "materialLanguage": "wetland-fungal",
+      "lightingIntent": "主景と道の節だけを局所光で示し、足元の明度を保つ。",
+      "gameplayMovementSpace": "主要経路は幅2以上。広い退避・戦闘面を主景の手前に確保。",
+      "dangerSemantics": "溶岩と毒沼は明示的な壁地形による進入不能領域。新しいダメージ効果は追加しない。",
+      "distinctiveHook": "菌傘の避難島"
+    },
+    "anchors": {
+      "entry": {
+        "x": 7,
+        "y": 37
+      },
+      "primaryLandmarkAccess": {
+        "x": 24,
+        "y": 23
+      },
+      "exit": {
+        "x": 24,
+        "y": 10
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "secondary",
+          "x": 34,
+          "y": 16
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "quiet",
+          "x": 21,
+          "y": 25
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "battle",
+          "x": 25,
+          "y": 23
+        }
+      ]
+    },
+    "protectedRoutes": [
+      {
+        "id": "entry-primaryLandmarkAccess",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "minWidth": 2,
+        "waypoints": [
+          [
+            7,
+            37
+          ],
+          [
+            10,
+            37
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            11,
+            27
+          ],
+          [
+            11,
+            26
+          ],
+          [
+            16,
+            26
+          ],
+          [
+            16,
+            25
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            24,
+            23
+          ]
+        ]
+      },
+      {
+        "id": "primaryLandmarkAccess-exit",
+        "from": "primaryLandmarkAccess",
+        "to": "exit",
+        "minWidth": 2,
+        "waypoints": [
+          [
+            24,
+            23
+          ],
+          [
+            26,
+            23
+          ],
+          [
+            26,
+            13
+          ],
+          [
+            24,
+            13
+          ],
+          [
+            24,
+            10
+          ]
+        ]
+      }
+    ],
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "exit"
+      ],
+      [
+        "entry",
+        "quiet"
+      ],
+      [
+        "entry",
+        "battle"
+      ],
+      [
+        "entry",
+        "secondary"
+      ]
+    ],
+    "intendedEnclosures": [],
+    "capture": {
+      "x": 24.5,
+      "y": 25.5,
+      "zoom": 0.8
+    }
+  },
+  "terrain": [
+    "##############################################",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXX!!!!!!!!!!XXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXX!!!!!!!!!!!!!!!!XXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXX!!!!!!!!!!!!!!!!!!!!!!XXXXXXXXXXX#",
+    "#XXXXXXXXXX!!!!!!!!!!vvvv!!!!!!!!!!XXXXXXXXXX#",
+    "#XXXXXXXX!!!!!!!!!!vvvvvvvv!!!!!!!!!!XXXXXXXX#",
+    "#XXXXXXX!!!!!!!!!vvvvvvvvvvvv!!!!!!!!!XXXXXXX#",
+    "#XXXXXX!!!!!!!!vvvvvvvvvvvvvvvv!!!!!!!!XXXXXX#",
+    "#XXXXX!!!!!!!vvvvvvvvvvvvvvvvvvvvv!!!!!!XXXXX#",
+    "#XXXX!!!!!!vvvvvvvvvvvvvvvvvvvvvvvvv!!!!!XXXX#",
+    "#XXX!!!!!!vvvvvvvvvvvvvvvvvvvvvvvvvvv!!!!!XXX#",
+    "#XXX!!!!!!vvvvvvvvvvv!!!!!vvvvvvvvvvv!!!!!XXX#",
+    "#XX!!!!!!!vvvvvvvvv!!mmmmmm!vvvvvvvvv!!!!!!XX#",
+    "#XX!!!!!!vvvvvvvv!!mmmmmmmmmm!vvvvvvv!!!!!!XX#",
+    "#XX!!!!!!vvvvvv!!!mmmmmmmmmmmm!!vvvvvv!!!!!XX#",
+    "#X!!!!!!vvvvvvv!!mmmmmmmmmmmmmm!vvvvvv!!!!!!X#",
+    "#X!!!!!!vvvvvv!!!mmmmmmmmmmmmmm!vvvvvv!!!!!!X#",
+    "#X!!!!!!vvvvvv!!mmmmmmmmmmmmmmmmvvvvvv!!!!!!X#",
+    "#X!!!!!vvvvvvv!!mmmmmmmmmmmmmmmm!vvvvvv!!!!!X#",
+    "#X!!!!!vvvvvv!!!mpppppppppmmmmmm!vvvvvv!!!!!X#",
+    "#X!!!!vvvppppppppppppppppppppppm!vvvvvv!!!!!X#",
+    "#X!!!!vvpppppppppppppppppppppppppppvvvv!!!!!X#",
+    "#X!!!!vvppppppppppppppppppppppppppppppvv!!!!X#",
+    "#XX!!!vvvpppppppp!mmmmmmmmpppppppppppppv!!!XX#",
+    "#XX!!vvvvvvv!!!!!!!mmmmmmmmmm!pppppppppv!!!XX#",
+    "#XX!!vvvvvv!!!!!!!!!!mmmmmm!!!!vvvvpppvv!!!XX#",
+    "#XXX!vvvvvv!!!!!!!!!!!!!!!!!!!vvvvvvvvv!!!XXX#",
+    "#XXX!vvvvvv!!!!!!!!!!!!!!!!!vvvvvvvvvv!!!!XXX#",
+    "#XXXXvvvvvv!!!!!!!!!!!!!!!!vvvvvvvvv!!!!!XXXX#",
+    "#XXXvvvvvvv!!!!!!!!!!!!!!!vvvvvvvvv!!!!!XXXXX#",
+    "#XXXvvvvvvv!!!!!!!!!!!!!!!vvvvvvvv!!!!!XXXXXX#",
+    "#XXXvvvvvvv!!!!!!!!!!!!!!!vvvvvvv!!!!!XXXXXXX#",
+    "#XXXvvvvvvv!!!!!!!!!!!!!!!vvvvvv!!!!!XXXXXXXX#",
+    "#XXXvvvvvvv!!!!!!!!!!!!!!!!vvvv!!!!XXXXXXXXXX#",
+    "#XXXXvvvvvvX!!!!!!!!!!!!!!!!!!!!!!XXXXXXXXXXX#",
+    "#XXXXvvvvvvXXXX!!!!!!!!!!!!!!!!XXXXXXXXXXXXXX#",
+    "#XXXXvvvvvvXXXXXXX!!!!!!!!!!XXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "##############################################"
+  ],
+  "objects": [
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "............m.................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "...................m..........................",
+    "............................m.................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    ".................................m............",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    ".............................................."
+  ],
+  "decorations": [
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "...........p..................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    ".................p............................",
+    "..............................................",
+    ".............................p................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "...................................p..........",
+    "..............................................",
+    "..............................................",
+    "..........p...................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    ".............................................."
+  ]
+}

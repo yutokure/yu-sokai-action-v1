@@ -1,0 +1,2710 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T03",
+  "categoryNameJa": "神話・伝承",
+  "packageId": "mega-mega-expansion-t03",
+  "version": "0.1.0",
+  "activeGates": [
+    "G03A",
+    "G03B"
+  ],
+  "visualBundleCategory": "T03",
+  "audioSceneId": "as-t03",
+  "atmosphereProfileId": "at-t03",
+  "biomes": [
+    {
+      "id": "t03-tidal-stone",
+      "name": "Tidal Stone Shore",
+      "description": "Wind-washed gravel and shell traces beside deep inlet water.",
+      "tags": [
+        "mme",
+        "t03",
+        "tidal-stone"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t03:t03-fjord-shore"
+    },
+    {
+      "id": "t03-lichen-heath",
+      "name": "Lichen Heath",
+      "description": "Open grassy or frost-covered shoulders above the shore, crossed by sparse paths.",
+      "tags": [
+        "mme",
+        "t03",
+        "lichen-heath"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t03:t03-fjord-shore"
+    },
+    {
+      "id": "t03-mist-grove",
+      "name": "Mist Grove",
+      "description": "Sheltered moss hollows among basalt above the waterline.",
+      "tags": [
+        "mme",
+        "t03",
+        "mist-grove"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t03:t03-fjord-inlet"
+    },
+    {
+      "id": "t03-sacred-stone",
+      "name": "Sacred Stone Ground",
+      "description": "Sparse cleared stone sanctuaries for later T03 ring and boundary Worlds.",
+      "tags": [
+        "mme",
+        "t03",
+        "sacred-stone"
+      ],
+      "generator": "worldgen-biomes:chalk-downs",
+      "visualScene": "mega-mega-expansion-t03:t03-fjord-shore"
+    },
+    {
+      "id": "t03-threshold-wood",
+      "name": "Threshold Wood",
+      "description": "Quiet wooded borders reserved as a category candidate; not a claim of a W01 patch.",
+      "tags": [
+        "mme",
+        "t03",
+        "threshold-wood"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t03:t03-fjord-inlet"
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "pilgrim-waystone",
+      "class": "primary",
+      "nameJa": "巡礼の石標",
+      "intent": "A physically materialized remote destination tied to local terrain, not a painted metadata pin."
+    },
+    {
+      "id": "threshold-place",
+      "class": "secondary",
+      "nameJa": "境界の場所",
+      "intent": "A candidate for later sacred boundaries; optional locations are conditional rather than fixed counts."
+    },
+    {
+      "id": "quiet-trace",
+      "class": "minor",
+      "nameJa": "静かな痕跡",
+      "intent": "A small conditional trace that can be absent or plural."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL16",
+      "resourceId": "pl16-fjord-trails",
+      "gate": "G03A",
+      "reason": "The genuine Poisson→relative-neighbourhood graph→paths→mask controls trail surfaces and keeps adjoining basalt open. No replacement generator or palette-only use."
+    },
+    {
+      "plId": "PL03",
+      "resourceId": "pl03-giant-pass",
+      "gate": "G03A",
+      "reason": "Actual ridged-multifractal→threshold→invert supplies the ridge/valley raster; raw ridges grow local talus while valleys remain the passages. G16 formal cliff/ridge cells retain upstream ownership."
+    },
+    {
+      "plId": "PL44",
+      "resourceId": "pl44-starwatch-ring",
+      "gate": "G03A",
+      "reason": "Genuine braided-maze Raw tile-map shapes annular stone screens and open passages. A finite 64x64 envelope preserves the library graph and projection while bounding its 31x31 logical cells.",
+      "budget": {
+        "iterations": 961,
+        "steps": 2416,
+        "cells": 5120,
+        "nodes": 1
+      }
+    },
+    {
+      "plId": "PL12",
+      "resourceId": "pl12-boundary-grove",
+      "gate": "G03B",
+      "reason": "Genuine room-scatter and tunneling produce seeded grove clearing candidates and actual trail raster; trees avoid their actual footprints. Formal G10 basin water remains immutable.",
+      "outputs": {
+        "rooms": {
+          "node": "scatter",
+          "port": "rooms",
+          "type": "room-set"
+        }
+      }
+    },
+    {
+      "plId": "PL22",
+      "resourceId": "pl22-divide-crests",
+      "gate": "G03B",
+      "reason": "The genuine ridged→domain-warp→threshold graph exposes both actual warped scalar field and threshold mask. Crest1 supplies traversable stone shelves, slope0 supplies conditional physical hot/ice cliffs, retaining G19 valley/rim ownership.",
+      "outputs": {
+        "field": {
+          "node": "warp",
+          "port": "field",
+          "type": "scalar-field"
+        }
+      }
+    },
+    {
+      "plId": "PL45",
+      "resourceId": "pl45-underworld-road",
+      "gate": "G03B",
+      "reason": "The genuine Eller row-set kernel executes once with preserve-raw. Its actual tile1 passages stay traversable cobbles, while tile0 partitions become physical stone baffles outside seeded empty courts. Shared PL45 graph and finite work envelope are unchanged."
+    }
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-03-01",
+      "slug": "myth-w01",
+      "gate": "G03A",
+      "name": {
+        "ja": "ルーン石と霧のフィヨルド",
+        "en": "Rune Stones and Misty Fjords"
+      },
+      "geography": {
+        "preset": "G15",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL16",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "altitude-bands",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "tidal-stone",
+            "biome": "t03-tidal-stone",
+            "share": 0.29,
+            "weight": 0.29
+          },
+          {
+            "id": "lichen-heath",
+            "biome": "t03-lichen-heath",
+            "share": 0.45,
+            "weight": 0.45
+          },
+          {
+            "id": "mist-grove",
+            "biome": "t03-mist-grove",
+            "share": 0.26,
+            "weight": 0.26
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "fjord-heart",
+          "dx": 0,
+          "dy": 0,
+          "role": "inlet-head",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "rune-waystone",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t03-w01-exploration",
+        "archetypeId": "coast-following",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t03-w01-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t03-w01-fjord",
+        "floors": [
+          {
+            "milestone": "outer-shore",
+            "requiredLandmarkIds": [
+              "rune-waystone"
+            ]
+          },
+          {
+            "milestone": "sheltered-inlet",
+            "requiredLandmarkIds": [
+              "rune-waystone"
+            ]
+          },
+          {
+            "milestone": "frosted-head",
+            "requiredLandmarkIds": [
+              "rune-waystone"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t03-fjord-shore",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Five-armed G15 inlets physically block crossings. A real PL16 relative-neighbourhood graph gives irregular trail ribbons through basalt hummocks; paths emerge from headlands and coast distance. No giant tree or fixed pilgrimage procession. Optional rune echoes can be absent.",
+        "nearestExistingMatch": "worldgen-biomes:scree-passes"
+      },
+      "card": {
+        "summary": "A fjord shore where sparse trails lose and rediscover ancient waystones.",
+        "summaryJa": "入江を回り込み、岩の間の道が古い石を見つけ直す霧の海岸。",
+        "hooks": [
+          {
+            "ja": "水を横断せず、海岸線と谷頭を回って別の腕へ歩く。",
+            "en": "Reach another arm around its inlet head instead of crossing blocked water."
+          },
+          {
+            "ja": "石の輪を順に巡る台本はない。細い道、湿った窪み、何もない岬をseedが組み合わせる。",
+            "en": "No scripted procession: sparse trails, damp hollows and quiet headlands combine by seed."
+          },
+          {
+            "ja": "下層ほど岩の肩が厚くなり、湿地の領域が広がり、最後に霜が高いヒースへ降りる。",
+            "en": "Basalt shoulders thicken and sheltered moss expands with Depth; frost reaches high heath last."
+          },
+          {
+            "ja": "岸の内側の湿った岩窪みに池ができることがある。0個のseedも、複数が陸橋を残すseedもある。",
+            "en": "Pools may form in sheltered rock hollows: a seed can have none or several with surviving land bridges."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "rune-waystone"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t03-w01-stage-1",
+          "geographyPreset": "G15",
+          "generatorVariant": "t03-w01-physical-1",
+          "physicalPredicate": "T03-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t03:t03-fjord-shore"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t03-w01-stage-2",
+          "geographyPreset": "G15",
+          "generatorVariant": "t03-w01-physical-2",
+          "physicalPredicate": "T03-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t03:t03-fjord-inlet"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t03-w01-stage-3",
+          "geographyPreset": "G15",
+          "generatorVariant": "t03-w01-physical-3",
+          "physicalPredicate": "T03-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t03:t03-fjord-head"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "mythContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "t03-fjord-v1"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w01-pilgrim-web",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "mythContent": {
+        "schemaVersion": "t03-myth-content-v1",
+        "world": "W01",
+        "geographyPreset": "G15",
+        "chapters": [
+          "外海に向く石の浜",
+          "入江を囲む湿ったヒース",
+          "霧の奥の霜ついた谷頭"
+        ],
+        "destinationLandmarkId": "rune-waystone",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "rune-waystone",
+            "nameJa": "谷頭のルーン石",
+            "asset": "core:obstacle-standing-stone"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL16",
+          "bindingId": "w01-pilgrim-web",
+          "resourceRef": "mega-mega-expansion-t03:pl16-fjord-trails",
+          "projectionRevision": "pl16-fjord-shore-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-03-02",
+      "slug": "myth-w02",
+      "gate": "G03A",
+      "name": {
+        "ja": "巨人の古い峠道",
+        "en": "The Giants’ Old Mountain Pass"
+      },
+      "geography": {
+        "preset": "G16",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL03",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "altitude-bands",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "high-stone",
+            "biome": "t03-sacred-stone",
+            "share": 0.32,
+            "weight": 0.32
+          },
+          {
+            "id": "saddle-heath",
+            "biome": "t03-lichen-heath",
+            "share": 0.43,
+            "weight": 0.43
+          },
+          {
+            "id": "windshadow-wood",
+            "biome": "t03-threshold-wood",
+            "share": 0.25,
+            "weight": 0.25
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "mountain-spine",
+          "dx": 0,
+          "dy": 0,
+          "role": "ridge-and-saddle",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "giant-saddle-gate",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t03-w02-exploration",
+        "archetypeId": "mountain-crossing",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t03-w02-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t03-w02-pass",
+        "floors": [
+          {
+            "milestone": "foothill-road",
+            "requiredLandmarkIds": [
+              "giant-saddle-gate"
+            ]
+          },
+          {
+            "milestone": "fallen-ribs",
+            "requiredLandmarkIds": [
+              "giant-saddle-gate"
+            ]
+          },
+          {
+            "milestone": "wind-carved-saddle",
+            "requiredLandmarkIds": [
+              "giant-saddle-gate"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t03-pass-foothill",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Formal G16 cliff spines and their gaps remain real obstacles. Genuine PL03 valley/ridge output grows local talus ribs, while broad eroded giant-scale hollows and disconnected old paving remnants depend on lee slopes. The generated ridge gaps, not a fixed road, determine detours and crossing opportunities. No shore arms or repeated stone procession.",
+        "nearestExistingMatch": "worldgen-biomes:mountain-pass-road"
+      },
+      "card": {
+        "summary": "An ancient road dwarfed by stone ribs and enormous eroded hollows.",
+        "summaryJa": "人の道より大きな窪みと岩の肋骨の間で、古い峠の門を探す。",
+        "hooks": [
+          {
+            "ja": "尾根の切れ目を探して谷から別の山腹へ抜ける。",
+            "en": "Find gaps in actual cliff spines and emerge onto another mountainside."
+          },
+          {
+            "ja": "巨人の足跡とも自然の侵食とも見える広い窪地に、古道の石片が残ることがある。",
+            "en": "Broad hollows may be ancient giant strides or erosion; old paving can survive in their sheltered ground."
+          },
+          {
+            "ja": "深く進むほど崩れた岩の肋骨と乾いた風食地が増え、風陰の木立が後退する。",
+            "en": "Talus ribs and exposed stone expand with Depth while sheltered woodland retreats."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "giant-saddle-gate"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t03-w02-stage-1",
+          "geographyPreset": "G16",
+          "generatorVariant": "t03-w02-physical-1",
+          "physicalPredicate": "T03-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t03:t03-pass-foothill"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t03-w02-stage-2",
+          "geographyPreset": "G16",
+          "generatorVariant": "t03-w02-physical-2",
+          "physicalPredicate": "T03-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t03:t03-pass-ribs"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t03-w02-stage-3",
+          "geographyPreset": "G16",
+          "generatorVariant": "t03-w02-physical-3",
+          "physicalPredicate": "T03-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t03:t03-pass-saddle"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "mythContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "t03-giant-pass-v1"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w02-valley-ridges",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "mythContent": {
+        "schemaVersion": "t03-myth-content-v1",
+        "world": "W02",
+        "geographyPreset": "G16",
+        "chapters": [
+          "人の道が残る山麓",
+          "崩れた巨石の肋骨",
+          "風に削られた古い鞍部"
+        ],
+        "destinationLandmarkId": "giant-saddle-gate",
+        "landmarkAsset": "core:obstacle-broken-arch",
+        "places": [
+          {
+            "id": "giant-saddle-gate",
+            "nameJa": "巨人の峠の破れた門",
+            "asset": "core:obstacle-broken-arch"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL03",
+          "bindingId": "w02-valley-ridges",
+          "resourceRef": "mega-mega-expansion-t03:pl03-giant-pass",
+          "projectionRevision": "pl03-ridge-valley-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-03-03",
+      "slug": "myth-w03",
+      "gate": "G03A",
+      "name": {
+        "ja": "星見の巡礼円環",
+        "en": "The Stargazers’ Pilgrimage Ring"
+      },
+      "geography": {
+        "preset": "G28",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL44",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "radial-ecology",
+        "fields": [
+          "continentality"
+        ],
+        "archetypes": [
+          {
+            "id": "moon-deck",
+            "biome": "t03-sacred-stone",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "outer-heath",
+            "biome": "t03-lichen-heath",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "inner-moss",
+            "biome": "t03-mist-grove",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "pilgrim-ring",
+          "dx": 0,
+          "dy": 0,
+          "role": "inner-outer-concourses",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "starwatch-astrolabe",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t03-w03-exploration",
+        "archetypeId": "ring-pilgrimage",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t03-w03-depth",
+        "modelId": "d4-wild-to-sacred",
+        "progressionKey": "t03-w03-ring",
+        "floors": [
+          {
+            "milestone": "outer-arrival",
+            "requiredLandmarkIds": [
+              "starwatch-astrolabe"
+            ]
+          },
+          {
+            "milestone": "braided-concourse",
+            "requiredLandmarkIds": [
+              "starwatch-astrolabe"
+            ]
+          },
+          {
+            "milestone": "silent-starwatch",
+            "requiredLandmarkIds": [
+              "starwatch-astrolabe"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t03-ring-arrival",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "A genuine G28 annular deck surrounds unreachable inner water and retains medial walls/gates. Actual PL44 braided-maze walls partition the two concourses while a generated winding cycle remains open. Conditional star courts, inward moss and open outward heath contrast with labyrinthine stone screens, rather than W01 inlet arms or W02 talus valleys.",
+        "nearestExistingMatch": "worldgen-biomes:ring-fortress"
+      },
+      "card": {
+        "summary": "A braided pilgrimage around a silent inner sea, with occasional open sky courts.",
+        "summaryJa": "静かな内水を囲む円環で、折り返す小路と空の広場を巡り星見の器を見つける。",
+        "hooks": [
+          {
+            "ja": "内側と外側の回廊を門で行き来し、同じ水面を別の角度から見る。",
+            "en": "Move between inward and outward concourses and see the same quiet water from another side."
+          },
+          {
+            "ja": "迷路の石屏風の間から、空を見上げる広い床へ不意に抜ける。",
+            "en": "Leave braided stone screens and unexpectedly reach an open sky court."
+          },
+          {
+            "ja": "奥へ進むほど石の回廊が濃くなり、内水側の苔が広がる。",
+            "en": "Stone screens thicken and inward moss spreads with Depth."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "starwatch-astrolabe"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t03-w03-stage-1",
+          "geographyPreset": "G28",
+          "generatorVariant": "t03-w03-physical-1",
+          "physicalPredicate": "T03-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t03:t03-ring-arrival"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t03-w03-stage-2",
+          "geographyPreset": "G28",
+          "generatorVariant": "t03-w03-physical-2",
+          "physicalPredicate": "T03-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t03:t03-ring-braids"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t03-w03-stage-3",
+          "geographyPreset": "G28",
+          "generatorVariant": "t03-w03-physical-3",
+          "physicalPredicate": "T03-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t03:t03-ring-starwatch"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "mythContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "t03-starwatch-ring-v1"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w03-braided-concourse",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "mythContent": {
+        "schemaVersion": "t03-myth-content-v1",
+        "world": "W03",
+        "geographyPreset": "G28",
+        "chapters": [
+          "外環への到着",
+          "折り返す石の回廊",
+          "静かな星見の床"
+        ],
+        "destinationLandmarkId": "starwatch-astrolabe",
+        "landmarkAsset": "core:obstacle-astrolabe",
+        "places": [
+          {
+            "id": "starwatch-astrolabe",
+            "nameJa": "円環の星見の器",
+            "asset": "core:obstacle-astrolabe"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL44",
+          "bindingId": "w03-braided-concourse",
+          "resourceRef": "mega-mega-expansion-t03:pl44-starwatch-ring",
+          "projectionRevision": "pl44-annular-braids-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-03-04",
+      "slug": "myth-w04",
+      "gate": "G03B",
+      "name": {
+        "ja": "境界の社叢と鏡池",
+        "en": "The Threshold Grove and Mirror Pool"
+      },
+      "geography": {
+        "preset": "G10",
+        "size": 128
+      },
+      "pipeline": {
+        "primary": "PL12",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "radial-ecology",
+        "fields": [
+          "continentality"
+        ],
+        "archetypes": [
+          {
+            "id": "outer-heath",
+            "biome": "t03-lichen-heath",
+            "share": 0.36,
+            "weight": 0.36
+          },
+          {
+            "id": "threshold-wood",
+            "biome": "t03-threshold-wood",
+            "share": 0.42,
+            "weight": 0.42
+          },
+          {
+            "id": "mirror-bank",
+            "biome": "t03-mist-grove",
+            "share": 0.22,
+            "weight": 0.22
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "basin-heart",
+          "dx": 0,
+          "dy": 0,
+          "role": "terminal-lake-and-wooded-margin",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "pool-threshold",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t03-w04-exploration",
+        "archetypeId": "hidden-sanctuary",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t03-w04-depth",
+        "modelId": "d4-wild-to-sacred",
+        "progressionKey": "t03-w04-grove",
+        "floors": [
+          {
+            "milestone": "outer-wood-edge",
+            "requiredLandmarkIds": [
+              "pool-threshold"
+            ]
+          },
+          {
+            "milestone": "secluded-clearing",
+            "requiredLandmarkIds": [
+              "pool-threshold"
+            ]
+          },
+          {
+            "milestone": "silent-mirror-bank",
+            "requiredLandmarkIds": [
+              "pool-threshold"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t03-grove-edge",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "G10 retains its closed lake basin and real terminal pool. PL12 scattered rooms and four-connected tunnels shape conditional clearings and source trails through actual blocking trees; an abrupt grass/wood/water boundary follows the water-retaining basin margin. No ordered procession, annular maze, ridge ribs or fjord arms.",
+        "nearestExistingMatch": "worldgen-biomes:forest-glades"
+      },
+      "card": {
+        "summary": "Leave the open basin floor, pass between actual trees and discover a quiet pool behind a threshold.",
+        "summaryJa": "開けた盆地底から社叢の小路へ入り、木々の切れ目に静かな鏡池を見つける。",
+        "hooks": [
+          {
+            "ja": "林縁は木の幹と樹冠で分かれ、小路は清地をつなぐ。清地の数と形、通り抜け方はseedで変わる。",
+            "en": "Real trunks divide the woodland edge; seeded trails connect conditional clearings."
+          },
+          {
+            "ja": "急に開ける水面は保水する盆地の底。木立が止まる岸と鳥居が内外の境を示す。",
+            "en": "Water retained at the basin floor creates an abrupt open surface; the wooded bank and torii mark its threshold."
+          },
+          {
+            "ja": "奥ほど木立が厚くなり、湿った岸の苔が広がる。決まった巡回順はない。",
+            "en": "Woodland thickens and bank moss expands with Depth without a prescribed procession."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "pool-threshold"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t03-w04-stage-1",
+          "geographyPreset": "G10",
+          "generatorVariant": "t03-w04-physical-1",
+          "physicalPredicate": "T03-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t03:t03-grove-edge"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t03-w04-stage-2",
+          "geographyPreset": "G10",
+          "generatorVariant": "t03-w04-physical-2",
+          "physicalPredicate": "T03-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t03:t03-grove-clearing"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t03-w04-stage-3",
+          "geographyPreset": "G10",
+          "generatorVariant": "t03-w04-physical-3",
+          "physicalPredicate": "T03-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t03:t03-grove-mirror"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "mythContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "t03-boundary-grove-v1"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w04-clearing-paths",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "mythContent": {
+        "schemaVersion": "t03-myth-content-v1",
+        "world": "W04",
+        "geographyPreset": "G10",
+        "chapters": [
+          "外の草地と林縁",
+          "木立に隠れる清地",
+          "鏡池の静かな岸"
+        ],
+        "destinationLandmarkId": "pool-threshold",
+        "landmarkAsset": "core:obstacle-torii",
+        "places": [
+          {
+            "id": "pool-threshold",
+            "nameJa": "鏡池岸の境界鳥居",
+            "asset": "core:obstacle-torii"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL12",
+          "bindingId": "w04-clearing-paths",
+          "resourceRef": "mega-mega-expansion-t03:pl12-boundary-grove",
+          "projectionRevision": "pl12-basin-grove-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-03-05",
+      "slug": "myth-w05",
+      "gate": "G03B",
+      "name": {
+        "ja": "炎と氷の分界峡谷",
+        "en": "The Canyon Divide of Fire and Ice"
+      },
+      "geography": {
+        "preset": "G19",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL22",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "altitude-bands",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "ember-shelf",
+            "biome": "t03-sacred-stone",
+            "share": 0.36,
+            "weight": 0.36
+          },
+          {
+            "id": "frost-shelf",
+            "biome": "t03-lichen-heath",
+            "share": 0.36,
+            "weight": 0.36
+          },
+          {
+            "id": "contact-stone",
+            "biome": "t03-tidal-stone",
+            "share": 0.28,
+            "weight": 0.28
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "canyon-contact",
+          "dx": 0,
+          "dy": 0,
+          "role": "opposed-rims-and-side-notches",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "divide-altar",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t03-w05-exploration",
+        "archetypeId": "mountain-crossing",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t03-w05-depth",
+        "modelId": "d4-wild-to-sacred",
+        "progressionKey": "t03-w05-divide",
+        "floors": [
+          {
+            "milestone": "broken-crest-shelves",
+            "requiredLandmarkIds": [
+              "divide-altar"
+            ]
+          },
+          {
+            "milestone": "opposed-buttresses",
+            "requiredLandmarkIds": [
+              "divide-altar"
+            ]
+          },
+          {
+            "milestone": "deep-contact-recess",
+            "requiredLandmarkIds": [
+              "divide-altar"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t03-divide-shelves",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Actual G19 two-rim canyon retains its notches and valley; genuine PL22 domain-warped crest bands remain traversable shelves between volcanic clefts and ice buttresses. A lithological contact from the actual G19 driver divides hot and frozen terrain, with a remote altar selected after the landscape exists. No prescribed crossing count, damage, reflection or teleport.",
+        "nearestExistingMatch": "worldgen-biomes:scree-passes"
+      },
+      "card": {
+        "summary": "Follow bending stone crests between volcanic clefts and frozen buttresses, then discover an altar at their contact.",
+        "summaryJa": "熱い裂け目と氷の張り出しの間で曲がる石棚をたどり、地層の接触に置かれた祭壇を探す。",
+        "hooks": [
+          {
+            "ja": "二つの崖の切れ目から石棚へ。棚は歪んだ稜線に沿い、側谷と張り出しの形がseedで変わる。",
+            "en": "Enter through rim notches onto warped crest shelves; side-canyons and buttresses vary with the seed."
+          },
+          {
+            "ja": "焼けた岩と氷壁は峡谷の地質接触で急に切り替わる。裂け目を越える温度ダメージはない。",
+            "en": "Volcanic rock and ice meet abruptly along the canyon lithological contact; no temperature damage is simulated."
+          },
+          {
+            "ja": "奥ほど断崖が厚くなり、凍結した窪みや焼けた小さな凹地が条件に応じて現れる。巡回順は決まらない。",
+            "en": "Depth thickens the cliffs; frozen recesses and scorched hollows emerge conditionally without an ordered itinerary."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "divide-altar"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t03-w05-stage-1",
+          "geographyPreset": "G19",
+          "generatorVariant": "t03-w05-physical-1",
+          "physicalPredicate": "T03-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t03:t03-divide-shelves"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t03-w05-stage-2",
+          "geographyPreset": "G19",
+          "generatorVariant": "t03-w05-physical-2",
+          "physicalPredicate": "T03-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t03:t03-divide-buttresses"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t03-w05-stage-3",
+          "geographyPreset": "G19",
+          "generatorVariant": "t03-w05-physical-3",
+          "physicalPredicate": "T03-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t03:t03-divide-contact"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "mythContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "t03-fire-ice-divide-v1"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w05-warped-crests",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "mythContent": {
+        "schemaVersion": "t03-myth-content-v1",
+        "world": "W05",
+        "geographyPreset": "G19",
+        "chapters": [
+          "裂けた稜線の石棚",
+          "対面する熱岩と氷壁",
+          "地層の接触に沈む祭壇"
+        ],
+        "destinationLandmarkId": "divide-altar",
+        "landmarkAsset": "core:obstacle-altar",
+        "places": [
+          {
+            "id": "divide-altar",
+            "nameJa": "分界の接触祭壇",
+            "asset": "core:obstacle-altar"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL22",
+          "bindingId": "w05-warped-crests",
+          "resourceRef": "mega-mega-expansion-t03:pl22-divide-crests",
+          "projectionRevision": "pl22-opposed-shelves-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-03-06",
+      "slug": "myth-w06",
+      "gate": "G03B",
+      "name": {
+        "ja": "冥界の静かな古道",
+        "en": "The Quiet Old Road of the Underworld"
+      },
+      "geography": {
+        "preset": "G30",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL45",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "altitude-bands",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "silt-verge",
+            "biome": "t03-tidal-stone",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "ashen-road",
+            "biome": "t03-sacred-stone",
+            "share": 0.33,
+            "weight": 0.33
+          },
+          {
+            "id": "forgetting-ground",
+            "biome": "t03-mist-grove",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "silent-spine",
+          "dx": 0,
+          "dy": 0,
+          "role": "sparse-doored-structural-boundary",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "silent-bier",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t03-w06-exploration",
+        "archetypeId": "ruins-expedition",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t03-w06-depth",
+        "modelId": "d4-wild-to-sacred",
+        "progressionKey": "t03-w06-silent-road",
+        "floors": [
+          {
+            "milestone": "scattered-partitions",
+            "requiredLandmarkIds": [
+              "silent-bier"
+            ]
+          },
+          {
+            "milestone": "receding-courts",
+            "requiredLandmarkIds": [
+              "silent-bier"
+            ]
+          },
+          {
+            "milestone": "inner-forgetting-ground",
+            "requiredLandmarkIds": [
+              "silent-bier"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t03-underworld-verge",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "G30 sparse-doored structural walls remain genuine upstream owners. Actual PL45 Eller passages and row-set partitions extend an old road into broad silent courts and denser stone baffles. A remote physical bier is selected from the generated forgetting ground, beyond an independently measured source-road anchor. Unlike W03 there is no required annular walk or winding cycle, and no ordered scenic itinerary.",
+        "nearestExistingMatch": "worldgen-biomes:courtyard-ruins"
+      },
+      "card": {
+        "summary": "Leave a worn road beside sparse-doored stone boundaries and cross quiet courts toward a distant, uninscribed bier.",
+        "summaryJa": "疎らな門の石境に沿う古道から外れ、静かな空地を越え、名のない石棺を探す。",
+        "hooks": [
+          {
+            "ja": "古道の幅と石の仕切りはEllerの実際の通路と壁で変わる。決められた巡回順はない。",
+            "en": "Real Eller corridors and partitions vary the road and stone baffles, without an ordered circuit."
+          },
+          {
+            "ja": "門を越えると敷石が灰と苔の無人域へ急に途切れる。境界は死後の領域という空間の規則を表す。",
+            "en": "Paving ends abruptly at ash and moss beyond the doors: a spatial boundary between the road and the land of forgetting."
+          },
+          {
+            "ja": "奥ほど石の仕切りが厚くなり、条件が揃うと小さな窪みの痕跡が現れる。石棺は道から離れた実物として置かれる。",
+            "en": "Depth thickens the partitions; traces in existing open pockets appear conditionally. The bier is a real object distant from the source road anchor."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "silent-bier"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t03-w06-stage-1",
+          "geographyPreset": "G30",
+          "generatorVariant": "t03-w06-physical-1",
+          "physicalPredicate": "T03-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t03:t03-underworld-verge"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t03-w06-stage-2",
+          "geographyPreset": "G30",
+          "generatorVariant": "t03-w06-physical-2",
+          "physicalPredicate": "T03-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t03:t03-underworld-courts"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t03-w06-stage-3",
+          "geographyPreset": "G30",
+          "generatorVariant": "t03-w06-physical-3",
+          "physicalPredicate": "T03-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t03:t03-underworld-depth"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "mythContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "t03-underworld-old-road-v1"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w06-eller-old-road",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "mythContent": {
+        "schemaVersion": "t03-myth-content-v1",
+        "world": "W06",
+        "geographyPreset": "G30",
+        "chapters": [
+          "途切れた敷石の境",
+          "無人の空地と石の隔て",
+          "忘却の地にある石棺"
+        ],
+        "destinationLandmarkId": "silent-bier",
+        "landmarkAsset": "core:obstacle-coffin",
+        "places": [
+          {
+            "id": "silent-bier",
+            "nameJa": "名のない石棺",
+            "asset": "core:obstacle-coffin"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL45",
+          "bindingId": "w06-eller-old-road",
+          "resourceRef": "mega-mega-expansion-t03:pl45-underworld-road",
+          "projectionRevision": "pl45-silent-boundary-v1"
+        }
+      }
+    }
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "colorGrading": [
+          {
+            "color": "#8fb0c8",
+            "strength": 0.34,
+            "type": "color-tint"
+          },
+          {
+            "strength": 0.2,
+            "type": "vignette"
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.22,
+          "palette": {
+            "accent": "#7fc8f0",
+            "base": "#5a6670",
+            "body": "#6a7a6a",
+            "emissive": "#bfe8ff",
+            "leaf": "#7a8a7a",
+            "line": "#2a323a",
+            "outline": "#12181e",
+            "petal": "#d8e4ec",
+            "secondary": "#8a98a4",
+            "stem": "#4a524a",
+            "thorn": "#3a423a"
+          },
+          "theme": "core:scene-ice-snow"
+        },
+        "decorationSets": [
+          "ds-t03-cairn-bits"
+        ],
+        "description": "G03 W01 physical fjord scene; rune traces are terrain-owned, not a uniform ambient quota.",
+        "fog": {
+          "color": "#c4ced6",
+          "mode": "drifting-bands",
+          "opacity": 0.12,
+          "scale": 1.3,
+          "speed": 0.045
+        },
+        "id": "t03-fjord-shore",
+        "lighting": {
+          "ambientColor": "#d8e4f0",
+          "ambientIntensity": 0.84
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "霧の外浜 / Misty Outer Shore",
+        "particleEmitters": [
+          "pe-t03-drizzle"
+        ],
+        "surfaceTreatmentSets": [
+          "st-t03-scree",
+          "st-t03-sea-slate",
+          "st-t03-basalt-columns"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t03",
+          "vs-t03-a",
+          "openness-semi",
+          "density-sparse",
+          "register-symbolic",
+          "mood-solemn",
+          "scale-vast",
+          "light-overcast"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "color": "#8fb0c8",
+            "strength": 0.34,
+            "type": "color-tint"
+          },
+          {
+            "strength": 0.2,
+            "type": "vignette"
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.22,
+          "palette": {
+            "accent": "#7fc8f0",
+            "base": "#5a6670",
+            "body": "#6a7a6a",
+            "emissive": "#bfe8ff",
+            "leaf": "#7a8a7a",
+            "line": "#2a323a",
+            "outline": "#12181e",
+            "petal": "#d8e4ec",
+            "secondary": "#8a98a4",
+            "stem": "#4a524a",
+            "thorn": "#3a423a"
+          },
+          "theme": "core:scene-ice-snow"
+        },
+        "decorationSets": [
+          "ds-t03-cairn-bits"
+        ],
+        "description": "G03 W01 physical fjord scene; rune traces are terrain-owned, not a uniform ambient quota.",
+        "fog": {
+          "color": "#c4ced6",
+          "mode": "drifting-bands",
+          "opacity": 0.19,
+          "scale": 1.3,
+          "speed": 0.045
+        },
+        "id": "t03-fjord-inlet",
+        "lighting": {
+          "ambientColor": "#d8e4f0",
+          "ambientIntensity": 0.78
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "入江の静けさ / Sheltered Inlet",
+        "particleEmitters": [
+          "pe-t03-drizzle"
+        ],
+        "surfaceTreatmentSets": [
+          "st-t03-scree",
+          "st-t03-sea-slate",
+          "st-t03-basalt-columns"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t03",
+          "vs-t03-a",
+          "openness-semi",
+          "density-sparse",
+          "register-symbolic",
+          "mood-solemn",
+          "scale-vast",
+          "light-overcast"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "color": "#8fb0c8",
+            "strength": 0.34,
+            "type": "color-tint"
+          },
+          {
+            "strength": 0.2,
+            "type": "vignette"
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.22,
+          "palette": {
+            "accent": "#7fc8f0",
+            "base": "#5a6670",
+            "body": "#6a7a6a",
+            "emissive": "#bfe8ff",
+            "leaf": "#7a8a7a",
+            "line": "#2a323a",
+            "outline": "#12181e",
+            "petal": "#d8e4ec",
+            "secondary": "#8a98a4",
+            "stem": "#4a524a",
+            "thorn": "#3a423a"
+          },
+          "theme": "core:scene-ice-snow"
+        },
+        "decorationSets": [
+          "ds-t03-cairn-bits"
+        ],
+        "description": "G03 W01 physical fjord scene; rune traces are terrain-owned, not a uniform ambient quota.",
+        "fog": {
+          "color": "#c4ced6",
+          "mode": "drifting-bands",
+          "opacity": 0.24,
+          "scale": 1.3,
+          "speed": 0.045
+        },
+        "id": "t03-fjord-head",
+        "lighting": {
+          "ambientColor": "#d8e4f0",
+          "ambientIntensity": 0.72
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "谷頭の霜 / Frost at the Fjord Head",
+        "particleEmitters": [
+          "pe-t03-drizzle"
+        ],
+        "surfaceTreatmentSets": [
+          "st-t03-scree",
+          "st-t03-sea-slate",
+          "st-t03-basalt-columns",
+          "st-t03-rime-rim"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t03",
+          "vs-t03-a",
+          "openness-semi",
+          "density-sparse",
+          "register-symbolic",
+          "mood-solemn",
+          "scale-vast",
+          "light-overcast"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#c6b38a",
+            "strength": 0.16
+          },
+          {
+            "type": "vignette",
+            "strength": 0.16
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.13,
+          "palette": {
+            "accent": "#7fc8f0",
+            "base": "#5a6670",
+            "body": "#6a7a6a",
+            "emissive": "#bfe8ff",
+            "leaf": "#7a8a7a",
+            "line": "#2a323a",
+            "outline": "#12181e",
+            "petal": "#d8e4ec",
+            "secondary": "#8a98a4",
+            "stem": "#4a524a",
+            "thorn": "#3a423a"
+          },
+          "theme": "core:scene-prehistoric-tribal"
+        },
+        "decorationSets": [],
+        "description": "G03 W02 mountain scene; actual ridges and giant-scale hollows come from terrain, not ambient props.",
+        "fog": {
+          "color": "#b8b09e",
+          "mode": "drifting-bands",
+          "opacity": 0.04,
+          "scale": 1.3,
+          "speed": 0.065
+        },
+        "id": "t03-pass-foothill",
+        "lighting": {
+          "ambientColor": "#eee2c5",
+          "ambientIntensity": 0.91
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "古道の山麓 / Old Foothill Road",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [
+          "st-t03-scree",
+          "st-t03-basalt-columns"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t03",
+          "vs-t03-a",
+          "openness-semi",
+          "density-sparse",
+          "register-symbolic",
+          "mood-solemn",
+          "scale-vast",
+          "light-overcast"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#c6b38a",
+            "strength": 0.16
+          },
+          {
+            "type": "vignette",
+            "strength": 0.16
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.13,
+          "palette": {
+            "accent": "#7fc8f0",
+            "base": "#5a6670",
+            "body": "#6a7a6a",
+            "emissive": "#bfe8ff",
+            "leaf": "#7a8a7a",
+            "line": "#2a323a",
+            "outline": "#12181e",
+            "petal": "#d8e4ec",
+            "secondary": "#8a98a4",
+            "stem": "#4a524a",
+            "thorn": "#3a423a"
+          },
+          "theme": "core:scene-prehistoric-tribal"
+        },
+        "decorationSets": [],
+        "description": "G03 W02 mountain scene; actual ridges and giant-scale hollows come from terrain, not ambient props.",
+        "fog": {
+          "color": "#b8b09e",
+          "mode": "drifting-bands",
+          "opacity": 0.065,
+          "scale": 1.3,
+          "speed": 0.065
+        },
+        "id": "t03-pass-ribs",
+        "lighting": {
+          "ambientColor": "#eee2c5",
+          "ambientIntensity": 0.875
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "巨石の肋骨 / Fallen Stone Ribs",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [
+          "st-t03-scree",
+          "st-t03-basalt-columns"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t03",
+          "vs-t03-a",
+          "openness-semi",
+          "density-sparse",
+          "register-symbolic",
+          "mood-solemn",
+          "scale-vast",
+          "light-overcast"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#c6b38a",
+            "strength": 0.16
+          },
+          {
+            "type": "vignette",
+            "strength": 0.16
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.13,
+          "palette": {
+            "accent": "#7fc8f0",
+            "base": "#5a6670",
+            "body": "#6a7a6a",
+            "emissive": "#bfe8ff",
+            "leaf": "#7a8a7a",
+            "line": "#2a323a",
+            "outline": "#12181e",
+            "petal": "#d8e4ec",
+            "secondary": "#8a98a4",
+            "stem": "#4a524a",
+            "thorn": "#3a423a"
+          },
+          "theme": "core:scene-prehistoric-tribal"
+        },
+        "decorationSets": [],
+        "description": "G03 W02 mountain scene; actual ridges and giant-scale hollows come from terrain, not ambient props.",
+        "fog": {
+          "color": "#b8b09e",
+          "mode": "drifting-bands",
+          "opacity": 0.09,
+          "scale": 1.3,
+          "speed": 0.065
+        },
+        "id": "t03-pass-saddle",
+        "lighting": {
+          "ambientColor": "#eee2c5",
+          "ambientIntensity": 0.8400000000000001
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "風の鞍部 / Wind-carved Saddle",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [
+          "st-t03-scree",
+          "st-t03-basalt-columns"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t03",
+          "vs-t03-a",
+          "openness-semi",
+          "density-sparse",
+          "register-symbolic",
+          "mood-solemn",
+          "scale-vast",
+          "light-overcast"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#909bc4",
+            "strength": 0.15
+          },
+          {
+            "type": "vignette",
+            "strength": 0.12
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.09,
+          "palette": {
+            "accent": "#7fc8f0",
+            "base": "#5a6670",
+            "body": "#6a7a6a",
+            "emissive": "#bfe8ff",
+            "leaf": "#7a8a7a",
+            "line": "#2a323a",
+            "outline": "#12181e",
+            "petal": "#d8e4ec",
+            "secondary": "#8a98a4",
+            "stem": "#4a524a",
+            "thorn": "#3a423a"
+          },
+          "theme": "core:scene-celestial-sky"
+        },
+        "decorationSets": [],
+        "description": "G03 W03 annular starwatch scene; real stone screens and courts remain terrain-owned.",
+        "fog": {
+          "color": "#b9c2dc",
+          "mode": "drifting-bands",
+          "opacity": 0.025,
+          "scale": 1.3,
+          "speed": 0.025
+        },
+        "id": "t03-ring-arrival",
+        "lighting": {
+          "ambientColor": "#cbd2ef",
+          "ambientIntensity": 0.85
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "月の外回廊 / Outer Moon Concourse",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t03",
+          "vs-t03-a",
+          "openness-semi",
+          "density-sparse",
+          "register-symbolic",
+          "mood-solemn",
+          "scale-vast",
+          "light-overcast"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#909bc4",
+            "strength": 0.15
+          },
+          {
+            "type": "vignette",
+            "strength": 0.12
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.09,
+          "palette": {
+            "accent": "#7fc8f0",
+            "base": "#5a6670",
+            "body": "#6a7a6a",
+            "emissive": "#bfe8ff",
+            "leaf": "#7a8a7a",
+            "line": "#2a323a",
+            "outline": "#12181e",
+            "petal": "#d8e4ec",
+            "secondary": "#8a98a4",
+            "stem": "#4a524a",
+            "thorn": "#3a423a"
+          },
+          "theme": "core:scene-celestial-sky"
+        },
+        "decorationSets": [],
+        "description": "G03 W03 annular starwatch scene; real stone screens and courts remain terrain-owned.",
+        "fog": {
+          "color": "#b9c2dc",
+          "mode": "drifting-bands",
+          "opacity": 0.04,
+          "scale": 1.3,
+          "speed": 0.025
+        },
+        "id": "t03-ring-braids",
+        "lighting": {
+          "ambientColor": "#cbd2ef",
+          "ambientIntensity": 0.815
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "折り返す星路 / Braided Star Walk",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t03",
+          "vs-t03-a",
+          "openness-semi",
+          "density-sparse",
+          "register-symbolic",
+          "mood-solemn",
+          "scale-vast",
+          "light-overcast"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#909bc4",
+            "strength": 0.15
+          },
+          {
+            "type": "vignette",
+            "strength": 0.12
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.09,
+          "palette": {
+            "accent": "#7fc8f0",
+            "base": "#5a6670",
+            "body": "#6a7a6a",
+            "emissive": "#bfe8ff",
+            "leaf": "#7a8a7a",
+            "line": "#2a323a",
+            "outline": "#12181e",
+            "petal": "#d8e4ec",
+            "secondary": "#8a98a4",
+            "stem": "#4a524a",
+            "thorn": "#3a423a"
+          },
+          "theme": "core:scene-celestial-sky"
+        },
+        "decorationSets": [],
+        "description": "G03 W03 annular starwatch scene; real stone screens and courts remain terrain-owned.",
+        "fog": {
+          "color": "#b9c2dc",
+          "mode": "drifting-bands",
+          "opacity": 0.055,
+          "scale": 1.3,
+          "speed": 0.025
+        },
+        "id": "t03-ring-starwatch",
+        "lighting": {
+          "ambientColor": "#cbd2ef",
+          "ambientIntensity": 0.78
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "静かな星見 / Silent Starwatch",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t03",
+          "vs-t03-a",
+          "openness-semi",
+          "density-sparse",
+          "register-symbolic",
+          "mood-solemn",
+          "scale-vast",
+          "light-overcast"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#a9c7bc",
+            "strength": 0.1
+          },
+          {
+            "type": "vignette",
+            "strength": 0.11
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.065,
+          "palette": {
+            "accent": "#a8c5b7",
+            "base": "#526d66",
+            "body": "#566b58",
+            "emissive": "#bfe8ff",
+            "leaf": "#52765b",
+            "line": "#2a323a",
+            "outline": "#12181e",
+            "petal": "#d8e4ec",
+            "secondary": "#8a98a4",
+            "stem": "#635847",
+            "thorn": "#3a423a"
+          },
+          "theme": "core:scene-prehistoric-tribal"
+        },
+        "decorationSets": [],
+        "description": "G03 W04 actual wooded basin and pool; tree objects, clearing footprints and water remain physical with FX disabled.",
+        "fog": {
+          "color": "#a7bdb2",
+          "mode": "drifting-bands",
+          "opacity": 0.025,
+          "scale": 1.3,
+          "speed": 0.018
+        },
+        "id": "t03-grove-edge",
+        "lighting": {
+          "ambientColor": "#d9e6da",
+          "ambientIntensity": 0.9
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "外の林縁 / Outer Grove Edge",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t03",
+          "vs-t03-a",
+          "openness-semi",
+          "density-sparse",
+          "register-symbolic",
+          "mood-solemn",
+          "scale-vast",
+          "light-overcast"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#a9c7bc",
+            "strength": 0.1
+          },
+          {
+            "type": "vignette",
+            "strength": 0.11
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.065,
+          "palette": {
+            "accent": "#a8c5b7",
+            "base": "#526d66",
+            "body": "#566b58",
+            "emissive": "#bfe8ff",
+            "leaf": "#52765b",
+            "line": "#2a323a",
+            "outline": "#12181e",
+            "petal": "#d8e4ec",
+            "secondary": "#8a98a4",
+            "stem": "#635847",
+            "thorn": "#3a423a"
+          },
+          "theme": "core:scene-prehistoric-tribal"
+        },
+        "decorationSets": [],
+        "description": "G03 W04 actual wooded basin and pool; tree objects, clearing footprints and water remain physical with FX disabled.",
+        "fog": {
+          "color": "#a7bdb2",
+          "mode": "drifting-bands",
+          "opacity": 0.035,
+          "scale": 1.3,
+          "speed": 0.018
+        },
+        "id": "t03-grove-clearing",
+        "lighting": {
+          "ambientColor": "#d9e6da",
+          "ambientIntensity": 0.875
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "木陰の清地 / Shaded Clearing",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t03",
+          "vs-t03-a",
+          "openness-semi",
+          "density-sparse",
+          "register-symbolic",
+          "mood-solemn",
+          "scale-vast",
+          "light-overcast"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#a9c7bc",
+            "strength": 0.1
+          },
+          {
+            "type": "vignette",
+            "strength": 0.11
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.065,
+          "palette": {
+            "accent": "#a8c5b7",
+            "base": "#526d66",
+            "body": "#566b58",
+            "emissive": "#bfe8ff",
+            "leaf": "#52765b",
+            "line": "#2a323a",
+            "outline": "#12181e",
+            "petal": "#d8e4ec",
+            "secondary": "#8a98a4",
+            "stem": "#635847",
+            "thorn": "#3a423a"
+          },
+          "theme": "core:scene-prehistoric-tribal"
+        },
+        "decorationSets": [],
+        "description": "G03 W04 actual wooded basin and pool; tree objects, clearing footprints and water remain physical with FX disabled.",
+        "fog": {
+          "color": "#a7bdb2",
+          "mode": "drifting-bands",
+          "opacity": 0.045,
+          "scale": 1.3,
+          "speed": 0.018
+        },
+        "id": "t03-grove-mirror",
+        "lighting": {
+          "ambientColor": "#d9e6da",
+          "ambientIntensity": 0.85
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "鏡池の岸 / Mirror Pool Bank",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t03",
+          "vs-t03-a",
+          "openness-semi",
+          "density-sparse",
+          "register-symbolic",
+          "mood-solemn",
+          "scale-vast",
+          "light-overcast"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#ccd8e2",
+            "strength": 0.035
+          },
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.035,
+          "palette": {
+            "accent": "#ce8a64",
+            "base": "#6e737c",
+            "body": "#746d6e",
+            "emissive": "#d6e9f1",
+            "leaf": "#9ba9ab",
+            "line": "#353941",
+            "outline": "#171d26",
+            "petal": "#d8e4ec",
+            "secondary": "#a7c8d5",
+            "stem": "#635847",
+            "thorn": "#3a423a"
+          },
+          "theme": "core:scene-crystal-geometric"
+        },
+        "decorationSets": [],
+        "description": "Actual PL22 warped crest shelves between volcanic and frozen cliffs; opposed physical terrain remains with FX off. Existing T03 pooled audio is reused.",
+        "fog": {
+          "color": "#afbdc8",
+          "mode": "drifting-bands",
+          "opacity": 0.018,
+          "scale": 1.3,
+          "speed": 0.012
+        },
+        "id": "t03-divide-shelves",
+        "lighting": {
+          "ambientColor": "#e3e1df",
+          "ambientIntensity": 0.94
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "裂けた石棚 / Broken Crest Shelves",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t03",
+          "vs-t03-a",
+          "openness-semi",
+          "density-sparse",
+          "register-symbolic",
+          "mood-solemn",
+          "scale-vast",
+          "light-overcast"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#ccd8e2",
+            "strength": 0.035
+          },
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.035,
+          "palette": {
+            "accent": "#ce8a64",
+            "base": "#6e737c",
+            "body": "#746d6e",
+            "emissive": "#d6e9f1",
+            "leaf": "#9ba9ab",
+            "line": "#353941",
+            "outline": "#171d26",
+            "petal": "#d8e4ec",
+            "secondary": "#a7c8d5",
+            "stem": "#635847",
+            "thorn": "#3a423a"
+          },
+          "theme": "core:scene-crystal-geometric"
+        },
+        "decorationSets": [],
+        "description": "Actual PL22 warped crest shelves between volcanic and frozen cliffs; opposed physical terrain remains with FX off. Existing T03 pooled audio is reused.",
+        "fog": {
+          "color": "#afbdc8",
+          "mode": "drifting-bands",
+          "opacity": 0.026999999999999996,
+          "scale": 1.3,
+          "speed": 0.012
+        },
+        "id": "t03-divide-buttresses",
+        "lighting": {
+          "ambientColor": "#e3e1df",
+          "ambientIntensity": 0.9149999999999999
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "熱岩と氷壁 / Opposed Buttresses",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t03",
+          "vs-t03-a",
+          "openness-semi",
+          "density-sparse",
+          "register-symbolic",
+          "mood-solemn",
+          "scale-vast",
+          "light-overcast"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#ccd8e2",
+            "strength": 0.035
+          },
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.035,
+          "palette": {
+            "accent": "#ce8a64",
+            "base": "#6e737c",
+            "body": "#746d6e",
+            "emissive": "#d6e9f1",
+            "leaf": "#9ba9ab",
+            "line": "#353941",
+            "outline": "#171d26",
+            "petal": "#d8e4ec",
+            "secondary": "#a7c8d5",
+            "stem": "#635847",
+            "thorn": "#3a423a"
+          },
+          "theme": "core:scene-crystal-geometric"
+        },
+        "decorationSets": [],
+        "description": "Actual PL22 warped crest shelves between volcanic and frozen cliffs; opposed physical terrain remains with FX off. Existing T03 pooled audio is reused.",
+        "fog": {
+          "color": "#afbdc8",
+          "mode": "drifting-bands",
+          "opacity": 0.036,
+          "scale": 1.3,
+          "speed": 0.012
+        },
+        "id": "t03-divide-contact",
+        "lighting": {
+          "ambientColor": "#e3e1df",
+          "ambientIntensity": 0.8899999999999999
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "分界祭壇 / Contact Altar",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t03",
+          "vs-t03-a",
+          "openness-semi",
+          "density-sparse",
+          "register-symbolic",
+          "mood-solemn",
+          "scale-vast",
+          "light-overcast"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#9aa5ad",
+            "strength": 0.025
+          },
+          {
+            "type": "vignette",
+            "strength": 0.06
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.015,
+          "palette": {
+            "accent": "#b4aea1",
+            "base": "#62676b",
+            "body": "#76766e",
+            "emissive": "#a9b2b0",
+            "leaf": "#697a70",
+            "line": "#3f4549",
+            "outline": "#242c32",
+            "petal": "#d8e4ec",
+            "secondary": "#8b908b",
+            "stem": "#635847",
+            "thorn": "#3a423a"
+          },
+          "theme": "core:scene-gothic-horror"
+        },
+        "decorationSets": [],
+        "description": "G30 sparse-doored stone boundaries and genuine PL45 Eller baffles around quiet open ground; the actual coffin is placed by the existing landmark writer. Existing T03 pooled audio, no acoustic simulation.",
+        "fog": {
+          "color": "#a2acb3",
+          "mode": "drifting-bands",
+          "opacity": 0.026,
+          "scale": 1.3,
+          "speed": 0.005
+        },
+        "id": "t03-underworld-verge",
+        "lighting": {
+          "ambientColor": "#dce0df",
+          "ambientIntensity": 0.94
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "古道の境 / Old Road Verge",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t03",
+          "vs-t03-a",
+          "openness-semi",
+          "density-sparse",
+          "register-symbolic",
+          "mood-solemn",
+          "scale-vast",
+          "light-overcast"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#9aa5ad",
+            "strength": 0.033
+          },
+          {
+            "type": "vignette",
+            "strength": 0.06
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.015,
+          "palette": {
+            "accent": "#b4aea1",
+            "base": "#62676b",
+            "body": "#76766e",
+            "emissive": "#a9b2b0",
+            "leaf": "#697a70",
+            "line": "#3f4549",
+            "outline": "#242c32",
+            "petal": "#d8e4ec",
+            "secondary": "#8b908b",
+            "stem": "#635847",
+            "thorn": "#3a423a"
+          },
+          "theme": "core:scene-gothic-horror"
+        },
+        "decorationSets": [],
+        "description": "G30 sparse-doored stone boundaries and genuine PL45 Eller baffles around quiet open ground; the actual coffin is placed by the existing landmark writer. Existing T03 pooled audio, no acoustic simulation.",
+        "fog": {
+          "color": "#a2acb3",
+          "mode": "drifting-bands",
+          "opacity": 0.032,
+          "scale": 1.3,
+          "speed": 0.005
+        },
+        "id": "t03-underworld-courts",
+        "lighting": {
+          "ambientColor": "#dce0df",
+          "ambientIntensity": 0.9149999999999999
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "無人の空地 / Silent Courts",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t03",
+          "vs-t03-a",
+          "openness-semi",
+          "density-sparse",
+          "register-symbolic",
+          "mood-solemn",
+          "scale-vast",
+          "light-overcast"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#9aa5ad",
+            "strength": 0.041
+          },
+          {
+            "type": "vignette",
+            "strength": 0.06
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.015,
+          "palette": {
+            "accent": "#b4aea1",
+            "base": "#62676b",
+            "body": "#76766e",
+            "emissive": "#a9b2b0",
+            "leaf": "#697a70",
+            "line": "#3f4549",
+            "outline": "#242c32",
+            "petal": "#d8e4ec",
+            "secondary": "#8b908b",
+            "stem": "#635847",
+            "thorn": "#3a423a"
+          },
+          "theme": "core:scene-gothic-horror"
+        },
+        "decorationSets": [],
+        "description": "G30 sparse-doored stone boundaries and genuine PL45 Eller baffles around quiet open ground; the actual coffin is placed by the existing landmark writer. Existing T03 pooled audio, no acoustic simulation.",
+        "fog": {
+          "color": "#a2acb3",
+          "mode": "drifting-bands",
+          "opacity": 0.038,
+          "scale": 1.3,
+          "speed": 0.005
+        },
+        "id": "t03-underworld-depth",
+        "lighting": {
+          "ambientColor": "#dce0df",
+          "ambientIntensity": 0.8899999999999999
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "忘却の地 / Ground of Forgetting",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t03",
+          "vs-t03-a",
+          "openness-semi",
+          "density-sparse",
+          "register-symbolic",
+          "mood-solemn",
+          "scale-vast",
+          "light-overcast"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "G03 owns exactly five category Biome definitions. W01 uses three, and the remaining two are category candidates for later Worlds.",
+    "W01–W05 are implemented candidates; W06 remains unimplemented. Formal acceptance and human C10/C22 remain pending."
+  ]
+}

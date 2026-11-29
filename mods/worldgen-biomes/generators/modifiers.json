@@ -1,0 +1,391 @@
+[
+  {
+    "id": "frozen",
+    "name": "Frozen",
+    "family": "climate",
+    "kind": "frozen",
+    "params": {
+      "coverage": 0.72
+    },
+    "appliesToFamilies": [
+      "openland",
+      "forest",
+      "hydrology",
+      "cave",
+      "highland"
+    ],
+    "excludesFamilies": [
+      "volcanic",
+      "void"
+    ],
+    "requiredSemantics": [
+      "surface.snow",
+      "surface.ice",
+      "wall.ice"
+    ],
+    "changesCollision": false,
+    "changesWalkability": false,
+    "maxCoverage": 0.85,
+    "stage": "surface",
+    "eligibleFor": [
+      "random-biome",
+      "chaos-biome"
+    ],
+    "effectMetric": {
+      "minimumScore": 0.01,
+      "maximumScore": 0.8,
+      "channels": [
+        "materials",
+        "decorations"
+      ]
+    },
+    "effectKernel": "material-overlay"
+  },
+  {
+    "id": "flooded",
+    "name": "Flooded",
+    "family": "hydrology",
+    "kind": "flooded",
+    "params": {
+      "coverage": 0.22
+    },
+    "appliesToFamilies": [
+      "openland",
+      "forest",
+      "cave",
+      "structure",
+      "hydrology"
+    ],
+    "excludesFamilies": [
+      "volcanic",
+      "void"
+    ],
+    "requiredSemantics": [
+      "surface.shallow-water",
+      "surface.deep-water.as-wall"
+    ],
+    "changesCollision": true,
+    "changesWalkability": true,
+    "maxCoverage": 0.35,
+    "stage": "topology",
+    "eligibleFor": [
+      "random-biome",
+      "chaos-biome"
+    ],
+    "effectMetric": {
+      "minimumScore": 0.01,
+      "maximumScore": 0.8,
+      "channels": [
+        "collision",
+        "walkability",
+        "materials"
+      ]
+    },
+    "effectKernel": "hydrology-fill"
+  },
+  {
+    "id": "lava-scarred",
+    "name": "Lava-scarred",
+    "family": "volcanic",
+    "kind": "lava-scarred",
+    "params": {
+      "coverage": 0.14
+    },
+    "appliesToFamilies": [
+      "cave",
+      "dryland",
+      "highland",
+      "structure"
+    ],
+    "excludesFamilies": [
+      "cold",
+      "hydrology",
+      "forest"
+    ],
+    "requiredSemantics": [
+      "surface.ash",
+      "surface.lava.as-wall"
+    ],
+    "changesCollision": true,
+    "changesWalkability": true,
+    "maxCoverage": 0.22,
+    "stage": "topology",
+    "eligibleFor": [
+      "random-biome",
+      "chaos-biome"
+    ],
+    "effectMetric": {
+      "minimumScore": 0.01,
+      "maximumScore": 0.8,
+      "channels": [
+        "collision",
+        "walkability",
+        "materials"
+      ]
+    },
+    "effectKernel": "geology-transform"
+  },
+  {
+    "id": "crystallized",
+    "name": "Crystallized",
+    "family": "crystal",
+    "kind": "crystallized",
+    "params": {
+      "coverage": 0.12
+    },
+    "appliesToFamilies": [
+      "cave",
+      "highland",
+      "structure",
+      "special"
+    ],
+    "excludesFamilies": [
+      "hydrology"
+    ],
+    "requiredSemantics": [
+      "wall.crystal"
+    ],
+    "changesCollision": true,
+    "changesWalkability": true,
+    "maxCoverage": 0.2,
+    "stage": "objects",
+    "eligibleFor": [
+      "random-biome",
+      "chaos-biome"
+    ],
+    "effectMetric": {
+      "minimumScore": 0.01,
+      "maximumScore": 0.8,
+      "channels": [
+        "collision",
+        "walkability",
+        "materials"
+      ]
+    },
+    "effectKernel": "geology-transform"
+  },
+  {
+    "id": "ruined",
+    "name": "Ruined",
+    "family": "structure",
+    "kind": "ruined",
+    "params": {
+      "coverage": 0.3
+    },
+    "appliesToFamilies": [
+      "openland",
+      "cave",
+      "structure",
+      "highland"
+    ],
+    "excludesFamilies": [
+      "hydrology",
+      "void"
+    ],
+    "requiredSemantics": [
+      "surface.cobblestone",
+      "wall.ruin"
+    ],
+    "changesCollision": false,
+    "changesWalkability": false,
+    "maxCoverage": 0.45,
+    "stage": "surface",
+    "eligibleFor": [
+      "random-biome",
+      "chaos-biome"
+    ],
+    "effectMetric": {
+      "minimumScore": 0.01,
+      "maximumScore": 0.8,
+      "channels": [
+        "materials",
+        "decorations"
+      ]
+    },
+    "effectKernel": "material-overlay"
+  },
+  {
+    "id": "overgrown",
+    "name": "Overgrown",
+    "family": "forest",
+    "kind": "overgrown",
+    "params": {
+      "coverage": 0.13
+    },
+    "appliesToFamilies": [
+      "openland",
+      "forest",
+      "structure",
+      "cave"
+    ],
+    "excludesFamilies": [
+      "cold",
+      "volcanic",
+      "hydrology",
+      "void"
+    ],
+    "requiredSemantics": [
+      "surface.moss",
+      "surface.dense-forest.as-wall"
+    ],
+    "changesCollision": true,
+    "changesWalkability": true,
+    "maxCoverage": 0.2,
+    "stage": "objects",
+    "eligibleFor": [
+      "random-biome",
+      "chaos-biome"
+    ],
+    "effectMetric": {
+      "minimumScore": 0.01,
+      "maximumScore": 0.8,
+      "channels": [
+        "collision",
+        "walkability",
+        "materials"
+      ]
+    },
+    "effectKernel": "material-overlay"
+  },
+  {
+    "id": "collapsed",
+    "name": "Collapsed",
+    "family": "structure",
+    "kind": "collapsed",
+    "params": {
+      "coverage": 0.11
+    },
+    "appliesToFamilies": [
+      "cave",
+      "structure"
+    ],
+    "requiredSemantics": [
+      "surface.gravel",
+      "wall.ruin"
+    ],
+    "changesCollision": true,
+    "changesWalkability": true,
+    "maxCoverage": 0.18,
+    "stage": "topology",
+    "eligibleFor": [
+      "random-biome",
+      "chaos-biome"
+    ],
+    "effectMetric": {
+      "minimumScore": 0.01,
+      "maximumScore": 0.8,
+      "channels": [
+        "collision",
+        "walkability",
+        "materials"
+      ]
+    },
+    "effectKernel": "geology-transform"
+  },
+  {
+    "id": "ashen",
+    "name": "Ashen",
+    "family": "volcanic",
+    "kind": "ashen",
+    "params": {
+      "coverage": 0.55
+    },
+    "appliesToFamilies": [
+      "openland",
+      "cave",
+      "dryland",
+      "highland"
+    ],
+    "excludesFamilies": [
+      "hydrology"
+    ],
+    "requiredSemantics": [
+      "surface.ash"
+    ],
+    "changesCollision": false,
+    "changesWalkability": false,
+    "maxCoverage": 0.75,
+    "stage": "surface",
+    "eligibleFor": [
+      "random-biome",
+      "chaos-biome"
+    ],
+    "effectMetric": {
+      "minimumScore": 0.01,
+      "maximumScore": 0.8,
+      "channels": [
+        "materials",
+        "decorations"
+      ]
+    },
+    "effectKernel": "material-overlay"
+  },
+  {
+    "id": "darkened",
+    "name": "Darkened",
+    "family": "atmosphere",
+    "kind": "darkened",
+    "params": {
+      "coverage": 1
+    },
+    "requiredSemantics": [],
+    "changesCollision": false,
+    "changesWalkability": false,
+    "maxCoverage": 1,
+    "stage": "visual",
+    "eligibleFor": [
+      "random-biome",
+      "chaos-biome"
+    ],
+    "effectMetric": {
+      "minimumScore": 0.02,
+      "maximumScore": 0.8,
+      "channels": [
+        "visual"
+      ]
+    },
+    "effectKernel": "atmosphere-overlay"
+  },
+  {
+    "id": "corrupted-organic",
+    "name": "Corrupted Organic",
+    "family": "special",
+    "kind": "corrupted-organic",
+    "params": {
+      "coverage": 0.12
+    },
+    "appliesToFamilies": [
+      "forest",
+      "cave",
+      "structure",
+      "special"
+    ],
+    "excludesFamilies": [
+      "cold",
+      "hydrology",
+      "volcanic"
+    ],
+    "requiredSemantics": [
+      "surface.moss",
+      "wall.root"
+    ],
+    "changesCollision": true,
+    "changesWalkability": true,
+    "maxCoverage": 0.18,
+    "stage": "objects",
+    "eligibleFor": [
+      "random-biome",
+      "chaos-biome"
+    ],
+    "effectMetric": {
+      "minimumScore": 0.01,
+      "maximumScore": 0.8,
+      "channels": [
+        "collision",
+        "walkability",
+        "materials"
+      ]
+    },
+    "effectKernel": "material-overlay"
+  }
+]

@@ -1,0 +1,344 @@
+[
+  {
+    "id": "pl07-doline-breaches",
+    "name": "MME PL07 cave-CA→regions→centroids→Delaunay→paths→mask (T14)",
+    "description": "洞窟間接続: Wall-heavy cave regions are labelled, their centroids triangulated, and the Delaunay edges converted to paths and rasterised as an inter-cave connection mask.",
+    "inputs": {
+      "bounds": "region-bounds"
+    },
+    "outputs": {
+      "mask": {
+        "node": "mask",
+        "port": "mask",
+        "type": "binary-mask"
+      },
+      "cave": {
+        "node": "cave",
+        "port": "mask",
+        "type": "binary-mask"
+      },
+      "regions": {
+        "node": "regions",
+        "port": "regions",
+        "type": "region-set"
+      },
+      "centroids": {
+        "node": "centroids",
+        "port": "points",
+        "type": "point-set"
+      },
+      "graph": {
+        "node": "delaunay",
+        "port": "graph",
+        "type": "graph"
+      },
+      "paths": {
+        "node": "paths",
+        "port": "paths",
+        "type": "path-set"
+      }
+    },
+    "nodes": [
+      {
+        "id": "domain",
+        "adapter": "bounds-to-tile-domain"
+      },
+      {
+        "id": "cave",
+        "kernel": "worldgen-research-algorithms:cave-cellular-automata-kernel",
+        "params": {
+          "wallChance": 0.55,
+          "iterations": 4
+        }
+      },
+      {
+        "id": "regions",
+        "adapter": "mask-to-regions"
+      },
+      {
+        "id": "centroids",
+        "adapter": "regions-to-centroids"
+      },
+      {
+        "id": "delaunay",
+        "kernel": "worldgen-research-algorithms:delaunay-kernel"
+      },
+      {
+        "id": "paths",
+        "adapter": "graph-to-paths"
+      },
+      {
+        "id": "mask",
+        "adapter": "paths-to-mask-v2"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "domain",
+          "port": "domain"
+        },
+        "to": {
+          "node": "cave",
+          "port": "domain"
+        }
+      },
+      {
+        "from": {
+          "node": "cave",
+          "port": "mask"
+        },
+        "to": {
+          "node": "regions",
+          "port": "mask"
+        }
+      },
+      {
+        "from": {
+          "node": "regions",
+          "port": "regions"
+        },
+        "to": {
+          "node": "centroids",
+          "port": "regions"
+        }
+      },
+      {
+        "from": {
+          "node": "centroids",
+          "port": "points"
+        },
+        "to": {
+          "node": "delaunay",
+          "port": "points"
+        }
+      },
+      {
+        "from": {
+          "node": "delaunay",
+          "port": "graph"
+        },
+        "to": {
+          "node": "paths",
+          "port": "graph"
+        }
+      },
+      {
+        "from": {
+          "node": "paths",
+          "port": "paths"
+        },
+        "to": {
+          "node": "mask",
+          "port": "paths"
+        }
+      }
+    ],
+    "budget": {
+      "cells": 36960,
+      "evaluations": 20608,
+      "iterations": 68,
+      "nodes": 7
+    },
+    "runtimeEnvelope": {
+      "schemaVersion": "pipeline-runtime-envelope-v1",
+      "maxOutputCells": 4096,
+      "maxMemoryBytes": 1048576
+    },
+    "gameplayProjection": {
+      "version": "worldgen45-pipeline-gameplay-projection-v1",
+      "output": "mask",
+      "kind": "binary-mask",
+      "values": {
+        "0": "wall",
+        "1": "floor"
+      },
+      "boundsAuthority": "execution-bounds",
+      "materialBinding": "host-semantic-projection"
+    }
+  },
+  {
+    "id": "pl22-canyon-strata",
+    "name": "MME PL22 ridged→domain-warp→threshold (T14)",
+    "description": "歪んだ稜線: A ridged multifractal is domain-warped twice so its crest lines bend and braid; the crest band (field ≥ .45) is the traversable ridgeline, the lower slopes are impassable.",
+    "inputs": {
+      "bounds": "region-bounds"
+    },
+    "outputs": {
+      "mask": {
+        "node": "threshold",
+        "port": "mask",
+        "type": "binary-mask"
+      },
+      "field": {
+        "node": "warp",
+        "port": "field",
+        "type": "scalar-field"
+      }
+    },
+    "nodes": [
+      {
+        "id": "ridged",
+        "kernel": "worldgen-research-algorithms:ridged-multifractal-kernel",
+        "params": {
+          "octaves": 4,
+          "frequency": 0.05
+        }
+      },
+      {
+        "id": "warp",
+        "kernel": "worldgen-research-algorithms:domain-warp-kernel",
+        "params": {
+          "amplitude": 6,
+          "frequency": 0.08,
+          "iterations": 2
+        }
+      },
+      {
+        "id": "threshold",
+        "adapter": "field-threshold",
+        "params": {
+          "threshold": 0.45
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "ridged",
+          "port": "field"
+        },
+        "to": {
+          "node": "warp",
+          "port": "field"
+        }
+      },
+      {
+        "from": {
+          "node": "warp",
+          "port": "field"
+        },
+        "to": {
+          "node": "threshold",
+          "port": "field"
+        }
+      }
+    ],
+    "budget": {
+      "cells": 15360,
+      "evaluations": 20480,
+      "iterations": 16,
+      "nodes": 3
+    },
+    "runtimeEnvelope": {
+      "schemaVersion": "pipeline-runtime-envelope-v1",
+      "maxOutputCells": 4096,
+      "maxMemoryBytes": 1048576
+    },
+    "gameplayProjection": {
+      "version": "worldgen45-pipeline-gameplay-projection-v1",
+      "output": "mask",
+      "kind": "binary-mask",
+      "values": {
+        "0": "wall",
+        "1": "floor"
+      },
+      "boundsAuthority": "execution-bounds",
+      "materialBinding": "host-semantic-projection"
+    }
+  },
+  {
+    "id": "pl41-salt-island-nuclei",
+    "name": "MME PL41 Worley→threshold→morphological-growth (T14)",
+    "description": "細胞・結晶間隙: Worley F1 is high near each jittered feature point; a strict cut (≥ .78) keeps small crystal nuclei and one dilation grows them into packed crystals, leaving a narrow interstitial network between them as the walkable space.",
+    "inputs": {
+      "bounds": "region-bounds"
+    },
+    "outputs": {
+      "mask": {
+        "node": "grow",
+        "port": "mask",
+        "type": "binary-mask"
+      },
+      "field": {
+        "node": "worley",
+        "port": "field",
+        "type": "scalar-field"
+      },
+      "nuclei": {
+        "node": "threshold",
+        "port": "mask",
+        "type": "binary-mask"
+      }
+    },
+    "nodes": [
+      {
+        "id": "worley",
+        "kernel": "worldgen-research-algorithms:worley-noise-kernel",
+        "params": {
+          "frequency": 0.1,
+          "jitter": 1
+        }
+      },
+      {
+        "id": "threshold",
+        "adapter": "field-threshold",
+        "params": {
+          "threshold": 0.78
+        }
+      },
+      {
+        "id": "grow",
+        "kernel": "worldgen-research-algorithms:morphological-growth-kernel",
+        "params": {
+          "operation": "dilate",
+          "iterations": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "worley",
+          "port": "field"
+        },
+        "to": {
+          "node": "threshold",
+          "port": "field"
+        }
+      },
+      {
+        "from": {
+          "node": "threshold",
+          "port": "mask"
+        },
+        "to": {
+          "node": "grow",
+          "port": "mask"
+        }
+      }
+    ],
+    "budget": {
+      "iterations": 16,
+      "evaluations": 128000,
+      "cells": 20480,
+      "nodes": 3
+    },
+    "runtimeEnvelope": {
+      "schemaVersion": "pipeline-runtime-envelope-v1",
+      "maxOutputCells": 4096,
+      "maxMemoryBytes": 4194304
+    },
+    "gameplayProjection": {
+      "version": "worldgen45-pipeline-gameplay-projection-v1",
+      "output": "mask",
+      "kind": "binary-mask",
+      "values": {
+        "0": "floor",
+        "1": "wall"
+      },
+      "boundsAuthority": "execution-bounds",
+      "materialBinding": "host-semantic-projection"
+    }
+  }
+]

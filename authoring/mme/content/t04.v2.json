@@ -1,0 +1,2425 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T04",
+  "categoryNameJa": "童話・玩具",
+  "packageId": "mega-mega-expansion-t04",
+  "version": "0.3.0",
+  "activeGates": [
+    "G04A",
+    "G04B"
+  ],
+  "visualBundleCategory": "T04",
+  "audioSceneId": "as-t04",
+  "atmosphereProfileId": "AP-T04",
+  "biomes": [
+    {
+      "id": "t04-biscuit-path",
+      "name": "Biscuit Path",
+      "description": "Dry crumbs and pale biscuit lanes beneath candy trees.",
+      "tags": [
+        "mme",
+        "t04",
+        "biscuit-path"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t04:t04-sugar-wood"
+    },
+    {
+      "id": "t04-ginger-wood",
+      "name": "Ginger Wood",
+      "description": "Dense sugar-bark walls and shaded ginger shoulders beside genuine maze passages.",
+      "tags": [
+        "mme",
+        "t04",
+        "ginger-wood"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t04:t04-sugar-wood"
+    },
+    {
+      "id": "t04-sugar-meadow",
+      "name": "Sugar Meadow",
+      "description": "Broad open melting glaze at source-supported clearings.",
+      "tags": [
+        "mme",
+        "t04",
+        "sugar-meadow"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t04:t04-sugar-wood"
+    },
+    {
+      "id": "t04-painted-bank",
+      "name": "Painted Toy Bank",
+      "description": "Category candidate for painted timber banks and play-court ground.",
+      "tags": [
+        "mme",
+        "t04",
+        "painted-bank"
+      ],
+      "generator": "worldgen-biomes:chalk-downs",
+      "visualScene": "mega-mega-expansion-t04:vs-t04-b"
+    },
+    {
+      "id": "t04-folded-blossom",
+      "name": "Folded Blossom",
+      "description": "Category candidate for paper flower ground and folded orchard.",
+      "tags": [
+        "mme",
+        "t04",
+        "folded-blossom"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t04:vs-t04-c"
+    },
+    {
+      "id": "t04-glass-walk",
+      "name": "Glass Arcade",
+      "description": "Glass Arcade in the real enclosed glass garden network.",
+      "tags": [
+        "mme",
+        "t04",
+        "glass-walk"
+      ],
+      "generator": "worldgen-biomes:chalk-downs",
+      "visualScene": "mega-mega-expansion-t04:t04-glass-gardens"
+    },
+    {
+      "id": "t04-dry-conservatory",
+      "name": "Dry Conservatory",
+      "description": "Dry Conservatory in the real enclosed glass garden network.",
+      "tags": [
+        "mme",
+        "t04",
+        "dry-conservatory"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t04:t04-glass-gardens"
+    },
+    {
+      "id": "t04-bloom-conservatory",
+      "name": "Bloom Conservatory",
+      "description": "Bloom Conservatory in the real enclosed glass garden network.",
+      "tags": [
+        "mme",
+        "t04",
+        "bloom-conservatory"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t04:t04-glass-gardens"
+    },
+    {
+      "id": "t04-toy-market",
+      "name": "Toy Market Courts",
+      "description": "Actual toy market courts on dry land beside the toy canal system.",
+      "tags": [
+        "mme",
+        "t04",
+        "toy-market"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t04:t04-toy-canals"
+    },
+    {
+      "id": "t04-toy-workshop",
+      "name": "Toy Workshops",
+      "description": "Actual toy workshops on dry land beside the toy canal system.",
+      "tags": [
+        "mme",
+        "t04",
+        "toy-workshop"
+      ],
+      "generator": "worldgen-biomes:chalk-downs",
+      "visualScene": "mega-mega-expansion-t04:t04-toy-canals"
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "storybook-center",
+      "class": "primary",
+      "nameJa": "物語の中心",
+      "intent": "A real material body and its reachable approach; the meaning varies with the World."
+    },
+    {
+      "id": "storybook-oddity",
+      "class": "secondary",
+      "nameJa": "取り残された景色",
+      "intent": "An optional place whose scale or purpose interrupts the usual spatial rule."
+    },
+    {
+      "id": "storybook-cue",
+      "class": "minor",
+      "nameJa": "小さな手がかり",
+      "intent": "Optional material traces attached to real paths and environmental boundaries."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL46",
+      "resourceId": "pl46-sugar-maze",
+      "gate": "G04A",
+      "reason": "Unmodified Recursive Backtracker Raw tree is a source-only typed topology. Its source-one paths remain walkable; source-zero sugar tree bodies and dead-end melting use the actual output."
+    },
+    {
+      "plId": "PL31",
+      "resourceId": "pl31-glass-templates",
+      "gate": "G04A",
+      "reason": "Genuine build-time Boundary WFC whole templates, sealed Raw/door sidecars/receipts. No heavy runtime WFC."
+    },
+    {
+      "plId": "PL18",
+      "resourceId": "pl18-toy-canals",
+      "gate": "G04A",
+      "reason": "Actual runtime BSP to centroids/Delaunay/MST/paths/mask. Original graph endpoints exposed for strict source readback; versioned toy canal projection.",
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "points": {
+          "node": "centroids",
+          "port": "points",
+          "type": "point-set"
+        },
+        "delaunay": {
+          "node": "delaunay",
+          "port": "graph",
+          "type": "graph"
+        },
+        "tree": {
+          "node": "mst",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL18",
+      "resourceId": "pl18-toy-canals-west",
+      "gate": "G04A",
+      "reason": "Actual runtime BSP to centroids/Delaunay/MST/paths/mask. Original graph endpoints exposed for strict source readback; versioned toy canal projection.",
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "points": {
+          "node": "centroids",
+          "port": "points",
+          "type": "point-set"
+        },
+        "delaunay": {
+          "node": "delaunay",
+          "port": "graph",
+          "type": "graph"
+        },
+        "tree": {
+          "node": "mst",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL18",
+      "resourceId": "pl18-toy-canals-east",
+      "gate": "G04A",
+      "reason": "Actual runtime BSP to centroids/Delaunay/MST/paths/mask. Original graph endpoints exposed for strict source readback; versioned toy canal projection.",
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "points": {
+          "node": "centroids",
+          "port": "points",
+          "type": "point-set"
+        },
+        "delaunay": {
+          "node": "delaunay",
+          "port": "graph",
+          "type": "graph"
+        },
+        "tree": {
+          "node": "mst",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL18",
+      "resourceId": "pl18-toy-canals-south",
+      "gate": "G04A",
+      "reason": "Actual runtime BSP to centroids/Delaunay/MST/paths/mask. Original graph endpoints exposed for strict source readback; versioned toy canal projection.",
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "points": {
+          "node": "centroids",
+          "port": "points",
+          "type": "point-set"
+        },
+        "delaunay": {
+          "node": "delaunay",
+          "port": "graph",
+          "type": "graph"
+        },
+        "tree": {
+          "node": "mst",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL17",
+      "resourceId": "pl17-paper-mesh",
+      "gate": "G04B",
+      "reason": "Original runtime Poisson/Lloyd/Delaunay paths and mask; source-constrained paper folds and water crossings.",
+      "outputs": {
+        "sites": {
+          "node": "poisson",
+          "port": "points",
+          "type": "point-set"
+        },
+        "points": {
+          "node": "lloyd",
+          "port": "points",
+          "type": "point-set"
+        },
+        "graph": {
+          "node": "delaunay",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL11",
+      "resourceId": "pl11-orchard-castle",
+      "gate": "G04B",
+      "reason": "Original runtime weighted BSP and room-corridor, original finite work and Raw rooms/map retained. One-to-one terrain-selected castle placement, explicit even-width corridor projection.",
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        }
+      }
+    }
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-04-01",
+      "slug": "sugar-w01",
+      "gate": "G04A",
+      "name": {
+        "ja": "お菓子樹の迷子道",
+        "en": "Lost Paths of the Candy Trees"
+      },
+      "geography": {
+        "preset": "G01",
+        "size": 128,
+        "landmassParams": {
+          "threshold": 0.25
+        }
+      },
+      "pipeline": {
+        "primary": "PL46",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "biscuit-path",
+            "biome": "t04-biscuit-path",
+            "share": 0.45,
+            "weight": 0.4
+          },
+          {
+            "id": "ginger-wood",
+            "biome": "t04-ginger-wood",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "sugar-meadow",
+            "biome": "t04-sugar-meadow",
+            "share": 0.2,
+            "weight": 0.25
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "candy-wood",
+          "dx": 0,
+          "dy": 0,
+          "role": "storybook-wood",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "candy-mother",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t04-w01-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t04-w01-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t04-w01-melting",
+        "floors": [
+          {
+            "milestone": "biscuit-wood",
+            "requiredLandmarkIds": [
+              "candy-mother"
+            ]
+          },
+          {
+            "milestone": "syrup-hollows",
+            "requiredLandmarkIds": [
+              "candy-mother"
+            ]
+          },
+          {
+            "milestone": "white-mother-clearing",
+            "requiredLandmarkIds": [
+              "candy-mother"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t04-sugar-wood",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Genuine depth-first PL46 maze paths traverse irregular sugar groves. Dead-end melt pockets and a large mother-tree clearing create interruptions in the winding substrate; landscape and discovery follow the source graph instead of a fixed itinerary.",
+        "nearestExistingMatch": "fantasy-sylvan:thorn-maze"
+      },
+      "card": {
+        "summary": "Follow biscuit paths through sugar trees and unexplained melted clearings.",
+        "summaryJa": "菓子樹の間で折れ続ける小道。ときどき、不釣り合いに広い白い空地へ出る。",
+        "hooks": [
+          {
+            "ja": "樹皮の間のビスケット道",
+            "en": "Biscuit lanes in sugar bark"
+          },
+          {
+            "ja": "蜜がほどく枝道",
+            "en": "Syrup loosens the dead ends"
+          },
+          {
+            "ja": "誰も座っていない白い空地",
+            "en": "A white clearing with no guests"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "candy-mother"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t04-w01-stage-1",
+          "geographyPreset": "G01",
+          "generatorVariant": "t04-w01-physical-1",
+          "physicalPredicate": "T04-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t04:t04-sugar-wood"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t04-w01-stage-2",
+          "geographyPreset": "G01",
+          "generatorVariant": "t04-w01-physical-2",
+          "physicalPredicate": "T04-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t04:t04-sugar-wood"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t04-w01-stage-3",
+          "geographyPreset": "G01",
+          "generatorVariant": "t04-w01-physical-3",
+          "physicalPredicate": "T04-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t04:t04-sugar-wood"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "fairyTaleContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "t04-sugar-wood-v1"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w01-sugar-maze",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "fairyTaleContent": {
+        "schemaVersion": "t04-fairy-tale-content-v1",
+        "world": "W01",
+        "chapters": [
+          "樹皮の間のビスケット道",
+          "蜜がほどく枝道",
+          "誰も座っていない白い空地"
+        ],
+        "destinationLandmarkId": "candy-mother",
+        "landmarkAsset": "core:obstacle-broadleaf-tree",
+        "source": {
+          "pipelineId": "PL46",
+          "bindingId": "w01-sugar-maze",
+          "resourceRef": "mega-mega-expansion-t04:pl46-sugar-maze",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "projectionRevision": "pl46-melting-wood-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-04-02",
+      "slug": "glass-w02",
+      "gate": "G04A",
+      "name": {
+        "ja": "ガラス庭園の回廊",
+        "en": "Corridors of the Glass Gardens"
+      },
+      "geography": {
+        "preset": "G29",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL31",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "glass-walk",
+            "biome": "t04-glass-walk",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "dry-conservatory",
+            "biome": "t04-dry-conservatory",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "bloom-conservatory",
+            "biome": "t04-bloom-conservatory",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "glass-heart",
+          "dx": 0,
+          "dy": 0,
+          "role": "glass-garden",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "glass-heart",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t04-w02-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t04-w02-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t04-w02-conservatory",
+        "floors": [
+          {
+            "milestone": "dry-glass",
+            "requiredLandmarkIds": [
+              "glass-heart"
+            ]
+          },
+          {
+            "milestone": "awakening-beds",
+            "requiredLandmarkIds": [
+              "glass-heart"
+            ]
+          },
+          {
+            "milestone": "overgrown-glass",
+            "requiredLandmarkIds": [
+              "glass-heart"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t04-glass-gardens",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Whole genuine PL31 Boundary WFC conservatories sit inside G29 shells. Seed-dependent packing and threshold-connected corridors open onto dry and flowering enclosed gardens; changes remain in topology without materials.",
+        "nearestExistingMatch": "worldgen-biomes:courtyard-ruins"
+      },
+      "card": {
+        "summary": "Glass rooms shelter dry and flowering gardens along a branching arcade.",
+        "summaryJa": "細い回廊の向こうに、乾いた庭と花の庭。透ける壁の入口を探す。",
+        "hooks": [
+          {
+            "ja": "庭を囲うガラス",
+            "en": "Glass encloses gardens"
+          },
+          {
+            "ja": "細い回廊と広い床",
+            "en": "Narrow arcades, broad rooms"
+          },
+          {
+            "ja": "咲きかけの空室",
+            "en": "Rooms beginning to bloom"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "glass-heart"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t04-w02-stage-1",
+          "geographyPreset": "G29",
+          "generatorVariant": "t04-w02-physical-1",
+          "physicalPredicate": "T04-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t04:t04-glass-gardens"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t04-w02-stage-2",
+          "geographyPreset": "G29",
+          "generatorVariant": "t04-w02-physical-2",
+          "physicalPredicate": "T04-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t04:t04-glass-gardens"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t04-w02-stage-3",
+          "geographyPreset": "G29",
+          "generatorVariant": "t04-w02-physical-3",
+          "physicalPredicate": "T04-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t04:t04-glass-gardens"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "fairyTaleContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "t04-glass-gardens-v1"
+      },
+      "fairyTaleContent": {
+        "schemaVersion": "t04-fairy-tale-content-v1",
+        "world": "W02",
+        "chapters": [
+          "乾いた温室",
+          "目覚める花床",
+          "咲き満ちるガラス庭"
+        ],
+        "destinationLandmarkId": "glass-heart",
+        "landmarkAsset": "core:obstacle-mirror-prism",
+        "source": {
+          "pipelineId": "PL31",
+          "file": "authoring/mme/content/sources/t04-glass-pl31.v1.json",
+          "fileSha256": "feee4ecda1dece81429a0c2045a10838dcb121fde7dfa9d42fbb21db8063aeba",
+          "projectionRevision": "pl31-whole-glass-gardens-v1",
+          "templates": [
+            {
+              "id": "t04-glass-1",
+              "width": 10,
+              "height": 10,
+              "rows": [
+                "0200020200",
+                "0115011115",
+                "4110201110",
+                "0110111115",
+                "0111111110",
+                "4111111110",
+                "0303011115",
+                "0010111110",
+                "0111111015",
+                "0303030000"
+              ],
+              "rawOutputHash": "8129be37838ca5302c0821744419f039ab62019600cefee6a217f2ae0d9f8981",
+              "artifactContentHash": "396607b3745edeb7695646d43a8408b9c8a778e4f6f058f131be8016ec44b67c",
+              "doorSidecarSha256": "45a48040b41fee4ff59c1b8d20d34f88a50858d6429b7ae7c0e78f5b279edbd8",
+              "buildReceiptSha256": "9d2113dc963c9b9d797aac82eb2c046be10196d0c80d99c0dae9865c33abca7e",
+              "buildSeed": 240725,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 201,
+                "nodes": 1,
+                "evaluations": 4109,
+                "cells": 100
+              }
+            },
+            {
+              "id": "t04-glass-2",
+              "width": 12,
+              "height": 10,
+              "rows": [
+                "002000020200",
+                "411150011110",
+                "011100111100",
+                "411115011110",
+                "011110111115",
+                "011111101110",
+                "411101111110",
+                "011110111110",
+                "411101111110",
+                "030003030000"
+              ],
+              "rawOutputHash": "3d75fab336126e8c51d3d3be0671b8f9c9098dfd559b60517b734149bafa2c6b",
+              "artifactContentHash": "9437874db8322fca510a9959a9734fbe228bea615befb089104359c84cbc3853",
+              "doorSidecarSha256": "79a6fdd6ee5ade4d26c208605ed568830059728a3e63fa9365731e414070d3ea",
+              "buildReceiptSha256": "35f5b00077b6ca36484dcf08489a4595cbdee86f622c9db49f05dd8d1e1e6646",
+              "buildSeed": 4511,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 253,
+                "nodes": 1,
+                "evaluations": 5193,
+                "cells": 120
+              }
+            },
+            {
+              "id": "t04-glass-3",
+              "width": 10,
+              "height": 12,
+              "rows": [
+                "0200000200",
+                "0111011115",
+                "0110011110",
+                "0030110115",
+                "0100301110",
+                "4111001110",
+                "0111111115",
+                "0301111100",
+                "0011011110",
+                "0411111110",
+                "0011111110",
+                "0003003030"
+              ],
+              "rawOutputHash": "c768f8a8e7054ad4202a11ccbb2d5f50a134283ec4ca12d75bd13486bafabf69",
+              "artifactContentHash": "6b2cd51b300f2feb6f36aae19d905e153352d88891935e43ac914c91eecb04b5",
+              "doorSidecarSha256": "86e9f4618bd85adaa008d8ae3923e901a16916703a04461ec578ee36034f9d21",
+              "buildReceiptSha256": "8d593577614ff0359ee455e0f4bcf70396e6d28e4f5e754903396c09d29d6059",
+              "buildSeed": 1,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 253,
+                "nodes": 1,
+                "evaluations": 5301,
+                "cells": 120
+              }
+            },
+            {
+              "id": "t04-glass-4",
+              "width": 14,
+              "height": 12,
+              "rows": [
+                "00000202020020",
+                "00201111111115",
+                "01111111111110",
+                "03001110011115",
+                "00111101111110",
+                "41030011111110",
+                "01100103011100",
+                "03002010111110",
+                "00011010111115",
+                "41101104111110",
+                "00111010111110",
+                "00003000030300"
+              ],
+              "rawOutputHash": "b75b9a3b76edfec3c97e23d46d33233933d3e1b454f310899eb19111bdc2a34a",
+              "artifactContentHash": "df3c441bf31d923478333e1d692082742426905bd5643e2bdc223714932c6abb",
+              "doorSidecarSha256": "e531f0ebfd4534aa25beff268f2c1d8b41f143836a45d2b3da1cb639c55858f7",
+              "buildReceiptSha256": "9ae4c68b81a4e4b8b40f7518729cfa70ebad342ddda7fd843bea6c88e66a14e5",
+              "buildSeed": 77,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 363,
+                "nodes": 1,
+                "backtracks": 1,
+                "evaluations": 7771,
+                "cells": 168
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-04-03",
+      "slug": "toy-w03",
+      "gate": "G04A",
+      "name": {
+        "ja": "玩具運河の小王国",
+        "en": "Little Kingdom of Toy Canals"
+      },
+      "geography": {
+        "preset": "G14",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL18",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "painted-bank",
+            "biome": "t04-painted-bank",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "toy-market",
+            "biome": "t04-toy-market",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "toy-workshop",
+            "biome": "t04-toy-workshop",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "toy-crown",
+          "dx": 0,
+          "dy": 0,
+          "role": "royal-harbor",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "toy-crown",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t04-w03-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t04-w03-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t04-w03-harbor",
+        "floors": [
+          {
+            "milestone": "tributary-market",
+            "requiredLandmarkIds": [
+              "toy-crown"
+            ]
+          },
+          {
+            "milestone": "busy-quays",
+            "requiredLandmarkIds": [
+              "toy-crown"
+            ]
+          },
+          {
+            "milestone": "broad-royal-canal",
+            "requiredLandmarkIds": [
+              "toy-crown"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t04-toy-canals",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "A real BSP-centroid spanning tree becomes hierarchy of blocking canals. Actual wood bridges, quay roads and conditionally occupied market/workshop lots gather around water; the royal basin has a genuinely isolated island.",
+        "nearestExistingMatch": "worldgen-biomes:canal-city"
+      },
+      "card": {
+        "summary": "Follow the quays between little workshops, water branches and an island kingdom.",
+        "summaryJa": "水路の枝で町が分かれ、木橋が岸をつなぐ。小さな王の島はどの入江の奥にあるだろう。",
+        "hooks": [
+          {
+            "ja": "大小の水路と木の橋",
+            "en": "Canals and wooden bridges"
+          },
+          {
+            "ja": "岸に集まる市場と工房",
+            "en": "Markets and workshops gather at the quays"
+          },
+          {
+            "ja": "水に囲まれた小さな王国",
+            "en": "An island kingdom"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "toy-crown"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t04-w03-stage-1",
+          "geographyPreset": "G14",
+          "generatorVariant": "t04-w03-physical-1",
+          "physicalPredicate": "T04-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t04:t04-toy-canals"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t04-w03-stage-2",
+          "geographyPreset": "G14",
+          "generatorVariant": "t04-w03-physical-2",
+          "physicalPredicate": "T04-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t04:t04-toy-canals"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t04-w03-stage-3",
+          "geographyPreset": "G14",
+          "generatorVariant": "t04-w03-physical-3",
+          "physicalPredicate": "T04-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t04:t04-toy-canals"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "fairyTaleContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "t04-toy-canals-v1"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w03-canal-tree",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        },
+        {
+          "bindingId": "w03-canal-west",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        },
+        {
+          "bindingId": "w03-canal-east",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        },
+        {
+          "bindingId": "w03-canal-south",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "fairyTaleContent": {
+        "schemaVersion": "t04-fairy-tale-content-v1",
+        "world": "W03",
+        "chapters": [
+          "小さな支流の市場",
+          "働く岸辺",
+          "王の大運河"
+        ],
+        "destinationLandmarkId": "toy-crown",
+        "landmarkAsset": "core:obstacle-giant-toy-block",
+        "source": {
+          "pipelineId": "PL18",
+          "bindingId": "w03-canal-tree",
+          "resourceRef": "mega-mega-expansion-t04:pl18-toy-canals",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "projectionRevision": "pl18-toy-canal-kingdom-v1",
+          "companionBindingIds": [
+            "w03-canal-west",
+            "w03-canal-east",
+            "w03-canal-south"
+          ],
+          "companionResourceRefs": [
+            "mega-mega-expansion-t04:pl18-toy-canals-west",
+            "mega-mega-expansion-t04:pl18-toy-canals-east",
+            "mega-mega-expansion-t04:pl18-toy-canals-south"
+          ]
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-04-04",
+      "slug": "paper-w04",
+      "gate": "G04B",
+      "name": {
+        "ja": "折り紙の花島",
+        "en": "Origami Blossom Islands"
+      },
+      "geography": {
+        "preset": "G04",
+        "size": 128
+      },
+      "pipeline": {
+        "primary": "PL17",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "folded-blossom",
+            "biome": "t04-folded-blossom",
+            "share": 0.5,
+            "weight": 0.5
+          },
+          {
+            "id": "sugar-meadow",
+            "biome": "t04-sugar-meadow",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "painted-bank",
+            "biome": "t04-painted-bank",
+            "share": 0.2,
+            "weight": 0.2
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "paper-bloom",
+          "dx": 0,
+          "dy": 0,
+          "role": "flower-island",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "paper-bloom",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t04-w04-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t04-w04-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t04-w04-unfolding",
+        "floors": [
+          {
+            "milestone": "closed-paper",
+            "requiredLandmarkIds": [
+              "paper-bloom"
+            ]
+          },
+          {
+            "milestone": "opening-petals",
+            "requiredLandmarkIds": [
+              "paper-bloom"
+            ]
+          },
+          {
+            "milestone": "blooming-archipelago",
+            "requiredLandmarkIds": [
+              "paper-bloom"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t04-paper-islands",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "G04 cardinal islands hold white paper margins and blossom interiors. Original relaxed PL17 sites and mesh produce fold bands and necessary water crossings, with no visiting order.",
+        "nearestExistingMatch": "worldgen-biomes:forest-archipelago"
+      },
+      "card": {
+        "summary": "Cross the folded bands to discover white shores and paper blossoms.",
+        "summaryJa": "白い縁の島々。折り目を渡るたび、違う向きに花がほどける。",
+        "hooks": [
+          {
+            "ja": "水面を渡る紙の帯",
+            "en": "Paper ribbons over water"
+          },
+          {
+            "ja": "島の白い縁と花の内側",
+            "en": "White margins and blossom interiors"
+          },
+          {
+            "ja": "折り目からほどける花",
+            "en": "Blossoms unfold along creases"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "paper-bloom"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t04-w04-stage-1",
+          "geographyPreset": "G04",
+          "generatorVariant": "t04-w04-physical-1",
+          "physicalPredicate": "T04-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t04:t04-paper-islands"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t04-w04-stage-2",
+          "geographyPreset": "G04",
+          "generatorVariant": "t04-w04-physical-2",
+          "physicalPredicate": "T04-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t04:t04-paper-islands"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t04-w04-stage-3",
+          "geographyPreset": "G04",
+          "generatorVariant": "t04-w04-physical-3",
+          "physicalPredicate": "T04-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t04:t04-paper-islands"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "fairyTaleContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "t04-paper-islands-v1"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w04-paper-mesh",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "fairyTaleContent": {
+        "schemaVersion": "t04-fairy-tale-content-v1",
+        "world": "W04",
+        "chapters": [
+          "閉じた紙片",
+          "ひらく花弁",
+          "花島の群れ"
+        ],
+        "destinationLandmarkId": "paper-bloom",
+        "landmarkAsset": "core:obstacle-giant-lily",
+        "source": {
+          "pipelineId": "PL17",
+          "bindingId": "w04-paper-mesh",
+          "resourceRef": "mega-mega-expansion-t04:pl17-paper-mesh",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "projectionRevision": "pl17-paper-archipelago-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-04-05",
+      "slug": "orchard-w05",
+      "gate": "G04B",
+      "name": {
+        "ja": "眠れる果樹園の城",
+        "en": "Castle of the Sleeping Orchard"
+      },
+      "geography": {
+        "preset": "G10",
+        "size": 128
+      },
+      "pipeline": {
+        "primary": "PL11",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "painted-bank",
+            "biome": "t04-painted-bank",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "ginger-wood",
+            "biome": "t04-ginger-wood",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "folded-blossom",
+            "biome": "t04-folded-blossom",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "sleeping-throne",
+          "dx": 0,
+          "dy": 0,
+          "role": "castle-heart",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "sleeping-throne",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t04-w05-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t04-w05-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t04-w05-sleeping-growth",
+        "floors": [
+          {
+            "milestone": "quiet-orchard",
+            "requiredLandmarkIds": [
+              "sleeping-throne"
+            ]
+          },
+          {
+            "milestone": "flowering-wards",
+            "requiredLandmarkIds": [
+              "sleeping-throne"
+            ]
+          },
+          {
+            "milestone": "sleeping-canopies",
+            "requiredLandmarkIds": [
+              "sleeping-throne"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t04-orchard-castle",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "G10 terminal lake remains outside a genuine weighted-BSP castle on a dry basin shoulder. Unequal long chambers and looping passages meet closed masonry ramparts and conditional fruit-tree rows, with no visiting order.",
+        "nearestExistingMatch": "worldgen-biomes:forest-glades"
+      },
+      "card": {
+        "summary": "An orchard sleeps beyond the gates of an unequal-winged castle.",
+        "summaryJa": "低い湖盆に眠る果樹。城の長い翼と、門の外の畝道。",
+        "hooks": [
+          {
+            "ja": "果樹畝から見える城壁",
+            "en": "Castle walls beyond orchard rows"
+          },
+          {
+            "ja": "長さの違う静かな翼",
+            "en": "Unequal quiet wings"
+          },
+          {
+            "ja": "門の外に残る小さな湖",
+            "en": "A terminal lake beyond the gates"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "sleeping-throne"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t04-w05-stage-1",
+          "geographyPreset": "G10",
+          "generatorVariant": "t04-w05-physical-1",
+          "physicalPredicate": "T04-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t04:t04-orchard-castle"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t04-w05-stage-2",
+          "geographyPreset": "G10",
+          "generatorVariant": "t04-w05-physical-2",
+          "physicalPredicate": "T04-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t04:t04-orchard-castle"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t04-w05-stage-3",
+          "geographyPreset": "G10",
+          "generatorVariant": "t04-w05-physical-3",
+          "physicalPredicate": "T04-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t04:t04-orchard-castle"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "fairyTaleContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "t04-orchard-castle-v1"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w05-castle-wings",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "fairyTaleContent": {
+        "schemaVersion": "t04-fairy-tale-content-v1",
+        "world": "W05",
+        "chapters": [
+          "静かな果樹畝",
+          "花に包まれた翼",
+          "眠る樹冠の城"
+        ],
+        "destinationLandmarkId": "sleeping-throne",
+        "landmarkAsset": "core:obstacle-throne",
+        "source": {
+          "pipelineId": "PL11",
+          "bindingId": "w05-castle-wings",
+          "resourceRef": "mega-mega-expansion-t04:pl11-orchard-castle",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "projectionRevision": "pl11-orchard-castle-v1",
+          "executionBounds": {
+            "x": -24,
+            "y": -7,
+            "width": 48,
+            "height": 14
+          }
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-04-06",
+      "slug": "clockwork-w06",
+      "gate": "G04B",
+      "name": {
+        "ja": "時計仕掛けの木立",
+        "en": "Clockwork Grove"
+      },
+      "geography": {
+        "preset": "G31",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL25",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "watershed-mosaic",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "ginger-wood",
+            "biome": "t04-ginger-wood",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "sugar-meadow",
+            "biome": "t04-sugar-meadow",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "painted-bank",
+            "biome": "t04-painted-bank",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "clockwork-heart",
+          "dx": 0,
+          "dy": 0,
+          "role": "collection-hub",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "clockwork-heart",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t04-w06-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t04-w06-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t04-w06-clockwork-growth",
+        "floors": [
+          {
+            "milestone": "quiet-intakes",
+            "requiredLandmarkIds": [
+              "clockwork-heart"
+            ]
+          },
+          {
+            "milestone": "turning-branches",
+            "requiredLandmarkIds": [
+              "clockwork-heart"
+            ]
+          },
+          {
+            "milestone": "waking-grove",
+            "requiredLandmarkIds": [
+              "clockwork-heart"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t04-clockwork-grove",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Original formal build-time PL25 subdivided trunk and half-edge stubs project to physical copper pipes among conditional conifer groves. Independent forest/service floors meet the preserved G31 river-side K2 transport trunk and lake-side collection hub.",
+        "nearestExistingMatch": "worldgen-biomes:forest-glades"
+      },
+      "card": {
+        "summary": "Copper branches collect at a quiet engine among trees and river-side walks.",
+        "summaryJa": "銅の枝管が木立を巡り、川沿いの道の先で静かな機関に集まる。",
+        "hooks": [
+          {
+            "ja": "歩けない銅の配管",
+            "en": "Copper pipes with real bodies"
+          },
+          {
+            "ja": "枝管の脇に残る林床",
+            "en": "Forest paths beside pipe stubs"
+          },
+          {
+            "ja": "川辺の集約機関",
+            "en": "A river-side collecting engine"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "clockwork-heart"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t04-w06-stage-1",
+          "geographyPreset": "G31",
+          "generatorVariant": "t04-w06-physical-1",
+          "physicalPredicate": "T04-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t04:t04-clockwork-grove"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t04-w06-stage-2",
+          "geographyPreset": "G31",
+          "generatorVariant": "t04-w06-physical-2",
+          "physicalPredicate": "T04-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t04:t04-clockwork-grove"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t04-w06-stage-3",
+          "geographyPreset": "G31",
+          "generatorVariant": "t04-w06-physical-3",
+          "physicalPredicate": "T04-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t04:t04-clockwork-grove"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "fairyTaleContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "t04-clockwork-grove-v1"
+      },
+      "fairyTaleContent": {
+        "schemaVersion": "t04-fairy-tale-content-v1",
+        "world": "W06",
+        "chapters": [
+          "静かな取水林",
+          "回り始めた枝管",
+          "目覚める機械木立"
+        ],
+        "destinationLandmarkId": "clockwork-heart",
+        "landmarkAsset": "core:obstacle-clockwork-engine",
+        "source": {
+          "pipelineId": "PL25",
+          "file": "authoring/mme/content/sources/t04-clockwork-pl25.v1.json",
+          "fileSha256": "1a394e63de3235452aeb3171d338d7b198fdbb1c12d4907e92b1b51fa46dd0bd",
+          "projectionRevision": "pl25-clockwork-grove-v1",
+          "templates": [
+            {
+              "id": "pl25-240725",
+              "seed": 240725,
+              "z": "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",
+              "r": {
+                "raw": "3107ff36389e1b6cf70055c2a90acd8dd8686bd02d1f3560610e4cb8bfb6fab3",
+                "w": [
+                  674,
+                  4655,
+                  1406,
+                  35,
+                  6,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "pl25-4511",
+              "seed": 4511,
+              "z": "IVh4GqquEXpzUT7A6/KCZs++LkAHOJk8DuJCOcD+WZN2qQU1wA/sBJz8+y85wAJ3F9//TxbAFKYNqcNXCznAiBzizI/GDkAC6L4IiIXJOMDukv+SRTQ+wB3+5fJWnYg2wAIJGYn0/jlAGQnhC7bAjTPAbGDq0/QZLEAO9uTm3dV2L8AiiTXOFE4hwAmjVpgy5EgvwPIqN6VtdzPAHFMWIBQsDCbAuuppEkFoNkAT//uoKYpaJcCoQHQLmAoGQAEv4gs0KH0fwFLHUHokAT/ABjKUETj3VhrArXgAWz7tNcAMAAC0FBISEsAAACrV8YcowBcYirT0820NwFK4HuqlcCpAHngHWc3zlfQ/cCrGUyC8OkADHSV94FbJB0AywzZqnwU9wArvqBWZOW4QQBQIFD86aDLAEn7AiC/vdxFAkLOoE3ID4T8YDKbYTeNkJEDXD0tDNrsrQAv6QpJ+Od8nQFqgU+dlNirAHyeuHwVnGChAkpPofPDdO0AFKJ9ILNyKLED43CpQTC06wBC45EfzPYIzQJz01XT6CwfAFnUHFLynrTNAELTz3sL/IEAgPpSBM5bJNUDylSNTvJY/QAjMlE7vg5I2QFuDgt1etzTAGwA4RGtvzDlAt3xppaKcMEANiFaX6tMQOkCE/nVqx0glwASOkPrtK6A+QN7xKSeJ1DrAFYqewP1t3D5AApc7Ey4GG0AhBoipMD1yP0Bk1kkTm/0/QBEb5o36lKc/QPQiXCzscwTAAQABAwACBQADBwAECgAFCQAGAgECBgEEDQEHEAEIBAIDDAIHCAMGDgMHFQMKDwQIGAQLCwUGEwUJIwUPPwUZEgYJFAYKIAYOEQcIFgcKHAcNFwgLGggMHQgNIQkOIgkPGwoNHwoOKwoSGQsMJgsQSgsdHgwNJQwQKAwRJw0RKg0SMQ0UJA4PLA4SLg4TLQ8TNA8VPg8ZKRARNhAWSRAdMBEUNREWLxITMhIUORIXOxIYMxMVOhMYQxMbNxQWOBQXQRQaRxQcPRUZQhUbQBYaSxYdPBcYRhccTxceVRcgRBgbThgeRRkbUhkfSBocTBodUBseURsfTRwdVBwgVx0gUx4fVh4gWB8gAQUJDRMRAwsZHwcXCA8bKQwSHS8VJUV9EBggIyc/JiErNyItMzkkLDRBQzU9VTFLk0IyO0lPPERNU2FHV1tOWWd7UWuRUl9pXWNxdWheYGxlc4Vtb4GNeYN/lXR6gHeLnamHm4mjj5eIjJCfoZmnmKSgqK2lq6yvAAAAAAAAAAAAD4D8AAAAAAH4AJ//AAAAAcAAgB/wAAABYADAE//AAAEwAEAQHB4BARgAQBgH8AMBCAhCCAGADwEAGE4IAOAZAQAQeAgAODEBADDwCEAO4QHgb94IwAOBAb54QwuEAQEBw+BgDgQBCQFg8CAMBAGJASCcIB8EQIkBMIYgcczAmQEYgCDAa4CRAQCAM4A+ANABAIAe+A+AUAAAgB+ADPBwAACAGAAGACAAAI4MAAIAcAAA+AYAAwBYAAPAAgABgMgIPkADAAABjAngYAGAgAMGCQAggAGAAgMJADCAAQAGAQkAEYADAA/hCQgRAAIADgAZGBkABhgLABkwCwAF8AmBGSAKAA8ACMEZYA48DwAIQRHeB+AFwAgBEfAGAAZwAAEZgAMAAhgAARiAAQADAAABGMABgIEAAAEYQEDBgQAPwxBgwAEBgDwDOCGAAwCA5Ac4MQAGAMGGBTgTAAQARwINMB4AD4B8AwkwP/gY8D4BmT/mABwAI+DRMAOANAAgAHEQAMAmACAAYRgAYGIAMAAhDAAwwwAQADEEEBmBAhAAEAYQDwAGEAAYADAOAAQAEAgAIHuADAAwDAAjwOAYAGCFAH4APDABwIEAf/wHoAMAgQAH/AD/5gGBAAAH/A/+AQEAAAAHgDuBAQAAAAAAAPEBAAAAAAAAHwE=",
+              "r": {
+                "raw": "02b1dcaec138310177843cbb31b337f7c0678d835fd899c8c2dbb026c3db9686",
+                "w": [
+                  675,
+                  4634,
+                  1264,
+                  33,
+                  6,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "pl25-1",
+              "seed": 1,
+              "z": "IVV1EemO+lbHwD/AYAstKeMo1T8YNlA5V/OpP8D4Zd013cQrQB6AW9zqHmg8wNJ9Q37rPztACnkCszaZ8TjAW7rlOJc/LcAOQ2z3DAXgN8CsqW/rQloTwBUkA2jFr8E3wKLWAxvIuBxAG+AK8I8CgTbA1lOrlYjWMUAFBMPPVZzrNcAA97SdTh84wCCo09s62BczwAK58pvBeTtAFr40j6/qfyzAxvhLLqVdJEAPQoqupDl8LMDuHTE+aoMQwAEJm8AjUgspwDj6e01HxD/ACUPbuaNzLyjA0a1O2IacLcAdhDMcfYjoGsBMcn2CU883QBJ/o6lc4L0TwIBR+Pgvfes/BKVhziGgWhPAdDtj744mOcAa0BaJcvnoxL9xl/1AzJkwQAwAnGy9h5O2P1dN/y9B1SHAIRTfA2vsQgtAZPh7TWkzPEAISht7Gk0aHkCgTl+Rh700wBCM2IvVuPUjQPyVFki+XvG/F+g6liQDhyRANuYlV7yMKEAC0J5pXVx+KUCKVA3rf38/wAYAAK1XT2YwQAAATGRbfDbADRNI3teXlzBAJOLTNakhHsAUdXbVrtYoMkC2K8sUo0wPQBwCF3Y83LkyQJSrXXiFqTdAA9W7vIE0hjdA8n8YwjcZPsAZ2EP2G1ocOEDAYHx69hgvQAeovuVHYP85QOVUgSwY3DTAEzolAd83HDxAKGtP5txECkALcLxp1LdzPkBYX4A0+/gpwB9Q17yGQyM/QHp/pFU4ZjtABAABAQADAwAEBgAFDQAHCAECBQEFCgEGCQIGDwIIAgMEDAMHEwMKFwMMBwQFEgQKCwUGEQUJFAUKDgYIEAYJHAYNGQcLGAcMGwgNKwgSFQkKHQkNHwkOIwkQFgoMHgoOJgoRGgsMIQsPNQsWIAwPJQwRIg0QKg0SJA4QJw4RLw4UMQ4VKA8RLQ8TNA8WKRASMBAVLBETLhEUOhEYMxIVQRIaUhIgNhMWOBMXORMYMhQVOxQYPhQZPRUZQBUaRRUcNxYXQxYbPBcYQhcbSBcdPxgZRxgdSxgeThgfRBkcShkeRhocURogSRsdUBsfTBweUxwgTR0fTx4fVB4gVR8gBwEFCxkPCRMRHQYMChQDFyUtBA0jFSEnHhgbHzcxLxw1VSQiMik5PUUrO0ssM0FpP0k8QkNTR01dYU9ZZ0ROVFFfV1tzWmWBo1xga29xY3V7eX+JcG2Fdnx6bneDj32NlZuHk4uhkIyUkZ+XpZKimZidp5qpAAAf/4AAAAAAADwAAAfgAAAAdgAABgCAAADTAAACAIAAAZGAGAMAwAADGMDwAQDAAA4Id4AhCGAAGAgcACEYYAAwCBeAYbBgADgIGPBA4HAALAAIH9//sABmAAwB8IDgAEMAhADAgDAAQQGEAECAEABAAwYAYIAYAMACAgAggAgAgAYAADCADAH8DAAIEIAEAYAPABgYBAYBwAnAEAAMAgXgCGAwAAgCBKAYAGAAGAIMsBAAQAAxggiYEAD4AD8CGIAQAO+AcAIYgBDBuADgAhiAM4EMAfACMPAuAwYDWAYxn/gCAwZIBmeAHAYBzEwHbIAHBAB4RgX4gAHMADAABeCAAHjwPAAN4IAAH4AnAAmwBAAcACGACZgMIB8AIOA5jBggCYAgP+mGMCAIwCBwGYPgIghwINAdgOAmDBABmBUBuCwEAAMINAOPuAQABgwkBsD4AAAMBCQMQD4AABgAZBhAE4AAeABGcEAYwAH/gELgAggABxDAQrgGDAAcGADCzhwEAHAMAIBDsAYAwAQBwEDwAAGABgFgQFwAA8AAAyBgZ4AGQQAGMCAgwAxhAAQYADAAGCMADAABEAAwAgAIAAMYAHAGABwAAggAHAQAB4AGDHAHjDAA+A//8ADr4AAPAAAfgD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "r": {
+                "raw": "7715a4e57379d92fa94a484632eb8c0316710949dad78a9260e16553360b3c92",
+                "w": [
+                  666,
+                  4619,
+                  1258,
+                  33,
+                  6,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "pl25-77",
+              "seed": 77,
+              "z": "I1d5DGDrCBSN0D/AMP6sJ9AwKMAZWXQnrs+YPcAxyN64DNcoQATQR2Jb2CQ9wGnwB+QXKzvADubFLyJ/fzrApi8twhuuEcAcJUty3fv/OcA+9s8Jz0U1QBScGFDoVMQ4wBOeuq3KTBJACAAARQgi1jbAAADS+XBfL8Ag/uecC7DxNMB3NNCFWds9QAHnXhaCcwI0wBY2ESm/RD/AGlLmCOrEhzLAlHc6fJX2LUARL62XFqc8MMCgKLVLMcj6vw2giwaWPosuwBbvzDXRZCXAB0cjiGO18CnAGXF6yWJDNsAV3ie36eqTKcC3mBs782QcQAIMdF2WWPQZwOCPgbEPPD/AHmTuZvdBKBnANW97Fs4eN0APoR2p471tGMB4/SDO8nILwAr0J6FD8YIWwAhruniF8irAGOWAnj6HqRLAdaAeLdxDJkAGSblZqtxkAMCTyIUA7742wCEwLRGUsuz1P/EMES/XRz9AFuDmS++KyRRAqFqwjxN1JEAdazR1LEEWGUDDJf6ApoA2QAMy+vQF7U4hQG3WBto11T7AEFZpBDIfYCVA0t6aP6RwCsAj6l7M3bHuJUBfy6HTjsI/QAmHzBrdC8InQN1GbdDYyCzAE0K+uk0ZGTJA8DtaADz0C0Abx0VwkKBDNkDmC6vIJTAxQAXFy5KwSPQ2QD8ve8cZcDfAIveruo21WThALTtpT+xIP0AL5CgjfiKdOUBUASdHLG4owB8Pl8U6ns49QGtOetPr3DdAFx49M/SB1z5AeTp5pq0OJUAS7sZb6aQLP0BALD6ZMNDnvwEAAQYAAgMAAwgABgIBAwwBBAUBBQ4BCQcCBgsCCAQDBQkDBhMDChUDCxAEBw0ECQ8FCRIFChsFDQoGCBYGCxgGDBEHCSAHDy8HFBkIDB4IDhwJDR8JDykJEhQKCxoKDSIKEBcLDCELECULER0MDiQMESwMEyMNECgNEisOEzcOFyoPEi4PFDMPFiYQEScQEjEQFTkQGC0REzgRGD4RGjASFTISFjYTFz0TGjQUFjwUGTUVFjoVGEIVG0QVHDsWGUMWHEAXGkgXHT8YGkEYG0wYH0YZHEoZHkcaHUsaH0UbHE0bH1IbIVUbIkkcHlAcIFEcIU4dH1cdIk8eIFQfIlMgIVYhIgELBQ8DFwkbBg0VGBAKBxElKR8ZCB0jNRYgEysvIT9dMTssNz1RMiczQyg4LUFJNDlHV0VPSlBYVW1TW2VLTWFxTFlve1RfY1ZaXGt5YGd3bGhpc4OHeHWFf499gZeLk36NlYKUiZmjqZGfoZutnJ2qp6Cinqilq6wAAAAAAAAAAAAf8D/AYAAAAHYAMAH4AAABwwAQA04AAAcBgBgOQ4AAHACCCBhggAAYAMYMMCAAAAgARATgIAAADABsB4AgAAAEECv/ACABAAYQPgPAAAEAAjAMBnAAAYAgIAYEHAABgCAiAwwEAECAIC4BCAAAwMBgeAAIAAGAwEBgIBgAAwDgQfAgEAAGAGBPHCAx8A+AYPgGYH8ACPBw4APP/AAIADDAAPgnABgAIOEAcCHAEAAwoQBYIHAQABCxEMwgEBAgEJkwhCAAEOAYz+CAIAARgAhHgIAgABMADEfAgCAAHgIEQnCcP+AYBgZCAPA4AAwEAkIAgCwABgwDQgCAJgADCB8CEMAzAAGY8QIwQRGAAP+BA2BDEICAOAEJwGYQAIA8AQngJAABgDYBC7w8AAEAE4EagBgAAxgQgRbAPgACcBABHEAjgAfAGAEYYGDgHwAIATgAwD/1wAABOAGAHARwAAMvARgWBhwADjGD8BMCBgAYEAcAEYIAAHAYA4AQwgABwAgA4BBAAAMCDCA4EAAAA4IEYAgQAAACwgfAABAABgJiAwAAMAAcAzIDCAAgAPABGgEIAD+DgAEOAYgAGAMAQQIAiAAMB4DABgDIIAYEgIAEAHjgAgzBgAwAM4ADGAMAGAA+AAGQBgAwAB/AALAEAGAAAH4A+AwDwA==",
+              "r": {
+                "raw": "419e88bafb23f03d0efb52c0bf6434fe766e2134fad16b86eb1fe7107c132a15",
+                "w": [
+                  686,
+                  4635,
+                  1398,
+                  35,
+                  6,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "pl25-9001",
+              "seed": 9001,
+              "z": "JF6BCsLp/3d/Jz/AQmtu093RNMADlqcRZONePsD4TlD8+8w+wA4EE0RrUMU8wBdUgcGcfSfAH1QCCFV/OjvA7wivJgQcN0AVB/m5idrhOsBgLawEoDzfPwb80HBtUcY2wORoD4vjnjjAGitua1hSXTTA+LIYv3IvKEAPriii+H7GMcBxI58cFu4mwCB6z5mV8RswwFlp5U9xczdABCse+zSgLS3ANqDDuN1LPcAcAAAI9DvBJsAAACAc6posQBH6dM16ClAlwFVLZy5FzRXAF4m/3CpLSyTAcp1sD485EEAIZq8B7uz6HcBjE/xmmuQ2wCI2covjwXQZwJ6Lq+8TIjhAAUR7I9rC7BXAz1lqZKPCP8AMVUbfQ9B1DsBoI/IDVA0rwBbgEGcGSeXWP9yq7O2muwBAGxDgDB3H1Pc/sceTDKFwKUAjwMj1jTvK/j+eziTUEus8QBC3cdsEQToDQPw8/8j1ARzABf2XhnvTDQRAee6th/zYOsALklwTFmQ2HkBKxp8GnQYwwCHRPDScDWkkQInFNwvZ4zdAEplWeQlevCZAQpOyagdjFcAYosyiDKSJLUCQR/dN4sobQAJuu+JAQxYvQOghlpDHKD/ACdiYY++QFjBAMopIoVQ7NcAkyxG64V6DMEDyHQzYdrU/QB2Bl5XQCnoyQG3MwIkNKDJAFM4s96DM6jRAAGlRlVagV78NeXKh64yOOUBesFpo7HEowAfJZ9/4ZQ06QIrWQtZSBTfAHvZyFCy31zpAeZZKnfMhNkAZFjeq6ITiPUDiSwtofnclQBNOR0xLrRY/QAAM1szDjNS/BgABAQACAwADCAAFBwEFEgEJIQEPAgIDBQIECQIFDQIHBAMECwMGEAMILwMTCgQGDAQHFgQLGAQMDgUHEQUJHAUNDwYIFAYKGQYMFQcLGwcNJAcQEwgKHwgOLggTHQkNIAkPGgoMHgoOKQoSFwsMIwsQJwsRMQsUJgwRKAwSIg0PJQ0QNA0VKg4SLQ4TMw8VQg8aMBAUNRAVNxAWKxESMhEUPBEYPxEZLBITOhIXPhIZShIdORMXSBMcNhQWOxQYOBUWQRUaRBUbPRYYQxYbRxccSRcdQBgZRhgbThgeUBgfSxkdTRkeWBkiRRobUxogTxsfUhsgTBwdVhwhVR0hVx0iUR4fWR4iXB4jVB8gWx8jXiAjWiEiXSIjCwEFDw0jQQIDCREZCgcVH10QExcrLw4bITcgHScxIik1RyU9Wyg5PyomMztRPjQtRU1hLktPQENJZ0ZEU1lKZYNfaW1aZmBVY3d9VmRXc3uTcY9rdW+Bh2xydnmFjZF/i5ufho6SlZmviaWKnaOcl6uaqa2hsbekqqe1qLi7s7m6AAAAf4AAAAA//gfc/ADAABvgHBcAAOAADABwMYDAuAAGAfAg54CMAAMHHCA8AIQAQdwEIB4AgABAfAAmG4CAAEHHwHwIwIAAR2AAcAgAgOBcIABADACfoHAwAEAEAPAwQBAAYQAD4DBAGAAhAA44MGIIACMAGAwwYgAQMgBwBDhmADAWAMAAKGQAYBzhgAAoPABAD4GAACg4AMAcA8IALD/BvBYGQgAkMAPgMgxGACAwAYAjiAQAMDgA4GDYBCAQOAAwwHAM4BA4ABmAPAuAGDgAD3gn3gEIOCAHwCB8AQA4YAeAYBcDABzABuBAGcIAHYwCMEIIcgAf+AIATggeAB+AAgBYDAf/H/ACAPAEDgEKHAIA4AAbAQsAAnC4ADEDCQADwI8AYYIJgAPAwYBAwgiAAmBAAMACAAAGOEABwAIAAEQIQAF8AgAAxABAAYYCAAOEAEGAgAIABgQARwCAAgQOBABcAMAABAv0AHgAQAAEDB/wf4AAgAQEDABY4AOABAQOAEwABggEBhoAZgAcCASCEwIiADgIBYAxBiAAbggFACAEIAHDmAcAYAwgAwDwBgBAGAAGADAH//AQABwAAAD4P/AAMAAAAA/HmADwQAAAAHDOA5hAAAAAAAMGCEIAAAAAAdwORgAAAAAAfgNMAAAAAAADwdgAAAAAAAAA8AA=",
+              "r": {
+                "raw": "bcd7f130dc74b4960dd684ba14e919f1a164c4eeedfbb178f7e7b6523f836992",
+                "w": [
+                  744,
+                  4673,
+                  1483,
+                  36,
+                  6,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "pl25-31337",
+              "seed": 31337,
+              "z": "IFRzA1hOTf7zrz/Av02EgPCxPcAJWsoLJqXwPsBueUhKXEcywBC+OAcSEXc8wGCt7Tly6OY/FWp7dtLdQjzAts4KVleCI0AaWg8l/kB+O8CA/FtmjUk2QCBglaSKyLk2wEkq0P9/Oj9ADFR0hiQW0zXACil14+DnJcAHFDDy4GDjNMBByi8SJ2U0wBsAQtgACAcywP9PCjG0YTdAEqhL65ZP/THAURMyKL5sBUAX/9d0lGZzMcA+REwThtgnQAGGfedQ1YswwISyHg6fkj/ADpOujvQo9SXAzKRX0sA8D8AePglQ251aIsCOgsCmvaA5QAiOaB8HL5QgwGNMD7ZemDPAGfB1WWHyEwLAwHVDHegpMUATDYM39qawAMBmwloshSwRQAvAcUgcGsnuP/9lgCzuJCnABLB0h5Xllv0/fuC2CIQEPMAcsBoDOrq7IkAw6PZuTbY3QBT6L4ZTzEIjQL6NziNV/iBACjwOIlgGhyZAswrFSpCpLcAPQDjtvjcGK0CQJrwQT34KwALXZxAiI7cwQAaHh+lfDj/ABgAAhGRwfjFAAAAn3/5ZNcAWIANWA/TaMkA2h7ejKJMnQB/ALJTeufwzQByl83QYRDtAETRG3FnamTZALAO/CgI+AEANWloMG94pOECdHTZcw6ggwBgJzhmreoQ8QP/4PrwUPChAHUYnvApEbT1AUAxWREFBOEAF8jJqzDdePkD4ZXppkfE4wAgAAQoABxcACwEBAgMBAwUBBAcBBgkBBwICAwYCBhACCQQDBA8DCRMDCgwEBQ4ECBIECg0FCBsFDUIFGgsGBxEGCRkGDB4GDhYHCx8HDhUIChoIDRQJChgJDCUJEBwKDSIKDyQKECALDisLEjkLFx0MDiYMECgMESENDy4NE0ANGicOESoOEiMPEC0PEzAPFCkQES8QFDUQFiwREjMRFTQRFjISFTgSFzsSGDETFD4TGT8TGjYUFj0UGUQUGzcVFjoVGEcVHEMWG0YWHDwXGFEXH0gYHFAYH0EZGkUZG0sZHU4ZHk0aHkkbHEobHUwcHVIcH08dHlMdH1QeHw8TLRABBQkNEQMLHwQHHSUXGyMSIBwZNYMVITE7Fis9GiwpMycvSSooN0NHP1VxPjA0OUtPQVt/TVNMQk5URVlfUV1pV2VnY291XmZhe31reYdtc41uhYt6dH53oXiPn4aBiZWbmYqRk5KWoJejmp2lnqcAAf+AAAAAAAeBv/+AAHAA/APBwADAXADgAmAAD4BHALACIAA4AEGA3AYwAH4AQABGBBgB08BAAEIEAAMYYEAGQAwABgwAQDxACAAMBgBB4EAIADgCAF8AQBgAYAMAcABAf//AQADgAE/QAGBAAaAAeBAAMEADMAB4EAAYQAYYEE4QAAxADAgQQhBAB0B8DDBAEcABz9cAIGA3AAB4EcAgYDwCADAYYGBgMAIAGAgAQCA8AgAOCABAIDYCAAMIAMAgE4IQAQgAgCAQhnAADACAIBAEwAAEEIQhGAeAAARxxCEIBgEAB8FEMwAPAQADAUQSABmBAAHBRBYAMMEAAHFEFABgYQIAHWYfAMAzDgAHJhn5gB44AAEmCA/+BuAIAYYIAgADgAgDhggCAADwGILGCEIAAB4ThkYIwgAAA/4EZguCAgAAeAQGDgIOAAAcDAYPAzgAAAeIBgnB4AIAAPgGCAHAAgAAP/4IAfACCAAYBggBnAI4ABwECAHGAmAAFgQIA0ADwEASBAAiYAMAQBMEAGIgB8BCEYQAwjAMcEYQBAGCABgYTBAEAwIAMABIAAQHAgBgAFgABAX/AEAAcAAEBgPAwAB4AAQCBnyPgA/AHAMEB//8AHHwAQwAAAAAHwAAGYAAAAAAAAAXAD8AAAAAAD3/4AAAAAAAfwAAAAAAAA==",
+              "r": {
+                "raw": "fd4dbce971cc38367759b0c02cb93f6503ce56fae543e723328047876f480f8e",
+                "w": [
+                  659,
+                  4611,
+                  1191,
+                  32,
+                  6,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "pl25-2026",
+              "seed": 2026,
+              "z": "Ilp7DtK6iWCnwD7A3zzz2RbDF8AFDtjJwoZ0PMDenunZAhQ3wCCEzSFTebo6wEtTBayHOj5AGcafuUW0oTrAYBCEzl2gKUATIBMTnKJtOsAwEouv6HkDQAta+jq56ag3wJDdiioakCjAHX2syom/AzPAGLx7qwtrOEAEIhZWIzQYMsAPdkJkOZo3wBgXNFIg82MxwKg7L+vhnilAEY9XHJoOoDDAIEE+C6WtwT8MsHXY8rH1LcBogkqLBHIjwBSYBJmy83gkwIIDHniQ8RpAHuFng0PQ8h7Akz57aNdKOUAa4gaGl+eDGcCevVgLzTsuQAa3+Fh31KoUwD4Pd1W6ADfAD146IFRtv+C/CDIFM/M0AcAiCIeF5MiC4z8mWJ9X0cs/QBWIwPQVaSbuP9UVQFphfSBACijLBDUgjPo/nzmd554NKsAHttJjq9q3E0BUXqK6fo41wBukW+/IX20VQGTvyZMQ6DRAAbaHD5/zYx9AZU9EDhurP8ASGf0qsO72IUCgHEjJ87fdPw0HKXOTrSMsQIy2cM7OHyHAA/N9Ob0CXixApyiqjTnZN8AXAABkuexeM0AAAHqfKBInQAmumMHLPNgzQBNgyDG2IjDAH3i/g/zd5TNA5M2QluyBO0AC8kcqukktOEA0qtMIt9I8wBAuIRyrN9g8QNDvXuPRJ+W/FoFC6THy5D1AYYUapwh0JkAIGQPUV/CRPkCDgqc2RucwwCGaL7g6yjY/QLQKlNczEz9AHHG3ckF45z9AGnmRYrOUNUAGAAEBAAIDAAMFAAQIAAUHAQUNAQczARUCAgMLAgYaAgwlAhAEAwQKAwYPAwgJBAUOBAgSBAkMBQcRBQkVBQoQBggZBgwcBg0UBwogBw4yBxUTCAkYCAsdCA0WCQoXCQsiCQ8fCg4hCg8qChIeCw0jCw8nCxEbDA0kDBAvDBQmDREuDRQpDhItDhM1DhUoDxErDxI3DxYwEBRFEBtVECAxERQ2ERZAERksEhM4EhY6Ehc0ExU5Exc9Exg/FBlEFBs8FRhIFRw7FhdBFhlLFh0+FxhDFxpKFx1CGBpHGBxGGRtMGR1PGR5XGSFJGhxNGh1RGh9UGyBWGyFQHB9OHR5SHR9THh9YHiFaHyFZICELAQUJDwoNGWUQAxUzSQcTHREbIw4XISkaFh4qHzE3Jz9jJS85Ky1DLD1BUzAuMjtFTTw1R102S1tRWWlITE9VbVpQX4mpYWt/V29zYFhuZ3F5fYd3j3WBlXp4dnuFk4KDjYaEjouXna2RmaGnq5+eoqibo5ylr7OwsbIAAAAAAOAAAAAAAAAA/gAAAAAAAABjgAAAAAAAACAAgAAAADAAMAPAAAAP4EIYDkAAAP8Bwgw4YAAf8AMCBOAgAf/ADgYHgDAP+ngeBP8AEAgCABv/gYIADAIACAYAggAEAwAMDgDGAAYBAAQLAGQAAhEABhkANAACEQAAEYAd/wMwAgAQgh8BISAGABDCHAEhYAwAMAIUASHACAA4AjYBIPAYAC8CYgEh3zPAMYLDAWNB/gAQA4EBRmB4ABgDAYNMME4ASAPAg3gQw4BMBnADYBiAgMQEHANhAIAAgAwEA2EAgACACAAHcQCAAYAYAAdxAYAB4BAAB3sBDwE/MAAHLgH4AQH/8Ac2YMABgGAABzfAcBCAMAAHMwAQMIAYAAYhABhghAgABiGADMCMDACGIMEFgNgGAYYgQQfwcAMBBjRhBwB4AYMGFAEdAM+AxgIUATGB4OBMAhQBYIMgAGn+FAHAxiAAPwIH/+BMIAAeAgYAOHgwABMDAgAAMBAAEYEDAAA8AAgY4QGAACcAOAghAIAAYQBgCAEAwgBAAMAIAQACEEADgAgAAAJwQAcAAAAEBsBABcAAAAQHgMMMeAAABAeAvggMAAAEDP/gGAAAIAQ4AGAQAADgBGAAMBAAA4AExwAYMAAPAAf8AAwgAAH5B/gAByDgAA8AD/AB7/+AAw==",
+              "r": {
+                "raw": "96e57e29cc86b0282ec06ccf97d26fbe4f191302070ec5c58ea36d78e8ba4184",
+                "w": [
+                  659,
+                  4647,
+                  1335,
+                  34,
+                  6,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "pl25-65537",
+              "seed": 65537,
+              "z": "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",
+              "r": {
+                "raw": "7071ca31a8321a9482104ba4c3a9102544bb38c35541a5d9da19f08d0a18746b",
+                "w": [
+                  732,
+                  4655,
+                  1406,
+                  35,
+                  6,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "notes": [
+    "World01 candidate, not independently accepted. Only the mother tree/clearing and safe progression are required; optional glades, flowers and sweet pieces have variable occurrence. No R1 hybrid implementation."
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "backgrounds": [
+          {
+            "colors": [
+              "#ffd8ec",
+              "#d8f0ff"
+            ],
+            "opacity": 1,
+            "type": "gradient"
+          }
+        ],
+        "colorGrading": [
+          {
+            "color": "#ffd0f0",
+            "strength": 0.22,
+            "type": "color-tint"
+          },
+          {
+            "blur": 1.5,
+            "strength": 0.18,
+            "type": "light-bloom"
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.7,
+          "palette": {
+            "accent": "#5ac8e8",
+            "base": "#f4a8c8",
+            "body": "#efb7d1",
+            "emissive": "#fff8fc",
+            "leaf": "#ed96be",
+            "line": "#a2547b",
+            "outline": "#7e4262",
+            "petal": "#fff3dc",
+            "secondary": "#ffe0ee",
+            "stem": "#9a603c",
+            "thorn": "#a85a80"
+          },
+          "theme": "core:scene-toy-candy"
+        },
+        "decorationSets": [
+          "t04-sugar-canopies",
+          "ds-t04-sweet-giants",
+          "t04-melt-flowers"
+        ],
+        "description": "Trunk-and-canopy silhouettes belong only to actual source-zero sugar-tree walls. Biscuit passages pass between them; white melted snow-glaze clearings interrupt the wooded maze.",
+        "id": "t04-sugar-wood",
+        "lighting": {
+          "ambientColor": "#fff4fa",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "菓子樹の溶ける森 / Melting Candy Wood",
+        "particleEmitters": [
+          "pe-t04-sugar-sparkle"
+        ],
+        "surfaceTreatmentSets": [
+          "st-t04-sugar-glaze",
+          "st-t04-icing-stripes",
+          "st-t04-sprinkles",
+          "st-t04-frosting",
+          "st-t04-frosting-rim"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t04",
+          "vs-t04-a",
+          "openness-semi",
+          "density-medium",
+          "register-built",
+          "mood-playful",
+          "scale-human",
+          "light-bright-day"
+        ]
+      },
+      {
+        "backgrounds": [
+          {
+            "type": "gradient",
+            "colors": [
+              "#c4e2eb",
+              "#e4eee5"
+            ],
+            "opacity": 1
+          }
+        ],
+        "colorGrading": [],
+        "coreStyle": {
+          "theme": "core:scene-crystal-geometric",
+          "decorationDensity": 0.1,
+          "palette": {
+            "base": "#b8e1e4",
+            "secondary": "#dff5ee",
+            "line": "#548e99",
+            "accent": "#f2b8d1",
+            "emissive": "#eaffff",
+            "outline": "#406978",
+            "body": "#afd9df",
+            "leaf": "#7ab892",
+            "petal": "#f4a5cb",
+            "stem": "#488b74"
+          }
+        },
+        "decorationSets": [],
+        "description": "Actual Boundary WFC glass partitions, polished connecting arcades and dry/flowering room interiors.",
+        "id": "t04-glass-gardens",
+        "lighting": {
+          "ambientColor": "#edfcff",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "ガラス庭園の回廊 / Glass Conservatories",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t04",
+          "vs-t04-a",
+          "openness-semi",
+          "density-medium",
+          "register-built",
+          "mood-playful",
+          "scale-human",
+          "light-bright-day"
+        ]
+      },
+      {
+        "backgrounds": [
+          {
+            "type": "gradient",
+            "colors": [
+              "#b3dae7",
+              "#f1e0c2"
+            ],
+            "opacity": 1
+          }
+        ],
+        "colorGrading": [],
+        "coreStyle": {
+          "theme": "core:scene-toy-candy",
+          "decorationDensity": 0.05,
+          "palette": {
+            "base": "#f1d8a9",
+            "secondary": "#d18e64",
+            "line": "#694e42",
+            "accent": "#ee615a",
+            "emissive": "#fff7d6",
+            "outline": "#473e48",
+            "body": "#e4b17e",
+            "leaf": "#83b59a",
+            "petal": "#ee7569",
+            "stem": "#88745c"
+          }
+        },
+        "decorationSets": [],
+        "description": "Blocking blue canals, wooden bridges, stone quays and toy town blocks remain distinct at FX OFF.",
+        "id": "t04-toy-canals",
+        "lighting": {
+          "ambientColor": "#fff6e4",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "玩具運河の小王国 / Toy Canal Kingdom",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t04",
+          "vs-t04-a",
+          "openness-semi",
+          "density-medium",
+          "register-built",
+          "mood-playful",
+          "scale-human",
+          "light-bright-day"
+        ]
+      },
+      {
+        "backgrounds": [
+          {
+            "type": "gradient",
+            "colors": [
+              "#99c6d5",
+              "#e3edf1"
+            ],
+            "opacity": 1
+          }
+        ],
+        "colorGrading": [],
+        "coreStyle": {
+          "theme": "core:scene-paper-ink",
+          "decorationDensity": 0.05,
+          "palette": {
+            "base": "#f0d9df",
+            "secondary": "#faf3e3",
+            "line": "#907783",
+            "accent": "#ee8fb3",
+            "emissive": "#fff7d6",
+            "outline": "#6d6f87",
+            "body": "#e9bbd0",
+            "leaf": "#a9c9b3",
+            "petal": "#ffd2e2",
+            "stem": "#8fa399"
+          }
+        },
+        "decorationSets": [],
+        "description": "G04 islands have white paper margins, pink blossom interiors and angular paper crossing bands. Blocking blue sea remains visible at FX OFF.",
+        "id": "t04-paper-islands",
+        "lighting": {
+          "ambientColor": "#fff6e4",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "折り紙の花島 / Origami Blossom Islands",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t04",
+          "vs-t04-a",
+          "openness-semi",
+          "density-medium",
+          "register-built",
+          "mood-playful",
+          "scale-human",
+          "light-bright-day"
+        ]
+      },
+      {
+        "backgrounds": [
+          {
+            "type": "gradient",
+            "colors": [
+              "#b8c1cf",
+              "#eadbc9"
+            ],
+            "opacity": 1
+          }
+        ],
+        "colorGrading": [],
+        "coreStyle": {
+          "theme": "core:scene-medieval-castle",
+          "decorationDensity": 0.05,
+          "palette": {
+            "base": "#d5ceb9",
+            "secondary": "#e5d8b7",
+            "line": "#77695d",
+            "accent": "#c67d76",
+            "emissive": "#ffe6b5",
+            "outline": "#4b5156",
+            "body": "#b5a68d",
+            "leaf": "#829568",
+            "stem": "#715342",
+            "petal": "#e7bcc4"
+          }
+        },
+        "decorationSets": [],
+        "description": "Real masonry enclosure, unequal weighted-BSP wings and two gates face conditional planted fruit-tree rows and the untouched terminal lake.",
+        "id": "t04-orchard-castle",
+        "lighting": {
+          "ambientColor": "#e7e1ed",
+          "ambientIntensity": 0.92
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "眠れる果樹園の城 / Sleeping Orchard Castle",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t04",
+          "vs-t04-a",
+          "openness-semi",
+          "density-medium",
+          "register-built",
+          "mood-playful",
+          "scale-human",
+          "light-bright-day"
+        ]
+      },
+      {
+        "backgrounds": [
+          {
+            "type": "gradient",
+            "colors": [
+              "#99ada5",
+              "#d9cfad"
+            ],
+            "opacity": 1
+          }
+        ],
+        "colorGrading": [],
+        "coreStyle": {
+          "theme": "core:scene-steampunk-clockwork",
+          "decorationDensity": 0.04,
+          "palette": {
+            "base": "#b39d72",
+            "secondary": "#d4b875",
+            "line": "#514a3b",
+            "accent": "#daaa64",
+            "emissive": "#f2dfa0",
+            "outline": "#384943",
+            "body": "#a1895c",
+            "leaf": "#6f9385",
+            "stem": "#765238",
+            "metal": "#c39a5f"
+          }
+        },
+        "decorationSets": [],
+        "description": "Copper utility pipes, independent wooden service walks and conditional conifer groves converge near the preserved G31 river-side trunk.",
+        "id": "t04-clockwork-grove",
+        "lighting": {
+          "ambientColor": "#e1e8d1",
+          "ambientIntensity": 0.92
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "時計仕掛けの木立 / Clockwork Grove",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t04",
+          "vs-t04-a",
+          "openness-semi",
+          "density-medium",
+          "register-built",
+          "mood-playful",
+          "scale-human",
+          "light-bright-day"
+        ]
+      }
+    ],
+    "decorationSets": [
+      {
+        "id": "t04-sugar-canopies",
+        "name": "Sugar trees growing from PL46 wall tissue",
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "wall-edge",
+          "density": 0.58
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-root"
+          ]
+        },
+        "criticalCellExclusion": {
+          "collision": false,
+          "objects": true,
+          "spawn": true,
+          "stairs": true,
+          "protectedRoute": true
+        },
+        "entries": [
+          {
+            "id": "sugar-tree",
+            "proceduralAsset": "core:decor-slender-tree",
+            "renderLayer": "upper-decoration",
+            "blocking": false,
+            "passable": true,
+            "allowedLayers": [
+              "wall"
+            ],
+            "randomAmbientEligible": false,
+            "selectionWeight": 1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t04",
+          "w01",
+          "source-zero-tree-canopies"
+        ]
+      },
+      {
+        "id": "t04-melt-flowers",
+        "name": "Flowers in actual white melt pockets",
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 0.25
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-snow"
+          ]
+        },
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "id": "rose",
+            "proceduralAsset": "core:decor-rose",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t04",
+          "w01",
+          "melt-pocket"
+        ]
+      }
+    ]
+  }
+}

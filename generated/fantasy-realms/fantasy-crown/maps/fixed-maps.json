@@ -1,0 +1,64 @@
+[
+  {
+    "id": "throne-forecourt",
+    "name": "玉座前広場",
+    "description": "閉ざされた王城、空の儀礼軸、作動中の星門を96×72の固定広場に描く。国家が滅びても道、広場、城壁の軸線は土地の秩序として残り続ける。",
+    "tags": [
+      "crown",
+      "fantasy",
+      "fixed-tableau"
+    ],
+    "semanticRoles": [
+      "scene.visual"
+    ],
+    "traits": [
+      "fantasy",
+      "urban",
+      "stone"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "crown",
+    "kind": "fixed-image",
+    "space": {
+      "mode": "fixed",
+      "width": 96,
+      "height": 72
+    },
+    "imageMap": {
+      "base": "assets/maps/crown-throne-forecourt-base.png",
+      "foreground": "assets/maps/crown-throne-forecourt-foreground.png",
+      "collision": "maps/crown-throne-forecourt-collision.bin",
+      "regionMap": "maps/crown-throne-forecourt-regions.png",
+      "pixelsPerTile": 24
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-throne-forecourt",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 151,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  }
+]

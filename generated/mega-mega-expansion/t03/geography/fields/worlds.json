@@ -1,0 +1,2359 @@
+[
+  {
+    "id": "myth-w01-elevation",
+    "name": "Rune Stones and Misty Fjords elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.1,
+        "inMax": 0.6,
+        "outMin": 0.25,
+        "outMax": 0.6
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w01-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w01-continentality",
+    "name": "Rune Stones and Misty Fjords continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "myth-w01-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w01-roughness",
+    "name": "Rune Stones and Misty Fjords roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w01-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w02-elevation",
+    "name": "The Giants’ Old Mountain Pass elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0.1,
+        "outMax": 0.9
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-ridged"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w02-continentality",
+    "name": "The Giants’ Old Mountain Pass continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "myth-w02-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w02-roughness",
+    "name": "The Giants’ Old Mountain Pass roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w02-x-drift-n",
+    "name": "The Giants’ Old Mountain Pass geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.05,
+        "octaves": 1,
+        "salt": "spine"
+      }
+    }
+  },
+  {
+    "id": "myth-w02-x-driver",
+    "name": "The Giants’ Old Mountain Pass geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "blend",
+      "params": {
+        "weight": 0.8
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-continentality"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-drift-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w02-x-crest-main-lo",
+    "name": "The Giants’ Old Mountain Pass geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.4,
+        "inMax": 0.44,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-driver"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w02-x-crest-main-hr",
+    "name": "The Giants’ Old Mountain Pass geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.44,
+        "inMax": 0.48,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-driver"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w02-x-crest-main-hi",
+    "name": "The Giants’ Old Mountain Pass geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-crest-main-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w02-x-crest-main",
+    "name": "The Giants’ Old Mountain Pass geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-crest-main-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-crest-main-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w02-x-crest-sub-lo",
+    "name": "The Giants’ Old Mountain Pass geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.5399999999999999,
+        "inMax": 0.58,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-driver"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w02-x-crest-sub-hr",
+    "name": "The Giants’ Old Mountain Pass geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.58,
+        "inMax": 0.62,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-driver"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w02-x-crest-sub-hi",
+    "name": "The Giants’ Old Mountain Pass geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-crest-sub-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w02-x-crest-sub",
+    "name": "The Giants’ Old Mountain Pass geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-crest-sub-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-crest-sub-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w02-x-crest",
+    "name": "The Giants’ Old Mountain Pass geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-crest-main"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-crest-sub"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w02-x-pass-n",
+    "name": "The Giants’ Old Mountain Pass roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.09,
+        "octaves": 1,
+        "salt": "pass"
+      }
+    }
+  },
+  {
+    "id": "myth-w02-x-pass",
+    "name": "The Giants’ Old Mountain Pass roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.18,
+        "inMax": 0.3,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-pass-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w02-x-crest-gapped",
+    "name": "The Giants’ Old Mountain Pass geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-crest"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-pass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w02-x-flank",
+    "name": "The Giants’ Old Mountain Pass geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0.1,
+        "outMax": 0.48
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-driver"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w02-x-ridged",
+    "name": "The Giants’ Old Mountain Pass geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-crest-gapped"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w02-x-flank"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w03-elevation",
+    "name": "The Stargazers’ Pilgrimage Ring elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0.1,
+        "outMax": 0.9
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w03-x-ring-relief"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w03-continentality",
+    "name": "The Stargazers’ Pilgrimage Ring continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "myth-w03-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w03-roughness",
+    "name": "The Stargazers’ Pilgrimage Ring roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w03-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w03-x-axis-wall-lo",
+    "name": "The Stargazers’ Pilgrimage Ring geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.52,
+        "inMax": 0.6,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w03-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w03-x-axis-wall-hr",
+    "name": "The Stargazers’ Pilgrimage Ring geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.6,
+        "inMax": 0.6799999999999999,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w03-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w03-x-axis-wall-hi",
+    "name": "The Stargazers’ Pilgrimage Ring geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w03-x-axis-wall-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w03-x-axis-wall",
+    "name": "The Stargazers’ Pilgrimage Ring geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w03-x-axis-wall-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w03-x-axis-wall-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w03-x-door-n",
+    "name": "The Stargazers’ Pilgrimage Ring roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.11,
+        "octaves": 1,
+        "salt": "door"
+      }
+    }
+  },
+  {
+    "id": "myth-w03-x-door",
+    "name": "The Stargazers’ Pilgrimage Ring roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.2,
+        "inMax": 0.32,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w03-x-door-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w03-x-axis-doors",
+    "name": "The Stargazers’ Pilgrimage Ring geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w03-x-axis-wall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w03-x-door"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w03-x-deck",
+    "name": "The Stargazers’ Pilgrimage Ring geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.1,
+        "inMax": 1,
+        "outMin": 0.25,
+        "outMax": 0.5
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w03-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w03-x-ring-relief",
+    "name": "The Stargazers’ Pilgrimage Ring geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w03-x-deck"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w03-x-axis-doors"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w04-continentality",
+    "name": "The Threshold Grove and Mirror Pool continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -64,
+      "y": -64,
+      "width": 128,
+      "height": 128
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "myth-w04-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-elevation",
+    "name": "The Canyon Divide of Fire and Ice elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0.1,
+        "outMax": 0.86
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-canyon-relief"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-continentality",
+    "name": "The Canyon Divide of Fire and Ice continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "myth-w05-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-roughness",
+    "name": "The Canyon Divide of Fire and Ice roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-drift-n",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.05,
+        "octaves": 1,
+        "salt": "canyon"
+      }
+    }
+  },
+  {
+    "id": "myth-w05-x-driver",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "blend",
+      "params": {
+        "weight": 0.8
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-continentality"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-drift-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-floor-lo",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.47,
+        "inMax": 0.5,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-driver"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-floor-hr",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.5,
+        "inMax": 0.53,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-driver"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-floor-hi",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-floor-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-floor",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-floor-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-floor-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-rim-a-lo",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.415,
+        "inMax": 0.44,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-driver"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-rim-a-hr",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.44,
+        "inMax": 0.465,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-driver"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-rim-a-hi",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-rim-a-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-rim-a",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-rim-a-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-rim-a-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-rim-b-lo",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.535,
+        "inMax": 0.56,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-driver"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-rim-b-hr",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.56,
+        "inMax": 0.5850000000000001,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-driver"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-rim-b-hi",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-rim-b-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-rim-b",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-rim-b-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-rim-b-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-rims",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-rim-a"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-rim-b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-notch-n",
+    "name": "The Canyon Divide of Fire and Ice roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.1,
+        "octaves": 1,
+        "salt": "notch"
+      }
+    }
+  },
+  {
+    "id": "myth-w05-x-notch",
+    "name": "The Canyon Divide of Fire and Ice roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.1,
+        "inMax": 0.2,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-notch-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-rims-gapped",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-rims"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-notch"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-plateau",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "constant",
+      "params": {
+        "value": 0.5
+      }
+    }
+  },
+  {
+    "id": "myth-w05-x-floor-cut",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-floor"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-floor"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-cut",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "subtract",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-plateau"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-floor-cut"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w05-x-canyon-relief",
+    "name": "The Canyon Divide of Fire and Ice geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-cut"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w05-x-rims-gapped"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-elevation",
+    "name": "The Quiet Old Road of the Underworld elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0.1,
+        "outMax": 0.9
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-spiral"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-continentality",
+    "name": "The Quiet Old Road of the Underworld continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "myth-w06-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-roughness",
+    "name": "The Quiet Old Road of the Underworld roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-ring-a-lo",
+    "name": "The Quiet Old Road of the Underworld geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.35,
+        "inMax": 0.42,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-ring-a-hr",
+    "name": "The Quiet Old Road of the Underworld geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.42,
+        "inMax": 0.49,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-ring-a-hi",
+    "name": "The Quiet Old Road of the Underworld geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-ring-a-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-ring-a",
+    "name": "The Quiet Old Road of the Underworld geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-ring-a-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-ring-a-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-ring-b-lo",
+    "name": "The Quiet Old Road of the Underworld geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.5700000000000001,
+        "inMax": 0.64,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-ring-b-hr",
+    "name": "The Quiet Old Road of the Underworld geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.64,
+        "inMax": 0.71,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-ring-b-hi",
+    "name": "The Quiet Old Road of the Underworld geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-ring-b-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-ring-b",
+    "name": "The Quiet Old Road of the Underworld geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-ring-b-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-ring-b-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-ring-c-lo",
+    "name": "The Quiet Old Road of the Underworld geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.79,
+        "inMax": 0.86,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-ring-c-hr",
+    "name": "The Quiet Old Road of the Underworld geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.86,
+        "inMax": 0.9299999999999999,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-ring-c-hi",
+    "name": "The Quiet Old Road of the Underworld geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-ring-c-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-ring-c",
+    "name": "The Quiet Old Road of the Underworld geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-ring-c-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-ring-c-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-side-n",
+    "name": "The Quiet Old Road of the Underworld roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.02,
+        "octaves": 1,
+        "salt": "spiral-side"
+      }
+    }
+  },
+  {
+    "id": "myth-w06-x-side-hi",
+    "name": "The Quiet Old Road of the Underworld roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.47,
+        "inMax": 0.53,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-side-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-side-lo",
+    "name": "The Quiet Old Road of the Underworld roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-side-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-spot-n",
+    "name": "The Quiet Old Road of the Underworld roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.1,
+        "octaves": 1,
+        "salt": "spiral-spot"
+      }
+    }
+  },
+  {
+    "id": "myth-w06-x-spot",
+    "name": "The Quiet Old Road of the Underworld roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.5,
+        "inMax": 0.56,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-spot-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-rare-n",
+    "name": "The Quiet Old Road of the Underworld roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.06,
+        "octaves": 1,
+        "salt": "spiral-rare"
+      }
+    }
+  },
+  {
+    "id": "myth-w06-x-rare",
+    "name": "The Quiet Old Road of the Underworld roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.6,
+        "inMax": 0.66,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-rare-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-rare2-n",
+    "name": "The Quiet Old Road of the Underworld roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.07,
+        "octaves": 1,
+        "salt": "spiral-rare-2"
+      }
+    }
+  },
+  {
+    "id": "myth-w06-x-rare2",
+    "name": "The Quiet Old Road of the Underworld roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.6,
+        "inMax": 0.66,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-rare2-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-rare-any",
+    "name": "The Quiet Old Road of the Underworld roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-rare"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-rare2"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-open-hi",
+    "name": "The Quiet Old Road of the Underworld roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-side-hi"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-spot"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-open-lo",
+    "name": "The Quiet Old Road of the Underworld roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-side-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-spot"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-open-a",
+    "name": "The Quiet Old Road of the Underworld roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-open-hi"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-rare-any"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-open-b",
+    "name": "The Quiet Old Road of the Underworld roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-open-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-rare-any"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-gate-a",
+    "name": "The Quiet Old Road of the Underworld roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-open-a"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-gate-b",
+    "name": "The Quiet Old Road of the Underworld roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-open-b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-wall-a",
+    "name": "The Quiet Old Road of the Underworld geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-ring-a"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-gate-a"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-wall-b",
+    "name": "The Quiet Old Road of the Underworld geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-ring-b"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-gate-b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-wall-c",
+    "name": "The Quiet Old Road of the Underworld geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-ring-c"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-gate-a"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-rings-doored",
+    "name": "The Quiet Old Road of the Underworld geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-wall-a"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-wall-b"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-wall-c"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-floor",
+    "name": "The Quiet Old Road of the Underworld geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.1,
+        "inMax": 1,
+        "outMin": 0.25,
+        "outMax": 0.42
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myth-w06-x-spiral",
+    "name": "The Quiet Old Road of the Underworld geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-floor"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "myth-w06-x-rings-doored"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,268 @@
+{
+  "id": "showcase",
+  "name": "Core Visual Showcase",
+  "description": "Standard and procedural materials, blocking and passable objects, decoration, attachment, appearance, motion, and theme switching without image assets.",
+  "class": "graph",
+  "capabilities": [
+    "fixed"
+  ],
+  "space": {
+    "mode": "fixed",
+    "width": 31,
+    "height": 31
+  },
+  "visualScene": "showcase-neon",
+  "graph": {
+    "nodes": [
+      {
+        "id": "floor",
+        "type": "rooms",
+        "params": {
+          "roomCount": 10,
+          "minimumRoom": 4,
+          "maximumRoom": 9
+        }
+      },
+      {
+        "id": "floor-mask",
+        "type": "threshold",
+        "inputs": {
+          "source": "floor"
+        },
+        "params": {
+          "value": 0.5
+        }
+      },
+      {
+        "id": "wall",
+        "type": "invert",
+        "inputs": {
+          "source": "floor-mask"
+        }
+      },
+      {
+        "id": "object-floor",
+        "type": "erode",
+        "inputs": {
+          "source": "floor-mask"
+        },
+        "params": {
+          "radius": 1
+        }
+      },
+      {
+        "id": "material-wave",
+        "type": "periodic-pattern",
+        "params": {
+          "frequencyX": 0.31,
+          "frequencyY": 0.23,
+          "phaseX": 0.4,
+          "phaseY": 1.1
+        }
+      },
+      {
+        "id": "object-wave",
+        "type": "periodic-pattern",
+        "params": {
+          "frequencyX": 0.73,
+          "frequencyY": 0.67,
+          "phaseX": 2.1,
+          "phaseY": 0.6
+        }
+      },
+      {
+        "id": "object-spawn",
+        "type": "threshold",
+        "inputs": {
+          "source": "object-wave"
+        },
+        "params": {
+          "value": 0.68
+        }
+      },
+      {
+        "id": "object-choice",
+        "type": "threshold",
+        "inputs": {
+          "source": "object-wave"
+        },
+        "params": {
+          "value": 0.84
+        }
+      },
+      {
+        "id": "objects-on-floor",
+        "type": "intersection",
+        "inputs": {
+          "a": "object-spawn",
+          "b": "object-floor"
+        }
+      },
+      {
+        "id": "choice-on-floor",
+        "type": "intersection",
+        "inputs": {
+          "a": "object-choice",
+          "b": "object-floor"
+        }
+      },
+      {
+        "id": "object-index",
+        "type": "add",
+        "inputs": {
+          "a": "objects-on-floor",
+          "b": "choice-on-floor"
+        }
+      },
+      {
+        "id": "decor-wave",
+        "type": "periodic-pattern",
+        "params": {
+          "frequencyX": 1.17,
+          "frequencyY": 1.31,
+          "phaseX": 0.2,
+          "phaseY": 2.4
+        }
+      },
+      {
+        "id": "decor-spawn",
+        "type": "threshold",
+        "inputs": {
+          "source": "decor-wave"
+        },
+        "params": {
+          "value": 0.65
+        }
+      },
+      {
+        "id": "decor-on-floor",
+        "type": "intersection",
+        "inputs": {
+          "a": "decor-spawn",
+          "b": "floor-mask"
+        }
+      }
+    ],
+    "outputs": {
+      "floorMask": "floor-mask",
+      "wallMask": "wall",
+      "floorMaterialMap": {
+        "node": "material-wave",
+        "encoding": "index",
+        "bindings": {
+          "0": {
+            "materialSet": "yu-standard-tiles:standard-materials",
+            "material": "surface-grass",
+            "appearance": {
+              "hsv": {
+                "hue": 18,
+                "saturation": 0.9,
+                "value": 1.05
+              },
+              "tint": "#fff2dd"
+            }
+          },
+          "1": {
+            "asset": "core:floor-spaceship-panel",
+            "appearance": {
+              "palette": {
+                "base": "#111827",
+                "line": "#14b8a6",
+                "emissive": "#67e8f9"
+              },
+              "variant": 2
+            }
+          }
+        }
+      },
+      "wallMaterialMap": {
+        "node": "material-wave",
+        "encoding": "index",
+        "bindings": {
+          "0": {
+            "asset": "core:wall-neon-barrier",
+            "appearance": {
+              "state": "unstable",
+              "palette": {
+                "panel": "#170d2b",
+                "light": "#ff4fd8",
+                "emissive": "#7afcff"
+              },
+              "variant": 3
+            }
+          },
+          "1": {
+            "asset": "core:wall-data-wall",
+            "appearance": {
+              "orientation": 90,
+              "hsv": {
+                "hue": 24,
+                "saturation": 1.1,
+                "value": 0.95
+              }
+            }
+          }
+        }
+      },
+      "objectMap": {
+        "node": "object-index",
+        "encoding": "index",
+        "bindings": {
+          "1": {
+            "asset": "core:obstacle-saguaro-cactus",
+            "collision": "blocking",
+            "orientation": 0,
+            "appearance": {
+              "palette": {
+                "body": "#c93131",
+                "thorn": "#f4d6b0"
+              },
+              "variant": 2
+            }
+          },
+          "2": {
+            "asset": "core:obstacle-holo-table",
+            "collision": "passable",
+            "orientation": 90,
+            "appearance": {
+              "variant": 4,
+              "tint": "#bdefff"
+            },
+            "attachments": [
+              {
+                "slot": "surface",
+                "asset": "core:decor-book",
+                "appearance": {
+                  "palette": {
+                    "accent": "#ffdf7e"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "decorationMap": {
+        "node": "decor-on-floor",
+        "encoding": "index",
+        "bindings": {
+          "1": {
+            "asset": "core:decor-flower",
+            "appearance": {
+              "state": "withered",
+              "palette": {
+                "petal": "#806b52",
+                "stem": "#625844"
+              },
+              "hsv": {
+                "saturation": 0.45,
+                "value": 0.7
+              },
+              "variant": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

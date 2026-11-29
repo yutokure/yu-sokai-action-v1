@@ -1,0 +1,869 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM13-05",
+  "id": "fm13-05",
+  "name": "花畑の丘",
+  "description": "二重の低い石垣に囲まれた花の丘。花壇の間の道を半周して頂へ登ると、花咲く大樹が立つ。石垣の外にはヒマワリの帯が広がる。",
+  "tags": [
+    "fixed-map-200",
+    "fm-13",
+    "jrpg-field",
+    "flowers",
+    "hill",
+    "tree",
+    "sparse"
+  ],
+  "visualScene": "fm13-05-blossom-afternoon",
+  "legend": {
+    "floor": {
+      "a": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-grass",
+        "appearance": {
+          "hsv": {
+            "hue": -6,
+            "saturation": 0.9,
+            "value": 1.18
+          }
+        }
+      },
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-grass",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.12,
+            "value": 1
+          }
+        }
+      },
+      "c": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-grass",
+        "appearance": {
+          "hsv": {
+            "hue": -6,
+            "saturation": 1,
+            "value": 1.18
+          }
+        }
+      },
+      "d": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-grass",
+        "appearance": {
+          "hsv": {
+            "hue": 18,
+            "saturation": 0.85,
+            "value": 1.16
+          }
+        }
+      },
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-dirt",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.8,
+            "value": 1.15
+          }
+        }
+      },
+      "j": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-trail"
+      },
+      "k": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#e3cfae"
+        }
+      },
+      "l": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-shallow-water",
+        "appearance": {
+          "tint": "#7ad0c8"
+        }
+      }
+    },
+    "wall": {
+      "e": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-dense-forest-as-wall",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.05,
+            "value": 0.9
+          }
+        }
+      },
+      "f": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-dense-forest-as-wall",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.05,
+            "value": 1.2
+          }
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-stone",
+        "appearance": {
+          "tint": "#e0c9a4"
+        }
+      },
+      "h": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-stone",
+        "appearance": {
+          "tint": "#9fb58a"
+        }
+      },
+      "m": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-river-as-wall",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1,
+            "value": 0.8
+          }
+        }
+      }
+    },
+    "object": {
+      "a": {
+        "asset": "core:obstacle-baobab-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#ec9fb8",
+            "leaf": "#f6bccb",
+            "stem": "#7a5a48"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#e8a0b8",
+            "leaf": "#f0b0c4",
+            "stem": "#6a4a3a"
+          }
+        }
+      },
+      "c": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#efe6e0",
+            "leaf": "#f6eee8",
+            "stem": "#6a4a3a"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:obstacle-bench",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8a6a48",
+            "surface": "#a88458",
+            "trim": "#4a3828"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:obstacle-stone-lantern",
+        "collision": "blocking"
+      },
+      "f": {
+        "asset": "core:obstacle-standing-stone",
+        "collision": "passable"
+      },
+      "g": {
+        "asset": "core:obstacle-willow-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#6a9a4a",
+            "leaf": "#6a9a4a",
+            "stem": "#5a4030"
+          }
+        }
+      },
+      "i": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#4f8a40",
+            "leaf": "#4a8a3a",
+            "stem": "#5a4030"
+          }
+        }
+      },
+      "j": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#7ab04a",
+            "leaf": "#78b048",
+            "stem": "#6a4a30"
+          }
+        }
+      },
+      "k": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#a8b04a",
+            "leaf": "#b8b04a",
+            "stem": "#6a5030"
+          }
+        }
+      },
+      "l": {
+        "asset": "core:obstacle-hedge-block",
+        "collision": "blocking"
+      }
+    },
+    "decoration": {
+      "a": {
+        "asset": "core:decor-tulip"
+      },
+      "b": {
+        "asset": "core:decor-daisy"
+      },
+      "c": {
+        "asset": "core:decor-wildflower-cluster"
+      },
+      "d": {
+        "asset": "core:decor-rose"
+      },
+      "e": {
+        "asset": "core:decor-flower"
+      },
+      "f": {
+        "asset": "core:decor-sunflower"
+      },
+      "g": {
+        "asset": "core:decor-grass-tuft"
+      },
+      "h": {
+        "asset": "core:decor-clover-patch"
+      },
+      "i": {
+        "asset": "core:decor-flowerbed-border"
+      },
+      "j": {
+        "asset": "core:decor-lily-pad"
+      },
+      "k": {
+        "asset": "core:decor-water-lily"
+      },
+      "l": {
+        "asset": "core:decor-lotus"
+      },
+      "m": {
+        "asset": "core:decor-reed-clump"
+      },
+      "n": {
+        "asset": "core:decor-cattail"
+      },
+      "o": {
+        "asset": "core:decor-signboard"
+      },
+      "p": {
+        "asset": "core:decor-pebble-cluster"
+      },
+      "q": {
+        "asset": "core:decor-rope-coil"
+      },
+      "r": {
+        "asset": "core:decor-cushion"
+      },
+      "s": {
+        "asset": "core:decor-basket"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm13"
+  },
+  "scene": {
+    "id": "fm13-05-blossom-afternoon",
+    "name": "花畑の丘 — 花の午後",
+    "description": "Bright, warm afternoon: pastel haze on the blossoms, gold on the sunflower swathes, a cool teal glint on the pond.",
+    "coreStyle": {
+      "theme": "core:scene-verdant-forest",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#7aa844",
+        "secondary": "#a8cc5c",
+        "line": "#fff4d4",
+        "accent": "#e8809c",
+        "emissive": "#fff4c8",
+        "outline": "#2a3a20",
+        "body": "#8aa05c",
+        "surface": "#e8dcb8",
+        "trim": "#7a6a48",
+        "leaf": "#6ab04a",
+        "stem": "#6a4a30",
+        "petal": "#f4a0bc"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#fff4dc",
+      "ambientIntensity": 0.98,
+      "lights": [
+        {
+          "x": 25,
+          "y": 16,
+          "radius": 9,
+          "color": "#ffe2b8",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 25,
+          "y": 16,
+          "radius": 4,
+          "color": "#ffd0e0",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 25,
+          "y": 31,
+          "radius": 6,
+          "color": "#fff0c4",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 9.5,
+          "y": 8.5,
+          "radius": 6,
+          "color": "#c4eee4",
+          "intensity": 0.32,
+          "falloff": "smooth"
+        },
+        {
+          "x": 8,
+          "y": 25,
+          "radius": 7,
+          "color": "#fff0c0",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 42,
+          "y": 24,
+          "radius": 7,
+          "color": "#fff0c0",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 40,
+          "y": 9,
+          "radius": 7,
+          "color": "#fff0c0",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 14,
+          "y": 14,
+          "radius": 7,
+          "color": "#fff0c0",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 36,
+          "y": 22,
+          "radius": 7,
+          "color": "#fff0c0",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 25,
+          "y": 3,
+          "radius": 7,
+          "color": "#fff0c0",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "fog": {
+      "mode": "low-ground",
+      "color": "#ffeed8",
+      "opacity": 0.06,
+      "speed": 0.02,
+      "scale": 1.6
+    },
+    "colorGrading": [
+      {
+        "type": "color-tint",
+        "color": "#ffd0a8",
+        "strength": 0.05
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.2,
+        "blur": 1.2
+      },
+      {
+        "type": "vignette",
+        "strength": 0.12
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "S",
+    "spatialStructure": [
+      "organic",
+      "ring",
+      "reveal"
+    ],
+    "densityClass": "sparse",
+    "themeStatement": "花畑の丘。二重の低い石垣が丘を輪に囲み、それぞれ一か所だけ反対側が切れているので、丘を登るには花壇の間の道を半周し、第二の切れ目から頂へ入る。頂では花咲く大樹が二つのベンチを見下ろす。丘は色彩の地図で、石垣の外はヒマワリ、道ぞいの花壇は赤いチューリップと白いヒナギク、頂はバラ。",
+    "primaryLandmark": {
+      "type": "blossoming-great-tree",
+      "description": "丘の頂に立つ花咲く大樹（三マス角の桜色の樹冠、薄い敷石の輪、二つのベンチ、バラの冠。二重の石垣と螺旋の道が視線を集める）",
+      "cells": [
+        [
+          25,
+          16
+        ]
+      ],
+      "viewOnly": false
+    },
+    "anchors": {
+      "entry": {
+        "x": 25,
+        "y": 33,
+        "passableRequired": true,
+        "note": "南の丘の入口。案内板とベンチ"
+      },
+      "primaryLandmarkAccess": {
+        "x": 25,
+        "y": 19,
+        "passableRequired": true,
+        "note": "頂の敷石。大樹の南"
+      },
+      "exit": null,
+      "secondaryLandmarks": [
+        {
+          "id": "westBed",
+          "x": 15,
+          "y": 17,
+          "note": "西の花壇の道"
+        },
+        {
+          "id": "eastBed",
+          "x": 35,
+          "y": 17,
+          "note": "東の花壇の道"
+        },
+        {
+          "id": "northGap",
+          "x": 25,
+          "y": 8,
+          "note": "北の石垣の切れ目"
+        },
+        {
+          "id": "pond",
+          "x": 9,
+          "y": 13,
+          "note": "北西の池の畔"
+        },
+        {
+          "id": "sunflowers",
+          "x": 39,
+          "y": 29,
+          "note": "南東のヒマワリの帯"
+        },
+        {
+          "id": "bench",
+          "x": 22,
+          "y": 20,
+          "note": "頂のベンチ"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "summit",
+          "x": 25,
+          "y": 20
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "pondShore",
+          "x": 9,
+          "y": 13
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "entry",
+        "westBed"
+      ],
+      [
+        "entry",
+        "eastBed"
+      ],
+      [
+        "entry",
+        "northGap"
+      ],
+      [
+        "entry",
+        "pond"
+      ],
+      [
+        "entry",
+        "sunflowers"
+      ],
+      [
+        "entry",
+        "bench"
+      ],
+      [
+        "entry",
+        "summit"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "ascent",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            25,
+            33
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            22,
+            25
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            23
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            18,
+            21
+          ],
+          [
+            17,
+            21
+          ],
+          [
+            17,
+            20
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            16,
+            9
+          ],
+          [
+            17,
+            9
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            7
+          ],
+          [
+            24,
+            7
+          ],
+          [
+            24,
+            13
+          ],
+          [
+            23,
+            13
+          ],
+          [
+            23,
+            14
+          ],
+          [
+            22,
+            14
+          ],
+          [
+            22,
+            18
+          ],
+          [
+            24,
+            18
+          ],
+          [
+            24,
+            19
+          ],
+          [
+            25,
+            19
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "丘の入口から南の切れ目をくぐり、花壇の道を半周して北の切れ目から頂の大樹の前へ"
+      }
+    ],
+    "evidenceShots": [
+      {
+        "name": "representative",
+        "x": 25,
+        "y": 16.5,
+        "zoom": 0.55,
+        "player": {
+          "x": 25.5,
+          "y": 25.5
+        },
+        "note": "Primary Landmark: the blossoming great tree on the crown inside two terrace walls; flower beds ring the path."
+      },
+      {
+        "name": "arrival",
+        "x": 25,
+        "y": 30,
+        "zoom": 0.8,
+        "note": "Entry: the south gap in the outer wall and the first flower beds."
+      },
+      {
+        "name": "summit",
+        "x": 25,
+        "y": 16,
+        "zoom": 0.9,
+        "note": "The summit: the great tree, benches, roses."
+      },
+      {
+        "name": "sunflowers",
+        "x": 39,
+        "y": 28,
+        "zoom": 0.75,
+        "note": "Sunflower swathes outside the walls."
+      },
+      {
+        "name": "pond",
+        "x": 12,
+        "y": 11,
+        "zoom": 0.8,
+        "note": "North-west pond."
+      },
+      {
+        "name": "overview",
+        "x": 25,
+        "y": 18,
+        "zoom": 0.3,
+        "note": "Zoomed-out gameplay overview."
+      }
+    ],
+    "visualSelfQa": {
+      "V01_primaryLandmarkReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "丘の頂に立つ桜色の大樹が、二重の石垣と花壇の螺旋に導かれる視線の終点で、赤や黄の花の中で最大の淡い面として読める。"
+      },
+      "V02_themeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "花の丘、低い石垣、花壇、ヒマワリの帯、池。穏やかな春の花野として一貫。"
+      },
+      "V03_routeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "南の切れ目から花壇の間の土の道が半周し、北の切れ目から頂へ入る。道は淡い土色で花から明確に分かれる。protected route は blocking なし。"
+      },
+      "V04_decorationSemanticCoherence": {
+        "status": "SELF_QA_PASS",
+        "note": "チューリップは外側の花壇、ヒナギクは内側、バラは頂、ヒマワリは石垣の外、睡蓮は池。花の色が場所の意味を示す。habitat テスト通過。"
+      },
+      "V05_density": {
+        "status": "SELF_QA_PASS",
+        "note": "疎（blocking はほぼ樹とベンチのみ）。装飾は花の色の帯として意図的に高いが、全て非衝突・道の上は除去済み。"
+      },
+      "V06_collisionReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "石垣は低い壁地形、樹・ベンチ・灯籠のみ blocking。花は全て通行可（mismatches 0）。"
+      },
+      "V07_screenshotDistinctiveness": {
+        "status": "SELF_QA_PASS",
+        "note": "小さな丘・桃・黄・白の色面。他の9マップに螺旋の花壇構図はない。"
+      },
+      "V08_compositionIntent": {
+        "status": "SELF_QA_PASS",
+        "note": "organic（丘）＋ ring（二重の石垣）＋ reveal（半周して頂が開く）。"
+      }
+    },
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeeefffffffffffeffffefffffffffffeeeeeeeefffeeee",
+    "eeeeeefffffffffffeeffffffefffffffffeeeffffffffeeee",
+    "eeeefffffffffffffeefffeghhhffffffffeeeffffcfffffee",
+    "eeffbbcccbcbbbbebbbbgggghhhhhheefffbbbbfccccccffee",
+    "eeefbclllllllbbbbbggbbbiiibcccggccccccccccccccfeee",
+    "eeeebllmmmmmllbbggbbiijjjjjjiiddggddddddcccdddceee",
+    "eeeellmmmmmmmllggcbijjjjjjjjjjiidggddddddcddddfeee",
+    "eeeelmmmmmmmmllgcijjjiibiiciijjjidgddddddcddddfeee",
+    "eeeellmmmmmmmllcijjjiabbjjcccijjjidhdddddcdddcfeee",
+    "eeeebllmmmmmllhcjjiaahhbjjahgciijjchhccccccccffeee",
+    "eeeebblllllllhcijjbahaaajjaaagbijjicgccccccccfffee",
+    "eeeeebbbccccggcjjibgaaaajjaaaagbijjiggcccccccfffee",
+    "eeeebbccccccgcijjcgabbaikkiaabbgcjjicgccbbbccffffe",
+    "eeeebccccccbgbijicgabbbkkkkkbbbhcijichcbbbbbccfffe",
+    "eeefbccccccbgbijicgbbbkckkcckbbhcijichbbbbbbcccffe",
+    "eeefbccccccbgbijicgabbkckkcckbbhcijjbhbbbbbbcccffe",
+    "eeeecccccccbhbijibgabbkckkcckbbhbijibgbbbbbbccfffe",
+    "eeeecccccccbhaijibgabbkckkcckbbgbijibgbbbbbbccfffe",
+    "eeeecccccccbhaijjbgaabakkkkkabbgbjjibhbbbbbbbcfffe",
+    "eeeebccccccbhhbjjiahaaabbbbbabgbijjbhhbbbbbbbbeffe",
+    "eeeebcccccbbbhbijjiahaabbbaaagbijjibhbbbbbbbbbfffe",
+    "eeefbcccccbbbghbjjiaahgbbbaggbbijjbggbbbbbbbbbfffe",
+    "eeefbcccccbbbbhbijjjiaaggghbbijjjibgbbbbbbbaabfffe",
+    "effccbbccbbbbbbhbijjjiiaabbiijjjibgbbbbbbaaaabbffe",
+    "eeffccbcccbbbbbggbiijjjjjjjjjjiibhhbbbbbaaaaaafffe",
+    "eeefcccccccbbbbbggbaiijjiijjiibbghbbbbbbaaaaabfffe",
+    "eeeeeccccccccccbbbggaaaijjiccchhbbbbaaaaaabbbbfffe",
+    "eeeecccccccccccbbaaahhhajjbhggccbbaaaaaabbbbbbfffe",
+    "eeeecccccccccccbbaaaaaaajjbbccccbbaaaaaabbbbbbfffe",
+    "eefbccccccccccbbbaabbaaajjbbbbcbbbbbbbbbaaabbeeffe",
+    "eefbcccccccbbbbbbbbbbbaajjbbbbbbbbbbbbbbaaaaaaeffe",
+    "eeffbcccffebbbbbebbbbbbfjjabbbbbbbbbccbffaaaaaeefe",
+    "eeefffffffeeeeeeeeffffffjjeeeeeeeeffffffffeeeeeefe",
+    "eeeeefeeefffffeeeefffffeiieefeeeeefffffffeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  ],
+  "objects": [
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "........................................b.........",
+    "..................................................",
+    "......................................c...........",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "........................................c.........",
+    "....g..i.............e............................",
+    "..................................................",
+    "........................a.........................",
+    "..................................................",
+    "..................................................",
+    "...................b......................i.......",
+    "......................d.....d.....................",
+    ".............................e....................",
+    "....j.............................................",
+    "........k.........................................",
+    "...........................................c......",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..........b....l..................l......b.l......",
+    "......i.............................i.............",
+    "....l......l......................................",
+    "...............i........................b.........",
+    ".....................f.........c.l...........l....",
+    "...............l...l..................l...........",
+    "..................................................",
+    "..................................................",
+    ".................................................."
+  ],
+  "decorations": [
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    "..................................................",
+    ".........c.........................d.da.dd........",
+    ".......m..l.........aaa...aaaa...abadddddd........",
+    "............k.e....a..........a....aaddd....e.g...",
+    "....j............aa.............a..bad......b.....",
+    "..............j.a......i..i......a...........e....",
+    ".....n.........a.....bb....bb.....a.........h.....",
+    "....h.......l..i...ib........b....a....ff.bh......",
+    "....gb.j..k...a...cb..de..dd..b....a..bee.........",
+    "......ffffff..i...c.dddd..d.dd.b..........fh......",
+    ".............a...i..d.d....ddd..b...a.....f.......",
+    ".............a...b.ddd......ed..b...a........a....",
+    "....e...ebg..a...b.edd.......ed.b...a.......aa....",
+    ".............a...b.eed.......ee.b...a......addf...",
+    ".......hh....a...b..ed.......dd.b...a......ea.....",
+    "....ffh...f..a...b...d.......d..b...a...h...ec....",
+    ".....b..ghfb.a...i...d.......d..i...a.hh.b..ac....",
+    "....hh..fffb..a...c..drdd.dqs..b...a..g...gbda....",
+    "........ff....a....c..d.dddd..b....a..b.ehgd.a....",
+    "......cf..ffg..i...bb...dd...bi...i..ccccb.ggh....",
+    "....bfff..e....a.....bb....bb.....a..ec...b..f....",
+    "...fffff.....h..a......bcbb......a...bc.bec..fg...",
+    "....f.fdd..e.b...a..............a..fhef..bffhf....",
+    "....ffffa..........a..........a....beff.g.ffgf....",
+    "......ff.............aa....iaa...b..fffff...ff....",
+    "....ff..fa..d...................h.....fff..deb....",
+    ".....f..afd.d......h..................ffeffbea....",
+    "...bddb.affdd......bdbaap.d..h....ffffff..fba.....",
+    "....ddeeafhdd......dd.ae..dai.....fbfeff..ffe.....",
+    "....dae....dde......d.....oacaa....bff...efa.h....",
+    "..................................................",
+    "..................................................",
+    ".................................................."
+  ]
+}

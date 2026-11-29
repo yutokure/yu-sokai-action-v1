@@ -1,0 +1,1130 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM24-08",
+  "id": "fm24-08",
+  "name": "沈没船内部",
+  "description": "海底に沈んだ帆船の内部。珊瑚が貫く破孔から浸水した船倉に入ると、角灯の連なりが三つの隔壁扉の向こう、船尾の船長室の金色の宝箱へ導く。",
+  "tags": [
+    "fixed-map-200",
+    "fm-24",
+    "water-ice",
+    "undersea",
+    "shipwreck",
+    "interior"
+  ],
+  "visualScene": "fm24-08-drowned-galleon",
+  "audioScene": "fantasy-tidemire:audio-tidal-caves",
+  "spawn": {
+    "x": 35,
+    "y": 24
+  },
+  "legend": {
+    "floor": {
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "tint": "#a8b0a0",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.8,
+            "value": 0.7
+          }
+        }
+      },
+      "e": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor"
+      },
+      "f": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "tint": "#7c8070",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.75,
+            "value": 0.55
+          }
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-sand",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.78
+          }
+        }
+      },
+      "h": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-sand",
+        "appearance": {
+          "tint": "#cfe6dc",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.9
+          }
+        }
+      },
+      "l": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-shallow-water",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.1,
+            "value": 0.78
+          }
+        }
+      },
+      "m": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "tint": "#ffd88a",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.35,
+            "value": 1.1
+          }
+        }
+      }
+    },
+    "wall": {
+      "a": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-deep-water-as-wall",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.55
+          }
+        }
+      },
+      "c": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-wood",
+        "appearance": {
+          "tint": "#8fa098",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.8,
+            "value": 0.62
+          }
+        }
+      },
+      "d": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-wood"
+      },
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-coral",
+        "appearance": {
+          "tint": "#ffb4c0",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.3,
+            "value": 1.5
+          }
+        }
+      },
+      "j": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-coral",
+        "appearance": {
+          "tint": "#8ae6d4",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.3,
+            "value": 1.45
+          }
+        }
+      },
+      "k": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-coral"
+      }
+    },
+    "object": {
+      "a": {
+        "asset": "core:obstacle-throne",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#9a6a2c",
+            "surface": "#f0c868",
+            "trim": "#ffe49a",
+            "metal": "#ffe49a",
+            "emissive": "#fff0b0"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:obstacle-celestial-globe",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#9ec6c0",
+            "surface": "#c8e6e0",
+            "trim": "#5c8c90",
+            "metal": "#b4d8f0",
+            "emissive": "#d8fff4"
+          }
+        }
+      },
+      "c": {
+        "asset": "core:obstacle-astrolabe",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#9ec6c0",
+            "surface": "#c8e6e0",
+            "trim": "#5c8c90",
+            "metal": "#b4d8f0",
+            "emissive": "#d8fff4"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:obstacle-crate-stack",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#7a5a34",
+            "surface": "#c8a060",
+            "trim": "#e8c868",
+            "metal": "#e8c868"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:obstacle-stone-lantern",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8c6c3c",
+            "surface": "#e8c070",
+            "trim": "#5c4020",
+            "emissive": "#ffd890"
+          }
+        }
+      },
+      "f": {
+        "asset": "core:obstacle-bookshelf",
+        "collision": "blocking",
+        "appearance": {
+          "state": "damaged"
+        }
+      },
+      "g": {
+        "asset": "core:obstacle-bed",
+        "collision": "blocking",
+        "appearance": {
+          "state": "damaged"
+        }
+      },
+      "h": {
+        "asset": "core:obstacle-cupboard",
+        "collision": "blocking",
+        "appearance": {
+          "state": "damaged"
+        }
+      },
+      "i": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "appearance": {
+          "state": "damaged"
+        }
+      },
+      "j": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable",
+        "appearance": {
+          "state": "damaged"
+        }
+      },
+      "k": {
+        "asset": "core:obstacle-armor-stand",
+        "collision": "passable",
+        "appearance": {
+          "palette": {
+            "body": "#8a6a4a",
+            "surface": "#b89870",
+            "trim": "#5a3e28",
+            "metal": "#a86a3a",
+            "emissive": "#ffd890"
+          }
+        }
+      },
+      "l": {
+        "asset": "core:obstacle-furnace",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8a6a4a",
+            "surface": "#b89870",
+            "trim": "#5a3e28",
+            "metal": "#a86a3a",
+            "emissive": "#ffd890"
+          }
+        }
+      },
+      "m": {
+        "asset": "core:obstacle-barrel-stack",
+        "collision": "blocking",
+        "appearance": {
+          "state": "damaged"
+        }
+      },
+      "n": {
+        "asset": "core:obstacle-steam-pump",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8a6a4a",
+            "surface": "#b89870",
+            "trim": "#5a3e28",
+            "metal": "#a86a3a",
+            "emissive": "#ffd890"
+          }
+        }
+      },
+      "o": {
+        "asset": "core:obstacle-iron-cage",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8a6a4a",
+            "surface": "#b89870",
+            "trim": "#5a3e28",
+            "metal": "#a86a3a",
+            "emissive": "#ffd890"
+          }
+        }
+      },
+      "p": {
+        "asset": "core:obstacle-crate-stack",
+        "collision": "blocking",
+        "appearance": {
+          "state": "damaged"
+        }
+      },
+      "q": {
+        "asset": "core:obstacle-gear-stack",
+        "collision": "blocking",
+        "appearance": {
+          "state": "corroded"
+        }
+      },
+      "r": {
+        "asset": "core:obstacle-coral-column",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#f08aa4",
+            "surface": "#ffc4d0",
+            "trim": "#c8506c"
+          }
+        }
+      },
+      "s": {
+        "asset": "core:obstacle-coral-column",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#4fc8b4",
+            "surface": "#a8f0e0",
+            "trim": "#2a8c80"
+          }
+        }
+      },
+      "t": {
+        "asset": "core:obstacle-coral-boulder",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#e87c98",
+            "surface": "#ffb8c8",
+            "trim": "#b8445c"
+          }
+        }
+      },
+      "u": {
+        "asset": "core:obstacle-coral-boulder",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#9c7cd8",
+            "surface": "#cfb8f8",
+            "trim": "#6a4aa8"
+          }
+        }
+      },
+      "v": {
+        "asset": "core:obstacle-coral-column",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#f0b858",
+            "surface": "#ffe4a0",
+            "trim": "#c8802c"
+          }
+        }
+      },
+      "w": {
+        "asset": "core:obstacle-giant-shell",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#f4eaf4",
+            "surface": "#ffffff",
+            "trim": "#c8a8d8",
+            "emissive": "#fff4ff"
+          }
+        }
+      },
+      "x": {
+        "asset": "core:obstacle-giant-anemone",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#b078e0",
+            "surface": "#e0b8ff",
+            "trim": "#7a44b0"
+          }
+        }
+      },
+      "y": {
+        "asset": "core:obstacle-kelp-trunk",
+        "collision": "blocking"
+      },
+      "z": {
+        "asset": "core:obstacle-giant-anemone",
+        "collision": "blocking"
+      }
+    },
+    "decoration": {
+      "a": {
+        "asset": "core:decor-rug"
+      },
+      "b": {
+        "asset": "core:decor-coin-pile"
+      },
+      "c": {
+        "asset": "core:decor-candle-cluster"
+      },
+      "d": {
+        "asset": "core:decor-pearl-shell"
+      },
+      "e": {
+        "asset": "core:decor-crest-plaque"
+      },
+      "f": {
+        "asset": "core:decor-shield-display"
+      },
+      "g": {
+        "asset": "core:decor-scroll"
+      },
+      "h": {
+        "asset": "core:decor-book-stack"
+      },
+      "i": {
+        "asset": "core:decor-book"
+      },
+      "j": {
+        "asset": "core:decor-glass-shards"
+      },
+      "k": {
+        "asset": "core:decor-blanket"
+      },
+      "l": {
+        "asset": "core:decor-crossed-weapons"
+      },
+      "m": {
+        "asset": "core:decor-cup"
+      },
+      "n": {
+        "asset": "core:decor-dish-set"
+      },
+      "o": {
+        "asset": "core:decor-hanging-lantern"
+      },
+      "q": {
+        "asset": "core:decor-food-basket"
+      },
+      "r": {
+        "asset": "core:decor-bucket"
+      },
+      "s": {
+        "asset": "core:decor-firewood"
+      },
+      "t": {
+        "asset": "core:decor-broken-chains"
+      },
+      "u": {
+        "asset": "core:decor-skull"
+      },
+      "v": {
+        "asset": "core:decor-bone-pile"
+      },
+      "w": {
+        "asset": "core:decor-chain-coil"
+      },
+      "x": {
+        "asset": "core:decor-rope-coil"
+      },
+      "y": {
+        "asset": "core:decor-scrap-parts"
+      },
+      "z": {
+        "asset": "core:decor-tool-set"
+      },
+      "A": {
+        "asset": "core:decor-rust-patch"
+      },
+      "B": {
+        "asset": "core:decor-seaweed"
+      },
+      "C": {
+        "asset": "core:decor-kelp-sprig"
+      },
+      "D": {
+        "asset": "core:decor-barnacles"
+      },
+      "E": {
+        "asset": "core:decor-seashell-scatter"
+      },
+      "F": {
+        "asset": "core:decor-starfish"
+      },
+      "G": {
+        "asset": "core:decor-mud-bubbles"
+      },
+      "H": {
+        "asset": "core:decor-sponge"
+      },
+      "I": {
+        "asset": "core:decor-coral-sprig"
+      },
+      "J": {
+        "asset": "core:decor-bioluminescent-nodule"
+      },
+      "K": {
+        "asset": "core:decor-tide-foam"
+      },
+      "L": {
+        "asset": "core:decor-rubble"
+      }
+    }
+  },
+  "scene": {
+    "id": "fm24-08-drowned-galleon",
+    "name": "沈没船内部 — 沈んだ帆船",
+    "description": "Deep teal gloom inside a drowned galleon. Warm lantern light marks the way to the captain's cabin; cold sea light leaks through the breach and the coral.",
+    "coreStyle": {
+      "theme": "core:scene-reef-undersea",
+      "decorationDensity": 0,
+      "palette": {
+        "outline": "#101c2a",
+        "metal": "#a8c4d8",
+        "leaf": "#4f8a7a",
+        "stem": "#3a6a5c",
+        "petal": "#f0a0b8",
+        "light": "#e8f6ff",
+        "base": "#10303c",
+        "secondary": "#2a5a64",
+        "line": "#9fd8d4",
+        "accent": "#ffc566",
+        "emissive": "#ffe8b0",
+        "body": "#6a7c70",
+        "surface": "#a8b8a8",
+        "trim": "#3a4a40",
+        "fabric": "#8a6a5a",
+        "detail": "#7fc8c0"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#16323e",
+      "ambientIntensity": 0.66,
+      "lights": [
+        {
+          "x": 6,
+          "y": 17,
+          "radius": 6.4,
+          "color": "#ffc566",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 5.5,
+          "y": 17.5,
+          "radius": 3.2,
+          "color": "#ffe08a",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 4.5,
+          "y": 14.5,
+          "radius": 2.6,
+          "color": "#ffc566",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 4.5,
+          "y": 19.5,
+          "radius": 2.6,
+          "color": "#ffc566",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 10,
+          "y": 21.5,
+          "radius": 2.6,
+          "color": "#ffc566",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.08
+        },
+        {
+          "x": 14.5,
+          "y": 16.5,
+          "radius": 3.6,
+          "color": "#ffb454",
+          "intensity": 0.62,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 14.5,
+          "y": 18.5,
+          "radius": 3.6,
+          "color": "#ffb454",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 22.5,
+          "y": 16.5,
+          "radius": 3.6,
+          "color": "#ffb454",
+          "intensity": 0.62,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 22.5,
+          "y": 18.5,
+          "radius": 3.6,
+          "color": "#ffb454",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 31.5,
+          "y": 16.5,
+          "radius": 3.6,
+          "color": "#ffb454",
+          "intensity": 0.62,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 31.5,
+          "y": 18.5,
+          "radius": 3.6,
+          "color": "#ffb454",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 26.5,
+          "y": 17.5,
+          "radius": 4,
+          "color": "#ffb454",
+          "intensity": 0.28,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 18.5,
+          "y": 17.5,
+          "radius": 4,
+          "color": "#ffb454",
+          "intensity": 0.28,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 35.5,
+          "y": 26.5,
+          "radius": 5.5,
+          "color": "#5ee6d8",
+          "intensity": 0.75,
+          "falloff": "smooth"
+        },
+        {
+          "x": 35,
+          "y": 22.5,
+          "radius": 4,
+          "color": "#5ee6d8",
+          "intensity": 0.45,
+          "falloff": "smooth"
+        },
+        {
+          "x": 31.8,
+          "y": 28.5,
+          "radius": 3,
+          "color": "#ffe8ff",
+          "intensity": 0.6,
+          "falloff": "smooth"
+        },
+        {
+          "x": 21.5,
+          "y": 10.5,
+          "radius": 3.4,
+          "color": "#7fffd8",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 28.5,
+          "y": 24.5,
+          "radius": 3.4,
+          "color": "#7fffd8",
+          "intensity": 0.45,
+          "falloff": "smooth"
+        },
+        {
+          "x": 40.5,
+          "y": 12.5,
+          "radius": 3.4,
+          "color": "#9fd8ff",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 8.5,
+          "y": 24.5,
+          "radius": 3,
+          "color": "#c8a0ff",
+          "intensity": 0.45,
+          "falloff": "smooth"
+        },
+        {
+          "x": 39.2,
+          "y": 13.6,
+          "radius": 3.6,
+          "color": "#7fb8ff",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 45,
+          "y": 17,
+          "radius": 3.6,
+          "color": "#ffb454",
+          "intensity": 0.3,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 25,
+          "y": 12,
+          "radius": 2.6,
+          "color": "#ff9a5a",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.12
+        }
+      ]
+    },
+    "fog": {
+      "mode": "low-ground",
+      "color": "#2a7a88",
+      "opacity": 0.2,
+      "speed": 0.02,
+      "scale": 1.4
+    },
+    "colorGrading": [
+      {
+        "type": "color-tint",
+        "color": "#4fb0c8",
+        "strength": 0.12
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.28,
+        "blur": 1.4
+      },
+      {
+        "type": "vignette",
+        "strength": 0.34
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "S",
+    "spatialStructure": [
+      "corridor",
+      "landmark-chain",
+      "reveal"
+    ],
+    "densityClass": "high",
+    "themeStatement": "海底に横たわる帆船の内部。珊瑚が船腹を貫く破孔から浸水した船倉に入ると、中央通路の先、三枚の隔壁扉の向こうに暖かな角灯が連なり、船尾の船長室で宝箱と地球儀と天体観測儀が金色に光る。",
+    "primaryLandmark": {
+      "description": "船尾の船長室の金の船長席と宝箱・地球儀・天体観測儀（金色の光と絨毯が通路の終点を示す）",
+      "cells": [
+        [
+          5,
+          17
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          5,
+          19
+        ],
+        [
+          4,
+          16
+        ],
+        [
+          4,
+          18
+        ]
+      ],
+      "viewOnly": false
+    },
+    "anchors": {
+      "entry": {
+        "x": 35,
+        "y": 24,
+        "passableRequired": true,
+        "note": "破孔から入った船倉。シアンの海光が差す"
+      },
+      "primaryLandmarkAccess": {
+        "x": 7,
+        "y": 17,
+        "passableRequired": true,
+        "note": "船長室の絨毯の端、宝箱の手前"
+      },
+      "exit": null,
+      "exits": [
+        {
+          "id": "bow",
+          "x": 46,
+          "y": 17,
+          "note": "船首の鎖庫"
+        }
+      ],
+      "secondaryLandmarks": [
+        {
+          "id": "cove",
+          "x": 35,
+          "y": 29,
+          "note": "破孔の外、真珠貝と珊瑚の入り江"
+        },
+        {
+          "id": "galley",
+          "x": 26,
+          "y": 12,
+          "note": "炉と大鍋のある調理室"
+        },
+        {
+          "id": "brig",
+          "x": 28,
+          "y": 23,
+          "note": "鉄檻のある船牢（骨と鎖）"
+        },
+        {
+          "id": "officersNorth",
+          "x": 17,
+          "y": 11,
+          "note": "士官室（北）"
+        },
+        {
+          "id": "officersSouth",
+          "x": 17,
+          "y": 20,
+          "note": "士官室（南）"
+        },
+        {
+          "id": "pit",
+          "x": 38,
+          "y": 16,
+          "note": "下甲板へ落ちる暗い穴の縁"
+        },
+        {
+          "id": "berth",
+          "x": 11,
+          "y": 12,
+          "note": "船長の寝台"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "hold",
+          "x": 37,
+          "y": 18
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "coveShore",
+          "x": 33,
+          "y": 27
+        },
+        {
+          "id": "bowQuiet",
+          "x": 45,
+          "y": 17
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "entry",
+        "bow"
+      ],
+      [
+        "entry",
+        "cove"
+      ],
+      [
+        "entry",
+        "galley"
+      ],
+      [
+        "entry",
+        "brig"
+      ],
+      [
+        "entry",
+        "officersNorth"
+      ],
+      [
+        "entry",
+        "officersSouth"
+      ],
+      [
+        "entry",
+        "pit"
+      ],
+      [
+        "entry",
+        "berth"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "lantern-passage",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            35,
+            24
+          ],
+          [
+            35,
+            17
+          ],
+          [
+            7,
+            17
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "破孔の船倉から中央通路を西へ、三つの隔壁扉と角灯を辿って船長室へ"
+      },
+      {
+        "id": "to-bow",
+        "from": "entry",
+        "to": "bow",
+        "waypoints": [
+          [
+            35,
+            24
+          ],
+          [
+            35,
+            17
+          ],
+          [
+            46,
+            17
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "船倉から船首の鎖庫へ"
+      }
+    ],
+    "visualSelfQa": {
+      "V01_primaryLandmarkReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "船尾の船長室だけが暖かい木床と絨毯を持ち、その終点の金箔張りの壇（3×7）に金の船長席・宝箱・地球儀・天体観測儀・金貨・燭台・紋章が集まる。壇に寄せた金色光と部屋全体の弱い金色光。通路沿いの角灯が先導する。"
+      },
+      "V02_themeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "沈没船と読める要素: 船腹の板壁、貫通する珊瑚、浸水した船倉、錆びた鎖、船牢、骨、貝。外は深海（深い水の壁）。"
+      },
+      "V03_routeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "破孔のシアン光から、暖色の角灯が三つの隔壁扉を越えて西へ連なる。通路は3マス幅で、荷物は通路の外にだけ置く。"
+      },
+      "V04_decorationSemanticCoherence": {
+        "status": "SELF_QA_PASS",
+        "note": "鎖・錆・骨は船牢と鎖庫、貝・ヒトデ・海藻は破孔と珊瑚、帳面・皿・毛布は各部屋の用途に限定。意味のない散布なし。"
+      },
+      "V05_density": {
+        "status": "SELF_QA_PASS",
+        "note": "船倉・厨房・士官室は物が密、船首は疎。通路と主役の周りには余白を残す。"
+      },
+      "V06_collisionReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "遮蔽は船体壁、隔壁、家具・樽・箱・檻、珊瑚、深い穴。浅い水は歩ける。絵と衝突に意味論ズレなし。"
+      },
+      "V07_screenshotDistinctiveness": {
+        "status": "SELF_QA_PASS",
+        "note": "暗いシアンの閉鎖空間と一点の金色。海上都市や氷河とは明度・構図が正反対。"
+      },
+      "V08_compositionIntent": {
+        "status": "SELF_QA_PASS",
+        "note": "corridor（船体を貫く中央通路と隔壁扉）+ landmark chain（角灯）+ reveal（船倉から船尾の金色へ）。"
+      }
+    },
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaacdccccdccccdccccdiijcdccccdccccdccaaaaaaaaaaaaaaa",
+    "aaaceeeeeeeeeedbbbbbbbdbbbbbbccdbbbbbcccdaaaaaaaaaaa",
+    "aaaceeeeeeeeeedbbbbbbbdbbbbbbbcdbbbbbbbbbjccaaaaaaaa",
+    "aaaceeeeeeeeeedbbbbbbbdbbbbbbbcdbbbbbbbbbbbdcaaaaaaa",
+    "aaadeeeeeeeeeedbbbbbbbdbbbbbbbbdbbbbbbaaaabdfccaaaaa",
+    "aaacmmmeeddeeddddbbdddddddbbddddbbbbbbaaaabdfffcaaaa",
+    "aaacmmmeeeeeeedbbbbbbbdbbbbbbbbbbbbbbbbabbbdfffcaaaa",
+    "aaacmmmeeeeeeeebbbbbbbbbbbbbbbbbbbffffffffffffffaaaa",
+    "aaaccmmeeeeeeeebbbbbbbbbbbbbbbbbbbffffffffffffffcaaa",
+    "aaadmmmeeeeeeeebbbbbbbbbbbbbbbbbbbffffffffffffffaaaa",
+    "aaacmmmeeeeeeedbbbbbbbdbbbbbbbbbblbbblbbbbbdfffcaaaa",
+    "aaacmmmeeeeeeedddbbdddddddbbddddblbbbbbbbbbdfffcaaaa",
+    "aaaceeeeeeeeeedccbbcccdbllllllbdbbbbbbbbbbbdfcdaaaaa",
+    "aaaceeeeeeeeeedcbcccbcdbllllllbdbbbbbbbbbbbdcaaaaaaa",
+    "aaadeeeeeeeeeedcbcccbcdbllllllbdlbbbbbbbbccdaaaaaaaa",
+    "aaaceeeeeeeeeedccccccbdbllllblbdlbbbbccdcaaaaaaaaaaa",
+    "aaaccdccjkdccccdccccdccccdccjidcccbgbaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaagghggghhaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaghhhgggghhhaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaghhgggggghhaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaghhgggggghhaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaahhhgggghhcaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaachhhhhhhaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ],
+  "objects": [
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    ".......hh.........h....s....h.......................",
+    "....f.....g.g...g...g...ll...m..pp..pp..............",
+    "....f........k..g.j.g......j.m..p...................",
+    ".....................f..ji....n..p..........m.......",
+    "..............................................q.....",
+    "....eb...e...............................m..........",
+    "....d...............................................",
+    ".....a..............................................",
+    "....d...............................................",
+    "....ec...e............................qm.m..........",
+    "................................m.........p..pq.....",
+    "........ji.......i....................p.p...........",
+    "....f.....jj....g...g...i.j..o..m.....d..p..........",
+    "....f........h..g...g...j....o...m......m...........",
+    "........uv...........h..m...sr......................",
+    "....................................................",
+    "....................................................",
+    "................................y......x............",
+    ".................................w..................",
+    "...............................z........u...........",
+    "......................................sy............",
+    ".................................t..................",
+    "....................................................",
+    "...................................................."
+  ],
+  "decorations": [
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "....C.C...B..D.C.C.B.....sG......D..................",
+    "........D....l....iG.C.D..B........C..CJB...........",
+    ".....h....k.k......B.B.Im.q...............B.........",
+    "....jB.........G............r.......uv..............",
+    "....jeb..........................y..................",
+    "......d.......................L.............z.......",
+    ".....bc.......o..G....o.G......o..............w.....",
+    "......aaaaa.........x...............................",
+    ".....bc.......ox......o........o...G.G.E.GyF.w......",
+    ".......................x.....L..F............x......",
+    "....jfb..g........G...............G.....AF..........",
+    "....j...................mn.L..w.G...F..H............",
+    ".....i.Hgm.................It.....x.......G.........",
+    ".....h.C..H............x.C.Bu.B.D..BF.C.............",
+    ".....D.J..B.C..........B...v..B..G..................",
+    "..................................C.C...............",
+    ".....................................C..............",
+    "...............................B.B.I................",
+    ".....................................F..............",
+    "..............................K....I...E............",
+    "....................................................",
+    "..................................B..C.E............",
+    "....................................................",
+    "...................................................."
+  ]
+}

@@ -1,0 +1,1047 @@
+[
+  {
+    "id": "climate-grid",
+    "name": "Gate N climate-grid",
+    "description": "Meaningful temperature and moisture climate cells architecture.",
+    "strategy": "climate-grid",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "moisture"
+      }
+    ],
+    "archetypes": [
+      {
+        "id": "high",
+        "biome": "meadow",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "temperature"
+            },
+            "operator": "gte",
+            "value": 0.52
+          }
+        ],
+        "pipeline": {
+          "type": "algorithmPipeline",
+          "resource": "worldgen-research-algorithms:hybrid-field-warp-value"
+        },
+        "weight": 1.2,
+        "priority": 2
+      },
+      {
+        "id": "balanced",
+        "biome": "forest",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "temperature"
+            },
+            "operator": "between",
+            "value": {
+              "min": 0.3,
+              "max": 0.52
+            }
+          }
+        ],
+        "weight": 1,
+        "priority": 1
+      },
+      {
+        "id": "base",
+        "biome": "marsh",
+        "weight": 1,
+        "priority": 0
+      }
+    ],
+    "budget": {
+      "maxWork": 1000000,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000
+    }
+  },
+  {
+    "id": "altitude-bands",
+    "name": "Gate N altitude-bands",
+    "description": "Meaningful monotonic elevation bands architecture.",
+    "strategy": "altitude-bands",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m02-elevation"
+      }
+    ],
+    "archetypes": [
+      {
+        "id": "high",
+        "biome": "alpine",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m02-elevation"
+            },
+            "operator": "gte",
+            "value": 0.59
+          }
+        ],
+        "pipeline": {
+          "type": "algorithmPipeline",
+          "resource": "worldgen-research-algorithms:hybrid-field-warp-worley"
+        },
+        "weight": 1.2,
+        "priority": 2
+      },
+      {
+        "id": "balanced",
+        "biome": "ridge",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m02-elevation"
+            },
+            "operator": "between",
+            "value": {
+              "min": 0.3,
+              "max": 0.59
+            }
+          }
+        ],
+        "weight": 1,
+        "priority": 1
+      },
+      {
+        "id": "base",
+        "biome": "snow",
+        "weight": 1,
+        "priority": 0
+      }
+    ],
+    "budget": {
+      "maxWork": 1000000,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000
+    }
+  },
+  {
+    "id": "moisture-gradient",
+    "name": "Gate N moisture-gradient",
+    "description": "Meaningful moisture gradient zones architecture.",
+    "strategy": "moisture-gradient",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m03-moisture"
+      }
+    ],
+    "archetypes": [
+      {
+        "id": "high",
+        "biome": "marsh",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m03-moisture"
+            },
+            "operator": "gte",
+            "value": 0.66
+          }
+        ],
+        "pipeline": {
+          "type": "algorithmPipeline",
+          "resource": "worldgen-research-algorithms:hybrid-field-thermal-gradient"
+        },
+        "weight": 1.2,
+        "priority": 2
+      },
+      {
+        "id": "balanced",
+        "biome": "riverlands",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m03-moisture"
+            },
+            "operator": "between",
+            "value": {
+              "min": 0.3,
+              "max": 0.66
+            }
+          }
+        ],
+        "weight": 1,
+        "priority": 1
+      },
+      {
+        "id": "base",
+        "biome": "wildflower",
+        "weight": 1,
+        "priority": 0
+      }
+    ],
+    "budget": {
+      "maxWork": 1000000,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000
+    }
+  },
+  {
+    "id": "watershed-mosaic",
+    "name": "Gate N watershed-mosaic",
+    "description": "Meaningful K1 watershed identity mosaic architecture.",
+    "strategy": "watershed-mosaic",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m04-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-moisture"
+      }
+    ],
+    "archetypes": [
+      {
+        "id": "high",
+        "biome": "riverlands",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m04-elevation"
+            },
+            "operator": "gte",
+            "value": 0.73
+          }
+        ],
+        "pipeline": {
+          "type": "algorithmPipeline",
+          "resource": "worldgen-research-algorithms:hybrid-field-thermal-fbm"
+        },
+        "weight": 1.2,
+        "priority": 2
+      },
+      {
+        "id": "balanced",
+        "biome": "meadow",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m04-elevation"
+            },
+            "operator": "between",
+            "value": {
+              "min": 0.3,
+              "max": 0.73
+            }
+          }
+        ],
+        "weight": 1,
+        "priority": 1
+      },
+      {
+        "id": "base",
+        "biome": "marsh",
+        "weight": 1,
+        "priority": 0
+      }
+    ],
+    "budget": {
+      "maxWork": 1000000,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000
+    }
+  },
+  {
+    "id": "voronoi-ecology",
+    "name": "Gate N voronoi-ecology",
+    "description": "Meaningful deterministic Voronoi ecology sites architecture.",
+    "strategy": "voronoi-ecology",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m05-roughness"
+      }
+    ],
+    "archetypes": [
+      {
+        "id": "high",
+        "biome": "forest",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m05-roughness"
+            },
+            "operator": "gte",
+            "value": 0.52
+          }
+        ],
+        "pipeline": {
+          "type": "algorithmPipeline",
+          "resource": "worldgen-research-algorithms:hybrid-field-hydraulic-simplex"
+        },
+        "weight": 1.2,
+        "priority": 2
+      },
+      {
+        "id": "balanced",
+        "biome": "wildflower",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m05-roughness"
+            },
+            "operator": "between",
+            "value": {
+              "min": 0.3,
+              "max": 0.52
+            }
+          }
+        ],
+        "weight": 1,
+        "priority": 1
+      },
+      {
+        "id": "base",
+        "biome": "crystal",
+        "weight": 1,
+        "priority": 0
+      }
+    ],
+    "budget": {
+      "maxWork": 1000000,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000
+    }
+  },
+  {
+    "id": "patch-mosaic",
+    "name": "Gate N patch-mosaic",
+    "description": "Meaningful coherent global patch mosaic architecture.",
+    "strategy": "patch-mosaic",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m06-geology"
+      }
+    ],
+    "archetypes": [
+      {
+        "id": "high",
+        "biome": "desert",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m06-geology"
+            },
+            "operator": "gte",
+            "value": 0.59
+          }
+        ],
+        "pipeline": {
+          "type": "algorithmPipeline",
+          "resource": "worldgen-research-algorithms:hybrid-field-hydraulic-diamond"
+        },
+        "weight": 1.2,
+        "priority": 2
+      },
+      {
+        "id": "balanced",
+        "biome": "oasis",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m06-geology"
+            },
+            "operator": "between",
+            "value": {
+              "min": 0.3,
+              "max": 0.59
+            }
+          }
+        ],
+        "weight": 1,
+        "priority": 1
+      },
+      {
+        "id": "base",
+        "biome": "badlands",
+        "weight": 1,
+        "priority": 0
+      }
+    ],
+    "budget": {
+      "maxWork": 1000000,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000
+    }
+  },
+  {
+    "id": "nested-biomes",
+    "name": "Gate N nested-biomes",
+    "description": "Meaningful coarse and fine nested pockets architecture.",
+    "strategy": "nested-biomes",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m07-fertility"
+      }
+    ],
+    "archetypes": [
+      {
+        "id": "high",
+        "biome": "cave",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m07-fertility"
+            },
+            "operator": "gte",
+            "value": 0.66
+          }
+        ],
+        "pipeline": {
+          "type": "algorithmPipeline",
+          "resource": "worldgen-research-algorithms:hybrid-field-thermal-midpoint"
+        },
+        "weight": 1.2,
+        "priority": 2
+      },
+      {
+        "id": "balanced",
+        "biome": "ruins",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m07-fertility"
+            },
+            "operator": "between",
+            "value": {
+              "min": 0.3,
+              "max": 0.66
+            }
+          }
+        ],
+        "weight": 1,
+        "priority": 1
+      },
+      {
+        "id": "base",
+        "biome": "crystal",
+        "weight": 1,
+        "priority": 0
+      }
+    ],
+    "budget": {
+      "maxWork": 1000000,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000
+    }
+  },
+  {
+    "id": "coast-gradient",
+    "name": "Gate N coast-gradient",
+    "description": "Meaningful K1 coast-distance gradient architecture.",
+    "strategy": "coast-gradient",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m08-temperature"
+      }
+    ],
+    "archetypes": [
+      {
+        "id": "high",
+        "biome": "coast",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m08-temperature"
+            },
+            "operator": "gte",
+            "value": 0.73
+          }
+        ],
+        "pipeline": {
+          "type": "algorithmPipeline",
+          "resource": "worldgen-research-algorithms:hybrid-field-hydraulic-fault"
+        },
+        "weight": 1.2,
+        "priority": 2
+      },
+      {
+        "id": "balanced",
+        "biome": "island",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m08-temperature"
+            },
+            "operator": "between",
+            "value": {
+              "min": 0.3,
+              "max": 0.73
+            }
+          }
+        ],
+        "weight": 1,
+        "priority": 1
+      },
+      {
+        "id": "base",
+        "biome": "marsh",
+        "weight": 1,
+        "priority": 0
+      }
+    ],
+    "budget": {
+      "maxWork": 1000000,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000
+    }
+  },
+  {
+    "id": "river-corridor",
+    "name": "Gate N river-corridor",
+    "description": "Meaningful K1 river-distance corridors architecture.",
+    "strategy": "river-corridor",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m09-moisture"
+      }
+    ],
+    "archetypes": [
+      {
+        "id": "high",
+        "biome": "riverlands",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m09-moisture"
+            },
+            "operator": "gte",
+            "value": 0.52
+          }
+        ],
+        "pipeline": {
+          "type": "algorithmPipeline",
+          "resource": "worldgen-research-algorithms:hybrid-geometry-poisson-delaunay"
+        },
+        "weight": 1.2,
+        "priority": 2
+      },
+      {
+        "id": "balanced",
+        "biome": "marsh",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m09-moisture"
+            },
+            "operator": "between",
+            "value": {
+              "min": 0.3,
+              "max": 0.52
+            }
+          }
+        ],
+        "weight": 1,
+        "priority": 1
+      },
+      {
+        "id": "base",
+        "biome": "meadow",
+        "weight": 1,
+        "priority": 0
+      }
+    ],
+    "budget": {
+      "maxWork": 1000000,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000
+    }
+  },
+  {
+    "id": "ridge-valley",
+    "name": "Gate N ridge-valley",
+    "description": "Meaningful K1 ridge and valley contrast architecture.",
+    "strategy": "ridge-valley",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m10-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m10-roughness"
+      }
+    ],
+    "archetypes": [
+      {
+        "id": "high",
+        "biome": "ridge",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m10-elevation"
+            },
+            "operator": "gte",
+            "value": 0.59
+          }
+        ],
+        "pipeline": {
+          "type": "algorithmPipeline",
+          "resource": "worldgen-research-algorithms:hybrid-geometry-poisson-gabriel"
+        },
+        "weight": 1.2,
+        "priority": 2
+      },
+      {
+        "id": "balanced",
+        "biome": "alpine",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m10-elevation"
+            },
+            "operator": "between",
+            "value": {
+              "min": 0.3,
+              "max": 0.59
+            }
+          }
+        ],
+        "weight": 1,
+        "priority": 1
+      },
+      {
+        "id": "base",
+        "biome": "riverlands",
+        "weight": 1,
+        "priority": 0
+      }
+    ],
+    "budget": {
+      "maxWork": 1000000,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000
+    }
+  },
+  {
+    "id": "island-zonation",
+    "name": "Gate N island-zonation",
+    "description": "Meaningful macro island and coast-interior zones architecture.",
+    "strategy": "island-zonation",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m11-continentality"
+      }
+    ],
+    "archetypes": [
+      {
+        "id": "high",
+        "biome": "island",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m11-continentality"
+            },
+            "operator": "gte",
+            "value": 0.66
+          }
+        ],
+        "pipeline": {
+          "type": "algorithmPipeline",
+          "resource": "worldgen-research-algorithms:hybrid-geometry-poisson-relative"
+        },
+        "weight": 1.2,
+        "priority": 2
+      },
+      {
+        "id": "balanced",
+        "biome": "coast",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m11-continentality"
+            },
+            "operator": "between",
+            "value": {
+              "min": 0.3,
+              "max": 0.66
+            }
+          }
+        ],
+        "weight": 1,
+        "priority": 1
+      },
+      {
+        "id": "base",
+        "biome": "tundra",
+        "weight": 1,
+        "priority": 0
+      }
+    ],
+    "budget": {
+      "maxWork": 1000000,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000
+    }
+  },
+  {
+    "id": "disturbance-mosaic",
+    "name": "Gate N disturbance-mosaic",
+    "description": "Meaningful disturbance field plus patch identity architecture.",
+    "strategy": "disturbance-mosaic",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m12-disturbance"
+      }
+    ],
+    "archetypes": [
+      {
+        "id": "high",
+        "biome": "ruins",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m12-disturbance"
+            },
+            "operator": "gte",
+            "value": 0.73
+          }
+        ],
+        "pipeline": {
+          "type": "algorithmPipeline",
+          "resource": "worldgen-research-algorithms:hybrid-geometry-poisson-lloyd"
+        },
+        "weight": 1.2,
+        "priority": 2
+      },
+      {
+        "id": "balanced",
+        "biome": "badlands",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m12-disturbance"
+            },
+            "operator": "between",
+            "value": {
+              "min": 0.3,
+              "max": 0.73
+            }
+          }
+        ],
+        "weight": 1,
+        "priority": 1
+      },
+      {
+        "id": "base",
+        "biome": "desert",
+        "weight": 1,
+        "priority": 0
+      }
+    ],
+    "budget": {
+      "maxWork": 1000000,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000
+    }
+  },
+  {
+    "id": "radial-ecology",
+    "name": "Gate N radial-ecology",
+    "description": "Meaningful region-centered radial ecology architecture.",
+    "strategy": "radial-ecology",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "fertility"
+      }
+    ],
+    "archetypes": [
+      {
+        "id": "high",
+        "biome": "city",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "fertility"
+            },
+            "operator": "gte",
+            "value": 0.52
+          }
+        ],
+        "pipeline": {
+          "type": "algorithmPipeline",
+          "resource": "worldgen-research-algorithms:hybrid-geometry-delaunay-mst"
+        },
+        "weight": 1.2,
+        "priority": 2
+      },
+      {
+        "id": "balanced",
+        "biome": "ruins",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "fertility"
+            },
+            "operator": "between",
+            "value": {
+              "min": 0.3,
+              "max": 0.52
+            }
+          }
+        ],
+        "weight": 1,
+        "priority": 1
+      },
+      {
+        "id": "base",
+        "biome": "meadow",
+        "weight": 1,
+        "priority": 0
+      }
+    ],
+    "budget": {
+      "maxWork": 1000000,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000
+    }
+  },
+  {
+    "id": "linear-succession",
+    "name": "Gate N linear-succession",
+    "description": "Meaningful world-coordinate linear succession architecture.",
+    "strategy": "linear-succession",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m02-rainfall"
+      }
+    ],
+    "archetypes": [
+      {
+        "id": "high",
+        "biome": "city",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m02-rainfall"
+            },
+            "operator": "gte",
+            "value": 0.59
+          }
+        ],
+        "pipeline": {
+          "type": "algorithmPipeline",
+          "resource": "worldgen-research-algorithms:hybrid-geometry-lloyd-delaunay"
+        },
+        "weight": 1.2,
+        "priority": 2
+      },
+      {
+        "id": "balanced",
+        "biome": "riverlands",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m02-rainfall"
+            },
+            "operator": "between",
+            "value": {
+              "min": 0.3,
+              "max": 0.59
+            }
+          }
+        ],
+        "weight": 1,
+        "priority": 1
+      },
+      {
+        "id": "base",
+        "biome": "ridge",
+        "weight": 1,
+        "priority": 0
+      }
+    ],
+    "budget": {
+      "maxWork": 1000000,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000
+    }
+  },
+  {
+    "id": "settlement-gradient",
+    "name": "Gate N settlement-gradient",
+    "description": "Meaningful Settlement Intent distance gradient architecture.",
+    "strategy": "settlement-gradient",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m03-temperature"
+      }
+    ],
+    "archetypes": [
+      {
+        "id": "high",
+        "biome": "city",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m03-temperature"
+            },
+            "operator": "gte",
+            "value": 0.66
+          }
+        ],
+        "pipeline": {
+          "type": "algorithmPipeline",
+          "resource": "worldgen-research-algorithms:hybrid-geometry-bsp-centroid-delaunay"
+        },
+        "weight": 1.2,
+        "priority": 2
+      },
+      {
+        "id": "balanced",
+        "biome": "oasis",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m03-temperature"
+            },
+            "operator": "between",
+            "value": {
+              "min": 0.3,
+              "max": 0.66
+            }
+          }
+        ],
+        "weight": 1,
+        "priority": 1
+      },
+      {
+        "id": "base",
+        "biome": "coast",
+        "weight": 1,
+        "priority": 0
+      }
+    ],
+    "budget": {
+      "maxWork": 1000000,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000
+    }
+  },
+  {
+    "id": "hybrid-field",
+    "name": "Gate N hybrid-field",
+    "description": "Meaningful weighted multi-field combination architecture.",
+    "strategy": "hybrid-field",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m04-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-roughness"
+      }
+    ],
+    "archetypes": [
+      {
+        "id": "high",
+        "biome": "crystal",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m04-elevation"
+            },
+            "operator": "gte",
+            "value": 0.73
+          }
+        ],
+        "pipeline": {
+          "type": "algorithmPipeline",
+          "resource": "worldgen-research-algorithms:hybrid-geometry-scatter-centroid-gabriel"
+        },
+        "weight": 1.2,
+        "priority": 2
+      },
+      {
+        "id": "balanced",
+        "biome": "forest",
+        "predicates": [
+          {
+            "field": {
+              "type": "environmentalField",
+              "resource": "m04-elevation"
+            },
+            "operator": "between",
+            "value": {
+              "min": 0.3,
+              "max": 0.73
+            }
+          }
+        ],
+        "weight": 1,
+        "priority": 1
+      },
+      {
+        "id": "base",
+        "biome": "wildflower",
+        "weight": 1,
+        "priority": 0
+      }
+    ],
+    "budget": {
+      "maxWork": 1000000,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000
+    }
+  }
+]
+

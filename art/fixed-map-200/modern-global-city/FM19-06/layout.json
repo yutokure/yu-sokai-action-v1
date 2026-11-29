@@ -1,0 +1,439 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM19-06",
+  "id": "fm19-06",
+  "name": "地下駐車場",
+  "description": "柱と白線が規則的に並ぶ地下駐車場。大きく空けた中央通路の先で、金色の階段前室が唯一の暖色になる。",
+  "tags": [
+    "fixed-map-200",
+    "fm-19",
+    "modern-global-city",
+    "indoor"
+  ],
+  "visualScene": "fm19-06-light",
+  "legend": {
+    "floor": {
+      "p": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-concrete",
+        "appearance": {
+          "tint": "#cbd2d6"
+        }
+      },
+      "r": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-asphalt",
+        "appearance": {
+          "tint": "#687486"
+        }
+      },
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-concrete",
+        "appearance": {
+          "tint": "#f1eee0"
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#d6b968"
+        }
+      }
+    },
+    "wall": {
+      "#": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-concrete",
+        "appearance": {
+          "tint": "#657285"
+        }
+      }
+    },
+    "object": {
+      "C": {
+        "asset": "core:obstacle-office-desk",
+        "collision": "blocking"
+      },
+      "D": {
+        "asset": "core:obstacle-vending-machine",
+        "collision": "blocking"
+      },
+      "E": {
+        "asset": "core:obstacle-locker-bank",
+        "collision": "blocking"
+      },
+      "I": {
+        "asset": "core:obstacle-stone-column",
+        "collision": "blocking"
+      },
+      "O": {
+        "asset": "core:obstacle-pallet-stack",
+        "collision": "blocking"
+      },
+      "P": {
+        "asset": "core:obstacle-traffic-barrier",
+        "collision": "blocking"
+      }
+    },
+    "decoration": {
+      "A": {
+        "asset": "core:decor-street-lamp"
+      },
+      "B": {
+        "asset": "core:decor-road-sign"
+      },
+      "C": {
+        "asset": "core:decor-road-marking"
+      },
+      "D": {
+        "asset": "core:decor-drain-grate"
+      },
+      "M": {
+        "asset": "core:decor-warning-stripe"
+      },
+      "R": {
+        "asset": "core:decor-escape-marker"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm19",
+    "name": "Fixed Map 200 — Modern Global City",
+    "version": "0.1.0",
+    "author": "Yu Sokai Action Project",
+    "description": "FM-19 isolated content candidate; ten overseas public spaces. Production certification blocked by FM-07.",
+    "features": [
+      "core-procedural-assets-v1"
+    ],
+    "imports": [
+      {
+        "pack": "yu-standard-tiles",
+        "version": "^1.1.0",
+        "required": true,
+        "allow": [
+          "materialSet:standard-materials"
+        ]
+      }
+    ]
+  },
+  "scene": {
+    "id": "fm19-06-light",
+    "name": "地下駐車場 — atmosphere",
+    "coreStyle": {
+      "theme": "core:scene-modern-metropolis",
+      "decorationDensity": 0
+    },
+    "lighting": {
+      "ambientColor": "#e5e6eb",
+      "ambientIntensity": 0.88,
+      "lights": [
+        {
+          "x": 8.5,
+          "y": 18.5,
+          "radius": 5,
+          "color": "#dbe6ff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 20.5,
+          "y": 18.5,
+          "radius": 5,
+          "color": "#dbe6ff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 32.5,
+          "y": 18.5,
+          "radius": 5,
+          "color": "#dbe6ff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 41.5,
+          "y": 11.5,
+          "radius": 5,
+          "color": "#dbe6ff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "colorGrading": [
+      {
+        "type": "contrast",
+        "strength": 0.1
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.04,
+        "blur": 1
+      },
+      {
+        "type": "vignette",
+        "strength": 0.12
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "M",
+    "spatialStructure": [
+      "Corridor",
+      "Symmetry"
+    ],
+    "densityClass": "low",
+    "primaryLandmark": "Gold-lit stair/lift landing at the end of the east parking aisle",
+    "themeStatement": "柱と白線が規則的に並ぶ地下駐車場。大きく空けた中央通路の先で、金色の階段前室が唯一の暖色になる。",
+    "firstView": "空いた走行通路と白線、奥の暖色の避難前室。",
+    "sightline": "Repeated concrete piers frame a long aisle terminating at the gold landing.",
+    "mainRoute": "Central drive aisle → east end → lift/stair landing → south-west return.",
+    "gameplayMovementSpace": "Clear central drive spine with two side aisles; open parking bays form optional detours.",
+    "decorationPlan": "Road marks in drive aisles, warning stripes only at stored pallets, escape sign at stair landing.",
+    "materialLanguage": "Asphalt, white parking dividers, concrete piers and warm landing tile.",
+    "lightingIntent": "Even public-interior illumination, localized warm service counters.",
+    "distinctiveVisualHook": "One warm exit-like landing in a cool repeated column field.",
+    "distinctionFromOtherNine": "Smallest sparse utility space; emptiness communicates parking circulation.",
+    "primaryLandmarkBounds": [
+      36,
+      3,
+      44,
+      11
+    ],
+    "anchors": {
+      "entry": {
+        "x": 24,
+        "y": 19,
+        "label": "Authored arrival / interior transition staging"
+      },
+      "primaryLandmarkAccess": {
+        "x": 38,
+        "y": 6,
+        "label": "Primary landmark approach"
+      },
+      "exit": {
+        "x": 5,
+        "y": 31,
+        "label": "Return/transition staging (not a new runtime portal)"
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "secondary",
+          "x": 41,
+          "y": 29,
+          "label": "Supporting landmark approach"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "runtime-spawn",
+          "x": 24,
+          "y": 19,
+          "label": "Expected centre-nearest runtime spawn"
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "quiet",
+          "x": 8,
+          "y": 9,
+          "label": "Quiet public-space pocket"
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "exit"
+      ],
+      [
+        "entry",
+        "secondary"
+      ],
+      [
+        "entry",
+        "quiet"
+      ],
+      [
+        "runtime-spawn",
+        "entry"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "entry-to-primaryLandmarkAccess",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            24,
+            19
+          ],
+          [
+            38,
+            19
+          ],
+          [
+            38,
+            6
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "Central drive aisle → east end → lift/stair landing → south-west return."
+      },
+      {
+        "id": "primaryLandmarkAccess-to-exit",
+        "from": "primaryLandmarkAccess",
+        "to": "exit",
+        "waypoints": [
+          [
+            38,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            31
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "Central drive aisle → east end → lift/stair landing → south-west return."
+      }
+    ],
+    "intendedEnclosures": [],
+    "audioIntent": {
+      "binding": null,
+      "reason": "No modern-city audio export in declared dependency; retain host music policy. No invented audio ID or duplicate media."
+    }
+  },
+  "terrain": [
+    "################################################",
+    "################################################",
+    "##rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr##",
+    "##rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrgggggggggr##",
+    "##rpppipppprirrrrrirrrrrirrrrrirrrrrgggiiiiigr##",
+    "##rpppipppprirrrrrirrrrrirrrrrirrrrrgggiiiiigr##",
+    "##rpppipppprirrrrrirrrrrirrrrrirrrrrgggggggggr##",
+    "##rpppipppprirrrrrirrrrrirrrrrirrrrrgggiiiiigr##",
+    "##rpppipppprirrrrrirrrrrirrrrrirrrrrgggiiiiigr##",
+    "##rrrrirrrrrirrrrrirrrrrirrrrrirrrrrgggggggggr##",
+    "##rrrrirrrrrirrrrrirrrrrirrrrrirrrrrrrrrrrrrrr##",
+    "##rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr##",
+    "##rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr##",
+    "##rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr##",
+    "##rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr##",
+    "##rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr##",
+    "##rrrpppppppppppppppppppppppppppppppppppppprrr##",
+    "##rrrpppppppppppppppppppppppppppppppppppppprrr##",
+    "##rrrpppppppppppppppppppppppppppppppppppppprrr##",
+    "##rrrpppppppppppppppppppppppppppppppppppppprrr##",
+    "##rrrpppppppppppppppppppppppppppppppppppppprrr##",
+    "##rrrpppppppppppppppppppppppppppppppppppppprrr##",
+    "##rrrpppppppppppppppppppppppppppppppppppppprrr##",
+    "##rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr##",
+    "##rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr##",
+    "##rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr##",
+    "##rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr##",
+    "##rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr##",
+    "##rrrrirrrrrirrrrrirrrrrirrrrrirrrrrrrrrrrrrrr##",
+    "##rrrrirrrrrirrrrrirrrrrirrrrrirrrrrrrrrrrrrrr##",
+    "##rrrrirrrrrirrrrrirrrrrirrrrrirrrrrrrrrrrrrrr##",
+    "##rrrrirrrrrirrrrrirrrrrirrrrrirrrrrrrrrrrrrrr##",
+    "##rrrrirrrrrirrrrrirrrrrirrrrrirrrrrrrrrrrrrrr##",
+    "##rrrrirrrrrirrrrrirrrrrirrrrrirrrrrrrrrrrrrrr##",
+    "##rrrrirrrrrirrrrrirrrrrirrrrrirrrrrrrrrrrrrrr##",
+    "##rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr##",
+    "################################################",
+    "################################################"
+  ],
+  "objects": [
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    ".............O..................................",
+    "................................................",
+    ".........I.....I.....I.....I.....I..............",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "..........P..........P..........P...............",
+    "................................................",
+    "................................................",
+    "................................................",
+    "....C...........................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "..........P..........P..........P...............",
+    "................................................",
+    "................................................",
+    "................................................",
+    "..........................................D.....",
+    ".........................O......................",
+    "..........................................E.....",
+    ".........I.....I.....I.....I.....I..............",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................"
+  ],
+  "decorations": [
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    ".....................................R..........",
+    ".............M..................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "........................C...........B....A......",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "........A...........A...........A...............",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "...........................................D....",
+    "................................................",
+    "................................................",
+    "........................C.......................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    ".........................M......................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................"
+  ]
+}

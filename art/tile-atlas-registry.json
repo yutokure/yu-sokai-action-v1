@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "policy": "Every new or changed tile atlas requires individually generated OpenAI ImageGen material families, hash-bound visual review, and an authoring manifest.",
+  "entries": [
+    {
+      "id": "base-game-tiles",
+      "atlas": "assets/tiles-atlas.png",
+      "policy": "legacy-exempt",
+      "sha256": "69b29905be7b0f9f6b54f1466fbeeaef695ef12f875e2725ef629a1f9c8bd914",
+      "reason": "Existing base-game atlas is outside the Fantasy Realms repair. Any byte change invalidates this exemption."
+    },
+    {
+      "id": "yu-standard-tiles",
+      "atlas": "generated/yu-standard-tiles/assets/tiles/atlas.png",
+      "metadata": "generated/yu-standard-tiles/assets/tiles/atlas.meta.json",
+      "authoring": "art/standard-tiles/atlas.authoring.json",
+      "approval": "art/standard-tiles/atlas.approval.json",
+      "policy": "library-authoring-required"
+    },
+    {
+      "id": "fantasy-arcane",
+      "realm": "arcane",
+      "atlas": "generated/fantasy-realms/fantasy-arcane/assets/tiles/atlas.png",
+      "authoring": "art/fantasy-realms/arcane/tiles/atlas.authoring.json",
+      "policy": "authoring-required"
+    },
+    {
+      "id": "fantasy-shadow",
+      "realm": "shadow",
+      "atlas": "generated/fantasy-realms/fantasy-shadow/assets/tiles/atlas.png",
+      "authoring": "art/fantasy-realms/shadow/tiles/atlas.authoring.json",
+      "policy": "authoring-required"
+    },
+    {
+      "id": "fantasy-infernal",
+      "realm": "infernal",
+      "atlas": "generated/fantasy-realms/fantasy-infernal/assets/tiles/atlas.png",
+      "authoring": "art/fantasy-realms/infernal/tiles/atlas.authoring.json",
+      "policy": "authoring-required"
+    },
+    {
+      "id": "fantasy-frost",
+      "realm": "frost",
+      "atlas": "generated/fantasy-realms/fantasy-frost/assets/tiles/atlas.png",
+      "authoring": "art/fantasy-realms/frost/tiles/atlas.authoring.json",
+      "policy": "authoring-required"
+    },
+    {
+      "id": "fantasy-tidemire",
+      "realm": "tidemire",
+      "atlas": "generated/fantasy-realms/fantasy-tidemire/assets/tiles/atlas.png",
+      "policy": "authoring-required",
+      "authoring": "art/fantasy-realms/tidemire/tiles/atlas.authoring.json"
+    },
+    {
+      "id": "fantasy-sunlands",
+      "realm": "sunlands",
+      "atlas": "generated/fantasy-realms/fantasy-sunlands/assets/tiles/atlas.png",
+      "policy": "authoring-required",
+      "authoring": "art/fantasy-realms/sunlands/tiles/atlas.authoring.json"
+    },
+    {
+      "id": "fantasy-celestial",
+      "realm": "celestial",
+      "atlas": "generated/fantasy-realms/fantasy-celestial/assets/tiles/atlas.png",
+      "policy": "authoring-required",
+      "authoring": "art/fantasy-realms/celestial/tiles/atlas.authoring.json"
+    },
+    {
+      "id": "fantasy-crown",
+      "realm": "crown",
+      "atlas": "generated/fantasy-realms/fantasy-crown/assets/tiles/atlas.png",
+      "policy": "authoring-required",
+      "authoring": "art/fantasy-realms/crown/tiles/atlas.authoring.json"
+    },
+    {
+      "id": "fantasy-deepforge",
+      "realm": "deepforge",
+      "atlas": "generated/fantasy-realms/fantasy-deepforge/assets/tiles/atlas.png",
+      "policy": "authoring-required",
+      "authoring": "art/fantasy-realms/deepforge/tiles/atlas.authoring.json"
+    },
+    {
+      "id": "fantasy-jade",
+      "realm": "jade",
+      "atlas": "generated/fantasy-realms/fantasy-jade/assets/tiles/atlas.png",
+      "policy": "authoring-required",
+      "authoring": "art/fantasy-realms/jade/tiles/atlas.authoring.json"
+    },
+    {
+      "id": "fantasy-sylvan",
+      "realm": "sylvan",
+      "atlas": "generated/fantasy-realms/fantasy-sylvan/assets/tiles/atlas.png",
+      "policy": "authoring-required",
+      "authoring": "art/fantasy-realms/sylvan/tiles/atlas.authoring.json"
+    },
+    {
+      "id": "fantasy-ruins",
+      "realm": "ruins",
+      "atlas": "generated/fantasy-realms/fantasy-ruins/assets/tiles/atlas.png",
+      "policy": "authoring-required",
+      "authoring": "art/fantasy-realms/ruins/tiles/atlas.authoring.json"
+    }
+  ]
+}

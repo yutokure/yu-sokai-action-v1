@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "manifest.schema.json",
+  "title": "Yu Sokai Action WorldGen Visual MOD 3.0 manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["api", "kind", "id", "name", "version", "author"],
+  "properties": {
+    "api": { "const": "3.0" },
+    "kind": { "const": "map-visual" },
+    "id": { "$ref": "resources.schema.json#/$defs/slug" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$" },
+    "author": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "description": { "type": "string", "maxLength": 2000 },
+    "minimumRuntime": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+    "features": {
+      "type": "array", "maxItems": 32, "uniqueItems": true,
+      "items": { "enum": [
+        "global-field-seeding-v1", "fantasy-exploration-v2", "indexed-map-output-v1", "local-biome-scenes-v1",
+        "filtered-decorations-v1", "candidate-landmarks-v1", "fixed-region-map-v1",
+        "semantic-material-bindings-v1", "core-procedural-assets-v1"
+        , "worldgen-profiles-v1", "terrain-modifiers-v1", "resource-federation-v1", "catalog-recipes-v1", "semantic-features-v1", "worldgen-family-kernels-v2", "terrain-modifiers-v2",
+        "modifier-kernels-v1", "cross-realm-palette-v1", "world-composition-v1", "visual-recipes-v1",
+        "algorithm-kernels-v1", "algorithm-pipelines-v1", "pipeline-runtime-envelope-v1", "mme-noise-v2", "mme-coast-material-v2", "wfc-overlapping-strict-v1", "poisson-disk-numeric-v2", "macro-landmass-v1", "environmental-fields-v1",
+        "macro-feature-network-v1", "biome-architecture-v1", "ecotone-v1", "world-geography-v1", "fixed-geography-v1"
+      ] }
+    },
+    "mediaProfile": { "enum": ["normal", "large"], "default": "normal" },
+    "usePolicy": { "enum": ["self-only", "dependencies", "allow-list", "tag-query", "all-enabled"] },
+    "defaultVisualScene": { "$ref": "resources.schema.json#/$defs/reference" },
+    "defaultAudioScene": { "$ref": "resources.schema.json#/$defs/reference" },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "generators": { "$ref": "#/$defs/contentPaths" },
+        "modifiers": { "$ref": "#/$defs/contentPaths" },
+        "biomes": { "$ref": "#/$defs/contentPaths" },
+        "materialSets": { "$ref": "#/$defs/contentPaths" },
+        "imageAtlases": { "$ref": "#/$defs/contentPaths" },
+        "visualScenes": { "$ref": "#/$defs/contentPaths" },
+        "decorationSets": { "$ref": "#/$defs/contentPaths" },
+        "surfaceTreatmentSets": { "$ref": "#/$defs/contentPaths" },
+        "animations": { "$ref": "#/$defs/contentPaths" },
+        "particleEmitters": { "$ref": "#/$defs/contentPaths" },
+        "audioScenes": { "$ref": "#/$defs/contentPaths" },
+        "fixedMaps": { "$ref": "#/$defs/contentPaths" },
+        "realmProfiles": { "$ref": "#/$defs/contentPaths" }, "palettes": { "$ref": "#/$defs/contentPaths" },
+        "assetCollections": { "$ref": "#/$defs/contentPaths" }, "generatorTemplates": { "$ref": "#/$defs/contentPaths" },
+        "catalogRecipes": { "$ref": "#/$defs/contentPaths" }, "objectSets": { "$ref": "#/$defs/contentPaths" },
+        "audioAssets": { "$ref": "#/$defs/contentPaths" },
+        "worldArchitectures": { "$ref": "#/$defs/contentPaths" },
+        "worldCompositions": { "$ref": "#/$defs/contentPaths" },
+        "algorithmKernels": { "$ref": "#/$defs/contentPaths" },
+        "algorithmPipelines": { "$ref": "#/$defs/contentPaths" },
+        "macroLandmasses": { "$ref": "#/$defs/contentPaths" },
+        "environmentalFields": { "$ref": "#/$defs/contentPaths" },
+        "macroFeatureNetworks": { "$ref": "#/$defs/contentPaths" },
+        "biomeArchitectures": { "$ref": "#/$defs/contentPaths" },
+        "ecotoneProfiles": { "$ref": "#/$defs/contentPaths" },
+        "worldGeographies": { "$ref": "#/$defs/contentPaths" }
+      }
+    },
+    "imports": {
+      "type": "array", "maxItems": 64, "items": {
+        "type": "object", "additionalProperties": false, "required": ["pack", "version"],
+        "properties": {
+          "pack": { "$ref": "resources.schema.json#/$defs/slug" }, "version": { "type": "string", "maxLength": 80 },
+          "required": { "type": "boolean", "default": true },
+          "allow": { "type": "array", "maxItems": 4096, "uniqueItems": true, "items": { "type": "string", "pattern": "^(?:generator|modifier|biome|materialSet|imageAtlas|visualScene|decorationSet|surfaceTreatmentSet|animation|particleEmitter|audioScene|fixedMap|realmProfile|palette|assetCollection|generatorTemplate|catalogRecipe|objectSet|audioAsset|worldArchitecture|worldComposition|algorithmKernel|algorithmPipeline|macroLandmass|environmentalField|macroFeatureNetwork|biomeArchitecture|ecotoneProfile|worldGeography):[a-z0-9][a-z0-9_-]{0,63}$" } },
+          "fallbacks": { "type": "object", "maxProperties": 4096, "additionalProperties": { "$ref": "resources.schema.json#/$defs/reference" } }
+        }
+      }
+    },
+    "exports": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "generator": { "$ref": "#/$defs/exportIds" }, "modifier": { "$ref": "#/$defs/exportIds" }, "biome": { "$ref": "#/$defs/exportIds" },
+        "materialSet": { "$ref": "#/$defs/exportIds" }, "imageAtlas": { "$ref": "#/$defs/exportIds" },
+        "visualScene": { "$ref": "#/$defs/exportIds" }, "decorationSet": { "$ref": "#/$defs/exportIds" },
+        "surfaceTreatmentSet": { "$ref": "#/$defs/exportIds" },
+        "animation": { "$ref": "#/$defs/exportIds" }, "particleEmitter": { "$ref": "#/$defs/exportIds" },
+        "audioScene": { "$ref": "#/$defs/exportIds" }, "fixedMap": { "$ref": "#/$defs/exportIds" },
+        "realmProfile": { "$ref": "#/$defs/exportIds" }, "palette": { "$ref": "#/$defs/exportIds" },
+        "assetCollection": { "$ref": "#/$defs/exportIds" }, "generatorTemplate": { "$ref": "#/$defs/exportIds" },
+        "catalogRecipe": { "$ref": "#/$defs/exportIds" }, "objectSet": { "$ref": "#/$defs/exportIds" },
+        "audioAsset": { "$ref": "#/$defs/exportIds" },
+        "worldArchitecture": { "$ref": "#/$defs/exportIds" },
+         "worldComposition": { "$ref": "#/$defs/exportIds" },
+         "algorithmKernel": { "$ref": "#/$defs/exportIds" },
+         "algorithmPipeline": { "$ref": "#/$defs/exportIds" },
+         "macroLandmass": { "$ref": "#/$defs/exportIds" },
+         "environmentalField": { "$ref": "#/$defs/exportIds" },
+         "macroFeatureNetwork": { "$ref": "#/$defs/exportIds" },
+         "biomeArchitecture": { "$ref": "#/$defs/exportIds" },
+         "ecotoneProfile": { "$ref": "#/$defs/exportIds" },
+         "worldGeography": { "$ref": "#/$defs/exportIds" }
+      }
+    },
+    "generators": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/generator" } },
+    "modifiers": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/modifier" } },
+    "biomes": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/biome" } },
+    "materialSets": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/materialSet" } },
+    "imageAtlases": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/imageAtlas" } },
+    "visualScenes": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/visualScene" } },
+    "decorationSets": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/decorationSet" } },
+    "surfaceTreatmentSets": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/surfaceTreatmentSet" } },
+    "animations": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/animation" } },
+    "particleEmitters": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/particleEmitter" } },
+    "audioScenes": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/audioScene" } },
+    "fixedMaps": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/fixedMap" } },
+    "realmProfiles": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/realmProfile" } },
+    "palettes": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/palette" } },
+    "assetCollections": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/assetCollection" } },
+    "generatorTemplates": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/generatorTemplate" } },
+    "catalogRecipes": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/catalogRecipe" } },
+    "objectSets": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/objectSet" } },
+    "audioAssets": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/audioAsset" } },
+    "worldArchitectures": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/worldArchitecture" } },
+    "worldCompositions": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/worldComposition" } },
+    "algorithmKernels": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/algorithmKernel" } },
+    "algorithmPipelines": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/algorithmPipeline" } },
+    "macroLandmasses": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/macroLandmass" } },
+    "environmentalFields": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/environmentalField" } },
+    "macroFeatureNetworks": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/macroFeatureNetwork" } },
+    "biomeArchitectures": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/biomeArchitecture" } },
+    "ecotoneProfiles": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/ecotoneProfile" } },
+    "worldGeographies": { "type": "array", "maxItems": 4096, "items": { "$ref": "resources.schema.json#/$defs/worldGeography" } }
+  },
+  "$defs": {
+    "contentPath": { "type": "string", "pattern": "^(?:algorithms|geography|generators|biomes|visuals|audio|maps|realms|recipes|worlds|models)/[A-Za-z0-9_./-]+\\.json$" },
+    "contentPaths": { "oneOf": [{ "$ref": "#/$defs/contentPath" }, { "type": "array", "maxItems": 256, "uniqueItems": true, "items": { "$ref": "#/$defs/contentPath" } }] },
+    "exportIds": { "type": "array", "maxItems": 4096, "uniqueItems": true, "items": { "$ref": "resources.schema.json#/$defs/slug" } }
+  }
+}

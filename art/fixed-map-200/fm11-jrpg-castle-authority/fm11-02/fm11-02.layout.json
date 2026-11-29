@@ -1,0 +1,1725 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM11-02",
+  "id": "fm11-02",
+  "name": "王宮大広間",
+  "description": "饗宴の夜、蝋燭の灯る寄木の大広間。深紅の絨毯の大通路の両側に長い食卓が並び、暖炉の間、厨房、食料庫が脇に開く。突き当たりの大階段は三つの階段となって紋章の回廊へ昇る。",
+  "tags": [
+    "fixed-map-200",
+    "fm-11",
+    "jrpg-castle-authority",
+    "great-hall",
+    "palace",
+    "banquet",
+    "grand-staircase",
+    "symmetry",
+    "candlelit"
+  ],
+  "visualScene": "fm11-02-feast-night",
+  "legend": {
+    "floor": {
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.95,
+            "value": 0.78
+          }
+        }
+      },
+      "c": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor"
+      },
+      "d": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#c9ccd4"
+        }
+      },
+      "e": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-brick",
+        "appearance": {
+          "tint": "#a8323c",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.1,
+            "value": 0.95
+          }
+        }
+      },
+      "f": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#ecc450",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.15,
+            "value": 1
+          }
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#fbf8f0",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.5,
+            "value": 1.12
+          }
+        }
+      },
+      "h": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#f0d78c"
+        }
+      },
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#ecc9c4"
+        }
+      },
+      "j": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#b9c8ec"
+        }
+      },
+      "l": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#e3cfae"
+        }
+      },
+      "n": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-cobblestone",
+        "appearance": {
+          "tint": "#d9b98f"
+        }
+      },
+      "o": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-brick",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.85,
+            "value": 1.05
+          }
+        }
+      },
+      "p": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-cobblestone",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.7
+          }
+        }
+      },
+      "q": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-dirt",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.7
+          }
+        }
+      },
+      "r": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.6,
+            "value": 0.55
+          }
+        }
+      }
+    },
+    "wall": {
+      "a": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-stone",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.8,
+            "value": 0.62
+          }
+        }
+      },
+      "k": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-stone",
+        "appearance": {
+          "tint": "#f0eadc",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.6,
+            "value": 1.12
+          }
+        }
+      },
+      "m": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-brick",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 1.15
+          }
+        }
+      }
+    },
+    "object": {
+      "a": {
+        "asset": "core:obstacle-stone-column",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d8d0b8",
+            "surface": "#ece4cc",
+            "trim": "#e0b850"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:obstacle-knight-statue",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d8b850",
+            "surface": "#f0d880",
+            "trim": "#a8883a",
+            "metal": "#f0d070",
+            "fabric": "#9a2430"
+          }
+        }
+      },
+      "c": {
+        "asset": "core:obstacle-guardian-statue",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d0b050",
+            "surface": "#ecd078",
+            "trim": "#a08030",
+            "metal": "#ecd070"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:obstacle-armor-stand",
+        "collision": "passable",
+        "appearance": {
+          "palette": {
+            "body": "#d8b850",
+            "surface": "#f0d880",
+            "metal": "#f0d070",
+            "trim": "#a8883a",
+            "fabric": "#9a2430"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:obstacle-knight-statue",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#b0b2b8",
+            "surface": "#d0d2d6",
+            "trim": "#8a8c92",
+            "metal": "#c8cad0"
+          }
+        }
+      },
+      "f": {
+        "asset": "core:obstacle-spellbook-pedestal",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#6a4a32",
+            "surface": "#8a6244",
+            "trim": "#e0b850"
+          }
+        },
+        "attachments": [
+          {
+            "slot": "top-small",
+            "asset": "core:decor-book"
+          }
+        ]
+      },
+      "g": {
+        "asset": "core:obstacle-stone-column",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#b8b4a8",
+            "surface": "#d4d0c4",
+            "trim": "#8a867a"
+          }
+        }
+      },
+      "h": {
+        "asset": "core:obstacle-stone-column",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#e8e2d4",
+            "surface": "#f4f0e6",
+            "trim": "#c4bfae"
+          }
+        },
+        "attachments": [
+          {
+            "slot": "front",
+            "asset": "core:decor-banner"
+          }
+        ]
+      },
+      "i": {
+        "asset": "core:obstacle-bench",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8c8a86",
+            "surface": "#a8a49c",
+            "trim": "#5a5854"
+          }
+        }
+      },
+      "j": {
+        "asset": "core:obstacle-banquet-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-cup"
+          }
+        ]
+      },
+      "k": {
+        "asset": "core:obstacle-banquet-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-bottle"
+          }
+        ]
+      },
+      "l": {
+        "asset": "core:obstacle-banquet-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-dish-set"
+          }
+        ]
+      },
+      "m": {
+        "asset": "core:obstacle-banquet-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-fruit-display"
+          }
+        ]
+      },
+      "n": {
+        "asset": "core:obstacle-banquet-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-bread-tray"
+          }
+        ]
+      },
+      "o": {
+        "asset": "core:obstacle-banquet-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-candle"
+          }
+        ]
+      },
+      "p": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable",
+        "orientation": 270,
+        "appearance": {
+          "palette": {
+            "body": "#5a3a2a",
+            "fabric": "#9a2430",
+            "trim": "#e0b850"
+          }
+        }
+      },
+      "q": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable",
+        "orientation": 90,
+        "appearance": {
+          "palette": {
+            "body": "#5a3a2a",
+            "fabric": "#9a2430",
+            "trim": "#e0b850"
+          }
+        }
+      },
+      "r": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable",
+        "orientation": 180,
+        "appearance": {
+          "palette": {
+            "body": "#5a3a2a",
+            "fabric": "#9a2430",
+            "trim": "#e0b850"
+          }
+        }
+      },
+      "s": {
+        "asset": "core:obstacle-stone-column",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#e8e2d4",
+            "surface": "#f4f0e6",
+            "trim": "#c4bfae"
+          }
+        },
+        "attachments": [
+          {
+            "slot": "front",
+            "asset": "core:decor-shield-display"
+          }
+        ]
+      },
+      "t": {
+        "asset": "core:obstacle-hearth",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#5d554e",
+            "surface": "#7a6f65",
+            "trim": "#2e2620",
+            "emissive": "#ffb347"
+          }
+        }
+      },
+      "u": {
+        "asset": "core:obstacle-armor-stand",
+        "collision": "passable",
+        "appearance": {
+          "palette": {
+            "body": "#aab0b8",
+            "surface": "#ccd2da",
+            "metal": "#c8ced6",
+            "trim": "#7a8088",
+            "fabric": "#2c3f8c"
+          }
+        }
+      },
+      "v": {
+        "asset": "core:obstacle-bookshelf",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#5a4030",
+            "surface": "#7a5a40"
+          }
+        }
+      },
+      "w": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable",
+        "orientation": 270,
+        "appearance": {
+          "palette": {
+            "body": "#4a3a30",
+            "fabric": "#2c3f8c",
+            "trim": "#c8c8d0"
+          }
+        }
+      },
+      "x": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable",
+        "orientation": 90,
+        "appearance": {
+          "palette": {
+            "body": "#4a3a30",
+            "fabric": "#2c3f8c",
+            "trim": "#c8c8d0"
+          }
+        }
+      },
+      "y": {
+        "asset": "core:obstacle-round-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-book-stack"
+          }
+        ]
+      },
+      "z": {
+        "asset": "core:obstacle-round-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-cup"
+          }
+        ]
+      },
+      "A": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-bread-tray"
+          }
+        ]
+      },
+      "B": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-dish-set"
+          }
+        ]
+      },
+      "C": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-fruit-display"
+          }
+        ]
+      },
+      "D": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-cup"
+          }
+        ]
+      },
+      "E": {
+        "asset": "core:obstacle-barrel-stack",
+        "collision": "blocking"
+      },
+      "F": {
+        "asset": "core:obstacle-crate-stack",
+        "collision": "blocking"
+      },
+      "G": {
+        "asset": "core:obstacle-cupboard",
+        "collision": "blocking"
+      },
+      "H": {
+        "asset": "core:obstacle-handcart",
+        "collision": "blocking"
+      },
+      "I": {
+        "asset": "core:obstacle-round-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-dish-set"
+          }
+        ]
+      },
+      "J": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-bottle"
+          }
+        ]
+      },
+      "K": {
+        "asset": "core:obstacle-weapon-rack",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "front",
+            "asset": "core:decor-crossed-weapons"
+          }
+        ]
+      },
+      "L": {
+        "asset": "core:obstacle-weapon-rack",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "front",
+            "asset": "core:decor-shield-display"
+          }
+        ]
+      },
+      "M": {
+        "asset": "core:obstacle-gargoyle-statue",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#7a7c84",
+            "surface": "#9a9ca4",
+            "trim": "#4a4c54"
+          }
+        }
+      },
+      "N": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable",
+        "orientation": 270
+      },
+      "O": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable",
+        "orientation": 90
+      }
+    },
+    "decoration": {
+      "a": {
+        "asset": "core:decor-crest-plaque",
+        "appearance": {
+          "palette": {
+            "base": "#d8b04a",
+            "secondary": "#f0d070",
+            "accent": "#9a2430",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:decor-tapestry",
+        "appearance": {
+          "palette": {
+            "base": "#8a2a34",
+            "secondary": "#b8404a",
+            "accent": "#e0b850",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "c": {
+        "asset": "core:decor-tapestry",
+        "appearance": {
+          "palette": {
+            "base": "#2c3f8c",
+            "secondary": "#4a62b8",
+            "accent": "#e0b850",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:decor-banner",
+        "appearance": {
+          "palette": {
+            "base": "#d8b04a",
+            "secondary": "#f0d070",
+            "accent": "#9a2430",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:decor-banner",
+        "appearance": {
+          "palette": {
+            "base": "#2c3f8c",
+            "secondary": "#4a62b8",
+            "accent": "#e0b850",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "f": {
+        "asset": "core:decor-shield-display",
+        "appearance": {
+          "palette": {
+            "base": "#9a2430",
+            "secondary": "#c8424e",
+            "accent": "#e0b850",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "g": {
+        "asset": "core:decor-brazier-flame"
+      },
+      "h": {
+        "asset": "core:decor-sun-symbol"
+      },
+      "i": {
+        "asset": "core:decor-candle-cluster"
+      },
+      "j": {
+        "asset": "core:decor-banner",
+        "appearance": {
+          "palette": {
+            "base": "#9a2430",
+            "secondary": "#c8424e",
+            "accent": "#e0b850",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "k": {
+        "asset": "core:decor-potted-plant"
+      },
+      "l": {
+        "asset": "core:decor-hanging-lantern"
+      },
+      "m": {
+        "asset": "core:decor-scroll"
+      },
+      "n": {
+        "asset": "core:decor-book"
+      },
+      "o": {
+        "asset": "core:decor-candle"
+      },
+      "p": {
+        "asset": "core:decor-cup"
+      },
+      "q": {
+        "asset": "core:decor-food-basket"
+      },
+      "s": {
+        "asset": "core:decor-bread-tray"
+      },
+      "t": {
+        "asset": "core:decor-dish-set"
+      },
+      "u": {
+        "asset": "core:decor-firewood"
+      },
+      "v": {
+        "asset": "core:decor-rug"
+      },
+      "w": {
+        "asset": "core:decor-blanket"
+      },
+      "y": {
+        "asset": "core:decor-crossed-weapons"
+      },
+      "z": {
+        "asset": "core:decor-shield-display",
+        "appearance": {
+          "palette": {
+            "base": "#2c3f8c",
+            "secondary": "#4a62b8",
+            "accent": "#e0b850",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "A": {
+        "asset": "core:decor-bucket"
+      },
+      "B": {
+        "asset": "core:decor-sack"
+      },
+      "C": {
+        "asset": "core:decor-basket"
+      },
+      "D": {
+        "asset": "core:decor-broom"
+      },
+      "E": {
+        "asset": "core:decor-ash-pile"
+      },
+      "F": {
+        "asset": "core:decor-pumpkin-vine"
+      },
+      "G": {
+        "asset": "core:decor-herb-clump"
+      },
+      "H": {
+        "asset": "core:decor-steam-puff"
+      },
+      "I": {
+        "asset": "core:decor-fluid-stain"
+      },
+      "J": {
+        "asset": "core:decor-wheat-sheaf"
+      },
+      "L": {
+        "asset": "core:decor-rope-coil"
+      },
+      "M": {
+        "asset": "core:decor-cobweb"
+      },
+      "N": {
+        "asset": "core:decor-rat-hole"
+      },
+      "O": {
+        "asset": "core:decor-grass-tuft"
+      },
+      "P": {
+        "asset": "core:decor-signboard"
+      },
+      "Q": {
+        "asset": "core:decor-leaf-litter"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm11"
+  },
+  "scene": {
+    "id": "fm11-02-feast-night",
+    "name": "王宮大広間 — 饗宴の夜",
+    "description": "A dark parquet hall alive with candle chandeliers and side hearths, crimson aisle running to a gold-lit Grand Staircase.",
+    "coreStyle": {
+      "theme": "core:scene-medieval-castle",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#4a3a34",
+        "secondary": "#6a5444",
+        "line": "#e8d4a8",
+        "accent": "#a02a35",
+        "emissive": "#ffc27a",
+        "outline": "#1a1210",
+        "body": "#7a5e44",
+        "surface": "#a88a64",
+        "trim": "#c8a850",
+        "metal": "#c8b070",
+        "fabric": "#9a2430",
+        "detail": "#d8c090",
+        "light": "#ffd9a0",
+        "leaf": "#4a7a3a",
+        "stem": "#4a3428",
+        "petal": "#e07a8a"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#4e3a46",
+      "ambientIntensity": 0.62,
+      "lights": [
+        {
+          "x": 31.5,
+          "y": 21,
+          "radius": 10,
+          "color": "#ffbd70",
+          "intensity": 0.22,
+          "falloff": "smooth"
+        },
+        {
+          "x": 16,
+          "y": 14,
+          "radius": 3.8,
+          "color": "#ffbd70",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 16,
+          "y": 20,
+          "radius": 3.8,
+          "color": "#ffbd70",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 16,
+          "y": 26,
+          "radius": 3.8,
+          "color": "#ffbd70",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 16,
+          "y": 31,
+          "radius": 3.8,
+          "color": "#ffbd70",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 24,
+          "y": 14,
+          "radius": 3.8,
+          "color": "#ffbd70",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 24,
+          "y": 20,
+          "radius": 3.8,
+          "color": "#ffbd70",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 24,
+          "y": 26,
+          "radius": 3.8,
+          "color": "#ffbd70",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 24,
+          "y": 31,
+          "radius": 3.8,
+          "color": "#ffbd70",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 41,
+          "y": 14,
+          "radius": 3.8,
+          "color": "#ffbd70",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 41,
+          "y": 20,
+          "radius": 3.8,
+          "color": "#ffbd70",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 41,
+          "y": 26,
+          "radius": 3.8,
+          "color": "#ffbd70",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 41,
+          "y": 31,
+          "radius": 3.8,
+          "color": "#ffbd70",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 49,
+          "y": 14,
+          "radius": 3.8,
+          "color": "#ffbd70",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 49,
+          "y": 20,
+          "radius": 3.8,
+          "color": "#ffbd70",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 49,
+          "y": 26,
+          "radius": 3.8,
+          "color": "#ffbd70",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 49,
+          "y": 31,
+          "radius": 3.8,
+          "color": "#ffbd70",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 29.5,
+          "y": 14.5,
+          "radius": 3.4,
+          "color": "#ffd49a",
+          "intensity": 0.34,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 34.5,
+          "y": 14.5,
+          "radius": 3.4,
+          "color": "#ffd49a",
+          "intensity": 0.34,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 29.5,
+          "y": 18.5,
+          "radius": 3.4,
+          "color": "#ffd49a",
+          "intensity": 0.34,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 34.5,
+          "y": 18.5,
+          "radius": 3.4,
+          "color": "#ffd49a",
+          "intensity": 0.34,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 29.5,
+          "y": 22.5,
+          "radius": 3.4,
+          "color": "#ffd49a",
+          "intensity": 0.34,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 34.5,
+          "y": 22.5,
+          "radius": 3.4,
+          "color": "#ffd49a",
+          "intensity": 0.34,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 29.5,
+          "y": 26.5,
+          "radius": 3.4,
+          "color": "#ffd49a",
+          "intensity": 0.34,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 34.5,
+          "y": 26.5,
+          "radius": 3.4,
+          "color": "#ffd49a",
+          "intensity": 0.34,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 29.5,
+          "y": 30.5,
+          "radius": 3.4,
+          "color": "#ffd49a",
+          "intensity": 0.34,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 34.5,
+          "y": 30.5,
+          "radius": 3.4,
+          "color": "#ffd49a",
+          "intensity": 0.34,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 8.5,
+          "y": 18.5,
+          "radius": 5.2,
+          "color": "#ff8a3a",
+          "intensity": 0.74,
+          "falloff": "smooth",
+          "flicker": 0.13
+        },
+        {
+          "x": 8.5,
+          "y": 26.5,
+          "radius": 5.2,
+          "color": "#ff8a3a",
+          "intensity": 0.74,
+          "falloff": "smooth",
+          "flicker": 0.13
+        },
+        {
+          "x": 55.5,
+          "y": 18.5,
+          "radius": 5.2,
+          "color": "#ff8a3a",
+          "intensity": 0.74,
+          "falloff": "smooth",
+          "flicker": 0.13
+        },
+        {
+          "x": 55.5,
+          "y": 26.5,
+          "radius": 5.2,
+          "color": "#ff8a3a",
+          "intensity": 0.74,
+          "falloff": "smooth",
+          "flicker": 0.13
+        },
+        {
+          "x": 31.5,
+          "y": 6,
+          "radius": 11,
+          "color": "#ffe0a0",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.03
+        },
+        {
+          "x": 31.5,
+          "y": 2,
+          "radius": 6,
+          "color": "#fff0c0",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 23.5,
+          "y": 2.5,
+          "radius": 3.2,
+          "color": "#ff8a3a",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.12
+        },
+        {
+          "x": 40.5,
+          "y": 2.5,
+          "radius": 3.2,
+          "color": "#ff8a3a",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.12
+        },
+        {
+          "x": 16.5,
+          "y": 5,
+          "radius": 4.4,
+          "color": "#ffd49a",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 47.5,
+          "y": 5,
+          "radius": 4.4,
+          "color": "#ffd49a",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 3.5,
+          "y": 14,
+          "radius": 4,
+          "color": "#ff8a3a",
+          "intensity": 0.58,
+          "falloff": "smooth",
+          "flicker": 0.12
+        },
+        {
+          "x": 5.5,
+          "y": 14,
+          "radius": 3.4,
+          "color": "#ff8a3a",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.12
+        },
+        {
+          "x": 4,
+          "y": 22,
+          "radius": 6,
+          "color": "#ffd49a",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 4,
+          "y": 27,
+          "radius": 4,
+          "color": "#ffbd70",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 59.5,
+          "y": 20,
+          "radius": 6,
+          "color": "#ffb870",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 59.5,
+          "y": 27,
+          "radius": 4,
+          "color": "#ffbd70",
+          "intensity": 0.22,
+          "falloff": "smooth"
+        },
+        {
+          "x": 31.5,
+          "y": 36,
+          "radius": 6,
+          "color": "#ffb870",
+          "intensity": 0.46,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 25,
+          "y": 36,
+          "radius": 3,
+          "color": "#ffbd70",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 38.5,
+          "y": 36,
+          "radius": 3,
+          "color": "#ffbd70",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "fog": {
+      "mode": "low-ground",
+      "color": "#8a6a58",
+      "opacity": 0.06,
+      "speed": 0.02,
+      "scale": 1.4
+    },
+    "colorGrading": [
+      {
+        "type": "color-tint",
+        "color": "#ff9a50",
+        "strength": 0.1
+      },
+      {
+        "type": "contrast",
+        "strength": 0.14
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.26,
+        "blur": 1.5
+      },
+      {
+        "type": "vignette",
+        "strength": 0.34
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "M",
+    "spatialStructure": [
+      "axis",
+      "symmetry",
+      "layered"
+    ],
+    "densityClass": "dense",
+    "themeStatement": "饗宴の夜の王宮大広間。蝋燭の吊り燭台が寄木の広間を照らし、深紅の絨毯の大通路の両側に四本の長い食卓と騎士の椅子が並ぶ。両脇の暖炉の間、西の厨房、東の食料庫。突き当たりには大階段が三つの階段（広い中央の階段と両脇の階段）となって、王国の綴織と紋章を掲げた回廊へ昇る。",
+    "primaryLandmark": {
+      "type": "grand-staircase",
+      "description": "広間の奥の大階段（広い中央の階段と、欄干で分けた両脇の二つの階段。深紅の絨毯の軸線が突き当たり、頂の回廊に紋章と綴織と金の燭台が集まる）",
+      "cells": [
+        [
+          31,
+          6
+        ],
+        [
+          32,
+          6
+        ]
+      ],
+      "viewOnly": false
+    },
+    "anchors": {
+      "entry": {
+        "x": 31,
+        "y": 37,
+        "passableRequired": true,
+        "note": "控えの間の奥、大広間への六マスの扉口の手前"
+      },
+      "primaryLandmarkAccess": {
+        "x": 31,
+        "y": 10,
+        "passableRequired": true,
+        "note": "大階段の最下段、深紅の絨毯の突き当たり"
+      },
+      "exit": null,
+      "secondaryLandmarks": [
+        {
+          "id": "gallery",
+          "x": 31,
+          "y": 2,
+          "note": "階段の頂、紋章と綴織の回廊"
+        },
+        {
+          "id": "westFlight",
+          "x": 16,
+          "y": 7,
+          "note": "西の側階段の中ほど"
+        },
+        {
+          "id": "eastFlight",
+          "x": 47,
+          "y": 7,
+          "note": "東の側階段の中ほど"
+        },
+        {
+          "id": "westHearth",
+          "x": 10,
+          "y": 22,
+          "note": "西の暖炉の間（書架と椅子）"
+        },
+        {
+          "id": "eastHearth",
+          "x": 53,
+          "y": 22,
+          "note": "東の暖炉の間"
+        },
+        {
+          "id": "kitchen",
+          "x": 4,
+          "y": 21,
+          "note": "西の厨房の中ほど"
+        },
+        {
+          "id": "pantry",
+          "x": 59,
+          "y": 22,
+          "note": "東の食料庫の中ほど"
+        },
+        {
+          "id": "westBanquet",
+          "x": 19,
+          "y": 21,
+          "note": "西の二つの長い食卓の間の通路"
+        },
+        {
+          "id": "eastBanquet",
+          "x": 44,
+          "y": 21,
+          "note": "東の二つの長い食卓の間の通路"
+        },
+        {
+          "id": "vestibule",
+          "x": 31,
+          "y": 35,
+          "note": "衛兵の詰め所の控えの間"
+        },
+        {
+          "id": "aisleMiddle",
+          "x": 31,
+          "y": 21,
+          "note": "大通路の中央"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "banquetFloor",
+          "x": 31,
+          "y": 22
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "hearthReading",
+          "x": 11,
+          "y": 24
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "entry",
+        "gallery"
+      ],
+      [
+        "entry",
+        "westFlight"
+      ],
+      [
+        "entry",
+        "eastFlight"
+      ],
+      [
+        "entry",
+        "westHearth"
+      ],
+      [
+        "entry",
+        "eastHearth"
+      ],
+      [
+        "entry",
+        "kitchen"
+      ],
+      [
+        "entry",
+        "pantry"
+      ],
+      [
+        "entry",
+        "westBanquet"
+      ],
+      [
+        "entry",
+        "eastBanquet"
+      ],
+      [
+        "entry",
+        "vestibule"
+      ],
+      [
+        "entry",
+        "aisleMiddle"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "aisle-to-stair",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            31,
+            37
+          ],
+          [
+            31,
+            10
+          ]
+        ],
+        "minWidth": 4,
+        "purpose": "扉口から深紅の大通路を通って大階段の足元まで"
+      },
+      {
+        "id": "stair-to-gallery",
+        "from": "primaryLandmarkAccess",
+        "to": "gallery",
+        "waypoints": [
+          [
+            31,
+            10
+          ],
+          [
+            31,
+            2
+          ]
+        ],
+        "minWidth": 4,
+        "purpose": "大階段の中央の階段を昇って回廊へ"
+      }
+    ],
+    "evidenceShots": [
+      {
+        "name": "representative",
+        "x": 31.5,
+        "y": 7.5,
+        "zoom": 0.62,
+        "player": {
+          "x": 31.5,
+          "y": 13.5
+        },
+        "note": "Primary Landmark: the Grand Staircase in three flights with the gallery, tapestries and crest above the crimson aisle."
+      },
+      {
+        "name": "arrival",
+        "x": 31.5,
+        "y": 33.5,
+        "zoom": 0.8,
+        "player": {
+          "x": 31.5,
+          "y": 36.5
+        },
+        "note": "Entry: the vestibule guard post and the six-cell doorway onto the aisle."
+      },
+      {
+        "name": "banquet",
+        "x": 31.5,
+        "y": 21.5,
+        "zoom": 0.7,
+        "player": {
+          "x": 31.5,
+          "y": 23.5
+        },
+        "note": "The banquet: long tables, chairs, candles and fruit either side of the crimson aisle."
+      },
+      {
+        "name": "gallery",
+        "x": 31.5,
+        "y": 3.5,
+        "zoom": 0.8,
+        "player": {
+          "x": 31.5,
+          "y": 3.5
+        },
+        "note": "The gallery at the top of the stairs: crest, tapestries and braziers."
+      },
+      {
+        "name": "kitchen",
+        "x": 4.5,
+        "y": 21.5,
+        "zoom": 0.8,
+        "player": {
+          "x": 4.5,
+          "y": 21.5
+        },
+        "note": "West kitchen: hearths, tables of food, barrels."
+      },
+      {
+        "name": "hearth-bay",
+        "x": 10.5,
+        "y": 22.5,
+        "zoom": 0.85,
+        "player": {
+          "x": 11.5,
+          "y": 22.5
+        },
+        "note": "West hearth bay: the glow, armour and a reading chair."
+      },
+      {
+        "name": "overview",
+        "x": 32,
+        "y": 20,
+        "zoom": 0.42,
+        "player": {
+          "x": 31.5,
+          "y": 22.5
+        },
+        "note": "Zoomed-out gameplay overview."
+      }
+    ],
+    "visualSelfQa": {
+      "V01_primaryLandmarkReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "広間の奥に三つの階段（広い中央と両脇）が回廊へ昇り、深紅の絨毯が突き当たる。階段は白と青の段が交互で寄木の広間と色が違い、representative の上半分に主役として読める。"
+      },
+      "V02_themeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "蝋燭の吊り燭台、四本の長い食卓と騎士の椅子、暖炉、大階段の回廊の紋章と綴織で、饗宴の夜の王宮大広間として読める。"
+      },
+      "V03_routeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "扉口から深紅の大通路が階段の足元まで幅6で一直線。食卓の中ほどには横断の通路を開け、側室と暖炉へ行ける。"
+      },
+      "V04_decorationSemanticCoherence": {
+        "status": "SELF_QA_PASS",
+        "note": "果物、パン、杯、蝋燭は食卓の上、暖炉は側壁、綴織と紋章は階段の回廊、樽と食材は厨房と食料庫に限定した。"
+      },
+      "V05_density": {
+        "status": "SELF_QA_PASS",
+        "note": "食卓と椅子で密だが、中央の大通路は広く空けて、読み取りの余地を確保した。高密度。"
+      },
+      "V06_collisionReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "食卓と椅子と柱は blocking、絨毯と通路は床。階段は床で、collision overlay と見た目に意味のずれはない。"
+      },
+      "V07_screenshotDistinctiveness": {
+        "status": "SELF_QA_PASS",
+        "note": "温かい寄木と蝋燭の橙の広い一室で、白大理石の玉座の間とも、屋外の正門とも全く違う。"
+      },
+      "V08_compositionIntent": {
+        "status": "SELF_QA_PASS",
+        "note": "axis（絨毯の大通路）+ symmetry + layered（扉口→食卓→階段→回廊）。"
+      }
+    },
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaahhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaggggggggggggggggggggggggggggggggggggaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaddddddddddddddddddddddddddddddddddddaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaiiiiiiikggggggfeeeeeefggggggkiiiiiiiaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaadddddddkjjjjjjfeeeeeefjjjjjjkdddddddaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaiiiiiiikggggggfeeeeeefggggggkiiiiiiiaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaadddddddkjjjjjjfeeeeeefjjjjjjkdddddddaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaiiiiiiikggggggfeeeeeefggggggkiiiiiiiaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaadddddddkjjjjjjfeeeeeefjjjjjjkdddddddaaaaaaaaaaaaaa",
+    "aaaaaaaaddddddddddddddddddddfeeeeeefddddddddddddddddddddaaaaaaaa",
+    "aaaaaaaaddccbbccbbccbbccbbccfeeeeeefbbccbbccbbccbbccbbddaaaaaaaa",
+    "ammmmmmaddbbccbbccbbccbbccbbfeeeeeefccbbccbbccbbccbbccddammmmmma",
+    "amnnnnnaddccbbccbbccbbccbbccfeeeeeefbbccbbccbbccbbccbbddapppppma",
+    "amnnnnnaddbbccbbccbbccbbccbbfeeeeeefccbbccbbccbbccbbccddapppppma",
+    "amnnnnnaddccbbccbbccbbccbbccfeeeeeefbbccbbccbbccbbccbbddapppqpma",
+    "amnnnonaddbbccbbccbbccbbccbbfeeeeeefccbbccbbccbbccbbccddapppqqma",
+    "amnnoooardccbbccbbccbbccbbccfeeeeeefbbccbbccbbccbbccbbdraqpppqma",
+    "amnnoooardbbccbbccbbccbbccbbfeeeeeefccbbccbbccbbccbbccdraqppqqma",
+    "amnnoonlrdccbbccbbccbbccbbccfeeeeeefbbccbbccbbccbbccbbdrlppqqqma",
+    "amnnnonlddbbccbbccbbccbbccbbfeeeeeefccbbccbbccbbccbbccddlpppqqma",
+    "amnnoonlddccbbccbbccbbccbbccfeeeeeefbbccbbccbbccbbccbbddlpppqpma",
+    "amnoonnaddbbccbbccbbccbbccbbfeeeeeefccbbccbbccbbccbbccddapppppma",
+    "amnoonnaddccbbccbbccbbccbbccfeeeeeefbbccbbccbbccbbccbbddapppppma",
+    "amnnoonaddbbccbbccbbccbbccbbfeeeeeefccbbccbbccbbccbbccddapppppma",
+    "amnnnooardccbbccbbccbbccbbccfeeeeeefbbccbbccbbccbbccbbdrappqqpma",
+    "amnnoooardbbccbbccbbccbbccbbfeeeeeefccbbccbbccbbccbbccdrapppppma",
+    "amnooooardccbbccbbccbbccbbccfeeeeeefbbccbbccbbccbbccbbdrapppppma",
+    "amoooonaddbbccbbccbbccbbccbbfeeeeeefccbbccbbccbbccbbccddapppppma",
+    "amooonoaddccbbccbbccbbccbbccfeeeeeefbbccbbccbbccbbccbbddappppqma",
+    "amoonnnaddbbccbbccbbccbbccbbfeeeeeefccbbccbbccbbccbbccddappppqma",
+    "aaaaaaaaddccbbccbbccbbccbbccfeeeeeefbbccbbccbbccbbccbbddaaaaaaaa",
+    "aaaaaaaaddddddddddddddddddddfeeeeeefddddddddddddddddddddaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaakkkkkkkeeeeeekkkkkkkaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaakldldlfeeeeeefdldldkaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaakdldldfeeeeeefldldlkaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaakldldlfeeeeeefdldldkaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaakdldldfeeeeeefldldlkaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaakldldlfeeeeeefdldldkaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ],
+  "objects": [
+    "................................................................",
+    "........................i..............i........................",
+    "..............e.d.f...b...c..........c...b...f.d.e..............",
+    "....................a......................a....................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "......................g..................g......................",
+    "....................h......................h....................",
+    "...............m.n.o.j.k.l...........l.k.j.o.n.m................",
+    "..........h....r.r.r.r.r.r...........r.r.r.r.r.r.....s..........",
+    "..t.t.........pj.q....pl.q............pl..q...pj..q.............",
+    "......F........k.......m...............m.......k..........EEE...",
+    "..............pl.q....pn.q............pn..q...pl..q.............",
+    "...A......h....m.......o...............o.......m.....s....E.E...",
+    ".........u....pn.q....pj.q............pj..q...pn..q...u.........",
+    "...B....t......o.......k...............k.......o.......t..F.F...",
+    ".....I...u....pj.q....pl.q............pl..q...pj..q...u.........",
+    "..........h....k.......m...............m.......k.....s..........",
+    "................................................................",
+    "..G......v.w........................................x.v.........",
+    ".....C.....y..pn.q....pj.q............pj..q...pn..q.z.....J..G..",
+    "..G.......h....o.......k...............k.......o.....s..........",
+    ".........d....pj.q....pl.q............pl..q...pj..q...d....z.G..",
+    "...D....t......k.......m...............m.......k.......t..EE....",
+    "......F..d....pl.q....pn.q............pn..q...pl..q...d.........",
+    "..EE......h....m.......o...............o.......m.....s....F.F...",
+    ".....H........pn.q....pj.q............pj..q...pn..q.............",
+    "...............o.......k...............k.......o................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "........................K.L..........K.L........................",
+    "................................................................",
+    ".........................N.............O........................",
+    "........................u.M..........M.u........................",
+    "................................................................",
+    "................................................................"
+  ],
+  "decorations": [
+    "................................................................",
+    "...............fd.b......c..b..aa..b..c......b.df...............",
+    ".....................e.g................g.e.....................",
+    "..............k...m..l........ihhi........l..n...k..............",
+    "............................d......d............................",
+    ".......................e................e.......................",
+    ".................j............................j.................",
+    "................................................................",
+    "................................................................",
+    "...........................g........g...........................",
+    "................................................................",
+    ".........c............................................c.........",
+    "...........l.................j....j.................l...........",
+    ".........................................p.......o........M..M..",
+    "..uEu....y.......p.......o...i....i...o.......p.....Q.y.........",
+    "...HH.D.........................................................",
+    "...........l.................j....j.................l...........",
+    "...s.F..u................................p.......o.....u..L.....",
+    "..........w......p.......o...i....i...o.......p......w..........",
+    "........u..............................................u...J....",
+    "..q...C....l.q...............j....j...............q.l.....B.BN..",
+    "................................................................",
+    "......G.g.p..................i....i..................v.g........",
+    "................................................................",
+    "...........l.................j....j.................l.....p.....",
+    ".....I....o..............................p.......o..............",
+    "..G.......v......p.......o...i....i...o.......p......v..........",
+    "............................................................A...",
+    ".....AB....l.................j....j.................l......C....",
+    ".........z.p.............................p.......o...vz.........",
+    ".................p.......o...i....i...o.......p.............O...",
+    ".........b........t.s......................s.t........b.........",
+    "................................................................",
+    "................................................................",
+    "..............................y..z..............................",
+    ".............................j....j.............................",
+    "........................p...l......l............................",
+    ".........................m.....P................................",
+    "................................................................",
+    "................................................................"
+  ]
+}

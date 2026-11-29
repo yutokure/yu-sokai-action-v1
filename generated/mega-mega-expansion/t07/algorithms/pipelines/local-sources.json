@@ -1,0 +1,136 @@
+[
+  {
+    "id": "pl18-old-city",
+    "name": "MME PL18 BSP→room-centroids→Delaunay→MST→paths→mask (T07)",
+    "description": "建築骨格: BSP partitions become room centroids; their Delaunay triangulation is reduced to a minimum spanning tree and only that tree is rasterised: the load-bearing skeleton of a building, without the rooms.",
+    "inputs": {
+      "bounds": "region-bounds"
+    },
+    "outputs": {
+      "mask": {
+        "node": "mask",
+        "port": "mask",
+        "type": "binary-mask"
+      },
+      "rooms": {
+        "node": "bsp",
+        "port": "rooms",
+        "type": "room-set"
+      },
+      "points": {
+        "node": "centroids",
+        "port": "points",
+        "type": "point-set"
+      },
+      "tree": {
+        "node": "mst",
+        "port": "graph",
+        "type": "graph"
+      },
+      "paths": {
+        "node": "paths",
+        "port": "paths",
+        "type": "path-set"
+      }
+    },
+    "nodes": [
+      {
+        "id": "bsp",
+        "kernel": "worldgen-research-algorithms:bsp-kernel",
+        "params": {
+          "minRoomSize": 3,
+          "maxRooms": 96
+        }
+      },
+      {
+        "id": "centroids",
+        "adapter": "rooms-to-centroids"
+      },
+      {
+        "id": "delaunay",
+        "kernel": "worldgen-research-algorithms:delaunay-kernel"
+      },
+      {
+        "id": "mst",
+        "kernel": "worldgen-research-algorithms:minimum-spanning-tree-kernel"
+      },
+      {
+        "id": "paths",
+        "adapter": "graph-to-paths"
+      },
+      {
+        "id": "mask",
+        "adapter": "paths-to-mask-v2"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "bsp",
+          "port": "rooms"
+        },
+        "to": {
+          "node": "centroids",
+          "port": "rooms"
+        }
+      },
+      {
+        "from": {
+          "node": "centroids",
+          "port": "points"
+        },
+        "to": {
+          "node": "delaunay",
+          "port": "points"
+        }
+      },
+      {
+        "from": {
+          "node": "delaunay",
+          "port": "graph"
+        },
+        "to": {
+          "node": "mst",
+          "port": "graph"
+        }
+      },
+      {
+        "from": {
+          "node": "mst",
+          "port": "graph"
+        },
+        "to": {
+          "node": "paths",
+          "port": "graph"
+        }
+      },
+      {
+        "from": {
+          "node": "paths",
+          "port": "paths"
+        },
+        "to": {
+          "node": "mask",
+          "port": "paths"
+        }
+      }
+    ],
+    "budget": {
+      "cells": 32768,
+      "evaluations": 60000,
+      "iterations": 512,
+      "nodes": 6
+    },
+    "gameplayProjection": {
+      "version": "worldgen45-pipeline-gameplay-projection-v1",
+      "output": "mask",
+      "kind": "binary-mask",
+      "values": {
+        "0": "wall",
+        "1": "floor"
+      },
+      "boundsAuthority": "execution-bounds",
+      "materialBinding": "host-semantic-projection"
+    }
+  }
+]

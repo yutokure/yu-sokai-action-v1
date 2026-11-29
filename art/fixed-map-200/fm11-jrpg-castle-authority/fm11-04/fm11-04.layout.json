@@ -1,0 +1,1328 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM11-04",
+  "id": "fm11-04",
+  "name": "城の中庭",
+  "description": "列柱の回廊が囲む正午の庭。二本の砂利の軸線が交わる円い広場に創建の大樹が立ち、薔薇の花壇、薬草園、生垣の迷路、葦の池の四つの区画が静かに広がる。",
+  "tags": [
+    "fixed-map-200",
+    "fm-11",
+    "jrpg-castle-authority",
+    "courtyard",
+    "cloister",
+    "garden",
+    "founders-tree",
+    "hub",
+    "noon"
+  ],
+  "visualScene": "fm11-04-noon-court",
+  "legend": {
+    "floor": {
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#e3cfae"
+        }
+      },
+      "c": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#c9ccd4"
+        }
+      },
+      "d": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-grass",
+        "appearance": {
+          "hsv": {
+            "hue": -4,
+            "saturation": 1.18,
+            "value": 1.08
+          }
+        }
+      },
+      "e": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-grass",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.12,
+            "value": 1
+          }
+        }
+      },
+      "f": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-grass",
+        "appearance": {
+          "hsv": {
+            "hue": -6,
+            "saturation": 0.9,
+            "value": 1.18
+          }
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone"
+      },
+      "h": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#f2eee4"
+        }
+      },
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-paved-road",
+        "appearance": {
+          "tint": "#e0c49a"
+        }
+      },
+      "j": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-brick",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.85,
+            "value": 1.05
+          }
+        }
+      },
+      "k": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-paved-road",
+        "appearance": {
+          "tint": "#e8e2d2"
+        }
+      },
+      "l": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-cobblestone",
+        "appearance": {
+          "tint": "#d9b98f"
+        }
+      },
+      "m": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-moss",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.05,
+            "value": 0.7
+          }
+        }
+      },
+      "n": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-dirt",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.7
+          }
+        }
+      },
+      "o": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-farmland"
+      },
+      "p": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-sand"
+      },
+      "q": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-riverbank"
+      }
+    },
+    "wall": {
+      "a": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-stone",
+        "appearance": {
+          "tint": "#d8d2c2",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.7,
+            "value": 1.02
+          }
+        }
+      },
+      "r": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-shallow-water-as-wall"
+      }
+    },
+    "object": {
+      "a": {
+        "asset": "core:obstacle-baobab-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#2f6a30",
+            "leaf": "#3f8a3a",
+            "stem": "#6a4a2c"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:obstacle-bench",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8c8a86",
+            "surface": "#a8a49c",
+            "trim": "#5a5854"
+          }
+        }
+      },
+      "c": {
+        "asset": "core:obstacle-bench",
+        "collision": "blocking",
+        "orientation": 90,
+        "appearance": {
+          "palette": {
+            "body": "#8c8a86",
+            "surface": "#a8a49c",
+            "trim": "#5a5854"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:obstacle-stone-column",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#cdb48a",
+            "surface": "#e4d0a8",
+            "trim": "#9a8460"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:obstacle-stone-column",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d8d0b8",
+            "surface": "#ece4cc",
+            "trim": "#e0b850"
+          }
+        }
+      },
+      "f": {
+        "asset": "core:obstacle-knight-statue",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#b0b2b8",
+            "surface": "#d0d2d6",
+            "trim": "#8a8c92",
+            "metal": "#c8cad0"
+          }
+        }
+      },
+      "g": {
+        "asset": "core:obstacle-guardian-statue",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d0b050",
+            "surface": "#ecd078",
+            "trim": "#a08030",
+            "metal": "#ecd070"
+          }
+        }
+      },
+      "h": {
+        "asset": "core:obstacle-shrine-altar",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d4cec0",
+            "surface": "#ece6d8",
+            "trim": "#e0b850"
+          }
+        },
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-candle-cluster"
+          }
+        ]
+      },
+      "i": {
+        "asset": "core:obstacle-well",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d4cec0",
+            "surface": "#eceae0",
+            "trim": "#a8a290"
+          }
+        }
+      },
+      "j": {
+        "asset": "core:obstacle-stone-lantern",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#a8a49c",
+            "surface": "#c4c0b4",
+            "emissive": "#ffd9a0"
+          }
+        }
+      },
+      "k": {
+        "asset": "core:obstacle-knight-statue",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d8b850",
+            "surface": "#f0d880",
+            "trim": "#a8883a",
+            "metal": "#f0d070",
+            "fabric": "#9a2430"
+          }
+        }
+      },
+      "l": {
+        "asset": "core:obstacle-hedge-block",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#4a8a42",
+            "leaf": "#4a8a42",
+            "petal": "#e8a0b8"
+          }
+        }
+      },
+      "m": {
+        "asset": "core:obstacle-well",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#9a968c",
+            "surface": "#b4b0a4"
+          }
+        }
+      },
+      "n": {
+        "asset": "core:obstacle-barrel-stack",
+        "collision": "blocking"
+      },
+      "o": {
+        "asset": "core:obstacle-crate-stack",
+        "collision": "blocking"
+      },
+      "p": {
+        "asset": "core:obstacle-handcart",
+        "collision": "blocking"
+      },
+      "q": {
+        "asset": "core:obstacle-hedge-block",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#3f7a3a",
+            "leaf": "#3f7a3a",
+            "stem": "#4a3a2a"
+          }
+        }
+      },
+      "r": {
+        "asset": "core:obstacle-astrolabe",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d8c890",
+            "metal": "#e8d8a0",
+            "trim": "#8a6a30"
+          }
+        }
+      },
+      "s": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#e8a0b8",
+            "leaf": "#f0b0c4",
+            "stem": "#6a4a3a"
+          }
+        }
+      },
+      "t": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#7ab04a",
+            "leaf": "#78b048",
+            "stem": "#6a4a30"
+          }
+        }
+      },
+      "u": {
+        "asset": "core:obstacle-fallen-log",
+        "collision": "blocking"
+      }
+    },
+    "decoration": {
+      "a": {
+        "asset": "core:decor-sun-symbol"
+      },
+      "b": {
+        "asset": "core:decor-crest-plaque"
+      },
+      "c": {
+        "asset": "core:decor-moon-symbol"
+      },
+      "d": {
+        "asset": "core:decor-candle"
+      },
+      "e": {
+        "asset": "core:decor-leaf-litter"
+      },
+      "f": {
+        "asset": "core:decor-feather-scatter"
+      },
+      "g": {
+        "asset": "core:decor-grass-tuft"
+      },
+      "h": {
+        "asset": "core:decor-clover-patch"
+      },
+      "i": {
+        "asset": "core:decor-banner",
+        "appearance": {
+          "palette": {
+            "base": "#2c3f8c",
+            "secondary": "#4a62b8",
+            "accent": "#e0b850",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "j": {
+        "asset": "core:decor-banner",
+        "appearance": {
+          "palette": {
+            "base": "#9a2430",
+            "secondary": "#c8424e",
+            "accent": "#e0b850",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "k": {
+        "asset": "core:decor-hanging-lantern"
+      },
+      "l": {
+        "asset": "core:decor-potted-plant"
+      },
+      "m": {
+        "asset": "core:decor-shield-display",
+        "appearance": {
+          "palette": {
+            "base": "#2c3f8c",
+            "secondary": "#4a62b8",
+            "accent": "#e0b850",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "n": {
+        "asset": "core:decor-shield-display",
+        "appearance": {
+          "palette": {
+            "base": "#9a2430",
+            "secondary": "#c8424e",
+            "accent": "#e0b850",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "o": {
+        "asset": "core:decor-crest-plaque",
+        "appearance": {
+          "palette": {
+            "base": "#d8b04a",
+            "secondary": "#f0d070",
+            "accent": "#9a2430",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "p": {
+        "asset": "core:decor-banner",
+        "appearance": {
+          "palette": {
+            "base": "#d8b04a",
+            "secondary": "#f0d070",
+            "accent": "#9a2430",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "q": {
+        "asset": "core:decor-candle-cluster"
+      },
+      "r": {
+        "asset": "core:decor-incense-burner"
+      },
+      "s": {
+        "asset": "core:decor-offering-tray"
+      },
+      "t": {
+        "asset": "core:decor-ritual-bowl"
+      },
+      "u": {
+        "asset": "core:decor-bucket"
+      },
+      "v": {
+        "asset": "core:decor-broom"
+      },
+      "w": {
+        "asset": "core:decor-firewood"
+      },
+      "x": {
+        "asset": "core:decor-rose"
+      },
+      "y": {
+        "asset": "core:decor-tulip"
+      },
+      "z": {
+        "asset": "core:decor-daisy"
+      },
+      "A": {
+        "asset": "core:decor-flower"
+      },
+      "B": {
+        "asset": "core:decor-flowerbed-border"
+      },
+      "C": {
+        "asset": "core:decor-herb-clump"
+      },
+      "D": {
+        "asset": "core:decor-crop-shoots"
+      },
+      "E": {
+        "asset": "core:decor-wheat-sheaf"
+      },
+      "F": {
+        "asset": "core:decor-pumpkin-vine"
+      },
+      "G": {
+        "asset": "core:decor-rope-coil"
+      },
+      "H": {
+        "asset": "core:decor-sack"
+      },
+      "I": {
+        "asset": "core:decor-basket"
+      },
+      "J": {
+        "asset": "core:decor-food-basket"
+      },
+      "K": {
+        "asset": "core:decor-tool-set"
+      },
+      "L": {
+        "asset": "core:decor-moss-patch"
+      },
+      "M": {
+        "asset": "core:decor-scroll"
+      },
+      "N": {
+        "asset": "core:decor-pebble-cluster"
+      },
+      "O": {
+        "asset": "core:decor-lichen-patch"
+      },
+      "P": {
+        "asset": "core:decor-wildflower-cluster"
+      },
+      "Q": {
+        "asset": "core:decor-tall-grass"
+      },
+      "R": {
+        "asset": "core:decor-reed-clump"
+      },
+      "S": {
+        "asset": "core:decor-cattail"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm11"
+  },
+  "scene": {
+    "id": "fm11-04-noon-court",
+    "name": "城の中庭 — 正午",
+    "description": "Hard bright noon over an open garden court: the cloister is a little cooler, the gravel axes glare and the Founders' Tree throws a deep green shade.",
+    "coreStyle": {
+      "theme": "core:scene-medieval-castle",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#8a8470",
+        "secondary": "#a8a088",
+        "line": "#f0ead0",
+        "accent": "#2c3f8c",
+        "emissive": "#fff2d0",
+        "outline": "#26231c",
+        "body": "#a89a7c",
+        "surface": "#d8d0b4",
+        "trim": "#8a7a50",
+        "metal": "#a0a0a4",
+        "fabric": "#2c3f8c",
+        "detail": "#e8e0c0",
+        "light": "#fffae8",
+        "leaf": "#5ea044",
+        "stem": "#5a4030",
+        "petal": "#f08aa0"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#fff6e0",
+      "ambientIntensity": 1,
+      "lights": [
+        {
+          "x": 30.5,
+          "y": 26.5,
+          "radius": 15,
+          "color": "#fff2d0",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 30.5,
+          "y": 26.5,
+          "radius": 6,
+          "color": "#fff8e0",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 18.5,
+          "y": 17.5,
+          "radius": 9,
+          "color": "#ffe6e8",
+          "intensity": 0.18,
+          "falloff": "smooth"
+        },
+        {
+          "x": 42.5,
+          "y": 17.5,
+          "radius": 9,
+          "color": "#f0ffd8",
+          "intensity": 0.16,
+          "falloff": "smooth"
+        },
+        {
+          "x": 18.5,
+          "y": 35.5,
+          "radius": 9,
+          "color": "#e8ffe0",
+          "intensity": 0.14,
+          "falloff": "smooth"
+        },
+        {
+          "x": 41.5,
+          "y": 35.5,
+          "radius": 7,
+          "color": "#bfe8ff",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 6.5,
+          "y": 6.5,
+          "radius": 4.2,
+          "color": "#ffd9a0",
+          "intensity": 0.24,
+          "falloff": "smooth",
+          "flicker": 0.03
+        },
+        {
+          "x": 54.5,
+          "y": 6.5,
+          "radius": 4.2,
+          "color": "#ffd9a0",
+          "intensity": 0.24,
+          "falloff": "smooth",
+          "flicker": 0.03
+        },
+        {
+          "x": 6.5,
+          "y": 46.5,
+          "radius": 4.2,
+          "color": "#ffd9a0",
+          "intensity": 0.24,
+          "falloff": "smooth",
+          "flicker": 0.03
+        },
+        {
+          "x": 54.5,
+          "y": 46.5,
+          "radius": 4.2,
+          "color": "#ffd9a0",
+          "intensity": 0.24,
+          "falloff": "smooth",
+          "flicker": 0.03
+        },
+        {
+          "x": 30.5,
+          "y": 5.5,
+          "radius": 4.2,
+          "color": "#ffd9a0",
+          "intensity": 0.24,
+          "falloff": "smooth",
+          "flicker": 0.03
+        },
+        {
+          "x": 30.5,
+          "y": 47.5,
+          "radius": 4.2,
+          "color": "#ffd9a0",
+          "intensity": 0.24,
+          "falloff": "smooth",
+          "flicker": 0.03
+        },
+        {
+          "x": 5.5,
+          "y": 26.5,
+          "radius": 4.2,
+          "color": "#ffd9a0",
+          "intensity": 0.24,
+          "falloff": "smooth",
+          "flicker": 0.03
+        },
+        {
+          "x": 55.5,
+          "y": 26.5,
+          "radius": 4.2,
+          "color": "#ffd9a0",
+          "intensity": 0.24,
+          "falloff": "smooth",
+          "flicker": 0.03
+        },
+        {
+          "x": 13.5,
+          "y": 2,
+          "radius": 3.2,
+          "color": "#ffd9a0",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 13.5,
+          "y": 50.5,
+          "radius": 3.2,
+          "color": "#ffd9a0",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 21.5,
+          "y": 2,
+          "radius": 3.2,
+          "color": "#ffd9a0",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 21.5,
+          "y": 50.5,
+          "radius": 3.2,
+          "color": "#ffd9a0",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 41.5,
+          "y": 2,
+          "radius": 3.2,
+          "color": "#ffd9a0",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 41.5,
+          "y": 50.5,
+          "radius": 3.2,
+          "color": "#ffd9a0",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 49.5,
+          "y": 2,
+          "radius": 3.2,
+          "color": "#ffd9a0",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 49.5,
+          "y": 50.5,
+          "radius": 3.2,
+          "color": "#ffd9a0",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 30.5,
+          "y": 1.5,
+          "radius": 6,
+          "color": "#ffe6a8",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 30.5,
+          "y": 51,
+          "radius": 6,
+          "color": "#ffe6a8",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 1.5,
+          "y": 25.5,
+          "radius": 4.2,
+          "color": "#ffd9b0",
+          "intensity": 0.3,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 59,
+          "y": 25.5,
+          "radius": 4.2,
+          "color": "#ffe8d0",
+          "intensity": 0.28,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "colorGrading": [
+      {
+        "type": "color-tint",
+        "color": "#fff0c8",
+        "strength": 0.04
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.14,
+        "blur": 1.2
+      },
+      {
+        "type": "vignette",
+        "strength": 0.12
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "L",
+    "spatialStructure": [
+      "hub",
+      "ring",
+      "symmetry"
+    ],
+    "densityClass": "sparse",
+    "themeStatement": "正午の光が降り注ぐ城の中庭。列柱の回廊がぐるりと庭を囲み、二本の砂利の軸線が交わる円い広場の中心に、王朝とともに植えられた創建の大樹が根を張って石のベンチの輪を覆う。庭の四つの区画はそれぞれ表情を変える：騎士像のある薔薇の花壇、井戸のある薬草園、中心に日時計のある生垣の迷路、葦の池を囲む野の花の草地。ほとんど誰もいない静かな場所。",
+    "primaryLandmark": {
+      "type": "founders-tree",
+      "description": "二本の軸線が交わる円い広場の中心に立つ創建の大樹（三マス四方の根張り、石のベンチの輪、苔の庭と石の薔薇窓の円。回廊のどの入口からも軸線の突き当たりに見える）",
+      "cells": [
+        [
+          30,
+          26
+        ]
+      ],
+      "viewOnly": false
+    },
+    "anchors": {
+      "entry": {
+        "x": 30,
+        "y": 48,
+        "passableRequired": true,
+        "note": "南の回廊の中央、内郭へ通じる門の手前"
+      },
+      "primaryLandmarkAccess": {
+        "x": 30,
+        "y": 28,
+        "passableRequired": true,
+        "note": "大樹の南、広場の縁"
+      },
+      "exit": null,
+      "secondaryLandmarks": [
+        {
+          "id": "northStoop",
+          "x": 30,
+          "y": 4,
+          "note": "北の回廊、王宮の間口の階段"
+        },
+        {
+          "id": "westDoor",
+          "x": 4,
+          "y": 26,
+          "note": "西の回廊、厨房の扉の前"
+        },
+        {
+          "id": "plazaWest",
+          "x": 27,
+          "y": 26,
+          "note": "広場の西の縁、西の軸線の突き当たり"
+        },
+        {
+          "id": "eastDoor",
+          "x": 56,
+          "y": 26,
+          "note": "東の回廊、礼拝堂の扉の前"
+        },
+        {
+          "id": "roseParterre",
+          "x": 18,
+          "y": 19,
+          "note": "騎士像のある薔薇の花壇"
+        },
+        {
+          "id": "herbGarden",
+          "x": 38,
+          "y": 20,
+          "note": "井戸のある薬草園"
+        },
+        {
+          "id": "labyrinthHeart",
+          "x": 18,
+          "y": 37,
+          "note": "生垣の迷路の中心の日時計"
+        },
+        {
+          "id": "reedPond",
+          "x": 41,
+          "y": 40,
+          "note": "葦の池の岸"
+        },
+        {
+          "id": "plazaBench",
+          "x": 27,
+          "y": 23,
+          "note": "広場の石のベンチ"
+        },
+        {
+          "id": "westCloister",
+          "x": 6,
+          "y": 20,
+          "note": "西の回廊"
+        },
+        {
+          "id": "eastCloister",
+          "x": 54,
+          "y": 32,
+          "note": "東の回廊"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "treePlaza",
+          "x": 30,
+          "y": 31
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "labyrinth",
+          "x": 18,
+          "y": 37
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "entry",
+        "northStoop"
+      ],
+      [
+        "entry",
+        "westDoor"
+      ],
+      [
+        "entry",
+        "plazaWest"
+      ],
+      [
+        "entry",
+        "eastDoor"
+      ],
+      [
+        "entry",
+        "roseParterre"
+      ],
+      [
+        "entry",
+        "herbGarden"
+      ],
+      [
+        "entry",
+        "labyrinthHeart"
+      ],
+      [
+        "entry",
+        "reedPond"
+      ],
+      [
+        "entry",
+        "plazaBench"
+      ],
+      [
+        "entry",
+        "westCloister"
+      ],
+      [
+        "entry",
+        "eastCloister"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "south-axis",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            30,
+            48
+          ],
+          [
+            30,
+            28
+          ]
+        ],
+        "minWidth": 3,
+        "purpose": "南の門から砂利の軸線を通って大樹の広場まで"
+      },
+      {
+        "id": "west-axis",
+        "from": "westDoor",
+        "to": "plazaWest",
+        "waypoints": [
+          [
+            4,
+            26
+          ],
+          [
+            27,
+            26
+          ]
+        ],
+        "minWidth": 3,
+        "purpose": "西の扉の前から西の軸線を通って広場の縁まで"
+      }
+    ],
+    "evidenceShots": [
+      {
+        "name": "representative",
+        "x": 30.5,
+        "y": 25.5,
+        "zoom": 0.62,
+        "player": {
+          "x": 30.5,
+          "y": 30.5
+        },
+        "note": "Primary Landmark: the Founders' Tree on the round plaza where the two gravel axes cross, benches and the cloister round it."
+      },
+      {
+        "name": "arrival",
+        "x": 30.5,
+        "y": 44.5,
+        "zoom": 0.85,
+        "player": {
+          "x": 30.5,
+          "y": 47.5
+        },
+        "note": "Entry: the south cloister, the arch and the gravel axis running to the tree."
+      },
+      {
+        "name": "rose-parterre",
+        "x": 18.5,
+        "y": 17.5,
+        "zoom": 0.85,
+        "player": {
+          "x": 18.5,
+          "y": 20.5
+        },
+        "note": "NW: the rose parterre in concentric rings round a gilded knight."
+      },
+      {
+        "name": "herb-garden",
+        "x": 42.5,
+        "y": 17.5,
+        "zoom": 0.8,
+        "player": {
+          "x": 38.5,
+          "y": 20.5
+        },
+        "note": "NE: the herb garden with its stone well."
+      },
+      {
+        "name": "labyrinth",
+        "x": 18.5,
+        "y": 35.5,
+        "zoom": 0.85,
+        "player": {
+          "x": 18.5,
+          "y": 37.5
+        },
+        "note": "SW: the clipped-hedge labyrinth and its sundial."
+      },
+      {
+        "name": "pond",
+        "x": 41.5,
+        "y": 36.5,
+        "zoom": 0.85,
+        "player": {
+          "x": 41.5,
+          "y": 41.5
+        },
+        "note": "SE: the reed pond in its wildflower meadow."
+      },
+      {
+        "name": "cloister",
+        "x": 12.5,
+        "y": 7.5,
+        "zoom": 0.85,
+        "player": {
+          "x": 12.5,
+          "y": 6.5
+        },
+        "note": "North-west cloister: columns, banners, benches and pots."
+      },
+      {
+        "name": "overview",
+        "x": 30.5,
+        "y": 26,
+        "zoom": 0.4,
+        "player": {
+          "x": 30.5,
+          "y": 30.5
+        },
+        "note": "Zoomed-out gameplay overview."
+      }
+    ],
+    "visualSelfQa": {
+      "V01_primaryLandmarkReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "二本の軸線が交わる円い広場の中心に創建の大樹（三マス四方）。苔の円と石の薔薇窓、ベンチの輪が周りにあり、representative の中心に最も大きな緑として読める。"
+      },
+      "V02_themeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "列柱の回廊、砂利と煉瓦の軸線、薔薇・薬草・迷路・池の四つの区画で、城の中庭の庭園として読める。"
+      },
+      "V03_routeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "南の門から軸線を一直線に広場へ。広場の縁と四方の軸線は幅3で、大樹の周りを回れる。"
+      },
+      "V04_decorationSemanticCoherence": {
+        "status": "SELF_QA_PASS",
+        "note": "薔薇は花壇の同心の輪、薬草は畝、井戸は薬草園、日時計は迷路の中心、葦は池の縁に限定し、芝生の草花だけを散布した。"
+      },
+      "V05_density": {
+        "status": "SELF_QA_PASS",
+        "note": "疎。回廊の石の広がりと芝の余白を意図して残し、静けさを出した。"
+      },
+      "V06_collisionReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "柱、ベンチ、像、生垣、大樹の根元は blocking。軸線、広場、庭の小径は床。見た目と一致する。"
+      },
+      "V07_screenshotDistinctiveness": {
+        "status": "SELF_QA_PASS",
+        "note": "正午の硬い光と緑。他の屋内主体のマップと対照的な唯一の明るい庭。"
+      },
+      "V08_compositionIntent": {
+        "status": "SELF_QA_PASS",
+        "note": "hub（広場）+ ring（回廊）+ symmetry（四つの区画）。"
+      }
+    },
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaagggaaaaagggaaaachhhhhcaaaaaagggaaaaagggaaaaaaaaaa",
+    "aaaaaaaaaaaagggaaaaagggaaaachhhhhcaaaaaagggaaaaagggaaaaaaaaaa",
+    "aaacbcbcbcbcbcbcbcbcbcbcbcbcbiiibcbcbcbcbcbcbcbcbcbcbcbcbcaaa",
+    "aaabcbcbcbcbcbcbcbcbcbcbcbcbciiicbcbcbcbcbcbcbcbcbcbcbcbcbaaa",
+    "aaacbcbcbcbcbcbcbcbcbcbcbcbcbiiibcbcbcbcbcbcbcbcbcbcbcbcbcaaa",
+    "aaabcbcbcbcbcbcbcbcbcbcbcbcbciiicbcbcbcbcbcbcbcbcbcbcbcbcbaaa",
+    "aaacbcbcbcbcbcbcbcbcbcbcbcbcbiiibcbcbcbcbcbcbcbcbcbcbcbcbcaaa",
+    "aaabcbcbcbcbcbcbcbcbcbcbcbcbciiicbcbcbcbcbcbcbcbcbcbcbcbcbaaa",
+    "aaacbcbcbcbcbcbcbcbcbcbcbcbcjiiijcbcbcbcbcbcbcbcbcbcbcbcbcaaa",
+    "aaabcbcbcbddddddddddddddddddjiiijdddffffffffdddddddbcbcbcbaaa",
+    "aaacbcbcbcddddddddddddddddddjiiijedddffffffddddddddcbcbcbcaaa",
+    "aggbcbcbcbdeennnnnnnnnnnddddjiiijeeoooodoooodooooddbcbcbcbgga",
+    "aggcbcbcbcdeendddddddddnddddjiiijeeoooodoooodooooddcbcbcbcgga",
+    "aggbcbcbcbdddndnnnnnnndnddddjiiijddddddddddddddddddbcbcbcbgga",
+    "aaacbcbcbcdddndnkkkkkndnddedjiiijddoooodoooodooooddcbcbcbcaaa",
+    "aaabcbcbcbeeendnkccckndneeddjiiijddoooodoooodooooddbcbcbcbaaa",
+    "aaacbcbcbceeendnkccckndnedddjiiijddddddddddddddddddcbcbcbcaaa",
+    "aaabcbcbcbeeendnkccckndnedddjiiijddoooodoooodooooddbcbcbcbaaa",
+    "aaacbcbcbceeendnkkkkkndnedddjikijddoooodoooodooooddcbcbcbcaaa",
+    "aggbcbcbcbedenennnnnnndndddkjjjjjkddeddfffffdddddddbcbcbcbgga",
+    "aggcbcbcbcdddndddddddddnddjjkkkkkjjoooodoooodooooddcbcbcbcgga",
+    "aggbcbcbcbdddnnnnnnnnnnndjjkkkkkkkjoooodoooodooooeebcbcbcbgga",
+    "acccbcbcbcedddddddddddddkjkkkklkkkkjkedddddddddeeeecbcbcbccca",
+    "ahhbcbcbcjjjjjjjjjjjjjjjjkkklmmmlkkkjjjjjjjjjjjjjjjjcbcbcbhha",
+    "ahhiiiiiiiiiiiiiiiiiiiiijkkkmmmmmkkkjiiiiiiiiiiiiiiiiiiiiihha",
+    "ahhiiiiiiiiiiiiiiiiiiiikjkklmmmmmlkkjkiiiiiiiiiiiiiiiiiiiihha",
+    "ahhiiiiiiiiiiiiiiiiiiiiijkkkmmmmmkkkjiiiiiiiiiiiiiiiiiiiiihha",
+    "ahhbcbcbcjjjjjjjjjjjjjjjjkkklmmmlkkkjjjjjjjjjjjjjjjjcbcbcbhha",
+    "acccbcbcbcdddddddddddddekjkkkklkkkkjkddddddddddddddcbcbcbccca",
+    "aaabcbcbcbdddddddddddddeejjkkkkkkkjjdddddddeeddddddbcbcbcbaaa",
+    "aaacbcbcbcddppppppppppppppjjkkkkkjjddmmqqqqqmmdddddcbcbcbcaaa",
+    "aggbcbcbcbddppppppppppppppekjjjjjkdddmqqrrrqqedddddbcbcbcbgga",
+    "aggcbcbcbcddppppppppppppppeejikijeemmqqrrrrrqqeedddcbcbcbcgga",
+    "aggbcbcbcbddppppppppppppppeejiiijeemmqrrrrrrrqeddddbcbcbcbgga",
+    "aaacbcbcbcddppppbbbbbbppppeejiiijeemdqrrrrrrrqdddddcbcbcbcaaa",
+    "aaabcbcbcbddppppbbbbbbppppeejiiijeeedqrrrrrrrqdddddbcbcbcbaaa",
+    "aaacbcbcbcddppppppppppppppeejiiijeeedqqrrrrrqqmmdddcbcbcbcaaa",
+    "aaabcbcbcbddppppppppppppppeejiiijddddmqqrrrqqmmddddbcbcbcbaaa",
+    "aaacbcbcbcddppppppppppppppeejiiijddddmmqqqqqmmdddddcbcbcbcaaa",
+    "aggbcbcbcbddppppppppppppppeejiiijdddeemmmmemmedddddbcbcbcbgga",
+    "aggcbcbcbcdddddddddddddeeeddjiiijdeeeeemmeeeeedddddcbcbcbcgga",
+    "aggbcbcbcbdddddddddddddeedddjiiijdeeeeeeeeeeedddddebcbcbcbgga",
+    "aaacbcbcbcbcbcbcbcbcbcbcbcbcjiiijcbcbcbcbcbcbcbcbcbcbcbcbcaaa",
+    "aaabcbcbcbcbcbcbcbcbcbcbcbcbciiicbcbcbcbcbcbcbcbcbcbcbcbcbaaa",
+    "aaacbcbcbcbcbcbcbcbcbcbcbcbcbiiibcbcbcbcbcbcbcbcbcbcbcbcbcaaa",
+    "aaabcbcbcbcbcbcbcbcbcbcbcbcbciiicbcbcbcbcbcbcbcbcbcbcbcbcbaaa",
+    "aaacbcbcbcbcbcbcbcbcbcbcbcbcbiiibcbcbcbcbcbcbcbcbcbcbcbcbcaaa",
+    "aaabcbcbcbcbcbcbcbcbcbcbcbcbciiicbcbcbcbcbcbcbcbcbcbcbcbcbaaa",
+    "aaacbcbcbcbcbcbcbcbcbcbcbcbcbiiibcbcbcbcbcbcbcbcbcbcbcbcbcaaa",
+    "aaaaaaaaaaaagggaaaaagggaaaachhhhhcaaaaaagggaaaaagggaaaaaaaaaa",
+    "aaaaaaaaaaaagggaaaaagggaaaachhhhhcaaaaaagggaaaaagggaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ],
+  "objects": [
+    ".............................................................",
+    ".............f.......f.....g.....g.......f.......f...........",
+    ".............................................................",
+    ".............................................................",
+    "....j...................................................j....",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".....b.b.d..d..d..d..d..d..de...ed..d..d..d..d..d..d.b.b.....",
+    ".............................................................",
+    "............lllllllllllll.........qqqqqqqqqqqqqqqqq..........",
+    ".........d..l...........l.........................qd.........",
+    ".f..........l...........l.........................q........f.",
+    ".....c......l...........l.........................q....c.....",
+    ".........d..l..b.....b..l.........................qd.........",
+    "............l.....................................q..........",
+    "............l.....k...............b......m........q..........",
+    ".........d..l.....................................qd.........",
+    "............l..b.....b..l.........................q..........",
+    "............l...........l.........................q..........",
+    ".f.......d..l...........l.c.......c...............qd.......f.",
+    ".h..........l...........lb.........b..............q........i.",
+    "............lllll...lllll...........p.n.........o.q..........",
+    ".........e.........................................e.........",
+    ".............................a...............................",
+    ".............................................................",
+    ".............................................................",
+    ".........e.........................................e.........",
+    ".............................................................",
+    ".........d...............b.........b...............d.........",
+    "............q..qqqqqqqqqqqc.......c.s.......u................",
+    "............q............q.....................s.............",
+    ".f.......d..q..qqqqqqqq..q.........................d.......f.",
+    "............q..q......q..q...................................",
+    "............q..q.b..b.q..q...................................",
+    ".........d..q..q..r...q..q..........c..............d.........",
+    "............q..q......q..q...................................",
+    ".....c......q..qqqqqq....q.............................c.....",
+    ".........d..q............q.........................d.........",
+    "............qqqqqqqqqqqqqq...........t.........s.............",
+    ".f.......................................b.................f.",
+    ".........d.........................................d.........",
+    ".....b.b.d..d..d..d..d..d..de...ed..d..d..d..d..d..d.b.b.....",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    "....j...................................................j....",
+    ".............................................................",
+    ".............................................................",
+    ".............f.......f.....g.....g.......f.......f...........",
+    "............................................................."
+  ],
+  "decorations": [
+    ".............................................................",
+    "............................q...q............................",
+    "............md......md......p.o.p.......md......md...........",
+    ".............................................................",
+    ".............................................................",
+    "..............................k..............................",
+    "......k....l.....l......l...........l......l.....l....k......",
+    ".............................................................",
+    "............i..j..i..j..i..j........i..j..i..j..i..j.........",
+    ".............................................................",
+    "..........P..h...P.......h........P......P....z..............",
+    "......l...............................................l......",
+    "..n.....j....zxzAzxzAzxz...........CDCFhCDCF.CDCF...j.....n..",
+    ".............AB...z..gBz..........zDCEC.DCEC.DCEC............",
+    "..d.......z..x.xxlxlyx.z..............g........z..........d..",
+    "........i....A.........z..g........FCDC.FCDC.FCDC...i........",
+    "...........h.xhx.....x.z...........CDCE.CDCE.CDCEh...........",
+    "......l......A.y.....xgz...h.........P..u.h...........l......",
+    "........j....x.x.....y.z...........CFCD.CFGD.CFCD...j........",
+    ".............AP........z...........ECDC.ECDC.ECDC............",
+    "..n.......P..x.yxlylxy.z.z........g.......h.....z.........n..",
+    "........i....ABP..z..PBz...........DCFC.DCFChDCFC...i........",
+    "..d..........xzAzxzAzxzA...gd.e.d...ECD.CECD.CECD.........d..",
+    "..q...........................b.........h....P...v........q..",
+    ".r........................d.......d.I.H........KJ..........r.",
+    ".u...........................................................",
+    ".....k.....................c....fb.....................k.....",
+    ".s.......................g........f........................t.",
+    ".wv.......................d..g....d..........................",
+    "...............z......g.e.....a.f.h.h......z.................",
+    "........j.........h.....P...d...d...A.Q.Qhh.z.Q.h...j........",
+    "............................f...e.........N......P...........",
+    "..n..............N......O.........Ah...N...R.z............n..",
+    "........i.....L........e............h.............P.i........",
+    "..d.......z.......................Q..R.......Sz.Qg........d..",
+    "......l...........a.......z.......................P...l......",
+    "........j..........M.........................R.hz...j........",
+    "..........P......................gA.P.S.....R.Q..g...........",
+    "..............e........................S...R.................",
+    "........i....O.........L...P.......z.A..S.S...Q..AP.i........",
+    "..n.....................................A.................n..",
+    "......l......P.....z.....P.........Ag.....h..z...P....l......",
+    "..d............h......z...............z.h.P..z.z.z........d..",
+    ".............................................................",
+    "............i..j..i..j..i..j........i..j..i..j..i..j.........",
+    ".............................................................",
+    "......k....l.....l......l...........l......l.....l....k......",
+    "..............................k..............................",
+    ".............................................................",
+    ".............................................................",
+    "............md......md..................md......md...........",
+    "............................p.o.p............................",
+    "............................................................."
+  ]
+}

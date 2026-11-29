@@ -1,0 +1,1201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "resources.schema.json",
+  "title": "Yu Sokai Action MOD 3.0 resources",
+  "oneOf": [
+    { "$ref": "#/$defs/generator" },
+    { "$ref": "#/$defs/modifier" },
+    { "$ref": "#/$defs/biome" },
+    { "$ref": "#/$defs/materialSet" },
+    { "$ref": "#/$defs/imageAtlas" },
+    { "$ref": "#/$defs/visualScene" },
+    { "$ref": "#/$defs/decorationSet" },
+    { "$ref": "#/$defs/surfaceTreatmentSet" },
+    { "$ref": "#/$defs/animation" },
+    { "$ref": "#/$defs/particleEmitter" },
+    { "$ref": "#/$defs/audioScene" },
+    { "$ref": "#/$defs/fixedMap" },
+    { "$ref": "#/$defs/realmProfile" },
+    { "$ref": "#/$defs/palette" },
+    { "$ref": "#/$defs/assetCollection" },
+    { "$ref": "#/$defs/generatorTemplate" },
+    { "$ref": "#/$defs/catalogRecipe" },
+    { "$ref": "#/$defs/objectSet" },
+    { "$ref": "#/$defs/audioAsset" },
+    { "$ref": "#/$defs/worldArchitecture" },
+    { "$ref": "#/$defs/worldComposition" },
+    { "$ref": "#/$defs/algorithmKernel" },
+    { "$ref": "#/$defs/algorithmPipeline" },
+    { "$ref": "#/$defs/macroLandmass" },
+    { "$ref": "#/$defs/environmentalField" },
+    { "$ref": "#/$defs/macroFeatureNetwork" },
+    { "$ref": "#/$defs/biomeArchitecture" },
+    { "$ref": "#/$defs/ecotoneProfile" },
+    { "$ref": "#/$defs/worldGeography" }
+  ],
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$" },
+    "reference": { "type": "string", "pattern": "^(?:[a-z0-9][a-z0-9_-]{0,63}:)?[a-z0-9][a-z0-9_-]{0,63}$" },
+    "assetPath": { "type": "string", "pattern": "^assets/[A-Za-z0-9_./-]+\\.(?:png|webp|jpg|jpeg|ogg|webm|mp3|wav)$" },
+    "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?$" },
+    "tags": { "type": "array", "maxItems": 64, "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } },
+    "semanticRole": { "enum": ["surface.floor", "surface.floor.secondary", "surface.path", "surface.water", "surface.hazard", "barrier.wall", "barrier.natural", "barrier.water", "barrier.cliff", "obstacle.tree", "obstacle.rock", "obstacle.crystal", "obstacle.structure", "obstacle.organic", "object.landmark", "object.machine", "object.furniture", "object.altar", "object.rubble", "decoration.vegetation", "decoration.flower", "decoration.rubble", "decoration.crystal", "decoration.light", "effect.particle", "scene.background", "scene.foreground", "scene.visual", "scene.audio", "audio.bgm", "audio.ambient", "audio.positional", "generator.primitive", "generator.preset", "generator.composition", "generator.meta", "world.architecture", "world.composition"] },
+    "semanticTrait": { "enum": ["ancient", "arcane", "ashen", "blooming", "buried", "charred", "coastal", "cold", "coral", "crystal", "dark", "dead", "dry", "excavated", "fantasy", "fire-damaged", "flooded", "forest", "frozen", "fungal", "grass", "ice", "infernal", "jade", "kelp", "magical", "mossy", "muddy", "natural", "obsidian", "overgrown", "rebuilt", "repurposed", "rime", "rootbound", "ruined", "salt", "sand", "shadow", "snow", "stone", "structure", "sylvan", "thematic", "thorny", "universal", "urban", "vegetation", "war-damaged", "water", "wood", "abstract", "atmospheric", "biological", "fractal", "geometric", "industrial", "infrastructure", "layered", "liminal", "megastructure", "tidal", "void"] },
+    "shareGroup": { "enum": ["ancient-ruins", "arcane-machinery", "celestial-sanctuary", "crystal-ice", "desert-civilization", "forge-industry", "infernal-volcanic", "jade-water-garden", "royal-civilization", "shadow-necropolis", "sylvan-forest", "tidal-wetland", "universal-natural", "universal-structure"] },
+    "paletteSlot": { "enum": ["floor", "secondary-floor", "path", "wall", "secondary-wall", "natural-barrier", "water", "tree", "obstacle", "landmark", "object", "decoration", "particle", "visual-scene", "audio-scene", "bgm", "ambient"] },
+    "baseProperties": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "name": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "tags": { "$ref": "#/$defs/tags" },
+        "semanticRoles": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/$defs/semanticRole" } },
+        "traits": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/$defs/semanticTrait" } },
+        "usage": { "type": "object", "additionalProperties": false, "properties": { "generator": { "type": "boolean" }, "modifier": { "type": "boolean" }, "composer": { "type": "boolean" } } },
+        "reuseScope": { "enum": ["realm-local", "thematic-shared", "universal"] },
+        "realm": { "$ref": "#/$defs/slug" },
+        "shareGroup": { "$ref": "#/$defs/shareGroup" }
+      }
+    },
+    "memberReference": {
+      "type": "object", "additionalProperties": false, "required": ["type", "resource"],
+      "properties": {
+        "type": { "enum": ["generator", "modifier", "biome", "materialSet", "imageAtlas", "visualScene", "decorationSet", "surfaceTreatmentSet", "animation", "particleEmitter", "audioScene", "fixedMap", "realmProfile", "palette", "assetCollection", "generatorTemplate", "catalogRecipe", "objectSet", "audioAsset", "worldArchitecture", "worldComposition", "algorithmKernel", "algorithmPipeline", "macroLandmass", "environmentalField", "macroFeatureNetwork", "biomeArchitecture", "ecotoneProfile", "worldGeography"] },
+        "resource": { "$ref": "#/$defs/reference" }, "member": { "$ref": "#/$defs/slug" }
+      }
+    },
+    "space": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "width", "height"],
+          "properties": {
+            "mode": { "const": "fixed" },
+            "width": { "type": "integer", "minimum": 3, "maximum": 1024 },
+            "height": { "type": "integer", "minimum": 3, "maximum": 1024 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode"],
+          "properties": {
+            "mode": { "const": "chunked" },
+            "chunkSize": { "enum": [16, 32, 64], "default": 32 }
+          }
+        }
+      ]
+    },
+    "weightedGenerator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generator", "weight"],
+      "properties": {
+        "generator": { "$ref": "#/$defs/reference" },
+        "weight": { "type": "number", "exclusiveMinimum": 0 },
+        "fallback": { "$ref": "#/$defs/reference" }
+      }
+    },
+    "composition": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["mode", "generator"],
+          "properties": { "mode": { "const": "single" }, "generator": { "$ref": "#/$defs/reference" }, "fallback": { "$ref": "#/$defs/reference" } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["mode", "entries"],
+          "properties": { "mode": { "const": "selection" }, "entries": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/weightedGenerator" } } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["mode", "biomes"],
+          "properties": {
+            "mode": { "const": "biome-mix" },
+            "regionSize": { "type": "integer", "minimum": 8, "maximum": 128, "default": 32 },
+            "biomes": { "type": "array", "minItems": 1, "maxItems": 256, "items": {
+              "type": "object", "additionalProperties": false, "required": ["id", "weight"],
+              "properties": { "id": { "$ref": "#/$defs/reference" }, "weight": { "type": "number", "exclusiveMinimum": 0 }, "fallback": { "$ref": "#/$defs/reference" } }
+            } }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["mode", "passes"],
+          "properties": {
+            "mode": { "const": "pipeline" },
+            "passes": { "type": "array", "minItems": 1, "maxItems": 32, "items": {
+              "type": "object", "additionalProperties": false, "required": ["operation"],
+              "properties": {
+                "generator": { "$ref": "#/$defs/reference" },
+                "modifier": { "$ref": "#/$defs/reference" },
+                "operation": { "enum": ["base", "replace", "carve", "fill", "union", "intersect", "subtract", "overlay", "visual", "decorate", "modify"] },
+                "fallback": { "$ref": "#/$defs/reference" }
+              }
+            } }
+          }
+        }
+      ]
+    },
+    "tileReference": {
+      "type": "object", "additionalProperties": false, "required": ["page", "x", "y", "width", "height"],
+      "properties": {
+        "page": { "$ref": "#/$defs/reference" }, "x": { "type": "integer", "minimum": 0 }, "y": { "type": "integer", "minimum": 0 },
+        "width": { "type": "integer", "minimum": 1, "maximum": 8192 }, "height": { "type": "integer", "minimum": 1, "maximum": 8192 }
+      }
+    },
+    "material": {
+      "type": "object", "additionalProperties": false, "required": ["id"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" }, "runtimeId": { "type": "string", "maxLength": 160 }, "name": { "type": "string", "maxLength": 120 }, "category": { "$ref": "#/$defs/slug" },
+        "color": { "$ref": "#/$defs/color" }, "representativeColor": { "$ref": "#/$defs/color" }, "tile": { "$ref": "#/$defs/tileReference" },
+        "variations": { "type": "array", "maxItems": 32, "items": { "$ref": "#/$defs/tileReference" } },
+        "connectGroup": { "$ref": "#/$defs/slug" }, "transitionPriority": { "type": "integer", "minimum": -1000, "maximum": 1000 },
+        "proceduralOverlay": { "type": "boolean", "default": false },
+        "proceduralAsset": { "type": "string", "pattern": "^core:(?:floor|wall)-[a-z0-9-]+$" },
+        "role": { "enum": ["surface", "barrier"] },
+        "semanticTags": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } },
+        "traits": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } },
+        "topology": { "enum": ["fill", "region", "network", "wall"] }, "minimapRole": { "$ref": "#/$defs/slug" },
+        "walkability": { "enum": ["walkable", "blocked", "unspecified"] },
+        "autotileKeyFormat": {
+          "enum": ["raw-mask", "blob47-index"],
+          "description": "raw-mask uses normalized 8-bit connection masks; blob47-index uses canonical indices 0–46. Omission preserves legacy raw-mask keys."
+        },
+        "wallTextureTransform": {
+          "enum": ["grid-mirror"],
+          "description": "Wall-only texture transform for grid-aligned mirrors."
+        },
+        "autotile": { "type": "object", "maxProperties": 47, "additionalProperties": { "$ref": "#/$defs/tileReference" } }
+      }
+    },
+    "sprite": {
+      "type": "object", "additionalProperties": false, "required": ["asset", "frameWidth", "frameHeight"],
+      "properties": {
+        "asset": { "$ref": "#/$defs/assetPath" }, "frameWidth": { "type": "integer", "minimum": 1, "maximum": 8192 },
+        "frameHeight": { "type": "integer", "minimum": 1, "maximum": 8192 },
+        "frame": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "anchor": { "type": "object", "additionalProperties": false, "required": ["x", "y"], "properties": { "x": { "type": "number" }, "y": { "type": "number" } } }
+      }
+    },
+    "placement": {
+      "type": "object", "additionalProperties": false, "required": ["mode"],
+      "allOf": [
+        { "if": { "properties": { "mode": { "const": "repeated-line" } } },
+          "then": { "required": ["axis", "period"], "properties": { "minSpacing": { "type": "integer", "minimum": 1, "maximum": 64 } } },
+          "else": { "not": { "anyOf": [{ "required": ["axis"] }, { "required": ["period"] }, { "required": ["width"] }] } } },
+        { "if": { "required": ["period"], "properties": { "period": { "const": 2 } } }, "then": { "properties": { "width": { "maximum": 1 } } } },
+        { "if": { "required": ["period"], "properties": { "period": { "const": 3 } } }, "then": { "properties": { "width": { "maximum": 2 } } } },
+        { "if": { "required": ["period"], "properties": { "period": { "const": 4 } } }, "then": { "properties": { "width": { "maximum": 3 } } } }
+      ],
+      "properties": {
+        "mode": { "enum": ["random", "clustered", "jittered-grid", "poisson", "wall-edge", "floor-edge", "biome-interior", "biome-border", "corridor-side", "room-center", "room-edge", "grid", "line", "spline", "landmark", "sparse", "candidate", "repeated-line"] },
+        "density": { "type": "number", "minimum": 0, "maximum": 1 }, "clusterRadius": { "type": "number", "minimum": 0, "maximum": 64 },
+        "axis": { "enum": ["x", "y"] }, "period": { "type": "integer", "minimum": 2, "maximum": 64 }, "width": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "minSpacing": { "type": "number", "minimum": 0, "maximum": 64 }, "points": { "type": "array", "maxItems": 64, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } } }
+      }
+    },
+    "atmosphere": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "sampleRadius": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "updateInterval": { "type": "number", "minimum": 0.05, "maximum": 5 },
+        "fadeSeconds": { "type": "number", "minimum": 0.1, "maximum": 30 },
+        "hysteresis": { "type": "number", "minimum": 0, "maximum": 0.5 },
+        "maxBlendedScenes": { "type": "integer", "minimum": 1, "maximum": 2 }
+      }
+    },
+    "ambientCycle": {
+      "type": "object", "additionalProperties": false, "required": ["seconds"],
+      "properties": {
+        "seconds": { "type": "number", "minimum": 90, "maximum": 180 },
+        "volumeVariance": { "type": "number", "minimum": 0, "maximum": 0.25 },
+        "particleRateVariance": { "type": "number", "minimum": 0, "maximum": 0.4 },
+        "fogVariance": { "type": "number", "minimum": 0, "maximum": 0.2 },
+        "ambientLightVariance": { "type": "number", "minimum": 0, "maximum": 0.2 },
+        "affectsGameplay": { "const": false }
+      }
+    },
+    "biomeTable": { "type": "array", "minItems": 1, "maxItems": 64, "items": { "$ref": "#/$defs/reference" } },
+    "safeParams": {
+      "type": "object", "maxProperties": 64,
+      "additionalProperties": { "oneOf": [
+        { "type": ["number", "string", "boolean"] },
+        { "type": "array", "maxItems": 64, "items": { "type": ["number", "string", "boolean"] } }
+      ] }
+    },
+    "worldArchitectureParams": {
+      "description": "Closed public parameter contract for World Architecture samplers.",
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "scale": { "type": "number" },
+        "regionOrder": {
+          "type": "array", "minItems": 2, "maxItems": 8, "uniqueItems": true,
+          "items": { "$ref": "#/$defs/slug" }
+        }
+      }
+    },
+    "worldgen45ValueType": { "enum": ["region-bounds", "scalar-field", "binary-mask", "categorical-field", "point-set", "segment-set", "path-set", "graph", "region-set", "room-set", "tile-domain", "tile-map", "feature-set", "symbol-sequence", "constraint-domain"] },
+    "worldgen45TypedReference": {
+      "type": "object", "additionalProperties": false, "required": ["type", "resource"],
+      "properties": {
+        "type": { "enum": ["generator", "modifier", "biome", "materialSet", "imageAtlas", "visualScene", "decorationSet", "surfaceTreatmentSet", "animation", "particleEmitter", "audioScene", "fixedMap", "realmProfile", "palette", "assetCollection", "generatorTemplate", "catalogRecipe", "objectSet", "audioAsset", "worldArchitecture", "worldComposition", "algorithmKernel", "algorithmPipeline", "macroLandmass", "environmentalField", "macroFeatureNetwork", "biomeArchitecture", "ecotoneProfile", "worldGeography"] },
+        "resource": { "$ref": "#/$defs/reference" }
+      }
+    },
+    "worldgen45AlgorithmKernelReference": { "allOf": [{ "$ref": "#/$defs/worldgen45TypedReference" }, { "properties": { "type": { "const": "algorithmKernel" } } }] },
+    "worldgen45AlgorithmPipelineReference": { "allOf": [{ "$ref": "#/$defs/worldgen45TypedReference" }, { "properties": { "type": { "const": "algorithmPipeline" } } }] },
+    "worldgen45EnvironmentalFieldReference": { "allOf": [{ "$ref": "#/$defs/worldgen45TypedReference" }, { "properties": { "type": { "const": "environmentalField" } } }] },
+    "worldgen45MacroLandmassReference": { "allOf": [{ "$ref": "#/$defs/worldgen45TypedReference" }, { "properties": { "type": { "const": "macroLandmass" } } }] },
+    "worldgen45WorldArchitectureReference": { "allOf": [{ "$ref": "#/$defs/worldgen45TypedReference" }, { "properties": { "type": { "const": "worldArchitecture" } } }] },
+    "worldgen45BiomeArchitectureReference": { "allOf": [{ "$ref": "#/$defs/worldgen45TypedReference" }, { "properties": { "type": { "const": "biomeArchitecture" } } }] },
+    "worldgen45EcotoneProfileReference": { "allOf": [{ "$ref": "#/$defs/worldgen45TypedReference" }, { "properties": { "type": { "const": "ecotoneProfile" } } }] },
+    "worldgen45MacroFeatureNetworkReference": { "allOf": [{ "$ref": "#/$defs/worldgen45TypedReference" }, { "properties": { "type": { "const": "macroFeatureNetwork" } } }] },
+    "worldgen45SecondaryMacroFeatureNetworkReference": {
+      "type": "object", "additionalProperties": false, "required": ["type", "resource", "stage"],
+      "properties": {
+        "type": { "const": "macroFeatureNetwork" },
+        "resource": { "$ref": "#/$defs/reference" },
+        "stage": { "const": "primary" }
+      }
+    },
+    "worldgen45PrimarySourceReference": { "oneOf": [
+      { "$ref": "#/$defs/worldgen45MacroLandmassReference" },
+      { "$ref": "#/$defs/worldgen45EnvironmentalFieldReference" },
+      { "$ref": "#/$defs/worldgen45WorldArchitectureReference" }
+    ] },
+    "worldgen45SecondarySourceReference": { "oneOf": [
+      { "$ref": "#/$defs/worldgen45BiomeArchitectureReference" },
+      { "$ref": "#/$defs/worldgen45EcotoneProfileReference" },
+      { "$ref": "#/$defs/worldgen45SecondaryMacroFeatureNetworkReference" }
+    ] },
+    "worldgen45AlgorithmReference": { "oneOf": [{ "$ref": "#/$defs/worldgen45AlgorithmKernelReference" }, { "$ref": "#/$defs/worldgen45AlgorithmPipelineReference" }] },
+    "worldgen45FieldSourceReference": { "oneOf": [{ "$ref": "#/$defs/worldgen45EnvironmentalFieldReference" }, { "$ref": "#/$defs/worldgen45MacroLandmassReference" }] },
+    "worldgen45Port": {
+      "oneOf": [
+        { "$ref": "#/$defs/worldgen45ValueType" },
+        { "type": "object", "additionalProperties": false, "required": ["type"], "properties": {
+          "type": { "$ref": "#/$defs/worldgen45ValueType" }, "required": { "type": "boolean" }, "maxItems": { "type": "integer", "minimum": 1, "maximum": 1000000 }
+        } }
+      ]
+    },
+    "worldgen45LiteralValue": {
+      "oneOf": [
+        { "type": "string", "maxLength": 32768 },
+        { "type": ["null", "number", "boolean"] },
+        { "type": "array", "maxItems": 65536, "items": { "$ref": "#/$defs/worldgen45LiteralValue" } },
+        { "type": "object", "maxProperties": 256, "propertyNames": { "pattern": "^(?!__proto__$|prototype$|constructor$)[A-Za-z0-9_.-]{1,64}$" }, "additionalProperties": { "$ref": "#/$defs/worldgen45LiteralValue" } }
+      ]
+    },
+    "worldgen45TypedLiteral": {
+      "type": "object", "additionalProperties": false, "required": ["type", "value"],
+      "properties": { "type": { "$ref": "#/$defs/worldgen45ValueType" }, "value": { "$ref": "#/$defs/worldgen45LiteralValue" } }
+    },
+    "worldgen45Ports": {
+      "type": "object", "maxProperties": 32, "propertyNames": { "$ref": "#/$defs/slug" },
+      "additionalProperties": { "$ref": "#/$defs/worldgen45Port" }
+    },
+    "worldgen45Budget": {
+      "type": "object", "minProperties": 1, "maxProperties": 8, "additionalProperties": false,
+      "properties": {
+        "iterations": { "type": "integer", "minimum": 1, "maximum": 1000000 }, "steps": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "nodes": { "type": "integer", "minimum": 1, "maximum": 1000000 }, "backtracks": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "evaluations": { "type": "integer", "minimum": 1, "maximum": 1000000 }, "candidates": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "generations": { "type": "integer", "minimum": 1, "maximum": 1000000 }, "archive": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "cells": { "type": "integer", "minimum": 1, "maximum": 1000000 }
+      }
+    },
+    "worldgen45Bounds": {
+      "type": "object", "additionalProperties": false, "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "integer", "minimum": -1000000000, "maximum": 1000000000 }, "y": { "type": "integer", "minimum": -1000000000, "maximum": 1000000000 },
+        "width": { "type": "integer", "minimum": 1, "maximum": 1000000 }, "height": { "type": "integer", "minimum": 1, "maximum": 1000000 }
+      }
+    },
+    "worldgen45Endpoint": {
+      "type": "object", "additionalProperties": false, "required": ["node", "port"],
+      "properties": { "node": { "$ref": "#/$defs/slug" }, "port": { "$ref": "#/$defs/slug" } }
+    },
+    "worldgen45PipelineOutput": {
+      "type": "object", "additionalProperties": false, "required": ["node", "port", "type"],
+      "properties": {
+        "node": { "$ref": "#/$defs/slug" }, "port": { "$ref": "#/$defs/slug" },
+        "type": { "$ref": "#/$defs/worldgen45ValueType" }, "maxItems": { "type": "integer", "minimum": 1, "maximum": 1000000 }
+      }
+    },
+    "worldgen45Predicate": {
+      "type": "object", "additionalProperties": false, "required": ["field", "operator", "value"],
+      "properties": {
+        "field": { "$ref": "#/$defs/worldgen45EnvironmentalFieldReference" }, "operator": { "enum": ["lt", "lte", "eq", "gte", "gt", "in", "between"] },
+        "value": { "oneOf": [
+          { "type": ["number", "string", "boolean"] },
+          { "type": "array", "maxItems": 64, "items": { "type": ["number", "string", "boolean"] } },
+          { "type": "object", "additionalProperties": false, "required": ["min", "max"], "properties": { "min": { "type": "number", "minimum": -1000000, "maximum": 1000000 }, "max": { "type": "number", "minimum": -1000000, "maximum": 1000000 } } }
+        ] }
+      }
+    },
+    "worldgen45Density": {
+      "oneOf": [
+        { "type": "number", "minimum": 0, "maximum": 1 },
+        { "type": "object", "additionalProperties": false, "required": ["min", "max"], "properties": { "min": { "type": "number", "minimum": 0, "maximum": 1 }, "max": { "type": "number", "minimum": 0, "maximum": 1 }, "curve": { "enum": ["linear", "smooth", "step"] } } }
+      ]
+    },
+    "worldgen45BoundaryNoise": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "scale", "amplitude"],
+      "properties": { "kind": { "enum": ["value-noise"] }, "scale": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000000 }, "amplitude": { "type": "number", "minimum": 0, "maximum": 1 }, "seedPolicy": { "enum": ["world", "world-definition", "world-region", "pipeline", "definition"] } }
+    },
+    "worldgen45Connector": {
+      "type": "object", "additionalProperties": false, "required": ["id"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "points": { "type": "array", "maxItems": 256, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": -1000000000, "maximum": 1000000000 } } }
+      }
+    },
+    "worldgen45SettlementIntent": {
+      "type": "object", "additionalProperties": false, "required": ["type", "bounds", "anchors"],
+      "properties": {
+        "type": { "const": "settlement-intent" },
+        "bounds": { "$ref": "#/$defs/worldgen45Bounds" },
+        "anchors": { "type": "array", "maxItems": 256, "items": { "type": "object", "additionalProperties": false, "required": ["id", "x", "y"], "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "x": { "type": "number", "minimum": -1000000000, "maximum": 1000000000 },
+          "y": { "type": "number", "minimum": -1000000000, "maximum": 1000000000 },
+          "role": { "$ref": "#/$defs/slug" },
+          "weight": { "type": "number", "exclusiveMinimum": 0 }
+        } } },
+        "definitionHash": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "settlementIntentHash": { "type": "string", "minLength": 1, "maxLength": 256 }
+      }
+    },
+    "worldgen45PrimaryNetworkConstraints": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "maxFeatures": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "maxMemoryBytes": { "type": "integer", "minimum": 1, "maximum": 268435456 }, "maxOutputCells": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "maxWork": { "type": "integer", "minimum": 1, "maximum": 1000000 }, "maxRiverSources": { "type": "integer", "minimum": 1, "maximum": 1000000 }, "maxPathLength": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "riverSourceThreshold": { "type": "integer", "minimum": 1, "maximum": 1000000 }, "minRiverLength": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "ridgeThreshold": { "type": "number", "minimum": 0, "maximum": 1 }, "valleyConcavityThreshold": { "type": "number", "minimum": 0, "maximum": 1 },
+        "landWater": { "const": "land-only" }, "regionBoundary": { "const": "allow" }
+      }
+    },
+    "worldgen45SecondaryNetworkConstraints": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "maxAnchors": { "type": "integer", "minimum": 0, "maximum": 256 },
+        "maxCandidateEdges": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "maxExtraEdges": { "type": "integer", "minimum": 0, "maximum": 1024 },
+        "maxFeatures": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "maxPathLength": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "maxRepairAttempts": { "type": "integer", "minimum": 0, "maximum": 32 },
+        "maxMemoryBytes": { "type": "integer", "minimum": 1, "maximum": 268435456 },
+        "maxOutputCells": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "maxWork": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "extraEdgeRatio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "landWater": { "const": "land-only" }, "regionBoundary": { "const": "allow" }
+      }
+    },
+    "worldgen45Backend": {
+      "type": "object", "additionalProperties": false, "required": ["mode"],
+      "properties": { "mode": { "enum": ["fixed", "chunked"] }, "chunkSize": { "enum": [16, 32, 64] }, "cacheLimit": { "type": "integer", "minimum": 1, "maximum": 4096 } }
+    },
+    "bindingSlots": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "floor": { "$ref": "#/$defs/bindingSlotChannel" },
+        "wall": { "$ref": "#/$defs/bindingSlotChannel" },
+        "object": { "$ref": "#/$defs/bindingSlotChannel" },
+        "decoration": { "$ref": "#/$defs/bindingSlotChannel" }
+      }
+    },
+    "bindingSlotChannel": {
+      "type": "object", "minProperties": 1, "maxProperties": 256,
+      "propertyNames": { "pattern": "^[1-9][0-9]{0,2}$" },
+      "additionalProperties": { "$ref": "#/$defs/paletteSlot" }
+    },
+    "paletteSlotBindings": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "floor": { "$ref": "#/$defs/memberReference" }, "secondary-floor": { "$ref": "#/$defs/memberReference" }, "path": { "$ref": "#/$defs/memberReference" },
+        "wall": { "$ref": "#/$defs/memberReference" }, "secondary-wall": { "$ref": "#/$defs/memberReference" }, "natural-barrier": { "$ref": "#/$defs/memberReference" },
+        "water": { "$ref": "#/$defs/memberReference" }, "tree": { "$ref": "#/$defs/memberReference" }, "obstacle": { "$ref": "#/$defs/memberReference" },
+        "landmark": { "$ref": "#/$defs/memberReference" }, "object": { "$ref": "#/$defs/memberReference" }, "decoration": { "$ref": "#/$defs/memberReference" },
+        "particle": { "$ref": "#/$defs/memberReference" }, "visual-scene": { "$ref": "#/$defs/memberReference" }, "audio-scene": { "$ref": "#/$defs/memberReference" },
+        "bgm": { "$ref": "#/$defs/memberReference" }, "ambient": { "$ref": "#/$defs/memberReference" }
+      }
+    },
+    "generatorProfile": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "topologyTags": { "$ref": "#/$defs/tags" },
+        "playStyle": { "type": "array", "maxItems": 16, "uniqueItems": true, "items": { "enum": ["open", "dense", "maze-like", "linear", "branching", "loop-heavy", "river-dominated", "island-like", "room-heavy", "corridor-heavy", "chokepoint", "hub", "hybrid"] } },
+        "eligibleFor": { "type": "array", "maxItems": 4, "uniqueItems": true, "items": { "enum": ["random-biome", "chaos-biome", "biome-composer", "world-composer"] } },
+        "regionSafe": { "type": "boolean" }, "modifierSafe": { "type": "boolean" }, "metaEligible": { "type": "boolean" },
+        "requiredSemantics": { "type": "array", "maxItems": 64, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$" } },
+        "providedMasks": { "$ref": "#/$defs/tags" },
+        "costClass": { "enum": ["light", "medium", "heavy"] }
+      }
+    },
+    "decorationFilters": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "includeBiomes": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/reference" } },
+        "excludeBiomes": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/reference" } },
+        "floorMaterials": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/reference" } },
+        "wallMaterials": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/reference" } },
+        "candidateSources": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/reference" } },
+        "semanticTags": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/slug" } }
+      }
+    },
+    "light": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number", "minimum": -1000000, "maximum": 1000000 }, "y": { "type": "number", "minimum": -1000000, "maximum": 1000000 },
+        "radius": { "type": "number", "minimum": 0, "maximum": 16 }, "color": { "$ref": "#/$defs/color" },
+        "intensity": { "type": "number", "minimum": 0, "maximum": 1 }, "falloff": { "enum": ["linear", "smooth", "inverse"] },
+        "flicker": { "type": "number", "minimum": 0, "maximum": 0.15 }
+      }
+    },
+    "audioCue": {
+      "type": "object", "additionalProperties": false, "required": ["asset"],
+      "properties": {
+        "asset": { "$ref": "#/$defs/assetPath" }, "volume": { "type": "number", "minimum": 0, "maximum": 1 },
+        "loop": { "type": "boolean" }, "loopStart": { "type": "number", "minimum": 0 }, "loopEnd": { "type": "number", "minimum": 0 },
+        "fadeIn": { "type": "number", "minimum": 0, "maximum": 30 }, "fadeOut": { "type": "number", "minimum": 0, "maximum": 30 }
+      }
+    },
+    "semanticFeatures": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "application": { "enum": ["root", "all"] },
+        "layout": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "spacing": {
+              "type": "number",
+              "minimum": 16,
+              "maximum": 128
+            },
+            "offsetX": {
+              "type": "number",
+              "minimum": -128,
+              "maximum": 128
+            },
+            "offsetY": {
+              "type": "number",
+              "minimum": -128,
+              "maximum": 128
+            },
+            "jitter": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8
+            }
+          },
+          "required": [
+            "spacing"
+          ]
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "layers": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "shape": {
+                "enum": [
+                  "ellipse",
+                  "polygon",
+                  "path"
+                ]
+              },
+              "x": {
+                "type": "number",
+                "minimum": -64,
+                "maximum": 64
+              },
+              "y": {
+                "type": "number",
+                "minimum": -64,
+                "maximum": 64
+              },
+              "rx": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 64
+              },
+              "ry": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 64
+              },
+              "points": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 32,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -64,
+                    "maximum": 64
+                  }
+                }
+              },
+              "width": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 8
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "terrain": {
+                "enum": [
+                  "any",
+                  "floor",
+                  "wall"
+                ]
+              }
+            },
+            "required": [
+              "shape",
+              "color"
+            ]
+          }
+        },
+        "relations": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "grid-neighbors"
+            },
+            "width": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 8
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "kind",
+            "width",
+            "color"
+          ]
+        },
+        "terrain": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "morphology": {
+              "enum": [
+                "lake",
+                "ring",
+                "broken-ring"
+              ]
+            },
+            "outerRadius": {
+              "type": "number",
+              "minimum": 2,
+              "maximum": 48
+            },
+            "innerRadius": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 47
+            },
+            "shorelineWidth": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 8
+            },
+            "breakWidth": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "routeCrossingPolicy": {
+              "const": "grid-bridge"
+            },
+            "waterMaterial": {
+              "$ref": "#/$defs/slug"
+            },
+            "shallowMaterial": {
+              "$ref": "#/$defs/slug"
+            },
+            "landMaterial": {
+              "$ref": "#/$defs/slug"
+            },
+            "shoreMaterial": {
+              "$ref": "#/$defs/slug"
+            },
+            "bridgeMaterial": {
+              "$ref": "#/$defs/slug"
+            }
+          },
+          "required": [
+            "morphology",
+            "outerRadius",
+            "innerRadius",
+            "shorelineWidth",
+            "routeCrossingPolicy",
+            "waterMaterial",
+            "shallowMaterial",
+            "landMaterial",
+            "shoreMaterial",
+            "bridgeMaterial"
+          ]
+        }
+      },
+      "required": [
+        "layout",
+        "radius",
+        "layers"
+      ]
+    },
+    "generator": {
+      "allOf": [
+        { "$ref": "#/$defs/baseProperties" },
+        {
+          "type": "object",
+          "properties": {
+            "class": { "enum": ["whole-map", "region", "macro-region", "graph", "classic"] },
+            "role": { "enum": ["independent", "preset", "composition", "meta"] },
+            "roleBasis": { "enum": ["novel-kernel", "parameter-specialization", "multi-system-composition", "catalog-orchestration"] },
+            "family": { "$ref": "#/$defs/slug" }, "params": { "$ref": "#/$defs/safeParams" }, "profile": { "$ref": "#/$defs/generatorProfile" }, "semanticFeatures": { "$ref": "#/$defs/semanticFeatures" },
+            "capabilities": { "type": "array", "uniqueItems": true, "items": { "enum": ["fixed", "chunked", "region"] } },
+            "space": { "$ref": "#/$defs/space" }, "composition": { "$ref": "#/$defs/composition" },
+            "graph": { "$ref": "generation-graph.schema.json" }, "kind": { "enum": ["fixed", "cave", "rooms", "maze", "cellular-cave", "cave-worm", "island-field", "continent", "river-pattern", "road-pattern", "ring", "spiral", "grid-city", "voronoi-city", "corridor-network", "openland-family", "forest-family", "cave-family", "hydrology-family", "highland-family", "structure-family", "archipelago-family", "basin-family", "coast-family", "road-network-family", "settlement-family", "city-family", "fortress-family", "temple-family", "ruin-family", "organic-family", "industrial-family", "crystal-family", "abstract-family", "liminal-family", "void-family", "skyland-family", "delta-family", "megastructure-family", "strata-family", "fractal-family", "infrastructure-family", "meta-random", "meta-chaos"] },
+            "layout": { "type": "array", "maxItems": 1024, "items": { "type": "string", "maxLength": 1024 } },
+            "visualScene": { "$ref": "#/$defs/reference" }, "audioScene": { "$ref": "#/$defs/reference" }, "fallback": { "$ref": "#/$defs/reference" },
+            "biomeTable": { "$ref": "#/$defs/biomeTable" }, "atmosphere": { "$ref": "#/$defs/atmosphere" }, "ambientCycle": { "$ref": "#/$defs/ambientCycle" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "modifier": {
+      "allOf": [
+        { "$ref": "#/$defs/baseProperties" },
+        { "type": "object", "required": ["kind"], "properties": {
+          "family": { "$ref": "#/$defs/slug" },
+          "kind": { "$ref": "#/$defs/slug" },
+          "effectKernel": { "enum": ["topology-parameter", "material-overlay", "hydrology-carve", "hydrology-fill", "infrastructure-carve", "geology-transform", "decoration-overlay", "atmosphere-overlay"] },
+          "params": { "$ref": "#/$defs/safeParams" },
+          "appliesToFamilies": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } },
+          "excludesFamilies": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } },
+          "requiredSemantics": { "type": "array", "maxItems": 64, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$" } },
+          "changesCollision": { "type": "boolean" }, "changesWalkability": { "type": "boolean" },
+          "maxCoverage": { "type": "number", "minimum": 0, "maximum": 1 },
+          "stage": { "enum": ["topology", "surface", "objects", "visual"] },
+          "eligibleFor": { "type": "array", "maxItems": 2, "uniqueItems": true, "items": { "enum": ["random-biome", "chaos-biome"] } },
+          "effectMetric": { "type": "object", "additionalProperties": false, "required": ["minimumScore"], "properties": {
+            "minimumScore": { "type": "number", "minimum": 0, "maximum": 1 }, "maximumScore": { "type": "number", "minimum": 0, "maximum": 1 },
+            "channels": { "type": "array", "minItems": 1, "maxItems": 8, "uniqueItems": true, "items": { "enum": ["collision", "walkability", "materials", "objects", "decorations", "topology", "visual"] } }
+          } }
+        } }
+      ],
+      "unevaluatedProperties": false
+    },
+    "biome": {
+      "allOf": [
+        { "$ref": "#/$defs/baseProperties" },
+        { "type": "object", "required": ["generator"], "properties": {
+          "weight": { "type": "number", "exclusiveMinimum": 0 }, "generator": { "$ref": "#/$defs/reference" },
+          "visualScene": { "$ref": "#/$defs/reference" }, "audioScene": { "$ref": "#/$defs/reference" },
+          "mask": { "$ref": "#/$defs/reference" }, "fallback": { "$ref": "#/$defs/reference" }
+        } }
+      ],
+      "unevaluatedProperties": false
+    },
+    "materialSet": {
+      "allOf": [
+        { "$ref": "#/$defs/baseProperties" },
+        { "type": "object", "required": ["floors", "walls"], "properties": {
+          "atlas": { "$ref": "#/$defs/reference" }, "floors": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/material", "not": { "required": ["wallTextureTransform"] } } },
+          "walls": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/material" } },
+          "minimap": { "type": "object", "maxProperties": 64, "additionalProperties": { "$ref": "#/$defs/color" } },
+          "proceduralOverlay": { "type": "boolean", "default": false }
+        } }
+      ],
+      "unevaluatedProperties": false
+    },
+    "imageAtlas": {
+      "allOf": [
+        { "$ref": "#/$defs/baseProperties" },
+        { "type": "object", "required": ["pages"], "properties": {
+          "pages": { "type": "array", "minItems": 1, "maxItems": 32, "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "asset"],
+            "properties": { "id": { "$ref": "#/$defs/slug" }, "asset": { "$ref": "#/$defs/assetPath" }, "tileWidth": { "type": "integer", "minimum": 1, "maximum": 8192 }, "tileHeight": { "type": "integer", "minimum": 1, "maximum": 8192 } }
+          } }
+        } }
+      ],
+      "unevaluatedProperties": false
+    },
+    "visualScene": {
+      "allOf": [
+        { "$ref": "#/$defs/baseProperties" },
+        { "type": "object", "properties": {
+          "backgrounds": { "type": "array", "maxItems": 16, "items": { "type": "object", "required": ["type"], "properties": {
+            "type": { "enum": ["solid", "gradient", "image", "procedural-stars", "procedural-clouds", "procedural-noise"] }, "color": { "$ref": "#/$defs/color" },
+            "asset": { "$ref": "#/$defs/assetPath" }, "mode": { "enum": ["tiled-image", "repeat-x", "repeat-y", "repeat", "cover", "contain"] },
+            "colors": { "type": "array", "maxItems": 8, "items": { "$ref": "#/$defs/color" } },
+            "parallax": { "type": "number", "minimum": 0, "maximum": 1 }, "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "scale": { "type": "number", "minimum": 0.01, "maximum": 16 }, "speed": { "type": "number", "minimum": -1, "maximum": 1 }
+          }, "additionalProperties": false } },
+          "fixedMap": { "$ref": "#/$defs/reference" }, "materialSet": { "$ref": "#/$defs/reference" },
+          "decorationSets": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/reference" } },
+          "surfaceTreatmentSets": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/reference" } },
+          "animations": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/reference" } },
+          "particleEmitters": { "type": "array", "maxItems": 32, "items": { "$ref": "#/$defs/reference" } },
+          "lighting": { "type": "object", "additionalProperties": false, "properties": { "ambientColor": { "$ref": "#/$defs/color" }, "ambientIntensity": { "type": "number", "minimum": 0.25, "maximum": 1 }, "lights": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/light" } } } },
+          "fog": { "type": "object", "additionalProperties": false, "properties": { "mode": { "enum": ["flat", "tiled-image", "layered-noise", "drifting-bands", "low-ground", "vignette-fog"] }, "color": { "$ref": "#/$defs/color" }, "asset": { "$ref": "#/$defs/assetPath" }, "opacity": { "type": "number", "minimum": 0, "maximum": 0.55 }, "speed": { "type": "number", "minimum": -1, "maximum": 1 }, "scale": { "type": "number", "minimum": 0.01, "maximum": 16 } } },
+          "colorGrading": { "type": "array", "maxItems": 8, "items": { "type": "object", "required": ["type"], "properties": { "type": { "enum": ["color-tint", "desaturation", "contrast", "vignette", "scanlines", "film-grain", "noise", "light-bloom", "chromatic-offset", "pixelation", "posterization", "palette-limit", "soft-blur"] }, "strength": { "type": "number", "minimum": 0, "maximum": 1 }, "color": { "$ref": "#/$defs/color" }, "blur": { "type": "number", "minimum": 0, "maximum": 2 }, "radius": { "type": "number", "minimum": 0, "maximum": 2 }, "offset": { "type": "number", "minimum": 0, "maximum": 2 }, "size": { "type": "number", "minimum": 0.25, "maximum": 16 } }, "additionalProperties": false } },
+          "screenOverlay": { "type": "object", "additionalProperties": false, "properties": { "color": { "$ref": "#/$defs/color" }, "opacity": { "type": "number", "minimum": 0, "maximum": 0.55 }, "asset": { "$ref": "#/$defs/assetPath" } } },
+          "foreground": { "type": "object", "additionalProperties": false, "required": ["asset"], "properties": { "asset": { "$ref": "#/$defs/assetPath" }, "opacity": { "type": "number", "minimum": 0, "maximum": 1 }, "actorOpacity": { "type": "number", "minimum": 0, "maximum": 0.35 } } },
+          "audioScene": { "$ref": "#/$defs/reference" }, "bgm": { "$ref": "#/$defs/audioCue" },
+          "coreStyle": { "type": "object", "additionalProperties": false, "required": ["theme"], "properties": {
+            "theme": { "type": "string", "pattern": "^core:scene-[a-z0-9-]+$" },
+            "palette": { "type": "object", "maxProperties": 16, "propertyNames": { "enum": ["base", "secondary", "line", "accent", "emissive", "outline", "body", "detail", "leaf", "stem", "petal", "flowerCenter", "thorn", "trunk", "bark", "branch", "surface", "trim", "metal", "fabric", "panel", "light", "warning", "pipe", "tissue", "membrane", "vein", "fluid", "eye", "bioluminescent", "spine", "organic", "paper", "shadow"] }, "additionalProperties": { "$ref": "#/$defs/color" } },
+            "decorationDensity": { "type": "number", "minimum": 0, "maximum": 4 }
+          } }
+        } }
+      ],
+      "unevaluatedProperties": false
+    },
+    "decorationSet": {
+      "allOf": [
+        { "$ref": "#/$defs/baseProperties" },
+        { "type": "object", "required": ["entries"], "properties": {
+          "selectionMode": { "enum": ["all", "one-of"] },
+          "entries": { "type": "array", "minItems": 1, "maxItems": 512, "items": { "type": "object", "additionalProperties": false, "required": ["id"], "oneOf": [{ "required": ["sprite"] }, { "required": ["proceduralAsset"] }], "properties": {
+            "id": { "$ref": "#/$defs/slug" }, "sprite": { "$ref": "#/$defs/sprite" }, "proceduralAsset": { "type": "string", "pattern": "^core:decor-[a-z0-9-]+$" }, "animation": { "$ref": "#/$defs/reference" },
+            "renderLayer": { "enum": ["lower-decoration", "upper-decoration"] }, "light": { "$ref": "#/$defs/light" }, "particleEmitter": { "$ref": "#/$defs/reference" },
+            "semanticTags": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } }, "minimapRole": { "$ref": "#/$defs/slug" },
+            "collision": { "enum": ["blocking", "passable"] }, "objectCollision": { "enum": ["blocking", "passable"] }, "blocking": { "type": "boolean" }, "passable": { "type": "boolean" }
+          } } }, "placement": { "$ref": "#/$defs/placement" }, "filters": { "$ref": "#/$defs/decorationFilters" }, "criticalCellExclusion": { "oneOf": [{ "type": "boolean" }, { "type": "object", "additionalProperties": false, "properties": {
+            "collision": { "type": "boolean" }, "objects": { "type": "boolean" }, "spawn": { "type": "boolean" }, "stairs": { "type": "boolean" }, "protectedRoute": { "type": "boolean" }
+          } }] }
+        } }
+      ],
+      "unevaluatedProperties": false
+    },
+    "surfaceTreatmentSet": {
+      "allOf": [
+        { "$ref": "#/$defs/baseProperties" },
+        { "type": "object", "required": ["target", "entries"], "properties": {
+          "selectionMode": { "enum": ["all", "one-of"] },
+          "target": { "enum": ["floor", "wall", "surface", "edge", "tile"] },
+          "entries": { "type": "array", "minItems": 1, "maxItems": 512, "items": { "type": "object", "additionalProperties": false, "required": ["id"], "properties": {
+            "id": { "$ref": "#/$defs/slug" }, "sprite": { "$ref": "#/$defs/sprite" },
+            "proceduralAsset": { "type": "string", "pattern": "^core:(?:floor|wall|decor)-[a-z0-9-]+$" },
+            "semanticTags": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } },
+            "tint": { "$ref": "#/$defs/color" }, "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "blend": { "enum": ["source-over", "multiply", "screen", "overlay", "lighter"] },
+            "blendMode": { "enum": ["source-over", "multiply", "screen", "overlay", "lighter"] },
+            "minimumQuality": { "enum": ["off", "light", "standard", "high"] }, "placement": { "$ref": "#/$defs/placement" }
+          }, "oneOf": [{ "required": ["sprite"] }, { "required": ["proceduralAsset"] }, { "required": ["tint"] }] } },
+          "placement": { "$ref": "#/$defs/placement" }, "filters": { "$ref": "#/$defs/decorationFilters" },
+          "criticalCellExclusion": { "oneOf": [{ "type": "boolean" }, { "type": "object", "additionalProperties": false, "properties": {
+            "collision": { "type": "boolean" }, "objects": { "type": "boolean" }, "spawn": { "type": "boolean" }, "stairs": { "type": "boolean" }, "protectedRoute": { "type": "boolean" }
+          } }] }, "decorationDensity": { "type": "number", "minimum": 0, "maximum": 4 }
+        } }
+      ],
+      "unevaluatedProperties": false
+    },
+    "animation": {
+      "allOf": [
+        { "$ref": "#/$defs/baseProperties" },
+        { "type": "object", "required": ["sprite", "fps", "mode"], "properties": {
+          "sprite": { "$ref": "#/$defs/sprite" }, "frames": { "type": "array", "maxItems": 256, "items": { "type": "object", "additionalProperties": false, "required": ["x", "y", "width", "height"], "properties": { "x": { "type": "integer", "minimum": 0, "maximum": 8192 }, "y": { "type": "integer", "minimum": 0, "maximum": 8192 }, "width": { "type": "integer", "minimum": 1, "maximum": 8192 }, "height": { "type": "integer", "minimum": 1, "maximum": 8192 } } } },
+          "frameCount": { "type": "integer", "minimum": 1, "maximum": 256 }, "fps": { "type": "number", "exclusiveMinimum": 0, "maximum": 60 },
+          "mode": { "enum": ["loop", "ping-pong", "once", "random-frame", "irregular-loop"] }, "randomStart": { "type": "boolean" },
+          "light": { "$ref": "#/$defs/light" }, "particleEmitter": { "$ref": "#/$defs/reference" }, "renderLayer": { "enum": ["lower-decoration", "upper-decoration"] }
+        } }
+      ],
+      "unevaluatedProperties": false
+    },
+    "particleEmitter": {
+      "allOf": [
+        { "$ref": "#/$defs/baseProperties" },
+        { "type": "object", "required": ["space", "rate", "maxAlive"], "properties": {
+          "texture": { "$ref": "#/$defs/assetPath" }, "space": { "enum": ["screen", "world", "biome", "tile", "edge", "prop", "background", "foreground"] },
+          "rate": { "type": "number", "minimum": 0, "maximum": 500 }, "maxAlive": { "type": "integer", "minimum": 0, "maximum": 500 },
+          "lifetime": { "type": "object", "additionalProperties": false, "properties": { "min": { "type": "number", "minimum": 0, "maximum": 120 }, "max": { "type": "number", "minimum": 0, "maximum": 120 } } },
+          "size": { "type": "object", "additionalProperties": false, "properties": { "min": { "type": "number", "minimum": 0, "maximum": 256 }, "max": { "type": "number", "minimum": 0, "maximum": 256 } } },
+          "velocity": { "type": "object", "additionalProperties": false, "properties": { "x": { "oneOf": [{ "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": -64, "maximum": 64 } }, { "type": "object", "additionalProperties": false, "required": ["min", "max"], "properties": { "min": { "type": "number", "minimum": -64, "maximum": 64 }, "max": { "type": "number", "minimum": -64, "maximum": 64 } } }] }, "y": { "oneOf": [{ "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": -64, "maximum": 64 } }, { "type": "object", "additionalProperties": false, "required": ["min", "max"], "properties": { "min": { "type": "number", "minimum": -64, "maximum": 64 }, "max": { "type": "number", "minimum": -64, "maximum": 64 } } }] } } },
+          "opacity": { "type": "object", "additionalProperties": false, "properties": { "start": { "type": "number", "minimum": 0, "maximum": 1 }, "middle": { "type": "number", "minimum": 0, "maximum": 1 }, "end": { "type": "number", "minimum": 0, "maximum": 1 } } },
+          "blendMode": { "enum": ["source-over", "lighter", "multiply", "screen"] }, "placement": { "$ref": "#/$defs/placement" },
+          "biomes": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/reference" } }, "materials": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/reference" } }, "props": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/reference" } }
+        } }
+      ],
+      "unevaluatedProperties": false
+    },
+    "audioScene": {
+      "allOf": [
+        { "$ref": "#/$defs/baseProperties" },
+        { "type": "object", "not": { "required": ["bgm", "bgmPolicy"] }, "properties": {
+          "bgm": { "$ref": "#/$defs/audioCue" }, "bgmPolicy": { "enum": ["core", "silent"] },
+          "ambientLoops": { "type": "array", "maxItems": 4, "items": { "$ref": "#/$defs/audioCue" } },
+          "biomeLoops": { "type": "array", "maxItems": 4, "items": { "type": "object", "required": ["biome", "asset"], "properties": { "biome": { "$ref": "#/$defs/reference" }, "asset": { "$ref": "#/$defs/assetPath" }, "volume": { "type": "number", "minimum": 0, "maximum": 1 } }, "additionalProperties": false } },
+          "intermittent": { "type": "array", "maxItems": 64, "items": { "type": "object", "required": ["asset", "interval"], "properties": { "asset": { "$ref": "#/$defs/assetPath" }, "interval": { "type": "object", "properties": { "min": { "type": "number", "minimum": 0 }, "max": { "type": "number", "minimum": 0 } }, "required": ["min", "max"], "additionalProperties": false }, "volume": { "type": ["number", "object"] }, "pan": { "type": "object" } }, "additionalProperties": false } },
+          "positional": { "type": "array", "maxItems": 8, "items": { "type": "object", "required": ["source", "asset", "radius"], "properties": { "source": { "type": "string", "maxLength": 160 }, "asset": { "$ref": "#/$defs/assetPath" }, "radius": { "type": "number", "exclusiveMinimum": 0, "maximum": 128 }, "volume": { "type": "number", "minimum": 0, "maximum": 1 }, "spatial": { "type": "boolean" } }, "additionalProperties": false } }
+        } }
+      ],
+      "unevaluatedProperties": false
+    },
+    "realmProfile": {
+      "allOf": [
+        { "$ref": "#/$defs/baseProperties" },
+        { "type": "object", "properties": {
+          "laws": { "type": "array", "maxItems": 64, "items": { "type": "string", "maxLength": 240 } },
+          "grammar": { "type": "array", "maxItems": 64, "items": { "type": "string", "maxLength": 240 } },
+          "environment": { "$ref": "#/$defs/safeParams" }, "palette": { "$ref": "#/$defs/reference" },
+          "visualScenes": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/reference" } },
+          "audioScenes": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/reference" } }
+        } }
+      ], "unevaluatedProperties": false
+    },
+    "palette": {
+      "allOf": [
+        { "$ref": "#/$defs/baseProperties" },
+        { "type": "object", "required": ["slots"], "properties": {
+          "slots": { "type": "object", "minProperties": 1, "additionalProperties": false, "properties": {
+            "floor": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/memberReference" } },
+            "secondary-floor": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/memberReference" } },
+            "path": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/memberReference" } },
+            "wall": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/memberReference" } },
+            "secondary-wall": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/memberReference" } },
+            "natural-barrier": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/memberReference" } },
+            "water": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/memberReference" } },
+            "tree": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/memberReference" } },
+            "obstacle": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/memberReference" } },
+            "landmark": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/memberReference" } },
+            "object": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/memberReference" } },
+            "decoration": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/memberReference" } },
+            "particle": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/memberReference" } },
+            "visual-scene": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/memberReference" } },
+            "audio-scene": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/memberReference" } },
+            "bgm": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/memberReference" } },
+            "ambient": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/memberReference" } }
+          } },
+          "fallback": { "description": "Palette fallback is slot-unit full replacement: a child slot replaces the fallback slot wholesale (no member merge); cycles fail.", "$ref": "#/$defs/reference" }
+        } }
+      ], "unevaluatedProperties": false
+    },
+    "assetCollection": {
+      "allOf": [{ "$ref": "#/$defs/baseProperties" }, { "type": "object", "required": ["members"], "properties": { "members": { "type": "array", "minItems": 1, "maxItems": 1024, "items": { "$ref": "#/$defs/memberReference" } } } }],
+      "unevaluatedProperties": false
+    },
+    "generatorTemplate": {
+      "allOf": [{ "$ref": "#/$defs/baseProperties" }, { "type": "object", "required": ["family", "kind"], "properties": {
+        "family": { "$ref": "#/$defs/slug" }, "kind": { "enum": ["openland-family", "forest-family", "cave-family", "hydrology-family", "highland-family", "structure-family", "archipelago-family", "basin-family", "coast-family", "road-network-family", "settlement-family", "city-family", "fortress-family", "temple-family", "ruin-family", "organic-family", "industrial-family", "crystal-family", "abstract-family", "liminal-family", "void-family", "skyland-family", "delta-family", "megastructure-family", "strata-family", "fractal-family", "infrastructure-family"] },
+        "defaults": { "$ref": "#/$defs/safeParams" }, "requiredSlots": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/$defs/paletteSlot" } }, "bindingSlots": { "$ref": "#/$defs/bindingSlots" }, "profile": { "$ref": "#/$defs/generatorProfile" }
+      } }], "unevaluatedProperties": false
+    },
+    "catalogRecipe": {
+      "allOf": [{ "$ref": "#/$defs/baseProperties" }, { "type": "object", "required": ["tier", "generator"], "properties": {
+        "tier": { "enum": ["primitive", "derived", "curated"] }, "generator": { "$ref": "#/$defs/reference" }, "template": { "$ref": "#/$defs/reference" },
+        "params": { "$ref": "#/$defs/safeParams" }, "modifiers": { "type": "array", "maxItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/reference" } }, "allowDuplicateModifiers": { "description": "Explicit opt-in to keep a region x biome duplicate modifier applied twice; without opt-in on every declaring source the duplicate is deduped to one application.", "type": "boolean" },
+        "palette": { "$ref": "#/$defs/reference" }, "secondaryPalette": { "$ref": "#/$defs/reference" }, "secondarySlots": { "description": "Secondary palette slots replace the primary palette slot wholesale (slot-unit full replacement, no member merge).", "type": "array", "minItems": 1, "maxItems": 17, "uniqueItems": true, "items": { "$ref": "#/$defs/paletteSlot" } }, "kernel": { "enum": ["openland-family", "forest-family", "cave-family", "hydrology-family", "highland-family", "structure-family", "archipelago-family", "basin-family", "coast-family", "road-network-family", "settlement-family", "city-family", "fortress-family", "temple-family", "ruin-family", "organic-family", "industrial-family", "crystal-family", "abstract-family", "liminal-family", "void-family", "skyland-family", "delta-family", "megastructure-family", "strata-family", "fractal-family", "infrastructure-family"] },
+        "slotBindings": { "type": "object", "additionalProperties": false, "properties": {
+          "floor": { "$ref": "#/$defs/memberReference" }, "secondary-floor": { "$ref": "#/$defs/memberReference" }, "path": { "$ref": "#/$defs/memberReference" }, "wall": { "$ref": "#/$defs/memberReference" }, "secondary-wall": { "$ref": "#/$defs/memberReference" }, "natural-barrier": { "$ref": "#/$defs/memberReference" }, "water": { "$ref": "#/$defs/memberReference" }, "tree": { "$ref": "#/$defs/memberReference" }, "obstacle": { "$ref": "#/$defs/memberReference" }, "landmark": { "$ref": "#/$defs/memberReference" }, "object": { "$ref": "#/$defs/memberReference" }, "decoration": { "$ref": "#/$defs/memberReference" }, "particle": { "$ref": "#/$defs/memberReference" }, "visual-scene": { "$ref": "#/$defs/memberReference" }, "audio-scene": { "$ref": "#/$defs/memberReference" }, "bgm": { "$ref": "#/$defs/memberReference" }, "ambient": { "$ref": "#/$defs/memberReference" }
+        } }
+      } }], "unevaluatedProperties": false
+    },
+    "objectSet": {
+      "allOf": [{ "$ref": "#/$defs/baseProperties" }, { "type": "object", "required": ["entries"], "properties": {
+        "entries": { "type": "array", "minItems": 1, "maxItems": 512, "items": { "type": "object", "additionalProperties": false, "required": ["id"], "oneOf": [{ "required": ["sprite"] }, { "required": ["proceduralAsset"] }], "properties": {
+          "id": { "$ref": "#/$defs/slug" }, "sprite": { "$ref": "#/$defs/sprite" }, "proceduralAsset": { "type": "string", "pattern": "^core:obstacle-[a-z0-9-]+$" }, "blocking": { "type": "boolean" }, "passable": { "type": "boolean" },
+          "footprint": { "type": "object", "additionalProperties": false, "required": ["width", "height"], "properties": { "width": { "type": "integer", "minimum": 1, "maximum": 3 }, "height": { "type": "integer", "minimum": 1, "maximum": 3 } } },
+          "semanticRoles": { "type": "array", "maxItems": 16, "uniqueItems": true, "items": { "$ref": "#/$defs/semanticRole" } }, "traits": { "type": "array", "maxItems": 16, "uniqueItems": true, "items": { "$ref": "#/$defs/semanticTrait" } }
+        } } }
+      } }], "unevaluatedProperties": false
+    },
+    "audioAsset": {
+      "allOf": [{ "$ref": "#/$defs/baseProperties" }, { "type": "object", "required": ["asset", "category"], "properties": {
+        "asset": { "$ref": "#/$defs/assetPath" }, "category": { "enum": ["bgm", "ambient", "positional", "intermittent"] }, "volume": { "type": "number", "minimum": 0, "maximum": 1 }, "loop": { "type": "boolean" }, "loopStart": { "type": "number", "minimum": 0 }, "loopEnd": { "type": "number", "minimum": 0 }, "fadeIn": { "type": "number", "minimum": 0, "maximum": 30 }, "fadeOut": { "type": "number", "minimum": 0, "maximum": 30 }
+      } }], "unevaluatedProperties": false
+    },
+    "worldArchitecture": {
+      "allOf": [{ "$ref": "#/$defs/baseProperties" }, { "type": "object", "required": ["kind", "minimumArchetypes", "maximumArchetypes", "costClass"], "properties": {
+        "kind": { "description": "Region-partition sampler only: every kind maps macro coordinates to a Region Archetype index and generates no terrain morphology. Public IDs are stable; per-kind meanings live in src/worldgen4/architecture-semantics.js.", "enum": ["continental", "archipelago", "ring", "radial", "watershed", "linear-journey", "hub-and-spoke", "nested", "fractured", "twin", "spiral", "grid-provinces", "voronoi-provinces", "mountain-spine", "coastline", "crater-world"] },
+        "minimumArchetypes": { "type": "integer", "minimum": 2, "maximum": 8 },
+        "maximumArchetypes": { "type": "integer", "minimum": 2, "maximum": 8 },
+        "costClass": { "enum": ["constant", "bounded"] }, "params": { "description": "Closed set per kind: every kind reads scale; only order-dependent structural kinds read regionOrder (explicit structural binding of stable Region IDs; twin requires exactly two enabled archetypes). Unknown keys fail validation.", "$ref": "#/$defs/worldArchitectureParams" }
+        , "topology": { "description": "Optional traversal override; absent overrides fall back to the per-kind default in src/worldgen4/macro-topology.js.", "type": "object", "additionalProperties": false, "properties": {
+          "ew": { "enum": ["all", "evenY", "oddY", "evenX", "oddX", "checker", "checkerOdd", "diag", "diagOdd", "thirdY", "thirdX", "shed"] },
+          "ns": { "enum": ["all", "evenY", "oddY", "evenX", "oddX", "checker", "checkerOdd", "diag", "diagOdd", "thirdY", "thirdX", "shed"] }
+        } }
+      } }, {
+        "if": { "properties": { "kind": { "enum": ["continental", "archipelago", "fractured", "voronoi-provinces"] } } },
+        "then": { "properties": { "params": { "not": { "required": ["regionOrder"] } } } }
+      }], "unevaluatedProperties": false
+    },
+    "inlineWorldBiome": {
+      "type": "object", "additionalProperties": false,
+      "oneOf": [
+        { "required": ["recipe"], "not": { "required": ["generator"] } },
+        { "required": ["generator"], "not": { "required": ["recipe"] } }
+      ],
+      "properties": {
+        "recipe": { "$ref": "#/$defs/reference" }, "generator": { "$ref": "#/$defs/reference" }, "template": { "$ref": "#/$defs/reference" },
+        "params": { "$ref": "#/$defs/safeParams" }, "modifiers": { "type": "array", "maxItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/reference" } }, "allowDuplicateModifiers": { "description": "Explicit opt-in to keep a region x biome duplicate modifier applied twice; without opt-in on every declaring source the duplicate is deduped to one application.", "type": "boolean" },
+        "palette": { "$ref": "#/$defs/reference" }, "secondaryPalette": { "$ref": "#/$defs/reference" },
+        "secondarySlots": { "description": "Secondary palette slots replace the primary palette slot wholesale (slot-unit full replacement, no member merge).", "type": "array", "minItems": 1, "maxItems": 17, "uniqueItems": true, "items": { "$ref": "#/$defs/paletteSlot" } },
+        "slotBindings": { "description": "Explicit per-slot member pins; they win over palette slot head members in every palette path.", "$ref": "#/$defs/paletteSlotBindings" }, "weight": { "description": "Explicit 0 disables the entry; only a missing weight defaults to 1 (Gate F weight contract).", "type": "number", "minimum": 0 }
+      }
+    },
+    "worldRegion": {
+      "type": "object", "additionalProperties": false, "required": ["id", "biomes"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" }, "name": { "type": "string", "maxLength": 120 }, "weight": { "description": "Explicit 0 disables the entry; only a missing weight defaults to 1 (Gate F weight contract).", "type": "number", "minimum": 0 },
+        "biomes": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "$ref": "#/$defs/inlineWorldBiome" } },
+        "modifiers": { "type": "array", "maxItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/reference" } }, "allowDuplicateModifiers": { "description": "Explicit opt-in to keep a region x biome duplicate modifier applied twice; without opt-in on every declaring source the duplicate is deduped to one application.", "type": "boolean" },
+        "palette": { "$ref": "#/$defs/reference" }, "secondaryPalette": { "$ref": "#/$defs/reference" },
+        "secondarySlots": { "description": "Secondary palette slots replace the primary palette slot wholesale (slot-unit full replacement, no member merge).", "type": "array", "minItems": 1, "maxItems": 17, "uniqueItems": true, "items": { "$ref": "#/$defs/paletteSlot" } },
+        "slotBindings": { "description": "Explicit per-slot member pins; they win over palette slot head members in every palette path.", "$ref": "#/$defs/paletteSlotBindings" }
+      }
+    },
+    "worldComposition": {
+      "allOf": [{ "$ref": "#/$defs/baseProperties" }, { "type": "object", "required": ["architecture", "regions"], "properties": {
+        "architecture": { "$ref": "#/$defs/reference" },
+        "regions": { "type": "array", "minItems": 2, "maxItems": 8, "items": { "$ref": "#/$defs/worldRegion" } },
+        "macroScale": { "type": "integer", "minimum": 16, "maximum": 4096 },
+        "biomeScale": { "type": "integer", "minimum": 4, "maximum": 1024 }
+      } }], "unevaluatedProperties": false
+    },
+    "algorithmKernel": {
+      "allOf": [{ "$ref": "#/$defs/baseProperties" }, { "type": "object", "required": ["kind", "inputs", "outputs", "raw", "costClass", "budget"], "properties": {
+        "noiseABI": { "const": "mme-noise-v2" },
+        "kind": { "enum": ["recursive-backtracker", "randomized-prim", "randomized-kruskal", "eller", "wilson", "aldous-broder", "recursive-division", "growing-tree", "hunt-and-kill", "sidewinder", "binary-tree-maze", "braided-maze", "bsp", "weighted-bsp", "room-scatter", "room-packing", "drunkards-walk", "multi-walker", "tunneling", "room-corridor", "cave-cellular-automata", "multi-state-cellular-automata", "majority-cellular-automata", "morphological-growth", "diffusion-limited-aggregation", "reaction-diffusion", "voronoi", "weighted-voronoi", "lloyd-relaxation", "poisson-disk", "delaunay", "minimum-spanning-tree", "gabriel-graph", "relative-neighborhood-graph", "value-noise", "gradient-noise", "simplex-noise", "worley-noise", "fractal-brownian-motion", "ridged-multifractal", "domain-warp", "diamond-square", "midpoint-displacement", "fault-formation", "thermal-erosion", "hydraulic-erosion", "l-system", "stochastic-l-system", "graph-grammar", "shape-grammar", "constraint-satisfaction", "sat-style-constraint", "asp-style-constraint", "model-synthesis", "wfc-simple-tiled", "wfc-overlapping", "wfc-nested", "wfc-boundary-conditioned", "mixed-integer-repair", "hill-climbing", "simulated-annealing", "tabu-search", "genetic-algorithm", "differential-evolution", "cma-es", "monte-carlo-tree-search", "novelty-search", "map-elites", "constrained-map-elites", "cma-me", "evolutionary-wfc", "behavior-tree-pcg", "markov-chain-pcg", "n-gram-pcg", "neural-cellular-automata", "pcgrl-narrow", "pcgrl-wide", "variational-autoencoder-pcg", "autoregressive-transformer-pcg", "discrete-diffusion-pcg"] }, "inputs": { "allOf": [{ "$ref": "#/$defs/worldgen45Ports" }, { "minProperties": 1 }] }, "outputs": { "allOf": [{ "$ref": "#/$defs/worldgen45Ports" }, { "minProperties": 1 }] },
+        "params": { "$ref": "#/$defs/safeParams" }, "raw": { "const": true }, "playable": { "type": "boolean" },
+        "costClass": { "enum": ["light", "medium", "heavy", "experimental"] }, "budget": { "$ref": "#/$defs/worldgen45Budget" },
+        "requiredHalo": { "type": "integer", "minimum": 0, "maximum": 1000000 }, "canonicalStrategy": { "enum": ["canonical-window", "finite-single-window", "global-coordinate"] }, "memoryPolicy": { "enum": ["bounded", "owned-snapshot", "change-trail"] },
+        "maxMemoryBytes": { "type": "integer", "minimum": 1, "maximum": 268435456 }, "maxOutputCells": { "type": "integer", "minimum": 1, "maximum": 1000000 }
+      } }, { "if": { "required": ["noiseABI"] }, "then": { "properties": { "kind": { "enum": ["value-noise", "worley-noise"] } } } }], "unevaluatedProperties": false
+    },
+    "pipelineRuntimeEnvelope": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schemaVersion", "maxOutputCells", "maxMemoryBytes"],
+      "properties": {
+        "schemaVersion": { "const": "pipeline-runtime-envelope-v1" },
+        "maxOutputCells": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "maxMemoryBytes": { "type": "integer", "minimum": 1, "maximum": 268435456 }
+      }
+    },
+    "algorithmPipeline": {
+      "allOf": [{ "$ref": "#/$defs/baseProperties" }, { "type": "object", "required": ["outputs", "nodes"], "properties": {
+        "inputs": { "$ref": "#/$defs/worldgen45Ports" },
+        "outputs": { "type": "object", "minProperties": 1, "maxProperties": 32, "propertyNames": { "$ref": "#/$defs/slug" }, "additionalProperties": { "oneOf": [{ "$ref": "#/$defs/worldgen45PipelineOutput" }, { "$ref": "#/$defs/worldgen45Endpoint" }] } },
+        "nodes": { "type": "array", "minItems": 1, "maxItems": 64, "items": { "type": "object", "additionalProperties": false, "required": ["id"], "oneOf": [{ "required": ["kernel"], "not": { "required": ["adapter"] } }, { "required": ["adapter"], "not": { "required": ["kernel"] } }], "properties": {
+          "id": { "$ref": "#/$defs/slug" }, "kernel": { "$ref": "#/$defs/reference" }, "adapter": { "$ref": "#/$defs/slug" },
+          "inputs": { "type": "object", "maxProperties": 32, "propertyNames": { "$ref": "#/$defs/slug" }, "additionalProperties": { "$ref": "#/$defs/worldgen45TypedLiteral" } },
+          "params": { "$ref": "#/$defs/safeParams" }
+        } } },
+        "edges": { "type": "array", "maxItems": 128, "items": { "type": "object", "additionalProperties": false, "required": ["from", "to"], "properties": { "from": { "$ref": "#/$defs/worldgen45Endpoint" }, "to": { "$ref": "#/$defs/worldgen45Endpoint" } } } },
+        "runtimeEnvelope": { "$ref": "#/$defs/pipelineRuntimeEnvelope" },
+        "budget": { "$ref": "#/$defs/worldgen45Budget" },
+        "gameplayProjection": { "$ref": "#/$defs/worldgen45PipelineGameplayProjection" }
+      } }], "unevaluatedProperties": false
+    },
+    "worldgen45PipelineGameplayProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "output", "kind", "values", "boundsAuthority", "materialBinding"],
+      "properties": {
+        "version": { "const": "worldgen45-pipeline-gameplay-projection-v1" },
+        "output": { "$ref": "#/$defs/slug" },
+        "kind": { "enum": ["binary-mask", "tile-map"] },
+        "values": { "type": "object", "minProperties": 2, "maxProperties": 16, "propertyNames": { "pattern": "^-?(0|[1-9][0-9]{0,2})$" }, "additionalProperties": { "enum": ["floor", "wall"] } },
+        "boundsAuthority": { "const": "execution-bounds" },
+        "materialBinding": { "const": "host-semantic-projection" }
+      }
+    },
+    "macroLandmass": {
+      "allOf": [{ "$ref": "#/$defs/baseProperties" }, { "type": "object", "required": ["kind", "bounds", "seedPolicy"], "properties": {
+        "noiseABI": { "const": "mme-noise-v2" },
+        "kind": { "enum": ["continental", "multi-continent", "archipelago", "island-chain", "supercontinent", "fractured-continent", "inland-sea", "peninsula-world", "rifted-world", "basin-world", "crater-landmass", "noise-islands"] }, "bounds": { "$ref": "#/$defs/worldgen45Bounds" }, "seedPolicy": { "enum": ["world", "world-definition", "definition"] }, "params": { "$ref": "#/$defs/safeParams" }
+      } }], "unevaluatedProperties": false
+    },
+    "environmentalField": {
+      "allOf": [{ "$ref": "#/$defs/baseProperties" }, { "type": "object", "required": ["kind", "bounds", "sampler", "scale"], "properties": {
+        "noiseABI": { "const": "mme-noise-v2" },
+        "kind": { "enum": ["elevation", "temperature", "moisture", "rainfall", "continentality", "roughness", "geology", "fertility", "water-table", "disturbance"] }, "bounds": { "$ref": "#/$defs/worldgen45Bounds" },
+        "sampler": { "oneOf": [
+          { "enum": ["global-coordinate", "derived", "builtin", "constant", "noise", "add", "subtract", "multiply", "min", "max", "blend", "remap", "clamp", "invert"] },
+          { "type": "object", "additionalProperties": false, "required": ["kind"], "properties": { "kind": { "enum": ["global-coordinate", "derived", "builtin", "constant", "noise", "add", "subtract", "multiply", "min", "max", "blend", "remap", "clamp", "invert"] }, "inputs": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/worldgen45FieldSourceReference" } }, "params": { "$ref": "#/$defs/safeParams" } } }
+        ] },
+        "scale": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000000 }, "inputs": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/worldgen45FieldSourceReference" } }
+      }, "not": { "type": "object", "required": ["inputs"], "properties": { "sampler": { "type": "object", "required": ["inputs"] } } } }], "unevaluatedProperties": false
+    },
+    "macroFeatureNetwork": {
+      "allOf": [{ "$ref": "#/$defs/baseProperties" }, { "type": "object", "required": ["stage", "kind", "sources", "algorithm"], "properties": {
+        "stage": { "enum": ["primary", "secondary"] }, "kind": { "$ref": "#/$defs/slug" },
+        "sources": { "type": "array", "minItems": 1, "maxItems": 64, "items": { "$ref": "#/$defs/worldgen45TypedReference" } },
+        "algorithm": { "$ref": "#/$defs/worldgen45AlgorithmReference" },
+        "protectedConnectors": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/worldgen45Connector" } }
+      } }, {
+        "if": { "properties": { "stage": { "const": "primary" } } },
+        "then": { "properties": {
+          "kind": { "enum": ["river", "watershed", "ridge", "valley", "coast"] },
+          "sources": {
+            "items": { "$ref": "#/$defs/worldgen45PrimarySourceReference" },
+            "contains": { "$ref": "#/$defs/worldgen45MacroLandmassReference" },
+            "allOf": [{ "contains": { "$ref": "#/$defs/worldgen45EnvironmentalFieldReference" } }]
+          },
+          "constraints": { "$ref": "#/$defs/worldgen45PrimaryNetworkConstraints" }
+        } }
+      }, {
+        "if": { "properties": { "stage": { "const": "secondary" } } },
+        "then": { "properties": {
+          "kind": { "enum": ["road", "route", "settlement-connection", "infrastructure"] },
+          "sources": {
+            "items": { "$ref": "#/$defs/worldgen45SecondarySourceReference" },
+            "contains": { "$ref": "#/$defs/worldgen45BiomeArchitectureReference" },
+            "minContains": 1,
+            "maxContains": 1,
+            "allOf": [
+              { "contains": { "$ref": "#/$defs/worldgen45EcotoneProfileReference" }, "minContains": 0, "maxContains": 1 },
+              { "contains": { "$ref": "#/$defs/worldgen45SecondaryMacroFeatureNetworkReference" }, "minContains": 0, "maxContains": 1 }
+            ]
+          },
+          "constraints": { "$ref": "#/$defs/worldgen45SecondaryNetworkConstraints" }
+        } }
+      }], "unevaluatedProperties": false
+    },
+    "biomeArchitecture": {
+      "allOf": [{ "$ref": "#/$defs/baseProperties" }, { "type": "object", "required": ["strategy", "fields", "archetypes"], "properties": {
+        "strategy": { "enum": ["climate-grid", "altitude-bands", "moisture-gradient", "watershed-mosaic", "voronoi-ecology", "patch-mosaic", "nested-biomes", "coast-gradient", "river-corridor", "ridge-valley", "island-zonation", "disturbance-mosaic", "radial-ecology", "linear-succession", "settlement-gradient", "hybrid-field"] }, "fields": { "type": "array", "minItems": 1, "maxItems": 64, "items": { "$ref": "#/$defs/worldgen45EnvironmentalFieldReference" } },
+        "budget": { "type": "object", "additionalProperties": false, "properties": {
+          "maxWork": { "type": "integer", "minimum": 1, "maximum": 1000000 }, "maxMemoryBytes": { "type": "integer", "minimum": 1, "maximum": 268435456 }, "maxOutputCells": { "type": "integer", "minimum": 1, "maximum": 1000000 }
+        } },
+        "archetypes": { "type": "array", "minItems": 2, "maxItems": 8, "items": { "type": "object", "additionalProperties": false, "required": ["id", "biome"], "properties": {
+          "id": { "$ref": "#/$defs/slug" }, "biome": { "$ref": "#/$defs/reference" }, "predicates": { "type": "array", "maxItems": 32, "items": { "$ref": "#/$defs/worldgen45Predicate" } },
+          "pipeline": { "$ref": "#/$defs/worldgen45AlgorithmPipelineReference" }, "weight": { "type": "number", "exclusiveMinimum": 0 }, "priority": { "type": "integer", "minimum": -1000000, "maximum": 1000000 }
+        } } }
+      } }], "unevaluatedProperties": false
+    },
+    "ecotoneProfile": {
+      "allOf": [{ "$ref": "#/$defs/baseProperties" }, { "type": "object", "required": ["biomes", "width", "curve"], "properties": {
+        "biomes": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/reference" } }, "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 64 },
+        "curve": { "enum": ["linear", "smooth", "ease-in", "ease-out"] }, "material": { "$ref": "#/$defs/reference" }, "decoration": { "$ref": "#/$defs/reference" },
+        "density": { "$ref": "#/$defs/worldgen45Density" }, "boundaryNoise": { "$ref": "#/$defs/worldgen45BoundaryNoise" }
+      } }], "unevaluatedProperties": false
+    },
+    "worldGeography": {
+      "allOf": [{ "$ref": "#/$defs/baseProperties" }, { "type": "object", "required": ["landmass", "fields", "architecture", "biomeArchitecture", "backend"], "properties": {
+        "coastMaterialPolicy": { "type":"object", "additionalProperties":false, "required":["schemaVersion","environment"], "properties":{"schemaVersion":{"const":"mme-coast-material-v2"},"environment":{"enum":["marine","inland"]}} },
+        "landmass": { "$ref": "#/$defs/reference" }, "fields": { "type": "array", "minItems": 1, "maxItems": 64, "items": { "$ref": "#/$defs/worldgen45EnvironmentalFieldReference" } },
+        "architecture": { "$ref": "#/$defs/reference" }, "biomeArchitecture": { "$ref": "#/$defs/reference" },
+        "networks": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/reference" } }, "ecotones": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/reference" } },
+        "backend": { "$ref": "#/$defs/worldgen45Backend" }, "settlementIntent": { "$ref": "#/$defs/worldgen45SettlementIntent" }
+      } }], "unevaluatedProperties": false
+    },
+    "fixedMap": {
+      "allOf": [
+        { "$ref": "#/$defs/baseProperties" },
+        { "oneOf": [
+          { "type": "object", "required": ["kind", "space", "imageMap"], "properties": {
+            "kind": { "const": "fixed-image" }, "space": { "$ref": "#/$defs/space" },
+            "imageMap": { "type": "object", "additionalProperties": false, "required": ["base", "pixelsPerTile", "collision"], "properties": {
+              "base": { "$ref": "#/$defs/assetPath" }, "pixelsPerTile": { "type": "integer", "minimum": 1, "maximum": 256 },
+              "collision": { "type": "string", "pattern": "^maps/[A-Za-z0-9_./-]+\\.(?:json|bin|png)$" }, "foreground": { "$ref": "#/$defs/assetPath" },
+              "regionMap": { "type": "string", "pattern": "^maps/[A-Za-z0-9_./-]+\\.png$" }
+            } },
+            "collision": { "type": "object" }, "visualScene": { "$ref": "#/$defs/reference" }, "audioScene": { "$ref": "#/$defs/reference" },
+            "biomeTable": { "$ref": "#/$defs/biomeTable" }, "atmosphere": { "$ref": "#/$defs/atmosphere" }, "ambientCycle": { "$ref": "#/$defs/ambientCycle" }
+          } },
+          { "type": "object", "required": ["kind", "space", "tileMap"], "properties": {
+            "kind": { "const": "fixed-tile" },
+            "space": { "type": "object", "additionalProperties": false, "required": ["mode", "width", "height"], "properties": {
+              "mode": { "const": "fixed" }, "width": { "type": "integer", "minimum": 3, "maximum": 1024 }, "height": { "type": "integer", "minimum": 3, "maximum": 1024 }
+            } },
+            "tileMap": { "$ref": "#/$defs/fixedTileMap" },
+            "spawn": { "$ref": "#/$defs/fixedTileSpawn" },
+            "visualScene": { "$ref": "#/$defs/reference" }, "audioScene": { "$ref": "#/$defs/reference" }
+          } }
+        ] }
+      ],
+      "unevaluatedProperties": false
+    },
+    "fixedTileSpawn": {
+      "description": "Fixed-tile v1.1 additive amendment: the authored start cell (integer, top-left origin, inside the outer wall). That the cell is floor, outside every blocking object footprint, inside space and connected to the main explorable region depends on the tile map and is enforced by the validator and the fixed-tile compiler.",
+      "type": "object", "additionalProperties": false, "required": ["x", "y"],
+      "properties": { "x": { "type": "integer", "minimum": 1, "maximum": 1022 }, "y": { "type": "integer", "minimum": 1, "maximum": 1022 } }
+    },
+    "fixedTileAppearance": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "palette": { "type": "object" }, "state": { "type": "string", "maxLength": 40 }, "variant": { "type": "integer", "minimum": 0, "maximum": 15 },
+        "orientation": { "enum": [0, 90, 180, 270] }, "tint": { "type": "string", "maxLength": 16 },
+        "hsv": { "type": "object", "additionalProperties": false, "properties": {
+          "hue": { "type": "number" }, "saturation": { "type": "number", "minimum": 0, "maximum": 2 }, "value": { "type": "number", "minimum": 0, "maximum": 2 }, "alpha": { "type": "number", "minimum": 0, "maximum": 1 }
+        } }
+      }
+    },
+    "fixedTileTerrainBinding": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "asset": { "$ref": "#/$defs/reference" }, "materialSet": { "$ref": "#/$defs/reference" }, "material": { "$ref": "#/$defs/slug" }, "appearance": { "$ref": "#/$defs/fixedTileAppearance" } },
+      "oneOf": [
+        { "required": ["asset"], "not": { "anyOf": [{ "required": ["materialSet"] }, { "required": ["material"] }] } },
+        { "required": ["materialSet", "material"], "not": { "required": ["asset"] } }
+      ]
+    },
+    "fixedTileObjectBinding": {
+      "type": "object", "additionalProperties": false, "required": ["asset", "collision"],
+      "properties": {
+        "asset": { "$ref": "#/$defs/reference" }, "collision": { "enum": ["blocking", "passable"] }, "orientation": { "enum": [0, 90, 180, 270] },
+        "appearance": { "$ref": "#/$defs/fixedTileAppearance" },
+        "attachments": { "type": "array", "maxItems": 4, "items": { "type": "object", "additionalProperties": false, "required": ["slot", "asset"], "properties": {
+          "slot": { "$ref": "#/$defs/slug" }, "asset": { "$ref": "#/$defs/reference" }, "appearance": { "$ref": "#/$defs/fixedTileAppearance" }
+        } } }
+      }
+    },
+    "fixedTileDecorationBinding": {
+      "type": "object", "additionalProperties": false, "required": ["asset"],
+      "properties": { "asset": { "$ref": "#/$defs/reference" }, "appearance": { "$ref": "#/$defs/fixedTileAppearance" } }
+    },
+    "fixedTileMap": {
+      "type": "object", "additionalProperties": false, "required": ["format", "bindings", "terrain", "floor", "wall", "object", "decoration"],
+      "properties": {
+        "format": { "const": "dense-v1" },
+        "bindings": { "type": "object", "additionalProperties": false, "required": ["floor", "wall", "object", "decoration"], "properties": {
+          "floor": { "type": "array", "minItems": 1, "maxItems": 256, "prefixItems": [{ "type": "null" }], "items": { "$ref": "#/$defs/fixedTileTerrainBinding" } },
+          "wall": { "type": "array", "minItems": 1, "maxItems": 256, "prefixItems": [{ "type": "null" }], "items": { "$ref": "#/$defs/fixedTileTerrainBinding" } },
+          "object": { "type": "array", "minItems": 1, "maxItems": 512, "prefixItems": [{ "type": "null" }], "items": { "$ref": "#/$defs/fixedTileObjectBinding" } },
+          "decoration": { "type": "array", "minItems": 1, "maxItems": 512, "prefixItems": [{ "type": "null" }], "items": { "$ref": "#/$defs/fixedTileDecorationBinding" } }
+        } },
+        "terrain": { "type": "array", "minItems": 9, "maxItems": 65536, "items": { "enum": [1, 2] } },
+        "floor": { "type": "array", "minItems": 9, "maxItems": 65536, "items": { "type": "integer", "minimum": 0, "maximum": 255 } },
+        "wall": { "type": "array", "minItems": 9, "maxItems": 65536, "items": { "type": "integer", "minimum": 0, "maximum": 255 } },
+        "object": { "type": "array", "minItems": 9, "maxItems": 65536, "items": { "type": "integer", "minimum": 0, "maximum": 511 } },
+        "decoration": { "type": "array", "minItems": 9, "maxItems": 65536, "items": { "type": "integer", "minimum": 0, "maximum": 511 } }
+      }
+    }
+  }
+}

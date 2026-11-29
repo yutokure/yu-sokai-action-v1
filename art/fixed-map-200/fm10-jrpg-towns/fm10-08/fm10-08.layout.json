@@ -1,0 +1,1507 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM10-08",
+  "id": "fm10-08",
+  "name": "森のエルフ集落",
+  "description": "密な樹冠をくり抜いた月夜のエルフの集落。光るきのこの小径が集いの舞台と小川の根の橋を経て、霊泉の湧く心樹の洞に通じ、樹上の家、月の泉、弓の広場、薬草園が脇に開く。",
+  "tags": [
+    "fixed-map-200",
+    "fm-10",
+    "jrpg-town",
+    "settlement",
+    "elf",
+    "forest",
+    "organic",
+    "night"
+  ],
+  "visualScene": "fm10-08-glowforest",
+  "legend": {
+    "floor": {
+      "d": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-moss"
+      },
+      "e": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-moss",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.05,
+            "value": 0.7
+          }
+        }
+      },
+      "f": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-grass",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.05,
+            "value": 0.78
+          }
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-forest-floor"
+      },
+      "h": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-dirt"
+      },
+      "j": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-riverbank"
+      },
+      "l": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.35,
+            "value": 0.78
+          }
+        }
+      },
+      "m": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-shallow-water"
+      },
+      "p": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "tint": "#7fb08a"
+        }
+      },
+      "q": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#9fb58a"
+        }
+      },
+      "s": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.55,
+            "value": 0.9
+          }
+        }
+      },
+      "t": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1,
+            "value": 0.55
+          }
+        }
+      },
+      "u": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.95,
+            "value": 0.78
+          }
+        }
+      },
+      "v": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-farmland",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1,
+            "value": 0.7
+          }
+        }
+      }
+    },
+    "wall": {
+      "a": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-root",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.1,
+            "value": 0.6
+          }
+        }
+      },
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-moss-as-wall",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1,
+            "value": 0.5
+          }
+        }
+      },
+      "c": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-moss-as-wall",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.1,
+            "value": 0.78
+          }
+        }
+      },
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-river-as-wall"
+      },
+      "k": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-wood",
+        "appearance": {
+          "tint": "#8a6a48"
+        }
+      },
+      "n": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-deep-water-as-wall"
+      },
+      "o": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-root",
+        "appearance": {
+          "tint": "#c9a070"
+        }
+      },
+      "r": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-root",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.82
+          }
+        }
+      }
+    },
+    "object": {
+      "a": {
+        "asset": "core:obstacle-mana-fountain",
+        "collision": "blocking"
+      },
+      "b": {
+        "asset": "core:obstacle-rune-monolith",
+        "collision": "blocking"
+      },
+      "c": {
+        "asset": "core:obstacle-spellbook-pedestal",
+        "collision": "blocking"
+      },
+      "d": {
+        "asset": "core:obstacle-stone-lantern",
+        "collision": "blocking"
+      },
+      "e": {
+        "asset": "core:obstacle-baobab-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#6fb06a",
+            "leaf": "#78c070",
+            "stem": "#6a5a3a"
+          }
+        }
+      },
+      "f": {
+        "asset": "core:obstacle-baobab-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#c0b04a",
+            "leaf": "#d0c050",
+            "stem": "#6a5a3a"
+          }
+        }
+      },
+      "g": {
+        "asset": "core:obstacle-bed",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "surface": "#ece6cf",
+            "fabric": "#456f4a"
+          }
+        }
+      },
+      "h": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-book"
+          }
+        ]
+      },
+      "i": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable"
+      },
+      "j": {
+        "asset": "core:obstacle-cupboard",
+        "collision": "blocking"
+      },
+      "k": {
+        "asset": "core:obstacle-tea-stand",
+        "collision": "passable"
+      },
+      "l": {
+        "asset": "core:obstacle-bed",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "surface": "#dfe6f2",
+            "fabric": "#3b5a8f"
+          }
+        }
+      },
+      "m": {
+        "asset": "core:obstacle-bookshelf",
+        "collision": "blocking"
+      },
+      "n": {
+        "asset": "core:obstacle-round-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-book-stack"
+          }
+        ]
+      },
+      "o": {
+        "asset": "core:obstacle-bed",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "surface": "#e8dfc8",
+            "fabric": "#8f3b35"
+          }
+        }
+      },
+      "p": {
+        "asset": "core:obstacle-low-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-cup"
+          }
+        ]
+      },
+      "q": {
+        "asset": "core:obstacle-astrolabe",
+        "collision": "blocking"
+      },
+      "r": {
+        "asset": "core:obstacle-celestial-globe",
+        "collision": "blocking"
+      },
+      "s": {
+        "asset": "core:obstacle-drum-stand",
+        "collision": "passable"
+      },
+      "t": {
+        "asset": "core:obstacle-bench",
+        "collision": "blocking"
+      },
+      "u": {
+        "asset": "core:obstacle-armor-stand",
+        "collision": "passable"
+      },
+      "w": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#5f9a9a",
+            "leaf": "#6fb0a8",
+            "stem": "#4a5a50"
+          }
+        }
+      },
+      "A": {
+        "asset": "core:obstacle-giant-mushroom",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#6fa8d8"
+          }
+        }
+      },
+      "C": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#4f8a40",
+            "leaf": "#4a8a3a",
+            "stem": "#5a4030"
+          }
+        }
+      },
+      "D": {
+        "asset": "core:obstacle-fallen-log",
+        "collision": "blocking"
+      },
+      "E": {
+        "asset": "core:obstacle-root-cluster",
+        "collision": "blocking"
+      }
+    },
+    "decoration": {
+      "a": {
+        "asset": "core:decor-magic-circle"
+      },
+      "b": {
+        "asset": "core:decor-moon-symbol"
+      },
+      "c": {
+        "asset": "core:decor-stardust"
+      },
+      "d": {
+        "asset": "core:decor-mana-spark"
+      },
+      "e": {
+        "asset": "core:decor-floating-rune"
+      },
+      "f": {
+        "asset": "core:decor-fairy-ring"
+      },
+      "g": {
+        "asset": "core:decor-spell-trail"
+      },
+      "h": {
+        "asset": "core:decor-rug"
+      },
+      "i": {
+        "asset": "core:decor-candle"
+      },
+      "j": {
+        "asset": "core:decor-blanket"
+      },
+      "k": {
+        "asset": "core:decor-book"
+      },
+      "l": {
+        "asset": "core:decor-cup"
+      },
+      "m": {
+        "asset": "core:decor-scroll"
+      },
+      "o": {
+        "asset": "core:decor-star-map"
+      },
+      "p": {
+        "asset": "core:decor-cushion"
+      },
+      "q": {
+        "asset": "core:decor-candle-cluster"
+      },
+      "r": {
+        "asset": "core:decor-hanging-lantern"
+      },
+      "t": {
+        "asset": "core:decor-water-lily"
+      },
+      "u": {
+        "asset": "core:decor-lily-pad"
+      },
+      "v": {
+        "asset": "core:decor-small-mushroom"
+      },
+      "w": {
+        "asset": "core:decor-fern"
+      },
+      "x": {
+        "asset": "core:decor-moss-patch"
+      },
+      "y": {
+        "asset": "core:decor-lichen-patch"
+      },
+      "z": {
+        "asset": "core:decor-herb-clump"
+      },
+      "A": {
+        "asset": "core:decor-potted-herb"
+      },
+      "B": {
+        "asset": "core:decor-crop-shoots"
+      },
+      "C": {
+        "asset": "core:decor-seedling"
+      },
+      "E": {
+        "asset": "core:decor-wildflower-cluster"
+      },
+      "F": {
+        "asset": "core:decor-reed-clump"
+      },
+      "G": {
+        "asset": "core:decor-cattail"
+      },
+      "H": {
+        "asset": "core:decor-duckweed"
+      },
+      "I": {
+        "asset": "core:decor-leaf-litter"
+      },
+      "J": {
+        "asset": "core:decor-pebble-cluster"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm10"
+  },
+  "scene": {
+    "id": "fm10-08-glowforest",
+    "name": "森のエルフ集落 — 月夜の森の灯",
+    "description": "A deep blue-green forest night: bioluminescent mushrooms line the trail, the Heart Tree's fountain breathes light, tree-homes show warm lantern windows and fireflies drift over the stream.",
+    "coreStyle": {
+      "theme": "core:scene-verdant-forest",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#16322e",
+        "secondary": "#2a5a50",
+        "line": "#bfeede",
+        "accent": "#5ad8b0",
+        "emissive": "#7fffe0",
+        "outline": "#08140f",
+        "body": "#6a5a3a",
+        "surface": "#a8c8a0",
+        "trim": "#2a3a28",
+        "metal": "#9ab8a8",
+        "fabric": "#3a8a68",
+        "detail": "#cfe8d4",
+        "light": "#d8fff0",
+        "leaf": "#3f9a68",
+        "stem": "#4a3a28",
+        "petal": "#f08ad0"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#1d4656",
+      "ambientIntensity": 0.5,
+      "lights": [
+        {
+          "x": 30.5,
+          "y": 11.5,
+          "radius": 11,
+          "color": "#7fffe0",
+          "intensity": 0.9,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 30.5,
+          "y": 11.5,
+          "radius": 4,
+          "color": "#ffffff",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 33.96410161513776,
+          "y": 13.5,
+          "radius": 3,
+          "color": "#7fffe0",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 30.5,
+          "y": 15.5,
+          "radius": 3,
+          "color": "#7fffe0",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 27.035898384862247,
+          "y": 13.500000000000002,
+          "radius": 3,
+          "color": "#7fffe0",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 27.035898384862243,
+          "y": 9.500000000000002,
+          "radius": 3,
+          "color": "#7fffe0",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 30.5,
+          "y": 7.5,
+          "radius": 3,
+          "color": "#7fffe0",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 33.96410161513776,
+          "y": 9.500000000000002,
+          "radius": 3,
+          "color": "#7fffe0",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 30.5,
+          "y": 19,
+          "radius": 5,
+          "color": "#ffc878",
+          "intensity": 0.45,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 30.5,
+          "y": 31.5,
+          "radius": 6,
+          "color": "#ffc878",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 26,
+          "y": 46,
+          "radius": 3.4,
+          "color": "#6fa8ff",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 35,
+          "y": 45,
+          "radius": 3.4,
+          "color": "#ff8ad0",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 28,
+          "y": 51,
+          "radius": 3.4,
+          "color": "#6fa8ff",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 36,
+          "y": 50,
+          "radius": 3.4,
+          "color": "#ff8ad0",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 25,
+          "y": 50,
+          "radius": 3.4,
+          "color": "#6fa8ff",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 37,
+          "y": 43,
+          "radius": 3.4,
+          "color": "#ff8ad0",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 27,
+          "y": 42,
+          "radius": 3.4,
+          "color": "#6fa8ff",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 33,
+          "y": 35,
+          "radius": 3.4,
+          "color": "#ff8ad0",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 27,
+          "y": 37,
+          "radius": 3.4,
+          "color": "#6fa8ff",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 35,
+          "y": 28,
+          "radius": 3.4,
+          "color": "#6fa8ff",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 27,
+          "y": 26,
+          "radius": 3.4,
+          "color": "#ff8ad0",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 34,
+          "y": 25,
+          "radius": 3.4,
+          "color": "#6fa8ff",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 28,
+          "y": 22,
+          "radius": 3.4,
+          "color": "#ff8ad0",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 13.5,
+          "y": 40.5,
+          "radius": 4.2,
+          "color": "#ffc878",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 46.5,
+          "y": 36.5,
+          "radius": 4.2,
+          "color": "#ffc878",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 12.5,
+          "y": 22.5,
+          "radius": 4.2,
+          "color": "#ffc878",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 47.5,
+          "y": 21.5,
+          "radius": 4.2,
+          "color": "#ffc878",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 20.5,
+          "y": 14.5,
+          "radius": 4.2,
+          "color": "#ffc878",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 13.5,
+          "y": 46.5,
+          "radius": 6,
+          "color": "#bcd8ff",
+          "intensity": 0.6,
+          "falloff": "smooth"
+        },
+        {
+          "x": 13.5,
+          "y": 46.5,
+          "radius": 2.4,
+          "color": "#ffffff",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 51,
+          "y": 28,
+          "radius": 5,
+          "color": "#9fffb8",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 9.5,
+          "y": 31.5,
+          "radius": 5,
+          "color": "#9fc8ff",
+          "intensity": 0.26,
+          "falloff": "smooth"
+        },
+        {
+          "x": 27.5,
+          "y": 14.5,
+          "radius": 3,
+          "color": "#ffc878",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 33.5,
+          "y": 14.5,
+          "radius": 3,
+          "color": "#ffc878",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 27.5,
+          "y": 16.5,
+          "radius": 3,
+          "color": "#ffc878",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 33.5,
+          "y": 16.5,
+          "radius": 3,
+          "color": "#ffc878",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 27.5,
+          "y": 18.5,
+          "radius": 3,
+          "color": "#ffc878",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 33.5,
+          "y": 18.5,
+          "radius": 3,
+          "color": "#ffc878",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 26.5,
+          "y": 28.5,
+          "radius": 3,
+          "color": "#ffc878",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 35.5,
+          "y": 28.5,
+          "radius": 3,
+          "color": "#ffc878",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 26.5,
+          "y": 35.5,
+          "radius": 3,
+          "color": "#ffc878",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 35.5,
+          "y": 35.5,
+          "radius": 3,
+          "color": "#ffc878",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 12.5,
+          "y": 31.5,
+          "radius": 3,
+          "color": "#ffc878",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 54.5,
+          "y": 30.5,
+          "radius": 3,
+          "color": "#ffc878",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 22,
+          "y": 27,
+          "radius": 1.9,
+          "color": "#d8ff8a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.14
+        },
+        {
+          "x": 38,
+          "y": 33,
+          "radius": 1.9,
+          "color": "#d8ff8a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.14
+        },
+        {
+          "x": 16,
+          "y": 36,
+          "radius": 1.9,
+          "color": "#d8ff8a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.14
+        },
+        {
+          "x": 44,
+          "y": 28,
+          "radius": 1.9,
+          "color": "#d8ff8a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.14
+        },
+        {
+          "x": 24,
+          "y": 8,
+          "radius": 1.9,
+          "color": "#d8ff8a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.14
+        },
+        {
+          "x": 38,
+          "y": 12,
+          "radius": 1.9,
+          "color": "#d8ff8a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.14
+        },
+        {
+          "x": 10,
+          "y": 44,
+          "radius": 1.9,
+          "color": "#d8ff8a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.14
+        },
+        {
+          "x": 50,
+          "y": 40,
+          "radius": 1.9,
+          "color": "#d8ff8a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.14
+        },
+        {
+          "x": 30,
+          "y": 40,
+          "radius": 1.9,
+          "color": "#d8ff8a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.14
+        },
+        {
+          "x": 20,
+          "y": 20,
+          "radius": 1.9,
+          "color": "#d8ff8a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.14
+        },
+        {
+          "x": 30,
+          "y": 50,
+          "radius": 8,
+          "color": "#6fa8ff",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 30,
+          "y": 5,
+          "radius": 8,
+          "color": "#7fffe0",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "fog": {
+      "mode": "low-ground",
+      "color": "#5ac8b8",
+      "opacity": 0.11,
+      "speed": 0.03,
+      "scale": 1.5
+    },
+    "colorGrading": [
+      {
+        "type": "color-tint",
+        "color": "#58e0c0",
+        "strength": 0.08
+      },
+      {
+        "type": "contrast",
+        "strength": 0.14
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.3,
+        "blur": 1.5
+      },
+      {
+        "type": "vignette",
+        "strength": 0.4
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "L",
+    "spatialStructure": [
+      "organic",
+      "landmark-chain",
+      "ring"
+    ],
+    "densityClass": "medium",
+    "themeStatement": "密な樹冠をくり抜いた広場が、光るきのこの小径でつながるエルフの集落。南の玄関の広場から集いの舞台、小川の根の橋を経て、北の「心樹」の洞（霊泉と六つのルーン石の輪）に至る。樹上の家、月の泉、弓の広場、薬草園が小径の脇に開く。",
+    "primaryLandmark": {
+      "type": "heart-tree-hall",
+      "description": "北の心樹の洞（巨大な幹をくり抜いた広間、中央の霊泉と六つのルーン石の輪、森で最も強い青緑の光。きのこの小径が突き当たる）",
+      "cells": [
+        [
+          30,
+          11
+        ]
+      ],
+      "viewOnly": false
+    },
+    "anchors": {
+      "entry": {
+        "x": 30,
+        "y": 51,
+        "passableRequired": true,
+        "note": "南の玄関の広場。光るきのこが小径を縁取る"
+      },
+      "primaryLandmarkAccess": {
+        "x": 30,
+        "y": 17,
+        "passableRequired": true,
+        "note": "心樹の洞の入口の内側、霊泉の南"
+      },
+      "exit": null,
+      "secondaryLandmarks": [
+        {
+          "id": "dais",
+          "x": 30,
+          "y": 29,
+          "note": "集いの舞台"
+        },
+        {
+          "id": "bridge",
+          "x": 30,
+          "y": 41,
+          "note": "小川の根の橋"
+        },
+        {
+          "id": "homeWest",
+          "x": 12,
+          "y": 38,
+          "note": "西の樹上の家"
+        },
+        {
+          "id": "homeEast",
+          "x": 46,
+          "y": 35,
+          "note": "東の樹上の家"
+        },
+        {
+          "id": "library",
+          "x": 12,
+          "y": 21,
+          "note": "書庫の木"
+        },
+        {
+          "id": "elder",
+          "x": 47,
+          "y": 20,
+          "note": "長老の木"
+        },
+        {
+          "id": "observatory",
+          "x": 20,
+          "y": 13,
+          "note": "星見の木"
+        },
+        {
+          "id": "moonPool",
+          "x": 13,
+          "y": 43,
+          "note": "月の泉のほとり"
+        },
+        {
+          "id": "archery",
+          "x": 9,
+          "y": 30,
+          "note": "弓の広場"
+        },
+        {
+          "id": "herbs",
+          "x": 51,
+          "y": 28,
+          "note": "薬草園"
+        },
+        {
+          "id": "gate",
+          "x": 30,
+          "y": 21,
+          "note": "心樹の前庭"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "daisCircle",
+          "x": 30,
+          "y": 30
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "moonPool",
+          "x": 13,
+          "y": 43
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "entry",
+        "dais"
+      ],
+      [
+        "entry",
+        "bridge"
+      ],
+      [
+        "dais",
+        "homeWest"
+      ],
+      [
+        "dais",
+        "homeEast"
+      ],
+      [
+        "dais",
+        "library"
+      ],
+      [
+        "dais",
+        "elder"
+      ],
+      [
+        "gate",
+        "observatory"
+      ],
+      [
+        "homeWest",
+        "moonPool"
+      ],
+      [
+        "library",
+        "archery"
+      ],
+      [
+        "elder",
+        "herbs"
+      ],
+      [
+        "dais",
+        "gate"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "trail-to-heart",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            30,
+            51
+          ],
+          [
+            30,
+            17
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "南の玄関から光るきのこの小径、集いの舞台、前庭を通って心樹の洞の入口へ",
+        "narrowIntent": "forest-trail"
+      }
+    ],
+    "evidenceShots": [
+      {
+        "name": "representative",
+        "x": 30.5,
+        "y": 14.5,
+        "zoom": 0.78,
+        "player": {
+          "x": 30.5,
+          "y": 20.5
+        },
+        "note": "Primary Landmark: the Heart Tree's hollow with its mana fountain and ring of rune stones at the end of the trail."
+      },
+      {
+        "name": "arrival",
+        "x": 30.5,
+        "y": 47.5,
+        "zoom": 0.85,
+        "player": {
+          "x": 30.5,
+          "y": 51.5
+        },
+        "note": "Entry: the south glade, the glowing mushroom trail."
+      },
+      {
+        "name": "dais",
+        "x": 30.5,
+        "y": 31.5,
+        "zoom": 0.85,
+        "player": {
+          "x": 30.5,
+          "y": 35.5
+        },
+        "note": "Gathering dais with tea stands and drum."
+      },
+      {
+        "name": "tree-home",
+        "x": 14.5,
+        "y": 39.5,
+        "zoom": 0.9,
+        "player": {
+          "x": 17.5,
+          "y": 41.5
+        },
+        "note": "A tree-home with lantern window."
+      },
+      {
+        "name": "moon-pool",
+        "x": 13.5,
+        "y": 45.5,
+        "zoom": 0.9,
+        "player": {
+          "x": 13.5,
+          "y": 42.5
+        },
+        "note": "The moon pool glade."
+      },
+      {
+        "name": "stream",
+        "x": 38.5,
+        "y": 29.5,
+        "zoom": 0.85,
+        "player": {
+          "x": 36.5,
+          "y": 27.5
+        },
+        "note": "Root bridge over the stream."
+      },
+      {
+        "name": "overview",
+        "x": 30,
+        "y": 27,
+        "zoom": 0.3,
+        "player": {
+          "x": 30.5,
+          "y": 51.5
+        },
+        "note": "Zoomed-out gameplay overview."
+      }
+    ],
+    "visualSelfQa": {
+      "V01_primaryLandmarkReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "北の心樹の洞（霊泉と六つのルーン石の輪、森で最も強い青緑の光）は、光るきのこの小径の突き当たりにあり、representative で緑の光の中心として読める。"
+      },
+      "V02_themeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "光るきのこの小径、集いの舞台、小川の根の橋、樹上の家（書庫・星見・長老）、月の泉、弓の広場、薬草園が揃い、エルフの集落として読める。"
+      },
+      "V03_routeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "南の広場から小径が集いの舞台、前庭を経て洞の入口へ。小径は森の中を曲がりながら続くが blocking なし。"
+      },
+      "V04_decorationSemanticCoherence": {
+        "status": "SELF_QA_PASS",
+        "note": "光るきのこと妖精の輪は小径と広場、ルーンと月の印は洞、蓮と睡蓮は月の泉、薬草は薬草園に限定した。"
+      },
+      "V05_density": {
+        "status": "SELF_QA_PASS",
+        "note": "樹冠は密、広場は中密度、小径は空けた。暗い森の中に光の島。"
+      },
+      "V06_collisionReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "遮蔽は樹冠の壁、幹、家具、水だけ。橋は通れる。collision overlay と screenshot に意味論ズレなし。"
+      },
+      "V07_screenshotDistinctiveness": {
+        "status": "SELF_QA_PASS",
+        "note": "深い青緑の夜と生きた光。他の夜のマップ（宿の暖炉、魔法店の紫）とは色相が異なる。"
+      },
+      "V08_compositionIntent": {
+        "status": "SELF_QA_PASS",
+        "note": "organic（くり抜いた広場）+ landmark chain（小径沿いの広場）+ ring（心樹の洞の同心円）。"
+      }
+    },
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaabbbbbaabccbbaabbbbbbbccbbbbbbbbbabbbabcccccccccbbaabbba",
+    "abbbbbbbbbbbbcbbbabbcbbbbbbcbbbcbbbbbbbbbbbccbbcccccbaaabbba",
+    "abbccbbbbbabbbbbbbabccbfffbbbbbrrbabbccccccccbccccccbbaabcca",
+    "abbcccbbbaaabbbbbaabccbfffbooooooobbbcccccccccccccccbbaabcca",
+    "acbbbbbbbbaaabbbbbbbbcbfffookkkkkoobbbbccccccccccbbbbaaabcca",
+    "acbaabbcbbaaaaabbcbbbbcrbookkeeekkoobbbbbbbcccbbbbbbbbaabiia",
+    "acbaaacccbaaabaacccbbbbbookeeeeeeekoobbbbbbccbbbbbbcbbbiiiia",
+    "abbbabbcbbbabbbbccbbcbbookeeepppeeekoobbbbbbbbbbbbbbbbiiiica",
+    "abbabbbbbbbbbccbbbbbbbbokkeepppppeekkobbbbbabbaaaaaabiiiicca",
+    "abaaabbbbbbbcccbbbbbbbbokeeppqqqppeekobbbbabbaaaaaaaiiiibcca",
+    "abaaabbbbbbbbccbbbkkkkkokeeppqqqppeekobaaabbbaaaaaaiiiibbcca",
+    "aaaabbbccbbabbcbakssssskkeeppqqqppeekorbbbbbbabbbiiiiaaabbba",
+    "aabcbbcccbbaabbbakssssskkkeepppppeekkorbbbbbbbbbiiiiaaaabbba",
+    "abbcbbcccbbaaabbakssssskokeeepppeeekoodbbbbbbbiiiiaaaaaabbca",
+    "abbbbbbbbbbddddddkssssskookeeeeeeekoofddbbbbaiiiibbbbbbbbcca",
+    "abbabbbaaafddddbbkssssstgookkeeekkoofffdbbbaiiiiaabccccbbcca",
+    "abbabbbafffddddbbbkkkkkgggookeeekoofffdbaaaiiikkkbbcccccccca",
+    "abbbbbbddddkkkddbbbbdddggggooeeeoofdddddaaaikkssskkcccccccca",
+    "abbbbbaddkkssskkfbbbdddfgggggeeeffdddddeabiikssssskcccbcccca",
+    "abbbcbaddkssssskfddddfdddfggggggfddddddebiikssssssskbbbcccca",
+    "abbbbbddkssssssskddddfdadddgggggffdcdddjiiikssssssskedccccca",
+    "abbbbaddkssssssskddbbbaadeddgggggfcbbejjiilkssssssskedbcccca",
+    "abbbaaadkssssssskdaabaaddeecdggggfbabbbiillltssssskbeedcccca",
+    "abbaaaadgkssssskddaabbdddabceggggfaabballlllkkssskkeeedcccca",
+    "abbbbaaagttssskkggabbaaaaabbeggggbballllllllffkkkgggeedbbbba",
+    "abbcbbbdghgkkkggghhhbaaaaaeeegggffbllllllllbbbfdvvvvvvdbbbba",
+    "abcccbeegggdddggggghhhggggddggggfggllllllbbcccddvvvvvvdbbbba",
+    "abccceeegggddddbbgghhghhhhhguuuuuggllllibbbbccdddeggddebbbba",
+    "abccddddgggddddbaabbggggghguuupuuugjbiiibabbbbddvvvvvvbbbaaa",
+    "abbffddggggddddbbbbccbbgghguupppuujjiiicbabbbdddvvvvvvbbbaaa",
+    "abbfffdggggddddcbbbcccbbdeeupppppujiiiccbabbeddddddfffbbbaaa",
+    "aabggffdghdffddbbbbbcbbadeeuupppuuiiiicbaaddekkkfddfgfbbbbba",
+    "aabfgfdddddffddbbbbbbbaadeeuuupuuuiiibbbaadkkssskkdfffbbbcca",
+    "aaabbddffffddffbbbaaaaaadddhuuuuuiiibbbbaddkssssskdfabbbbcca",
+    "abbbbddfggffffbbbbbbbaaffdgllhjjiiijbbbbggkssssssskbabbbbcca",
+    "abbbaabffgggkkkbfffbbbbfgflllljiiibbbhggggkssssssskbbbcbbbba",
+    "abbbabbcffkkssskkffbccbgglllllliibbgggggggtssssssskbbbbbbbba",
+    "abbaabbffdkssssskgggghgggllllllljjggggghbbfkssssskaabbbbbbba",
+    "abbaaabddkssssssskggghgggglllllljgggggbbbbbkkssskkaabbcbbbba",
+    "abbaaabddksssssssthhhhhghjjilllllgggfabbbbbaakkkbaaabbcbbbba",
+    "abbaaabddkssssssskggbbaaajiiillllgdffbabcbbbaaaaaaaabbbbbbba",
+    "abaaaabbffkssssskddbbbbaiiiijjllghdddabbbbabbbbaaaaabbbbbbba",
+    "abaaaacbffkkssskkddbbbiiiiijjggggddddaabaaabccbabbbbbccbbbba",
+    "abbbbbccfjmmkkkmjbbaaiiiiijjgggggddddbaaaabccbbbbbbbbbcccbba",
+    "abbbbbbdfjmmnnmmjbbiiiiijjjdggggdddddaaaaabbcbbbbbbbbbccbbba",
+    "aaaaaabbfjmmnnmmjiiiiiijjddgggghfddffdaaaabbbbaabbbbbbbbbbba",
+    "aaaaabaafjmmmmmmjiiiicjddddggggfffffffaaaaaaaaaaaabbbbbbbbba",
+    "aaaabbaajjjmmmmjiiibccfffddggggfgffffgffaaaaaaaaaaabbbbbccba",
+    "abbbbbbbbiijjjjiaabcccfffdddgggffffffffaabbbbbaaaabbbbcbccca",
+    "abiiiiiiiiiiiijbaabcccccddddggghfdddbbbaabbbbbbaabbbbbbbccca",
+    "aiiiiiiiiiiabcccbbbbbbbcbddfggggccdbbbbbaabbbbaaabcccbbbccca",
+    "aiiiiiicbaaabccbbbbbbbbbbeddggggcbbbbbbbaabbbbaaabbccbbbbcca",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ],
+  "objects": [
+    "............................................................",
+    "............................................................",
+    "............................................................",
+    ".......................f....................................",
+    "............................................................",
+    "............................................................",
+    "............................................................",
+    "..............................b.w...........................",
+    "............................................................",
+    "...........................b.....b..........................",
+    "............................................................",
+    "............................c.a.c...........................",
+    "............................................................",
+    "...................q.m.....b.....b..........................",
+    "..........................dd.....dd.........................",
+    "...................ir.......................................",
+    "............................................................",
+    "............................................................",
+    "..................................w..e......................",
+    "....................e.......................................",
+    ".............m................................o.............",
+    "...........g....................................k...........",
+    "..............m..............................j..............",
+    "...........in..................................p............",
+    "............................................................",
+    ".....................................................D......",
+    "............................................................",
+    "..............................................C.............",
+    "...........t.......................d........................",
+    "......u......w..............................................",
+    "...........................t......t.........................",
+    "......u.....d.................s...............E.............",
+    "........................e...................................",
+    "......u......w..............k....k................C.........",
+    "................................................k...........",
+    "...................................d........l...............",
+    "..........................A.................................",
+    ".........E.....................................i............",
+    "..............h.............................................",
+    "...........g.i..............................................",
+    "............................................................",
+    ".......E.......k..................w.........................",
+    "............j....w..........................................",
+    "..................................f.........................",
+    "..........d.....d...........................................",
+    ".........................A..................................",
+    "........t...................................................",
+    "..................................w.........................",
+    "..........d.............f...................................",
+    "............................................................",
+    "...........................D................................",
+    "............................................................",
+    "............................................................",
+    "............................................................"
+  ],
+  "decorations": [
+    "............................................................",
+    "............................................................",
+    "............................................................",
+    "............................................................",
+    "............................................................",
+    "............................................................",
+    "..............................b.............................",
+    "...........................x.f.y............................",
+    "..............................e...y.........................",
+    "..........................b..a.d..b.........................",
+    ".........................c......c...........................",
+    "...........................e.....ew.........................",
+    "....................o....x..d...............................",
+    "..........................b..c.a..b.........................",
+    "...................m.i..........y...........................",
+    "...........y..f.v............f..f......c....................",
+    "..............................by....v.......................",
+    ".........y.v.f..........d....wg.............................",
+    ".......f.......x....w.y.I...................................",
+    ".........................yJ...d.c...v.......................",
+    "........c.......y.x....x....dJ....v.........................",
+    ".............m...........f.w..f.....c.v.....................",
+    ".......d....i.....v.........x....x....u.......pl....c.......",
+    "..........................w....fw.....................v.....",
+    ".......x.........c....x.y....c...y..........................",
+    "...............................y............c.....y.x.z.....",
+    "........ww....Jc..J..........J................Af.z..A.d.....",
+    ".......................x..d.w.f..v................E...E.....",
+    ".......c.w..w.v..wv....w.........I..............Bw.d.Bc.....",
+    ".....w..............y.x.y.r...p....r..........E..C.B........",
+    ".......v.x.f..............I...b...............vB............",
+    "....v.....J..y...........v........H.........x...B..z.z......",
+    ".......fI...................p....p........w.....w.zwJ.......",
+    "...y.y...y.f..................q......................f......",
+    ".........................................w....m.............",
+    "......y..x...v...........w...wF..........I.....i............",
+    "...........v.....d....................vI......h.............",
+    "........................c...........cI..y...................",
+    "........y........wJ...w.........G.x.......x.................",
+    "..............k.....x.v.c............w......................",
+    "...........jh......I...w.u.......f.v........................",
+    "........v...l.....x.........................................",
+    ".............................H..c...v.......................",
+    ".............b...............f..............................",
+    "........v..G...............G....y...........................",
+    ".........H....F.G...........................................",
+    ".......................H....dIc....v.v......................",
+    "........f..ut.f..........d.......c..........................",
+    "........G....c.G..............w......f.x....................",
+    "............u.........f....x..J...x.........................",
+    "..............F..............x..x...........................",
+    "..........................y.......x.........................",
+    "............................y.f.............................",
+    "............................................................"
+  ]
+}

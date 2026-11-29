@@ -1,0 +1,74 @@
+{
+  "api": "3.0",
+  "kind": "map-visual",
+  "id": "fixed-map-200-fm07-capacity",
+  "name": "FM-07 Capacity Fixture (NON-SHIPPING)",
+  "version": "0.7.0",
+  "author": "Yu Sokai Action Project",
+  "description": "Ten unchanged FM-06 payload clones: S4/M3/L3. Capacity evidence only; never production content.",
+  "mediaProfile": "normal",
+  "features": [
+    "core-procedural-assets-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    },
+    {
+      "pack": "fantasy-shadow",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:materials",
+        "audioScene:audio-lunar-mausoleum"
+      ]
+    }
+  ],
+  "content": {
+    "fixedMaps": [
+      "maps/map-01.json",
+      "maps/map-02.json",
+      "maps/map-03.json",
+      "maps/map-04.json",
+      "maps/map-05.json",
+      "maps/map-06.json",
+      "maps/map-07.json",
+      "maps/map-08.json",
+      "maps/map-09.json",
+      "maps/map-10.json"
+    ],
+    "visualScenes": "visuals/scenes.json"
+  },
+  "exports": {
+    "fixedMap": [
+      "map-01",
+      "map-02",
+      "map-03",
+      "map-04",
+      "map-05",
+      "map-06",
+      "map-07",
+      "map-08",
+      "map-09",
+      "map-10"
+    ],
+    "visualScene": [
+      "map-01-scene",
+      "map-02-scene",
+      "map-03-scene",
+      "map-04-scene",
+      "map-05-scene",
+      "map-06-scene",
+      "map-07-scene",
+      "map-08-scene",
+      "map-09-scene",
+      "map-10-scene"
+    ]
+  }
+}

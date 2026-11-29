@@ -1,0 +1,119 @@
+[
+  {
+    "id": "t07-w01-elevation",
+    "name": "Old Capital on the River Plain elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "t07-w01-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "t07-w01-temperature",
+    "name": "Old Capital on the River Plain temperature",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "t07-w01-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "t07-w01-moisture",
+    "name": "Old Capital on the River Plain moisture",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "t07-w01-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "t07-w01-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "t07-w01-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "t07-w01-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "t07-w01-continentality",
+    "name": "Old Capital on the River Plain continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "t07-w01-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "t07-w01-roughness",
+    "name": "Old Capital on the River Plain roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "t07-w01-elevation"
+        }
+      ]
+    }
+  }
+]

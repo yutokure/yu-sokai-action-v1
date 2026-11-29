@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yu-sokai-action.local/schemas/tile-atlas-approval.schema.json",
+  "title": "Tile Atlas Approval Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "realm",
+    "manifestSha256",
+    "atlasSha256",
+    "codex",
+    "user",
+    "artifacts"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "realm": { "type": "string", "minLength": 1 },
+    "manifestSha256": { "$ref": "#/$defs/sha256" },
+    "atlasSha256": { "$ref": "#/$defs/sha256" },
+    "codex": { "$ref": "#/$defs/review" },
+    "user": { "$ref": "#/$defs/review" },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "path", "sha256"],
+        "properties": {
+          "role": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1, "not": { "pattern": "^(?:[A-Za-z]:[\\\\/]|/)" } },
+          "sha256": { "$ref": "#/$defs/sha256" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reviewedAt", "notes"],
+      "properties": {
+        "status": { "enum": ["pending", "accepted", "rejected"] },
+        "reviewedAt": { "type": ["string", "null"], "format": "date" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

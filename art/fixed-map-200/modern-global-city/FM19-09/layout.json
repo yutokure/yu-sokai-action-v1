@@ -1,0 +1,509 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM19-09",
+  "id": "fm19-09",
+  "name": "港湾コンテナヤード",
+  "description": "色分けされたコンテナ列の間を貨物通路が折れ、岸壁の二脚ガントリーへ至る港湾ヤード。海側の作業線は空ける。",
+  "tags": [
+    "fixed-map-200",
+    "fm-19",
+    "modern-global-city",
+    "outdoor"
+  ],
+  "visualScene": "fm19-09-light",
+  "legend": {
+    "floor": {
+      "p": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-concrete",
+        "appearance": {
+          "tint": "#cbd2d6"
+        }
+      },
+      "r": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-asphalt",
+        "appearance": {
+          "tint": "#687486"
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#d6b968"
+        }
+      }
+    },
+    "wall": {
+      "#": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-concrete",
+        "appearance": {
+          "tint": "#657285"
+        }
+      },
+      "G": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-metal",
+        "appearance": {
+          "tint": "#6393aa"
+        }
+      },
+      "X": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-metal",
+        "appearance": {
+          "tint": "#303d56"
+        }
+      },
+      "R": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-metal",
+        "appearance": {
+          "tint": "#b86556"
+        }
+      },
+      "~": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-deep-water-as-wall",
+        "appearance": {
+          "tint": "#286c9b"
+        }
+      }
+    },
+    "object": {
+      "F": {
+        "asset": "core:obstacle-bus-shelter",
+        "collision": "blocking"
+      },
+      "M": {
+        "asset": "core:obstacle-crane-base",
+        "collision": "blocking"
+      },
+      "N": {
+        "asset": "core:obstacle-cargo-crate",
+        "collision": "blocking"
+      },
+      "O": {
+        "asset": "core:obstacle-pallet-stack",
+        "collision": "blocking"
+      },
+      "S": {
+        "asset": "core:obstacle-handcart",
+        "collision": "blocking"
+      }
+    },
+    "decoration": {
+      "A": {
+        "asset": "core:decor-street-lamp"
+      },
+      "C": {
+        "asset": "core:decor-road-marking"
+      },
+      "K": {
+        "asset": "core:decor-rope-coil"
+      },
+      "L": {
+        "asset": "core:decor-cargo-label"
+      },
+      "M": {
+        "asset": "core:decor-warning-stripe"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm19",
+    "name": "Fixed Map 200 — Modern Global City",
+    "version": "0.1.0",
+    "author": "Yu Sokai Action Project",
+    "description": "FM-19 isolated content candidate; ten overseas public spaces. Production certification blocked by FM-07.",
+    "features": [
+      "core-procedural-assets-v1"
+    ],
+    "imports": [
+      {
+        "pack": "yu-standard-tiles",
+        "version": "^1.1.0",
+        "required": true,
+        "allow": [
+          "materialSet:standard-materials"
+        ]
+      }
+    ]
+  },
+  "scene": {
+    "id": "fm19-09-light",
+    "name": "港湾コンテナヤード — atmosphere",
+    "coreStyle": {
+      "theme": "core:scene-modern-metropolis",
+      "decorationDensity": 0
+    },
+    "lighting": {
+      "ambientColor": "#e2edf5",
+      "ambientIntensity": 0.88,
+      "lights": [
+        {
+          "x": 22.5,
+          "y": 16.5,
+          "radius": 5,
+          "color": "#ffe4ad",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 40.5,
+          "y": 30.5,
+          "radius": 5,
+          "color": "#ffe4ad",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 47.5,
+          "y": 12.5,
+          "radius": 5,
+          "color": "#ffe4ad",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 47.5,
+          "y": 39.5,
+          "radius": 5,
+          "color": "#ffe4ad",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "colorGrading": [
+      {
+        "type": "contrast",
+        "strength": 0.1
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.04,
+        "blur": 1
+      },
+      {
+        "type": "vignette",
+        "strength": 0.12
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "L",
+    "spatialStructure": [
+      "Fragmented",
+      "Landmark Chain"
+    ],
+    "densityClass": "high",
+    "primaryLandmark": "Twin-foot cargo gantry on the narrow quay beside stacked container blocks",
+    "themeStatement": "色分けされたコンテナ列の間を貨物通路が折れ、岸壁の二脚ガントリーへ至る港湾ヤード。海側の作業線は空ける。",
+    "firstView": "互い違いのコンテナ塊と、その向こうの黄色い荷役機。",
+    "sightline": "Container lanes progressively reveal the gold gantry against the blue harbor.",
+    "mainRoute": "South yard entry → staggered freight lanes → gantry approach → north quay.",
+    "gameplayMovementSpace": "Alternating long and short freight aisles, broad turning pads, continuous quay lane.",
+    "decorationPlan": "Cargo labels on loading aprons, warning stripes at crane feet, rope only at quay edge.",
+    "materialLanguage": "Concrete working ground, colored ribbed metal container masses, asphalt quay and blocked water.",
+    "lightingIntent": "Cool daylight and warm pedestrian-scale route lamps.",
+    "distinctiveVisualHook": "Asymmetric red/blue container islands framing a gold quay crane.",
+    "distinctionFromOtherNine": "Only fragmented freight maze and harbor boundary; high mass density.",
+    "primaryLandmarkBounds": [
+      48,
+      17,
+      58,
+      34
+    ],
+    "anchors": {
+      "entry": {
+        "x": 27,
+        "y": 48,
+        "label": "Authored arrival / interior transition staging"
+      },
+      "primaryLandmarkAccess": {
+        "x": 49,
+        "y": 26,
+        "label": "Primary landmark approach"
+      },
+      "exit": {
+        "x": 50,
+        "y": 5,
+        "label": "Return/transition staging (not a new runtime portal)"
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "secondary",
+          "x": 27,
+          "y": 16,
+          "label": "Supporting landmark approach"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "runtime-spawn",
+          "x": 36,
+          "y": 27,
+          "label": "Expected centre-nearest runtime spawn"
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "quiet",
+          "x": 45,
+          "y": 48,
+          "label": "Quiet public-space pocket"
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "exit"
+      ],
+      [
+        "entry",
+        "secondary"
+      ],
+      [
+        "entry",
+        "quiet"
+      ],
+      [
+        "runtime-spawn",
+        "entry"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "entry-to-primaryLandmarkAccess",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            27,
+            48
+          ],
+          [
+            30,
+            48
+          ],
+          [
+            30,
+            34
+          ],
+          [
+            49,
+            34
+          ],
+          [
+            49,
+            26
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "South yard entry → staggered freight lanes → gantry approach → north quay."
+      },
+      {
+        "id": "primaryLandmarkAccess-to-exit",
+        "from": "primaryLandmarkAccess",
+        "to": "exit",
+        "waypoints": [
+          [
+            49,
+            26
+          ],
+          [
+            50,
+            26
+          ],
+          [
+            50,
+            5
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "South yard entry → staggered freight lanes → gantry approach → north quay."
+      }
+    ],
+    "intendedEnclosures": [],
+    "audioIntent": {
+      "binding": null,
+      "reason": "No modern-city audio export in declared dependency; retain host music policy. No invented audio ID or duplicate media."
+    }
+  },
+  "terrain": [
+    "########################################################################",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppRRRRRRRRRRRRRRRRpppppGGGGGGGGGGGGGGGGGGGppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppRRRRRRRRRRRRRRRRpppppGGGGGGGGGGGGGGGGGGGppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppRXXXXXXXXXXXXXXRpppppGXXXXXXXXXXXXXXXXXGppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppRRRRRRRRRRRRRRRRpppppGGGGGGGGGGGGGGGGGGGppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppRRRRRRRRRRRRRRRRpppppGGGGGGGGGGGGGGGGGGGppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppRXXXXXXXXXXXXXXRpppppGXXXXXXXXXXXXXXXXXGppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppRRRRRRRRRRRRRRRRpppppGGGGGGGGGGGGGGGGGGGppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppRRRRRRRRRRRRRRRRpppppGGGGGGGGGGGGGGGGGGGppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppRRRRRRRRRRRRRRRRpppppGGGGGGGGGGGGGGGGGGGppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppgggggggrr~~~~~~~~~~~~~~#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppGGGGGGGGGGpppppRRRRRRRRRRRRRRRRRRRppppppppppprrrrrrgggg~~~~~~~~~~~~#",
+    "#pppGGGGGGGGGGpppppRRRRRRRRRRRRRRRRRRRppppppppppprrrrrrgggg~~~~~~~~~~~~#",
+    "#pppGXXXXXXXXGpppppRXXXXXXXXXXXXXXXXXRppppppppppprrrrrrgggg~~~~~~~~~~~~#",
+    "#pppGGGGGGGGGGpppppRRRRRRRRRRRRRRRRRRRppppppppppprrrrrrgggg~~~~~~~~~~~~#",
+    "#pppGGGGGGGGGGpppppRRRRRRRRRRRRRRRRRRRppppppppppprrrrrrgggg~~~~~~~~~~~~#",
+    "#pppGXXXXXXXXGpppppRXXXXXXXXXXXXXXXXXRppppppppppprrrrrrgggg~~~~~~~~~~~~#",
+    "#pppGGGGGGGGGGpppppRRRRRRRRRRRRRRRRRRRppppppppppprrrrrrgggg~~~~~~~~~~~~#",
+    "#pppGGGGGGGGGGppppppppppppppppppppppppppppppppppprrrrrrgggg~~~~~~~~~~~~#",
+    "#pppGXXXXXXXXGppppppppppppppppppppppppppppppppppprrrrrrgggg~~~~~~~~~~~~#",
+    "#pppGGGGGGGGGGppppppppppppppppppppppppppppppppppprrrrrrgggg~~~~~~~~~~~~#",
+    "#pppGGGGGGGGGGppppppppppppppppppppppppppppppppppprrrrrrgggg~~~~~~~~~~~~#",
+    "#pppGXXXXXXXXGppppppppppppppppppppppppppppppppppprrrrrrgggg~~~~~~~~~~~~#",
+    "#pppGGGGGGGGGGppppppppppppppppppppppppppppppppppprrrrrrgggg~~~~~~~~~~~~#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppgggggggrr~~~~~~~~~~~~~~#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#ppppppppppppppppppppppppppppppRRRRRRRRRRRRRppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#ppppppppppppppppppppppppppppppRRRRRRRRRRRRRppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#ppppppppppppppppppppppppppppppRXXXXXXXXXXXRppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#ppppppppppppppppppppppppppppppRRRRRRRRRRRRRppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppXXXXXXXXXXXXXXXXXXXXpppppppRRRRRRRRRRRRRppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppXXXXXXXXXXXXXXXXXXXXpppppppRXXXXXXXXXXXRppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppXXXXXXXXXXXXXXXXXXXXpppppppRRRRRRRRRRRRRppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppXXXXXXXXXXXXXXXXXXXXpppppppRRRRRRRRRRRRRppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppXXXXXXXXXXXXXXXXXXXXpppppppRXXXXXXXXXXXRppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppXXXXXXXXXXXXXXXXXXXXpppppppRRRRRRRRRRRRRppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppXXXXXXXXXXXXXXXXXXXXpppppppRRRRRRRRRRRRRppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppXXXXXXXXXXXXXXXXXXXXpppppppRXXXXXXXXXXXRppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppXXXXXXXXXXXXXXXXXXXXpppppppRRRRRRRRRRRRRppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppXXXXXXXXXXXXXXXXXXXXpppppppRRRRRRRRRRRRRppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppXXXXXXXXXXXXXXXXXXXXpppppppRRRRRRRRRRRRRppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppprrrrrrrr~~~~~~~~~~~~~~#",
+    "########################################################################"
+  ],
+  "objects": [
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    ".............................................N..........................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "..........................S.............................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "...................................................M....................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................N...N............O.........M....................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "..........N.............................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    ".............................................N..........................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "..............................................F.........................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................"
+  ],
+  "decorations": [
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "..................................................C.....................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    ".....................L..................................................",
+    "..................................................C.....................",
+    "........................................................................",
+    "...............................................A........................",
+    "........................................................................",
+    "........................................................................",
+    ".......................................L................................",
+    "......................A...........................C.....................",
+    "........................................................................",
+    "...................................................M....................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "..................................................C.....................",
+    ".............................................L..........................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "...............L..................................C.....................",
+    "........................................................................",
+    "........................................A...............................",
+    "........................................................................",
+    "...................................................M....................",
+    "........................................................................",
+    "..................................................C.....................",
+    "........................................................................",
+    "........................................................................",
+    ".......................................................K................",
+    "........................................................................",
+    "...............................................A........................",
+    "..................................................C.....................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "..........................L.............................................",
+    "..................................................C.....................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................",
+    "........................................................................"
+  ]
+}

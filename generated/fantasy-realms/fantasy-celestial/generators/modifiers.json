@@ -1,0 +1,463 @@
+[
+  {
+    "id": "celestial-aura",
+    "name": "聖域天界圏 aura",
+    "description": "聖域天界圏の意味Paletteを保ったままatmosphere-overlayを適用するWorldGen 4.0 Realm Modifier。",
+    "tags": [
+      "celestial",
+      "fantasy",
+      "realm-modifier",
+      "aura"
+    ],
+    "semanticRoles": [
+      "scene.visual"
+    ],
+    "traits": [
+      "fantasy",
+      "magical",
+      "crystal"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "celestial",
+    "family": "fantasy-celestial",
+    "kind": "celestial-aura",
+    "effectKernel": "atmosphere-overlay",
+    "params": {
+      "coverage": 0.16,
+      "strength": 0.45,
+      "hint": "celestial-aura"
+    },
+    "appliesToFamilies": [
+      "openland",
+      "forest",
+      "cave",
+      "hydrology",
+      "highland",
+      "structure",
+      "archipelago",
+      "basin",
+      "coast",
+      "road-network",
+      "settlement",
+      "city",
+      "fortress",
+      "temple",
+      "ruin",
+      "organic",
+      "industrial",
+      "crystal",
+      "abstract",
+      "liminal",
+      "void",
+      "skyland",
+      "delta",
+      "megastructure",
+      "strata",
+      "fractal",
+      "infrastructure"
+    ],
+    "requiredSemantics": [],
+    "changesCollision": false,
+    "changesWalkability": false,
+    "maxCoverage": 0.5,
+    "stage": "visual",
+    "eligibleFor": [],
+    "effectMetric": {
+      "minimumScore": 0.001,
+      "maximumScore": 0.85,
+      "channels": [
+        "visual"
+      ]
+    }
+  },
+  {
+    "id": "celestial-patina",
+    "name": "聖域天界圏 patina",
+    "description": "聖域天界圏の意味Paletteを保ったままmaterial-overlayを適用するWorldGen 4.0 Realm Modifier。",
+    "tags": [
+      "celestial",
+      "fantasy",
+      "realm-modifier",
+      "patina"
+    ],
+    "semanticRoles": [
+      "surface.floor"
+    ],
+    "traits": [
+      "fantasy",
+      "magical",
+      "crystal"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "celestial",
+    "family": "fantasy-celestial",
+    "kind": "celestial-patina",
+    "effectKernel": "material-overlay",
+    "params": {
+      "coverage": 0.24,
+      "strength": 0.5
+    },
+    "appliesToFamilies": [
+      "openland",
+      "forest",
+      "cave",
+      "hydrology",
+      "highland",
+      "structure",
+      "archipelago",
+      "basin",
+      "coast",
+      "road-network",
+      "settlement",
+      "city",
+      "fortress",
+      "temple",
+      "ruin",
+      "organic",
+      "industrial",
+      "crystal",
+      "abstract",
+      "liminal",
+      "void",
+      "skyland",
+      "delta",
+      "megastructure",
+      "strata",
+      "fractal",
+      "infrastructure"
+    ],
+    "requiredSemantics": [],
+    "changesCollision": false,
+    "changesWalkability": false,
+    "maxCoverage": 0.5,
+    "stage": "surface",
+    "eligibleFor": [],
+    "effectMetric": {
+      "minimumScore": 0.004,
+      "maximumScore": 0.85,
+      "channels": [
+        "materials",
+        "decorations"
+      ]
+    }
+  },
+  {
+    "id": "celestial-growth",
+    "name": "聖域天界圏 growth",
+    "description": "聖域天界圏の意味Paletteを保ったままdecoration-overlayを適用するWorldGen 4.0 Realm Modifier。",
+    "tags": [
+      "celestial",
+      "fantasy",
+      "realm-modifier",
+      "growth"
+    ],
+    "semanticRoles": [
+      "decoration.vegetation"
+    ],
+    "traits": [
+      "fantasy",
+      "magical",
+      "crystal"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "celestial",
+    "family": "fantasy-celestial",
+    "kind": "celestial-growth",
+    "effectKernel": "decoration-overlay",
+    "params": {
+      "coverage": 0.2,
+      "strength": 0.42
+    },
+    "appliesToFamilies": [
+      "openland",
+      "forest",
+      "cave",
+      "hydrology",
+      "highland",
+      "structure",
+      "archipelago",
+      "basin",
+      "coast",
+      "road-network",
+      "settlement",
+      "city",
+      "fortress",
+      "temple",
+      "ruin",
+      "organic",
+      "industrial",
+      "crystal",
+      "abstract",
+      "liminal",
+      "void",
+      "skyland",
+      "delta",
+      "megastructure",
+      "strata",
+      "fractal",
+      "infrastructure"
+    ],
+    "requiredSemantics": [],
+    "changesCollision": false,
+    "changesWalkability": false,
+    "maxCoverage": 0.5,
+    "stage": "objects",
+    "eligibleFor": [],
+    "effectMetric": {
+      "minimumScore": 0.004,
+      "maximumScore": 0.85,
+      "channels": [
+        "decorations"
+      ]
+    }
+  },
+  {
+    "id": "celestial-path",
+    "name": "聖域天界圏 path",
+    "description": "聖域天界圏の意味Paletteを保ったままinfrastructure-carveを適用するWorldGen 4.0 Realm Modifier。",
+    "tags": [
+      "celestial",
+      "fantasy",
+      "realm-modifier",
+      "path"
+    ],
+    "semanticRoles": [
+      "surface.floor"
+    ],
+    "traits": [
+      "fantasy",
+      "magical",
+      "crystal"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "celestial",
+    "family": "fantasy-celestial",
+    "kind": "celestial-path",
+    "effectKernel": "infrastructure-carve",
+    "params": {
+      "coverage": 0.18,
+      "strength": 0.56,
+      "spacing": 16,
+      "width": 1
+    },
+    "appliesToFamilies": [
+      "openland",
+      "forest",
+      "cave",
+      "hydrology",
+      "highland",
+      "structure",
+      "archipelago",
+      "basin",
+      "coast",
+      "road-network",
+      "settlement",
+      "city",
+      "fortress",
+      "temple",
+      "ruin",
+      "organic",
+      "industrial",
+      "crystal",
+      "abstract",
+      "liminal",
+      "void",
+      "skyland",
+      "delta",
+      "megastructure",
+      "strata",
+      "fractal",
+      "infrastructure"
+    ],
+    "requiredSemantics": [],
+    "changesCollision": true,
+    "changesWalkability": true,
+    "maxCoverage": 0.5,
+    "stage": "topology",
+    "eligibleFor": [],
+    "effectMetric": {
+      "minimumScore": 0.004,
+      "maximumScore": 0.85,
+      "channels": [
+        "collision",
+        "walkability",
+        "materials",
+        "topology"
+      ]
+    }
+  },
+  {
+    "id": "celestial-scar",
+    "name": "聖域天界圏 scar",
+    "description": "聖域天界圏の意味Paletteを保ったままgeology-transformを適用するWorldGen 4.0 Realm Modifier。",
+    "tags": [
+      "celestial",
+      "fantasy",
+      "realm-modifier",
+      "scar"
+    ],
+    "semanticRoles": [
+      "surface.floor"
+    ],
+    "traits": [
+      "fantasy",
+      "magical",
+      "crystal"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "celestial",
+    "family": "fantasy-celestial",
+    "kind": "celestial-scar",
+    "effectKernel": "geology-transform",
+    "params": {
+      "coverage": 0.22,
+      "strength": 0.48
+    },
+    "appliesToFamilies": [
+      "openland",
+      "forest",
+      "cave",
+      "hydrology",
+      "highland",
+      "structure",
+      "archipelago",
+      "basin",
+      "coast",
+      "road-network",
+      "settlement",
+      "city",
+      "fortress",
+      "temple",
+      "ruin",
+      "organic",
+      "industrial",
+      "crystal",
+      "abstract",
+      "liminal",
+      "void",
+      "skyland",
+      "delta",
+      "megastructure",
+      "strata",
+      "fractal",
+      "infrastructure"
+    ],
+    "requiredSemantics": [],
+    "changesCollision": false,
+    "changesWalkability": false,
+    "maxCoverage": 0.5,
+    "stage": "surface",
+    "eligibleFor": [],
+    "effectMetric": {
+      "minimumScore": 0.004,
+      "maximumScore": 0.85,
+      "channels": [
+        "materials",
+        "decorations"
+      ]
+    }
+  },
+  {
+    "id": "celestial-current",
+    "name": "聖域天界圏 current",
+    "description": "聖域天界圏の意味Paletteを保ったままhydrology-carveを適用するWorldGen 4.0 Realm Modifier。",
+    "tags": [
+      "celestial",
+      "fantasy",
+      "realm-modifier",
+      "current"
+    ],
+    "semanticRoles": [
+      "surface.floor"
+    ],
+    "traits": [
+      "fantasy",
+      "magical",
+      "crystal"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "celestial",
+    "family": "fantasy-celestial",
+    "kind": "celestial-current",
+    "effectKernel": "hydrology-carve",
+    "params": {
+      "coverage": 0.14,
+      "strength": 0.52
+    },
+    "appliesToFamilies": [
+      "openland",
+      "forest",
+      "cave",
+      "hydrology",
+      "highland",
+      "structure",
+      "archipelago",
+      "basin",
+      "coast",
+      "road-network",
+      "settlement",
+      "city",
+      "fortress",
+      "temple",
+      "ruin",
+      "organic",
+      "industrial",
+      "crystal",
+      "abstract",
+      "liminal",
+      "void",
+      "skyland",
+      "delta",
+      "megastructure",
+      "strata",
+      "fractal",
+      "infrastructure"
+    ],
+    "requiredSemantics": [],
+    "changesCollision": true,
+    "changesWalkability": true,
+    "maxCoverage": 0.5,
+    "stage": "topology",
+    "eligibleFor": [],
+    "effectMetric": {
+      "minimumScore": 0.004,
+      "maximumScore": 0.85,
+      "channels": [
+        "collision",
+        "walkability",
+        "materials",
+        "topology"
+      ]
+    }
+  }
+]

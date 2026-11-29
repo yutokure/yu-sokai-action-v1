@@ -1,0 +1,64 @@
+[
+  {
+    "id": "queen-heart-garden",
+    "name": "女王の心樹庭園",
+    "description": "放棄宮廷庭園の水路、宮廷跡、生き続ける星門を96×72セルに固定描画する。自然は古道と星門を消さず、樹木と根がその秩序を包み込むように成長する。",
+    "tags": [
+      "sylvan",
+      "fantasy",
+      "fixed-tableau"
+    ],
+    "semanticRoles": [
+      "scene.visual"
+    ],
+    "traits": [
+      "fantasy",
+      "forest",
+      "sylvan"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "sylvan",
+    "kind": "fixed-image",
+    "space": {
+      "mode": "fixed",
+      "width": 96,
+      "height": 72
+    },
+    "imageMap": {
+      "base": "assets/maps/sylvan-queen-heart-garden-base.png",
+      "foreground": "assets/maps/sylvan-queen-heart-garden-foreground.png",
+      "collision": "maps/sylvan-queen-heart-garden-collision.bin",
+      "regionMap": "maps/sylvan-queen-heart-garden-regions.png",
+      "pixelsPerTile": 24
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-queen-heart-garden",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 158,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "build": {
+    "frontendDist": "../tauri-dist",
+    "beforeDevCommand": "node tools/prepare-tauri-build.mjs --dev --target=android",
+    "beforeBuildCommand": "node tools/prepare-tauri-build.mjs --target=android"
+  },
+  "bundle": {
+    "android": {
+      "versionCode": 1000000
+    },
+    "resources": {
+      "../tauri-resources/bundled-mods": "bundled-mods"
+    }
+  }
+}

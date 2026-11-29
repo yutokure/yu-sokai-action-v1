@@ -1,0 +1,3555 @@
+[
+  {
+    "id": "elevation",
+    "name": "Elevation",
+    "description": "Formal elevation field driven by the selected macro landmass.",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-01-continental"
+        }
+      ]
+    }
+  },
+  {
+    "id": "temperature",
+    "name": "Temperature",
+    "description": "Global coordinate temperature field derived from elevation.",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "continentality",
+    "name": "Continentality",
+    "description": "Macro landmass interior-distance field.",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-01-continental"
+        }
+      ]
+    }
+  },
+  {
+    "id": "roughness",
+    "name": "Roughness",
+    "description": "Terrain roughness derived from elevation.",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "geology",
+    "name": "Geology",
+    "description": "Geologic variation derived from elevation and continentality.",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "moisture",
+    "name": "Moisture",
+    "description": "Moisture field derived from terrain, temperature, continentality, and macro landmass.",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-01-continental"
+        }
+      ]
+    }
+  },
+  {
+    "id": "rainfall",
+    "name": "Rainfall",
+    "description": "Rainfall field derived from the climate dependency chain.",
+    "kind": "rainfall",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "water-table",
+    "name": "Water-table",
+    "description": "Water-table field derived from moisture, rainfall, continentality, and macro landmass.",
+    "kind": "water-table",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-01-continental"
+        }
+      ]
+    }
+  },
+  {
+    "id": "disturbance",
+    "name": "Disturbance",
+    "description": "Disturbance field derived from terrain, geology, moisture, and temperature.",
+    "kind": "disturbance",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "temperature"
+        }
+      ]
+    }
+  },
+  {
+    "id": "fertility",
+    "name": "Fertility",
+    "description": "Fertility field derived from the complete environmental DAG.",
+    "kind": "fertility",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "water-table"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "disturbance"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m02-elevation",
+    "name": "Elevation M02",
+    "description": "Formal elevation field driven by the selected macro landmass.",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-02-multi-continent"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m02-temperature",
+    "name": "Temperature M02",
+    "description": "Global coordinate temperature field derived from elevation.",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m02-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m02-continentality",
+    "name": "Continentality M02",
+    "description": "Macro landmass interior-distance field.",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-02-multi-continent"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m02-roughness",
+    "name": "Roughness M02",
+    "description": "Terrain roughness derived from elevation.",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m02-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m02-geology",
+    "name": "Geology M02",
+    "description": "Geologic variation derived from elevation and continentality.",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m02-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m02-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m02-moisture",
+    "name": "Moisture M02",
+    "description": "Moisture field derived from terrain, temperature, continentality, and macro landmass.",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m02-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m02-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m02-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-02-multi-continent"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m02-rainfall",
+    "name": "Rainfall M02",
+    "description": "Rainfall field derived from the climate dependency chain.",
+    "kind": "rainfall",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m02-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m02-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m02-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m02-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m02-water-table",
+    "name": "Water-table M02",
+    "description": "Water-table field derived from moisture, rainfall, continentality, and macro landmass.",
+    "kind": "water-table",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m02-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m02-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m02-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-02-multi-continent"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m02-disturbance",
+    "name": "Disturbance M02",
+    "description": "Disturbance field derived from terrain, geology, moisture, and temperature.",
+    "kind": "disturbance",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m02-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m02-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m02-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m02-temperature"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m02-fertility",
+    "name": "Fertility M02",
+    "description": "Fertility field derived from the complete environmental DAG.",
+    "kind": "fertility",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m02-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m02-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m02-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m02-water-table"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m02-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m02-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m02-disturbance"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m03-elevation",
+    "name": "Elevation M03",
+    "description": "Formal elevation field driven by the selected macro landmass.",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-03-archipelago"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m03-temperature",
+    "name": "Temperature M03",
+    "description": "Global coordinate temperature field derived from elevation.",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m03-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m03-continentality",
+    "name": "Continentality M03",
+    "description": "Macro landmass interior-distance field.",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-03-archipelago"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m03-roughness",
+    "name": "Roughness M03",
+    "description": "Terrain roughness derived from elevation.",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m03-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m03-geology",
+    "name": "Geology M03",
+    "description": "Geologic variation derived from elevation and continentality.",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m03-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m03-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m03-moisture",
+    "name": "Moisture M03",
+    "description": "Moisture field derived from terrain, temperature, continentality, and macro landmass.",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m03-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m03-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m03-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-03-archipelago"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m03-rainfall",
+    "name": "Rainfall M03",
+    "description": "Rainfall field derived from the climate dependency chain.",
+    "kind": "rainfall",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m03-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m03-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m03-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m03-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m03-water-table",
+    "name": "Water-table M03",
+    "description": "Water-table field derived from moisture, rainfall, continentality, and macro landmass.",
+    "kind": "water-table",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m03-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m03-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m03-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-03-archipelago"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m03-disturbance",
+    "name": "Disturbance M03",
+    "description": "Disturbance field derived from terrain, geology, moisture, and temperature.",
+    "kind": "disturbance",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m03-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m03-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m03-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m03-temperature"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m03-fertility",
+    "name": "Fertility M03",
+    "description": "Fertility field derived from the complete environmental DAG.",
+    "kind": "fertility",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m03-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m03-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m03-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m03-water-table"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m03-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m03-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m03-disturbance"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m04-elevation",
+    "name": "Elevation M04",
+    "description": "Formal elevation field driven by the selected macro landmass.",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-04-island-chain"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m04-temperature",
+    "name": "Temperature M04",
+    "description": "Global coordinate temperature field derived from elevation.",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m04-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m04-continentality",
+    "name": "Continentality M04",
+    "description": "Macro landmass interior-distance field.",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-04-island-chain"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m04-roughness",
+    "name": "Roughness M04",
+    "description": "Terrain roughness derived from elevation.",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m04-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m04-geology",
+    "name": "Geology M04",
+    "description": "Geologic variation derived from elevation and continentality.",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m04-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m04-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m04-moisture",
+    "name": "Moisture M04",
+    "description": "Moisture field derived from terrain, temperature, continentality, and macro landmass.",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m04-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m04-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m04-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-04-island-chain"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m04-rainfall",
+    "name": "Rainfall M04",
+    "description": "Rainfall field derived from the climate dependency chain.",
+    "kind": "rainfall",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m04-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m04-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m04-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m04-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m04-water-table",
+    "name": "Water-table M04",
+    "description": "Water-table field derived from moisture, rainfall, continentality, and macro landmass.",
+    "kind": "water-table",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m04-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m04-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m04-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-04-island-chain"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m04-disturbance",
+    "name": "Disturbance M04",
+    "description": "Disturbance field derived from terrain, geology, moisture, and temperature.",
+    "kind": "disturbance",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m04-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m04-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m04-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m04-temperature"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m04-fertility",
+    "name": "Fertility M04",
+    "description": "Fertility field derived from the complete environmental DAG.",
+    "kind": "fertility",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m04-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m04-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m04-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m04-water-table"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m04-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m04-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m04-disturbance"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m05-elevation",
+    "name": "Elevation M05",
+    "description": "Formal elevation field driven by the selected macro landmass.",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-05-supercontinent"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m05-temperature",
+    "name": "Temperature M05",
+    "description": "Global coordinate temperature field derived from elevation.",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m05-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m05-continentality",
+    "name": "Continentality M05",
+    "description": "Macro landmass interior-distance field.",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-05-supercontinent"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m05-roughness",
+    "name": "Roughness M05",
+    "description": "Terrain roughness derived from elevation.",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m05-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m05-geology",
+    "name": "Geology M05",
+    "description": "Geologic variation derived from elevation and continentality.",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m05-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m05-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m05-moisture",
+    "name": "Moisture M05",
+    "description": "Moisture field derived from terrain, temperature, continentality, and macro landmass.",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m05-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m05-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m05-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-05-supercontinent"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m05-rainfall",
+    "name": "Rainfall M05",
+    "description": "Rainfall field derived from the climate dependency chain.",
+    "kind": "rainfall",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m05-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m05-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m05-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m05-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m05-water-table",
+    "name": "Water-table M05",
+    "description": "Water-table field derived from moisture, rainfall, continentality, and macro landmass.",
+    "kind": "water-table",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m05-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m05-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m05-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-05-supercontinent"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m05-disturbance",
+    "name": "Disturbance M05",
+    "description": "Disturbance field derived from terrain, geology, moisture, and temperature.",
+    "kind": "disturbance",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m05-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m05-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m05-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m05-temperature"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m05-fertility",
+    "name": "Fertility M05",
+    "description": "Fertility field derived from the complete environmental DAG.",
+    "kind": "fertility",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m05-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m05-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m05-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m05-water-table"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m05-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m05-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m05-disturbance"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m06-elevation",
+    "name": "Elevation M06",
+    "description": "Formal elevation field driven by the selected macro landmass.",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-06-fractured-continent"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m06-temperature",
+    "name": "Temperature M06",
+    "description": "Global coordinate temperature field derived from elevation.",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m06-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m06-continentality",
+    "name": "Continentality M06",
+    "description": "Macro landmass interior-distance field.",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-06-fractured-continent"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m06-roughness",
+    "name": "Roughness M06",
+    "description": "Terrain roughness derived from elevation.",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m06-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m06-geology",
+    "name": "Geology M06",
+    "description": "Geologic variation derived from elevation and continentality.",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m06-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m06-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m06-moisture",
+    "name": "Moisture M06",
+    "description": "Moisture field derived from terrain, temperature, continentality, and macro landmass.",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m06-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m06-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m06-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-06-fractured-continent"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m06-rainfall",
+    "name": "Rainfall M06",
+    "description": "Rainfall field derived from the climate dependency chain.",
+    "kind": "rainfall",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m06-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m06-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m06-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m06-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m06-water-table",
+    "name": "Water-table M06",
+    "description": "Water-table field derived from moisture, rainfall, continentality, and macro landmass.",
+    "kind": "water-table",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m06-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m06-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m06-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-06-fractured-continent"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m06-disturbance",
+    "name": "Disturbance M06",
+    "description": "Disturbance field derived from terrain, geology, moisture, and temperature.",
+    "kind": "disturbance",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m06-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m06-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m06-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m06-temperature"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m06-fertility",
+    "name": "Fertility M06",
+    "description": "Fertility field derived from the complete environmental DAG.",
+    "kind": "fertility",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m06-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m06-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m06-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m06-water-table"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m06-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m06-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m06-disturbance"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m07-elevation",
+    "name": "Elevation M07",
+    "description": "Formal elevation field driven by the selected macro landmass.",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-07-inland-sea"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m07-temperature",
+    "name": "Temperature M07",
+    "description": "Global coordinate temperature field derived from elevation.",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m07-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m07-continentality",
+    "name": "Continentality M07",
+    "description": "Macro landmass interior-distance field.",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-07-inland-sea"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m07-roughness",
+    "name": "Roughness M07",
+    "description": "Terrain roughness derived from elevation.",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m07-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m07-geology",
+    "name": "Geology M07",
+    "description": "Geologic variation derived from elevation and continentality.",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m07-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m07-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m07-moisture",
+    "name": "Moisture M07",
+    "description": "Moisture field derived from terrain, temperature, continentality, and macro landmass.",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m07-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m07-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m07-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-07-inland-sea"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m07-rainfall",
+    "name": "Rainfall M07",
+    "description": "Rainfall field derived from the climate dependency chain.",
+    "kind": "rainfall",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m07-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m07-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m07-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m07-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m07-water-table",
+    "name": "Water-table M07",
+    "description": "Water-table field derived from moisture, rainfall, continentality, and macro landmass.",
+    "kind": "water-table",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m07-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m07-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m07-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-07-inland-sea"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m07-disturbance",
+    "name": "Disturbance M07",
+    "description": "Disturbance field derived from terrain, geology, moisture, and temperature.",
+    "kind": "disturbance",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m07-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m07-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m07-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m07-temperature"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m07-fertility",
+    "name": "Fertility M07",
+    "description": "Fertility field derived from the complete environmental DAG.",
+    "kind": "fertility",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m07-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m07-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m07-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m07-water-table"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m07-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m07-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m07-disturbance"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m08-elevation",
+    "name": "Elevation M08",
+    "description": "Formal elevation field driven by the selected macro landmass.",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-08-peninsula-world"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m08-temperature",
+    "name": "Temperature M08",
+    "description": "Global coordinate temperature field derived from elevation.",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m08-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m08-continentality",
+    "name": "Continentality M08",
+    "description": "Macro landmass interior-distance field.",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-08-peninsula-world"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m08-roughness",
+    "name": "Roughness M08",
+    "description": "Terrain roughness derived from elevation.",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m08-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m08-geology",
+    "name": "Geology M08",
+    "description": "Geologic variation derived from elevation and continentality.",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m08-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m08-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m08-moisture",
+    "name": "Moisture M08",
+    "description": "Moisture field derived from terrain, temperature, continentality, and macro landmass.",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m08-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m08-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m08-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-08-peninsula-world"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m08-rainfall",
+    "name": "Rainfall M08",
+    "description": "Rainfall field derived from the climate dependency chain.",
+    "kind": "rainfall",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m08-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m08-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m08-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m08-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m08-water-table",
+    "name": "Water-table M08",
+    "description": "Water-table field derived from moisture, rainfall, continentality, and macro landmass.",
+    "kind": "water-table",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m08-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m08-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m08-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-08-peninsula-world"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m08-disturbance",
+    "name": "Disturbance M08",
+    "description": "Disturbance field derived from terrain, geology, moisture, and temperature.",
+    "kind": "disturbance",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m08-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m08-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m08-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m08-temperature"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m08-fertility",
+    "name": "Fertility M08",
+    "description": "Fertility field derived from the complete environmental DAG.",
+    "kind": "fertility",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m08-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m08-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m08-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m08-water-table"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m08-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m08-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m08-disturbance"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m09-elevation",
+    "name": "Elevation M09",
+    "description": "Formal elevation field driven by the selected macro landmass.",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-09-rifted-world"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m09-temperature",
+    "name": "Temperature M09",
+    "description": "Global coordinate temperature field derived from elevation.",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m09-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m09-continentality",
+    "name": "Continentality M09",
+    "description": "Macro landmass interior-distance field.",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-09-rifted-world"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m09-roughness",
+    "name": "Roughness M09",
+    "description": "Terrain roughness derived from elevation.",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m09-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m09-geology",
+    "name": "Geology M09",
+    "description": "Geologic variation derived from elevation and continentality.",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m09-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m09-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m09-moisture",
+    "name": "Moisture M09",
+    "description": "Moisture field derived from terrain, temperature, continentality, and macro landmass.",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m09-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m09-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m09-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-09-rifted-world"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m09-rainfall",
+    "name": "Rainfall M09",
+    "description": "Rainfall field derived from the climate dependency chain.",
+    "kind": "rainfall",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m09-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m09-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m09-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m09-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m09-water-table",
+    "name": "Water-table M09",
+    "description": "Water-table field derived from moisture, rainfall, continentality, and macro landmass.",
+    "kind": "water-table",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m09-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m09-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m09-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-09-rifted-world"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m09-disturbance",
+    "name": "Disturbance M09",
+    "description": "Disturbance field derived from terrain, geology, moisture, and temperature.",
+    "kind": "disturbance",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m09-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m09-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m09-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m09-temperature"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m09-fertility",
+    "name": "Fertility M09",
+    "description": "Fertility field derived from the complete environmental DAG.",
+    "kind": "fertility",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m09-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m09-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m09-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m09-water-table"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m09-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m09-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m09-disturbance"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m10-elevation",
+    "name": "Elevation M10",
+    "description": "Formal elevation field driven by the selected macro landmass.",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-10-basin-world"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m10-temperature",
+    "name": "Temperature M10",
+    "description": "Global coordinate temperature field derived from elevation.",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m10-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m10-continentality",
+    "name": "Continentality M10",
+    "description": "Macro landmass interior-distance field.",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-10-basin-world"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m10-roughness",
+    "name": "Roughness M10",
+    "description": "Terrain roughness derived from elevation.",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m10-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m10-geology",
+    "name": "Geology M10",
+    "description": "Geologic variation derived from elevation and continentality.",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m10-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m10-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m10-moisture",
+    "name": "Moisture M10",
+    "description": "Moisture field derived from terrain, temperature, continentality, and macro landmass.",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m10-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m10-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m10-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-10-basin-world"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m10-rainfall",
+    "name": "Rainfall M10",
+    "description": "Rainfall field derived from the climate dependency chain.",
+    "kind": "rainfall",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m10-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m10-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m10-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m10-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m10-water-table",
+    "name": "Water-table M10",
+    "description": "Water-table field derived from moisture, rainfall, continentality, and macro landmass.",
+    "kind": "water-table",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m10-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m10-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m10-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-10-basin-world"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m10-disturbance",
+    "name": "Disturbance M10",
+    "description": "Disturbance field derived from terrain, geology, moisture, and temperature.",
+    "kind": "disturbance",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m10-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m10-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m10-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m10-temperature"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m10-fertility",
+    "name": "Fertility M10",
+    "description": "Fertility field derived from the complete environmental DAG.",
+    "kind": "fertility",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m10-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m10-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m10-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m10-water-table"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m10-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m10-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m10-disturbance"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m11-elevation",
+    "name": "Elevation M11",
+    "description": "Formal elevation field driven by the selected macro landmass.",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-11-crater-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m11-temperature",
+    "name": "Temperature M11",
+    "description": "Global coordinate temperature field derived from elevation.",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m11-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m11-continentality",
+    "name": "Continentality M11",
+    "description": "Macro landmass interior-distance field.",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-11-crater-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m11-roughness",
+    "name": "Roughness M11",
+    "description": "Terrain roughness derived from elevation.",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m11-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m11-geology",
+    "name": "Geology M11",
+    "description": "Geologic variation derived from elevation and continentality.",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m11-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m11-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m11-moisture",
+    "name": "Moisture M11",
+    "description": "Moisture field derived from terrain, temperature, continentality, and macro landmass.",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m11-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m11-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m11-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-11-crater-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m11-rainfall",
+    "name": "Rainfall M11",
+    "description": "Rainfall field derived from the climate dependency chain.",
+    "kind": "rainfall",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m11-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m11-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m11-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m11-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m11-water-table",
+    "name": "Water-table M11",
+    "description": "Water-table field derived from moisture, rainfall, continentality, and macro landmass.",
+    "kind": "water-table",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m11-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m11-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m11-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-11-crater-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m11-disturbance",
+    "name": "Disturbance M11",
+    "description": "Disturbance field derived from terrain, geology, moisture, and temperature.",
+    "kind": "disturbance",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m11-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m11-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m11-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m11-temperature"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m11-fertility",
+    "name": "Fertility M11",
+    "description": "Fertility field derived from the complete environmental DAG.",
+    "kind": "fertility",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m11-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m11-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m11-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m11-water-table"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m11-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m11-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m11-disturbance"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m12-elevation",
+    "name": "Elevation M12",
+    "description": "Formal elevation field driven by the selected macro landmass.",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-12-noise-islands"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m12-temperature",
+    "name": "Temperature M12",
+    "description": "Global coordinate temperature field derived from elevation.",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m12-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m12-continentality",
+    "name": "Continentality M12",
+    "description": "Macro landmass interior-distance field.",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "macro-12-noise-islands"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m12-roughness",
+    "name": "Roughness M12",
+    "description": "Terrain roughness derived from elevation.",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m12-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m12-geology",
+    "name": "Geology M12",
+    "description": "Geologic variation derived from elevation and continentality.",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m12-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m12-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m12-moisture",
+    "name": "Moisture M12",
+    "description": "Moisture field derived from terrain, temperature, continentality, and macro landmass.",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m12-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m12-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m12-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-12-noise-islands"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m12-rainfall",
+    "name": "Rainfall M12",
+    "description": "Rainfall field derived from the climate dependency chain.",
+    "kind": "rainfall",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m12-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m12-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m12-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m12-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m12-water-table",
+    "name": "Water-table M12",
+    "description": "Water-table field derived from moisture, rainfall, continentality, and macro landmass.",
+    "kind": "water-table",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m12-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m12-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m12-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "macro-12-noise-islands"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m12-disturbance",
+    "name": "Disturbance M12",
+    "description": "Disturbance field derived from terrain, geology, moisture, and temperature.",
+    "kind": "disturbance",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m12-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m12-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m12-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m12-temperature"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m12-fertility",
+    "name": "Fertility M12",
+    "description": "Fertility field derived from the complete environmental DAG.",
+    "kind": "fertility",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "m12-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m12-moisture"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m12-rainfall"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m12-water-table"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m12-geology"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m12-roughness"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "m12-disturbance"
+        }
+      ]
+    }
+  }
+]
+

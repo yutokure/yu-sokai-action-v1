@@ -1,0 +1,1832 @@
+{
+  "schemaVersion": 1,
+  "atlas": {
+    "id": "fantasy-frost:atlas-main",
+    "realm": "frost",
+    "output": "generated/fantasy-realms/fantasy-frost/assets/tiles/atlas.png",
+    "width": 2048,
+    "height": 2048,
+    "tileWidth": 48,
+    "tileHeight": 48,
+    "stride": 50,
+    "columns": 40
+  },
+  "families": [
+    {
+      "id": "frost-floor-compacted-blue-gray-snow",
+      "runtimeId": "floor-00",
+      "kind": "floor",
+      "slot": 0,
+      "name": "圧密青灰雪床",
+      "description": "雪原の基礎面。吹雪の白と同化しない中明度の圧雪を、安全な連続歩行面として示す。",
+      "material": "compacted medium blue-gray snow",
+      "localeRoles": [
+        "snowfield",
+        "foundation"
+      ],
+      "connectGroup": "frost-floor-snowfield",
+      "source": {
+        "id": "frost-floor-compacted-blue-gray-snow-source-v1",
+        "path": "sources/floor-compacted-blue-gray-snow-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "0c1a883af6d52ec9033a8b06533ee061d87f3af320cc188eedb6801d0b01186d",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 圧密青灰雪床: 雪原の基礎面。吹雪の白と同化しない中明度の圧雪を、安全な連続歩行面として示す。 Material: compacted medium blue-gray snow. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "0c1a883af6d52ec9033a8b06533ee061d87f3af320cc188eedb6801d0b01186d",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初版は白すぎて吹雪と同化するため不採用。全体を約25%暗くした修正版を目視し、平坦性、非方向性、低照度での床判読性を確認して採用。"
+      }
+    },
+    {
+      "id": "frost-floor-broadly-compacted-snow-passage",
+      "runtimeId": "floor-01",
+      "kind": "floor",
+      "slot": 1,
+      "name": "広く踏み固めた雪通路",
+      "description": "雪原の通路面。足跡や帯を描かず、広く均一に踏み固められた雪粒度だけで移動面を示す。",
+      "material": "broad compacted blue-gray snow",
+      "localeRoles": [
+        "snowfield",
+        "passage"
+      ],
+      "connectGroup": "frost-floor-snowfield",
+      "source": {
+        "id": "frost-floor-broadly-compacted-snow-passage-source-v1",
+        "path": "sources/floor-broadly-compacted-snow-passage-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "62a5a36542be73d0212097f6d261fecc3455f6d23c284917f476425653a256af",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 広く踏み固めた雪通路: 雪原の通路面。足跡や帯を描かず、広く均一に踏み固められた雪粒度だけで移動面を示す。 Material: broad compacted blue-gray snow. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "62a5a36542be73d0212097f6d261fecc3455f6d23c284917f476425653a256af",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。車線、足跡、鏡像模様がなく、基礎雪より滑らかな通路材として確認。"
+      }
+    },
+    {
+      "id": "frost-floor-flush-wind-polished-slate-flecks",
+      "runtimeId": "floor-02",
+      "kind": "floor",
+      "slot": 2,
+      "name": "風磨きの面一スレート片",
+      "description": "雪原の特徴面。風で露出した小さなスレート片が圧雪へ完全に面一に埋まる局所床。",
+      "material": "compacted snow with flush slate flecks",
+      "localeRoles": [
+        "snowfield",
+        "feature"
+      ],
+      "connectGroup": "frost-floor-snowfield",
+      "source": {
+        "id": "frost-floor-flush-wind-polished-slate-flecks-source-v1",
+        "path": "sources/floor-flush-wind-polished-slate-flecks-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "ae0f996ae63d34aad6920768919675486d7786105cd6aa2e8bd8eb690acdd581",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 風磨きの面一スレート片: 雪原の特徴面。風で露出した小さなスレート片が圧雪へ完全に面一に埋まる局所床。 Material: compacted snow with flush slate flecks. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "ae0f996ae63d34aad6920768919675486d7786105cd6aa2e8bd8eb690acdd581",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初版は小石に厚みと影があり障害物に見えたため不採用。全片の段差と影を除いた修正版を目視し、面一の鉱物露出として採用。"
+      }
+    },
+    {
+      "id": "frost-floor-wind-eroded-refrozen-old-snow",
+      "runtimeId": "floor-03",
+      "kind": "floor",
+      "slot": 3,
+      "name": "風蝕再凍結の古雪",
+      "description": "雪原の経年面。風蝕と再凍結で古く締まった浅い雪層を示す。",
+      "material": "wind-eroded refrozen old snow",
+      "localeRoles": [
+        "snowfield",
+        "aged"
+      ],
+      "connectGroup": "frost-floor-snowfield",
+      "source": {
+        "id": "frost-floor-wind-eroded-refrozen-old-snow-source-v1",
+        "path": "sources/floor-wind-eroded-refrozen-old-snow-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "a7fb99c1be4a3a8ce73d6a88c989399a4bfead0d4293eb8d793d25133088aad6",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 風蝕再凍結の古雪: 雪原の経年面。風蝕と再凍結で古く締まった浅い雪層を示す。 Material: wind-eroded refrozen old snow. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "a7fb99c1be4a3a8ce73d6a88c989399a4bfead0d4293eb8d793d25133088aad6",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。水面、穴、吹き溜まり、強い方向模様がなく、古い安全雪床として確認。"
+      }
+    },
+    {
+      "id": "frost-floor-frost-stiffened-angular-slate",
+      "runtimeId": "floor-04",
+      "kind": "floor",
+      "slot": 4,
+      "name": "霜締めの角形スレート",
+      "description": "ルーン道の基礎面。文字を含まない角形スレートを霜で締めた平坦舗装。",
+      "material": "frost-stiffened angular blue-gray slate",
+      "localeRoles": [
+        "rune-road",
+        "foundation"
+      ],
+      "connectGroup": "frost-floor-rune-road",
+      "source": {
+        "id": "frost-floor-frost-stiffened-angular-slate-source-v1",
+        "path": "sources/floor-frost-stiffened-angular-slate-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "b94fc6abaac51bf8b0dc8ff2136be212a0d3e4387c2853edbdcf9d0014b8aeab",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 霜締めの角形スレート: ルーン道の基礎面。文字を含まない角形スレートを霜で締めた平坦舗装。 Material: frost-stiffened angular blue-gray slate. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "b94fc6abaac51bf8b0dc8ff2136be212a0d3e4387c2853edbdcf9d0014b8aeab",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。刻印や発光がなく、角形石組みだけでルーン道の基材を示すことを確認。"
+      }
+    },
+    {
+      "id": "frost-floor-frost-dusted-rune-road-setts",
+      "runtimeId": "floor-05",
+      "kind": "floor",
+      "slot": 5,
+      "name": "霜粉のルーン道小割り石",
+      "description": "ルーン道の通路面。小割りの青灰スレートを密に敷き、文字や進行帯なしで整備面を示す。",
+      "material": "frost-dusted closely fitted slate setts",
+      "localeRoles": [
+        "rune-road",
+        "passage"
+      ],
+      "connectGroup": "frost-floor-rune-road",
+      "source": {
+        "id": "frost-floor-frost-dusted-rune-road-setts-source-v1",
+        "path": "sources/floor-frost-dusted-rune-road-setts-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "40d79772287c834a629c5743ccaaa4c3906d6bffb4d4b31a92db928991a3c735",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 霜粉のルーン道小割り石: ルーン道の通路面。小割りの青灰スレートを密に敷き、文字や進行帯なしで整備面を示す。 Material: frost-dusted closely fitted slate setts. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "40d79772287c834a629c5743ccaaa4c3906d6bffb4d4b31a92db928991a3c735",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。石片は指定よりやや大きいが平坦、方向非依存、非発光で、基礎面との差を十分に確認。"
+      }
+    },
+    {
+      "id": "frost-floor-broken-angular-rune-notches",
+      "runtimeId": "floor-06",
+      "kind": "floor",
+      "slot": 6,
+      "name": "途切れた角刻み石床",
+      "description": "ルーン道の特徴面。完成文字にならない短い角刻みだけが古い加工痕として残る。",
+      "material": "flat slate with broken angular notch fragments",
+      "localeRoles": [
+        "rune-road",
+        "feature"
+      ],
+      "connectGroup": "frost-floor-rune-road",
+      "source": {
+        "id": "frost-floor-broken-angular-rune-notches-source-v1",
+        "path": "sources/floor-broken-angular-rune-notches-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "984986db541654db164f632d77c4608fbc37fd0729e7cd072d9cb30ff1062240",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 途切れた角刻み石床: ルーン道の特徴面。完成文字にならない短い角刻みだけが古い加工痕として残る。 Material: flat slate with broken angular notch fragments. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "984986db541654db164f632d77c4608fbc37fd0729e7cd072d9cb30ff1062240",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。刻みは全て短く途切れ、文字、完成ルーン、中心意匠、発光にならないことを確認。"
+      }
+    },
+    {
+      "id": "frost-floor-snow-muted-old-rune-paving",
+      "runtimeId": "floor-07",
+      "kind": "floor",
+      "slot": 7,
+      "name": "雪に鈍った古ルーン舗装",
+      "description": "ルーン道の経年面。刻印を残さず、古いスレートと目地を薄い霜雪が鈍らせた床。",
+      "material": "aged slate paving muted by settled frost",
+      "localeRoles": [
+        "rune-road",
+        "aged"
+      ],
+      "connectGroup": "frost-floor-rune-road",
+      "source": {
+        "id": "frost-floor-snow-muted-old-rune-paving-source-v1",
+        "path": "sources/floor-snow-muted-old-rune-paving-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "5e2e039a40a6427546aba3feebe30626a526cc85dd2773fe4556d23ee7f09ae6",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 雪に鈍った古ルーン舗装: ルーン道の経年面。刻印を残さず、古いスレートと目地を薄い霜雪が鈍らせた床。 Material: aged slate paving muted by settled frost. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "5e2e039a40a6427546aba3feebe30626a526cc85dd2773fe4556d23ee7f09ae6",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。基材の青灰が優勢で吹雪に同化せず、文字、方向性、中心模様がないことを確認。"
+      }
+    },
+    {
+      "id": "frost-floor-opaque-blue-ice-hardpan",
+      "runtimeId": "floor-08",
+      "kind": "floor",
+      "slot": 8,
+      "name": "不透明青氷の硬盤",
+      "description": "裂谷傷の基礎面。透けず反射しない中青色の氷霜硬盤を安全な固体床として示す。",
+      "material": "opaque matte blue-ice hardpan",
+      "localeRoles": [
+        "rift-scar",
+        "foundation"
+      ],
+      "connectGroup": "frost-floor-rift-scar",
+      "source": {
+        "id": "frost-floor-opaque-blue-ice-hardpan-source-v1",
+        "path": "sources/floor-opaque-blue-ice-hardpan-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "8241e3ac9f0c4496907e3058df3c3b51bd93d74dedc3c8fba2df5916160feac5",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 不透明青氷の硬盤: 裂谷傷の基礎面。透けず反射しない中青色の氷霜硬盤を安全な固体床として示す。 Material: opaque matte blue-ice hardpan. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "8241e3ac9f0c4496907e3058df3c3b51bd93d74dedc3c8fba2df5916160feac5",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。透明、水面、穴、深い亀裂がなく、細かな鉱物濁りを持つ固い床として確認。"
+      }
+    },
+    {
+      "id": "frost-floor-frost-bridged-rift-passage",
+      "runtimeId": "floor-09",
+      "kind": "floor",
+      "slot": 9,
+      "name": "霜結合の裂谷通路",
+      "description": "裂谷傷の通路面。砕いた氷石を密に結合した細粒の安定歩行面。",
+      "material": "fused fine blue-gray frost-stone aggregate",
+      "localeRoles": [
+        "rift-scar",
+        "passage"
+      ],
+      "connectGroup": "frost-floor-rift-scar",
+      "source": {
+        "id": "frost-floor-frost-bridged-rift-passage-source-v1",
+        "path": "sources/floor-frost-bridged-rift-passage-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "09d2457fc7833aba72b198635a2a5e7e1bd48a3f1c2480b9cfa14c769150c3f7",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 霜結合の裂谷通路: 裂谷傷の通路面。砕いた氷石を密に結合した細粒の安定歩行面。 Material: fused fine blue-gray frost-stone aggregate. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "09d2457fc7833aba72b198635a2a5e7e1bd48a3f1c2480b9cfa14c769150c3f7",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。粒はあるが段差や個別障害物に見えず、基礎氷床との差と非方向性を確認。"
+      }
+    },
+    {
+      "id": "frost-floor-dull-cyan-frozen-mineral-inlay",
+      "runtimeId": "floor-10",
+      "kind": "floor",
+      "slot": 10,
+      "name": "鈍シアン凍結鉱物象嵌",
+      "description": "裂谷傷の特徴面。小さく孤立した鈍シアン鉱物片が青氷へ面一に封じられた床。",
+      "material": "opaque blue ice with sparse dull-cyan mineral flecks",
+      "localeRoles": [
+        "rift-scar",
+        "feature"
+      ],
+      "connectGroup": "frost-floor-rift-scar",
+      "source": {
+        "id": "frost-floor-dull-cyan-frozen-mineral-inlay-source-v1",
+        "path": "sources/floor-dull-cyan-frozen-mineral-inlay-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "baea4f86dc5272697ac31b308109e7c7cbf0b5e503e3bffb69eff1f62dac609c",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 鈍シアン凍結鉱物象嵌: 裂谷傷の特徴面。小さく孤立した鈍シアン鉱物片が青氷へ面一に封じられた床。 Material: opaque blue ice with sparse dull-cyan mineral flecks. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "baea4f86dc5272697ac31b308109e7c7cbf0b5e503e3bffb69eff1f62dac609c",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。シアン片は小さく孤立し、亀裂網、記号、発光、段差を作らないことを確認。"
+      }
+    },
+    {
+      "id": "frost-floor-quench-clouded-old-ice",
+      "runtimeId": "floor-11",
+      "kind": "floor",
+      "slot": 11,
+      "name": "急冷白濁の古氷",
+      "description": "裂谷傷の経年面。微細気泡と摩耗で白濁した古い不透明氷床。",
+      "material": "quench-clouded aged opaque ice",
+      "localeRoles": [
+        "rift-scar",
+        "aged"
+      ],
+      "connectGroup": "frost-floor-rift-scar",
+      "source": {
+        "id": "frost-floor-quench-clouded-old-ice-source-v1",
+        "path": "sources/floor-quench-clouded-old-ice-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "8ef7255e03e230fd05f95da3619fe3a53c1e12da6d3695021dffe6e1fe354831",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 急冷白濁の古氷: 裂谷傷の経年面。微細気泡と摩耗で白濁した古い不透明氷床。 Material: quench-clouded aged opaque ice. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "8ef7255e03e230fd05f95da3619fe3a53c1e12da6d3695021dffe6e1fe354831",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。反射面、水面、透明な深み、穴に見えず、古い圧密層として確認。"
+      }
+    },
+    {
+      "id": "frost-floor-soot-dusted-giant-flagstone",
+      "runtimeId": "floor-12",
+      "kind": "floor",
+      "slot": 12,
+      "name": "煤粉の巨人敷石",
+      "description": "炉の広間の基礎面。煤を帯びた大判の灰青～木炭色敷石を平坦に敷く。",
+      "material": "soot-dusted giant charcoal-blue flagstone",
+      "localeRoles": [
+        "hearth-hall",
+        "foundation"
+      ],
+      "connectGroup": "frost-floor-hearth-hall",
+      "source": {
+        "id": "frost-floor-soot-dusted-giant-flagstone-source-v1",
+        "path": "sources/floor-soot-dusted-giant-flagstone-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "65a83d6875664f5aac8926f094850b39332eb7399d74eb911312511077e5e0e4",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 煤粉の巨人敷石: 炉の広間の基礎面。煤を帯びた大判の灰青～木炭色敷石を平坦に敷く。 Material: soot-dusted giant charcoal-blue flagstone. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "65a83d6875664f5aac8926f094850b39332eb7399d74eb911312511077e5e0e4",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。暗いが面は広く平滑で、石目と煤が連続床として読めることを確認。"
+      }
+    },
+    {
+      "id": "frost-floor-hearth-worn-hall-paving",
+      "runtimeId": "floor-13",
+      "kind": "floor",
+      "slot": 13,
+      "name": "炉広間の踏み磨き舗装",
+      "description": "炉の広間の通路面。往来で滑らかになった小割り石を方向帯なしで示す。",
+      "material": "hearth-worn charcoal-blue hall paving",
+      "localeRoles": [
+        "hearth-hall",
+        "passage"
+      ],
+      "connectGroup": "frost-floor-hearth-hall",
+      "source": {
+        "id": "frost-floor-hearth-worn-hall-paving-source-v1",
+        "path": "sources/floor-hearth-worn-hall-paving-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "d2d2fc9c230c57635dcb48c0db69faa9ca9e4549b58c18957d09f1e19e45492f",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 炉広間の踏み磨き舗装: 炉の広間の通路面。往来で滑らかになった小割り石を方向帯なしで示す。 Material: hearth-worn charcoal-blue hall paving. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "d2d2fc9c230c57635dcb48c0db69faa9ca9e4549b58c18957d09f1e19e45492f",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。矩形石組みは平坦な真上面で、壁接続や一本道を描かないことを確認。"
+      }
+    },
+    {
+      "id": "frost-floor-flush-dull-bronze-hearth-repairs",
+      "runtimeId": "floor-14",
+      "kind": "floor",
+      "slot": 14,
+      "name": "面一の鈍青銅炉補修",
+      "description": "炉の広間の特徴面。酸化した暗い青銅補修片が目地へ面一に埋まる。",
+      "material": "charcoal paving with flush dull-bronze repairs",
+      "localeRoles": [
+        "hearth-hall",
+        "feature"
+      ],
+      "connectGroup": "frost-floor-hearth-hall",
+      "source": {
+        "id": "frost-floor-flush-dull-bronze-hearth-repairs-source-v1",
+        "path": "sources/floor-flush-dull-bronze-hearth-repairs-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "30b5aef7a28b387a0cd56eec1cc43a6377f843c56efee8817cd9ea33e9833f8e",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 面一の鈍青銅炉補修: 炉の広間の特徴面。酸化した暗い青銅補修片が目地へ面一に埋まる。 Material: charcoal paving with flush dull-bronze repairs. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "30b5aef7a28b387a0cd56eec1cc43a6377f843c56efee8817cd9ea33e9833f8e",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。青銅は暗く酸化し、継ぎ目の小片として埋まり、発光、溶融、記号にならないことを確認。"
+      }
+    },
+    {
+      "id": "frost-floor-ash-muted-cold-hall-stone",
+      "runtimeId": "floor-15",
+      "kind": "floor",
+      "slot": 15,
+      "name": "冷灰に鈍った広間石",
+      "description": "炉の広間の経年面。火の消えた石床へ薄い冷灰が付着する。",
+      "material": "cold hall stone muted by thin gray ash",
+      "localeRoles": [
+        "hearth-hall",
+        "aged"
+      ],
+      "connectGroup": "frost-floor-hearth-hall",
+      "source": {
+        "id": "frost-floor-ash-muted-cold-hall-stone-source-v1",
+        "path": "sources/floor-ash-muted-cold-hall-stone-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "fb8522ba612e4b20c0425cd95f0c2768960b1b01c6e123c25bebe7bf3737854b",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 冷灰に鈍った広間石: 炉の広間の経年面。火の消えた石床へ薄い冷灰が付着する。 Material: cold hall stone muted by thin gray ash. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "fb8522ba612e4b20c0425cd95f0c2768960b1b01c6e123c25bebe7bf3737854b",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。灰は薄い粉で、山、煙、火気、歩行障害にならないことを確認。"
+      }
+    },
+    {
+      "id": "frost-floor-aurora-frosted-gate-granite",
+      "runtimeId": "floor-16",
+      "kind": "floor",
+      "slot": 16,
+      "name": "極光霜の門前花崗岩",
+      "description": "極光門の基礎面。青灰花崗岩へ非発光の青緑・紫鉱物霞がごく薄く混じる。",
+      "material": "polar granite with subtle teal-violet mineral haze",
+      "localeRoles": [
+        "aurora-gate",
+        "foundation"
+      ],
+      "connectGroup": "frost-floor-aurora-gate",
+      "source": {
+        "id": "frost-floor-aurora-frosted-gate-granite-source-v1",
+        "path": "sources/floor-aurora-frosted-gate-granite-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "da3f16f46d622b9924cb36ff388a0de40b0cb9e62228b78a1ce79af74fea7fa3",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 極光霜の門前花崗岩: 極光門の基礎面。青灰花崗岩へ非発光の青緑・紫鉱物霞がごく薄く混じる。 Material: polar granite with subtle teal-violet mineral haze. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "da3f16f46d622b9924cb36ff388a0de40b0cb9e62228b78a1ce79af74fea7fa3",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。色は薄い鉱物斑に留まり、発光帯、記号、中心模様を作らないことを確認。"
+      }
+    },
+    {
+      "id": "frost-floor-starward-gate-approach-setts",
+      "runtimeId": "floor-17",
+      "kind": "floor",
+      "slot": 17,
+      "name": "星向き門前小割り石",
+      "description": "極光門の通路面。小割り花崗岩の規則性だけで門前の整備面を示す。",
+      "material": "closely fitted polar gate-approach setts",
+      "localeRoles": [
+        "aurora-gate",
+        "passage"
+      ],
+      "connectGroup": "frost-floor-aurora-gate",
+      "source": {
+        "id": "frost-floor-starward-gate-approach-setts-source-v1",
+        "path": "sources/floor-starward-gate-approach-setts-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "ae862aee9e88241874dd3284f7ea6a4e9a91c1f851d74eded1e37ec15d102da6",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 星向き門前小割り石: 極光門の通路面。小割り花崗岩の規則性だけで門前の整備面を示す。 Material: closely fitted polar gate-approach setts. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "ae862aee9e88241874dd3284f7ea6a4e9a91c1f851d74eded1e37ec15d102da6",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。面全体に均等な小割り石で、一本道、矢印、星、記号を作らないことを確認。"
+      }
+    },
+    {
+      "id": "frost-floor-dull-teal-violet-gate-inlay",
+      "runtimeId": "floor-18",
+      "kind": "floor",
+      "slot": 18,
+      "name": "鈍青緑紫の門象嵌",
+      "description": "極光門の特徴面。非発光の青緑・紫鉱物片が花崗岩へ面一に散る。",
+      "material": "flat granite with flush dull teal-violet inlays",
+      "localeRoles": [
+        "aurora-gate",
+        "feature"
+      ],
+      "connectGroup": "frost-floor-aurora-gate",
+      "source": {
+        "id": "frost-floor-dull-teal-violet-gate-inlay-source-v1",
+        "path": "sources/floor-dull-teal-violet-gate-inlay-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "ce748f5b82e95a251633ae310eae3e939c9cad9db3f726c830b874116a3f298e",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 鈍青緑紫の門象嵌: 極光門の特徴面。非発光の青緑・紫鉱物片が花崗岩へ面一に散る。 Material: flat granite with flush dull teal-violet inlays. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "ce748f5b82e95a251633ae310eae3e939c9cad9db3f726c830b874116a3f298e",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初版は象嵌の暗い縁と内側陰影が穴に見えたため不採用。凹み陰影を除き完全な平面色斑にした修正版を採用。"
+      }
+    },
+    {
+      "id": "frost-floor-polar-weathered-gate-stone",
+      "runtimeId": "floor-19",
+      "kind": "floor",
+      "slot": 19,
+      "name": "極地風化の門石",
+      "description": "極光門の経年面。色彩がほぼ失われ、霜摩耗だけが残る古い花崗岩床。",
+      "material": "polar-weathered aged gate granite",
+      "localeRoles": [
+        "aurora-gate",
+        "aged"
+      ],
+      "connectGroup": "frost-floor-aurora-gate",
+      "source": {
+        "id": "frost-floor-polar-weathered-gate-stone-source-v1",
+        "path": "sources/floor-polar-weathered-gate-stone-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "0a23fecf4030079210445b60ed878403d58f0f87cf5b6b840e93e0cbdb99111d",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 極地風化の門石: 極光門の経年面。色彩がほぼ失われ、霜摩耗だけが残る古い花崗岩床。 Material: polar-weathered aged gate granite. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "0a23fecf4030079210445b60ed878403d58f0f87cf5b6b840e93e0cbdb99111d",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。浅い摩耗だけが残り、発光、完全な象嵌、記号、段差がないことを確認。"
+      }
+    },
+    {
+      "id": "frost-floor-ancient-frost-road-paving",
+      "runtimeId": "floor-20",
+      "kind": "floor",
+      "slot": 20,
+      "name": "古い霜道舗装",
+      "description": "locale間の古道だけに使う共有床。霜暗い古い小～中割り石舗装。",
+      "material": "ancient frost-darkened road paving",
+      "localeRoles": [
+        "shared",
+        "ancient-road"
+      ],
+      "connectGroup": "frost-shared-boundaries",
+      "source": {
+        "id": "frost-floor-ancient-frost-road-paving-source-v1",
+        "path": "sources/floor-ancient-frost-road-paving-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "c2504ccb3943a59492b52e0e3995fc6e43a7a718af7fa79e893534f7df15aebf",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 古い霜道舗装: locale間の古道だけに使う共有床。霜暗い古い小～中割り石舗装。 Material: ancient frost-darkened road paving. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "c2504ccb3943a59492b52e0e3995fc6e43a7a718af7fa79e893534f7df15aebf",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。画像内に道筋や方向を描かず、古さと構法だけで共有古道の意味を示すことを確認。"
+      }
+    },
+    {
+      "id": "frost-floor-neutral-blue-gray-transition",
+      "runtimeId": "floor-21",
+      "kind": "floor",
+      "slot": 21,
+      "name": "中立青灰の遷移面",
+      "description": "隣接localeの境目だけに使う、細粒で低主張の中立青灰硬盤。",
+      "material": "neutral fine blue-gray mineral hardpan",
+      "localeRoles": [
+        "shared",
+        "transition"
+      ],
+      "connectGroup": "frost-shared-boundaries",
+      "source": {
+        "id": "frost-floor-neutral-blue-gray-transition-source-v1",
+        "path": "sources/floor-neutral-blue-gray-transition-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "8748182e687405027d2660447b5fe69945d858db56112fc067b485d2c8835554",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 中立青灰の遷移面: 隣接localeの境目だけに使う、細粒で低主張の中立青灰硬盤。 Material: neutral fine blue-gray mineral hardpan. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "8748182e687405027d2660447b5fe69945d858db56112fc067b485d2c8835554",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初版は白すぎて降雪や霧と同化するため不採用。約25%暗い中間青灰へ落とした修正版を採用。"
+      }
+    },
+    {
+      "id": "frost-floor-origin-boundary-frozen-black-iron",
+      "runtimeId": "floor-22",
+      "kind": "floor",
+      "slot": 22,
+      "name": "原点境界の凍結黒鉄床",
+      "description": "原点境界だけに使う、黒鉄と青灰凍結鉱物が面一に融合した共有床。",
+      "material": "flush frozen black-iron and blue-gray mineral composite",
+      "localeRoles": [
+        "shared",
+        "origin-boundary"
+      ],
+      "connectGroup": "frost-shared-boundaries",
+      "source": {
+        "id": "frost-floor-origin-boundary-frozen-black-iron-source-v1",
+        "path": "sources/floor-origin-boundary-frozen-black-iron-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "ed6abe01c590b8fcea31db5236b8bdd06a6542aa91b22f69f05899a3cd528891",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 原点境界の凍結黒鉄床: 原点境界だけに使う、黒鉄と青灰凍結鉱物が面一に融合した共有床。 Material: flush frozen black-iron and blue-gray mineral composite. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "ed6abe01c590b8fcea31db5236b8bdd06a6542aa91b22f69f05899a3cd528891",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初版は黒鉄片のベベルと影が散乱障害物に見えたため不採用。全片を石と同一平面へ融合した修正版を採用。"
+      }
+    },
+    {
+      "id": "frost-floor-after-snowfall-silence",
+      "runtimeId": "floor-23",
+      "kind": "floor",
+      "slot": 23,
+      "name": "降雪後の静寂",
+      "description": "降雪後の静寂Sceneだけに使う、足跡のない中青灰の新雪面。",
+      "material": "freshly settled medium blue-gray snow",
+      "localeRoles": [
+        "shared",
+        "after-snowfall-silence"
+      ],
+      "connectGroup": "frost-shared-boundaries",
+      "source": {
+        "id": "frost-floor-after-snowfall-silence-source-v1",
+        "path": "sources/floor-after-snowfall-silence-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "1dd21e6a2907768f0f29ead7c4b0272885f14ed04a6df46f6aea0ce73c8b6198",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 降雪後の静寂: 降雪後の静寂Sceneだけに使う、足跡のない中青灰の新雪面。 Material: freshly settled medium blue-gray snow. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "1dd21e6a2907768f0f29ead7c4b0272885f14ed04a6df46f6aea0ce73c8b6198",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初版は白すぎて降雪エフェクトと同化するため不採用。質感を保ち約30%暗い青灰へ落とした修正版を採用。"
+      }
+    },
+    {
+      "id": "frost-wall-massive-blue-black-windbreak",
+      "runtimeId": "wall-00",
+      "kind": "wall",
+      "slot": 0,
+      "name": "青黒巨石の防風壁",
+      "description": "雪原の基礎壁。深い目地と圧雪を持つ青黒い巨石防風材。",
+      "material": "massive blue-black basalt windbreak masonry",
+      "localeRoles": [
+        "snowfield",
+        "foundation"
+      ],
+      "connectGroup": "frost-wall-snowfield",
+      "source": {
+        "id": "frost-wall-massive-blue-black-windbreak-source-v1",
+        "path": "sources/wall-massive-blue-black-windbreak-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "49a448abd58a5f223f986a639e439517fa9ce0f1f3061245b40dcc22c44f9aa5",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 青黒巨石の防風壁: 雪原の基礎壁。深い目地と圧雪を持つ青黒い巨石防風材。 Material: massive blue-black basalt windbreak masonry. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "49a448abd58a5f223f986a639e439517fa9ce0f1f3061245b40dcc22c44f9aa5",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。床より暗く粗く、外周、角、接続方向を原画に含まないことを確認。"
+      }
+    },
+    {
+      "id": "frost-wall-frost-iron-bound-shelter",
+      "runtimeId": "wall-01",
+      "kind": "wall",
+      "slot": 1,
+      "name": "霜鉄締めの避難壁",
+      "description": "雪原の特徴壁。短い黒鉄留め具で巨石目地を局所補強する。",
+      "material": "frost-iron-bound blue-black shelter masonry",
+      "localeRoles": [
+        "snowfield",
+        "feature"
+      ],
+      "connectGroup": "frost-wall-snowfield",
+      "source": {
+        "id": "frost-wall-frost-iron-bound-shelter-source-v1",
+        "path": "sources/wall-frost-iron-bound-shelter-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "bfbe499d2e445d190aef14873dbc0885bff2b367831719bc78db7eeda9927b48",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 霜鉄締めの避難壁: 雪原の特徴壁。短い黒鉄留め具で巨石目地を局所補強する。 Material: frost-iron-bound blue-black shelter masonry. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "bfbe499d2e445d190aef14873dbc0885bff2b367831719bc78db7eeda9927b48",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。留め具は長線、枠、接続形状を作らず、粗い壁面の一部として確認。"
+      }
+    },
+    {
+      "id": "frost-wall-snow-caked-weathered-bulwark",
+      "runtimeId": "wall-02",
+      "kind": "wall",
+      "slot": 2,
+      "name": "雪被りの風化防塁",
+      "description": "雪原の経年壁。角が欠けた暗い巨石の凹部へ圧雪が固着する。",
+      "material": "snow-caked weathered blue-black bulwark",
+      "localeRoles": [
+        "snowfield",
+        "aged"
+      ],
+      "connectGroup": "frost-wall-snowfield",
+      "source": {
+        "id": "frost-wall-snow-caked-weathered-bulwark-source-v1",
+        "path": "sources/wall-snow-caked-weathered-bulwark-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "18e2a2cb69b6d634e638f5b8209000b2fc7c6aad02d1d14921927a33048dc4f6",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 雪被りの風化防塁: 雪原の経年壁。角が欠けた暗い巨石の凹部へ圧雪が固着する。 Material: snow-caked weathered blue-black bulwark. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "18e2a2cb69b6d634e638f5b8209000b2fc7c6aad02d1d14921927a33048dc4f6",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。雪量があっても黒い基材と深い石組み陰影が残り、重い障害壁として確認。"
+      }
+    },
+    {
+      "id": "frost-wall-giant-angular-slate-masonry",
+      "runtimeId": "wall-03",
+      "kind": "wall",
+      "slot": 3,
+      "name": "巨人角形スレート壁",
+      "description": "ルーン道の基礎壁。文字を含まない大判の角形スレート石積み。",
+      "material": "giant angular blue-black slate masonry",
+      "localeRoles": [
+        "rune-road",
+        "foundation"
+      ],
+      "connectGroup": "frost-wall-rune-road",
+      "source": {
+        "id": "frost-wall-giant-angular-slate-masonry-source-v1",
+        "path": "sources/wall-giant-angular-slate-masonry-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "a14386816961e389d9eb47c1dfa9a728d5143401697e735e18d862ffb1326e0f",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 巨人角形スレート壁: ルーン道の基礎壁。文字を含まない大判の角形スレート石積み。 Material: giant angular blue-black slate masonry. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "a14386816961e389d9eb47c1dfa9a728d5143401697e735e18d862ffb1326e0f",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。床より暗く粗い層状割肌があり、文字、ルーン、外周形状がないことを確認。"
+      }
+    },
+    {
+      "id": "frost-wall-broken-rune-notch-clamped",
+      "runtimeId": "wall-04",
+      "kind": "wall",
+      "slot": 4,
+      "name": "途切れ刻みの鉄留め壁",
+      "description": "ルーン道の特徴壁。短く途切れた角刻みを黒鉄クランプで止めた壁。",
+      "material": "dark slate with broken notch fragments and black clamps",
+      "localeRoles": [
+        "rune-road",
+        "feature"
+      ],
+      "connectGroup": "frost-wall-rune-road",
+      "source": {
+        "id": "frost-wall-broken-rune-notch-clamped-source-v1",
+        "path": "sources/wall-broken-rune-notch-clamped-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "05931bb60f061a0f23e19a61223f1f1ec7ae421d32bc2935138599a055ca1ff7",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 途切れ刻みの鉄留め壁: ルーン道の特徴壁。短く途切れた角刻みを黒鉄クランプで止めた壁。 Material: dark slate with broken notch fragments and black clamps. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "05931bb60f061a0f23e19a61223f1f1ec7ae421d32bc2935138599a055ca1ff7",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初版は長い刻線が完成文字様に見えたため不採用。全刻みを1～2折れの短い傷へ分断した修正版を採用。"
+      }
+    },
+    {
+      "id": "frost-wall-frost-muted-old-rune-masonry",
+      "runtimeId": "wall-05",
+      "kind": "wall",
+      "slot": 5,
+      "name": "霜に鈍った古ルーン壁",
+      "description": "ルーン道の経年壁。古い加工痕が霜と摩耗で解読不能になった暗い石積み。",
+      "material": "frost-muted aged angular slate masonry",
+      "localeRoles": [
+        "rune-road",
+        "aged"
+      ],
+      "connectGroup": "frost-wall-rune-road",
+      "source": {
+        "id": "frost-wall-frost-muted-old-rune-masonry-source-v1",
+        "path": "sources/wall-frost-muted-old-rune-masonry-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "a65798925a6323cd6a813d2d1163656a917cbb717c881aa882de346d6410ca1a",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 霜に鈍った古ルーン壁: ルーン道の経年壁。古い加工痕が霜と摩耗で解読不能になった暗い石積み。 Material: frost-muted aged angular slate masonry. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "a65798925a6323cd6a813d2d1163656a917cbb717c881aa882de346d6410ca1a",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。残るのは不規則な擦過痕のみで、解読可能な刻印、方向、中心意匠がないことを確認。"
+      }
+    },
+    {
+      "id": "frost-wall-opaque-blue-ice-rift-bulwark",
+      "runtimeId": "wall-06",
+      "kind": "wall",
+      "slot": 6,
+      "name": "不透明青氷の裂谷防塁",
+      "description": "裂谷傷の基礎壁。濃紺の不透明氷と黒石が融合した重い巨塊壁。",
+      "material": "opaque navy-blue ice-stone bulwark masonry",
+      "localeRoles": [
+        "rift-scar",
+        "foundation"
+      ],
+      "connectGroup": "frost-wall-rift-scar",
+      "source": {
+        "id": "frost-wall-opaque-blue-ice-rift-bulwark-source-v1",
+        "path": "sources/wall-opaque-blue-ice-rift-bulwark-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "7e35bf093c5dac0adc6f7277ba94480f9c19ffb389e9ce720cb6cf6bff03ef1f",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 不透明青氷の裂谷防塁: 裂谷傷の基礎壁。濃紺の不透明氷と黒石が融合した重い巨塊壁。 Material: opaque navy-blue ice-stone bulwark masonry. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "7e35bf093c5dac0adc6f7277ba94480f9c19ffb389e9ce720cb6cf6bff03ef1f",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。透明感、水面、明るいシアンがなく、対応床より暗く粗い固体壁として確認。"
+      }
+    },
+    {
+      "id": "frost-wall-dull-cyan-sealed-ice-wall",
+      "runtimeId": "wall-07",
+      "kind": "wall",
+      "slot": 7,
+      "name": "鈍シアン封印の氷壁",
+      "description": "裂谷傷の特徴壁。青黒い氷石へ輪郭のない鈍シアン鉱物変色がごく薄く残る。",
+      "material": "dark opaque ice-stone with diffuse dull-cyan mineral stains",
+      "localeRoles": [
+        "rift-scar",
+        "feature"
+      ],
+      "connectGroup": "frost-wall-rift-scar",
+      "source": {
+        "id": "frost-wall-dull-cyan-sealed-ice-wall-source-v1",
+        "path": "sources/wall-dull-cyan-sealed-ice-wall-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "513e25e344d6ad526b72eb7a2ef5a004618b1b83cd1eeb974e38c901ff2a71cb",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 鈍シアン封印の氷壁: 裂谷傷の特徴壁。青黒い氷石へ輪郭のない鈍シアン鉱物変色がごく薄く残る。 Material: dark opaque ice-stone with diffuse dull-cyan mineral stains. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "513e25e344d6ad526b72eb7a2ef5a004618b1b83cd1eeb974e38c901ff2a71cb",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初版は円形発光ボタン状、第二版は雪片記号状で不採用。独立輪郭を完全に消し、石肌へ滲む不定形変色にした第三版を採用。"
+      }
+    },
+    {
+      "id": "frost-wall-quench-clouded-spalled-ice",
+      "runtimeId": "wall-08",
+      "kind": "wall",
+      "slot": 8,
+      "name": "急冷白濁の剥離氷壁",
+      "description": "裂谷傷の経年壁。白濁摩耗と浅い剥離を持つ古い濃紺氷石積み。",
+      "material": "quench-clouded aged opaque ice masonry",
+      "localeRoles": [
+        "rift-scar",
+        "aged"
+      ],
+      "connectGroup": "frost-wall-rift-scar",
+      "source": {
+        "id": "frost-wall-quench-clouded-spalled-ice-source-v1",
+        "path": "sources/wall-quench-clouded-spalled-ice-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "dac00046b85b7ab87cdf8084eb998407567aa876db56f9e3aff61e2e14e36548",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 急冷白濁の剥離氷壁: 裂谷傷の経年壁。白濁摩耗と浅い剥離を持つ古い濃紺氷石積み。 Material: quench-clouded aged opaque ice masonry. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "dac00046b85b7ab87cdf8084eb998407567aa876db56f9e3aff61e2e14e36548",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。反射、透過、深い亀裂がなく、方向非依存の古い氷石壁として確認。"
+      }
+    },
+    {
+      "id": "frost-wall-soot-black-giant-hall-masonry",
+      "runtimeId": "wall-09",
+      "kind": "wall",
+      "slot": 9,
+      "name": "煤黒の巨人広間壁",
+      "description": "炉の広間の基礎壁。煤で黒くなった大判巨石と深い目地の冷えた壁。",
+      "material": "soot-black giant hall masonry",
+      "localeRoles": [
+        "hearth-hall",
+        "foundation"
+      ],
+      "connectGroup": "frost-wall-hearth-hall",
+      "source": {
+        "id": "frost-wall-soot-black-giant-hall-masonry-source-v1",
+        "path": "sources/wall-soot-black-giant-hall-masonry-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "972ee13308f72d541beb6f0af1e44e4beac208477c86758357b1ea7cb7ea8334",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 煤黒の巨人広間壁: 炉の広間の基礎壁。煤で黒くなった大判巨石と深い目地の冷えた壁。 Material: soot-black giant hall masonry. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "972ee13308f72d541beb6f0af1e44e4beac208477c86758357b1ea7cb7ea8334",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。床より暗く粗く、火、暖色、発光、接続外周がないことを確認。"
+      }
+    },
+    {
+      "id": "frost-wall-dull-bronze-bound-hearth",
+      "runtimeId": "wall-10",
+      "kind": "wall",
+      "slot": 10,
+      "name": "鈍青銅締めの炉壁",
+      "description": "炉の広間の特徴壁。酸化青銅の短い結束材が局所目地を補強する。",
+      "material": "dull-bronze-bound soot-black masonry",
+      "localeRoles": [
+        "hearth-hall",
+        "feature"
+      ],
+      "connectGroup": "frost-wall-hearth-hall",
+      "source": {
+        "id": "frost-wall-dull-bronze-bound-hearth-source-v1",
+        "path": "sources/wall-dull-bronze-bound-hearth-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "75433724af6d7c3183fba9bf0c163a22eeacc41bbcca1cb9b4d04e01589697df",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 鈍青銅締めの炉壁: 炉の広間の特徴壁。酸化青銅の短い結束材が局所目地を補強する。 Material: dull-bronze-bound soot-black masonry. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "75433724af6d7c3183fba9bf0c163a22eeacc41bbcca1cb9b4d04e01589697df",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。金具は短く暗く、長線、枠、発光を作らず、床補修より強固に見えることを確認。"
+      }
+    },
+    {
+      "id": "frost-wall-ash-caked-cold-hearth",
+      "runtimeId": "wall-11",
+      "kind": "wall",
+      "slot": 11,
+      "name": "冷灰固着の炉壁",
+      "description": "炉の広間の経年壁。冷灰が粗い黒石の穴と稜へ薄く固着した壁。",
+      "material": "ash-caked cold soot-black masonry",
+      "localeRoles": [
+        "hearth-hall",
+        "aged"
+      ],
+      "connectGroup": "frost-wall-hearth-hall",
+      "source": {
+        "id": "frost-wall-ash-caked-cold-hearth-source-v1",
+        "path": "sources/wall-ash-caked-cold-hearth-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "68bd741a205575ec938555b583c1418ad0b51f10af565898c826a70530dfdf1e",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 冷灰固着の炉壁: 炉の広間の経年壁。冷灰が粗い黒石の穴と稜へ薄く固着した壁。 Material: ash-caked cold soot-black masonry. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "68bd741a205575ec938555b583c1418ad0b51f10af565898c826a70530dfdf1e",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。灰は固着斑で、煙、灰山、火気、床面に見えないことを確認。"
+      }
+    },
+    {
+      "id": "frost-wall-aurora-mineral-gatekeeper",
+      "runtimeId": "wall-12",
+      "kind": "wall",
+      "slot": 12,
+      "name": "極光鉱物の門衛壁",
+      "description": "極光門の基礎壁。暗い極地花崗岩へ青緑・紫の輪郭なし鉱物斑が滲む。",
+      "material": "dark polar granite with diffuse teal-violet mineral haze",
+      "localeRoles": [
+        "aurora-gate",
+        "foundation"
+      ],
+      "connectGroup": "frost-wall-aurora-gate",
+      "source": {
+        "id": "frost-wall-aurora-mineral-gatekeeper-source-v1",
+        "path": "sources/wall-aurora-mineral-gatekeeper-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "2a357c258440fedaebdea34c6affb0622aa0f1105c1cdb9f380eda41ba1f6311",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 極光鉱物の門衛壁: 極光門の基礎壁。暗い極地花崗岩へ青緑・紫の輪郭なし鉱物斑が滲む。 Material: dark polar granite with diffuse teal-violet mineral haze. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "2a357c258440fedaebdea34c6affb0622aa0f1105c1cdb9f380eda41ba1f6311",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。色は石へ滲む暗い斑で、発光帯、独立物、記号、中心模様にならないことを確認。"
+      }
+    },
+    {
+      "id": "frost-wall-frost-iron-clasped-polar-gate",
+      "runtimeId": "wall-13",
+      "kind": "wall",
+      "slot": 13,
+      "name": "霜鉄留めの極地門壁",
+      "description": "極光門の特徴壁。短くランダム方向の黒鉄クラスプで暗い門石を留める。",
+      "material": "frost-iron-clasped polar gate masonry",
+      "localeRoles": [
+        "aurora-gate",
+        "feature"
+      ],
+      "connectGroup": "frost-wall-aurora-gate",
+      "source": {
+        "id": "frost-wall-frost-iron-clasped-polar-gate-source-v1",
+        "path": "sources/wall-frost-iron-clasped-polar-gate-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "a814aea7298647633239e99d1a96550ec2706e47fff533361cfb80398e3af271",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 霜鉄留めの極地門壁: 極光門の特徴壁。短くランダム方向の黒鉄クラスプで暗い門石を留める。 Material: frost-iron-clasped polar gate masonry. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "a814aea7298647633239e99d1a96550ec2706e47fff533361cfb80398e3af271",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。クラスプは局所的で、外周、門形、格子、長線を描かないことを確認。"
+      }
+    },
+    {
+      "id": "frost-wall-polar-weathered-ancient-gate",
+      "runtimeId": "wall-14",
+      "kind": "wall",
+      "slot": 14,
+      "name": "極地風化の古門壁",
+      "description": "極光門の経年壁。色がほぼ灰へ退き、霜と剥離だけが残る古い門石。",
+      "material": "polar-weathered ancient gate masonry",
+      "localeRoles": [
+        "aurora-gate",
+        "aged"
+      ],
+      "connectGroup": "frost-wall-aurora-gate",
+      "source": {
+        "id": "frost-wall-polar-weathered-ancient-gate-source-v1",
+        "path": "sources/wall-polar-weathered-ancient-gate-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "43cbe8728fc3aa8e3f160a029d52f39c0db8c9787a656fade995c4050f5c52dd",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 極地風化の古門壁: 極光門の経年壁。色がほぼ灰へ退き、霜と剥離だけが残る古い門石。 Material: polar-weathered ancient gate masonry. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "43cbe8728fc3aa8e3f160a029d52f39c0db8c9787a656fade995c4050f5c52dd",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。ごく鈍い灰緑・灰紫の摩耗斑のみで、発光、記号、方向性がないことを確認。"
+      }
+    },
+    {
+      "id": "frost-wall-origin-boundary-frozen-black-iron-fused",
+      "runtimeId": "wall-15",
+      "kind": "wall",
+      "slot": 15,
+      "name": "原点境界の凍結黒鉄融合壁",
+      "description": "原点境界だけに使う、黒鉄塊と青黒氷石が一体化した共有障害壁。",
+      "material": "fused frozen black-iron and blue-black mineral wall",
+      "localeRoles": [
+        "shared",
+        "origin-boundary"
+      ],
+      "connectGroup": "frost-shared-boundaries",
+      "source": {
+        "id": "frost-wall-origin-boundary-frozen-black-iron-fused-source-v1",
+        "path": "sources/wall-origin-boundary-frozen-black-iron-fused-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-13",
+        "sha256": "a13a9bdc8d5f5b53082aede2f961a294f88167db953032a7cf5b54f7d3352f4b",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 原点境界の凍結黒鉄融合壁: 原点境界だけに使う、黒鉄塊と青黒氷石が一体化した共有障害壁。 Material: fused frozen black-iron and blue-black mineral wall. Use the Frost Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. Frost floors must stay darker than white blizzard effects; walls must be visibly darker and coarser than floors. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, readable runes, characters, creatures, props, watermark, logo, recognizable IP, emissive cracks, or bright glow.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-13",
+        "sourceSha256": "a13a9bdc8d5f5b53082aede2f961a294f88167db953032a7cf5b54f7d3352f4b",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回生成を採用。黒鉄と氷石は深い融合目地を持つ一体壁で、板片、閾線、記号、接続形状がないことを確認。"
+      }
+    }
+  ]
+}

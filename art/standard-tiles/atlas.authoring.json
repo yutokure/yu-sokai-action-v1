@@ -1,0 +1,2905 @@
+{
+  "schemaVersion": 1,
+  "library": {
+    "id": "yu-standard-tiles",
+    "version": "1.0.0",
+    "api": "3.0",
+    "visual": "3.0"
+  },
+  "toolVersion": "standard-atlas-v1",
+  "atlas": {
+    "width": 2048,
+    "height": 2048,
+    "tile": 48,
+    "gutter": 1,
+    "stride": 50,
+    "columns": 40,
+    "usedRows": 38,
+    "output": "generated/yu-standard-tiles/assets/tiles/atlas.png"
+  },
+  "ordering": [
+    "30 surfaces x 6 offsets",
+    "10 connected surfaces x BLOB47",
+    "18 walls x BLOB47"
+  ],
+  "blob47Masks": [
+    0,
+    1,
+    4,
+    5,
+    7,
+    16,
+    17,
+    20,
+    21,
+    23,
+    28,
+    29,
+    31,
+    64,
+    65,
+    68,
+    69,
+    71,
+    80,
+    81,
+    84,
+    85,
+    87,
+    92,
+    93,
+    95,
+    112,
+    113,
+    116,
+    117,
+    119,
+    124,
+    125,
+    127,
+    193,
+    197,
+    199,
+    209,
+    213,
+    215,
+    221,
+    223,
+    241,
+    245,
+    247,
+    253,
+    255
+  ],
+  "hsv": {
+    "global": {
+      "hue": 0,
+      "saturation": 1,
+      "value": 1
+    },
+    "material": {}
+  },
+  "sources": [
+    {
+      "slot": 0,
+      "semanticId": "surface-00-grass",
+      "runtimeId": "surface.grass",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.grass.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.grass"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png",
+        "sha256": "a292d89b918f0e2b6cf421e5c19cbc216544c60a8ff5a42810e1ff7b56184861",
+        "version": 1,
+        "generatedAt": "2026-08-22T08:47:51.8082245Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. 草地: short healthy grass cover with small direction-neutral clumps; no flowers, shrubs, bare-soil holes, or mowing stripes. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP.",
+          "anchorPath": null
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: continuous short healthy grass with direction-neutral clumps; no flowers, shrubs, holes, stripes, focal object, or clipping.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 1,
+      "semanticId": "surface-01-forest-floor",
+      "runtimeId": "surface.forest-floor",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.forest-floor.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.forest-floor"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-01-forest-floor-v1.png",
+        "sha256": "319c98fa56725daab93a12c12aab132f47acc9d55f78c03aaa0ef29ef8073190",
+        "version": 1,
+        "generatedAt": "2026-08-22T08:49:42.0837617Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. 森林床・ポドゾル: dark compact forest soil with shallow leaf litter and flush fine roots; no mushrooms, plants, branches, or isolated leaves larger than tile-scale detail. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: dark compact forest soil with shallow micro-scale litter and flush roots; no isolated props or black crush.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 2,
+      "semanticId": "surface-02-dense-forest",
+      "runtimeId": "surface.dense-forest",
+      "kind": "region",
+      "derivations": {
+        "offsets": 6,
+        "blob47": true
+      },
+      "connectGroup": "surface-02-dense-forest",
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.dense-forest.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.dense-forest"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-02-dense-forest-v1.png",
+        "sha256": "608968a5c7d8453a4633420b2e891b2433bab5c0bb70c8d6a7262eedbabc69ca",
+        "version": 1,
+        "generatedAt": "2026-08-22T08:50:57.6952622Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game region-material source for the Standard Tile Atlas. 密林: continuous interlocking broadleaf canopy texture viewed directly from above, dense enough to read as a forest barrier; no individual hero tree, trunks, sky gaps, flowers, or forest scene composition. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable continuous material from which deterministic tools will cut all BLOB47 region boundaries. Uniform scale, no baked outline, shore, bank, cliff edge, isolated island, blob, or central feature. Suitable for HSV recoloring and readable at 48px. No atlas, perspective, scene, horizon, complete circle, radial symmetry, mirrored motif, text, symbols, people, creatures, isolated props, holes, dramatic lighting, bloom, halo, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousInteriorMaterial": true,
+            "noBakedOutlineShoreBankCliffEdgeIslandBlobOrCentralFeature": true
+          }
+        },
+        "notes": "Original and 48px review passed: interlocking canopy is dense, uniform, boundary-free, and coarser than the grass anchor; no hero tree or sky gaps.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 3,
+      "semanticId": "surface-03-moss",
+      "runtimeId": "surface.moss",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.moss.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.moss"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-03-moss-v2.png",
+        "sha256": "19d6f3c22b10a152684d6268b5894dfa8391e4a87ea8f0d1de5657a86c5d777b",
+        "version": 2,
+        "generatedAt": "2026-08-22T08:52:59.9248106Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. 苔地: continuous low moss carpet with restrained soft patches; no rocks, flowers, mushrooms, raised cushions, or holes. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors. Most important correction: at 48px the material must read as a soft low moss carpet with restrained patch masses, not as the anchor's fine grass-blade texture.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: low soft patch masses read as moss rather than fine grass blades; surface remains flat, continuous, and prop-free.",
+        "rejectedAttempts": [
+          {
+            "version": 1,
+            "reason": "At 48px the fine leaf-like texture was nearly indistinguishable from surface-00-grass instead of reading as a low moss carpet."
+          }
+        ]
+      }
+    },
+    {
+      "slot": 4,
+      "semanticId": "surface-04-dirt",
+      "runtimeId": "surface.dirt",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.dirt.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.dirt"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-04-dirt-v1.png",
+        "sha256": "761172debd5969e041b8cd959465ab34ad9286ac23d06207104325a02e7fbffd",
+        "version": 1,
+        "generatedAt": "2026-08-22T08:54:05.0265656Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. 土: compact mineral soil with fine granular variation and faint scuffs; no footprints, wheel tracks, stones larger than micro-detail, or cracks forming symbols. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: compact granular mineral soil and faint scuffs remain uniform; no tracks, large stones, or symbolic cracks.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 5,
+      "semanticId": "surface-05-mud",
+      "runtimeId": "surface.mud",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.mud.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.mud"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-05-mud-v1.png",
+        "sha256": "c0d3ec7f9c88b41d41e2114ada2d101bae2c3bcf521d823bcda39910f01cb28f",
+        "version": 1,
+        "generatedAt": "2026-08-22T08:55:15.7052484Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. 泥: firm wet mud with shallow matte moisture mottling; no deep puddles, footprints, bubbles, sludge objects, or strong reflections. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: shallow matte wet mottling distinguishes firm mud from dirt; no puddles, prints, bubbles, objects, or strong reflection.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 6,
+      "semanticId": "surface-06-sand",
+      "runtimeId": "surface.sand",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.sand.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.sand"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-06-sand-v2.png",
+        "sha256": "09ec2bd0d30d954fa03bec981c280dede15fbcf7387162b5f952aca5fa33ca7c",
+        "version": 2,
+        "generatedAt": "2026-08-22T08:57:20.9987395Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. 砂地: firm fine sand with subtle short non-directional ripples; no dunes, footprints, shells, plants, rocks, or sweeping directional bands. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors. Most important correction: remove the dominant horizontal sweeping bands; use only short, broken ripple fragments with no shared direction at tile scale.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: fine firm sand uses short broken ripple fragments without a dominant direction; no objects, dunes, or white clipping.",
+        "rejectedAttempts": [
+          {
+            "version": 1,
+            "reason": "Long horizontal sweeping bands dominated both original and 48px views, violating the non-directional fill requirement."
+          }
+        ]
+      }
+    },
+    {
+      "slot": 7,
+      "semanticId": "surface-07-gravel",
+      "runtimeId": "surface.gravel",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.gravel.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.gravel"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-07-gravel-v1.png",
+        "sha256": "6b1812e08f7255bb48775f9f398c5abb7f00a54dea265b1c32a1c44f54669fdd",
+        "version": 1,
+        "generatedAt": "2026-08-22T08:58:29.2374112Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. 砂利: dense small rounded gravel at uniform scale, tightly packed and flush; no large stones, rails, weeds, or directional grading. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: dense small rounded gravel is tightly packed at uniform scale and remains visibly coarser than soil or sand.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 8,
+      "semanticId": "surface-08-rough-rock",
+      "runtimeId": "surface.rough-rock",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.rough-rock.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.rough-rock"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-08-rough-rock-v1.png",
+        "sha256": "044624a99b7e1566087a84953f7e7d637e036b4b2131eb74cd56a9059f304e3f",
+        "version": 1,
+        "generatedAt": "2026-08-22T08:59:44.7914259Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. 岩床: continuous rough natural bedrock with shallow irregular mineral planes; no cliff edge, cave opening, boulders, deep fissures, or crystals. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: shallow interlocking mineral planes form continuous bedrock without cliff edges, openings, boulders, deep fissures, or crystals.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 9,
+      "semanticId": "surface-09-barren-ground",
+      "runtimeId": "surface.barren-ground",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.barren-ground.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.barren-ground"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-09-barren-ground-v1.png",
+        "sha256": "c515bcb0dccee8b53444cd78d2aec2fa49a3bf0e24c91af040ee1ba0dc47cc59",
+        "version": 1,
+        "generatedAt": "2026-08-22T09:00:52.5517838Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. 荒地: dry compact barren earth with restrained erosion mottling and shallow hairline cracks; no canyon, bones, plants, debris, or glowing fissures. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: dry erosion mottling and shallow hairline cracks read as barren ground; no canyon, debris, vegetation, or glow.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 10,
+      "semanticId": "surface-10-ash",
+      "runtimeId": "surface.ash",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.ash.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.ash"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-10-ash-v1.png",
+        "sha256": "2a7a73529133f1df0ea98704f8d523f97a9ea668229b93231b6299c455e3265d",
+        "version": 1,
+        "generatedAt": "2026-08-22T09:02:00.2281456Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. 灰地: compact cool volcanic ash and fine dead-char granules forming a stable flat surface; no active embers, smoke, flames, footprints, or glowing cracks. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: cool compact ash and fine dead-char granules form a stable flat surface with no active or emissive elements.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 11,
+      "semanticId": "surface-11-snow",
+      "runtimeId": "surface.snow",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.snow.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.snow"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-11-snow-v1.png",
+        "sha256": "9c2322ae5936624d1a0666517785c05baafb3b0345b9e3e1c28340d5cd72f5de",
+        "version": 1,
+        "generatedAt": "2026-08-22T09:03:09.7060949Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. 雪面: compact matte snow with gentle small-scale wind-softened variation; retain off-white midtones, with no footprints, objects, deep drifts, blue glow, or white clipping. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: matte compact snow retains off-white midtones and gentle wind-softened variation without footprints, drifts, blue glow, or clipping.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 12,
+      "semanticId": "surface-12-ice",
+      "runtimeId": "surface.ice",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.ice.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.ice"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-12-ice-v1.png",
+        "sha256": "4d595ab9b0c2a1bf3a039d5b0e4f7901d091e7dfb6021805a7eb44b788949aef",
+        "version": 1,
+        "generatedAt": "2026-08-22T09:04:16.0323732Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. 氷床: opaque stable ice with shallow cloudy inclusions and restrained hairline stress marks; no holes, transparent abyss, open water, bubbles, or emissive blue cracks. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: opaque ice retains cloudy inclusions and hairline stress marks distinct from snow; no holes, abyss, water, bubbles, or emissive cracks.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 13,
+      "semanticId": "surface-13-deep-water",
+      "runtimeId": "surface.deep-water",
+      "kind": "region",
+      "derivations": {
+        "offsets": 6,
+        "blob47": true
+      },
+      "connectGroup": "surface-13-deep-water",
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.deep-water.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.deep-water"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-13-deep-water-v1.png",
+        "sha256": "0c79c7318bc982a92712135a280309d8532a5ed7571da7dee2bab0efeeb7fcd8",
+        "version": 1,
+        "generatedAt": "2026-08-22T09:05:22.6734042Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game region-material source for the Standard Tile Atlas. 深水・海: continuous dark calm water material with broad low-contrast depth mottling and sparse soft surface highlights; no coast, horizon, waves breaking on shore, boats, foam ring, or visible bottom. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable continuous material from which deterministic tools will cut all BLOB47 region boundaries. Uniform scale, no baked outline, shore, bank, cliff edge, isolated island, blob, or central feature. Suitable for HSV recoloring and readable at 48px. No atlas, perspective, scene, horizon, complete circle, radial symmetry, mirrored motif, text, symbols, people, creatures, isolated props, holes, dramatic lighting, bloom, halo, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousInteriorMaterial": true,
+            "noBakedOutlineShoreBankCliffEdgeIslandBlobOrCentralFeature": true
+          }
+        },
+        "notes": "Original and 48px review passed: continuous dark water has broad depth mottling and dispersed soft highlights; no coast, bottom, foam boundary, objects, or black crush.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 14,
+      "semanticId": "surface-14-shallow-water",
+      "runtimeId": "surface.shallow-water",
+      "kind": "region",
+      "derivations": {
+        "offsets": 6,
+        "blob47": true
+      },
+      "connectGroup": "surface-14-shallow-water",
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.shallow-water.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.shallow-water"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-14-shallow-water-v1.png",
+        "sha256": "cc2bf8b2680cb249bb148f491e1333aad2e47782f209921d1e9b1858ed781b49",
+        "version": 1,
+        "generatedAt": "2026-08-22T09:06:36.4262425Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game region-material source for the Standard Tile Atlas. 浅瀬: continuous shallow clear water material with restrained soft ripples and faint diffuse bottom value variation; no shoreline, rocks, plants, fish, sandbar shape, or strong caustic glow. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable continuous material from which deterministic tools will cut all BLOB47 region boundaries. Uniform scale, no baked outline, shore, bank, cliff edge, isolated island, blob, or central feature. Suitable for HSV recoloring and readable at 48px. No atlas, perspective, scene, horizon, complete circle, radial symmetry, mirrored motif, text, symbols, people, creatures, isolated props, holes, dramatic lighting, bloom, halo, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousInteriorMaterial": true,
+            "noBakedOutlineShoreBankCliffEdgeIslandBlobOrCentralFeature": true
+          }
+        },
+        "notes": "Original and 48px review passed: clear shallow water has restrained ripples and diffuse bottom-value variation, with no shoreline, objects, sandbar outline, or strong glow.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 15,
+      "semanticId": "surface-15-river",
+      "runtimeId": "surface.river",
+      "kind": "network",
+      "derivations": {
+        "offsets": 6,
+        "blob47": true
+      },
+      "connectGroup": "surface-15-river",
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.river.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.river"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-15-river-v1.png",
+        "sha256": "0c79c9e078f2c18e089328b3f52f50bf3d793f28173364ce8600cadf09a30cf8",
+        "version": 1,
+        "generatedAt": "2026-08-22T09:07:39.0320955Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game network-material source for the Standard Tile Atlas. 川: continuous flowing-water material with subtle short direction-neutral current flecks; no banks, channel shape, waterfall, bridge, foam line, strong current direction, or visible objects. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material from which deterministic tools will cut every BLOB47 road or channel shape. Show one continuous direction-neutral material at uniform scale, with no baked route width, arms, bends, intersections, banks, lane markings, or edges. Suitable for HSV recoloring and readable at 48px. No atlas, perspective, scene, horizon, dominant center, circle, symmetry, text, symbols, people, creatures, vehicles, bridges, isolated props, holes, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDirectionNeutralInteriorMaterial": true,
+            "noBakedRouteWidthArmsBendsIntersectionsBanksLaneMarkingsOrEdges": true
+          }
+        },
+        "notes": "Original and 48px review passed: short current flecks are direction-neutral and continuous; no bank, route width, channel geometry, bridge, foam line, or object.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 16,
+      "semanticId": "surface-16-riverbank",
+      "runtimeId": "surface.riverbank",
+      "kind": "region",
+      "derivations": {
+        "offsets": 6,
+        "blob47": true
+      },
+      "connectGroup": "surface-16-riverbank",
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.riverbank.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.riverbank"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-16-riverbank-v1.png",
+        "sha256": "adf95b796bd8f5e56552ab9effcf311267824709354eef27a35cfe67d9f92dbb",
+        "version": 1,
+        "generatedAt": "2026-08-22T09:08:44.6159866Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game region-material source for the Standard Tile Atlas. 河原: compact mixed fine gravel and coarse sand, waterworn but dry enough to read as stable ground; no water edge, driftwood, plants, footprints, shells, or large stones. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable continuous material from which deterministic tools will cut all BLOB47 region boundaries. Uniform scale, no baked outline, shore, bank, cliff edge, isolated island, blob, or central feature. Suitable for HSV recoloring and readable at 48px. No atlas, perspective, scene, horizon, complete circle, radial symmetry, mirrored motif, text, symbols, people, creatures, isolated props, holes, dramatic lighting, bloom, halo, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousInteriorMaterial": true,
+            "noBakedOutlineShoreBankCliffEdgeIslandBlobOrCentralFeature": true
+          }
+        },
+        "notes": "Original and 48px review passed: waterworn fine gravel and coarse sand form dry stable ground without a water edge, props, vegetation, prints, shells, or oversized stones.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 17,
+      "semanticId": "surface-17-swamp",
+      "runtimeId": "surface.swamp",
+      "kind": "region",
+      "derivations": {
+        "offsets": 6,
+        "blob47": true
+      },
+      "connectGroup": "surface-17-swamp",
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.swamp.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.swamp"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-17-swamp-v1.png",
+        "sha256": "4c600c1fcdadd5567733d7e7b223d09d3d91e3aada5a45abb05489d88a8a622f",
+        "version": 1,
+        "generatedAt": "2026-08-22T09:09:51.5286455Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game region-material source for the Standard Tile Atlas. 沼: continuous dark wet marsh-water and saturated silt material with restrained mottling; no reeds, roots, bubbles, bones, toxic symbols, shoreline, or bright poison glow. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable continuous material from which deterministic tools will cut all BLOB47 region boundaries. Uniform scale, no baked outline, shore, bank, cliff edge, isolated island, blob, or central feature. Suitable for HSV recoloring and readable at 48px. No atlas, perspective, scene, horizon, complete circle, radial symmetry, mirrored motif, text, symbols, people, creatures, isolated props, holes, dramatic lighting, bloom, halo, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousInteriorMaterial": true,
+            "noBakedOutlineShoreBankCliffEdgeIslandBlobOrCentralFeature": true
+          }
+        },
+        "notes": "Original and 48px review passed: dark wet marsh-water and saturated silt mottling remain visible without black crush; no reeds, roots, bubbles, symbols, shoreline, or poison glow.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 18,
+      "semanticId": "surface-18-lava",
+      "runtimeId": "surface.lava",
+      "kind": "region",
+      "derivations": {
+        "offsets": 6,
+        "blob47": true
+      },
+      "connectGroup": "surface-18-lava",
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.lava.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.lava"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-18-lava-v2.png",
+        "sha256": "cd4ad9f96becd2ccd27c5da67938861a765ce2d48982346b22f6fdf7a9665160",
+        "version": 2,
+        "generatedAt": "2026-08-22T09:11:59.2053086Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game region-material source for the Standard Tile Atlas. 溶岩: continuous molten material with restrained dark cooling cells and warm liquid seams; readable as lava without bloom, halo, flame, smoke, flying sparks, deep chasms, or light spill. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable continuous material from which deterministic tools will cut all BLOB47 region boundaries. Uniform scale, no baked outline, shore, bank, cliff edge, isolated island, blob, or central feature. Suitable for HSV recoloring and readable at 48px. No atlas, perspective, scene, horizon, complete circle, radial symmetry, mirrored motif, text, symbols, people, creatures, isolated props, holes, dramatic lighting, bloom, halo, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors. Most important correction: eliminate the emissive glow and overbright saturation; keep liquid seams as restrained warm midtones with no bloom or light spill.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousInteriorMaterial": true,
+            "noBakedOutlineShoreBankCliffEdgeIslandBlobOrCentralFeature": true
+          }
+        },
+        "notes": "Original and 48px review passed: cooling cells and restrained warm seams read as lava by shape and value without bloom, halo, light spill, or clipped emission.",
+        "rejectedAttempts": [
+          {
+            "version": 1,
+            "reason": "Overbright high-saturation liquid seams produced a pervasive emissive glow that dominated the material at both original and 48px views."
+          }
+        ]
+      }
+    },
+    {
+      "slot": 19,
+      "semanticId": "surface-19-trail",
+      "runtimeId": "surface.trail",
+      "kind": "network",
+      "derivations": {
+        "offsets": 6,
+        "blob47": true
+      },
+      "connectGroup": "surface-19-trail",
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.trail.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.trail"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-19-trail-v1.png",
+        "sha256": "752de4977b8327742eac63c508072ab8a4f7c0641a78ebd17b636cca5d0d0045",
+        "version": 1,
+        "generatedAt": "2026-08-22T09:13:03.5251581Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game network-material source for the Standard Tile Atlas. 未舗装路: compacted fine earth and tiny gravel passage material; no baked path edges, road width, wheel ruts, footprints, grass border, bends, or intersections. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material from which deterministic tools will cut every BLOB47 road or channel shape. Show one continuous direction-neutral material at uniform scale, with no baked route width, arms, bends, intersections, banks, lane markings, or edges. Suitable for HSV recoloring and readable at 48px. No atlas, perspective, scene, horizon, dominant center, circle, symmetry, text, symbols, people, creatures, vehicles, bridges, isolated props, holes, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDirectionNeutralInteriorMaterial": true,
+            "noBakedRouteWidthArmsBendsIntersectionsBanksLaneMarkingsOrEdges": true
+          }
+        },
+        "notes": "Original and 48px review passed: compacted fine earth and tiny gravel are direction-neutral and continuous; no route width, edges, ruts, prints, borders, bends, or intersections.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 20,
+      "semanticId": "surface-20-paved-road",
+      "runtimeId": "surface.paved-road",
+      "kind": "network",
+      "derivations": {
+        "offsets": 6,
+        "blob47": true
+      },
+      "connectGroup": "surface-20-paved-road",
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.paved-road.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.paved-road"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-20-paved-road-v2.png",
+        "sha256": "146c1b8b7aca4e8c316b2e4ea4d0677aae0f57b951fefcbaeded8b89443bdd80",
+        "version": 2,
+        "generatedAt": "2026-08-22T09:15:14.2153705Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game network-material source for the Standard Tile Atlas. 舗装路: tightly joined neutral small paving setts suitable for roads; no curb, lane marking, center line, road edge, arrows, bends, or intersections. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material from which deterministic tools will cut every BLOB47 road or channel shape. Show one continuous direction-neutral material at uniform scale, with no baked route width, arms, bends, intersections, banks, lane markings, or edges. Suitable for HSV recoloring and readable at 48px. No atlas, perspective, scene, horizon, dominant center, circle, symmetry, text, symbols, people, creatures, vehicles, bridges, isolated props, holes, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors. Most important correction: eliminate all dominant horizontal courses; arrange the small paving setts in an irregular direction-neutral interlock with no long aligned rows.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDirectionNeutralInteriorMaterial": true,
+            "noBakedRouteWidthArmsBendsIntersectionsBanksLaneMarkingsOrEdges": true
+          }
+        },
+        "notes": "Original and 48px review passed: small paving setts interlock irregularly without dominant courses; no curb, markings, route edge, bend, or intersection.",
+        "rejectedAttempts": [
+          {
+            "version": 1,
+            "reason": "Long horizontal aligned paving courses remained dominant at 48px, violating the direction-neutral network-material requirement."
+          }
+        ]
+      }
+    },
+    {
+      "slot": 21,
+      "semanticId": "surface-21-farmland",
+      "runtimeId": "surface.farmland",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.farmland.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.farmland"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-21-farmland-v2.png",
+        "sha256": "6053c3a847111c7a36f12dcc490bd1b2058650f07871069a28b2f63334de5230",
+        "version": 2,
+        "generatedAt": "2026-08-22T09:17:21.9965500Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. 畑: flat cultivated soil with short shallow broken furrow texture that does not form a dominant direction at tile scale; no crops, irrigation channel, tools, fence, scarecrow, or footprints. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors. Most important correction: make the shallow broken furrow fragments coarse enough to remain visibly cultivated soil at 48px, while keeping them short and non-directional.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: coarser short broken furrow fragments retain cultivated-soil value structure without a dominant direction; no crops, channel, tools, fence, scarecrow, or prints.",
+        "rejectedAttempts": [
+          {
+            "version": 1,
+            "reason": "The shallow furrow structure nearly disappeared at 48px, leaving the material indistinguishable from ordinary brown soil."
+          }
+        ]
+      }
+    },
+    {
+      "slot": 22,
+      "semanticId": "surface-22-cobblestone",
+      "runtimeId": "surface.cobblestone",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.cobblestone.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.cobblestone"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-22-cobblestone-v1.png",
+        "sha256": "b222371c8ff210d4ec82bea01925d2c831169439730b854a9664699886a86ed2",
+        "version": 1,
+        "generatedAt": "2026-08-22T09:18:31.7035262Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. 石畳: worn irregular small cobblestones with narrow neutral joints, uniform scale and flat top surface; no curb, weeds, drains, emblem, missing stones, or central mosaic. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: small rounded worn cobblestones and narrow neutral joints remain uniform and flat; no curb, weeds, drains, emblem, missing stone, or mosaic.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 23,
+      "semanticId": "surface-23-brick",
+      "runtimeId": "surface.brick",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.brick.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.brick"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-23-brick-v1.png",
+        "sha256": "b1bd705900e647e0f2ae0769dd2b56bd028f85641e229e442c21d04cf3bf9c25",
+        "version": 1,
+        "generatedAt": "2026-08-22T09:19:40.8761039Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. 煉瓦床: flat weathered rectangular brick paving with restrained joint contrast; no wall perspective, curb, holes, scorch mark, emblem, or strong single direction. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-01-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: flat weathered rectangular bricks alternate horizontal and vertical orientation, avoiding a single dominant direction; no perspective, curb, holes, scorch, or emblem.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 24,
+      "semanticId": "surface-24-concrete",
+      "runtimeId": "surface.concrete",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.concrete.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.concrete"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-24-concrete-v1.png",
+        "sha256": "f89cf04cb5de29ec37970c13faa1b6e61e4ba347aa2c38462f5295643580d2af",
+        "version": 1,
+        "generatedAt": "2026-08-22T09:49:56.8103697Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. コンクリート: matte poured concrete floor with subtle aggregate and short nondominant expansion-joint fragments; no lane marking, large slab grid, stains forming symbols, debris, or holes. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: matte poured concrete retains subtle aggregate and short nondominant joint fragments without a slab grid, markings, symbolic stains, debris, holes, or clipping.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 25,
+      "semanticId": "surface-25-asphalt",
+      "runtimeId": "surface.asphalt",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.asphalt.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.asphalt"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-25-asphalt-v1.png",
+        "sha256": "26ca577ab93f3780f59d1209ba24a71201ae5f907da42eaa83179b039a0c23a0",
+        "version": 1,
+        "generatedAt": "2026-08-22T09:51:37.5606730Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. アスファルト: matte fine asphalt aggregate with restrained patching variation; no road marking, tire marks, potholes, drains, oil rainbow, curb, or large cracks. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: fine matte asphalt aggregate and restrained patching variation remain darker and denser than concrete without markings, tire marks, potholes, drains, oil color, curbs, or large cracks.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 26,
+      "semanticId": "surface-26-metal-floor",
+      "runtimeId": "surface.metal-floor",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.metal-floor.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.metal-floor"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-26-metal-floor-v1.png",
+        "sha256": "984abfba9c884c9d42b50af3593a8f9f1b862ff8da8ca4620e3f8f7d2f7a3e86",
+        "version": 1,
+        "generatedAt": "2026-08-22T09:53:08.8128291Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. 金属床: flush matte metal floor plates with sparse shallow seams and small rivet rhythm; no machinery, cables, hazard stripes, vents, glowing panels, deep gaps, or readable markings. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: flush matte plates retain sparse shallow seams and a small rivet rhythm without machinery, cables, hazard stripes, vents, glowing panels, deep gaps, or markings.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 27,
+      "semanticId": "surface-27-wood-floor",
+      "runtimeId": "surface.wood-floor",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.wood-floor.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.wood-floor"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-27-wood-floor-v3.png",
+        "sha256": "f76bd8fe407860e18ca91f2cd3c52f2f07899149f9cce685d5adec06704ef683",
+        "version": 3,
+        "generatedAt": "2026-08-22T09:56:37.5380547Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. 木床: tightly fitted matte timber planks with restrained grain and joints; no furniture, nails larger than micro-detail, broken boards, holes, stairs, or perspective. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors. Most important correction: prevent any dominant plank axis by alternating short horizontal and vertical planks in small irregular interlocking groups, with no long aligned courses.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: short horizontal and vertical matte timber planks form an irregular direction-balanced interlock with restrained grain and joints; no furniture, large nails, broken boards, holes, stairs, or perspective.",
+        "rejectedAttempts": [
+          {
+            "version": 1,
+            "reason": "Long horizontal plank joints formed dominant bands at both original and 48px views, violating the fill requirement against strong directional lines."
+          },
+          {
+            "version": 2,
+            "reason": "The correction only rotated the same problem: long vertical plank bands still dominated the 48px view."
+          }
+        ]
+      }
+    },
+    {
+      "slot": 28,
+      "semanticId": "surface-28-polished-stone",
+      "runtimeId": "surface.polished-stone",
+      "kind": "fill",
+      "derivations": {
+        "offsets": 6,
+        "blob47": false
+      },
+      "connectGroup": null,
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.polished-stone.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.polished-stone"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-28-polished-stone-v1.png",
+        "sha256": "4b0388c7c99762fee8c92c35b1afe63bbb7b5daf14ae8945bb8532c0c3888a1b",
+        "version": 1,
+        "generatedAt": "2026-08-22T09:58:13.6510946Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game surface material source for the Standard Tile Atlas. 磨石・大理石床: matte polished stone with soft mineral veining and broad restrained value variation; no reflection scene, columns, gold inlay, emblem, mosaic, or radial pattern. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable material, one continuous even surface, uniform scale, soft local value variation, suitable for six non-mirrored offset crops and HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, baked boundary, path shape, shoreline, text, symbols, people, creatures, isolated props, holes, raised objects, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "flatAndRepeatable": true,
+            "noHolesStepsIsolatedPropsOrStrongDirectionalLines": true
+          }
+        },
+        "notes": "Original and 48px review passed: matte polished stone retains soft mineral veining and broad restrained value variation without reflections, columns, gold inlay, emblem, mosaic, radial pattern, or clipping.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 29,
+      "semanticId": "surface-29-cliff",
+      "runtimeId": "surface.cliff",
+      "kind": "region",
+      "derivations": {
+        "offsets": 6,
+        "blob47": true
+      },
+      "connectGroup": "surface-29-cliff",
+      "collision": "walkable",
+      "aliases": [
+        {
+          "id": "surface.cliff.as-wall",
+          "collision": "blocked",
+          "sourceRuntimeId": "surface.cliff"
+        }
+      ],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/surface-29-cliff-v2.png",
+        "sha256": "87de4dca01031a697f019cf0167500353e7ea0eecfba50e65ad184bb2e511aa2",
+        "version": 2,
+        "generatedAt": "2026-08-22T10:01:04.4940135Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game region-material source for the Standard Tile Atlas. 崖上面: continuous weathered rocky plateau-cap material with compact fractured stone near-uniformly distributed; no baked cliff edge, drop, canyon, ledge outline, boulders, or abyss. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. Neutral flat-shaded reusable continuous material from which deterministic tools will cut all BLOB47 region boundaries. Uniform scale, no baked outline, shore, bank, cliff edge, isolated island, blob, or central feature. Suitable for HSV recoloring and readable at 48px. No atlas, perspective, scene, horizon, complete circle, radial symmetry, mirrored motif, text, symbols, people, creatures, isolated props, holes, dramatic lighting, bloom, halo, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors. Most important correction: eliminate the loose rounded gravel appearance; fuse the material into continuous shallow fractured bedrock planes that clearly read as a rocky plateau cap.",
+          "anchorPath": "art/standard-tiles/tiles/sources/surface-00-grass-v1.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousInteriorMaterial": true,
+            "noBakedOutlineShoreBankCliffEdgeIslandBlobOrCentralFeature": true
+          }
+        },
+        "notes": "Original and 48px review passed: connected shallow fractured bedrock planes read as a continuous plateau cap without loose gravel, cliff edge, drop, canyon, ledge outline, boulders, abyss, or a central feature.",
+        "rejectedAttempts": [
+          {
+            "version": 1,
+            "reason": "Loose rounded stones made the material read as gravel rather than a continuous fractured rocky plateau cap, reducing semantic distinction from surface-07-gravel."
+          }
+        ]
+      }
+    },
+    {
+      "slot": 30,
+      "semanticId": "wall-30-cliff-rock",
+      "runtimeId": "wall.cliff-rock",
+      "kind": "wall",
+      "derivations": {
+        "blob47": true
+      },
+      "connectGroup": "wall-30-cliff-rock",
+      "collision": "blocked",
+      "aliases": [],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/wall-30-cliff-rock-v2.png",
+        "sha256": "278aa566767170ead93e48818d253775c109e296e22e58622fb46d12e1affdbd",
+        "version": 2,
+        "generatedAt": "2026-08-22T10:04:32.3899859Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game wall material source for the Standard Tile Atlas. 岩崖壁: dense massive weathered rock barrier material with coarse interlocked planes; no baked cliff edge, horizon, ledge, cave mouth, waterfall, or isolated boulder. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. One continuous dense barrier material from which deterministic tools will derive all 47 BLOB masks. Neutral flat-shaded style, uniform scale, restrained local contrast, clearly darker and coarser than walkable floors, suitable for HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, baked wall end, corner, opening, isolated pillar, door, window, passage, hole, dominant center, circle, symmetry, text, symbols, people, creatures, isolated props, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Most important correction: eliminate separate upright boulders; fuse every rock plane into one continuous low-relief interlocked rock mass with restrained shallow shading.",
+          "anchorPath": null
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDenseBarrierMaterial": true,
+            "darkerAndCoarserThanWalkableFloors": true,
+            "noDoorWindowPassagePillarOrActualHole": true
+          }
+        },
+        "notes": "Original and 48px review passed: massive low-relief weathered rock planes form one dark coarse interlocked barrier without a cliff edge, ledge, cave mouth, waterfall, opening, passage, or isolated boulder.",
+        "rejectedAttempts": [
+          {
+            "version": 1,
+            "reason": "Numerous separate upright boulders and their strong relief shadows broke the source into isolated objects instead of one continuous wall material."
+          }
+        ]
+      }
+    },
+    {
+      "slot": 31,
+      "semanticId": "wall-31-cave-rock",
+      "runtimeId": "wall.cave-rock",
+      "kind": "wall",
+      "derivations": {
+        "blob47": true
+      },
+      "connectGroup": "wall-31-cave-rock",
+      "collision": "blocked",
+      "aliases": [],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/wall-31-cave-rock-v2.png",
+        "sha256": "180bd327c3dfab63288404007e8eaf3ce638d97ae58f859ae5607e7ae6b22d2c",
+        "version": 2,
+        "generatedAt": "2026-08-22T10:07:34.2495330Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game wall material source for the Standard Tile Atlas. 洞窟壁: dense dark cave-rock mass with compressed irregular mineral texture; no tunnel opening, stalactite silhouette, crystals, bones, hole, or underground scene. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. One continuous dense barrier material from which deterministic tools will derive all 47 BLOB masks. Neutral flat-shaded style, uniform scale, restrained local contrast, clearly darker and coarser than walkable floors, suitable for HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, baked wall end, corner, opening, isolated pillar, door, window, passage, hole, dominant center, circle, symmetry, text, symbols, people, creatures, isolated props, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors. Most important correction: do not reuse the anchor's chunky interlocked rock polygons; use a finer compressed irregular cave-mineral texture with no regular block grid.",
+          "anchorPath": "art/standard-tiles/tiles/sources/wall-30-cliff-rock-v2.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDenseBarrierMaterial": true,
+            "darkerAndCoarserThanWalkableFloors": true,
+            "noDoorWindowPassagePillarOrActualHole": true
+          }
+        },
+        "notes": "Original and 48px review passed: a fine compressed irregular dark cave-mineral texture forms a continuous barrier distinct from the anchor's coarse planes, with no tunnel, stalactite silhouette, crystals, bones, hole, or underground scene.",
+        "rejectedAttempts": [
+          {
+            "version": 1,
+            "reason": "The anchor's chunky rock polygons were transferred into a regular diamond-like grid, failing to separate the cave-rock material pattern from wall-30-cliff-rock."
+          }
+        ]
+      }
+    },
+    {
+      "slot": 32,
+      "semanticId": "wall-32-earth-bank",
+      "runtimeId": "wall.earth-bank",
+      "kind": "wall",
+      "derivations": {
+        "blob47": true
+      },
+      "connectGroup": "wall-32-earth-bank",
+      "collision": "blocked",
+      "aliases": [],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/wall-32-earth-bank-v1.png",
+        "sha256": "c33501348bde11965edd48506b8e1f52a7bf58274800045d482c0b7f90fce924",
+        "version": 1,
+        "generatedAt": "2026-08-22T10:09:05.0005036Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game wall material source for the Standard Tile Atlas. 土手壁: compact stratified clay and earth bank material with shallow embedded fine gravel; no trench opening, roots, grass top, retaining posts, or collapse hole. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. One continuous dense barrier material from which deterministic tools will derive all 47 BLOB masks. Neutral flat-shaded style, uniform scale, restrained local contrast, clearly darker and coarser than walkable floors, suitable for HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, baked wall end, corner, opening, isolated pillar, door, window, passage, hole, dominant center, circle, symmetry, text, symbols, people, creatures, isolated props, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/wall-30-cliff-rock-v2.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDenseBarrierMaterial": true,
+            "darkerAndCoarserThanWalkableFloors": true,
+            "noDoorWindowPassagePillarOrActualHole": true
+          }
+        },
+        "notes": "Original and 48px review passed: compact clay strata and shallow embedded fine gravel form a continuous earth-bank barrier without a trench opening, roots, grass top, retaining posts, or collapse hole.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 33,
+      "semanticId": "wall-33-sandstone",
+      "runtimeId": "wall.sandstone",
+      "kind": "wall",
+      "derivations": {
+        "blob47": true
+      },
+      "connectGroup": "wall-33-sandstone",
+      "collision": "blocked",
+      "aliases": [],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/wall-33-sandstone-v4.png",
+        "sha256": "b87b4f8a6cc532a540c502080d932cf3627f56e20b23a0ea1e37d00fd94df219",
+        "version": 4,
+        "generatedAt": "2026-08-22T10:14:10.9579544Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game wall material source for the Standard Tile Atlas. 砂岩壁: dense wind-weathered sandstone barrier with broad compact sediment layers broken before becoming strongly directional; no carved facade, arch, doorway, statue, or dune scene. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. One continuous dense barrier material from which deterministic tools will derive all 47 BLOB masks. Neutral flat-shaded style, uniform scale, restrained local contrast, clearly darker and coarser than walkable floors, suitable for HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, baked wall end, corner, opening, isolated pillar, door, window, passage, hole, dominant center, circle, symmetry, text, symbols, people, creatures, isolated props, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors. Most important correction: make the material unmistakably sandstone at 48px through restrained warm ochre porous grain and short irregular sediment lenses with varied orientation, never long gray shale bands.",
+          "anchorPath": "art/standard-tiles/tiles/sources/wall-30-cliff-rock-v2.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDenseBarrierMaterial": true,
+            "darkerAndCoarserThanWalkableFloors": true,
+            "noDoorWindowPassagePillarOrActualHole": true
+          }
+        },
+        "notes": "Original and 48px review passed: restrained warm porous sandstone with short varied-orientation sediment lenses forms a closed dense barrier without carved facade, arch, doorway, statue, dune scene, or dominant long rows.",
+        "rejectedAttempts": [
+          {
+            "version": 1,
+            "reason": "Gray chunky rock polygons copied the anchor material pattern and did not read as compact stratified sandstone."
+          },
+          {
+            "version": 2,
+            "reason": "Discrete mortar-like blocks formed a constructed masonry wall with dominant horizontal courses instead of a natural sandstone barrier."
+          },
+          {
+            "version": 3,
+            "reason": "Long dark gray layers read as shale and lost sandstone identity at 48px."
+          }
+        ]
+      }
+    },
+    {
+      "slot": 34,
+      "semanticId": "wall-34-root",
+      "runtimeId": "wall.root",
+      "kind": "wall",
+      "derivations": {
+        "blob47": true
+      },
+      "connectGroup": "wall-34-root",
+      "collision": "blocked",
+      "aliases": [],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/wall-34-root-v1.png",
+        "sha256": "679c9b07254efbfdaca934cdf9e6515081a78f9248be5801219a172e7ab00436",
+        "version": 1,
+        "generatedAt": "2026-08-22T10:15:49.7236451Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game wall material source for the Standard Tile Atlas. 根壁: continuous dense interlocked old-root barrier with dark soil packed between roots; no single tree, trunk, doorway, creature, flowers, hanging vines, or open gaps. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. One continuous dense barrier material from which deterministic tools will derive all 47 BLOB masks. Neutral flat-shaded style, uniform scale, restrained local contrast, clearly darker and coarser than walkable floors, suitable for HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, baked wall end, corner, opening, isolated pillar, door, window, passage, hole, dominant center, circle, symmetry, text, symbols, people, creatures, isolated props, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/wall-30-cliff-rock-v2.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDenseBarrierMaterial": true,
+            "darkerAndCoarserThanWalkableFloors": true,
+            "noDoorWindowPassagePillarOrActualHole": true
+          }
+        },
+        "notes": "Original and 48px review passed: old roots interlock densely over soil-packed intervals to form a closed barrier without a single tree, trunk, doorway, creature, flowers, hanging vines, or open gaps.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 35,
+      "semanticId": "wall-35-ice",
+      "runtimeId": "wall.ice",
+      "kind": "wall",
+      "derivations": {
+        "blob47": true
+      },
+      "connectGroup": "wall-35-ice",
+      "collision": "blocked",
+      "aliases": [],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/wall-35-ice-v2.png",
+        "sha256": "b7213598a04e38a09feb4170f9f8f50219b2b70ec8de402e4bd28d2704091cdd",
+        "version": 2,
+        "generatedAt": "2026-08-22T10:18:22.0268670Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game wall material source for the Standard Tile Atlas. 氷壁: dense opaque glacier-ice barrier with cloudy compressed layers and restrained stress texture; no transparent cavern, hole, icicle silhouette, white clipping, or glowing cracks. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. One continuous dense barrier material from which deterministic tools will derive all 47 BLOB masks. Neutral flat-shaded style, uniform scale, restrained local contrast, clearly darker and coarser than walkable floors, suitable for HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, baked wall end, corner, opening, isolated pillar, door, window, passage, hole, dominant center, circle, symmetry, text, symbols, people, creatures, isolated props, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors. Most important correction: eliminate the anchor's separate polygon rock blocks; show one continuous opaque mass of cloudy compressed glacier layers with only short restrained stress marks.",
+          "anchorPath": "art/standard-tiles/tiles/sources/wall-30-cliff-rock-v2.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDenseBarrierMaterial": true,
+            "darkerAndCoarserThanWalkableFloors": true,
+            "noDoorWindowPassagePillarOrActualHole": true
+          }
+        },
+        "notes": "Original and 48px review passed: one opaque cloudy compressed glacier-ice mass with short restrained stress marks forms a closed barrier without transparent cavern, hole, icicle silhouette, white clipping, or glow.",
+        "rejectedAttempts": [
+          {
+            "version": 1,
+            "reason": "The anchor's polygon rock-block pattern was directly recast as blue ice blocks instead of forming distinctive compressed glacier layers."
+          }
+        ]
+      }
+    },
+    {
+      "slot": 36,
+      "semanticId": "wall-36-volcanic",
+      "runtimeId": "wall.volcanic",
+      "kind": "wall",
+      "derivations": {
+        "blob47": true
+      },
+      "connectGroup": "wall-36-volcanic",
+      "collision": "blocked",
+      "aliases": [],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/wall-36-volcanic-v2.png",
+        "sha256": "cc7a638dfb6c80b7cfb1fc826b752d5b0e52ca5bde758b2b2a0d088483403528",
+        "version": 2,
+        "generatedAt": "2026-08-22T10:21:13.2170347Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game wall material source for the Standard Tile Atlas. 火山壁: dense cooled basalt and matte obsidian barrier material; no active lava, flames, smoke, emissive cracks, cave opening, or glossy mirror reflection. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. One continuous dense barrier material from which deterministic tools will derive all 47 BLOB masks. Neutral flat-shaded style, uniform scale, restrained local contrast, clearly darker and coarser than walkable floors, suitable for HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, baked wall end, corner, opening, isolated pillar, door, window, passage, hole, dominant center, circle, symmetry, text, symbols, people, creatures, isolated props, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors. Most important correction: eliminate the anchor's rounded cobble pattern; use a continuous cooled basalt matrix with short nonaligned contraction planes and sparse fused matte obsidian facets that remain nonreflective.",
+          "anchorPath": "art/standard-tiles/tiles/sources/wall-30-cliff-rock-v2.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDenseBarrierMaterial": true,
+            "darkerAndCoarserThanWalkableFloors": true,
+            "noDoorWindowPassagePillarOrActualHole": true
+          }
+        },
+        "notes": "Original and 48px review passed: nonaligned cooled basalt contraction planes with sparse fused matte obsidian facets form a dark closed barrier without active lava, flames, smoke, emissive cracks, opening, or mirror reflection.",
+        "rejectedAttempts": [
+          {
+            "version": 1,
+            "reason": "The anchor's rounded rock-block layout remained dominant, so the 48px material read as generic dark stone rather than cooled basalt and matte obsidian."
+          }
+        ]
+      }
+    },
+    {
+      "slot": 37,
+      "semanticId": "wall-37-mine",
+      "runtimeId": "wall.mine",
+      "kind": "wall",
+      "derivations": {
+        "blob47": true
+      },
+      "connectGroup": "wall-37-mine",
+      "collision": "blocked",
+      "aliases": [],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/wall-37-mine-v1.png",
+        "sha256": "a5a0a23192ca8e739598ff5b0264446e906b05f6391d6e55d8f6f42900b42d9a",
+        "version": 1,
+        "generatedAt": "2026-08-22T10:33:56.8484392Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game wall material source for the Standard Tile Atlas. 坑道壁: dense mine rock with sparse flush timber shoring integrated as repeating material support; no tunnel perspective, rails, minecart, lamp, doorway, open shaft, or loose tools. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. One continuous dense barrier material from which deterministic tools will derive all 47 BLOB masks. Neutral flat-shaded style, uniform scale, restrained local contrast, clearly darker and coarser than walkable floors, suitable for HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, baked wall end, corner, opening, isolated pillar, door, window, passage, hole, dominant center, circle, symmetry, text, symbols, people, creatures, isolated props, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/wall-30-cliff-rock-v2.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDenseBarrierMaterial": true,
+            "darkerAndCoarserThanWalkableFloors": true,
+            "noDoorWindowPassagePillarOrActualHole": true
+          }
+        },
+        "notes": "Original and 48px review passed: dense mine rock and sparse flush timber shoring form a closed repeating barrier material without tunnel perspective, rails, minecart, lamp, doorway, open shaft, or loose tools.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 38,
+      "semanticId": "wall-38-ore",
+      "runtimeId": "wall.ore",
+      "kind": "wall",
+      "derivations": {
+        "blob47": true
+      },
+      "connectGroup": "wall-38-ore",
+      "collision": "blocked",
+      "aliases": [],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/wall-38-ore-v2.png",
+        "sha256": "6f48cef5cf5e19dcd994e478f508095c2a92fccd9b1a5067f35492182d8ae28e",
+        "version": 2,
+        "generatedAt": "2026-08-22T11:12:48.4340345Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game wall material source for the Standard Tile Atlas. 鉱脈壁: dense dark mine rock containing sparse flush non-glowing mineral veins; no crystals projecting outward, gold nuggets, tools, cave opening, or emissive seams. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. One continuous dense barrier material from which deterministic tools will derive all 47 BLOB masks. Neutral flat-shaded style, uniform scale, restrained local contrast, clearly darker and coarser than walkable floors, suitable for HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, baked wall end, corner, opening, isolated pillar, door, window, passage, hole, dominant center, circle, symmetry, text, symbols, people, creatures, isolated props, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors. Most important correction: make the sparse flush mineral veins distinct enough to survive 48px downscaling, using short muted cool-gray seams that remain non-glowing and embedded.",
+          "anchorPath": "art/standard-tiles/tiles/sources/wall-30-cliff-rock-v2.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDenseBarrierMaterial": true,
+            "darkerAndCoarserThanWalkableFloors": true,
+            "noDoorWindowPassagePillarOrActualHole": true
+          }
+        },
+        "notes": "Original and 48px review passed: short muted cool-gray mineral veins remain flush and readable inside dense dark mine rock, forming a closed barrier without projected crystals, gold nuggets, tools, cave opening, or emissive seams.",
+        "rejectedAttempts": [
+          {
+            "version": 1,
+            "reason": "At 48px, the mineral veins disappeared and the material read as generic dark rock."
+          }
+        ]
+      }
+    },
+    {
+      "slot": 39,
+      "semanticId": "wall-39-crystal",
+      "runtimeId": "wall.crystal",
+      "kind": "wall",
+      "derivations": {
+        "blob47": true
+      },
+      "connectGroup": "wall-39-crystal",
+      "collision": "blocked",
+      "aliases": [],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/wall-39-crystal-v2.png",
+        "sha256": "b713eded907ed930921ab6351d7942e5884bd3b2c4088bc217e962977d8e3ac1",
+        "version": 2,
+        "generatedAt": "2026-08-22T11:16:12.1795971Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game wall material source for the Standard Tile Atlas. 水晶壁: dense fused matte crystal-and-rock barrier with short embedded faceted structure; no isolated crystal cluster, transparent hole, rainbow glare, magic symbol, or glow. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. One continuous dense barrier material from which deterministic tools will derive all 47 BLOB masks. Neutral flat-shaded style, uniform scale, restrained local contrast, clearly darker and coarser than walkable floors, suitable for HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, baked wall end, corner, opening, isolated pillar, door, window, passage, hole, dominant center, circle, symmetry, text, symbols, people, creatures, isolated props, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors. Most important correction: replace the anchor's rounded rock blocks with pervasive short embedded matte crystal facets fused through the rock so the material reads unmistakably as crystal at 48px.",
+          "anchorPath": "art/standard-tiles/tiles/sources/wall-30-cliff-rock-v2.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDenseBarrierMaterial": true,
+            "darkerAndCoarserThanWalkableFloors": true,
+            "noDoorWindowPassagePillarOrActualHole": true
+          }
+        },
+        "notes": "Original and 48px review passed: pervasive short matte crystal facets remain embedded and fused through a dense rock matrix, producing a closed crystal barrier without isolated clusters, transparent holes, rainbow glare, symbols, or glow.",
+        "rejectedAttempts": [
+          {
+            "version": 1,
+            "reason": "The crystal structure was nearly absent, so both original and 48px views read as generic rock."
+          }
+        ]
+      }
+    },
+    {
+      "slot": 40,
+      "semanticId": "wall-40-stone",
+      "runtimeId": "wall.stone",
+      "kind": "wall",
+      "derivations": {
+        "blob47": true
+      },
+      "connectGroup": "wall-40-stone",
+      "collision": "blocked",
+      "aliases": [],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/wall-40-stone-v1.png",
+        "sha256": "3dfaaf1b5db6c19284d56e9b19c48d40b9b692f0b9f6f263d19b7fc421424267",
+        "version": 1,
+        "generatedAt": "2026-08-22T11:17:54.9654905Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game wall material source for the Standard Tile Atlas. 石壁: heavy neutral ashlar masonry with compact blocks and restrained mortar joints; no battlement silhouette, gate, window, crest, ivy, missing block, or perspective. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. One continuous dense barrier material from which deterministic tools will derive all 47 BLOB masks. Neutral flat-shaded style, uniform scale, restrained local contrast, clearly darker and coarser than walkable floors, suitable for HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, baked wall end, corner, opening, isolated pillar, door, window, passage, hole, dominant center, circle, symmetry, text, symbols, people, creatures, isolated props, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/wall-30-cliff-rock-v2.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDenseBarrierMaterial": true,
+            "darkerAndCoarserThanWalkableFloors": true,
+            "noDoorWindowPassagePillarOrActualHole": true
+          }
+        },
+        "notes": "Original and 48px review passed: compact heavy neutral ashlar blocks and restrained mortar joints form a continuous closed masonry barrier without battlements, gate, window, crest, ivy, missing blocks, or perspective.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 41,
+      "semanticId": "wall-41-brick",
+      "runtimeId": "wall.brick",
+      "kind": "wall",
+      "derivations": {
+        "blob47": true
+      },
+      "connectGroup": "wall-41-brick",
+      "collision": "blocked",
+      "aliases": [],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/wall-41-brick-v1.png",
+        "sha256": "3caf221edb4f65a7262e4916b43f2193b6908810f7c5c3743f1a4fbb868eab98",
+        "version": 1,
+        "generatedAt": "2026-08-22T11:19:27.4916422Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game wall material source for the Standard Tile Atlas. 煉瓦壁: dense weathered brick masonry with dark restrained mortar; no window, door, graffiti, pipe, missing bricks, exposed interior, or perspective. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. One continuous dense barrier material from which deterministic tools will derive all 47 BLOB masks. Neutral flat-shaded style, uniform scale, restrained local contrast, clearly darker and coarser than walkable floors, suitable for HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, baked wall end, corner, opening, isolated pillar, door, window, passage, hole, dominant center, circle, symmetry, text, symbols, people, creatures, isolated props, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/wall-30-cliff-rock-v2.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDenseBarrierMaterial": true,
+            "darkerAndCoarserThanWalkableFloors": true,
+            "noDoorWindowPassagePillarOrActualHole": true
+          }
+        },
+        "notes": "Original and 48px review passed: dense weathered brick masonry with dark restrained mortar forms a uniform closed barrier distinct from ashlar stone, without window, door, graffiti, pipe, missing bricks, exposed interior, or perspective.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 42,
+      "semanticId": "wall-42-wood",
+      "runtimeId": "wall.wood",
+      "kind": "wall",
+      "derivations": {
+        "blob47": true
+      },
+      "connectGroup": "wall-42-wood",
+      "collision": "blocked",
+      "aliases": [],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/wall-42-wood-v2.png",
+        "sha256": "344137411f0500dac5613486a9d7e0210cf1f05ee5eecba066d50ba397439fb3",
+        "version": 2,
+        "generatedAt": "2026-08-22T11:22:27.9776052Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game wall material source for the Standard Tile Atlas. 木壁: dense fitted timber and plank barrier with restrained braces integrated into the material; no door, window, fence gaps, spikes, sign, handle, or building facade. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. One continuous dense barrier material from which deterministic tools will derive all 47 BLOB masks. Neutral flat-shaded style, uniform scale, restrained local contrast, clearly darker and coarser than walkable floors, suitable for HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, baked wall end, corner, opening, isolated pillar, door, window, passage, hole, dominant center, circle, symmetry, text, symbols, people, creatures, isolated props, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors. Most important correction: eliminate the large framed rectangular panel bays; use tightly packed uninterrupted timber and planks with only sparse short flush brace fragments and no enclosing frames.",
+          "anchorPath": "art/standard-tiles/tiles/sources/wall-30-cliff-rock-v2.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDenseBarrierMaterial": true,
+            "darkerAndCoarserThanWalkableFloors": true,
+            "noDoorWindowPassagePillarOrActualHole": true
+          }
+        },
+        "notes": "Original and 48px review passed: tightly packed uninterrupted dark timber and planks with sparse short flush brace fragments form a closed barrier without framed bays, doors, windows, fence gaps, spikes, signs, handles, or a building facade.",
+        "rejectedAttempts": [
+          {
+            "version": 1,
+            "reason": "Large framed rectangular bays were baked into the image, making it read as a building facade or crate panels instead of a continuous wall material."
+          }
+        ]
+      }
+    },
+    {
+      "slot": 43,
+      "semanticId": "wall-43-concrete",
+      "runtimeId": "wall.concrete",
+      "kind": "wall",
+      "derivations": {
+        "blob47": true
+      },
+      "connectGroup": "wall-43-concrete",
+      "collision": "blocked",
+      "aliases": [],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/wall-43-concrete-v1.png",
+        "sha256": "1a824bee01c4cc05cb2f587ecb86016b1d4c280be4c6ca040853bbb94e91b289",
+        "version": 1,
+        "generatedAt": "2026-08-22T11:24:26.1383384Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game wall material source for the Standard Tile Atlas. コンクリート壁: heavy matte reinforced concrete barrier with subtle aggregate and sparse flush formwork seams; no bunker opening, rebar projection, graffiti, hazard marking, vent, or large damage hole. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. One continuous dense barrier material from which deterministic tools will derive all 47 BLOB masks. Neutral flat-shaded style, uniform scale, restrained local contrast, clearly darker and coarser than walkable floors, suitable for HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, baked wall end, corner, opening, isolated pillar, door, window, passage, hole, dominant center, circle, symmetry, text, symbols, people, creatures, isolated props, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/wall-30-cliff-rock-v2.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDenseBarrierMaterial": true,
+            "darkerAndCoarserThanWalkableFloors": true,
+            "noDoorWindowPassagePillarOrActualHole": true
+          }
+        },
+        "notes": "Original and 48px review passed: heavy matte concrete with subtle coarse aggregate and sparse flush formwork seams reads darker and coarser than the walkable concrete floor, without bunker openings, projected rebar, graffiti, hazard markings, vents, or damage holes.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 44,
+      "semanticId": "wall-44-metal",
+      "runtimeId": "wall.metal",
+      "kind": "wall",
+      "derivations": {
+        "blob47": true
+      },
+      "connectGroup": "wall-44-metal",
+      "collision": "blocked",
+      "aliases": [],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/wall-44-metal-v1.png",
+        "sha256": "d043f2230aaae38b7a4376a11212b4c1b39e0cc8810ce872e6bb046cbeb5b8b8",
+        "version": 1,
+        "generatedAt": "2026-08-22T11:26:08.0557466Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game wall material source for the Standard Tile Atlas. 金属壁: dense matte industrial metal bulkhead material with restrained plate seams and rivets; no door, screen, cable, pipe, vent, hazard stripe, glowing light, or readable label. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. One continuous dense barrier material from which deterministic tools will derive all 47 BLOB masks. Neutral flat-shaded style, uniform scale, restrained local contrast, clearly darker and coarser than walkable floors, suitable for HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, baked wall end, corner, opening, isolated pillar, door, window, passage, hole, dominant center, circle, symmetry, text, symbols, people, creatures, isolated props, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/wall-30-cliff-rock-v2.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDenseBarrierMaterial": true,
+            "darkerAndCoarserThanWalkableFloors": true,
+            "noDoorWindowPassagePillarOrActualHole": true
+          }
+        },
+        "notes": "Original and 48px review passed: dense matte industrial metal plates with restrained seams and rivets form a dark coarse bulkhead barrier distinct from the walkable metal floor, without doors, screens, cables, pipes, vents, hazard stripes, lights, or labels.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 45,
+      "semanticId": "wall-45-canal",
+      "runtimeId": "wall.canal",
+      "kind": "wall",
+      "derivations": {
+        "blob47": true
+      },
+      "connectGroup": "wall-45-canal",
+      "collision": "blocked",
+      "aliases": [],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/wall-45-canal-v2.png",
+        "sha256": "2db7a84bdc7a91e729b00e484ebb47bbdc3ad96a399d0b0c7b3358a4ca30329f",
+        "version": 2,
+        "generatedAt": "2026-08-22T11:29:12.0419841Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game wall material source for the Standard Tile Atlas. 水路護岸: dense waterworn retaining masonry with subtle damp tide marks and compact joints; no water channel, drain opening, grate, ladder, bridge, pipe, moss clump, or shoreline scene. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. One continuous dense barrier material from which deterministic tools will derive all 47 BLOB masks. Neutral flat-shaded style, uniform scale, restrained local contrast, clearly darker and coarser than walkable floors, suitable for HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, baked wall end, corner, opening, isolated pillar, door, window, passage, hole, dominant center, circle, symmetry, text, symbols, people, creatures, isolated props, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors. Most important correction: eliminate the anchor's natural polygon rock pattern; show fitted compact retaining-masonry units with softened waterworn faces and subtle irregular damp discoloration.",
+          "anchorPath": "art/standard-tiles/tiles/sources/wall-30-cliff-rock-v2.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDenseBarrierMaterial": true,
+            "darkerAndCoarserThanWalkableFloors": true,
+            "noDoorWindowPassagePillarOrActualHole": true
+          }
+        },
+        "notes": "Original and 48px review passed: fitted compact retaining-masonry units with softened waterworn faces and subtle irregular damp discoloration form a closed canal-wall material distinct from ashlar stone, without channels, drains, grates, ladders, bridges, pipes, moss clumps, or shoreline scenes.",
+        "rejectedAttempts": [
+          {
+            "version": 1,
+            "reason": "The anchor's natural polygon-rock pattern dominated, so the material did not read as processed waterworn retaining masonry."
+          }
+        ]
+      }
+    },
+    {
+      "slot": 46,
+      "semanticId": "wall-46-coral",
+      "runtimeId": "wall.coral",
+      "kind": "wall",
+      "derivations": {
+        "blob47": true
+      },
+      "connectGroup": "wall-46-coral",
+      "collision": "blocked",
+      "aliases": [],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/wall-46-coral-v1.png",
+        "sha256": "5e829ea6f0c5ff123b0d69f2f5f55615043d16342d18ae8c64f2c06d070916d5",
+        "version": 1,
+        "generatedAt": "2026-08-22T11:31:03.8149053Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game wall material source for the Standard Tile Atlas. 珊瑚壁: dense fused coral-limestone barrier with compact rounded growth texture; no fish, shells as objects, open cavities, branching silhouette, water scene, bright reef rainbow, or glow. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. One continuous dense barrier material from which deterministic tools will derive all 47 BLOB masks. Neutral flat-shaded style, uniform scale, restrained local contrast, clearly darker and coarser than walkable floors, suitable for HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, baked wall end, corner, opening, isolated pillar, door, window, passage, hole, dominant center, circle, symmetry, text, symbols, people, creatures, isolated props, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors.",
+          "anchorPath": "art/standard-tiles/tiles/sources/wall-30-cliff-rock-v2.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDenseBarrierMaterial": true,
+            "darkerAndCoarserThanWalkableFloors": true,
+            "noDoorWindowPassagePillarOrActualHole": true
+          }
+        },
+        "notes": "Original and 48px review passed: compact rounded porous coral-limestone growths fuse into a dense closed barrier distinct from other stone walls, without fish, shell objects, open cavities, branching silhouettes, water scenes, reef-rainbow accents, or glow.",
+        "rejectedAttempts": []
+      }
+    },
+    {
+      "slot": 47,
+      "semanticId": "wall-47-ruin",
+      "runtimeId": "wall.ruin",
+      "kind": "wall",
+      "derivations": {
+        "blob47": true
+      },
+      "connectGroup": "wall-47-ruin",
+      "collision": "blocked",
+      "aliases": [],
+      "source": {
+        "path": "art/standard-tiles/tiles/sources/wall-47-ruin-v2.png",
+        "sha256": "8cb74a883182a8bc373aa798912589d8a139d966d6555b46116c7264e5633200",
+        "version": 2,
+        "generatedAt": "2026-08-22T11:34:22.2789220Z",
+        "crop": {
+          "x": 243,
+          "y": 243,
+          "width": 768,
+          "height": 768
+        },
+        "imageGen": {
+          "tool": "OpenAI ImageGen",
+          "mode": "built-in",
+          "prompt": "Strict orthographic top-down tileable game wall material source for the Standard Tile Atlas. 崩壊遺跡壁: continuous heavy mixed-era stone masonry with chipped faces and compact repaired joints; still structurally closed, with no doorway, window, readable inscription, statue, large missing section, ivy mass, or hole. Palette: canonical natural midtones, restrained chroma, neutral gray shadows, soft off-white highlights, no crushed black or clipped white. One continuous dense barrier material from which deterministic tools will derive all 47 BLOB masks. Neutral flat-shaded style, uniform scale, restrained local contrast, clearly darker and coarser than walkable floors, suitable for HSV recoloring, readable at 48px. No atlas, perspective, scene, horizon, baked wall end, corner, opening, isolated pillar, door, window, passage, hole, dominant center, circle, symmetry, text, symbols, people, creatures, isolated props, dramatic lighting, bloom, glow, watermark, logo, or recognizable IP. Use the supplied anchor only for flatness, material scale, edge softness, and value range. Ignore its material identity, objects, and colors. Most important correction: make compact irregular repair patches from visibly different masonry eras clear across the continuous closed surface so the material remains distinct from ordinary rough stone at 48px.",
+          "anchorPath": "art/standard-tiles/tiles/sources/wall-30-cliff-rock-v2.png"
+        }
+      },
+      "review": {
+        "status": "accepted",
+        "handoff": "art/standard-tiles/tiles/source-reviews/session-02-handoff.json",
+        "checks": {
+          "allAcceptanceChecksPassed": true,
+          "originalSizeReviewed": true,
+          "downscaled48pxReviewed": true,
+          "semanticIdAndMaterialMatch": true,
+          "strictOrthographicTopDownNoSceneOrElevation": true,
+          "neutralFlatStyleWithRestrainedLocalShading": true,
+          "distinctAndReadableAt48px": true,
+          "hsvReadyMidtonesNoCrushedBlackClippedWhiteOrStrongMultiAccent": true,
+          "noDominantCenterCircleSymmetryTextWatermarkPeopleCreaturesOrRecognizableIp": true,
+          "safeContinuousCropAtLeast768x768": true,
+          "kindSpecific": {
+            "continuousDenseBarrierMaterial": true,
+            "darkerAndCoarserThanWalkableFloors": true,
+            "noDoorWindowPassagePillarOrActualHole": true
+          }
+        },
+        "notes": "Original and 48px review passed: chipped large stones and compact small-brick repair patches from visibly different masonry eras remain structurally closed and distinct from ordinary stone, without doors, windows, inscriptions, statues, large missing sections, ivy masses, or holes.",
+        "rejectedAttempts": [
+          {
+            "version": 1,
+            "reason": "Mixed-era repairs were absent, so at 48px the material read almost the same as the ordinary rough stone wall."
+          }
+        ]
+      }
+    }
+  ]
+}

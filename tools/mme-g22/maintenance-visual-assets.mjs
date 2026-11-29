@@ -1,0 +1,11 @@
+import fs from'node:fs/promises';import{createHash}from'node:crypto';
+export const MAINTENANCE_ATLAS_SHA256='137b213e40f0be811330a4a5f3123ce68871bf3476eaea3a7d28c73bb5e1cf62';
+export async function materializeMaintenanceVisualAssets(doc,model,{readFile=fs.readFile}={}){
+ const scene=doc.categoryVisuals?.visualScenes?.find(s=>s.id==='t22-w05-clock-maintenance-v2');if(!scene)return;const fail=m=>{const e=Error('T22 maintenance atlas: '+m);e.code='E_MICROSCOPIC_ASSET';throw e;};
+ if(doc.categoryId!=='T22'||!doc.worlds.some(w=>w.logicalWorldId==='mme-22-05'&&w.microscopicContent?.world==='W05'))fail('actual World05 owner required');
+ const source='authoring/mme/content/assets/t22-world05/maintenance-surfaces-v1.png',packagePath='assets/mme/t22/maintenance-surfaces-v1.png',sets=doc.categoryVisuals.surfaceTreatmentSets.filter(s=>scene.surfaceTreatmentSets.includes(s.id)),sprites=sets.flatMap(s=>s.entries.map(e=>e.sprite)),expected=['core:wall-clockwork-wall','core:wall-utility-pipe-wall','core:floor-hydraulic-plate','core:floor-service-trench','core:floor-clockwork-mosaic'];
+ if(sets.length!==5||sprites.some((s,i)=>s?.asset!==packagePath||s.frameWidth!==64||s.frameHeight!==64||s.frame!==i)||sets.some((s,i)=>JSON.stringify(s.filters)!==JSON.stringify({[i<2?'wallMaterials':'floorMaterials']:[expected[i]]})))fail('exact frames and qualified material filters required');
+ const bytes=await readFile(source),sha=createHash('sha256').update(bytes).digest('hex'),meta=JSON.parse(await readFile('authoring/mme/content/assets/t22-world05/atlas-v1.json','utf8'));
+ if(sha!==MAINTENANCE_ATLAS_SHA256||bytes.length>32768||bytes.subarray(0,8).toString('hex')!=='89504e470d0a1a0a'||bytes.readUInt32BE(16)!==320||bytes.readUInt32BE(20)!==64||meta.sha256!==sha||meta.source!==source||meta.packagePath!==packagePath||meta.frameCount!==5)fail('bounded original SHA/dimensions/provenance differ');
+ if(model.files.some(([p])=>p===packagePath))fail('asset path collision');model.files.push([packagePath,bytes]);model.files.sort((a,b)=>a[0].localeCompare(b[0]));model.manifest.description+=' Original World05 maintenance atlas '+sha+'; '+meta.license+'.';model.files.find(([p])=>p==='manifest.json')[1]=JSON.stringify(model.manifest,null,2)+'\n';model.maintenanceAtlas={source,path:packagePath,sha256:sha,bytes:bytes.length,frameCount:5};
+}

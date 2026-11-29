@@ -1,0 +1,233 @@
+{
+  "api": "3.0",
+  "minimumRuntime": "4.5.0",
+  "kind": "map-visual",
+  "id": "mega-mega-expansion-t14",
+  "name": "Mega Mega Expansion T14",
+  "version": "0.6.1",
+  "author": "Yu Sokai Action",
+  "description": "極端地形 category package of the Mega Mega Expansion (G14A + G14B).",
+  "features": [
+    "algorithm-kernels-v1",
+    "algorithm-pipelines-v1",
+    "macro-landmass-v1",
+    "environmental-fields-v1",
+    "macro-feature-network-v1",
+    "biome-architecture-v1",
+    "ecotone-v1",
+    "world-geography-v1",
+    "fixed-geography-v1",
+    "core-procedural-assets-v1",
+    "visual-recipes-v1",
+    "mme-noise-v2",
+    "pipeline-runtime-envelope-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "mega-mega-expansion-core",
+      "version": "^1.0.0",
+      "required": true,
+      "allow": [
+        "audioScene:as-t14"
+      ]
+    },
+    {
+      "pack": "worldgen-biomes",
+      "version": "^0.3.0",
+      "required": true,
+      "allow": [
+        "generator:chalk-downs",
+        "generator:ice-sheet",
+        "generator:prairie-windbreaks",
+        "generator:scree-passes",
+        "generator:snowfield",
+        "worldArchitecture:continental"
+      ]
+    },
+    {
+      "pack": "worldgen-research-algorithms",
+      "version": "^1.0.0",
+      "required": true,
+      "allow": [
+        "algorithmKernel:cave-cellular-automata-kernel",
+        "algorithmKernel:delaunay-kernel",
+        "algorithmKernel:domain-warp-kernel",
+        "algorithmKernel:fractal-brownian-motion-kernel",
+        "algorithmKernel:morphological-growth-kernel",
+        "algorithmKernel:ridged-multifractal-kernel",
+        "algorithmKernel:worley-noise-kernel"
+      ]
+    },
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    }
+  ],
+  "content": {
+    "biomes": "biomes/biomes.json",
+    "macroLandmasses": "geography/landmasses/worlds.json",
+    "environmentalFields": "geography/fields/worlds.json",
+    "macroFeatureNetworks": "geography/features/worlds.json",
+    "biomeArchitectures": "geography/biomes/worlds.json",
+    "worldGeographies": "worlds/geographies/worlds.json",
+    "algorithmPipelines": "algorithms/pipelines/local-sources.json",
+    "visualScenes": "visuals/scenes.json",
+    "decorationSets": "visuals/decorations.json",
+    "surfaceTreatmentSets": "visuals/treatments.json",
+    "particleEmitters": "visuals/particles.json"
+  },
+  "exports": {
+    "biome": [
+      "t14-broken-ground",
+      "t14-open-bench",
+      "t14-sheltered-floor",
+      "t14-mineral-flat",
+      "t14-isolated-rock",
+      "t14-glacial-foreland",
+      "t14-ice-margin",
+      "t14-wind-snowfield"
+    ],
+    "macroLandmass": [
+      "extreme-w01-landmass",
+      "extreme-w02-landmass",
+      "extreme-w03-landmass",
+      "extreme-w04-landmass",
+      "extreme-w05-landmass",
+      "extreme-w06-landmass"
+    ],
+    "environmentalField": [
+      "extreme-w01-elevation",
+      "extreme-w01-continentality",
+      "extreme-w01-roughness",
+      "extreme-w01-x-drift-n",
+      "extreme-w01-x-driver",
+      "extreme-w01-x-floor-lo",
+      "extreme-w01-x-floor-hr",
+      "extreme-w01-x-floor-hi",
+      "extreme-w01-x-floor",
+      "extreme-w01-x-rim-a-lo",
+      "extreme-w01-x-rim-a-hr",
+      "extreme-w01-x-rim-a-hi",
+      "extreme-w01-x-rim-a",
+      "extreme-w01-x-rim-b-lo",
+      "extreme-w01-x-rim-b-hr",
+      "extreme-w01-x-rim-b-hi",
+      "extreme-w01-x-rim-b",
+      "extreme-w01-x-rims",
+      "extreme-w01-x-notch-n",
+      "extreme-w01-x-notch",
+      "extreme-w01-x-rims-gapped",
+      "extreme-w01-x-plateau",
+      "extreme-w01-x-floor-cut",
+      "extreme-w01-x-cut",
+      "extreme-w01-x-canyon-relief",
+      "extreme-w02-elevation",
+      "extreme-w03-elevation",
+      "extreme-w03-temperature",
+      "extreme-w03-moisture",
+      "extreme-w03-continentality",
+      "extreme-w03-roughness",
+      "extreme-w04-elevation",
+      "extreme-w04-temperature",
+      "extreme-w04-roughness",
+      "extreme-w04-x-cold-n",
+      "extreme-w04-x-crev-n",
+      "extreme-w04-x-crevasse-lo",
+      "extreme-w04-x-crevasse-hr",
+      "extreme-w04-x-crevasse-hi",
+      "extreme-w04-x-crevasse",
+      "extreme-w04-x-bridge-n",
+      "extreme-w04-x-bridge",
+      "extreme-w04-x-crev-gapped",
+      "extreme-w04-x-ice",
+      "extreme-w04-x-ice-crev",
+      "extreme-w05-elevation",
+      "extreme-w05-roughness",
+      "extreme-w06-elevation",
+      "extreme-w06-moisture",
+      "extreme-w06-continentality",
+      "extreme-w06-roughness",
+      "extreme-w06-x-dune-n",
+      "extreme-w06-x-dune",
+      "extreme-w06-x-dry-n"
+    ],
+    "macroFeatureNetwork": [
+      "extreme-w01-k1-valley",
+      "extreme-w01-k1-ridge",
+      "extreme-w03-k1-river",
+      "extreme-w03-k1-watershed",
+      "extreme-w04-k1-ridge",
+      "extreme-w04-k1-coast",
+      "extreme-w06-k1-watershed",
+      "extreme-w06-k1-river"
+    ],
+    "biomeArchitecture": [
+      "extreme-w01-ecology",
+      "extreme-w02-ecology",
+      "extreme-w03-ecology",
+      "extreme-w04-ecology",
+      "extreme-w05-ecology",
+      "extreme-w06-ecology"
+    ],
+    "worldGeography": [
+      "extreme-w01-world",
+      "extreme-w02-world",
+      "extreme-w03-world",
+      "extreme-w04-world",
+      "extreme-w05-world",
+      "extreme-w06-world"
+    ],
+    "algorithmPipeline": [
+      "pl07-doline-breaches",
+      "pl22-canyon-strata",
+      "pl41-salt-island-nuclei"
+    ],
+    "visualScene": [
+      "vs-t14-a",
+      "vs-t14-b",
+      "vs-t14-c",
+      "t14-canyon-strata",
+      "t14-salt-islands",
+      "t14-karst-dolines",
+      "t14-glacier-margin",
+      "t14-obsidian-caldera",
+      "t14-rock-springs"
+    ],
+    "decorationSet": [
+      "ds-t14-desert-hardies",
+      "ds-t14-canyon-grit",
+      "ds-t14-ice-blocks",
+      "ds-t14-moraine",
+      "ds-t14-grike-herbs",
+      "ds-t14-karren-moss"
+    ],
+    "surfaceTreatmentSet": [
+      "st-t14-scour-contours",
+      "st-t14-wash-gravel",
+      "st-t14-canyon-base",
+      "st-t14-strata-red",
+      "st-t14-strata-ochre",
+      "st-t14-talus",
+      "st-t14-sastrugi",
+      "st-t14-crack-shadow",
+      "st-t14-ice-glare",
+      "st-t14-crevasse-blue",
+      "st-t14-ice-fracture",
+      "st-t14-limestone",
+      "st-t14-grikes-x",
+      "st-t14-grikes-y",
+      "st-t14-sink-depth",
+      "st-t14-sink-ferns",
+      "t14-salt-contours",
+      "t14-salt-body"
+    ],
+    "particleEmitter": [
+      "pe-t14-ice-glints"
+    ]
+  }
+}

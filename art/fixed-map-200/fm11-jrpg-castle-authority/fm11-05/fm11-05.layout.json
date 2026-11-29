@@ -1,0 +1,1264 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM11-05",
+  "id": "fm11-05",
+  "name": "王城地下牢",
+  "description": "濡れた暗闇の王城地下牢。螺旋階段から番人の詰め所を抜けた通路が、吊り檻に囲まれた黒い囚獄の穴に至る。西に鉄格子の独房、東に尋問の間と納骨室。",
+  "tags": [
+    "fixed-map-200",
+    "fm-11",
+    "jrpg-castle-authority",
+    "dungeon",
+    "prison",
+    "oubliette",
+    "corridor",
+    "dark",
+    "castle-undercroft"
+  ],
+  "visualScene": "fm11-05-drip-and-torch",
+  "legend": {
+    "floor": {
+      "c": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.3,
+            "value": 0.46
+          }
+        }
+      },
+      "d": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-brick",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.55,
+            "value": 0.52
+          }
+        }
+      },
+      "e": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#6f8c96",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.7,
+            "value": 0.5
+          }
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.55,
+            "value": 0.38
+          }
+        }
+      },
+      "h": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1,
+            "value": 0.55
+          }
+        }
+      },
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.7,
+            "value": 0.66
+          }
+        }
+      },
+      "j": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.6,
+            "value": 0.55
+          }
+        }
+      },
+      "k": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-sand",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.55,
+            "value": 0.7
+          }
+        }
+      },
+      "l": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-moss",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.85,
+            "value": 0.5
+          }
+        }
+      }
+    },
+    "wall": {
+      "a": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-stone",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.7,
+            "value": 0.42
+          }
+        }
+      },
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-stone",
+        "appearance": {
+          "tint": "#9fb58a"
+        }
+      },
+      "f": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-cave-rock",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.4,
+            "value": 0.18
+          }
+        }
+      }
+    },
+    "object": {
+      "a": {
+        "asset": "core:obstacle-iron-cage",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "metal": "#7a6a5a",
+            "body": "#5a4e44",
+            "trim": "#3a3028"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:obstacle-gargoyle-statue",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#7a7c84",
+            "surface": "#9a9ca4",
+            "trim": "#4a4c54"
+          }
+        }
+      },
+      "c": {
+        "asset": "core:obstacle-torture-rack",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "metal": "#6a6a72",
+            "body": "#4a3a30",
+            "trim": "#2a2a30"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:obstacle-knight-statue",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#5a5c64",
+            "surface": "#7a7c84",
+            "trim": "#3a3c44",
+            "metal": "#6a6c74"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:obstacle-coffin",
+        "collision": "blocking",
+        "appearance": {
+          "state": "damaged"
+        }
+      },
+      "f": {
+        "asset": "core:obstacle-barrel-stack",
+        "collision": "blocking",
+        "appearance": {
+          "state": "damaged"
+        }
+      },
+      "g": {
+        "asset": "core:obstacle-crate-stack",
+        "collision": "blocking",
+        "appearance": {
+          "state": "damaged"
+        }
+      },
+      "h": {
+        "asset": "core:obstacle-hearth",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#5d554e",
+            "surface": "#7a6f65",
+            "trim": "#2e2620",
+            "emissive": "#ffb347"
+          }
+        }
+      },
+      "i": {
+        "asset": "core:obstacle-banquet-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-cup"
+          }
+        ]
+      },
+      "j": {
+        "asset": "core:obstacle-banquet-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-bottle"
+          }
+        ]
+      },
+      "k": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable",
+        "orientation": 270
+      },
+      "l": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable",
+        "orientation": 90
+      },
+      "m": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable",
+        "orientation": 180
+      },
+      "n": {
+        "asset": "core:obstacle-cupboard",
+        "collision": "blocking"
+      },
+      "o": {
+        "asset": "core:obstacle-weapon-rack",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "front",
+            "asset": "core:decor-crossed-weapons"
+          }
+        ]
+      },
+      "p": {
+        "asset": "core:obstacle-armor-stand",
+        "collision": "passable",
+        "appearance": {
+          "state": "damaged",
+          "palette": {
+            "metal": "#8a6a4a",
+            "body": "#7a6046"
+          }
+        }
+      },
+      "q": {
+        "asset": "core:obstacle-bench",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-cup"
+          }
+        ]
+      },
+      "r": {
+        "asset": "core:obstacle-barrel-stack",
+        "collision": "blocking"
+      },
+      "s": {
+        "asset": "core:obstacle-crate-stack",
+        "collision": "blocking"
+      },
+      "t": {
+        "asset": "core:obstacle-bed",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "surface": "#c8b078",
+            "fabric": "#8a7a50"
+          }
+        }
+      },
+      "u": {
+        "asset": "core:obstacle-bed",
+        "collision": "blocking",
+        "orientation": 90,
+        "appearance": {
+          "palette": {
+            "surface": "#c8b078",
+            "fabric": "#8a7a50"
+          }
+        }
+      },
+      "v": {
+        "asset": "core:obstacle-torture-rack",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "metal": "#7a6a5a",
+            "body": "#5a4636",
+            "trim": "#3a2a1e"
+          }
+        }
+      },
+      "w": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable",
+        "appearance": {
+          "state": "damaged"
+        }
+      },
+      "x": {
+        "asset": "core:obstacle-iron-cage",
+        "collision": "blocking"
+      },
+      "z": {
+        "asset": "core:obstacle-banquet-table",
+        "collision": "blocking",
+        "appearance": {
+          "state": "damaged"
+        }
+      },
+      "A": {
+        "asset": "core:obstacle-gallows",
+        "collision": "blocking"
+      },
+      "B": {
+        "asset": "core:obstacle-sarcophagus",
+        "collision": "blocking",
+        "appearance": {
+          "state": "overgrown"
+        }
+      },
+      "C": {
+        "asset": "core:obstacle-gravestone",
+        "collision": "blocking",
+        "appearance": {
+          "state": "overgrown"
+        }
+      },
+      "D": {
+        "asset": "core:obstacle-portcullis-section",
+        "collision": "blocking",
+        "appearance": {
+          "state": "damaged",
+          "palette": {
+            "metal": "#7a5a3a",
+            "body": "#5a4636"
+          }
+        }
+      }
+    },
+    "decoration": {
+      "a": {
+        "asset": "core:decor-broken-chains"
+      },
+      "b": {
+        "asset": "core:decor-bone-pile"
+      },
+      "c": {
+        "asset": "core:decor-skull"
+      },
+      "d": {
+        "asset": "core:decor-chain-coil"
+      },
+      "e": {
+        "asset": "core:decor-rope-coil"
+      },
+      "f": {
+        "asset": "core:decor-fluid-stain"
+      },
+      "g": {
+        "asset": "core:decor-scratch-marks"
+      },
+      "h": {
+        "asset": "core:decor-cobweb"
+      },
+      "i": {
+        "asset": "core:decor-eye-symbol"
+      },
+      "k": {
+        "asset": "core:decor-rat-hole"
+      },
+      "l": {
+        "asset": "core:decor-rubble"
+      },
+      "m": {
+        "asset": "core:decor-mud-bubbles"
+      },
+      "n": {
+        "asset": "core:decor-hanging-lantern"
+      },
+      "o": {
+        "asset": "core:decor-signboard"
+      },
+      "p": {
+        "asset": "core:decor-cup"
+      },
+      "q": {
+        "asset": "core:decor-bottle"
+      },
+      "s": {
+        "asset": "core:decor-book"
+      },
+      "u": {
+        "asset": "core:decor-rug"
+      },
+      "w": {
+        "asset": "core:decor-bucket"
+      },
+      "x": {
+        "asset": "core:decor-firewood"
+      },
+      "y": {
+        "asset": "core:decor-ash-pile"
+      },
+      "z": {
+        "asset": "core:decor-blanket"
+      },
+      "A": {
+        "asset": "core:decor-scroll"
+      },
+      "B": {
+        "asset": "core:decor-coin-pile"
+      },
+      "C": {
+        "asset": "core:decor-weighing-scale"
+      },
+      "D": {
+        "asset": "core:decor-smith-tools"
+      },
+      "E": {
+        "asset": "core:decor-tool-set"
+      },
+      "F": {
+        "asset": "core:decor-brazier-flame"
+      },
+      "G": {
+        "asset": "core:decor-grave-candle"
+      },
+      "H": {
+        "asset": "core:decor-ghost-wisp"
+      },
+      "I": {
+        "asset": "core:decor-moss-patch"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm11"
+  },
+  "scene": {
+    "id": "fm11-05-drip-and-torch",
+    "name": "王城地下牢 — 滴る闇と松明",
+    "description": "A teal, wet darkness with small orange pools of torchlight and a cold green glow rising out of the oubliette.",
+    "coreStyle": {
+      "theme": "core:scene-gothic-horror",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#242a30",
+        "secondary": "#38424a",
+        "line": "#9fb0b8",
+        "accent": "#a02a2a",
+        "emissive": "#ff9a3a",
+        "outline": "#0a0e12",
+        "body": "#4a4e52",
+        "surface": "#6a7074",
+        "trim": "#2a2e32",
+        "metal": "#6a6860",
+        "fabric": "#5a3a3a",
+        "detail": "#8a9296",
+        "light": "#c8d8dc",
+        "leaf": "#3a5a3a",
+        "stem": "#3a2e24",
+        "petal": "#7a5a6a"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#1a2a3a",
+      "ambientIntensity": 0.46,
+      "lights": [
+        {
+          "x": 24,
+          "y": 6.5,
+          "radius": 6,
+          "color": "#78d8c0",
+          "intensity": 0.32,
+          "falloff": "smooth"
+        },
+        {
+          "x": 24,
+          "y": 6.5,
+          "radius": 2.6,
+          "color": "#a8f0e0",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 17.5,
+          "y": 3.5,
+          "radius": 3.4,
+          "color": "#ff9a3a",
+          "intensity": 0.46,
+          "falloff": "smooth",
+          "flicker": 0.14
+        },
+        {
+          "x": 30.5,
+          "y": 3.5,
+          "radius": 3.4,
+          "color": "#ff9a3a",
+          "intensity": 0.46,
+          "falloff": "smooth",
+          "flicker": 0.14
+        },
+        {
+          "x": 17.5,
+          "y": 9.5,
+          "radius": 3.4,
+          "color": "#ff9a3a",
+          "intensity": 0.46,
+          "falloff": "smooth",
+          "flicker": 0.14
+        },
+        {
+          "x": 30.5,
+          "y": 9.5,
+          "radius": 3.4,
+          "color": "#ff9a3a",
+          "intensity": 0.46,
+          "falloff": "smooth",
+          "flicker": 0.14
+        },
+        {
+          "x": 24,
+          "y": 12,
+          "radius": 5,
+          "color": "#ff9a3a",
+          "intensity": 0.24,
+          "falloff": "smooth",
+          "flicker": 0.08
+        },
+        {
+          "x": 24,
+          "y": 18,
+          "radius": 5,
+          "color": "#6fb8c0",
+          "intensity": 0.16,
+          "falloff": "smooth"
+        },
+        {
+          "x": 16.5,
+          "y": 24.5,
+          "radius": 5.6,
+          "color": "#ff7a2a",
+          "intensity": 0.78,
+          "falloff": "smooth",
+          "flicker": 0.13
+        },
+        {
+          "x": 31.5,
+          "y": 24.5,
+          "radius": 5.6,
+          "color": "#ff7a2a",
+          "intensity": 0.78,
+          "falloff": "smooth",
+          "flicker": 0.13
+        },
+        {
+          "x": 24,
+          "y": 26,
+          "radius": 8,
+          "color": "#ffb870",
+          "intensity": 0.34,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 24,
+          "y": 29.5,
+          "radius": 4,
+          "color": "#ff9a3a",
+          "intensity": 0.3,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 4.5,
+          "y": 25.5,
+          "radius": 3.4,
+          "color": "#ff9a3a",
+          "intensity": 0.34,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 4.5,
+          "y": 21.5,
+          "radius": 2.8,
+          "color": "#6fb8c0",
+          "intensity": 0.1,
+          "falloff": "smooth"
+        },
+        {
+          "x": 4.5,
+          "y": 30.5,
+          "radius": 2.8,
+          "color": "#6fb8c0",
+          "intensity": 0.1,
+          "falloff": "smooth"
+        },
+        {
+          "x": 8.5,
+          "y": 25.5,
+          "radius": 3.4,
+          "color": "#ff9a3a",
+          "intensity": 0.34,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 8.5,
+          "y": 21.5,
+          "radius": 2.8,
+          "color": "#6fb8c0",
+          "intensity": 0.1,
+          "falloff": "smooth"
+        },
+        {
+          "x": 8.5,
+          "y": 30.5,
+          "radius": 2.8,
+          "color": "#6fb8c0",
+          "intensity": 0.1,
+          "falloff": "smooth"
+        },
+        {
+          "x": 12.5,
+          "y": 25.5,
+          "radius": 3.4,
+          "color": "#ff9a3a",
+          "intensity": 0.34,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 12.5,
+          "y": 21.5,
+          "radius": 2.8,
+          "color": "#6fb8c0",
+          "intensity": 0.1,
+          "falloff": "smooth"
+        },
+        {
+          "x": 12.5,
+          "y": 30.5,
+          "radius": 2.8,
+          "color": "#6fb8c0",
+          "intensity": 0.1,
+          "falloff": "smooth"
+        },
+        {
+          "x": 2.5,
+          "y": 25.5,
+          "radius": 3.2,
+          "color": "#ff9a3a",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 15.5,
+          "y": 25.5,
+          "radius": 3.2,
+          "color": "#ff9a3a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 37.5,
+          "y": 15.5,
+          "radius": 4.4,
+          "color": "#ff7a2a",
+          "intensity": 0.62,
+          "falloff": "smooth",
+          "flicker": 0.15
+        },
+        {
+          "x": 42.5,
+          "y": 15.5,
+          "radius": 4.4,
+          "color": "#ff7a2a",
+          "intensity": 0.62,
+          "falloff": "smooth",
+          "flicker": 0.15
+        },
+        {
+          "x": 41.5,
+          "y": 23.5,
+          "radius": 4.4,
+          "color": "#ff7a2a",
+          "intensity": 0.62,
+          "falloff": "smooth",
+          "flicker": 0.15
+        },
+        {
+          "x": 39.5,
+          "y": 19.5,
+          "radius": 6,
+          "color": "#ff8a50",
+          "intensity": 0.22,
+          "falloff": "smooth"
+        },
+        {
+          "x": 44.5,
+          "y": 22.5,
+          "radius": 3.4,
+          "color": "#ff7a2a",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.12
+        },
+        {
+          "x": 38.5,
+          "y": 30.5,
+          "radius": 5,
+          "color": "#9fe0d8",
+          "intensity": 0.18,
+          "falloff": "smooth"
+        },
+        {
+          "x": 39.5,
+          "y": 30,
+          "radius": 2.4,
+          "color": "#c8f8f0",
+          "intensity": 0.14,
+          "falloff": "smooth"
+        },
+        {
+          "x": 23.5,
+          "y": 36,
+          "radius": 5.6,
+          "color": "#ff9a3a",
+          "intensity": 0.44,
+          "falloff": "smooth",
+          "flicker": 0.09
+        },
+        {
+          "x": 23.5,
+          "y": 38,
+          "radius": 4,
+          "color": "#ffb870",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 8,
+          "y": 25.5,
+          "radius": 9,
+          "color": "#ff9a3a",
+          "intensity": 0.1,
+          "falloff": "smooth"
+        },
+        {
+          "x": 40,
+          "y": 25.5,
+          "radius": 9,
+          "color": "#ff9a3a",
+          "intensity": 0.1,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "fog": {
+      "mode": "low-ground",
+      "color": "#4a6a72",
+      "opacity": 0.12,
+      "speed": 0.025,
+      "scale": 1.2
+    },
+    "colorGrading": [
+      {
+        "type": "color-tint",
+        "color": "#4a8a9a",
+        "strength": 0.12
+      },
+      {
+        "type": "contrast",
+        "strength": 0.2
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.2,
+        "blur": 1.3
+      },
+      {
+        "type": "vignette",
+        "strength": 0.46
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "S",
+    "spatialStructure": [
+      "corridor",
+      "hub",
+      "fragmented"
+    ],
+    "densityClass": "dense",
+    "themeStatement": "濡れた暗闇の王城地下牢。南の螺旋階段から北へ伸びる通路が、番人の詰め所（暖炉と鍵の戸棚のある拠点）を抜けて、黒い穴を吊り檻の輪が囲む円形の囚獄の間へ至る。詰め所から西に鉄格子の独房の列、東に拷問台と炉のある尋問の間と納骨室。松明の小さな橙の光溜まりが、青緑の闇の中に点在する。",
+    "primaryLandmark": {
+      "type": "oubliette-pit",
+      "description": "北の円形の間の中央に口を開ける黒い竪穴（吊り檻の輪と鎖、骨に囲まれ、穴の底から冷たい緑の光が滲む。通路の軸線の突き当たり）",
+      "cells": [
+        [
+          24,
+          6
+        ]
+      ],
+      "viewOnly": false
+    },
+    "anchors": {
+      "entry": {
+        "x": 23,
+        "y": 37,
+        "passableRequired": true,
+        "note": "螺旋階段の降り口の踊り場"
+      },
+      "primaryLandmarkAccess": {
+        "x": 23,
+        "y": 10,
+        "passableRequired": true,
+        "note": "穴の南の縁、吊り檻の輪の切れ目"
+      },
+      "exit": null,
+      "secondaryLandmarks": [
+        {
+          "id": "guardroom",
+          "x": 23,
+          "y": 25,
+          "note": "番人の詰め所の中央、二つの暖炉の間"
+        },
+        {
+          "id": "westCells",
+          "x": 8,
+          "y": 25,
+          "note": "西の独房の列の通路"
+        },
+        {
+          "id": "eastCells",
+          "x": 40,
+          "y": 25,
+          "note": "東の通路、尋問の間と納骨室の分かれ目"
+        },
+        {
+          "id": "interrogation",
+          "x": 39,
+          "y": 18,
+          "note": "尋問の間の中央（拷問台と炉）"
+        },
+        {
+          "id": "ossuary",
+          "x": 38,
+          "y": 31,
+          "note": "納骨室（棺と骨）"
+        },
+        {
+          "id": "cellNorth",
+          "x": 8,
+          "y": 24,
+          "note": "北側の独房の扉口（鉄格子の間）"
+        },
+        {
+          "id": "cellSouth",
+          "x": 8,
+          "y": 27,
+          "note": "南側の独房の扉口"
+        },
+        {
+          "id": "spineMiddle",
+          "x": 23,
+          "y": 16,
+          "note": "囚獄へ続く通路の中ほど"
+        },
+        {
+          "id": "stairs",
+          "x": 23,
+          "y": 34,
+          "note": "階段の上段"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "wardenHub",
+          "x": 23,
+          "y": 26
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "ossuaryNook",
+          "x": 37,
+          "y": 32
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "entry",
+        "guardroom"
+      ],
+      [
+        "entry",
+        "westCells"
+      ],
+      [
+        "entry",
+        "eastCells"
+      ],
+      [
+        "entry",
+        "interrogation"
+      ],
+      [
+        "entry",
+        "ossuary"
+      ],
+      [
+        "entry",
+        "cellNorth"
+      ],
+      [
+        "entry",
+        "cellSouth"
+      ],
+      [
+        "entry",
+        "spineMiddle"
+      ],
+      [
+        "entry",
+        "stairs"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "stair-to-pit",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            23,
+            37
+          ],
+          [
+            23,
+            10
+          ]
+        ],
+        "minWidth": 3,
+        "purpose": "階段の踊り場から通路、番人の詰め所を抜けて囚獄の穴の縁まで"
+      },
+      {
+        "id": "cell-corridor",
+        "from": "westCells",
+        "to": "eastCells",
+        "waypoints": [
+          [
+            8,
+            25
+          ],
+          [
+            40,
+            25
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "西の独房の列の通路から詰め所を抜けて東の尋問の通路まで"
+      }
+    ],
+    "evidenceShots": [
+      {
+        "name": "representative",
+        "x": 24,
+        "y": 8,
+        "zoom": 0.78,
+        "player": {
+          "x": 24.5,
+          "y": 13.5
+        },
+        "note": "Primary Landmark: the oubliette, a black pit ringed by hanging cages and chains at the end of the spine."
+      },
+      {
+        "name": "arrival",
+        "x": 23.5,
+        "y": 33.5,
+        "zoom": 0.9,
+        "player": {
+          "x": 23.5,
+          "y": 37.5
+        },
+        "note": "Entry: the foot of the spiral stair and the gate frames, the dark spine ahead."
+      },
+      {
+        "name": "guardroom",
+        "x": 23.5,
+        "y": 25.5,
+        "zoom": 0.85,
+        "player": {
+          "x": 23.5,
+          "y": 27.5
+        },
+        "note": "The Warden's guardroom: hearths, table, key cupboards."
+      },
+      {
+        "name": "cells",
+        "x": 8,
+        "y": 25.5,
+        "zoom": 0.8,
+        "player": {
+          "x": 8.5,
+          "y": 25.5
+        },
+        "note": "The west cell block: barred cells either side of a damp corridor."
+      },
+      {
+        "name": "interrogation",
+        "x": 39.5,
+        "y": 19.5,
+        "zoom": 0.85,
+        "player": {
+          "x": 39.5,
+          "y": 24.5
+        },
+        "note": "East: the interrogation chamber with racks, braziers and chains."
+      },
+      {
+        "name": "ossuary",
+        "x": 38.5,
+        "y": 30.5,
+        "zoom": 0.9,
+        "player": {
+          "x": 38.5,
+          "y": 26.5
+        },
+        "note": "East: the ossuary with its coffins and bones."
+      },
+      {
+        "name": "overview",
+        "x": 24,
+        "y": 20,
+        "zoom": 0.42,
+        "player": {
+          "x": 23.5,
+          "y": 26.5
+        },
+        "note": "Zoomed-out gameplay overview."
+      }
+    ],
+    "visualSelfQa": {
+      "V01_primaryLandmarkReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "北の円形の間の黒い竪穴を吊り檻の輪と鎖が囲み、穴の底から冷たい緑の光が滲む。通路の突き当たりで、青緑の暗闇の中で最も目立つ光として読める。"
+      },
+      "V02_themeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "鉄格子の独房、番人の詰め所の暖炉と鍵の戸棚、拷問台、納骨室、骨と鎖で、王城の地下牢として読める。"
+      },
+      "V03_routeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "階段の降り口から通路、番人の詰め所、囚獄の穴の縁まで幅3以上の一本。独房の扉口は1マスだがすべて開いている。"
+      },
+      "V04_decorationSemanticCoherence": {
+        "status": "SELF_QA_PASS",
+        "note": "鎖と骨は穴と独房、暖炉と戸棚と杯は詰め所、拷問台と炉は尋問の間、棺は納骨室に限定した。"
+      },
+      "V05_density": {
+        "status": "SELF_QA_PASS",
+        "note": "狭く高密度。ただし通路と詰め所の床は空けて、松明の光溜まりの間を歩ける。"
+      },
+      "V06_collisionReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "壁、鉄格子（檻）、棺、拷問台は blocking、独房の扉口と通路は床。穴は壁。collision overlay と一致する。"
+      },
+      "V07_screenshotDistinctiveness": {
+        "status": "SELF_QA_PASS",
+        "note": "青緑の闇に橙の松明の小さな光溜まり。広間や庭の明るい絵と全く違う、唯一の暗い地下。"
+      },
+      "V08_compositionIntent": {
+        "status": "SELF_QA_PASS",
+        "note": "corridor（通路）+ hub（詰め所）+ fragmented（独房と尋問の間と納骨室）。"
+      }
+    },
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaabbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaabbaaaaaaccccggggggeeddaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaabccdgggffgggeddaaaaaaaaaaaaabbba",
+    "aaaaaaaaaaaaaaabccddggffffggddddaaaaaaaaaaaabbba",
+    "aaaaaaaaaaaaaabbcccggffffffggdddaaaaaaaaaaaaabba",
+    "aaaaaaaaaaaaaabccccggffffffggddccaaaaaaaaaaaaaba",
+    "aaaaaaaaaaaaaaaccccggffffffggccccaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaccccggffffggccccaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaacceegggffgggcdccaabbaaaaaaaaaaaa",
+    "aaaaaaabaaaaaaaacceccggggggcdddcaabbaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaacccccccccddddcaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaadccdaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaadccdaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaadcccaaaabbaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaabaaaaaaaaadcccaaabbbbaajjjjjjjjjjaaa",
+    "aaaaaaaaaaaaaaaaaaaaaadcccaaabbbaaajjjjjjjjjjaaa",
+    "aaaaaaaaaaaaaaaaaaaaaadcccaaaabaaaajjjjjjjjjjaaa",
+    "abaaaaaaaaaaaaaaaaaaabccccaaaaaaaaajeeeeejjjjaaa",
+    "abakllalkkbkkkbbbbbbbbccccaaaaaaaaajjjejjjjjjaaa",
+    "aaalllallkbkkkbbbbbbbbceecaaaaaaaaajjjjjjjeejaaa",
+    "aaakkkallkbkkkbbbbbaaaccecaaaaaaaaajjjjjjjjjjaaa",
+    "aaakkkaklkbkkkbbhiiihiiiiiiiiiiiaaajjjjjejjjjaaa",
+    "aaakkkalllakkkbbhiiihiiiiiiiiiiiaaajjjjjejjjeaaa",
+    "aaadcdadcdadcdabhhhhhiiiiiihhhhhaaadcccddddddaaa",
+    "aacccccccccddcdehhhhjjjjjjjjhhhhcccccccccccddcaa",
+    "aacccccceeecccddhhhhjjjjjjjjhhhhcccccccccccdccaa",
+    "aaadcdadcdadcdbbhhhhhhhhhhhhiiiiaaadccdddddcdaaa",
+    "aaallkaklkakllbbhhhhhhhhhhhhhiiiaaakkkllkkdddaaa",
+    "aaallkallkakllbbhhhhhhiihhhhhiihaaakkllllldddaaa",
+    "aaakkkallkakllbbhhhhhhiihhhhhiihaaaklkkkkkdddbba",
+    "aaakkkaklkakkkaabbaaaacdddaaaaaaaaaklkkkkkdddaba",
+    "aaakkkakkkakkkaaaaaaaaccccaaaaaaaaalllkllldddaba",
+    "aaaaaaaaaaaaaaaaaaaaccccccccaaaaaaalllkllldddaba",
+    "aaaaaaaaaaaaaaaaaaaaggggggggaaaaaaaaaaabbbaabbaa",
+    "aaaaaaaaaaaaaaaaaaaaddjjjjddaaaaaaaaaaabbbabbbaa",
+    "aaaaaaaaaaaaaaaaaaaaggggggggaaaaaaaaaaabbaabbbaa",
+    "aaaaaaaaaaaaaaaaaaaaccccccccaaaaaabbaaaaaaaabbaa",
+    "aaaaaaaaaaaaaaaaaaaaccccccccaaaaabbbbaaaaaaabaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ],
+  "objects": [
+    "................................................",
+    "................................................",
+    "...................d.a....a.d...................",
+    ".................b.a........a.b.................",
+    "................................................",
+    "................................................",
+    "................e..............e................",
+    "................................................",
+    "................................................",
+    ".................c.a........a.c.................",
+    "..................f..a....a..g..................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "....................................v.c..v.a....",
+    "................................................",
+    "....................................r...p..a....",
+    ".............x........................z.........",
+    "...t...t...t.........................w..w..A....",
+    ".....u...u...u..................................",
+    ".....v...w......s...pt....tp...s....o....g..h...",
+    ".................ki.........j.l.................",
+    "...a.a.a.a.a.a..h..m.........m.h................",
+    "................................................",
+    "................................................",
+    "...a.a.a.a.a.a...........................a......",
+    "................r....o....o....r................",
+    "...t...t...t.....nn.q......q.nn.....e.e..C.f....",
+    ".....u...u...u.............................a....",
+    ".....f.....g............................B.......",
+    "....................................C.C....g....",
+    "....................D.....D.....................",
+    "................................................",
+    "................................................",
+    "................................................",
+    "....................p......p....................",
+    ".....................r....s.....................",
+    "................................................"
+  ],
+  "decorations": [
+    "................................................",
+    "................................................",
+    ".................hc.....a....hh.................",
+    "....................a.d..d.a....................",
+    "...................g............................",
+    "..................b..........h..................",
+    "..................ba........a...h...............",
+    "...............b.............c..................",
+    "............................gb..................",
+    "....................a.f..f.a....................",
+    "................b...h..bi..h....................",
+    "......................h..h......................",
+    ".......................l........................",
+    ".......................f........................",
+    "......................g.f.......................",
+    ".....................................F....F.....",
+    "......................hf....................c...",
+    "......................k..............f..f.d.....",
+    ".........................h......................",
+    "...ha...a...a..........f...........g.......a....",
+    "......................f..l..........d.As........",
+    "....e...e...e...........h.......................",
+    "....g...g...gw....p....fA...q........D.E........",
+    "...b...b...b.........z...................F.y....",
+    ".................x..B...m..C..x.....n.n.........",
+    "..kIn.f.n..If..ky..............y..k...h.....l...",
+    "....n..hnf..nI.k................I...l....f......",
+    "................................................",
+    "......................uf.u.........h.G..G.......",
+    "....f...f...f...w....................c..b.......",
+    "....c...c...c..........b...............H........",
+    "...g...g.w...w.........f.e..........b......l....",
+    "...ha...a...ah...........................c......",
+    "....................................f.b..hk.....",
+    "................................................",
+    ".......................f........................",
+    "......................n..n......................",
+    "................................................",
+    ".......................o...k....................",
+    "................................................"
+  ]
+}

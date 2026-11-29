@@ -1,0 +1,2118 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T07",
+  "categoryNameJa": "歴史的景観",
+  "packageId": "mega-mega-expansion-t07",
+  "version": "0.6.0",
+  "activeGates": [
+    "G07A",
+    "G07B"
+  ],
+  "visualBundleCategory": "T07",
+  "audioSceneId": "as-t07",
+  "atmosphereProfileId": "at-t07",
+  "biomes": [
+    {
+      "id": "t07-river-bank",
+      "name": "River Quays",
+      "description": "River Quays historical land use",
+      "tags": [
+        "mme",
+        "t07",
+        "river-bank"
+      ],
+      "generator": "worldgen-biomes:spring-fed-channels",
+      "visualScene": "mega-mega-expansion-t07:t07-river-city"
+    },
+    {
+      "id": "t07-old-street",
+      "name": "Market Streets",
+      "description": "Market Streets historical land use",
+      "tags": [
+        "mme",
+        "t07",
+        "old-street"
+      ],
+      "generator": "worldgen-biomes:forest-hamlet",
+      "visualScene": "mega-mega-expansion-t07:t07-river-city"
+    },
+    {
+      "id": "t07-courtyard",
+      "name": "Walled Courtyards",
+      "description": "Walled Courtyards historical land use",
+      "tags": [
+        "mme",
+        "t07",
+        "courtyard"
+      ],
+      "generator": "worldgen-biomes:forest-hamlet",
+      "visualScene": "mega-mega-expansion-t07:t07-river-city"
+    },
+    {
+      "id": "t07-field-margin",
+      "name": "Outer Fields",
+      "description": "Outer Fields historical land use",
+      "tags": [
+        "mme",
+        "t07",
+        "field-margin"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t07:t07-river-city"
+    },
+    {
+      "id": "t07-abandoned-yard",
+      "name": "Abandoned Yards",
+      "description": "Abandoned Yards historical land use",
+      "tags": [
+        "mme",
+        "t07",
+        "abandoned-yard"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t07:t07-river-city"
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "civic-marker",
+      "class": "primary",
+      "nameJa": "公共の中核",
+      "intent": "A real public precinct with a reachable approach"
+    },
+    {
+      "id": "transport-stop",
+      "class": "secondary",
+      "nameJa": "交通の結節点",
+      "intent": "A physical loading, crossing or resting place"
+    },
+    {
+      "id": "local-court",
+      "class": "minor",
+      "nameJa": "小さな生活の場",
+      "intent": "A spatially distinct courtyard or work place"
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL18",
+      "resourceId": "pl18-old-city",
+      "gate": "G07A",
+      "reason": "Actual BSP partitions, centroid Delaunay and MST path mask are consumed as street hierarchy; no substitute graph.",
+      "budget": {
+        "cells": 32768,
+        "evaluations": 60000,
+        "iterations": 512,
+        "nodes": 6
+      },
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "points": {
+          "node": "centroids",
+          "port": "points",
+          "type": "point-set"
+        },
+        "tree": {
+          "node": "mst",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL11",
+      "resourceId": "pl11-walled-farmland",
+      "gate": "G07A",
+      "reason": "Actual weighted BSP rooms and exact width-2 corridor raster organize working fields and walled precincts.",
+      "budget": {
+        "cells": 65536,
+        "iterations": 128,
+        "steps": 65536,
+        "nodes": 2
+      },
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        }
+      }
+    },
+    {
+      "plId": "PL12",
+      "resourceId": "pl12-pilgrim-road",
+      "gate": "G07A",
+      "reason": "Actual scattered rooms and tunnelling paths remain Raw; a World-owned terrain fit builds separated inns and a local stone drainage crossing.",
+      "outputs": {
+        "rooms": {
+          "node": "scatter",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "paths": {
+          "node": "tunnel",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL19",
+      "resourceId": "pl19-industrial-links",
+      "gate": "G07B",
+      "reason": "Actual weighted BSP and Gabriel graph drive service streets, water-cut orientation and conditional work parcels; Raw remains unmodified.",
+      "budget": {
+        "cells": 32768,
+        "evaluations": 60000,
+        "iterations": 128,
+        "nodes": 5
+      },
+      "outputs": {
+        "rooms": {
+          "node": "wbsp",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "points": {
+          "node": "centroids",
+          "port": "points",
+          "type": "point-set"
+        },
+        "graph": {
+          "node": "gabriel",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL25",
+      "resourceId": "pl25-rail-layout",
+      "gate": "G07B",
+      "reason": "Genuine fixed16 build-time Raw sources are embedded and sealed under W05 source ABI; no Runtime Pipeline binding is fabricated."
+    },
+    {
+      "plId": "PL15",
+      "resourceId": "pl15-abandoned-trade",
+      "gate": "G07B",
+      "reason": "Authentic Poisson/Gabriel loop-capable proximity graph and exact paths-to-mask-v2 remain Raw; actual inland-sea shore fits retired landings and eroded courts.",
+      "outputs": {
+        "points": {
+          "node": "poisson",
+          "port": "points",
+          "type": "point-set"
+        },
+        "graph": {
+          "node": "gabriel",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    }
+  ],
+  "notes": [
+    "W01, W02 and W03 implemented serially for G07A; B Worlds remain unimplemented.",
+    "Optional plots and furnishings have no fixed count. Genuine required civic/quay/market contexts remain mandatory.",
+    "W04 is the first B World; W05/W06 remain unimplemented. A source and actual archive evidence are retained."
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-07-01",
+      "slug": "t07-w01",
+      "gate": "G07A",
+      "name": {
+        "ja": "河川平野の古都",
+        "en": "Old Capital on the River Plain"
+      },
+      "geography": {
+        "preset": "G13",
+        "size": 64,
+        "k1": {
+          "river": {
+            "riverSourceThreshold": 1
+          }
+        }
+      },
+      "pipeline": {
+        "primary": "PL18",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "settlement-gradient",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "river-bank",
+            "biome": "t07-river-bank",
+            "share": 0.33,
+            "weight": 0.33
+          },
+          {
+            "id": "old-street",
+            "biome": "t07-old-street",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "courtyard",
+            "biome": "t07-courtyard",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "civic-heart",
+          "dx": 0,
+          "dy": 0,
+          "role": "civic",
+          "weight": 2
+        },
+        {
+          "id": "river-gate",
+          "dx": -20,
+          "dy": -14,
+          "role": "entrance",
+          "weight": 1
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "river-quay",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "civic-court",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "market-cross",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t07-w01-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t07-w01-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t07-w01-city-layers",
+        "floors": [
+          {
+            "milestone": "river-embankment",
+            "requiredLandmarkIds": [
+              "river-quay",
+              "civic-court",
+              "market-cross"
+            ]
+          },
+          {
+            "milestone": "market-quarter",
+            "requiredLandmarkIds": [
+              "river-quay",
+              "civic-court",
+              "market-cross"
+            ]
+          },
+          {
+            "milestone": "stone-court",
+            "requiredLandmarkIds": [
+              "river-quay",
+              "civic-court",
+              "market-cross"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t07-river-city",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "The river plain remains an actual G13/K1 landscape. Genuine PL18 BSP/MST streets support variable building plots, broad civic streets, narrow service lanes, wet quay gardens and enclosed courts. No castle pilgrimage itinerary.",
+        "nearestExistingMatch": "worldgen-biomes:forest-hamlet"
+      },
+      "card": {
+        "summary": "Read an old capital through its river quay, crooked market streets and small walled courts.",
+        "summaryJa": "河岸の荷揚げ場から路地や中庭へ。川と街路に刻まれた古都の痕跡を歩く。",
+        "hooks": [
+          {
+            "ja": "洪水原の堤道と疎らな家並み",
+            "en": "洪水原の堤道と疎らな家並み"
+          },
+          {
+            "ja": "市場路地と木陰の中庭",
+            "en": "市場路地と木陰の中庭"
+          },
+          {
+            "ja": "古い石造街区と河岸の庭",
+            "en": "古い石造街区と河岸の庭"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "civic-court"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t07-w01-stage-1",
+          "geographyPreset": "G13",
+          "generatorVariant": "t07-w01-physical-1",
+          "physicalPredicate": "T07-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t07:t07-river-city"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t07-w01-stage-2",
+          "geographyPreset": "G13",
+          "generatorVariant": "t07-w01-physical-2",
+          "physicalPredicate": "T07-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t07:t07-river-city"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t07-w01-stage-3",
+          "geographyPreset": "G13",
+          "generatorVariant": "t07-w01-physical-3",
+          "physicalPredicate": "T07-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t07:t07-river-city"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "historyContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "historyContent": {
+        "schemaVersion": "t07-history-content-v1",
+        "world": "W01",
+        "chapters": [
+          "洪水原の堤道と疎らな家並み",
+          "市場路地と木陰の中庭",
+          "古い石造街区と河岸の庭"
+        ],
+        "destinationLandmarkId": "civic-court",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "river-quay",
+            "nameJa": "旧河岸の荷揚げ場",
+            "asset": "core:obstacle-barrel-stack"
+          },
+          {
+            "id": "civic-court",
+            "nameJa": "古都の市会広場",
+            "asset": "core:obstacle-standing-stone"
+          },
+          {
+            "id": "market-cross",
+            "nameJa": "市場と裏路地の辻",
+            "asset": "core:obstacle-low-table"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL18",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w01-city-skeleton",
+          "resourceRef": "mega-mega-expansion-t07:pl18-old-city",
+          "projectionRevision": "pl18-river-city-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w01-city-skeleton",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-07-02",
+      "slug": "t07-w02",
+      "gate": "G07A",
+      "name": {
+        "ja": "城壁と外郭農地",
+        "en": "Walls and Outer Farmland"
+      },
+      "geography": {
+        "preset": "G28",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL11",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "coast-gradient",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "field-margin",
+            "biome": "t07-field-margin",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "courtyard",
+            "biome": "t07-courtyard",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "abandoned-yard",
+            "biome": "t07-abandoned-yard",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "outer-gate",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "inner-court",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "field-yard",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t07-w02-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t07-w02-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t07-w02-agricultural-layers",
+        "floors": [
+          {
+            "milestone": "enclosed-pasture",
+            "requiredLandmarkIds": [
+              "outer-gate",
+              "inner-court",
+              "field-yard"
+            ]
+          },
+          {
+            "milestone": "harvest-workyards",
+            "requiredLandmarkIds": [
+              "outer-gate",
+              "inner-court",
+              "field-yard"
+            ]
+          },
+          {
+            "milestone": "stone-granary",
+            "requiredLandmarkIds": [
+              "outer-gate",
+              "inner-court",
+              "field-yard"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t07-walled-fields",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Genuine G28 annular land, medial ridge and shore route remain. Actual PL11 weighted partitions and exact width-2 service corridors govern an offset agricultural curtilage and nested civic enclosure, crop strips and variable working yards. This is cultivated rural land bounded by gates, not Crown concentric royal rings.",
+        "nearestExistingMatch": "fantasy-crown:ring-fortress"
+      },
+      "card": {
+        "summary": "Follow crop strips, cart gates and working yards around an offset walled granary precinct.",
+        "summaryJa": "外郭の畝と荷車門をたどり、偏った位置にある内郭と穀物作業場を見つける。",
+        "hooks": [
+          {
+            "ja": "耕地を抱える外郭と荷車門",
+            "en": "耕地を抱える外郭と荷車門"
+          },
+          {
+            "ja": "収穫期の畝と穀物作業場",
+            "en": "収穫期の畝と穀物作業場"
+          },
+          {
+            "ja": "石の内郭と休耕地の静けさ",
+            "en": "石の内郭と休耕地の静けさ"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "inner-court"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t07-w02-stage-1",
+          "geographyPreset": "G28",
+          "generatorVariant": "t07-w02-physical-1",
+          "physicalPredicate": "T07-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t07:t07-walled-fields"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t07-w02-stage-2",
+          "geographyPreset": "G28",
+          "generatorVariant": "t07-w02-physical-2",
+          "physicalPredicate": "T07-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t07:t07-walled-fields"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t07-w02-stage-3",
+          "geographyPreset": "G28",
+          "generatorVariant": "t07-w02-physical-3",
+          "physicalPredicate": "T07-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t07:t07-walled-fields"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "historyContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "historyContent": {
+        "schemaVersion": "t07-history-content-v1",
+        "world": "W02",
+        "chapters": [
+          "耕地を抱える外郭と荷車門",
+          "収穫期の畝と穀物作業場",
+          "石の内郭と休耕地の静けさ"
+        ],
+        "destinationLandmarkId": "inner-court",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "outer-gate",
+            "nameJa": "外郭の荷車門",
+            "asset": "core:obstacle-barrel-stack"
+          },
+          {
+            "id": "inner-court",
+            "nameJa": "内郭の穀物市会所",
+            "asset": "core:obstacle-standing-stone"
+          },
+          {
+            "id": "field-yard",
+            "nameJa": "外郭の共同脱穀場",
+            "asset": "core:obstacle-low-table"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL11",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w02-use-partitions",
+          "resourceRef": "mega-mega-expansion-t07:pl11-walled-farmland",
+          "projectionRevision": "pl11-enclosed-farmland-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w02-use-partitions",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-07-03",
+      "slug": "t07-w03",
+      "gate": "G07A",
+      "name": {
+        "ja": "巡礼宿と石橋街道",
+        "en": "Pilgrim Inns and Stone Bridge Road"
+      },
+      "geography": {
+        "preset": "G26",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL12",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "linear-succession",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "old-street",
+            "biome": "t07-old-street",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "courtyard",
+            "biome": "t07-courtyard",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "abandoned-yard",
+            "biome": "t07-abandoned-yard",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "wayside-inn",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "pilgrim-hospice",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "stone-bridge",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t07-w03-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t07-w03-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t07-w03-pilgrimage-layers",
+        "floors": [
+          {
+            "milestone": "roadside-shelter",
+            "requiredLandmarkIds": [
+              "wayside-inn",
+              "pilgrim-hospice",
+              "stone-bridge"
+            ]
+          },
+          {
+            "milestone": "cloister-rests",
+            "requiredLandmarkIds": [
+              "wayside-inn",
+              "pilgrim-hospice",
+              "stone-bridge"
+            ]
+          },
+          {
+            "milestone": "old-hospice",
+            "requiredLandmarkIds": [
+              "wayside-inn",
+              "pilgrim-hospice",
+              "stone-bridge"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t07-pilgrim-road",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "One-bank G26 rift journey, actual PL12 scattered small rooms and thin tunnelling paths. Separated inhabited shelters, rest aprons, optional solitary ruins and a real stone crossing over a local drainage cut create a long quiet pilgrimage rather than city blocks or enclosing farmland.",
+        "nearestExistingMatch": "fantasy-crown:kings-road"
+      },
+      "card": {
+        "summary": "Find separated shelters and a stone crossing along the rift-bank pilgrimage.",
+        "summaryJa": "裂谷の片岸を歩き、離れた巡礼宿と沢をまたぐ石橋を見つける。",
+        "hooks": [
+          {
+            "ja": "旅人の土間と沢の石橋",
+            "en": "旅人の土間と沢の石橋"
+          },
+          {
+            "ja": "回廊宿と枝道の石庭",
+            "en": "回廊宿と枝道の石庭"
+          },
+          {
+            "ja": "静かな施療宿と旧巡礼跡",
+            "en": "静かな施療宿と旧巡礼跡"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "pilgrim-hospice"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t07-w03-stage-1",
+          "geographyPreset": "G26",
+          "generatorVariant": "t07-w03-physical-1",
+          "physicalPredicate": "T07-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t07:t07-pilgrim-road"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t07-w03-stage-2",
+          "geographyPreset": "G26",
+          "generatorVariant": "t07-w03-physical-2",
+          "physicalPredicate": "T07-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t07:t07-pilgrim-road"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t07-w03-stage-3",
+          "geographyPreset": "G26",
+          "generatorVariant": "t07-w03-physical-3",
+          "physicalPredicate": "T07-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t07:t07-pilgrim-road"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "historyContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "historyContent": {
+        "schemaVersion": "t07-history-content-v1",
+        "world": "W03",
+        "chapters": [
+          "旅人の土間と沢の石橋",
+          "回廊宿と枝道の石庭",
+          "静かな施療宿と旧巡礼跡"
+        ],
+        "destinationLandmarkId": "pilgrim-hospice",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "wayside-inn",
+            "nameJa": "谷道の巡礼宿",
+            "asset": "core:obstacle-low-table"
+          },
+          {
+            "id": "pilgrim-hospice",
+            "nameJa": "終の巡礼施療宿",
+            "asset": "core:obstacle-standing-stone"
+          },
+          {
+            "id": "stone-bridge",
+            "nameJa": "沢を渡る石橋",
+            "asset": "core:obstacle-barrel-stack"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL12",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w03-pilgrim-rooms",
+          "resourceRef": "mega-mega-expansion-t07:pl12-pilgrim-road",
+          "projectionRevision": "pl12-pilgrim-road-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w03-pilgrim-rooms",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-07-04",
+      "slug": "t07-w04",
+      "gate": "G07B",
+      "name": {
+        "ja": "運河と初期工業都市",
+        "en": "Canals and the Early Industrial City"
+      },
+      "geography": {
+        "preset": "G14",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL19",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "settlement-gradient",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "river-bank",
+            "biome": "t07-river-bank",
+            "share": 0.33,
+            "weight": 0.33
+          },
+          {
+            "id": "old-street",
+            "biome": "t07-old-street",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "courtyard",
+            "biome": "t07-courtyard",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "civic-heart",
+          "dx": 0,
+          "dy": 0,
+          "role": "civic",
+          "weight": 2
+        },
+        {
+          "id": "river-gate",
+          "dx": -20,
+          "dy": -14,
+          "role": "entrance",
+          "weight": 1
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "cargo-basin",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "engine-court",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "loading-yard",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t07-w04-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t07-w04-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t07-w04-industrial-layers",
+        "floors": [
+          {
+            "milestone": "towpath-quays",
+            "requiredLandmarkIds": [
+              "cargo-basin",
+              "engine-court",
+              "loading-yard"
+            ]
+          },
+          {
+            "milestone": "branch-cut-works",
+            "requiredLandmarkIds": [
+              "cargo-basin",
+              "engine-court",
+              "loading-yard"
+            ]
+          },
+          {
+            "milestone": "brick-waterfront",
+            "requiredLandmarkIds": [
+              "cargo-basin",
+              "engine-court",
+              "loading-yard"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t07-canal-industry",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Actual delta and weighted-BSP/Gabriel service network organize real cargo canals, paired towing banks, working yards and brick engine courts. Water corridors and land delivery links form distinct transport layers; no toy kingdom, city wall or prescribed visit itinerary.",
+        "nearestExistingMatch": "fantasy-crown:castle-waterworks"
+      },
+      "card": {
+        "summary": "Follow the towing banks through delta workshops to a brick engine court.",
+        "summaryJa": "デルタの曳舟路と貨物岸をたどり、煉瓦の工業courtを探す。",
+        "hooks": [
+          {
+            "ja": "曳舟路と小さな工場",
+            "en": "曳舟路と小さな工場"
+          },
+          {
+            "ja": "枝運河の作業街区",
+            "en": "枝運河の作業街区"
+          },
+          {
+            "ja": "煉瓦工業の集積岸",
+            "en": "煉瓦工業の集積岸"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "engine-court"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t07-w04-stage-1",
+          "geographyPreset": "G14",
+          "generatorVariant": "t07-w04-physical-1",
+          "physicalPredicate": "T07-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t07:t07-canal-industry"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t07-w04-stage-2",
+          "geographyPreset": "G14",
+          "generatorVariant": "t07-w04-physical-2",
+          "physicalPredicate": "T07-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t07:t07-canal-industry"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t07-w04-stage-3",
+          "geographyPreset": "G14",
+          "generatorVariant": "t07-w04-physical-3",
+          "physicalPredicate": "T07-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t07:t07-canal-industry"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "historyContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "historyContent": {
+        "schemaVersion": "t07-history-content-v1",
+        "world": "W04",
+        "chapters": [
+          "曳舟路と小さな工場",
+          "枝運河の作業街区",
+          "煉瓦工業の集積岸"
+        ],
+        "destinationLandmarkId": "engine-court",
+        "landmarkAsset": "core:obstacle-clockwork-engine",
+        "places": [
+          {
+            "id": "cargo-basin",
+            "nameJa": "貨物運河と曳舟岸",
+            "asset": "core:obstacle-barrel-stack"
+          },
+          {
+            "id": "engine-court",
+            "nameJa": "煉瓦の機関作業場",
+            "asset": "core:obstacle-clockwork-engine"
+          },
+          {
+            "id": "loading-yard",
+            "nameJa": "積み替え広場",
+            "asset": "core:obstacle-low-table"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL19",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w04-facility-links",
+          "resourceRef": "mega-mega-expansion-t07:pl19-industrial-links",
+          "projectionRevision": "pl19-cargo-canals-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w04-facility-links",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-07-05",
+      "slug": "t07-w05",
+      "gate": "G07B",
+      "name": {
+        "ja": "鉄路と煉瓦工房",
+        "en": "Rail Lines and Brick Workshops"
+      },
+      "geography": {
+        "preset": "G33",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL25",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "old-street",
+            "biome": "t07-old-street",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "courtyard",
+            "biome": "t07-courtyard",
+            "share": 0.33,
+            "weight": 0.33
+          },
+          {
+            "id": "abandoned-yard",
+            "biome": "t07-abandoned-yard",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "rail-transfer",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "brickworks-hall",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t07-w05-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t07-w05-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t07-w05-rail-work-layers",
+        "floors": [
+          {
+            "milestone": "first-rail-deliveries",
+            "requiredLandmarkIds": [
+              "rail-transfer",
+              "brickworks-hall"
+            ]
+          },
+          {
+            "milestone": "branch-works-quarter",
+            "requiredLandmarkIds": [
+              "rail-transfer",
+              "brickworks-hall"
+            ]
+          },
+          {
+            "milestone": "brickworks-expansion",
+            "requiredLandmarkIds": [
+              "rail-transfer",
+              "brickworks-hall"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t07-rail-brickworks",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Formal G33 city blocks and its real K2 arterial remain intact. A genuine sealed build-time PL25 trunk/stub graph supports oriented passable rail, loading platforms, nested expanding brick kiln works and conditionally occupied industrial blocks. Rail-side yard access differs from water-cut tow paths and mechanical woodland barriers.",
+        "nearestExistingMatch": "mme-04-06"
+      },
+      "card": {
+        "summary": "Explore the old city blocks between branching rail lines and working brick courts.",
+        "summaryJa": "枝分かれした鉄路と煉瓦の仕事場の間を、街区や積替え庭から探索する。",
+        "hooks": [
+          {
+            "ja": "鉄路の肩と小さな煉瓦工場",
+            "en": "Rail shoulders and a small brick works"
+          },
+          {
+            "ja": "枝線が寄り添う仕事場",
+            "en": "Branch rails meet working quarters"
+          },
+          {
+            "ja": "広がる焼成場と積替え庭",
+            "en": "Larger kiln hall and transfer yards"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "brickworks-hall"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t07-w05-stage-1",
+          "geographyPreset": "G33",
+          "generatorVariant": "t07-w05-physical-1",
+          "physicalPredicate": "T07-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t07:t07-rail-brickworks"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t07-w05-stage-2",
+          "geographyPreset": "G33",
+          "generatorVariant": "t07-w05-physical-2",
+          "physicalPredicate": "T07-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t07:t07-rail-brickworks"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t07-w05-stage-3",
+          "geographyPreset": "G33",
+          "generatorVariant": "t07-w05-physical-3",
+          "physicalPredicate": "T07-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t07:t07-rail-brickworks"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "historyContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "historyContent": {
+        "schemaVersion": "t07-history-content-v1",
+        "world": "W05",
+        "chapters": [
+          "鉄路の肩と小さな煉瓦工場",
+          "枝線が寄り添う仕事場",
+          "広がる焼成場と積替え庭"
+        ],
+        "destinationLandmarkId": "brickworks-hall",
+        "landmarkAsset": "core:obstacle-low-table",
+        "places": [
+          {
+            "id": "rail-transfer",
+            "nameJa": "鉄路の積替え台",
+            "asset": "core:obstacle-barrel-stack"
+          },
+          {
+            "id": "brickworks-hall",
+            "nameJa": "煉瓦工房の作業卓",
+            "asset": "core:obstacle-low-table"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL25",
+          "file": "authoring/mme/content/sources/t07-rail-pl25.v1.json",
+          "fileSha256": "07306b39a46fd7cac32295fdfead4f68e3846278fe13b6c0f6ac95664ff2f403",
+          "projectionRevision": "pl25-rail-brick-v1",
+          "poolId": "t07-w05-pl25-source-pool-v1",
+          "poolSha256": "d1bb0fc994202f96400418455937f8aed8f9fd3ffe6d271619f110951e36a1dc"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-07-06",
+      "slug": "t07-w06",
+      "gate": "G07B",
+      "name": {
+        "ja": "放棄された交易水路",
+        "en": "Abandoned Trading Waterways"
+      },
+      "geography": {
+        "preset": "G07",
+        "size": 128
+      },
+      "pipeline": {
+        "primary": "PL15",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "river-bank",
+            "biome": "t07-river-bank",
+            "share": 0.33,
+            "weight": 0.33
+          },
+          {
+            "id": "old-street",
+            "biome": "t07-old-street",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "abandoned-yard",
+            "biome": "t07-abandoned-yard",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "former-port",
+          "dx": 26,
+          "dy": -20,
+          "role": "entrance",
+          "weight": 1
+        },
+        {
+          "id": "inland-yard",
+          "dx": -24,
+          "dy": 20,
+          "role": "civic",
+          "weight": 1
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "silent-landing",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "abandoned-customs",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t07-w06-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t07-w06-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t07-w06-retired-trade",
+        "floors": [
+          {
+            "milestone": "retired-landing",
+            "requiredLandmarkIds": [
+              "silent-landing",
+              "abandoned-customs"
+            ]
+          },
+          {
+            "milestone": "eroded-customs",
+            "requiredLandmarkIds": [
+              "silent-landing",
+              "abandoned-customs"
+            ]
+          },
+          {
+            "milestone": "open-ruin-shore",
+            "requiredLandmarkIds": [
+              "silent-landing",
+              "abandoned-customs"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t07-retired-trade",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Actual closed inland sea with land-only loading aprons and source-driven old haulage traces. A two-door customs court loses real perimeter walls over Floors, exposing quiet empty plots rather than active industrial watercuts or rail streets.",
+        "nearestExistingMatch": "worldgen-biomes:canal-city"
+      },
+      "card": {
+        "summary": "Walk the quiet inland sea shore among retired landing aprons and an eroding customs court.",
+        "summaryJa": "内海の静かな岸、退役した荷揚げ場、壁が失われていく税関跡を歩く。",
+        "hooks": [
+          {
+            "ja": "沈黙の荷揚げ岸",
+            "en": "沈黙の荷揚げ岸"
+          },
+          {
+            "ja": "壁の途切れた税関",
+            "en": "壁の途切れた税関"
+          },
+          {
+            "ja": "内海と残存する広場",
+            "en": "内海と残存する広場"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "abandoned-customs"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t07-w06-stage-1",
+          "geographyPreset": "G07",
+          "generatorVariant": "t07-w06-physical-1",
+          "physicalPredicate": "T07-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t07:t07-retired-trade"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t07-w06-stage-2",
+          "geographyPreset": "G07",
+          "generatorVariant": "t07-w06-physical-2",
+          "physicalPredicate": "T07-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t07:t07-retired-trade"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t07-w06-stage-3",
+          "geographyPreset": "G07",
+          "generatorVariant": "t07-w06-physical-3",
+          "physicalPredicate": "T07-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t07:t07-retired-trade"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "historyContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "historyContent": {
+        "schemaVersion": "t07-history-content-v1",
+        "world": "W06",
+        "chapters": [
+          "沈黙の荷揚げ岸",
+          "壁の途切れた税関",
+          "内海と残存する広場"
+        ],
+        "destinationLandmarkId": "abandoned-customs",
+        "landmarkAsset": "core:obstacle-ruined-column",
+        "places": [
+          {
+            "id": "silent-landing",
+            "nameJa": "沈黙の荷揚げ岸",
+            "asset": "core:obstacle-stone-column"
+          },
+          {
+            "id": "abandoned-customs",
+            "nameJa": "壁の失われる税関court",
+            "asset": "core:obstacle-ruined-column"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL15",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w06-shore-links",
+          "resourceRef": "mega-mega-expansion-t07:pl15-abandoned-trade",
+          "projectionRevision": "pl15-abandoned-trade-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w06-shore-links",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    }
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "id": "t07-river-city",
+        "name": "河川平野の古都 / River Plain Capital",
+        "description": "Stone roads, timber house plots, green courts and actual G13 river water remain readable with reduced effects.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "coreStyle": {
+          "theme": "core:scene-medieval-castle",
+          "decorationDensity": 0.3,
+          "palette": {
+            "base": "#91704b",
+            "secondary": "#b6b391",
+            "line": "#3f2d21",
+            "accent": "#edb84c",
+            "emissive": "#f2c96b",
+            "outline": "#241d15",
+            "leaf": "#9ca98a",
+            "stem": "#6e442d"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#fff0d6",
+          "ambientIntensity": 0.88
+        },
+        "fog": {
+          "color": "#483119",
+          "mode": "vignette-fog",
+          "opacity": 0.08
+        },
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#e9c78d",
+            "strength": 0.025
+          },
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t07",
+        "tags": [
+          "mme",
+          "t07",
+          "w01",
+          "river-city"
+        ]
+      },
+      {
+        "id": "t07-walled-fields",
+        "name": "城壁と外郭農地 / Walled Farmland",
+        "description": "Warm cultivated strips, pale work yards and stone/wood curtilage walls on the real G28 annular deck.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "coreStyle": {
+          "theme": "core:scene-medieval-castle",
+          "decorationDensity": 0.45,
+          "palette": {
+            "base": "#91704b",
+            "secondary": "#b6b391",
+            "line": "#3f2d21",
+            "accent": "#edb84c",
+            "emissive": "#f2c96b",
+            "outline": "#241d15",
+            "leaf": "#9ca98a",
+            "stem": "#6e442d"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#fff0d6",
+          "ambientIntensity": 0.92
+        },
+        "fog": {
+          "color": "#483119",
+          "mode": "vignette-fog",
+          "opacity": 0.08
+        },
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#e9c78d",
+            "strength": 0.025
+          },
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t07",
+        "tags": [
+          "mme",
+          "t07",
+          "w02",
+          "walled-farmland"
+        ]
+      },
+      {
+        "id": "t07-pilgrim-road",
+        "name": "巡礼宿と石橋街道 / Pilgrim Road",
+        "description": "Pale stone crossing, warm timber rest interiors and quiet rift-bank trails.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "coreStyle": {
+          "theme": "core:scene-medieval-castle",
+          "decorationDensity": 0.24,
+          "palette": {
+            "base": "#91704b",
+            "secondary": "#b6b391",
+            "line": "#3f2d21",
+            "accent": "#edb84c",
+            "emissive": "#f2c96b",
+            "outline": "#241d15",
+            "leaf": "#9ca98a",
+            "stem": "#6e442d"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#fff0d6",
+          "ambientIntensity": 0.91
+        },
+        "fog": {
+          "color": "#483119",
+          "mode": "vignette-fog",
+          "opacity": 0.08
+        },
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#e9c78d",
+            "strength": 0.025
+          },
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t07",
+        "tags": [
+          "mme",
+          "t07",
+          "w03",
+          "pilgrim-road"
+        ]
+      },
+      {
+        "id": "t07-canal-industry",
+        "name": "運河と初期工業都市 / Canal Industry",
+        "description": "Blocked blue cargo cuts, paired gravel towing banks, brick work courts and delta grass remain readable with reduced effects.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "coreStyle": {
+          "theme": "core:scene-medieval-castle",
+          "decorationDensity": 0.35,
+          "palette": {
+            "base": "#847260",
+            "secondary": "#a88c73",
+            "line": "#3f2d21",
+            "accent": "#cb9c65",
+            "emissive": "#f2c96b",
+            "outline": "#241d15",
+            "leaf": "#7c9068",
+            "stem": "#6e442d"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#fff0d6",
+          "ambientIntensity": 0.88
+        },
+        "fog": {
+          "color": "#483119",
+          "mode": "vignette-fog",
+          "opacity": 0.08
+        },
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#e9c78d",
+            "strength": 0.025
+          },
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t07",
+        "tags": [
+          "mme",
+          "t07",
+          "w04",
+          "canal-industry"
+        ]
+      },
+      {
+        "id": "t07-rail-brickworks",
+        "name": "鉄路と煉瓦工房 / Rail and Brick Works",
+        "description": "Oriented dark rails on timber ballast, complete brick kiln workshops and quiet urban residual yards.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "coreStyle": {
+          "theme": "core:scene-industrial-factory",
+          "decorationDensity": 0.35,
+          "palette": {
+            "base": "#93735a",
+            "secondary": "#b29174",
+            "line": "#4c3930",
+            "accent": "#bf7f48",
+            "emissive": "#dfaa68",
+            "outline": "#28231e",
+            "leaf": "#7b8b61",
+            "stem": "#72513b"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#fff0d6",
+          "ambientIntensity": 0.88
+        },
+        "fog": {
+          "color": "#483119",
+          "mode": "vignette-fog",
+          "opacity": 0.08
+        },
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#e9c78d",
+            "strength": 0.025
+          },
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t07",
+        "tags": [
+          "mme",
+          "t07",
+          "w05",
+          "rail-brickworks"
+        ]
+      },
+      {
+        "id": "t07-retired-trade",
+        "name": "放棄された交易水路 / Retired Trade",
+        "description": "Cold stone loading aprons, green empty shore plots and real wall remnants around an enclosed inland sea.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "coreStyle": {
+          "theme": "core:scene-medieval-castle",
+          "decorationDensity": 0.14,
+          "palette": {
+            "base": "#848e87",
+            "secondary": "#b9bca0",
+            "line": "#394c47",
+            "accent": "#91b9b3",
+            "emissive": "#c1d4bf",
+            "outline": "#263b36",
+            "leaf": "#6e9674",
+            "stem": "#6c6752"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#dce7df",
+          "ambientIntensity": 0.82
+        },
+        "fog": {
+          "color": "#354f4c",
+          "mode": "vignette-fog",
+          "opacity": 0.12
+        },
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#bfd4c8",
+            "strength": 0.025
+          },
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t07",
+        "tags": [
+          "mme",
+          "t07",
+          "w06",
+          "retired-trade"
+        ]
+      }
+    ]
+  }
+}

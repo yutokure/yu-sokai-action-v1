@@ -1,0 +1,434 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM19-07",
+  "id": "fm19-07",
+  "name": "大型ホテルロビー",
+  "description": "赤いランナーが円形ロタンダで二つに分かれる大型ホテル。中央の彫刻を回ると、長い受付カウンターと四つのラウンジが見える。",
+  "tags": [
+    "fixed-map-200",
+    "fm-19",
+    "modern-global-city",
+    "indoor"
+  ],
+  "visualScene": "fm19-07-light",
+  "legend": {
+    "floor": {
+      "s": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#ddd9c6"
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#d6b968"
+        }
+      },
+      "d": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "tint": "#caab7d"
+        }
+      },
+      "c": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#854854"
+        }
+      },
+      "u": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#6a9fa9"
+        }
+      }
+    },
+    "wall": {
+      "#": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-concrete",
+        "appearance": {
+          "tint": "#657285"
+        }
+      }
+    },
+    "object": {
+      "B": {
+        "asset": "core:obstacle-sofa",
+        "collision": "blocking"
+      },
+      "C": {
+        "asset": "core:obstacle-office-desk",
+        "collision": "blocking"
+      },
+      "I": {
+        "asset": "core:obstacle-stone-column",
+        "collision": "blocking"
+      },
+      "J": {
+        "asset": "core:obstacle-polygon-sculpture",
+        "collision": "blocking"
+      },
+      "Q": {
+        "asset": "core:obstacle-round-table",
+        "collision": "blocking"
+      }
+    },
+    "decoration": {
+      "A": {
+        "asset": "core:decor-street-lamp"
+      },
+      "G": {
+        "asset": "core:decor-potted-plant"
+      },
+      "I": {
+        "asset": "core:decor-rug"
+      },
+      "Q": {
+        "asset": "core:decor-floor-guidance"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm19",
+    "name": "Fixed Map 200 — Modern Global City",
+    "version": "0.1.0",
+    "author": "Yu Sokai Action Project",
+    "description": "FM-19 isolated content candidate; ten overseas public spaces. Production certification blocked by FM-07.",
+    "features": [
+      "core-procedural-assets-v1"
+    ],
+    "imports": [
+      {
+        "pack": "yu-standard-tiles",
+        "version": "^1.1.0",
+        "required": true,
+        "allow": [
+          "materialSet:standard-materials"
+        ]
+      }
+    ]
+  },
+  "scene": {
+    "id": "fm19-07-light",
+    "name": "大型ホテルロビー — atmosphere",
+    "coreStyle": {
+      "theme": "core:scene-modern-metropolis",
+      "decorationDensity": 0
+    },
+    "lighting": {
+      "ambientColor": "#e5e6eb",
+      "ambientIntensity": 0.88,
+      "lights": [
+        {
+          "x": 16.5,
+          "y": 9.5,
+          "radius": 5,
+          "color": "#ffe3ad",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 26.5,
+          "y": 9.5,
+          "radius": 5,
+          "color": "#ffe3ad",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 12.5,
+          "y": 26.5,
+          "radius": 5,
+          "color": "#ffe3ad",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 29.5,
+          "y": 26.5,
+          "radius": 5,
+          "color": "#ffe3ad",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "colorGrading": [
+      {
+        "type": "contrast",
+        "strength": 0.1
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.04,
+        "blur": 1
+      },
+      {
+        "type": "vignette",
+        "strength": 0.12
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "M",
+    "spatialStructure": [
+      "Reveal",
+      "Ring"
+    ],
+    "densityClass": "medium",
+    "primaryLandmark": "Gold medallion and polygon sculpture in a split-carpet hotel rotunda",
+    "themeStatement": "赤いランナーが円形ロタンダで二つに分かれる大型ホテル。中央の彫刻を回ると、長い受付カウンターと四つのラウンジが見える。",
+    "firstView": "赤いランナーの奥に金色の円と彫刻、その向こうの受付。",
+    "sightline": "Arrival carpet frames the medallion; paired lounge pockets flank the reception sightline.",
+    "mainRoute": "South vestibule → rotunda → reception side → east lift staging.",
+    "gameplayMovementSpace": "Generous loop around central sculpture and open approaches to both reception desks and lounges.",
+    "decorationPlan": "Plants in lounge pockets, rugs beside seating, guidance at lift staging; reception work surfaces stay clear.",
+    "materialLanguage": "Warm stone, wine carpet, gold medallion and dark timber reception backdrop.",
+    "lightingIntent": "Even public-interior illumination, localized warm service counters.",
+    "distinctiveVisualHook": "Red carpet divides around a gold circle and reunites at reception.",
+    "distinctionFromOtherNine": "Compact hospitality rotunda, warm interior and soft seating rather than traffic hardware.",
+    "primaryLandmarkBounds": [
+      13,
+      11,
+      29,
+      25
+    ],
+    "anchors": {
+      "entry": {
+        "x": 21,
+        "y": 31,
+        "label": "Authored arrival / interior transition staging"
+      },
+      "primaryLandmarkAccess": {
+        "x": 21,
+        "y": 23,
+        "label": "Primary landmark approach"
+      },
+      "exit": {
+        "x": 34,
+        "y": 30,
+        "label": "Return/transition staging (not a new runtime portal)"
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "secondary",
+          "x": 21,
+          "y": 8,
+          "label": "Supporting landmark approach"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "runtime-spawn",
+          "x": 21,
+          "y": 18,
+          "label": "Expected centre-nearest runtime spawn"
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "quiet",
+          "x": 10,
+          "y": 24,
+          "label": "Quiet public-space pocket"
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "exit"
+      ],
+      [
+        "entry",
+        "secondary"
+      ],
+      [
+        "entry",
+        "quiet"
+      ],
+      [
+        "runtime-spawn",
+        "entry"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "entry-to-primaryLandmarkAccess",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            21,
+            31
+          ],
+          [
+            21,
+            23
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "South vestibule → rotunda → reception side → east lift staging."
+      },
+      {
+        "id": "primaryLandmarkAccess-to-exit",
+        "from": "primaryLandmarkAccess",
+        "to": "exit",
+        "waypoints": [
+          [
+            21,
+            23
+          ],
+          [
+            30,
+            23
+          ],
+          [
+            30,
+            24
+          ],
+          [
+            34,
+            24
+          ],
+          [
+            34,
+            30
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "South vestibule → rotunda → reception side → east lift staging."
+      }
+    ],
+    "intendedEnclosures": [],
+    "audioIntent": {
+      "binding": null,
+      "reason": "No modern-city audio export in declared dependency; retain host music policy. No invented audio ID or duplicate media."
+    }
+  },
+  "terrain": [
+    "##########################################",
+    "##########################################",
+    "##########################################",
+    "###ssssssssssssssssssssssssssssssssssss###",
+    "###ssdddddddddddddddddddddddddddddddsss###",
+    "###ssdddddddddddddddddddddddddddddddsss###",
+    "###ssdddddddddddddddddddddddddddddddsss###",
+    "###ssdddddddddddddddddddddddddddddddsss###",
+    "###ssssssssssssssssssssssssssssssssssss###",
+    "###ssssssssssssssssssssssssssssssssssss###",
+    "###ssssssssssscccccccccccccccssssssssss###",
+    "###ssssssssssscccccccccccccccssssssssss###",
+    "###sssssssssssccccggggggcccccssssssssss###",
+    "###sssssssssssccggggggggggcccssssssssss###",
+    "###ssssssssssscggggggggggggccssssssssss###",
+    "###ssssssssssscgggguuuuggggccssssssssss###",
+    "###sssssssssssgggguuuuuuggggcssssssssss###",
+    "###sssssssssssggguuuuuuuugggcssssssssss###",
+    "###sssssssssssggguuuuuuuugggcssssssssss###",
+    "###sssssssssssgggguuuuuuggggcssssssssss###",
+    "###ssssssssssscgggguuuuggggccssssssssss###",
+    "###ssssssssssscggggggggggggccssssssssss###",
+    "###sssssssssssccggggggggggcccssssssssss###",
+    "###sssssssssssccccggggggcccccssssssssss###",
+    "###ssssssssssscccccccccccccccssssssssss###",
+    "###ssssssssssscccccccccccccccssssssssss###",
+    "###ssssssssssscccccccccccccccssssssssss###",
+    "###ssssssssssssssscccccccssssssssssssss###",
+    "###ssssssssssssssscccccccssssssssssssss###",
+    "###sgggggggggssssscccccccsssssggggggggs###",
+    "###sgggggggggssssscccccccsssssggggggggs###",
+    "###sgggggggggssssscccccccsssssggggggggs###",
+    "###ssssssssssssssscccccccssssssssssssss###",
+    "##################ccccccc#################",
+    "##################ccccccc#################",
+    "##########################################"
+  ],
+  "objects": [
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "........C..C..C..........C..C..C..........",
+    "..........................................",
+    "..........................................",
+    ".....I.............................I......",
+    "..........................................",
+    "..........................................",
+    ".......B........................B.........",
+    "..........................................",
+    ".........Q........................Q.......",
+    "..........................................",
+    "..........................................",
+    "....................J.....................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "........B......................B..........",
+    "..........................................",
+    "..........Q......................Q........",
+    "..........................................",
+    "..........................................",
+    ".....I.............................I......",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    ".........................................."
+  ],
+  "decorations": [
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "................A.........A...............",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    ".......G........................G.........",
+    "................I.........................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................I...............",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "........G...A................A.G..........",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "........Q.........................Q.......",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    ".........................................."
+  ]
+}

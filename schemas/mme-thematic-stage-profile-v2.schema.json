@@ -1,0 +1,326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:yu-sokai-action:mme:thematic-stage-profile:v2",
+  "title": "MME Floor Stage profile v2 (MEX-11.8 successor of v1: one Stage per Floor with a typed physical recipe)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "profileId",
+    "budget",
+    "stages",
+    "floors"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "mme-thematic-stage-profile-v2"
+    },
+    "profileId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,63}$"
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxVariants",
+        "maxTableBytes"
+      ],
+      "properties": {
+        "maxVariants": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "maxTableBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 262144
+        }
+      }
+    },
+    "stages": {
+      "type": "array",
+      "maxItems": 16,
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "order",
+          "afterStageId",
+          "variants",
+          "regionStages",
+          "routeStages"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15
+          },
+          "afterStageId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "variants": {
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "worldGeographyRef",
+                "sourceRefs",
+                "visualSceneRef",
+                "atmosphereRef",
+                "audioSceneRef",
+                "landmarkPolicy",
+                "physicalRecipe"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "worldGeographyRef": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9-]*$"
+                },
+                "sourceRefs": {
+                  "type": "array",
+                  "maxItems": 16,
+                  "minItems": 0,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "bindingId",
+                      "sourceRef"
+                    ],
+                    "properties": {
+                      "bindingId": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                      },
+                      "sourceRef": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9-]*$"
+                      }
+                    }
+                  }
+                },
+                "visualSceneRef": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9-]*$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "atmosphereRef": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 160
+                },
+                "audioSceneRef": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9-]*$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "landmarkPolicy": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "physicalRecipe": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "recipeId",
+                    "stageOffsetCells",
+                    "physicalPredicate",
+                    "minimumPhysicalChangeCells"
+                  ],
+                  "properties": {
+                    "recipeId": {
+                      "type": "string",
+                      "pattern": "^w0[1-6]-physical-[1-9]$"
+                    },
+                    "stageOffsetCells": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 8
+                    },
+                    "physicalPredicate": {
+                      "type": "string",
+                      "pattern": "^W0[1-6]-ADJACENT-v1$"
+                    },
+                    "minimumPhysicalChangeCells": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 256
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "regionStages": {
+            "type": "array",
+            "maxItems": 8,
+            "minItems": 0,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "order",
+                "afterStageId",
+                "regionId",
+                "sourceBindingId",
+                "cells",
+                "authorityRef"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "order": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 15
+                },
+                "afterStageId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "regionId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "sourceBindingId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "cells": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 256
+                },
+                "authorityRef": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9-]*$"
+                }
+              }
+            }
+          },
+          "routeStages": {
+            "type": "array",
+            "maxItems": 8,
+            "minItems": 0,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "routeMilestoneId",
+                "regionStageId",
+                "anchorId",
+                "maxDistance"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "routeMilestoneId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "regionStageId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "anchorId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "maxDistance": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "floors": {
+      "type": "array",
+      "maxItems": 16,
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "floorIndex",
+          "routeMilestoneId",
+          "stageId"
+        ],
+        "properties": {
+          "floorIndex": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16
+          },
+          "routeMilestoneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "stageId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          }
+        }
+      }
+    }
+  }
+}

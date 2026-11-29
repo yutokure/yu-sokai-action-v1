@@ -1,0 +1,92 @@
+{
+  "api": "2.1",
+  "id": "yu-sokai-starter",
+  "name": "Yuソーカイ Starter Theme",
+  "version": "2.1.0",
+  "author": "Yuソーカイアクション",
+  "description": "外部URLも任意コードも使わない宣言型MOD 2.1の安全な見本です。",
+  "generators": [
+    {
+      "id": "moon-cave",
+      "name": "蒼月洞窟",
+      "description": "内蔵洞窟方式を多素材テーマと組み合わせます。",
+      "kind": "cave",
+      "visualProfile": "moon-castle",
+      "mixin": {
+        "normalMixed": 0.35,
+        "blockDimMixed": 0.6,
+        "tags": ["cave", "fantasy"]
+      }
+    }
+  ],
+  "visuals": {
+    "themes": [
+      {
+        "id": "moon-castle",
+        "name": "蒼月城",
+        "mode": "new",
+        "enemyFamily": 0,
+        "palette": {
+          "glow": "#9fe5ff",
+          "void": "#040a18"
+        },
+        "floors": [
+          { "name": "青煉瓦", "color": "#294d70", "pattern": "brick", "category": "stone" },
+          { "name": "灰石", "color": "#52667a", "pattern": "stone", "category": "stone" },
+          { "name": "大理石", "color": "#71849a", "pattern": "marble", "category": "stone" },
+          { "name": "王家絨毯", "color": "#712a52", "pattern": "carpet", "category": "carpet" },
+          { "name": "蒼絨毯", "color": "#304b83", "pattern": "carpet", "category": "carpet" },
+          { "name": "磨き石", "color": "#607d93", "pattern": "slab", "category": "stone" },
+          { "name": "楢木床", "color": "#79563c", "pattern": "plank", "category": "wood" },
+          { "name": "古木床", "color": "#5a4436", "pattern": "plank", "category": "wood" },
+          { "name": "中庭土", "color": "#5c5140", "pattern": "earth", "category": "nature" },
+          { "name": "月光庭園", "color": "#3f6c58", "pattern": "grass", "category": "nature" },
+          { "name": "浅い水路", "color": "#266a89", "pattern": "water", "category": "water" },
+          { "name": "水路橋", "color": "#886246", "pattern": "bridge", "category": "wood" }
+        ],
+        "walls": [
+          { "name": "城郭煉瓦", "color": "#172b41", "pattern": "brick" },
+          { "name": "内城石壁", "color": "#293e52", "pattern": "stone" },
+          { "name": "古城壁", "color": "#1c2938", "pattern": "stone" },
+          { "name": "木仕切り", "color": "#684b39", "pattern": "plank" },
+          { "name": "鉄柵", "color": "#45576b", "pattern": "metal" },
+          { "name": "漆喰壁", "color": "#697b87", "pattern": "plaster" },
+          { "name": "庭園生垣", "color": "#2f5943", "pattern": "hedge" },
+          { "name": "魔導壁", "color": "#33416f", "pattern": "tech" }
+        ],
+        "props": [
+          { "name": "蒼月の木箱", "kind": "crate" },
+          { "name": "ワイン樽", "kind": "barrel" },
+          { "name": "王立書架", "kind": "shelf" },
+          { "name": "王家の旗", "kind": "banner" },
+          { "name": "月光花", "kind": "flower" },
+          { "name": "中庭草", "kind": "grass" },
+          { "name": "騎士像", "kind": "statue" },
+          { "name": "魔導灯", "kind": "light" },
+          { "name": "長机", "kind": "table" },
+          { "name": "武器立て", "kind": "weapon" },
+          { "name": "石柱", "kind": "column" },
+          { "name": "月の泉", "kind": "fountain" }
+        ]
+      }
+    ]
+  },
+  "blocks": {
+    "blocks1": [
+      {
+        "key": "moon-cave-theme",
+        "name": "蒼月の",
+        "level": 10,
+        "size": 0,
+        "depth": 2,
+        "chest": "normal",
+        "type": "yu-sokai-starter:moon-cave",
+        "bossFloors": [3]
+      }
+    ]
+  },
+  "assets": {
+    "tiles": "assets/theme.png",
+    "note": "api 2.0ではプレビュー専用、2.1ではvisualsテーマが本編描画を定義します。"
+  }
+}

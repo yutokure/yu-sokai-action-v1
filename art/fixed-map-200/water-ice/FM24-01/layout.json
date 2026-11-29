@@ -1,0 +1,1133 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM24-01",
+  "id": "fm24-01",
+  "name": "氷河",
+  "description": "ベースキャンプから青氷の氷河を登る。クレバスを雪の橋で渡り、旗と石積みを辿ると、氷河の頭の断崖に巨大な氷の門が口を開ける。",
+  "tags": [
+    "fixed-map-200",
+    "fm-24",
+    "water-ice",
+    "glacier",
+    "outdoor",
+    "expedition"
+  ],
+  "visualScene": "fm24-01-glacier-day",
+  "audioScene": "fantasy-frost:audio-glacial-rifts",
+  "spawn": {
+    "x": 14,
+    "y": 58
+  },
+  "legend": {
+    "floor": {
+      "e": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-snow",
+        "appearance": {
+          "tint": "#c4d8f5",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.05,
+            "value": 0.98
+          }
+        }
+      },
+      "f": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-snow",
+        "appearance": {
+          "tint": "#b8cdee",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1,
+            "value": 0.94
+          }
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-rough-rock",
+        "appearance": {
+          "tint": "#b8c8e0",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.92
+          }
+        }
+      },
+      "h": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-gravel",
+        "appearance": {
+          "tint": "#c4d0e0"
+        }
+      },
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-ice",
+        "appearance": {
+          "tint": "#9fd2ff",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.25,
+            "value": 0.98
+          }
+        }
+      },
+      "j": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-ice"
+      },
+      "k": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-ice",
+        "appearance": {
+          "tint": "#eef6ff"
+        }
+      },
+      "l": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-ice",
+        "appearance": {
+          "tint": "#6aa6e6",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.3,
+            "value": 0.92
+          }
+        }
+      },
+      "m": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-shallow-water",
+        "appearance": {
+          "tint": "#d4fff4",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.85,
+            "value": 1.05
+          }
+        }
+      },
+      "n": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-shallow-water"
+      },
+      "s": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-snow",
+        "appearance": {
+          "tint": "#cfd2d6"
+        }
+      }
+    },
+    "wall": {
+      "a": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-ice",
+        "appearance": {
+          "tint": "#7fb6ec",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.3,
+            "value": 0.95
+          }
+        }
+      },
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-ice"
+      },
+      "c": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-snow-as-wall"
+      },
+      "d": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-cliff-rock",
+        "appearance": {
+          "tint": "#b4c4dc",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.95
+          }
+        }
+      },
+      "o": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-deep-water-as-wall",
+        "appearance": {
+          "tint": "#8fe0e0",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1,
+            "value": 1.1
+          }
+        }
+      },
+      "p": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-deep-water-as-wall",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.55
+          }
+        }
+      },
+      "q": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-ice",
+        "appearance": {
+          "tint": "#4f86c4",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.2,
+            "value": 0.8
+          }
+        }
+      },
+      "r": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-crystal",
+        "appearance": {
+          "tint": "#a6d6ff",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.4,
+            "value": 1.5
+          }
+        }
+      }
+    },
+    "object": {
+      "a": {
+        "asset": "core:obstacle-moon-gate",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8ec4f0",
+            "surface": "#bfe2ff",
+            "trim": "#4f88c8",
+            "metal": "#b4d8f0",
+            "emissive": "#e8f8ff"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:obstacle-ice-spire",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8ec4f0",
+            "surface": "#bfe2ff",
+            "trim": "#4f88c8",
+            "metal": "#b4d8f0",
+            "emissive": "#e8f8ff"
+          }
+        }
+      },
+      "c": {
+        "asset": "core:obstacle-ice-spire",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#a8f0f0",
+            "surface": "#dcfffa",
+            "trim": "#5cc8d0",
+            "metal": "#b4d8f0",
+            "emissive": "#e8ffff"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:obstacle-prism-pillar",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#a8f0f0",
+            "surface": "#dcfffa",
+            "trim": "#5cc8d0",
+            "metal": "#b4d8f0",
+            "emissive": "#e8ffff"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:obstacle-crystal-cluster",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#a8f0f0",
+            "surface": "#dcfffa",
+            "trim": "#5cc8d0",
+            "metal": "#b4d8f0",
+            "emissive": "#e8ffff"
+          }
+        }
+      },
+      "f": {
+        "asset": "core:obstacle-crystal-cluster",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#bfe4ff",
+            "surface": "#e4f6ff",
+            "trim": "#6fb2e6",
+            "metal": "#b4d8f0",
+            "emissive": "#e8f8ff"
+          }
+        }
+      },
+      "g": {
+        "asset": "core:obstacle-ice-spire",
+        "collision": "blocking"
+      },
+      "h": {
+        "asset": "core:obstacle-glacier-boulder",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8ec4f0",
+            "surface": "#bfe2ff",
+            "trim": "#4f88c8",
+            "metal": "#b4d8f0",
+            "emissive": "#e8f8ff"
+          }
+        }
+      },
+      "i": {
+        "asset": "core:obstacle-glacier-boulder",
+        "collision": "blocking"
+      },
+      "j": {
+        "asset": "core:obstacle-prism-pillar",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#bfe4ff",
+            "surface": "#e4f6ff",
+            "trim": "#6fb2e6",
+            "metal": "#b4d8f0",
+            "emissive": "#e8f8ff"
+          }
+        }
+      },
+      "k": {
+        "asset": "core:obstacle-conifer-tree",
+        "collision": "blocking",
+        "appearance": {
+          "state": "frozen"
+        }
+      },
+      "l": {
+        "asset": "core:obstacle-conifer-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#3f6f66",
+            "leaf": "#cfe6ea",
+            "stem": "#4a3a30"
+          }
+        }
+      },
+      "m": {
+        "asset": "core:obstacle-root-cluster",
+        "collision": "blocking",
+        "appearance": {
+          "state": "frozen"
+        }
+      },
+      "n": {
+        "asset": "core:obstacle-rune-monolith",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8ec4f0",
+            "surface": "#bfe2ff",
+            "trim": "#4f88c8",
+            "metal": "#b4d8f0",
+            "emissive": "#e8f8ff"
+          }
+        }
+      },
+      "o": {
+        "asset": "core:obstacle-standing-stone",
+        "collision": "passable"
+      },
+      "p": {
+        "asset": "core:obstacle-hearth",
+        "collision": "blocking"
+      },
+      "q": {
+        "asset": "core:obstacle-bed",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#c8d8ec",
+            "surface": "#eef4fc",
+            "trim": "#7890b0",
+            "metal": "#b8c8dc",
+            "emissive": "#e8f4ff"
+          }
+        }
+      },
+      "r": {
+        "asset": "core:obstacle-crate-stack",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#c8d8ec",
+            "surface": "#eef4fc",
+            "trim": "#7890b0",
+            "metal": "#b8c8dc",
+            "emissive": "#e8f4ff"
+          }
+        }
+      },
+      "s": {
+        "asset": "core:obstacle-barrel-stack",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#c8d8ec",
+            "surface": "#eef4fc",
+            "trim": "#7890b0",
+            "metal": "#b8c8dc",
+            "emissive": "#e8f4ff"
+          }
+        }
+      },
+      "t": {
+        "asset": "core:obstacle-handcart",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#c8d8ec",
+            "surface": "#eef4fc",
+            "trim": "#7890b0",
+            "metal": "#b8c8dc",
+            "emissive": "#e8f4ff"
+          }
+        }
+      },
+      "u": {
+        "asset": "core:obstacle-market-stall",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#c8d8ec",
+            "surface": "#eef4fc",
+            "trim": "#7890b0",
+            "metal": "#b8c8dc",
+            "emissive": "#e8f4ff"
+          }
+        }
+      },
+      "v": {
+        "asset": "core:obstacle-stone-lantern",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#a8f0f0",
+            "surface": "#dcfffa",
+            "trim": "#5cc8d0",
+            "metal": "#b4d8f0",
+            "emissive": "#e8ffff"
+          }
+        }
+      }
+    },
+    "decoration": {
+      "a": {
+        "asset": "core:decor-snow-drift"
+      },
+      "b": {
+        "asset": "core:decor-pebble-cluster"
+      },
+      "c": {
+        "asset": "core:decor-frost-rime"
+      },
+      "d": {
+        "asset": "core:decor-ice-crystals"
+      },
+      "e": {
+        "asset": "core:decor-small-crystal"
+      },
+      "f": {
+        "asset": "core:decor-prism-shard"
+      },
+      "g": {
+        "asset": "core:decor-stardust"
+      },
+      "h": {
+        "asset": "core:decor-banner"
+      },
+      "i": {
+        "asset": "core:decor-signboard"
+      },
+      "j": {
+        "asset": "core:decor-brazier-flame"
+      },
+      "k": {
+        "asset": "core:decor-firewood"
+      },
+      "l": {
+        "asset": "core:decor-rope-coil"
+      },
+      "m": {
+        "asset": "core:decor-cup"
+      },
+      "n": {
+        "asset": "core:decor-blanket"
+      },
+      "o": {
+        "asset": "core:decor-tool-set"
+      },
+      "q": {
+        "asset": "core:decor-candle-cluster"
+      },
+      "r": {
+        "asset": "core:decor-bone-fragments"
+      },
+      "s": {
+        "asset": "core:decor-skull"
+      },
+      "t": {
+        "asset": "core:decor-reed-clump"
+      },
+      "u": {
+        "asset": "core:decor-lily-pad"
+      },
+      "v": {
+        "asset": "core:decor-tide-foam"
+      },
+      "w": {
+        "asset": "core:decor-seashell-scatter"
+      }
+    }
+  },
+  "scene": {
+    "id": "fm24-01-glacier-day",
+    "name": "氷河 — 昼",
+    "description": "Hard, bright daylight on blue ice; deep blue shadows in the crevasses; warm fires at three camps; a cyan glow from the gate at the head of the glacier.",
+    "coreStyle": {
+      "theme": "core:scene-ice-snow",
+      "decorationDensity": 0,
+      "palette": {
+        "outline": "#101c2a",
+        "metal": "#a8c4d8",
+        "leaf": "#4f8a7a",
+        "stem": "#3a6a5c",
+        "petal": "#f0a0b8",
+        "light": "#e8f6ff",
+        "base": "#5f86b8",
+        "secondary": "#9fc4e8",
+        "line": "#e8f4ff",
+        "accent": "#5ad0ff",
+        "emissive": "#dffcff",
+        "body": "#9fc8f0",
+        "surface": "#e4f4ff",
+        "trim": "#4f88c8",
+        "fabric": "#c8544a",
+        "detail": "#b8dcf8"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#dcecff",
+      "ambientIntensity": 0.92,
+      "lights": [
+        {
+          "x": 87,
+          "y": 8,
+          "radius": 7.5,
+          "color": "#7fe8ff",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 87,
+          "y": 6.5,
+          "radius": 3.4,
+          "color": "#dffcff",
+          "intensity": 0.7,
+          "falloff": "smooth"
+        },
+        {
+          "x": 82.5,
+          "y": 7.5,
+          "radius": 3.2,
+          "color": "#a8e8ff",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 91.5,
+          "y": 7.5,
+          "radius": 3.2,
+          "color": "#a8e8ff",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 40,
+          "y": 45,
+          "radius": 3.2,
+          "color": "#5ad0ff",
+          "intensity": 0.38,
+          "falloff": "smooth"
+        },
+        {
+          "x": 45,
+          "y": 42,
+          "radius": 3.2,
+          "color": "#5ad0ff",
+          "intensity": 0.38,
+          "falloff": "smooth"
+        },
+        {
+          "x": 57,
+          "y": 36,
+          "radius": 3.2,
+          "color": "#5ad0ff",
+          "intensity": 0.38,
+          "falloff": "smooth"
+        },
+        {
+          "x": 61,
+          "y": 32,
+          "radius": 3.2,
+          "color": "#5ad0ff",
+          "intensity": 0.38,
+          "falloff": "smooth"
+        },
+        {
+          "x": 72,
+          "y": 21,
+          "radius": 3.2,
+          "color": "#5ad0ff",
+          "intensity": 0.38,
+          "falloff": "smooth"
+        },
+        {
+          "x": 36,
+          "y": 47,
+          "radius": 3.2,
+          "color": "#5ad0ff",
+          "intensity": 0.38,
+          "falloff": "smooth"
+        },
+        {
+          "x": 12,
+          "y": 56,
+          "radius": 4.4,
+          "color": "#ffb870",
+          "intensity": 0.7,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 46,
+          "y": 38,
+          "radius": 3.8,
+          "color": "#ffb870",
+          "intensity": 0.7,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 76,
+          "y": 20,
+          "radius": 4.2,
+          "color": "#ffb870",
+          "intensity": 0.7,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 10,
+          "y": 63.5,
+          "radius": 6.5,
+          "color": "#8ff0e8",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 30,
+          "y": 52,
+          "radius": 8,
+          "color": "#cfe8ff",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 60,
+          "y": 30,
+          "radius": 9,
+          "color": "#cfe8ff",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "fog": {
+      "mode": "drifting-bands",
+      "color": "#e8f4ff",
+      "opacity": 0.12,
+      "speed": 0.04,
+      "scale": 2.4
+    },
+    "colorGrading": [
+      {
+        "type": "color-tint",
+        "color": "#aed4ff",
+        "strength": 0.1
+      },
+      {
+        "type": "contrast",
+        "strength": 0.12
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.22,
+        "blur": 1.4
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "XL",
+    "spatialStructure": [
+      "axis",
+      "organic",
+      "landmark-chain"
+    ],
+    "densityClass": "sparse",
+    "themeStatement": "氷河の舌を末端湖のベースキャンプから源頭まで登る。目印の石積みと旗に導かれ、三つのクレバス帯を雪の橋で渡り、二つの中継キャンプを過ぎると、氷河の頭の青氷の断崖に、尖塔に守られた巨大な氷の門が口を開ける。",
+    "primaryLandmark": {
+      "description": "氷河源頭の青氷の断崖に開く巨大な氷の門（3×3）と氷の尖塔・プリズム柱の守り（シアンの光）",
+      "cells": [
+        [
+          86,
+          5
+        ]
+      ],
+      "viewOnly": false
+    },
+    "anchors": {
+      "entry": {
+        "x": 14,
+        "y": 58,
+        "passableRequired": true,
+        "note": "末端湖畔のベースキャンプ"
+      },
+      "primaryLandmarkAccess": {
+        "x": 87,
+        "y": 10,
+        "passableRequired": true,
+        "note": "氷の門の前庭"
+      },
+      "exit": null,
+      "exits": [],
+      "secondaryLandmarks": [
+        {
+          "id": "baseCamp",
+          "x": 14,
+          "y": 56,
+          "note": "ベースキャンプの焚き火"
+        },
+        {
+          "id": "terminalLake",
+          "x": 14,
+          "y": 61,
+          "note": "末端湖の岸（浅い水と氷盤）"
+        },
+        {
+          "id": "crevasseA",
+          "x": 40,
+          "y": 44,
+          "note": "第一クレバス帯の雪の橋"
+        },
+        {
+          "id": "midCamp",
+          "x": 47,
+          "y": 40,
+          "note": "中継キャンプ"
+        },
+        {
+          "id": "crevasseB",
+          "x": 56,
+          "y": 34,
+          "note": "第二クレバス帯の雪の橋"
+        },
+        {
+          "id": "crevasseC",
+          "x": 64,
+          "y": 28,
+          "note": "第三クレバス帯の手前"
+        },
+        {
+          "id": "highCamp",
+          "x": 77,
+          "y": 19,
+          "note": "高所キャンプ"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "gateCourt",
+          "x": 87,
+          "y": 11
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "westSlope",
+          "x": 26,
+          "y": 48
+        },
+        {
+          "id": "eastIceField",
+          "x": 66,
+          "y": 24
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "entry",
+        "baseCamp"
+      ],
+      [
+        "entry",
+        "terminalLake"
+      ],
+      [
+        "entry",
+        "crevasseA"
+      ],
+      [
+        "entry",
+        "midCamp"
+      ],
+      [
+        "entry",
+        "crevasseB"
+      ],
+      [
+        "entry",
+        "crevasseC"
+      ],
+      [
+        "entry",
+        "highCamp"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "expedition-trail",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            14,
+            58
+          ],
+          [
+            14,
+            54
+          ],
+          [
+            32,
+            54
+          ],
+          [
+            32,
+            44
+          ],
+          [
+            48,
+            44
+          ],
+          [
+            48,
+            34
+          ],
+          [
+            64,
+            34
+          ],
+          [
+            64,
+            22
+          ],
+          [
+            80,
+            22
+          ],
+          [
+            80,
+            10
+          ],
+          [
+            87,
+            10
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "ベースキャンプから、石積みと旗の目印を辿り、クレバスの雪の橋を渡って氷の門へ"
+      }
+    ],
+    "visualSelfQa": {
+      "V01_primaryLandmarkReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "源頭の青氷の断崖（暗青と結晶氷）に、唯一の3×3の氷の門を置き、両脇を青い尖塔とプリズム柱で守らせる。シアンの強い光（半径8.5）が白い雪原の中で門を主役にする。"
+      },
+      "V02_themeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "氷河・雪・雪原・氷河湖・クレバス・氷の断崖・尖塔・凍った木だけで構成し、氷河と読める。"
+      },
+      "V03_routeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "踏み固めた雪の道が青氷の上に一本の線を引き、旗と石積みが等間隔で北東へ誘う。クレバスは雪の橋で渡る。"
+      },
+      "V04_decorationSemanticCoherence": {
+        "status": "SELF_QA_PASS",
+        "note": "焚き火・寝台・木箱・荷車はキャンプにだけ、骨は雪原に数個、プリズムの欠片は門の前庭にだけ置く。"
+      },
+      "V05_density": {
+        "status": "SELF_QA_PASS",
+        "note": "路の脇の広い雪と氷は意図的な空白（sparse）。クレバス帯と門の前庭だけ密。"
+      },
+      "V06_collisionReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "遮蔽は山の壁、深いクレバス、尖塔・岩・木・キャンプ用具。浅い水と氷、雪は歩ける。"
+      },
+      "V07_screenshotDistinctiveness": {
+        "status": "SELF_QA_PASS",
+        "note": "明るい昼の白と青、空白の広さが、暗い海中や洞窟の他マップと正反対。"
+      },
+      "V08_compositionIntent": {
+        "status": "SELF_QA_PASS",
+        "note": "axis（氷河の舌を登る一本の軸）+ organic（氷河の縁と山）+ landmark chain（キャンプと石積みの連なり）。"
+      }
+    },
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "daabbbbbbbbbbbbaabbbbbbbbccbbbbabbbbbbbbccccccccccccccccdddddccdddqaaaaaaarrrrrrrrrrrrrrrrrrrrrrrrraaaad",
+    "dbbbbbbbcccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccdccddqqaaaaaaaaarrrrrrrrrrrrrrrrrrrrrqaaaad",
+    "dbbbbcbbccccccbbbcbbbccccbbbbbbbbbbbbbbbbbccccccccccccccccccccddddqaaaaaaaaaaaaarrrrrrrrrrrrrrrqqqqaaaad",
+    "dccccbcccccccccbcccbbcccbbaabbcccccbbbbbbbccccccccccccccccccccdddcaaaaaaaaaaaaaaaaaqqqqqqqqqqqqqqqqqqqqd",
+    "dcccccccccccccccccccccccbbaabbccccccbbbbbbcccccccccccbbbbccccccdddddccddcccffeekkklllllllllllkkkeccccccd",
+    "dccccccccccccccccccccbbbbbbbbcccccccbbbbbbbcccbccccccbbbbbbbcccdddddccdddfeffgekkklliiiiiiillkkkeccccccd",
+    "dccccccccccccccccccccbbbabbbccccccccbbbbbbbbbbbbbccccbaaaaabcccdddddddddfeeehgekkklliilllllllkkkeccccccd",
+    "dcccccddcccccccccccccbaaabbbccccccccbbaaabbbbbbbbccccbaaaaabbccddcccdddffeeehjekkklllllllllllkkiebbbcccd",
+    "ddccccddcccccccccccccbaaabbbccccccccbbbbbbbbbbbbbccccbaaaaabbcccccccddffheeijjessssssssssllllkkiebbbcccd",
+    "ddccccccccccccccccccbbbaabbbbccccccccbbbbbbbbbbcccccbbbbaaabcccccccccfffhjjjjiisssssssssskkkkkkiebcccccd",
+    "ddccccccccccccccccccbbbbbbbbbccccccccccccbbbbbccccccbbbbbbbbccccccceffffijjjjiesssssssssskkkkkkkebcccccd",
+    "dddddccccccccccccccbbbbbbbbbbcccccccccccccccccccccbbbbbbbbbbbcccceeeefiiiiiiijesssikkkeekeeeeeekkccccccd",
+    "dccccccccccccccccccbbbbbbaabbcccccccccccccccccccccbbbbbbbbbbbbcceeegeiiijjiiillsssiiiilljjjjjgeebccccccd",
+    "dcccccccccccccccccccbbbbaaabbbccccccccccccccccccccccbbbbbbbcbbceeeggeiijjjiiiiissslllljjjjjigeebbbbccccd",
+    "dccccccccccccccccccccbbaaaabbcccccccccccdddcccccccccbbbbbbcccbfeeggekiijkkiiiiisssiljjjjjjjeeeebbbbccccd",
+    "dccccccdccccccccbccccbaaabbbbccccccccccccddcccccccccbbaaabcccffehgikkkikppkiiiisssijjjjiieeeeebabbbccccd",
+    "dcccccccccccccccbccccbbaabbbccccccccccccccccccccccccbbaaabccfffhhiikppkkppssssssssssjjjieeeeeebbbbbccccd",
+    "dccccccccccccccbcccbbbbaabbbccccccccccccccccccccccbbbbbaabcfffehjjikpppkkpssssssssssijheeffffbbbbbbccccd",
+    "dccccccccccccccccccbbbbbbbbccccccccccccccccccccccbbbbbbaaeeeeeejjjkkkpppkkssssssssssihheefbbbbbbbbbbcccd",
+    "dcccccccccccccccccbbbbbbbbbccccccccccccccccccccccbbbbbbeeeeeeejjjkppkkpppksssssssssseheeebcccccccbbbbbbd",
+    "ddcccccbccccccccccbbbcbbbbcccccccccccccccccccccccbbbbbeeegeeijjssssssssssssssssssssseeeebbcccccccbbbbbbd",
+    "dccccccccccccccccbbbccbbbbccccccccccccccccccccccbbbbbeeeeeeiiiissssssssssssssssssssseebbbbccccccccbbbbbd",
+    "dccccccccccccccbbbbbccbbbcccccccddccccccccccbbbbbbbbeeeeeiiiiiisssssssssssssssssssssccbbbbccccccccbbbbbd",
+    "dccccccbccccccbbbbbbccbbccccccdddcccccccccccbbbaabbeeheiiiiiiiisssikpppkkppkkiiigeecccbbbbccccccccbbbbbd",
+    "dccccccbccccccbbbbbbcccbccccccdddccccccccccccbbaabeeggiiiiiiiiisssiikpppkkpkiiihgeccccbbbbccccccccbbbbbd",
+    "dcccccccbbcccbbbbbbbccccbbbccccddccccccccccccbbbbeehhiiiijjkiiisssiiikpppkkiihhhecccccbbbbbbccccccbbbbbd",
+    "dcccccccbccccbbbbbbcccccbbbbcccdccccccccccccccceeehhkiiiijkpkiisssiiilkppkjihhheecccccbbbbbcccccccbbbbbd",
+    "dcccccccbcccccbbbbccbbbbbbbbbcccccccccccccccceeehhhkkiikkkpppkisssiliiikppkehheeccccccbbbcccccccccbbbbbd",
+    "dccccccccccccccbccccbbbbbbbbbcccccccccccccccceehhiikkikppkkpppksssiiiiiikhfhhfeeccccccbbbbcccccccccbcccd",
+    "dcccccccccccccccccccbbbbbbbabbbbccbbbccccccceehhjjiikkikppkkppksssiijjiihheffffcccccccbbbbbccccccccccccd",
+    "dccccccccccccccccccccbbbbbbbbbbbbbbbbcccccceehhjjjjkppkikppkkppsssijjjihhfffffccccccccccbbcccccccccccccd",
+    "dcccccccccccccccccccccbbbbbbbbbbbbbccccccbeehhijjjjkpppkkpppkkpsssijjjhhffbbcccccccccccccccccccccdcccccd",
+    "dcccccccccccccccccccccbbbbbbbbbbbbbcccfeeffghiisssssssssssssssssssiijhhefbbbcccccccccccccccccccccccccccd",
+    "dcccccccccccccccccccccbbbbbbbbbbbbbcffffffggiiisssssssssssssssssssigheeebbbccccccccccccccbcccccdcccccccd",
+    "dcccccccccccccccccccccbbbbcbbbbbbbcfffffffiiiiissssssssssssssssssshheecbbccccccccccccccccccccccdcccccccd",
+    "dccccccccccccccccccccccbccccccbbbfffffhkkkkisssssssspkkpppkppppkkheeecccccccccccccccccccccccccddcccccccd",
+    "dcccccccccccccccccccccccccccccbbeeehhhkiikkissssssssppppppkpppkieeeeccccccccccccccccccccccccccdddccccccd",
+    "dcccccddccccccccccccccccccccccceeeggkkkikppksssssssspppppppcpppffffcccccccccccccddcccccccccccccccccccccd",
+    "dccccccdccccccccccccccdddddcceeeegggkkikjkppsssssssskpppppppkppeeecccccccccccddddddcccccccccccccccccccbd",
+    "dcccccccccccccccccccdddddeeeeeepggkkkkkpkkppssssssssikppppppeffebccccccccccccddddddddcccccccccccccccccbd",
+    "dccccccccccccccccccccdddffeeeeeppkkppkkppkkpssssssssiikppppeeefbbccccccccccccdddddddccccccccccccccdcccbd",
+    "dcccccccccccccccccccccceffgeeeeeppkpppkkppkkppksssiiiiikkkppeeccccccccccccccccdddddccccccccccccccdddccbd",
+    "dcccccccccccccbbccccceeehhhggeesssssssssssssssssssiiiiiiieeeeccccccccccccccccccdcccccccccccccccccdddccbd",
+    "dcccccccccccccbbbceeeeehhjjiiiisssssssssssssssssssiiiiieeeeecccccccccccccccccccccccccccccccccccccdddcccd",
+    "dcccccccccccccbbeeeeeehhjjjiiiisssssssssssssssssssiiiieeeecccccccccccccccccccccccccccccccccccccccdddcccd",
+    "dccccccccccccceeehheehiiiiiijjissspppkpppkkppkpppkiiihheeccccccccccccccccccccccccccccccccccccccdddddcccd",
+    "dccccccccccffeeehhhiikiiiiiiiilssskpppkpppkkpkkpphhhheeecccbccccccccccccccccccccccccccccccccccddddddcccd",
+    "dcccccbbbeeffeehhjiikkiiiiiiiilssslkppkkpppkkihhppheeeeccbbbcccccccccccccccddccccccccccccccccddddcccccdd",
+    "dccccceeeefggghhjiiiiiiiiiiilllsssllkppkkppkiiheeeeeeccccbbbccccccccccccccccccccccccccccccccdddddcccccdd",
+    "dcccffeeegggiijiiiiiiiiiiiiilllssslllkppkkkjggeeeeeccccccccbccccccccccccccccccccccccccccccccddddddcccccd",
+    "dcceffeeejjjjjjiiiiiijiiiilllllsssljjjkkiiiggeeeeccccccccccccccccccccccccccccccccccccccccccccdddcccccccd",
+    "dceefheejjjjjjjiijjjlllliilllllsssjjjjiikifeeeeecccccccccccccbbbbbccccccccbbcccccccccccccccccccccccccbcd",
+    "dceeehejssssssssssssssssssssssssssjjjjiifffffecccccccccccccccbbbbbcccccccbbbbccccccccccccccccccccccccbbd",
+    "dceeehiissssssssssssssssssssssssssiiiiiffffeeccccccccccccccccbbbbbbbbbccbbbbbbccccccccccddddccccccccccbd",
+    "deeehhiissssssssssssssssssssssssssiiieeffffedccccccccccccccccbbbbbbbbbbcbbbbbbbbcccccccdddddddcccccccbbd",
+    "deehhiiisssssssssssssssiiliiiiikkiijeeeffeeddccccccccccccccccbbbbbaabbccbbbbbbbbbccccdddddddddddcccccbbd",
+    "deehhiiisssssssssssssssiiiiiiiikkieeeeeeeeddcccccccccccccccccbbbbbaabbbbbbbbbbbbbccccdcddddddddddccccbbd",
+    "deehhiiisssssssssssssssiiiikiiiigeeeeedddddccccccccccccccccccbbbbbbbbbbbbbbbbcccccccccccddddddddddcccbbd",
+    "deehmmmmmmmmmssslliiikkikkkkkiiggeeecccddccccccccccccccccccccccccbbbbbbbbcbbcccccccccccccddddcccddcccbbd",
+    "demmmmmmmmmmmmmmmkkiikkkkkiiihhggebbbccccccccccccccccccccccccccccccbbbbbbbcccccccbbbccccccccccccdddcccbd",
+    "dmmmmnnnnnnnnmmmmkkkikkkkeffhhheeebbbcccccbbbccccccccccccccccccdccccbbbbbbccccccccbbccccccccccccdddccccd",
+    "dmmnnnnnnnnnnnnmkkkkkkfeeefeeeeecbbbbbccbbbbbbccccccccccccccccdddcccccbbbbcccccccccbcccbccccccccdddccccd",
+    "dmnnoooooooonnnnkkkkkeeeeeeeeeeccbbbbbbbbaabbbcccccccccccccccddddcccccccbbbcccccccccccbbbcccccccddddcccd",
+    "dmnnoooooooonnnnmkkkkeeeeeeebbcccbbbbabbbbbbbbbbccccccccccccccdddcccccccccbbccccccccccccccccccccdddddccd",
+    "dmmnnoooooonnnnmmmmeeeeebbbbbbcccbbbbbbbbbbbbbbbccccccccccccccdddccccccccbbbccccccccccbbccccccccdddddccd",
+    "dbmmmnnnnnnnnmmmmmeeeebbbbbbbccccbbbbbbbbbbbbbbbccccccccccccccddcccccccbbbbbbbccccccccbbccccccccddcccccd",
+    "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  ],
+  "objects": [
+    "........................................................................................................",
+    "........................................................................................................",
+    "........................................................................................................",
+    "........................................................................................................",
+    "........................................................................................................",
+    "..............................................................................i.....b.a...b.............",
+    ".........................................................................b.......eb.........be..........",
+    "........................................................................................................",
+    "................................................................................c..dj......d..c.........",
+    ".........................................................................i................b.............",
+    "......................................................................g....b......o............f........",
+    "..............................................................................f.........................",
+    "...................................................................g..........................g.........",
+    ".......................................................................g.............bf.......h.........",
+    "......................................................................g...h..jb...n......h..............",
+    "........................................................................g................h..............",
+    "...............................................................h........................................",
+    "...........................................................................q.q..........................",
+    "........................................................................................................",
+    ".........................................................k..g......g........p.....r...g.................",
+    "...........................................................................s..o.......l.................",
+    ".......................................................g..........................t.....................",
+    "........................................................................................................",
+    "........................................................................................................",
+    "....................................................g......h...............nf....hm.....................",
+    "............................................................b...........................................",
+    "..................................................................o.....................................",
+    "........................................................................................................",
+    "..................................................h....f..........g....g......g.........................",
+    "........................................................................................................",
+    "........................................................................i....m..........................",
+    "........................................................................................................",
+    ".............................................g.....b..............n.....................................",
+    "....................................................................g...................................",
+    "........................................................................................................",
+    "....................................k.....h...............o.............................................",
+    ".............................................q....n.....................................................",
+    "...................................h..............r..............m......................................",
+    "..............................................p.........................................................",
+    "...............................................................i........................................",
+    "..................................................s.....................................................",
+    ".............................m...........f..........b...................................................",
+    "............................h.....o...............o.....................................................",
+    ".........................................................g..............................................",
+    "........................................................................................................",
+    "...................l....................................................................................",
+    ".........................g...................f..........................................................",
+    "..................g..........g.............n.........g..................................................",
+    "............h..................................m........................................................",
+    "........................................................................................................",
+    "......h..............j........n.........................................................................",
+    "..................................b...........i.........................................................",
+    "....k........b..........................................................................................",
+    "........................................................................................................",
+    ".......................................i................................................................",
+    "..........q.............................................................................................",
+    ".m..........p...vnrrs.....o........g....................................................................",
+    ".......b..q..........u..................................................................................",
+    "....i............t.......f..............................................................................",
+    "........................................................................................................",
+    "....................b...................................................................................",
+    "....................g.........i.........................................................................",
+    "........................................................................................................",
+    "......................l.................................................................................",
+    "........................................................................................................",
+    "........................................................................................................",
+    "........................................................................................................",
+    "........................................................................................................"
+  ],
+  "decorations": [
+    "........................................................................................................",
+    "........................................................................................................",
+    "........................................................................................................",
+    "........................................................................................................",
+    "........................................................................................................",
+    ".............................................................................d.d........................",
+    "...........................................................................c..c.....d..........e........",
+    "...............................................................................c.e..e.....d.............",
+    "...............................................................................g.......c.....d..........",
+    ".......................................................................a..a.....................c.......",
+    ".............................................................................fd.............d...........",
+    ".....................................................................b.........................c........",
+    ".................................................................c.........dg.e..h.c.f..c..g.c..........",
+    "..............................................................................e.....e...................",
+    "........................................................................................................",
+    "..................................................................b.......e......s........c..a..........",
+    ".................................................................s..c.........c......c....b.............",
+    ".......................................................................c................................",
+    ".............................................................a....e........n.n...h......a...b...........",
+    ".........................................................................ch.........e...................",
+    "...............................................................c............jk....q.a...................",
+    "...............................................................................li.......................",
+    "......................................................b..a...............h..............................",
+    ".............................................................d...................a......................",
+    ".................................................................h.....e................................",
+    "..................................................................d........c............................",
+    "..................................................b....c..d.............................................",
+    "..............................................................c................a........................",
+    "................................................b...................c......s............................",
+    "......................................................d.................e...a...........................",
+    "...............................................s..........e......h......................................",
+    ".............................................b...........................a..............................",
+    "...............................................c..d.........e......e....................................",
+    "........................................a..a.........................c..................................",
+    "....................................b....................h..............................................",
+    ".................................................h................a.....................................",
+    "........................................................................................................",
+    "..........................................e..n..........................................................",
+    "...................................a...........j.................c......................................",
+    ".............................a..a......e......k.l...d...................................................",
+    "............................................i....h............b.........................................",
+    ".....................................c..................................................................",
+    "...............................c.....................d......a...........................................",
+    ".....................b.....a......................e.....................................................",
+    "........................c................h...............b..............................................",
+    "..................a...........c..h......................................................................",
+    "..........................c..........c...e..............................................................",
+    ".......................c.........................b....b.................................................",
+    "...........a..a..................r.........e............................................................",
+    "........b.....................c...d...........b.....a...................................................",
+    "....................c..e.........h...d...........b......................................................",
+    "...a....................................................................................................",
+    ".......a..d......d.......e...e.........e..c..c..........................................................",
+    "...............h..................e.....................................................................",
+    "............h............h..............................................................................",
+    "...b...c.....k.........................b................................................................",
+    "..........nm..............................a.............................................................",
+    "............j...i.o.........c...........................................................................",
+    "................h......e............b...................................................................",
+    ".a...v..........d..d.............a......................................................................",
+    "..........v..............d..............................................................................",
+    "..t...........u..........a..............................................................................",
+    "......v............e..c.....b..a........................................................................",
+    "........................................................................................................",
+    "........................b...............................................................................",
+    ".u..............t.......................................................................................",
+    ".....v..t..w......b..c..................................................................................",
+    "........................................................................................................"
+  ]
+}

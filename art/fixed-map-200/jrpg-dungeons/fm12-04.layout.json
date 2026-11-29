@@ -1,0 +1,392 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM12-04",
+  "id": "fm12-04",
+  "name": "古代洞窟",
+  "description": "二つの屈曲を抜けると巨大な空洞と三つの立石が現れる。砂礫の帯がかつての流水を語る。",
+  "tags": [
+    "fixed-map-200",
+    "fm12",
+    "jrpg-dungeons"
+  ],
+  "visualScene": "fm12-04-scene",
+  "audioScene": "fantasy-shadow:audio-locale-echo",
+  "legend": {
+    "floor": {
+      "r": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-rough-rock",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.7,
+            "value": 0.8
+          }
+        }
+      },
+      "v": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-gravel"
+      }
+    },
+    "wall": {
+      "#": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-stone"
+      },
+      "X": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-cave-rock"
+      }
+    },
+    "object": {
+      "s": {
+        "asset": "core:obstacle-standing-stone",
+        "collision": "passable",
+        "appearance": {
+          "palette": {
+            "body": "#4c465e",
+            "surface": "#aaa1b5",
+            "trim": "#383442",
+            "fabric": "#8b3d57",
+            "emissive": "#c89874",
+            "outline": "#23202e"
+          }
+        }
+      }
+    },
+    "decoration": {
+      "w": {
+        "asset": "core:decor-cobweb"
+      },
+      "g": {
+        "asset": "core:decor-rune-glyph"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm12",
+    "name": "Fixed Map 200 — JRPG Dungeons",
+    "version": "1.0.0",
+    "author": "Yu Sokai Action",
+    "description": "FM-12 authored dungeon content; certification pending.",
+    "imports": [
+      {
+        "pack": "yu-standard-tiles",
+        "version": "^1.1.0",
+        "required": true,
+        "allow": [
+          "materialSet:standard-materials"
+        ]
+      },
+      {
+        "pack": "fantasy-shadow",
+        "version": "^1.1.0",
+        "required": true,
+        "allow": [
+          "audioScene:audio-deep-catacombs",
+          "audioScene:audio-haunted-manor",
+          "audioScene:audio-lunar-mausoleum",
+          "audioScene:audio-locale-wound",
+          "audioScene:audio-locale-echo"
+        ]
+      }
+    ]
+  },
+  "scene": {
+    "id": "fm12-04-scene",
+    "name": "古代洞窟 — authored lighting",
+    "coreStyle": {
+      "theme": "core:scene-arid-frontier",
+      "decorationDensity": 0
+    },
+    "lighting": {
+      "ambientColor": "#687083",
+      "ambientIntensity": 0.85,
+      "lights": [
+        {
+          "x": 31.5,
+          "y": 10.5,
+          "radius": 5,
+          "color": "#dbbd89",
+          "intensity": 0.65,
+          "falloff": "smooth"
+        }
+      ]
+    }
+  },
+  "review": {
+    "sizeTier": "M",
+    "spatialStructure": "Organic / Reveal",
+    "densityClass": "low",
+    "primaryLandmark": "先史の三立石",
+    "themeStatement": "二つの屈曲を抜けると巨大な空洞と三つの立石が現れる。砂礫の帯がかつての流水を語る。",
+    "design": {
+      "fantasy": "二つの屈曲を抜けると巨大な空洞と三つの立石が現れる。砂礫の帯がかつての流水を語る。",
+      "firstView": "実spawnは中心に最も近い床。中心部を中継の戦闘空間として確保し、近い記念物から探索方向を読む。",
+      "entrance": [
+        6,
+        30
+      ],
+      "mainRoute": "入口→主景接近点→内部の出口注釈。出口は外周を開けない。",
+      "sightline": "先史の三立石",
+      "decorationLanguage": "機能と地形に沿う固定配置。儀礼具は祭壇、晶片は晶脈、菌類は沼縁、蝋燭は埋葬列。",
+      "materialLanguage": "arid-frontier",
+      "lightingIntent": "主景と道の節だけを局所光で示し、足元の明度を保つ。",
+      "gameplayMovementSpace": "主要経路は幅2以上。広い退避・戦闘面を主景の手前に確保。",
+      "dangerSemantics": "溶岩と毒沼は明示的な壁地形による進入不能領域。新しいダメージ効果は追加しない。",
+      "distinctiveHook": "先史の三立石"
+    },
+    "anchors": {
+      "entry": {
+        "x": 6,
+        "y": 30
+      },
+      "primaryLandmarkAccess": {
+        "x": 31,
+        "y": 11
+      },
+      "exit": {
+        "x": 36,
+        "y": 10
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "secondary",
+          "x": 26,
+          "y": 10
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "quiet",
+          "x": 12,
+          "y": 24
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "battle",
+          "x": 27,
+          "y": 14
+        }
+      ]
+    },
+    "protectedRoutes": [
+      {
+        "id": "entry-primaryLandmarkAccess",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "minWidth": 2,
+        "waypoints": [
+          [
+            6,
+            30
+          ],
+          [
+            14,
+            30
+          ],
+          [
+            14,
+            23
+          ],
+          [
+            24,
+            23
+          ],
+          [
+            24,
+            22
+          ],
+          [
+            25,
+            22
+          ],
+          [
+            25,
+            21
+          ],
+          [
+            26,
+            21
+          ],
+          [
+            26,
+            19
+          ],
+          [
+            31,
+            19
+          ],
+          [
+            31,
+            11
+          ]
+        ]
+      },
+      {
+        "id": "primaryLandmarkAccess-exit",
+        "from": "primaryLandmarkAccess",
+        "to": "exit",
+        "minWidth": 2,
+        "waypoints": [
+          [
+            31,
+            11
+          ],
+          [
+            36,
+            11
+          ],
+          [
+            36,
+            10
+          ]
+        ]
+      }
+    ],
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "exit"
+      ],
+      [
+        "entry",
+        "quiet"
+      ],
+      [
+        "entry",
+        "battle"
+      ],
+      [
+        "entry",
+        "secondary"
+      ]
+    ],
+    "intendedEnclosures": [],
+    "capture": {
+      "x": 29.5,
+      "y": 13.5,
+      "zoom": 0.8
+    }
+  },
+  "terrain": [
+    "############################################",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXrrrrrrrrXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXrrrrrrrrrrrrXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXrrrrrrrrrrrrrrrrXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXrrrrrrrrrrrrrrrrrrXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXrrrrrrrrrrrrrrrrrrrrXXXX#",
+    "#XXXXXXXXXXXXXXXXXXrrrrrrrrrrrrrrrrrrrrXXXX#",
+    "#XXXXXXXXXXXXXXXXXrrrrrrrrrrrrrrrrrrrrrrXXX#",
+    "#XXXXXXXXXXXXXXXXXrrrrrrrrrrrrrvvrrrrrrrXXX#",
+    "#XXXXXXXXXXXXXXXXXrrrrrrrrrrrrvvvrrrrrrrXXX#",
+    "#XXXXXXXXXXXXXXXXXrrrrrrrrrrrvvvrrrrrrrrXXX#",
+    "#XXXXXXXXXXXXXXXXXXrrrrrrrrvvvvrrrrrrrrXXXX#",
+    "#XXXXXXXXXXXXXXXXrrrrrrrrrvvvvvrrrrrrrrXXXX#",
+    "#XXXXXXXXXXXXXXrrrrrrrrrrvvvvvvrrrrrrrXXXXX#",
+    "#XXXXXXXXXvvvvrrrrrrrrrrvvvvvvvrrrrrrXXXXXX#",
+    "#XXXXXXXXvvvvrrrrrrrrvvvvvvvvvrrrrrXXXXXXXX#",
+    "#XXXXXXXXvvvvrrrrrrvvvvvrvvvvvrrrXXXXXXXXXX#",
+    "#XXXXXXXXvvvvrrrvvvvvrrrvvvXXXXXXXXXXXXXXXX#",
+    "#XXXXXvvvvvvvrvvvvvrrrrrvvvXXXXXXXXXXXXXXXX#",
+    "#XXXvvvvvvvvvvvvrrrrrrrrvvXXXXXXXXXXXXXXXXX#",
+    "#XXvvvvvvvvvvvvrrrrrrrrrvXXXXXXXXXXXXXXXXXX#",
+    "#XXvvvvvvvvvvvvXXrrrrrrXXXXXXXXXXXXXXXXXXXX#",
+    "#XvvvvvvvvvvvvrrXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XvvvvrrrvvvvrrvXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XvvvrrvvvvrrrrvXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XrvvrvvvvrrrrrvXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXrrrvvrrrrrrrXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXrrrrvvvrrrrrXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXvrrrvvvvrrrXXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXvvrvvvrrXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "############################################"
+  ],
+  "objects": [
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "...............................s............",
+    "............................................",
+    "..........................s.................",
+    "............................................",
+    "............................................",
+    "...................................s........",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................"
+  ],
+  "decorations": [
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "...............................g............",
+    "............................................",
+    "..........................g.................",
+    "............................................",
+    "............................................",
+    "...................................g........",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    ".....................w......................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    ".......w....................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................"
+  ]
+}

@@ -1,0 +1,1337 @@
+[
+  {
+    "id": "extreme-w01-elevation",
+    "name": "Great Canyon Crossing elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0.1,
+        "outMax": 0.86
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-canyon-relief"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-continentality",
+    "name": "Great Canyon Crossing continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "extreme-w01-landmass"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-roughness",
+    "name": "Great Canyon Crossing roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-elevation"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-drift-n",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.05,
+        "octaves": 1,
+        "salt": "canyon"
+      }
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-driver",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "blend",
+      "params": {
+        "weight": 0.8
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-continentality"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-drift-n"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-floor-lo",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.47,
+        "inMax": 0.5,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-driver"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-floor-hr",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.5,
+        "inMax": 0.53,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-driver"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-floor-hi",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-floor-hr"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-floor",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-floor-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-floor-hi"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-rim-a-lo",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.415,
+        "inMax": 0.44,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-driver"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-rim-a-hr",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.44,
+        "inMax": 0.465,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-driver"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-rim-a-hi",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-rim-a-hr"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-rim-a",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-rim-a-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-rim-a-hi"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-rim-b-lo",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.535,
+        "inMax": 0.56,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-driver"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-rim-b-hr",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.56,
+        "inMax": 0.5850000000000001,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-driver"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-rim-b-hi",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-rim-b-hr"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-rim-b",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-rim-b-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-rim-b-hi"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-rims",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-rim-a"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-rim-b"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-notch-n",
+    "name": "Great Canyon Crossing roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.1,
+        "octaves": 1,
+        "salt": "notch"
+      }
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-notch",
+    "name": "Great Canyon Crossing roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.1,
+        "inMax": 0.2,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-notch-n"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-rims-gapped",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-rims"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-notch"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-plateau",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "constant",
+      "params": {
+        "value": 0.5
+      }
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-floor-cut",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-floor"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-floor"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-cut",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "subtract",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-plateau"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-floor-cut"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w01-x-canyon-relief",
+    "name": "Great Canyon Crossing geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-cut"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w01-x-rims-gapped"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w02-elevation",
+    "name": "Rock Islands of the Salt Pan elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -64,
+      "y": -64,
+      "width": 128,
+      "height": 128
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "extreme-w02-landmass"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w03-elevation",
+    "name": "Karst Collapse Basins elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "extreme-w03-landmass"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w03-temperature",
+    "name": "Karst Collapse Basins temperature",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w03-elevation"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w03-moisture",
+    "name": "Karst Collapse Basins moisture",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.03,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w03-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w03-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w03-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "extreme-w03-landmass"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w03-continentality",
+    "name": "Karst Collapse Basins continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "extreme-w03-landmass"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w03-roughness",
+    "name": "Karst Collapse Basins roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w03-elevation"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w04-elevation",
+    "name": "Glacier Margins and Crevasses elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0.1,
+        "outMax": 0.88
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w04-x-ice-crev"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w04-temperature",
+    "name": "Glacier Margins and Crevasses temperature",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0.02,
+        "outMax": 0.28
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w04-x-cold-n"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w04-roughness",
+    "name": "Glacier Margins and Crevasses roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w04-elevation"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w04-x-cold-n",
+    "name": "Glacier Margins and Crevasses temperature",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.03,
+        "octaves": 2,
+        "salt": "cold"
+      }
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w04-x-crev-n",
+    "name": "Glacier Margins and Crevasses geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.11,
+        "octaves": 1,
+        "salt": "crevasse"
+      }
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w04-x-crevasse-lo",
+    "name": "Glacier Margins and Crevasses geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.46,
+        "inMax": 0.5,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w04-x-crev-n"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w04-x-crevasse-hr",
+    "name": "Glacier Margins and Crevasses geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.5,
+        "inMax": 0.54,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w04-x-crev-n"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w04-x-crevasse-hi",
+    "name": "Glacier Margins and Crevasses geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w04-x-crevasse-hr"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w04-x-crevasse",
+    "name": "Glacier Margins and Crevasses geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w04-x-crevasse-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w04-x-crevasse-hi"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w04-x-bridge-n",
+    "name": "Glacier Margins and Crevasses roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.07,
+        "octaves": 2,
+        "salt": "bridge"
+      }
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w04-x-bridge",
+    "name": "Glacier Margins and Crevasses roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.25,
+        "inMax": 0.42,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w04-x-bridge-n"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w04-x-crev-gapped",
+    "name": "Glacier Margins and Crevasses geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w04-x-crevasse"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w04-x-bridge"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w04-x-ice",
+    "name": "Glacier Margins and Crevasses geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "constant",
+      "params": {
+        "value": 0.45
+      }
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w04-x-ice-crev",
+    "name": "Glacier Margins and Crevasses geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w04-x-ice"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w04-x-crev-gapped"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w05-elevation",
+    "name": "Obsidian Caldera elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -64,
+      "y": -64,
+      "width": 128,
+      "height": 128
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "extreme-w05-landmass"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w05-roughness",
+    "name": "Obsidian Caldera roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -64,
+      "y": -64,
+      "width": 128,
+      "height": 128
+    },
+    "scale": 0.036,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w05-elevation"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w06-elevation",
+    "name": "Rock Springs of the Dune Sea elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "blend",
+      "params": {
+        "weight": 0.25
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w06-x-dune"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w06-continentality"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w06-moisture",
+    "name": "Rock Springs of the Dune Sea moisture",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0.02,
+        "outMax": 0.22
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w06-x-dry-n"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w06-continentality",
+    "name": "Rock Springs of the Dune Sea continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "extreme-w06-landmass"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w06-roughness",
+    "name": "Rock Springs of the Dune Sea roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w06-elevation"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w06-x-dune-n",
+    "name": "Rock Springs of the Dune Sea roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.12,
+        "octaves": 2,
+        "salt": "dune"
+      }
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w06-x-dune",
+    "name": "Rock Springs of the Dune Sea roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0.3,
+        "outMax": 0.5
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "extreme-w06-x-dune-n"
+        }
+      ]
+    },
+    "noiseABI": "mme-noise-v2"
+  },
+  {
+    "id": "extreme-w06-x-dry-n",
+    "name": "Rock Springs of the Dune Sea moisture",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.05,
+        "octaves": 2,
+        "salt": "dry"
+      }
+    },
+    "noiseABI": "mme-noise-v2"
+  }
+]

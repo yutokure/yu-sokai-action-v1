@@ -1,0 +1,1850 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T13",
+  "categoryNameJa": "空・雲上",
+  "packageId": "mega-mega-expansion-t13",
+  "version": "0.1.11",
+  "activeGates": [
+    "G13A",
+    "G13B"
+  ],
+  "visualBundleCategory": "T13",
+  "audioSceneId": "as-t13",
+  "atmosphereProfileId": "at-t13",
+  "biomes": [
+    {
+      "id": "t13-wind-shelf",
+      "name": "Wind-scoured Shelves",
+      "description": "Exposure-conditioned stony island edges.",
+      "tags": [
+        "mme",
+        "t13",
+        "wind-shelf"
+      ],
+      "generator": "worldgen-biomes:skyland-world-braid",
+      "visualScene": "mega-mega-expansion-t13:vs-t13-a"
+    },
+    {
+      "id": "t13-cloud-meadow",
+      "name": "Cloud Meadows",
+      "description": "Open grassy island interiors and quiet branch paths.",
+      "tags": [
+        "mme",
+        "t13",
+        "cloud-meadow"
+      ],
+      "generator": "worldgen-biomes:skyland-world-braid",
+      "visualScene": "mega-mega-expansion-t13:vs-t13-a"
+    },
+    {
+      "id": "t13-stone-landing",
+      "name": "Stone Landings",
+      "description": "Worked stone relay terraces and sheltered approaches.",
+      "tags": [
+        "mme",
+        "t13",
+        "stone-landing"
+      ],
+      "generator": "worldgen-biomes:skyland-world-braid",
+      "visualScene": "mega-mega-expansion-t13:vs-t13-a"
+    },
+    {
+      "id": "t13-canopy-garden",
+      "name": "Canopy Gardens",
+      "description": "Soil retained in organic aerial canopy openings; available to subsequent Worlds.",
+      "tags": [
+        "mme",
+        "t13",
+        "canopy-garden"
+      ],
+      "generator": "worldgen-biomes:skyland-world-braid",
+      "visualScene": "mega-mega-expansion-t13:vs-t13-a"
+    },
+    {
+      "id": "t13-storm-rock",
+      "name": "Storm Rock",
+      "description": "Exposed mineral substrate of outer aerial ledges; available to subsequent Worlds.",
+      "tags": [
+        "mme",
+        "t13",
+        "storm-rock"
+      ],
+      "generator": "worldgen-biomes:skyland-world-braid",
+      "visualScene": "mega-mega-expansion-t13:vs-t13-a"
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "aerial-relay",
+      "class": "primary",
+      "nameJa": "空の中継の場",
+      "intent": "A required functional, physically built aerial destination."
+    },
+    {
+      "id": "crossing-precinct",
+      "class": "secondary",
+      "nameJa": "渡りの足場",
+      "intent": "A physical landing or crossing related to traversable aerial connections."
+    },
+    {
+      "id": "sheltered-discovery",
+      "class": "minor",
+      "nameJa": "風下の小さな発見",
+      "intent": "A local sheltered clearing or residual garden, optional unless a World explicitly requires its meaning."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL14",
+      "resourceId": "pl14-island-network",
+      "gate": "G13A",
+      "reason": "Genuine Poisson/Delaunay/MST determines a bounded connected island subtree, source-derived bridge cells and conditional distant islets; custom G27 projection explicitly owns the finite interior.",
+      "outputs": {
+        "points": {
+          "node": "poisson",
+          "port": "points",
+          "type": "point-set"
+        },
+        "delaunay": {
+          "node": "delaunay",
+          "port": "graph",
+          "type": "graph"
+        },
+        "tree": {
+          "node": "mst",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL12",
+      "resourceId": "pl12-temple-precincts",
+      "gate": "G13A",
+      "reason": "Actual scattered room dimensions and nearest-connected orthogonal tunnel raster shape World-owned open-sky precincts and corridors; G26 rift/K1/K2/semantic owners survive a narrowly scoped custom projection.",
+      "outputs": {
+        "rooms": {
+          "node": "scatter",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "paths": {
+          "node": "tunnel",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL47",
+      "resourceId": "pl47-canopy-growth",
+      "gate": "G13A",
+      "reason": "Genuine random-selection Growing Tree Raw paths determine living radial limbs and source-tip leaf clearings; actual G25 elevation determines their physical widths and contours."
+    },
+    {
+      "plId": "PL44",
+      "resourceId": "pl44-storm-chains",
+      "gate": "G13B",
+      "reason": "Actual maximal PL44 graph chains, projected into annular coordinates, cause true connected storm incisions and lane detours.",
+      "budget": {
+        "iterations": 961,
+        "steps": 2416,
+        "cells": 5120,
+        "nodes": 1
+      }
+    },
+    {
+      "plId": "PL17",
+      "resourceId": "pl17-lake-mesh",
+      "gate": "G13B",
+      "reason": "Actual Poisson / two full Lloyd iterations / exact v2 Delaunay / paths / mask provide the lake crossings, with geography-conditioned reverse deletion.",
+      "outputs": {
+        "sites": {
+          "node": "poisson",
+          "port": "points",
+          "type": "point-set"
+        },
+        "points": {
+          "node": "lloyd",
+          "port": "points",
+          "type": "point-set"
+        },
+        "graph": {
+          "node": "delaunay",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL15",
+      "resourceId": "pl15-waterway-network",
+      "gate": "G13B",
+      "reason": "Complete actual Poisson / empty-open-diameter Gabriel / paths / mask is retained; a Geo-conditioned connected induced district supplies static water reaches and offset pedestrian quays.",
+      "outputs": {
+        "points": {
+          "node": "poisson",
+          "port": "points",
+          "type": "point-set"
+        },
+        "graph": {
+          "node": "gabriel",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    }
+  ],
+  "notes": [
+    "World01/02 resource definitions remain unchanged. World03 is a dedicated opt-in living canopy producer.",
+    "Finite Fixed 64x64, 3 Floors; custom final Geography projection is distinct from original carrier parity."
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-13-01",
+      "slug": "t13-w01",
+      "gate": "G13A",
+      "name": {
+        "ja": "雲海の連絡浮島",
+        "en": "Cloud-sea Relay Islands"
+      },
+      "geography": {
+        "preset": "G27",
+        "size": 64,
+        "structuralMode": "custom"
+      },
+      "pipeline": {
+        "primary": "PL14",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "island-zonation",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "wind-shelf",
+            "biome": "t13-wind-shelf",
+            "share": 0.23,
+            "weight": 0.23
+          },
+          {
+            "id": "cloud-meadow",
+            "biome": "t13-cloud-meadow",
+            "share": 0.53,
+            "weight": 0.53
+          },
+          {
+            "id": "stone-landing",
+            "biome": "t13-stone-landing",
+            "share": 0.24,
+            "weight": 0.24
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "entrance",
+          "dx": 0,
+          "dy": 0,
+          "role": "entrance"
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "wind-relay",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t13-w01-exploration",
+        "archetypeId": "archipelago-hopping",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 8,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t13-w01-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t13-exposure-to-lee",
+        "floors": [
+          {
+            "milestone": "exposed-island-edges",
+            "requiredLandmarkIds": [
+              "wind-relay"
+            ]
+          },
+          {
+            "milestone": "wind-screen-relays",
+            "requiredLandmarkIds": [
+              "wind-relay"
+            ]
+          },
+          {
+            "milestone": "leeward-island-gardens",
+            "requiredLandmarkIds": [
+              "wind-relay"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t13-a",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-02-05",
+        "rationale": "G27 custom replaces the six fixed carrier bodies/straight chain with source-derived irregular island groups. Genuine PL14 Poisson sites and its connected MST subtree control required islands, variable branch bridges and optional distant source islands. No crown pads, spore layer, obligatory lake, flower blankets or cloud walls from mme-02-05. Exposure and open lee, rather than round crowns, shape exploration and physical Floor use."
+      },
+      "card": {
+        "summary": "Follow branching island trails to stone windbreaks, look beyond the edge and cross real bridges through deep blue air.",
+        "summaryJa": "島の分岐道から石の風除けへ。青い空白を挟む橋を渡り、草の島の端や静かな風下を探す。",
+        "hooks": [
+          {
+            "ja": "風上の石壁と開いた島の草道",
+            "en": "風上の石壁と開いた島の草道"
+          },
+          {
+            "ja": "風が旋回する中継庭と横の開口",
+            "en": "風が旋回する中継庭と横の開口"
+          },
+          {
+            "ja": "反対の風下へ開く庭と疎らな木",
+            "en": "反対の風下へ開く庭と疎らな木"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "wind-relay"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t13-w01-stage-1",
+          "geographyPreset": "G27",
+          "generatorVariant": "t13-w01-physical-1",
+          "physicalPredicate": "T13-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t13:vs-t13-a"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t13-w01-stage-2",
+          "geographyPreset": "G27",
+          "generatorVariant": "t13-w01-physical-2",
+          "physicalPredicate": "T13-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t13:vs-t13-a"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t13-w01-stage-3",
+          "geographyPreset": "G27",
+          "generatorVariant": "t13-w01-physical-3",
+          "physicalPredicate": "T13-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t13:vs-t13-a"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "skyContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w01-island-network",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "skyContent": {
+        "schemaVersion": "t13-sky-content-v1",
+        "world": "W01",
+        "chapters": [
+          "風上の石壁と開いた島の草道",
+          "風が旋回する中継庭と横の開口",
+          "反対の風下へ開く庭と疎らな木"
+        ],
+        "destinationLandmarkId": "wind-relay",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "wind-relay",
+            "nameJa": "風を待つ石の中継庭",
+            "asset": "core:obstacle-standing-stone"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL14",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w01-island-network",
+          "resourceRef": "mega-mega-expansion-t13:pl14-island-network",
+          "projectionRevision": "pl14-source-archipelago-v2"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-13-02",
+      "slug": "t13-w02",
+      "gate": "G13A",
+      "name": {
+        "ja": "天空神殿の巡礼線",
+        "en": "Sky Temple Pilgrimage"
+      },
+      "geography": {
+        "preset": "G26",
+        "size": 64,
+        "structuralMode": "custom"
+      },
+      "pipeline": {
+        "primary": "PL12",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "linear-succession",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "wind-shelf",
+            "biome": "t13-wind-shelf",
+            "share": 0.23,
+            "weight": 0.23
+          },
+          {
+            "id": "cloud-meadow",
+            "biome": "t13-cloud-meadow",
+            "share": 0.53,
+            "weight": 0.53
+          },
+          {
+            "id": "stone-landing",
+            "biome": "t13-stone-landing",
+            "share": 0.24,
+            "weight": 0.24
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "sky-sanctum",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t13-w02-exploration",
+        "archetypeId": "pilgrimage-path",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 8,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t13-w02-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t13-temple-open-to-sky",
+        "floors": [
+          {
+            "milestone": "sky-aperture-1",
+            "requiredLandmarkIds": [
+              "sky-sanctum"
+            ]
+          },
+          {
+            "milestone": "sky-aperture-axis-turn",
+            "requiredLandmarkIds": [
+              "sky-sanctum"
+            ]
+          },
+          {
+            "milestone": "sky-aperture-3",
+            "requiredLandmarkIds": [
+              "sky-sanctum"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t13-a",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-07-03",
+        "rationale": "Custom G26 retains the complete original rift/K1/K2/semantic carrier and explicitly replaces only unowned plateau with sky. Actual PL12 room dimensions, sparse tunnel raster and Geography elevation generate connected stone precincts, four-portalled open-sky halls and side cloisters. The main sky aperture and triple-portal axis physically change between Floors. No lodging, beds, drainage bridge, natural PL14 island bodies or MST crossing tree. Closest existing World mme-07-03 shares G26/PL12 but keeps a broad land bank with separate inns and stone drainage crossing."
+      },
+      "card": {
+        "summary": "Walk beside the cloud rift, find scattered open-sky sanctuaries and choose either arm of their silent cloisters.",
+        "summaryJa": "雲の裂け目に並ぶ静かな神殿。石の門を抜け、空を覗く中庭の左右へ分かれた回廊を歩く。",
+        "hooks": [
+          {
+            "ja": "空を覗く細い光庭と静かな石の回廊",
+            "en": "空を覗く細い光庭と静かな石の回廊"
+          },
+          {
+            "ja": "光庭と三連門の軸が変わる、東西へ開く石の聖域",
+            "en": "光庭と三連門の軸が変わる、東西へ開く石の聖域"
+          },
+          {
+            "ja": "屋根なき広い空庭を囲む最後の聖域",
+            "en": "屋根なき広い空庭を囲む最後の聖域"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "sky-sanctum"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t13-w02-stage-1",
+          "geographyPreset": "G26",
+          "generatorVariant": "t13-w02-physical-1",
+          "physicalPredicate": "T13-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t13:vs-t13-a"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t13-w02-stage-2",
+          "geographyPreset": "G26",
+          "generatorVariant": "t13-w02-physical-2",
+          "physicalPredicate": "T13-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t13:vs-t13-a"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t13-w02-stage-3",
+          "geographyPreset": "G26",
+          "generatorVariant": "t13-w02-physical-3",
+          "physicalPredicate": "T13-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t13:vs-t13-a"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "skyContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w02-temple-precincts",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "skyContent": {
+        "schemaVersion": "t13-sky-content-v1",
+        "world": "W02",
+        "chapters": [
+          "空を覗く細い光庭と静かな石の回廊",
+          "光庭と三連門の軸が変わる、東西へ開く石の聖域",
+          "屋根なき広い空庭を囲む最後の聖域"
+        ],
+        "destinationLandmarkId": "sky-sanctum",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "sky-sanctum",
+            "nameJa": "空庭を囲む巡礼聖域",
+            "asset": "core:obstacle-standing-stone"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL12",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w02-temple-precincts",
+          "resourceRef": "mega-mega-expansion-t13:pl12-temple-precincts",
+          "projectionRevision": "pl12-sky-cloisters-v3"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-13-03",
+      "slug": "t13-w03",
+      "gate": "G13A",
+      "name": {
+        "ja": "巨大樹冠の空地",
+        "en": "Clearings of the Giant Canopy"
+      },
+      "geography": {
+        "preset": "G25",
+        "size": 64,
+        "structuralMode": "custom"
+      },
+      "pipeline": {
+        "primary": "PL47",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "radial-ecology",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "wind-shelf",
+            "biome": "t13-wind-shelf",
+            "share": 0.22,
+            "weight": 0.22
+          },
+          {
+            "id": "cloud-meadow",
+            "biome": "t13-cloud-meadow",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "canopy-garden",
+            "biome": "t13-canopy-garden",
+            "share": 0.43,
+            "weight": 0.43
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "entrance",
+          "dx": 0,
+          "dy": 0,
+          "role": "entrance"
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "canopy-clearing",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t13-w03-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 8,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t13-w03-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t13-leaf-spread",
+        "floors": [
+          {
+            "milestone": "transverse-leaves",
+            "requiredLandmarkIds": [
+              "canopy-clearing"
+            ]
+          },
+          {
+            "milestone": "longitudinal-leaves",
+            "requiredLandmarkIds": [
+              "canopy-clearing"
+            ]
+          },
+          {
+            "milestone": "mature-leaves",
+            "requiredLandmarkIds": [
+              "canopy-clearing"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t13-a",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-02-01",
+        "rationale": "Custom G25 retains radial trunk/branch meaning but derives the living boughs from actual random-selection Growing Tree paths. Real elevation controls limb thickness and leaf contours. Wide living wooden boughs, trunk mass, leaf lobes and blocked sky replace a walkable root plain; it is neither a PL14 island/MST network nor deadwood maze infill from mme-02-06."
+      },
+      "card": {
+        "summary": "Circle the giant trunk, follow living boughs above the cloud sea and find leaf clearings at their changing tips.",
+        "summaryJa": "巨大な幹の根元を回り、雲海に張り出す生きた枝をたどる。枝先に育った葉の空地と、葉の間の深い空を探す。",
+        "hooks": [
+          {
+            "ja": "太い幹から細い枝を渡り、横に広がる葉の空地へ",
+            "en": "太い幹から細い枝を渡り、横に広がる葉の空地へ"
+          },
+          {
+            "ja": "縦に育った葉床と、枝先に残る空の切れ目",
+            "en": "縦に育った葉床と、枝先に残る空の切れ目"
+          },
+          {
+            "ja": "四方へ開く成熟した葉床と静かな樹冠の縁",
+            "en": "四方へ開く成熟した葉床と静かな樹冠の縁"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "canopy-clearing"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t13-w03-stage-1",
+          "geographyPreset": "G25",
+          "generatorVariant": "t13-w03-physical-1",
+          "physicalPredicate": "T13-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t13:vs-t13-a"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t13-w03-stage-2",
+          "geographyPreset": "G25",
+          "generatorVariant": "t13-w03-physical-2",
+          "physicalPredicate": "T13-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t13:vs-t13-a"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t13-w03-stage-3",
+          "geographyPreset": "G25",
+          "generatorVariant": "t13-w03-physical-3",
+          "physicalPredicate": "T13-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t13:vs-t13-a"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "skyContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w03-canopy-growth",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "skyContent": {
+        "schemaVersion": "t13-sky-content-v1",
+        "world": "W03",
+        "chapters": [
+          "太い幹から細い枝を渡り、横に広がる葉の空地へ",
+          "縦に育った葉床と、枝先に残る空の切れ目",
+          "四方へ開く成熟した葉床と静かな樹冠の縁"
+        ],
+        "destinationLandmarkId": "canopy-clearing",
+        "landmarkAsset": "core:obstacle-root-cluster",
+        "places": [
+          {
+            "id": "canopy-clearing",
+            "nameJa": "枝先に開く葉の空地",
+            "asset": "core:obstacle-root-cluster"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL47",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w03-canopy-growth",
+          "resourceRef": "mega-mega-expansion-t13:pl47-canopy-growth",
+          "projectionRevision": "pl47-living-canopy-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-13-04",
+      "slug": "t13-w04",
+      "gate": "G13B",
+      "name": {
+        "ja": "嵐の外縁回廊",
+        "en": "The Storm Rim Corridors"
+      },
+      "geography": {
+        "preset": "G28",
+        "size": 64,
+        "structuralMode": "custom"
+      },
+      "pipeline": {
+        "primary": "PL44",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "coast-gradient",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "storm-rock",
+            "biome": "t13-storm-rock",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "cloud-meadow",
+            "biome": "t13-cloud-meadow",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "stone-landing",
+            "biome": "t13-stone-landing",
+            "share": 0.4,
+            "weight": 0.4
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "storm-beacon",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t13-w04-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 8,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t13-w04-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t13-storm-incision",
+        "floors": [
+          {
+            "milestone": "hairline-cuts",
+            "requiredLandmarkIds": [
+              "storm-beacon"
+            ]
+          },
+          {
+            "milestone": "deep-cuts",
+            "requiredLandmarkIds": [
+              "storm-beacon"
+            ]
+          },
+          {
+            "milestone": "wide-cuts",
+            "requiredLandmarkIds": [
+              "storm-beacon"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t13-w04-storm",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-03-03",
+        "rationale": "Actual maximal chains from the genuine PL44 braided graph are bent into radial/circumferential storm incisions. Connected erosion changes walkable lanes and detours rather than pasting Cartesian maze wall cells onto a fixed deck. Complete executed G28 medial Field walls/doors, K1/K2 and anchors remain owned; conditional off-route windbreaks and exposed ledges are discovered without visit order."
+      },
+      "card": {
+        "summary": "Find a way along the storm-carved rim, between open sky cuts and retained inner gates.",
+        "summaryJa": "環の外縁を裂く空の溝を避け、風除けと内側の門を見つけながら進む。",
+        "hooks": [
+          {
+            "ja": "細い嵐の裂け目と、開かれた遠標の風除けを探す",
+            "en": "細い嵐の裂け目と、開かれた遠標の風除けを探す"
+          },
+          {
+            "ja": "深まる空の溝を回り、長くなった遠標の側壁へ",
+            "en": "深まる空の溝を回り、長くなった遠標の側壁へ"
+          },
+          {
+            "ja": "広がる嵐を迂回し、南の入口から囲まれた遠標へ",
+            "en": "広がる嵐を迂回し、南の入口から囲まれた遠標へ"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "storm-beacon"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t13-w04-stage-1",
+          "geographyPreset": "G28",
+          "generatorVariant": "t13-w04-physical-1",
+          "physicalPredicate": "T13-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t13:t13-w04-storm"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t13-w04-stage-2",
+          "geographyPreset": "G28",
+          "generatorVariant": "t13-w04-physical-2",
+          "physicalPredicate": "T13-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t13:t13-w04-storm"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t13-w04-stage-3",
+          "geographyPreset": "G28",
+          "generatorVariant": "t13-w04-physical-3",
+          "physicalPredicate": "T13-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t13:t13-w04-storm"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "skyContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w04-storm-chains",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "skyContent": {
+        "schemaVersion": "t13-sky-content-v1",
+        "world": "W04",
+        "chapters": [
+          "細い嵐の裂け目と、開かれた遠標の風除けを探す",
+          "深まる空の溝を回り、長くなった遠標の側壁へ",
+          "広がる嵐を迂回し、南の入口から囲まれた遠標へ"
+        ],
+        "destinationLandmarkId": "storm-beacon",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "storm-beacon",
+            "nameJa": "嵐環の遠標",
+            "asset": "core:obstacle-standing-stone"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL44",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w04-storm-chains",
+          "resourceRef": "mega-mega-expansion-t13:pl44-storm-chains",
+          "projectionRevision": "pl44-storm-gulfs-v2"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-13-05",
+      "slug": "t13-w05",
+      "gate": "G13B",
+      "name": {
+        "ja": "雲上湖の島庭",
+        "en": "Island Gardens of the Sky Lake"
+      },
+      "geography": {
+        "preset": "G04",
+        "size": 128
+      },
+      "pipeline": {
+        "primary": "PL17",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "island-zonation",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "cloud-meadow",
+            "biome": "t13-cloud-meadow",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "canopy-garden",
+            "biome": "t13-canopy-garden",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "stone-landing",
+            "biome": "t13-stone-landing",
+            "share": 0.4,
+            "weight": 0.4
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "entrance",
+          "dx": 0,
+          "dy": 0,
+          "role": "entrance"
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "lake-garden",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t13-w05-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 8,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t13-w05-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t13-lake-and-parterre",
+        "floors": [
+          {
+            "milestone": "nursery-alleys",
+            "requiredLandmarkIds": [
+              "lake-garden"
+            ]
+          },
+          {
+            "milestone": "irrigation-alleys",
+            "requiredLandmarkIds": [
+              "lake-garden"
+            ]
+          },
+          {
+            "milestone": "cross-and-perimeter",
+            "requiredLandmarkIds": [
+              "lake-garden"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t13-w05-lake",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-04-04",
+        "rationale": "A floating, enclosed lake basin has a real continuous bank, original G04 islands and geographically admitted crossings from genuine PL17 full mesh. Open lake water and outer sky are distinct physical/rendered domains. Reverse deletion preserves connected island gardens and moisture-conditioned loops; the mandatory parterre changes its access geometry independently of water rise. Unlike unrestricted paper-mesh crossings, tiny crown lens ponds, disconnected sky island trees or storm incisions."
+      },
+      "card": {
+        "summary": "Walk the bank of a lake suspended in the sky, cross to soil gardens and discover quiet water-side seats.",
+        "summaryJa": "空に浮かぶ湖の岸を歩き、橋から土の島庭へ。水辺の静かな腰掛けを見つける。",
+        "hooks": [
+          {
+            "ja": "浅い湖岸と縦の苗床のあいだを歩く",
+            "en": "浅い湖岸と縦の苗床のあいだを歩く"
+          },
+          {
+            "ja": "水がひたす島岸と横の植込みを巡る",
+            "en": "水がひたす島岸と横の植込みを巡る"
+          },
+          {
+            "ja": "満ちた湖と四つの庭区画、その外周と十字路へ",
+            "en": "満ちた湖と四つの庭区画、その外周と十字路へ"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "lake-garden"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t13-w05-stage-1",
+          "geographyPreset": "G04",
+          "generatorVariant": "t13-w05-physical-1",
+          "physicalPredicate": "T13-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t13:t13-w05-lake"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t13-w05-stage-2",
+          "geographyPreset": "G04",
+          "generatorVariant": "t13-w05-physical-2",
+          "physicalPredicate": "T13-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t13:t13-w05-lake"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t13-w05-stage-3",
+          "geographyPreset": "G04",
+          "generatorVariant": "t13-w05-physical-3",
+          "physicalPredicate": "T13-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t13:t13-w05-lake"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "skyContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w05-lake-mesh",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "skyContent": {
+        "schemaVersion": "t13-sky-content-v1",
+        "world": "W05",
+        "chapters": [
+          "浅い湖岸と縦の苗床のあいだを歩く",
+          "水がひたす島岸と横の植込みを巡る",
+          "満ちた湖と四つの庭区画、その外周と十字路へ"
+        ],
+        "destinationLandmarkId": "lake-garden",
+        "landmarkAsset": "core:obstacle-bench",
+        "places": [
+          {
+            "id": "lake-garden",
+            "nameJa": "湖に面した区画庭",
+            "asset": "core:obstacle-bench"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL17",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w05-lake-mesh",
+          "resourceRef": "mega-mega-expansion-t13:pl17-lake-mesh",
+          "projectionRevision": "pl17-lake-basin-v3"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-13-06",
+      "slug": "t13-w06",
+      "gate": "G13B",
+      "name": {
+        "ja": "空中水路の集落",
+        "en": "The Aerial Waterway Settlement"
+      },
+      "geography": {
+        "preset": "G14",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL15",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "island-zonation",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "cloud-meadow",
+            "biome": "t13-cloud-meadow",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "canopy-garden",
+            "biome": "t13-canopy-garden",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "stone-landing",
+            "biome": "t13-stone-landing",
+            "share": 0.4,
+            "weight": 0.4
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "entrance",
+          "dx": 0,
+          "dy": 0,
+          "role": "entrance"
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "water-house",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "canal-well",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t13-w06-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 8,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t13-w06-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t13-waterway-and-doorways",
+        "floors": [
+          {
+            "milestone": "thin-water-north-south",
+            "requiredLandmarkIds": [
+              "water-house",
+              "canal-well"
+            ]
+          },
+          {
+            "milestone": "wide-water-east-west",
+            "requiredLandmarkIds": [
+              "water-house",
+              "canal-well"
+            ]
+          },
+          {
+            "milestone": "full-water-open-courts",
+            "requiredLandmarkIds": [
+              "water-house",
+              "canal-well"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t13-w06-waterways",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-06-01",
+        "rationale": "Complete genuine Poisson/Gabriel Raw is retained. A connected induced Gabriel district keeps every edge between its selected sites. G14 land and moisture select the static water-bearing subset; the real path raster and offset pedestrian quays form suspended channels, loops and crossings. G14 actual delta land/elevation/moisture condition deck width, water-bearing reaches and planted household terraces. Unroofed inhabited masonry rooms have real walls and changing door access. Unlike a natural inland-sea ring, island tree, paper mesh or retained lake basin."
+      },
+      "card": {
+        "summary": "Walk beside water suspended over the sky, choose looping quays and enter the small houses around their junctions.",
+        "summaryJa": "空に掛かる水路の堤を歩き、分岐の住区と庭先を見つける。橋と家の戸口を選んで巡る。",
+        "hooks": [
+          {
+            "ja": "細い通水路と家の南北の戸口をたどる",
+            "en": "細い通水路と家の南北の戸口をたどる"
+          },
+          {
+            "ja": "水が広がる堤を回り、東西に開いた家々へ",
+            "en": "水が広がる堤を回り、東西に開いた家々へ"
+          },
+          {
+            "ja": "広い水路と四方の戸口、庭先の回遊を見つける",
+            "en": "広い水路と四方の戸口、庭先の回遊を見つける"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "water-house"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t13-w06-stage-1",
+          "geographyPreset": "G14",
+          "generatorVariant": "t13-w06-physical-1",
+          "physicalPredicate": "T13-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t13:t13-w06-waterways"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t13-w06-stage-2",
+          "geographyPreset": "G14",
+          "generatorVariant": "t13-w06-physical-2",
+          "physicalPredicate": "T13-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t13:t13-w06-waterways"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t13-w06-stage-3",
+          "geographyPreset": "G14",
+          "generatorVariant": "t13-w06-physical-3",
+          "physicalPredicate": "T13-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t13:t13-w06-waterways"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "skyContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w06-waterway-network",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "skyContent": {
+        "schemaVersion": "t13-sky-content-v1",
+        "world": "W06",
+        "chapters": [
+          "細い通水路と家の南北の戸口をたどる",
+          "水が広がる堤を回り、東西に開いた家々へ",
+          "広い水路と四方の戸口、庭先の回遊を見つける"
+        ],
+        "destinationLandmarkId": "water-house",
+        "landmarkAsset": "core:obstacle-bench",
+        "places": [
+          {
+            "id": "water-house",
+            "nameJa": "水路に面した共同家",
+            "asset": "core:obstacle-bench"
+          },
+          {
+            "id": "canal-well",
+            "nameJa": "堤の共同井戸",
+            "asset": "core:obstacle-well"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL15",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w06-waterway-network",
+          "resourceRef": "mega-mega-expansion-t13:pl15-waterway-network",
+          "projectionRevision": "pl15-aerial-waterways-v4"
+        }
+      }
+    }
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "colorGrading": [
+          {
+            "type": "desaturation",
+            "strength": 0.12
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0,
+          "palette": {
+            "accent": "#c8a060",
+            "base": "#8a92a0",
+            "body": "#6a7a58",
+            "emissive": "#e8f0ff",
+            "leaf": "#8a9870",
+            "line": "#2a3040",
+            "outline": "#0c1018",
+            "petal": "#c8c8b0",
+            "secondary": "#c0c8d4",
+            "stem": "#4a5440",
+            "thorn": "#2a3024"
+          },
+          "theme": "core:scene-geometry-neutral"
+        },
+        "decorationSets": [],
+        "description": "World04-specific readable mineral concourses, deep empty sky gulfs and restrained horizontal wind. No cloud glyph stamps or opaque floor veils.",
+        "fog": {
+          "color": "#d0d8e8",
+          "mode": "drifting-bands",
+          "opacity": 0.025,
+          "scale": 1.1,
+          "speed": 0.7
+        },
+        "id": "t13-w04-storm",
+        "lighting": {
+          "ambientColor": "#c0c8d8",
+          "ambientIntensity": 0.82
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "嵐の外縁回廊 / Clear Storm Concourses",
+        "particleEmitters": [
+          "pe-t13-wind-streaks"
+        ],
+        "surfaceTreatmentSets": [
+          "t13-w04-lip",
+          "st-t13-storm-void",
+          "st-t13-storm-underside"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t13",
+          "vs-t13-c",
+          "openness-corridor-over-void",
+          "density-sparse",
+          "register-aerial-wild",
+          "mood-tense",
+          "scale-vast",
+          "light-overcast-dim"
+        ]
+      },
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0,
+          "palette": {
+            "accent": "#cbb784",
+            "base": "#92a58c",
+            "body": "#73a05d",
+            "emissive": "#e8f0ff",
+            "leaf": "#527b43",
+            "line": "#2a3040",
+            "outline": "#0c1018",
+            "petal": "#e7d998",
+            "secondary": "#b4d0df",
+            "stem": "#4a5440",
+            "thorn": "#2a3024"
+          },
+          "theme": "core:scene-geometry-neutral"
+        },
+        "decorationSets": [],
+        "description": "Distinct blue lake water, pale unsupported atmospheric sky, soil gardens and real crossing decks. No opaque floor veils or cloud glyph stamps.",
+        "fog": {
+          "color": "#d0d8e8",
+          "mode": "drifting-bands",
+          "opacity": 0.015,
+          "scale": 1.1,
+          "speed": 0.7
+        },
+        "id": "t13-w05-lake",
+        "lighting": {
+          "ambientColor": "#c0c8d8",
+          "ambientIntensity": 0.82
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "雲上湖の島庭 / Clear Sky Lake",
+        "particleEmitters": [
+          "pe-t13-high-motes"
+        ],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t13",
+          "vs-t13-c",
+          "openness-corridor-over-void",
+          "density-sparse",
+          "register-aerial-wild",
+          "mood-tense",
+          "scale-vast",
+          "light-overcast-dim"
+        ]
+      },
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0,
+          "palette": {
+            "accent": "#d8cbaa",
+            "base": "#c0b799",
+            "body": "#b58e6c",
+            "emissive": "#e8f0ff",
+            "leaf": "#6c8e65",
+            "line": "#2a3040",
+            "outline": "#0c1018",
+            "petal": "#e7d998",
+            "secondary": "#a9c7dd",
+            "stem": "#4a5440",
+            "thorn": "#2a3024"
+          },
+          "theme": "core:scene-geometry-neutral"
+        },
+        "decorationSets": [],
+        "description": "Pale unsupported sky, narrow blue aqueducts, limestone walking banks and warm brick household walls. Static terrain is readable with FX off.",
+        "fog": {
+          "color": "#d0d8e8",
+          "mode": "drifting-bands",
+          "opacity": 0.015,
+          "scale": 1.1,
+          "speed": 0.7
+        },
+        "id": "t13-w06-waterways",
+        "lighting": {
+          "ambientColor": "#c0c8d8",
+          "ambientIntensity": 0.82
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "空中水路の集落 / Aerial Waterways",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t13",
+          "vs-t13-c",
+          "openness-corridor-over-void",
+          "density-sparse",
+          "register-aerial-wild",
+          "mood-tense",
+          "scale-vast",
+          "light-overcast-dim"
+        ]
+      }
+    ],
+    "surfaceTreatmentSets": [
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 0.5,
+        "entries": [
+          {
+            "blend": "screen",
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 0.08,
+            "tint": "#c8d0e0"
+          }
+        ],
+        "id": "t13-w04-lip",
+        "name": "World04 subtle exposed lip",
+        "placement": {
+          "density": 1,
+          "mode": "floor-edge"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t13",
+          "role-floor"
+        ],
+        "target": "floor"
+      }
+    ]
+  }
+}

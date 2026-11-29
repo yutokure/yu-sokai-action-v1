@@ -1,0 +1,1559 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T19",
+  "categoryNameJa": "Cyber・Digital",
+  "packageId": "mega-mega-expansion-t19",
+  "version": "0.6.0",
+  "activeGates": [
+    "G19A",
+    "G19B"
+  ],
+  "visualBundleCategory": "T19",
+  "audioSceneId": "as-t19",
+  "atmosphereProfileId": "at-t19",
+  "notes": [
+    "G19A Worlds01–02. Original W01 retained as actual predecessor; W02 uses live Raw PL45.",
+    "Optional scenery counts are not guaranteed; actual three-stream exchange, progression, three reached Biomes and meaningful Depth remain required.",
+    "Independent review, human C10/C22 and target-device performance remain pending."
+  ],
+  "biomes": [
+    {
+      "id": "t19-packet-trunk",
+      "name": "幹線パケット路",
+      "description": "Open signal trunks constrained by actual graph edges.",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t19:vs-t19-b",
+      "tags": [
+        "mme",
+        "t19",
+        "packet-trunk"
+      ]
+    },
+    {
+      "id": "t19-switching-yard",
+      "name": "交換ポート",
+      "description": "Junction courts where several actual source streams meet.",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t19:vs-t19-b",
+      "tags": [
+        "mme",
+        "t19",
+        "switching-yard"
+      ]
+    },
+    {
+      "id": "t19-archive-bank",
+      "name": "記憶バンク",
+      "description": "Persistent code banks between transmission paths.",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t19:vs-t19-b",
+      "tags": [
+        "mme",
+        "t19",
+        "archive-bank"
+      ]
+    },
+    {
+      "id": "t19-cold-buffer",
+      "name": "冷却バッファ",
+      "description": "Quiet thermal buffers at service edges.",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t19:vs-t19-b",
+      "tags": [
+        "mme",
+        "t19",
+        "cold-buffer"
+      ]
+    },
+    {
+      "id": "t19-invalid-page",
+      "name": "欠落ページ",
+      "description": "Disconnected or corrupted address boundaries; never a progression excuse.",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t19:vs-t19-b",
+      "tags": [
+        "mme",
+        "t19",
+        "invalid-page"
+      ]
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "exchange-port",
+      "class": "primary",
+      "nameJa": "交換ポート",
+      "intent": "A real meeting of independently sourced signal paths; required where specified."
+    },
+    {
+      "id": "address-threshold",
+      "class": "secondary",
+      "nameJa": "アドレス境界",
+      "intent": "A conditional crossing between different computational uses."
+    },
+    {
+      "id": "orphan-data",
+      "class": "minor",
+      "nameJa": "孤立したデータ",
+      "intent": "Optional source-conditioned remnants without a fixed count or visit order."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL45",
+      "resourceId": "pl45-maintenance-traces",
+      "contractVersion": "mme-pipeline-library-v2",
+      "gate": "G19A",
+      "reason": "The genuine runtime Raw Eller tile-map governs physical copper trace passages and insulating wall0. Depth-specific test jumpers and service courts consume witnessed zero separators; native formal G33 bus remains protected."
+    },
+    {
+      "plId": "PL18",
+      "resourceId": "pl18-cooling-skeleton",
+      "contractVersion": "mme-pipeline-library-v2",
+      "gate": "G19A",
+      "reason": "Genuine Runtime BSP room centroids, Delaunay, MST paths and original mask govern terrain-admitted cooling benches and carrier finishes. Native G19 valley/rim ownership remains unchanged.",
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "points": {
+          "node": "centroids",
+          "port": "points",
+          "type": "point-set"
+        },
+        "delaunay": {
+          "node": "delaunay",
+          "port": "graph",
+          "type": "graph"
+        },
+        "tree": {
+          "node": "mst",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL44",
+      "resourceId": "pl44-execution-cycles",
+      "contractVersion": "mme-pipeline-library-v2",
+      "gate": "G19B",
+      "reason": "Genuine Runtime backtracker plus braid .75 cycles retain walkable rigid loop geometry; native G28 terrain admits physical register interiors. Versioned finite work declaration counts all961 logical cells rather than the historical144 planning budget, without changing graph, kernel, cell/memory caps or Raw interpretation.",
+      "budget": {
+        "iterations": 961,
+        "steps": 2416,
+        "cells": 5120,
+        "nodes": 1
+      }
+    }
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-19-01",
+      "slug": "t19-w01",
+      "gate": "G19A",
+      "name": {
+        "ja": "データ河川の合流市",
+        "en": "Data-river Confluence City"
+      },
+      "geography": {
+        "preset": "G14",
+        "size": 64,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL26",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "voronoi-ecology",
+        "fields": [
+          "elevation",
+          "moisture",
+          "temperature"
+        ],
+        "archetypes": [
+          {
+            "id": "packet-trunk",
+            "biome": "t19-packet-trunk",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "switching-yard",
+            "biome": "t19-switching-yard",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "archive-bank",
+            "biome": "t19-archive-bank",
+            "share": 0.4,
+            "weight": 0.4
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "packet-exchange-front",
+          "dx": 0,
+          "dy": 0,
+          "role": "packet-interchange",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "confluence-exchange",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t19-w01-exploration",
+        "archetypeId": "graph-junctions-and-memory-banks",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t19-w01-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t19-w01-packet-memory-layers",
+        "floors": [
+          {
+            "milestone": "input-buffer-fans",
+            "requiredLandmarkIds": [
+              "confluence-exchange"
+            ]
+          },
+          {
+            "milestone": "write-cache-corridors",
+            "requiredLandmarkIds": [
+              "confluence-exchange"
+            ]
+          },
+          {
+            "milestone": "read-only-page-banks",
+            "requiredLandmarkIds": [
+              "confluence-exchange"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t19-b",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-07-04",
+        "rationale": "Original G14 native delta stays intact, but actual PL26 relative-neighbourhood/quarter-junction structure creates transmission arms and weighted-room memory banks. Three convergent computational paths, input fan/write cache/read-only page traversal, and conditional packet remnants replace industrial canal logistics. No water recolour or fixed route."
+      },
+      "card": {
+        "summary": "Walk signal trunks between memory banks to a real multi-stream exchange.",
+        "summaryJa": "記憶バンクの間を通る信号路をたどり、複数のデータ流が出会う交換器を見つける。",
+        "hooks": [
+          {
+            "ja": "複数流が出会う交換ポート",
+            "en": "True graph-degree exchange ports"
+          },
+          {
+            "ja": "書込みキャッシュと読取り専用ページ",
+            "en": "Write caches and read-only page banks"
+          },
+          {
+            "ja": "静かな余白へ残るパケット",
+            "en": "Conditional packet remnants in quiet gaps"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "confluence-exchange"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t19-w01-stage-1",
+          "geographyPreset": "G14",
+          "generatorVariant": "t19-w01-physical-1",
+          "physicalPredicate": "T19-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t19:vs-t19-b"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t19-w01-stage-2",
+          "geographyPreset": "G14",
+          "generatorVariant": "t19-w01-physical-2",
+          "physicalPredicate": "T19-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t19:vs-t19-b"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t19-w01-stage-3",
+          "geographyPreset": "G14",
+          "generatorVariant": "t19-w01-physical-3",
+          "physicalPredicate": "T19-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t19:vs-t19-b"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "digitalContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "digitalContent": {
+        "schemaVersion": "t19-digital-content-v1",
+        "world": "W01",
+        "geographyPreset": "G14",
+        "chapters": [
+          "入力ファンと静かな待機バッファ",
+          "書込みキャッシュの分岐回廊",
+          "読取り専用ページと合流ポート"
+        ],
+        "destinationLandmarkId": "confluence-exchange",
+        "landmarkAsset": "core:obstacle-avatar-terminal",
+        "places": [
+          {
+            "id": "confluence-exchange",
+            "nameJa": "多流交換端末",
+            "asset": "core:obstacle-avatar-terminal"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL26",
+          "file": "authoring/mme/content/sources/t16-highway-pl26.v1.json",
+          "fileSha256": "9793223e3255fe5fc7387f10cd1252c3a1e1c29f6ced077371d95a78ea849a3d",
+          "projectionRevision": "pl26-data-confluence-v1",
+          "poolId": "t16-highway-pl26-v1",
+          "poolSha256": "91ed25be455a12527b6eec017e1fd8e0c4f98684d90beb894751fe70471e884e"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-19-02",
+      "slug": "t19-w02",
+      "gate": "G19A",
+      "name": {
+        "ja": "回路基板の保守迷路",
+        "en": "Circuit Board Maintenance Labyrinth"
+      },
+      "geography": {
+        "preset": "G33",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL45",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "elevation",
+          "moisture",
+          "temperature"
+        ],
+        "archetypes": [
+          {
+            "id": "switching-yard",
+            "biome": "t19-switching-yard",
+            "share": 0.31,
+            "weight": 0.31
+          },
+          {
+            "id": "archive-bank",
+            "biome": "t19-archive-bank",
+            "share": 0.36,
+            "weight": 0.36
+          },
+          {
+            "id": "invalid-page",
+            "biome": "t19-invalid-page",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "maintenance-socket",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t19-w02-exploration",
+        "archetypeId": "row-set-traces-and-maintenance-buses",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t19-w02-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t19-w02-maintenance-planes",
+        "floors": [
+          {
+            "milestone": "sealed-trace-plane",
+            "requiredLandmarkIds": [
+              "maintenance-socket"
+            ]
+          },
+          {
+            "milestone": "test-jumper-plane",
+            "requiredLandmarkIds": [
+              "maintenance-socket"
+            ]
+          },
+          {
+            "milestone": "service-court-plane",
+            "requiredLandmarkIds": [
+              "maintenance-socket"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t19-b",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-10-04",
+        "rationale": "The native formal G33 arterial bus and world-origin board addresses enclose actual runtime Eller wall/passages. A source-leaf repair socket and wall0-supported test jumpers create trace-scale maintenance detours and emergent loops; this is neither Wilson substation pads nor W01 open graph exchange nor a renamed Standard maze."
+      },
+      "card": {
+        "summary": "Follow copper traces from broad maintenance buses into a row-set maze and find a source-supported repair socket.",
+        "summaryJa": "太い保守busから細い銅配線の迷路へ入り、未接続の保守socketを見つける。",
+        "hooks": [
+          {
+            "ja": "基板を区切る保守busと細い配線",
+            "en": "Broad service buses cross fine trace corridors."
+          },
+          {
+            "ja": "試験jumperと保守courtの層",
+            "en": "Source wall separators become test jumpers and service courts."
+          },
+          {
+            "ja": "配線の葉に残る保守socket",
+            "en": "A repair socket sits at a genuine source trace leaf."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "maintenance-socket"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t19-w02-stage-1",
+          "geographyPreset": "G33",
+          "generatorVariant": "t19-w02-physical-1",
+          "physicalPredicate": "T19-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t19:vs-t19-b"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t19-w02-stage-2",
+          "geographyPreset": "G33",
+          "generatorVariant": "t19-w02-physical-2",
+          "physicalPredicate": "T19-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t19:vs-t19-b"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t19-w02-stage-3",
+          "geographyPreset": "G33",
+          "generatorVariant": "t19-w02-physical-3",
+          "physicalPredicate": "T19-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t19:vs-t19-b"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "digitalContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "digitalContent": {
+        "schemaVersion": "t19-digital-content-v1",
+        "world": "W02",
+        "geographyPreset": "G33",
+        "chapters": [
+          "封止された銅配線と保守socket",
+          "試験jumperがつなぐ検査層",
+          "保守courtと静かな未接続頁"
+        ],
+        "destinationLandmarkId": "maintenance-socket",
+        "landmarkAsset": "core:obstacle-data-pillar",
+        "places": [
+          {
+            "id": "maintenance-socket",
+            "nameJa": "配線の葉の保守socket",
+            "asset": "core:obstacle-data-pillar"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL45",
+          "bindingId": "w02-maintenance-traces",
+          "resourceRef": "mega-mega-expansion-t19:pl45-maintenance-traces",
+          "projectionRevision": "pl45-circuit-service-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w02-maintenance-traces",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-19-03",
+      "slug": "t19-w03",
+      "gate": "G19A",
+      "name": {
+        "ja": "サーバーの冷却谷",
+        "en": "Server Cooling Canyon"
+      },
+      "geography": {
+        "preset": "G19",
+        "size": 64,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL18",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "ridge-valley",
+        "fields": [
+          "elevation",
+          "moisture",
+          "temperature"
+        ],
+        "archetypes": [
+          {
+            "id": "cold-buffer",
+            "biome": "t19-cold-buffer",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "archive-bank",
+            "biome": "t19-archive-bank",
+            "share": 0.36,
+            "weight": 0.36
+          },
+          {
+            "id": "switching-yard",
+            "biome": "t19-switching-yard",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "canyon-cooling-contact",
+          "dx": 0,
+          "dy": 0,
+          "role": "canyon-intake-and-opposed-server-benches",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "cooling-manifold",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t19-w03-exploration",
+        "archetypeId": "canyon-bsp-thermal-benches",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t19-w03-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t19-w03-thermal-sections",
+        "floors": [
+          {
+            "milestone": "intake-fins",
+            "requiredLandmarkIds": [
+              "cooling-manifold"
+            ]
+          },
+          {
+            "milestone": "loaded-exhaust",
+            "requiredLandmarkIds": [
+              "cooling-manifold"
+            ]
+          },
+          {
+            "milestone": "open-service-gallery",
+            "requiredLandmarkIds": [
+              "cooling-manifold"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t19-c",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-09-06",
+        "rationale": "G19 canyon floor, discontinuous twin rims and plateau remain native. Genuine runtime PL18 BSP rooms and MST paths determine terrain-admitted thermal fins, hot benches and service carriers. Open canyon and irregular rack silhouettes replace enclosed cold chambers, fixed routes and a uniform maze."
+      },
+      "card": {
+        "summary": "Explore a silent cooling canyon between native rims and source-bounded server fins.",
+        "summaryJa": "峡谷の吸気帯から尾根際のserver設備を探り、冷却manifoldを見つける。",
+        "hooks": [
+          {
+            "ja": "谷底と二つのrim",
+            "en": "Canyon floor and two broken rims."
+          },
+          {
+            "ja": "BSP区画と地形に沿う放熱fin",
+            "en": "BSP thermal fins admitted by native terrain."
+          },
+          {
+            "ja": "稼働層から停止galleryへ",
+            "en": "Loaded racks become open service galleries."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "cooling-manifold"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t19-w03-stage-1",
+          "geographyPreset": "G19",
+          "generatorVariant": "t19-w03-physical-1",
+          "physicalPredicate": "T19-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t19:vs-t19-c"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t19-w03-stage-2",
+          "geographyPreset": "G19",
+          "generatorVariant": "t19-w03-physical-2",
+          "physicalPredicate": "T19-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t19:vs-t19-c"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t19-w03-stage-3",
+          "geographyPreset": "G19",
+          "generatorVariant": "t19-w03-physical-3",
+          "physicalPredicate": "T19-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t19:vs-t19-c"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "digitalContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "digitalContent": {
+        "schemaVersion": "t19-digital-content-v1",
+        "world": "W03",
+        "geographyPreset": "G19",
+        "chapters": [
+          "谷底の吸気と短い放熱フィン",
+          "稼働rackと長い排気仕切り",
+          "停止室と開いた横断gallery"
+        ],
+        "destinationLandmarkId": "cooling-manifold",
+        "landmarkAsset": "core:obstacle-server-rack",
+        "places": [
+          {
+            "id": "cooling-manifold",
+            "nameJa": "谷際の冷却制御rack",
+            "asset": "core:obstacle-server-rack"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL18",
+          "bindingId": "w03-cooling-skeleton",
+          "resourceRef": "mega-mega-expansion-t19:pl18-cooling-skeleton",
+          "projectionRevision": "pl18-canyon-cooling-v2"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w03-cooling-skeleton",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-19-04",
+      "slug": "t19-w04",
+      "gate": "G19B",
+      "name": {
+        "ja": "断片化ファイル庭園",
+        "en": "Fragmented File Garden"
+      },
+      "geography": {
+        "preset": "G35",
+        "size": 64,
+        "noiseABI": "mme-noise-v2",
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL42",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "elevation",
+          "moisture",
+          "temperature"
+        ],
+        "archetypes": [
+          {
+            "id": "invalid-page",
+            "biome": "t19-invalid-page",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "cold-buffer",
+            "biome": "t19-cold-buffer",
+            "share": 0.33,
+            "weight": 0.33
+          },
+          {
+            "id": "archive-bank",
+            "biome": "t19-archive-bank",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "file-index-root",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t19-w04-exploration",
+        "archetypeId": "fractured-opaque-page-garden",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t19-w04-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t19-w04-file-erosion",
+        "floors": [
+          {
+            "milestone": "loose-folded-corners",
+            "requiredLandmarkIds": [
+              "file-index-root"
+            ]
+          },
+          {
+            "milestone": "binding-spines",
+            "requiredLandmarkIds": [
+              "file-index-root"
+            ]
+          },
+          {
+            "milestone": "missing-page-cores",
+            "requiredLandmarkIds": [
+              "file-index-root"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t19-c",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-17-06",
+        "rationale": "Genuine G35 fractures and protected memory bridges cut opaque PL42 pages into a quiet loose-leaf garden. Page geometry forms folded corners, binding spines and missing cores; climate trial beds, regular rooms and industrial wiring are absent. Native void is never filled."
+      },
+      "card": {
+        "summary": "Find a surviving file index across broken page gardens.",
+        "summaryJa": "割れ目の向こうの頁群を渡り、残されたファイル索引を探す。",
+        "hooks": [
+          {
+            "ja": "裂け目で切れた頁群",
+            "en": "Pages cut by native fractures."
+          },
+          {
+            "ja": "頁の折り角と背を回る",
+            "en": "Turn around real page folds and spines."
+          },
+          {
+            "ja": "欠落した頁と静かな余白",
+            "en": "Missing pages and quiet margins."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "file-index-root"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t19-w04-stage-1",
+          "geographyPreset": "G35",
+          "generatorVariant": "t19-w04-physical-1",
+          "physicalPredicate": "T19-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t19:vs-t19-c"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t19-w04-stage-2",
+          "geographyPreset": "G35",
+          "generatorVariant": "t19-w04-physical-2",
+          "physicalPredicate": "T19-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t19:vs-t19-c"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t19-w04-stage-3",
+          "geographyPreset": "G35",
+          "generatorVariant": "t19-w04-physical-3",
+          "physicalPredicate": "T19-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t19:vs-t19-c"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "digitalContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "digitalContent": {
+        "schemaVersion": "t19-digital-content-v1",
+        "world": "W04",
+        "geographyPreset": "G35",
+        "chapters": [
+          "折り角の残る頁の庭",
+          "背表紙と綴じ糸の区画",
+          "欠落頁と残された索引"
+        ],
+        "destinationLandmarkId": "file-index-root",
+        "landmarkAsset": "core:obstacle-memory-stack",
+        "places": [
+          {
+            "id": "file-index-root",
+            "nameJa": "断片頁のファイル索引",
+            "asset": "core:obstacle-memory-stack"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL42",
+          "file": "authoring/mme/content/sources/t17-terraform-pl42.v1.json",
+          "fileSha256": "3d54f4f1870ff98e57b5c8b954f9551a6824e1e6c4e38a4b19a35dcf785672af",
+          "poolId": "t17-w06-pl42-source-pool-v1",
+          "poolSha256": "0181161552cfe19094b799a3b0a8a04da9ef69264564328a166cec3af765f1f9",
+          "projectionRevision": "pl42-fractured-file-garden-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-19-05",
+      "slug": "t19-w05",
+      "gate": "G19B",
+      "name": {
+        "ja": "演算中枢の同心環",
+        "en": "Concentric Compute Core"
+      },
+      "geography": {
+        "preset": "G28",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL44",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "coast-gradient",
+        "fields": [
+          "elevation",
+          "moisture",
+          "temperature"
+        ],
+        "archetypes": [
+          {
+            "id": "packet-trunk",
+            "biome": "t19-packet-trunk",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "archive-bank",
+            "biome": "t19-archive-bank",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "cold-buffer",
+            "biome": "t19-cold-buffer",
+            "share": 0.32,
+            "weight": 0.32
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "execution-clock",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t19-w05-exploration",
+        "archetypeId": "annular-source-loop-equipment-courts",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t19-w05-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t19-w05-execution-density",
+        "floors": [
+          {
+            "milestone": "vertical-registers",
+            "requiredLandmarkIds": [
+              "execution-clock"
+            ]
+          },
+          {
+            "milestone": "crosswise-registers",
+            "requiredLandmarkIds": [
+              "execution-clock"
+            ]
+          },
+          {
+            "milestone": "filled-execution-cores",
+            "requiredLandmarkIds": [
+              "execution-clock"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t19-a",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-13-04",
+        "rationale": "G28 native inner/outer water, medial wall doors and coast route remain readonly. Genuine Raw PL44 fundamental cycles become walkable closed equipment aisles with rigid source geometry; their interiors form register layouts and compact execution cores. This uses occupied machine islands and returning native concourses, not storm-cut erosion, a Cartesian maze paste or W02 Eller tree recoloring."
+      },
+      "card": {
+        "summary": "Circle a silent compute ring, turn around source-loop equipment islands and find the execution clock.",
+        "summaryJa": "静かな演算環を周回し、閉路の設備島を回って演算時計を見つける。",
+        "hooks": [
+          {
+            "ja": "水に挟まれた二つのconcourseと門",
+            "en": "Native doors join inner and outer concourses."
+          },
+          {
+            "ja": "本物の閉路が囲む演算設備",
+            "en": "Real source loops surround physical equipment."
+          },
+          {
+            "ja": "縦列から横列、密なcoreへ",
+            "en": "Registers turn from columns to rows and compact cores."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "execution-clock"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t19-w05-stage-1",
+          "geographyPreset": "G28",
+          "generatorVariant": "t19-w05-physical-1",
+          "physicalPredicate": "T19-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t19:vs-t19-a"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t19-w05-stage-2",
+          "geographyPreset": "G28",
+          "generatorVariant": "t19-w05-physical-2",
+          "physicalPredicate": "T19-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t19:vs-t19-a"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t19-w05-stage-3",
+          "geographyPreset": "G28",
+          "generatorVariant": "t19-w05-physical-3",
+          "physicalPredicate": "T19-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t19:vs-t19-a"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "digitalContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "digitalContent": {
+        "schemaVersion": "t19-digital-content-v1",
+        "world": "W05",
+        "geographyPreset": "G28",
+        "chapters": [
+          "起動待ちの縦列レジスタ",
+          "横列の演算室と戻る回廊",
+          "密な演算coreと残る周回路"
+        ],
+        "destinationLandmarkId": "execution-clock",
+        "landmarkAsset": "core:obstacle-data-pillar",
+        "places": [
+          {
+            "id": "execution-clock",
+            "nameJa": "閉路の演算時計",
+            "asset": "core:obstacle-data-pillar"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL44",
+          "bindingId": "w05-execution-cycles",
+          "resourceRef": "mega-mega-expansion-t19:pl44-execution-cycles",
+          "projectionRevision": "pl44-annular-execution-courts-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w05-execution-cycles",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-19-06",
+      "slug": "t19-w06",
+      "gate": "G19B",
+      "name": {
+        "ja": "仮想都市の境界層",
+        "en": "Boundary Layers of the Virtual City"
+      },
+      "geography": {
+        "preset": "G34",
+        "size": 64,
+        "noiseABI": "mme-noise-v2",
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL43",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "voronoi-ecology",
+        "fields": [
+          "elevation",
+          "moisture",
+          "temperature"
+        ],
+        "archetypes": [
+          {
+            "id": "invalid-page",
+            "biome": "t19-invalid-page",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "cold-buffer",
+            "biome": "t19-cold-buffer",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "switching-yard",
+            "biome": "t19-switching-yard",
+            "share": 0.32,
+            "weight": 0.32
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "boundary-relay",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t19-w06-exploration",
+        "archetypeId": "power-district-interface-apertures",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t19-w06-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t19-w06-urban-aperture-phase",
+        "floors": [
+          {
+            "milestone": "front-interface",
+            "requiredLandmarkIds": [
+              "boundary-relay"
+            ]
+          },
+          {
+            "milestone": "side-interface",
+            "requiredLandmarkIds": [
+              "boundary-relay"
+            ]
+          },
+          {
+            "milestone": "rear-interface",
+            "requiredLandmarkIds": [
+              "boundary-relay"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t19-a",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-08-01",
+        "rationale": "Native G34 terrace city, cuts and valley road remain. Genuine PL43 power-distance districts create area hierarchy, abrupt urban uses and actual one-sided interface facades with three distinct aperture placements. Openings change real detours; this is neither PL13 house parcels nor unweighted PL42 file-page folds."
+      },
+      "card": {
+        "summary": "Walk the abrupt edges between unequal virtual districts and discover their changing apertures.",
+        "summaryJa": "大きさの異なる仮想街区の境を歩き、ずれていく開口を見つける。",
+        "hooks": [
+          {
+            "ja": "同じ路面の先で急に変わる町の密度",
+            "en": "District uses change abruptly across real power boundaries."
+          },
+          {
+            "ja": "境界壁にある実際の開口と迂回",
+            "en": "Real apertures and detours cross interface facades."
+          },
+          {
+            "ja": "段丘の道を残す静かな都市",
+            "en": "The native terrace road survives the virtual layers."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "boundary-relay"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t19-w06-stage-1",
+          "geographyPreset": "G34",
+          "generatorVariant": "t19-w06-physical-1",
+          "physicalPredicate": "T19-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t19:vs-t19-a"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t19-w06-stage-2",
+          "geographyPreset": "G34",
+          "generatorVariant": "t19-w06-physical-2",
+          "physicalPredicate": "T19-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t19:vs-t19-a"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t19-w06-stage-3",
+          "geographyPreset": "G34",
+          "generatorVariant": "t19-w06-physical-3",
+          "physicalPredicate": "T19-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t19:vs-t19-a"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "digitalContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "digitalContent": {
+        "schemaVersion": "t19-digital-content-v1",
+        "world": "W06",
+        "geographyPreset": "G34",
+        "chapters": [
+          "前面の街区と界面の通り",
+          "横へずれる開口の町",
+          "裏側の開口と残る段丘道"
+        ],
+        "destinationLandmarkId": "boundary-relay",
+        "landmarkAsset": "core:obstacle-hologram-obelisk",
+        "places": [
+          {
+            "id": "boundary-relay",
+            "nameJa": "界面の中継標",
+            "asset": "core:obstacle-hologram-obelisk"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL43",
+          "file": "authoring/mme/content/sources/t19-boundary-pl43.v1.json",
+          "fileSha256": "6b4936fee7c348a07f85e0f05fc5f1fa48d0bfca97f5c451afaca2e1bcf74330",
+          "poolId": "t19-w06-weighted-boundary-pool-v1",
+          "poolSha256": "877abb49591da705984b35739c637e8daec9366e9f73c8f1fe0b14135025b200",
+          "projectionRevision": "pl43-city-interface-apertures-v1"
+        }
+      }
+    }
+  ]
+}

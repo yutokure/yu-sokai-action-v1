@@ -1,0 +1,78 @@
+{
+  "api": "3.0",
+  "kind": "map-visual",
+  "id": "fixed-map-200-fm12",
+  "name": "Fixed Map 200 — JRPG Dungeons",
+  "version": "1.0.0",
+  "author": "Yu Sokai Action",
+  "description": "FM-12: ten authored hostile interiors. Content review / FM-07 certification pending.",
+  "mediaProfile": "normal",
+  "features": [
+    "core-procedural-assets-v1",
+    "semantic-material-bindings-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    },
+    {
+      "pack": "fantasy-shadow",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-deep-catacombs",
+        "audioScene:audio-haunted-manor",
+        "audioScene:audio-lunar-mausoleum",
+        "audioScene:audio-locale-wound",
+        "audioScene:audio-locale-echo"
+      ]
+    }
+  ],
+  "content": {
+    "fixedMaps": [
+      "maps/fm12-01.json",
+      "maps/fm12-02.json",
+      "maps/fm12-03.json",
+      "maps/fm12-04.json",
+      "maps/fm12-05.json",
+      "maps/fm12-06.json",
+      "maps/fm12-07.json",
+      "maps/fm12-08.json",
+      "maps/fm12-09.json",
+      "maps/fm12-10.json"
+    ],
+    "visualScenes": "visuals/scenes.json"
+  },
+  "exports": {
+    "fixedMap": [
+      "fm12-01",
+      "fm12-02",
+      "fm12-03",
+      "fm12-04",
+      "fm12-05",
+      "fm12-06",
+      "fm12-07",
+      "fm12-08",
+      "fm12-09",
+      "fm12-10"
+    ],
+    "visualScene": [
+      "fm12-01-scene",
+      "fm12-02-scene",
+      "fm12-03-scene",
+      "fm12-04-scene",
+      "fm12-05-scene",
+      "fm12-06-scene",
+      "fm12-07-scene",
+      "fm12-08-scene",
+      "fm12-09-scene",
+      "fm12-10-scene"
+    ]
+  }
+}

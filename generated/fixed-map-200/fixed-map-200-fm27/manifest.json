@@ -1,0 +1,66 @@
+{
+  "api": "3.0",
+  "kind": "map-visual",
+  "id": "fixed-map-200-fm27",
+  "name": "Fixed Map 200 FM27 — Dream / Surreal",
+  "version": "1.0.0",
+  "author": "Yu Sokai Action Project",
+  "description": "FM-27 Dream / Surreal theme pack: ten authored fixed-tile maps of everyday things in impossible places — an endless white corridor, a suburb adrift in the sky, a flooded school, a giant staircase under the night sky, a meadow of furniture, a station above the clouds, the inside of a giant clock, an upside-down city, a space of countless doors and an ordinary convenience store on the moon.",
+  "mediaProfile": "normal",
+  "features": [
+    "core-procedural-assets-v1",
+    "semantic-material-bindings-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    }
+  ],
+  "content": {
+    "fixedMaps": [
+      "maps/fm27-01.json",
+      "maps/fm27-02.json",
+      "maps/fm27-03.json",
+      "maps/fm27-04.json",
+      "maps/fm27-05.json",
+      "maps/fm27-06.json",
+      "maps/fm27-07.json",
+      "maps/fm27-08.json",
+      "maps/fm27-09.json",
+      "maps/fm27-10.json"
+    ],
+    "visualScenes": "visuals/scenes.json"
+  },
+  "exports": {
+    "fixedMap": [
+      "fm27-01",
+      "fm27-02",
+      "fm27-03",
+      "fm27-04",
+      "fm27-05",
+      "fm27-06",
+      "fm27-07",
+      "fm27-08",
+      "fm27-09",
+      "fm27-10"
+    ],
+    "visualScene": [
+      "fm27-01-fluorescent",
+      "fm27-02-dawn-drift",
+      "fm27-03-flood-light",
+      "fm27-04-night-stair",
+      "fm27-05-wallpaper-sun",
+      "fm27-06-evening-above",
+      "fm27-07-brass-dark",
+      "fm27-08-seam-light",
+      "fm27-09-door-dark",
+      "fm27-10-lunar-daylight"
+    ]
+  }
+}

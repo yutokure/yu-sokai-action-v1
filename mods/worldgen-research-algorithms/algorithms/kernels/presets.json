@@ -1,0 +1,337 @@
+[
+  {
+    "id": "preset-growing-tree",
+    "kind": "growing-tree",
+    "inputs": {
+      "bounds": {
+        "type": "region-bounds",
+        "required": true
+      }
+    },
+    "outputs": {
+      "map": {
+        "type": "tile-map",
+        "required": true,
+        "maxItems": 1000000
+      }
+    },
+    "raw": true,
+    "playable": true,
+    "costClass": "medium",
+    "budget": {
+      "steps": 1000000
+    },
+    "requiredHalo": 0,
+    "memoryPolicy": "owned-snapshot",
+    "maxMemoryBytes": 268435456,
+    "maxOutputCells": 1000000,
+    "params": {
+      "selection": "oldest"
+    }
+  },
+  {
+    "id": "preset-weighted-bsp",
+    "kind": "weighted-bsp",
+    "inputs": {
+      "bounds": {
+        "type": "region-bounds",
+        "required": true
+      }
+    },
+    "outputs": {
+      "rooms": {
+        "type": "room-set",
+        "required": true,
+        "maxItems": 256
+      }
+    },
+    "raw": true,
+    "playable": false,
+    "costClass": "medium",
+    "budget": {
+      "iterations": 100000
+    },
+    "requiredHalo": 0,
+    "memoryPolicy": "bounded",
+    "maxMemoryBytes": 67108864,
+    "maxOutputCells": 1000000,
+    "params": {
+      "maxRooms": 12,
+      "orientationBias": 0.8
+    }
+  },
+  {
+    "id": "preset-morphological-growth",
+    "kind": "morphological-growth",
+    "inputs": {
+      "mask": {
+        "type": "binary-mask",
+        "required": true
+      }
+    },
+    "outputs": {
+      "mask": {
+        "type": "binary-mask",
+        "required": true
+      }
+    },
+    "raw": true,
+    "playable": false,
+    "costClass": "light",
+    "budget": {
+      "iterations": 256
+    },
+    "requiredHalo": 2,
+    "memoryPolicy": "bounded",
+    "maxMemoryBytes": 67108864,
+    "maxOutputCells": 1000000,
+    "params": {
+      "iterations": 1,
+      "operation": "erode"
+    }
+  },
+  {
+    "id": "preset-voronoi",
+    "kind": "voronoi",
+    "inputs": {
+      "bounds": {
+        "type": "region-bounds",
+        "required": true
+      }
+    },
+    "outputs": {
+      "field": {
+        "type": "categorical-field",
+        "required": true,
+        "maxItems": 1000000
+      }
+    },
+    "raw": true,
+    "playable": false,
+    "costClass": "medium",
+    "budget": {
+      "evaluations": 1000000
+    },
+    "requiredHalo": 0,
+    "memoryPolicy": "bounded",
+    "maxMemoryBytes": 67108864,
+    "maxOutputCells": 1000000,
+    "params": {
+      "jitter": 0.1,
+      "siteSpacing": 4
+    }
+  },
+  {
+    "id": "preset-value-noise",
+    "kind": "value-noise",
+    "inputs": {
+      "bounds": {
+        "type": "region-bounds",
+        "required": true
+      }
+    },
+    "outputs": {
+      "field": {
+        "type": "scalar-field",
+        "required": true
+      }
+    },
+    "raw": true,
+    "playable": false,
+    "costClass": "light",
+    "budget": {
+      "cells": 1000000
+    },
+    "requiredHalo": 0,
+    "memoryPolicy": "bounded",
+    "maxMemoryBytes": 67108864,
+    "maxOutputCells": 1000000,
+    "params": {
+      "amplitude": 0.75,
+      "frequency": 0.12
+    }
+  },
+  {
+    "id": "preset-l-system",
+    "kind": "l-system",
+    "inputs": {
+      "sequence": {
+        "type": "symbol-sequence",
+        "required": true,
+        "maxItems": 65536
+      }
+    },
+    "outputs": {
+      "sequence": {
+        "type": "symbol-sequence",
+        "required": true,
+        "maxItems": 65536
+      }
+    },
+    "raw": true,
+    "playable": false,
+    "costClass": "medium",
+    "budget": {
+      "iterations": 128
+    },
+    "requiredHalo": 0,
+    "memoryPolicy": "bounded",
+    "maxMemoryBytes": 67108864,
+    "maxOutputCells": 65536,
+    "params": {
+      "iterations": 2,
+      "maxSymbols": 1024
+    }
+  },
+  {
+    "id": "preset-wfc-overlapping",
+    "kind": "wfc-overlapping",
+    "inputs": {
+      "domain": {
+        "type": "tile-domain",
+        "required": true,
+        "maxItems": 65536
+      }
+    },
+    "outputs": {
+      "map": {
+        "type": "tile-map",
+        "required": true,
+        "maxItems": 65536
+      }
+    },
+    "raw": true,
+    "playable": false,
+    "costClass": "heavy",
+    "budget": {
+      "backtracks": 100000,
+      "evaluations": 1000000,
+      "nodes": 1000000,
+      "steps": 1000000
+    },
+    "requiredHalo": 0,
+    "memoryPolicy": "change-trail",
+    "maxMemoryBytes": 67108864,
+    "maxOutputCells": 65536,
+    "params": {
+      "conditionOutput": false,
+      "maxPatterns": 256,
+      "patternSize": 2,
+      "periodicInput": false,
+      "symmetry": 1
+    }
+  },
+  {
+    "id": "preset-hill-climbing",
+    "kind": "hill-climbing",
+    "inputs": {
+      "candidates": {
+        "type": "feature-set",
+        "required": true,
+        "maxItems": 1024
+      }
+    },
+    "outputs": {
+      "candidates": {
+        "type": "feature-set",
+        "required": true,
+        "maxItems": 1024
+      }
+    },
+    "raw": true,
+    "playable": false,
+    "costClass": "medium",
+    "budget": {
+      "evaluations": 100000,
+      "iterations": 1024
+    },
+    "requiredHalo": 0,
+    "memoryPolicy": "bounded",
+    "maxMemoryBytes": 67108864,
+    "maxOutputCells": 4096,
+    "params": {
+      "geneMax": 10,
+      "geneMin": -10,
+      "genomeLength": 4,
+      "iterations": 8,
+      "maxFeatures": 1024,
+      "neighbors": 2,
+      "stepSize": 1
+    }
+  },
+  {
+    "id": "preset-map-elites",
+    "kind": "map-elites",
+    "inputs": {
+      "candidates": {
+        "type": "feature-set",
+        "required": true,
+        "maxItems": 1024
+      }
+    },
+    "outputs": {
+      "candidates": {
+        "type": "feature-set",
+        "required": true,
+        "maxItems": 1024
+      }
+    },
+    "raw": true,
+    "playable": false,
+    "costClass": "heavy",
+    "budget": {
+      "archive": 100000,
+      "candidates": 100000,
+      "evaluations": 100000,
+      "iterations": 1024
+    },
+    "requiredHalo": 0,
+    "memoryPolicy": "bounded",
+    "maxMemoryBytes": 67108864,
+    "maxOutputCells": 4096,
+    "params": {
+      "archiveCapacity": 64,
+      "batchSize": 2,
+      "descriptorBins": 8,
+      "geneMax": 10,
+      "geneMin": -10,
+      "genomeLength": 4,
+      "iterations": 8,
+      "maxFeatures": 1024,
+      "mutationCount": 1,
+      "stepSize": 2
+    }
+  },
+  {
+    "id": "preset-markov-chain-pcg",
+    "kind": "markov-chain-pcg",
+    "inputs": {
+      "field": {
+        "type": "categorical-field",
+        "required": true,
+        "maxItems": 65536
+      }
+    },
+    "outputs": {
+      "map": {
+        "type": "tile-map",
+        "required": true,
+        "maxItems": 65536
+      }
+    },
+    "raw": true,
+    "playable": false,
+    "costClass": "medium",
+    "budget": {
+      "cells": 1000000,
+      "evaluations": 1000000
+    },
+    "requiredHalo": 0,
+    "memoryPolicy": "bounded",
+    "maxMemoryBytes": 33554432,
+    "maxOutputCells": 65536,
+    "params": {
+      "temperature": 0.8
+    }
+  }
+]

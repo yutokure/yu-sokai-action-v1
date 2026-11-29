@@ -1,0 +1,40 @@
+{
+  "api": "3.0",
+  "minimumRuntime": "4.0.0",
+  "features": [
+    "global-field-seeding-v1",
+    "indexed-map-output-v1",
+    "local-biome-scenes-v1",
+    "filtered-decorations-v1",
+    "candidate-landmarks-v1",
+    "fixed-region-map-v1",
+    "resource-federation-v1",
+    "terrain-modifiers-v1",
+    "terrain-modifiers-v2",
+    "modifier-kernels-v1",
+    "core-procedural-assets-v1"
+  ],
+  "kind": "map-visual",
+  "id": "fantasy-realms-core",
+  "name": "Fantasy Realms Common Core",
+  "version": "1.1.0",
+  "author": "Fantasy Realms Project",
+  "description": "星門、環状紋、失われた古道を共有するFantasy Realms共通基盤。",
+  "usePolicy": "self-only",
+  "content": {
+    "decorationSets": "visuals/decorations.json",
+    "animations": "visuals/animations.json",
+    "particleEmitters": "visuals/particles.json"
+  },
+  "exports": {
+    "decorationSet": [
+      "shared-motifs"
+    ],
+    "animation": [
+      "star-gate-pulse"
+    ],
+    "particleEmitter": [
+      "gate-dust"
+    ]
+  }
+}

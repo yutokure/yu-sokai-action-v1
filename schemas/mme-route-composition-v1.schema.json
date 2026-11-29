@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:yu-sokai-action:mme:route-composition:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "archetype",
+    "k1Ref",
+    "plan",
+    "entryAnchorId",
+    "maxSpawnAccessDistance",
+    "riverRelation",
+    "targets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "mme-route-composition-v1"
+    },
+    "archetype": {
+      "enum": [
+        "OPEN",
+        "RIVER_FOLLOWING",
+        "REFUGE_CONNECTION",
+        "BRANCH_REJOIN"
+      ]
+    },
+    "k1Ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[-a-z0-9]+:[-a-z0-9]+$"
+    },
+    "plan": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "bounds",
+            "anchors",
+            "alternates",
+            "maxWork"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "route",
+                "road",
+                "settlement-connection"
+              ]
+            },
+            "bounds": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "x",
+                "y",
+                "width",
+                "height"
+              ],
+              "properties": {
+                "x": {
+                  "type": "integer",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 3,
+                  "maximum": 64
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 3,
+                  "maximum": 64
+                }
+              }
+            },
+            "anchors": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 8,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "x",
+                  "y",
+                  "id",
+                  "role",
+                  "weight"
+                ],
+                "properties": {
+                  "x": {
+                    "type": "integer",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": -1000000,
+                    "maximum": 1000000
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                  },
+                  "role": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                  },
+                  "weight": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8
+                  }
+                }
+              }
+            },
+            "alternates": {
+              "type": "array",
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "points"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 8,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "properties": {
+                        "x": {
+                          "type": "integer",
+                          "minimum": -1000000,
+                          "maximum": 1000000
+                        },
+                        "y": {
+                          "type": "integer",
+                          "minimum": -1000000,
+                          "maximum": 1000000
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "maxWork": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            }
+          }
+        }
+      ]
+    },
+    "entryAnchorId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z][a-z0-9-]{0,63}$"
+    },
+    "maxSpawnAccessDistance": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4096
+    },
+    "riverRelation": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "maxDistance",
+            "minimumCoverage",
+            "minimumRiverCells"
+          ],
+          "properties": {
+            "maxDistance": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8
+            },
+            "minimumCoverage": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 1
+            },
+            "minimumRiverCells": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 64
+            }
+          }
+        }
+      ]
+    },
+    "targets": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "landmarkId",
+          "regionId",
+          "maxAccessDistance"
+        ],
+        "properties": {
+          "landmarkId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "regionId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "maxAccessDistance": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4096
+          }
+        }
+      }
+    }
+  }
+}

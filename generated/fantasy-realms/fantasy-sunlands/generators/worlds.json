@@ -1,0 +1,4709 @@
+[
+  {
+    "id": "dunes-and-springs",
+    "name": "砂丘と泉",
+    "description": "風紋砂丘へ生命域と旧井戸道を点在させ、枯れ井戸に同じ深さの環状石を残す。水源、風向、交易路が文明の位置を定め、都市は砂へ埋没して再び姿を現す。",
+    "semanticRoles": [
+      "generator.composition"
+    ],
+    "traits": [
+      "fantasy",
+      "dry",
+      "sand"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "sunlands",
+    "tags": [
+      "sunlands",
+      "fantasy",
+      "environmental-storytelling",
+      "grammar-1"
+    ],
+    "class": "graph",
+    "capabilities": [
+      "chunked"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "exploration",
+          "type": "fantasy-exploration-v2",
+          "params": {
+            "grammars": [
+              "Organic Province"
+            ],
+            "regionSize": 94,
+            "passageWidth": 2.2,
+            "roomScale": 1.42,
+            "roughness": 0.54,
+            "naturalProfile": [
+              "natural",
+              "dunes",
+              "scale",
+              59,
+              "openness",
+              0.57,
+              "warp",
+              0.5,
+              "roughness",
+              0.26,
+              "aspect",
+              2.65,
+              "landmarkRate",
+              0.18
+            ]
+          }
+        },
+        {
+          "id": "floor",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 1,
+            "max": 3
+          }
+        },
+        {
+          "id": "paths",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 2,
+            "max": 3
+          }
+        },
+        {
+          "id": "regional-candidates",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 3,
+            "max": 3
+          }
+        },
+        {
+          "id": "locale-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.03125,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "locale-index",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "locale-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.249999,
+                0
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                0.399999,
+                1
+              ],
+              [
+                0.4,
+                2
+              ],
+              [
+                0.549999,
+                2
+              ],
+              [
+                0.55,
+                3
+              ],
+              [
+                0.649999,
+                3
+              ],
+              [
+                0.65,
+                4
+              ],
+              [
+                1,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "id": "origin-distance",
+          "type": "radial-distance",
+          "params": {
+            "centerX": 0,
+            "centerY": 0,
+            "radius": 42
+          }
+        },
+        {
+          "id": "origin-mask",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "origin-distance"
+            }
+          },
+          "params": {
+            "min": 0,
+            "max": 0.99
+          }
+        },
+        {
+          "id": "outside-mask",
+          "type": "invert",
+          "inputs": {
+            "source": {
+              "ref": "origin-mask"
+            }
+          }
+        },
+        {
+          "id": "regional-locales",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locale-index"
+            },
+            "b": {
+              "ref": "outside-mask"
+            }
+          }
+        },
+        {
+          "id": "origin-heart",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "origin-mask"
+            },
+            "b": {
+              "literal": 3
+            }
+          }
+        },
+        {
+          "id": "locales",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "regional-locales"
+            },
+            "b": {
+              "ref": "origin-heart"
+            }
+          }
+        },
+        {
+          "id": "floor-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.085,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "floor-local-variant",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "floor-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.249999,
+                0
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                0.499999,
+                1
+              ],
+              [
+                0.5,
+                2
+              ],
+              [
+                0.749999,
+                2
+              ],
+              [
+                0.75,
+                3
+              ],
+              [
+                1,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "floor-locale-base",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locales"
+            },
+            "b": {
+              "literal": 4
+            }
+          }
+        },
+        {
+          "id": "floor-locale-materials",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "floor-locale-base"
+            },
+            "b": {
+              "ref": "floor-local-variant"
+            }
+          }
+        },
+        {
+          "id": "shared-floor-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.047,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "shared-floor-materials",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "shared-floor-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                20
+              ],
+              [
+                0.249999,
+                20
+              ],
+              [
+                0.25,
+                21
+              ],
+              [
+                0.499999,
+                21
+              ],
+              [
+                0.5,
+                22
+              ],
+              [
+                0.749999,
+                22
+              ],
+              [
+                0.75,
+                23
+              ],
+              [
+                1,
+                23
+              ]
+            ]
+          }
+        },
+        {
+          "id": "floor-materials",
+          "type": "blend",
+          "inputs": {
+            "a": {
+              "ref": "floor-locale-materials"
+            },
+            "b": {
+              "ref": "shared-floor-materials"
+            },
+            "amount": {
+              "ref": "paths"
+            }
+          }
+        },
+        {
+          "id": "wall-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.061,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "wall-local-variant",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "wall-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.333332,
+                0
+              ],
+              [
+                0.333333,
+                1
+              ],
+              [
+                0.666665,
+                1
+              ],
+              [
+                0.666666,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "wall-locale-base",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locales"
+            },
+            "b": {
+              "literal": 3
+            }
+          }
+        },
+        {
+          "id": "wall-locale-materials",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "wall-locale-base"
+            },
+            "b": {
+              "ref": "wall-local-variant"
+            }
+          }
+        },
+        {
+          "id": "wall-materials",
+          "type": "blend",
+          "inputs": {
+            "a": {
+              "ref": "wall-locale-materials"
+            },
+            "b": {
+              "literal": 15
+            },
+            "amount": {
+              "ref": "origin-mask"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "floorMask": {
+          "node": "floor",
+          "encoding": "normalized"
+        },
+        "biomeMap": {
+          "node": "locales",
+          "encoding": "index"
+        },
+        "floorMaterialMap": {
+          "node": "floor-materials",
+          "encoding": "index"
+        },
+        "wallMaterialMap": {
+          "node": "wall-materials",
+          "encoding": "index"
+        },
+        "decorationCandidates": {
+          "node": "regional-candidates",
+          "encoding": "normalized"
+        },
+        "protectedRouteMask": {
+          "node": "paths",
+          "encoding": "normalized"
+        }
+      },
+      "collision": "host-derived"
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-dunes-and-springs",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 146,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  },
+  {
+    "id": "caravan-routes",
+    "name": "隊商路",
+    "description": "複数交易路を泉と宿営跡で交差させ、異文化の道標へ共通星門記号を刻む。水源、風向、交易路が文明の位置を定め、都市は砂へ埋没して再び姿を現す。",
+    "semanticRoles": [
+      "generator.composition"
+    ],
+    "traits": [
+      "fantasy",
+      "dry",
+      "sand"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "sunlands",
+    "tags": [
+      "sunlands",
+      "fantasy",
+      "environmental-storytelling",
+      "grammar-2"
+    ],
+    "class": "graph",
+    "capabilities": [
+      "chunked"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "exploration",
+          "type": "fantasy-exploration-v2",
+          "params": {
+            "grammars": [
+              "Axial Pilgrimage",
+              "Braided Flow"
+            ],
+            "layout": "axial",
+            "regionSize": 89,
+            "passageWidth": 2.25,
+            "branches": 4,
+            "loopChance": 0.3,
+            "roomScale": 1.08,
+            "roughness": 0.42
+          }
+        },
+        {
+          "id": "floor",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 1,
+            "max": 3
+          }
+        },
+        {
+          "id": "paths",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 2,
+            "max": 3
+          }
+        },
+        {
+          "id": "regional-candidates",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 3,
+            "max": 3
+          }
+        },
+        {
+          "id": "locale-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.03125,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "locale-index",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "locale-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.249999,
+                0
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                0.399999,
+                1
+              ],
+              [
+                0.4,
+                2
+              ],
+              [
+                0.549999,
+                2
+              ],
+              [
+                0.55,
+                3
+              ],
+              [
+                0.649999,
+                3
+              ],
+              [
+                0.65,
+                4
+              ],
+              [
+                1,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "id": "origin-distance",
+          "type": "radial-distance",
+          "params": {
+            "centerX": 0,
+            "centerY": 0,
+            "radius": 42
+          }
+        },
+        {
+          "id": "origin-mask",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "origin-distance"
+            }
+          },
+          "params": {
+            "min": 0,
+            "max": 0.99
+          }
+        },
+        {
+          "id": "outside-mask",
+          "type": "invert",
+          "inputs": {
+            "source": {
+              "ref": "origin-mask"
+            }
+          }
+        },
+        {
+          "id": "regional-locales",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locale-index"
+            },
+            "b": {
+              "ref": "outside-mask"
+            }
+          }
+        },
+        {
+          "id": "origin-heart",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "origin-mask"
+            },
+            "b": {
+              "literal": 3
+            }
+          }
+        },
+        {
+          "id": "locales",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "regional-locales"
+            },
+            "b": {
+              "ref": "origin-heart"
+            }
+          }
+        },
+        {
+          "id": "floor-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.085,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "floor-local-variant",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "floor-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.249999,
+                0
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                0.499999,
+                1
+              ],
+              [
+                0.5,
+                2
+              ],
+              [
+                0.749999,
+                2
+              ],
+              [
+                0.75,
+                3
+              ],
+              [
+                1,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "floor-locale-base",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locales"
+            },
+            "b": {
+              "literal": 4
+            }
+          }
+        },
+        {
+          "id": "floor-locale-materials",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "floor-locale-base"
+            },
+            "b": {
+              "ref": "floor-local-variant"
+            }
+          }
+        },
+        {
+          "id": "shared-floor-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.047,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "shared-floor-materials",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "shared-floor-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                20
+              ],
+              [
+                0.249999,
+                20
+              ],
+              [
+                0.25,
+                21
+              ],
+              [
+                0.499999,
+                21
+              ],
+              [
+                0.5,
+                22
+              ],
+              [
+                0.749999,
+                22
+              ],
+              [
+                0.75,
+                23
+              ],
+              [
+                1,
+                23
+              ]
+            ]
+          }
+        },
+        {
+          "id": "floor-materials",
+          "type": "blend",
+          "inputs": {
+            "a": {
+              "ref": "floor-locale-materials"
+            },
+            "b": {
+              "ref": "shared-floor-materials"
+            },
+            "amount": {
+              "ref": "paths"
+            }
+          }
+        },
+        {
+          "id": "wall-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.061,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "wall-local-variant",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "wall-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.333332,
+                0
+              ],
+              [
+                0.333333,
+                1
+              ],
+              [
+                0.666665,
+                1
+              ],
+              [
+                0.666666,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "wall-locale-base",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locales"
+            },
+            "b": {
+              "literal": 3
+            }
+          }
+        },
+        {
+          "id": "wall-locale-materials",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "wall-locale-base"
+            },
+            "b": {
+              "ref": "wall-local-variant"
+            }
+          }
+        },
+        {
+          "id": "wall-materials",
+          "type": "blend",
+          "inputs": {
+            "a": {
+              "ref": "wall-locale-materials"
+            },
+            "b": {
+              "literal": 15
+            },
+            "amount": {
+              "ref": "origin-mask"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "floorMask": {
+          "node": "floor",
+          "encoding": "normalized"
+        },
+        "biomeMap": {
+          "node": "locales",
+          "encoding": "index"
+        },
+        "floorMaterialMap": {
+          "node": "floor-materials",
+          "encoding": "index"
+        },
+        "wallMaterialMap": {
+          "node": "wall-materials",
+          "encoding": "index"
+        },
+        "decorationCandidates": {
+          "node": "regional-candidates",
+          "encoding": "normalized"
+        },
+        "protectedRouteMask": {
+          "node": "paths",
+          "encoding": "normalized"
+        }
+      },
+      "collision": "host-derived"
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-caravan-routes",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 159,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  },
+  {
+    "id": "sandstone-canyon",
+    "name": "砂岩峡谷",
+    "description": "風食谷、棚道、古橋を断層帯として連ね、谷形成以前の橋脚を露出させる。水源、風向、交易路が文明の位置を定め、都市は砂へ埋没して再び姿を現す。",
+    "semanticRoles": [
+      "generator.composition"
+    ],
+    "traits": [
+      "fantasy",
+      "dry",
+      "sand"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "sunlands",
+    "tags": [
+      "sunlands",
+      "fantasy",
+      "environmental-storytelling",
+      "grammar-3"
+    ],
+    "class": "graph",
+    "capabilities": [
+      "chunked"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "exploration",
+          "type": "fantasy-exploration-v2",
+          "params": {
+            "grammars": [
+              "Fractured Strata"
+            ],
+            "regionSize": 82,
+            "passageWidth": 2.1,
+            "roomScale": 1.07,
+            "roughness": 0.76,
+            "branches": 4,
+            "naturalProfile": [
+              "natural",
+              "fractured",
+              "scale",
+              43,
+              "openness",
+              0.51,
+              "warp",
+              0.62,
+              "roughness",
+              0.76,
+              "aspect",
+              2.55,
+              "landmarkRate",
+              0.27
+            ]
+          }
+        },
+        {
+          "id": "floor",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 1,
+            "max": 3
+          }
+        },
+        {
+          "id": "paths",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 2,
+            "max": 3
+          }
+        },
+        {
+          "id": "regional-candidates",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 3,
+            "max": 3
+          }
+        },
+        {
+          "id": "locale-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.03125,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "locale-index",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "locale-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.249999,
+                0
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                0.399999,
+                1
+              ],
+              [
+                0.4,
+                2
+              ],
+              [
+                0.549999,
+                2
+              ],
+              [
+                0.55,
+                3
+              ],
+              [
+                0.649999,
+                3
+              ],
+              [
+                0.65,
+                4
+              ],
+              [
+                1,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "id": "origin-distance",
+          "type": "radial-distance",
+          "params": {
+            "centerX": 0,
+            "centerY": 0,
+            "radius": 42
+          }
+        },
+        {
+          "id": "origin-mask",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "origin-distance"
+            }
+          },
+          "params": {
+            "min": 0,
+            "max": 0.99
+          }
+        },
+        {
+          "id": "outside-mask",
+          "type": "invert",
+          "inputs": {
+            "source": {
+              "ref": "origin-mask"
+            }
+          }
+        },
+        {
+          "id": "regional-locales",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locale-index"
+            },
+            "b": {
+              "ref": "outside-mask"
+            }
+          }
+        },
+        {
+          "id": "origin-heart",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "origin-mask"
+            },
+            "b": {
+              "literal": 3
+            }
+          }
+        },
+        {
+          "id": "locales",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "regional-locales"
+            },
+            "b": {
+              "ref": "origin-heart"
+            }
+          }
+        },
+        {
+          "id": "floor-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.085,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "floor-local-variant",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "floor-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.249999,
+                0
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                0.499999,
+                1
+              ],
+              [
+                0.5,
+                2
+              ],
+              [
+                0.749999,
+                2
+              ],
+              [
+                0.75,
+                3
+              ],
+              [
+                1,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "floor-locale-base",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locales"
+            },
+            "b": {
+              "literal": 4
+            }
+          }
+        },
+        {
+          "id": "floor-locale-materials",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "floor-locale-base"
+            },
+            "b": {
+              "ref": "floor-local-variant"
+            }
+          }
+        },
+        {
+          "id": "shared-floor-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.047,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "shared-floor-materials",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "shared-floor-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                20
+              ],
+              [
+                0.249999,
+                20
+              ],
+              [
+                0.25,
+                21
+              ],
+              [
+                0.499999,
+                21
+              ],
+              [
+                0.5,
+                22
+              ],
+              [
+                0.749999,
+                22
+              ],
+              [
+                0.75,
+                23
+              ],
+              [
+                1,
+                23
+              ]
+            ]
+          }
+        },
+        {
+          "id": "floor-materials",
+          "type": "blend",
+          "inputs": {
+            "a": {
+              "ref": "floor-locale-materials"
+            },
+            "b": {
+              "ref": "shared-floor-materials"
+            },
+            "amount": {
+              "ref": "paths"
+            }
+          }
+        },
+        {
+          "id": "wall-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.061,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "wall-local-variant",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "wall-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.333332,
+                0
+              ],
+              [
+                0.333333,
+                1
+              ],
+              [
+                0.666665,
+                1
+              ],
+              [
+                0.666666,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "wall-locale-base",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locales"
+            },
+            "b": {
+              "literal": 3
+            }
+          }
+        },
+        {
+          "id": "wall-locale-materials",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "wall-locale-base"
+            },
+            "b": {
+              "ref": "wall-local-variant"
+            }
+          }
+        },
+        {
+          "id": "wall-materials",
+          "type": "blend",
+          "inputs": {
+            "a": {
+              "ref": "wall-locale-materials"
+            },
+            "b": {
+              "literal": 15
+            },
+            "amount": {
+              "ref": "origin-mask"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "floorMask": {
+          "node": "floor",
+          "encoding": "normalized"
+        },
+        "biomeMap": {
+          "node": "locales",
+          "encoding": "index"
+        },
+        "floorMaterialMap": {
+          "node": "floor-materials",
+          "encoding": "index"
+        },
+        "wallMaterialMap": {
+          "node": "wall-materials",
+          "encoding": "index"
+        },
+        "decorationCandidates": {
+          "node": "regional-candidates",
+          "encoding": "normalized"
+        },
+        "protectedRouteMask": {
+          "node": "paths",
+          "encoding": "normalized"
+        }
+      },
+      "collision": "host-derived"
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-sandstone-canyon",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 172,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  },
+  {
+    "id": "ring-oasis-city",
+    "name": "環状オアシス都市",
+    "description": "水源を中心に農園、市場、住宅、防砂壁を環状配置し、内側への移転跡を残す。水源、風向、交易路が文明の位置を定め、都市は砂へ埋没して再び姿を現す。",
+    "semanticRoles": [
+      "generator.composition"
+    ],
+    "traits": [
+      "fantasy",
+      "dry",
+      "sand"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "sunlands",
+    "tags": [
+      "sunlands",
+      "fantasy",
+      "environmental-storytelling",
+      "grammar-4"
+    ],
+    "class": "graph",
+    "capabilities": [
+      "chunked"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "exploration",
+          "type": "fantasy-exploration-v2",
+          "params": {
+            "grammars": [
+              "Nested Rings",
+              "Settlement Hierarchy"
+            ],
+            "ringShape": "circular",
+            "ringCount": 3,
+            "layout": "radial",
+            "regionSize": 76,
+            "passageWidth": 2.3,
+            "roomScale": 1.38,
+            "roughness": 0.16,
+            "cells": 5,
+            "branches": 5
+          }
+        },
+        {
+          "id": "floor",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 1,
+            "max": 3
+          }
+        },
+        {
+          "id": "paths",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 2,
+            "max": 3
+          }
+        },
+        {
+          "id": "regional-candidates",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 3,
+            "max": 3
+          }
+        },
+        {
+          "id": "locale-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.03125,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "locale-index",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "locale-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.249999,
+                0
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                0.399999,
+                1
+              ],
+              [
+                0.4,
+                2
+              ],
+              [
+                0.549999,
+                2
+              ],
+              [
+                0.55,
+                3
+              ],
+              [
+                0.649999,
+                3
+              ],
+              [
+                0.65,
+                4
+              ],
+              [
+                1,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "id": "origin-distance",
+          "type": "radial-distance",
+          "params": {
+            "centerX": 0,
+            "centerY": 0,
+            "radius": 42
+          }
+        },
+        {
+          "id": "origin-mask",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "origin-distance"
+            }
+          },
+          "params": {
+            "min": 0,
+            "max": 0.99
+          }
+        },
+        {
+          "id": "outside-mask",
+          "type": "invert",
+          "inputs": {
+            "source": {
+              "ref": "origin-mask"
+            }
+          }
+        },
+        {
+          "id": "regional-locales",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locale-index"
+            },
+            "b": {
+              "ref": "outside-mask"
+            }
+          }
+        },
+        {
+          "id": "origin-heart",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "origin-mask"
+            },
+            "b": {
+              "literal": 3
+            }
+          }
+        },
+        {
+          "id": "locales",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "regional-locales"
+            },
+            "b": {
+              "ref": "origin-heart"
+            }
+          }
+        },
+        {
+          "id": "floor-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.085,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "floor-local-variant",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "floor-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.249999,
+                0
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                0.499999,
+                1
+              ],
+              [
+                0.5,
+                2
+              ],
+              [
+                0.749999,
+                2
+              ],
+              [
+                0.75,
+                3
+              ],
+              [
+                1,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "floor-locale-base",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locales"
+            },
+            "b": {
+              "literal": 4
+            }
+          }
+        },
+        {
+          "id": "floor-locale-materials",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "floor-locale-base"
+            },
+            "b": {
+              "ref": "floor-local-variant"
+            }
+          }
+        },
+        {
+          "id": "shared-floor-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.047,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "shared-floor-materials",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "shared-floor-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                20
+              ],
+              [
+                0.249999,
+                20
+              ],
+              [
+                0.25,
+                21
+              ],
+              [
+                0.499999,
+                21
+              ],
+              [
+                0.5,
+                22
+              ],
+              [
+                0.749999,
+                22
+              ],
+              [
+                0.75,
+                23
+              ],
+              [
+                1,
+                23
+              ]
+            ]
+          }
+        },
+        {
+          "id": "floor-materials",
+          "type": "blend",
+          "inputs": {
+            "a": {
+              "ref": "floor-locale-materials"
+            },
+            "b": {
+              "ref": "shared-floor-materials"
+            },
+            "amount": {
+              "ref": "paths"
+            }
+          }
+        },
+        {
+          "id": "wall-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.061,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "wall-local-variant",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "wall-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.333332,
+                0
+              ],
+              [
+                0.333333,
+                1
+              ],
+              [
+                0.666665,
+                1
+              ],
+              [
+                0.666666,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "wall-locale-base",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locales"
+            },
+            "b": {
+              "literal": 3
+            }
+          }
+        },
+        {
+          "id": "wall-locale-materials",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "wall-locale-base"
+            },
+            "b": {
+              "ref": "wall-local-variant"
+            }
+          }
+        },
+        {
+          "id": "wall-materials",
+          "type": "blend",
+          "inputs": {
+            "a": {
+              "ref": "wall-locale-materials"
+            },
+            "b": {
+              "literal": 15
+            },
+            "amount": {
+              "ref": "origin-mask"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "floorMask": {
+          "node": "floor",
+          "encoding": "normalized"
+        },
+        "biomeMap": {
+          "node": "locales",
+          "encoding": "index"
+        },
+        "floorMaterialMap": {
+          "node": "floor-materials",
+          "encoding": "index"
+        },
+        "wallMaterialMap": {
+          "node": "wall-materials",
+          "encoding": "index"
+        },
+        "decorationCandidates": {
+          "node": "regional-candidates",
+          "encoding": "normalized"
+        },
+        "protectedRouteMask": {
+          "node": "paths",
+          "encoding": "normalized"
+        }
+      },
+      "collision": "host-derived"
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-ring-oasis-city",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 94,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  },
+  {
+    "id": "palace-gardens",
+    "name": "宮殿庭園",
+    "description": "水路と木陰を幾何区画に通し、枯れ区画を傷跡にし、水路を星門へ向ける。水源、風向、交易路が文明の位置を定め、都市は砂へ埋没して再び姿を現す。",
+    "semanticRoles": [
+      "generator.composition"
+    ],
+    "traits": [
+      "fantasy",
+      "dry",
+      "sand"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "sunlands",
+    "tags": [
+      "sunlands",
+      "fantasy",
+      "environmental-storytelling",
+      "grammar-5"
+    ],
+    "class": "graph",
+    "capabilities": [
+      "chunked"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "exploration",
+          "type": "fantasy-exploration-v2",
+          "params": {
+            "grammars": [
+              "Cellular Chambers",
+              "Grid City"
+            ],
+            "regionSize": 74,
+            "passageWidth": 2.1,
+            "roomScale": 1.17,
+            "roughness": 0.18,
+            "cells": 6,
+            "naturalProfile": [
+              "natural",
+              "caves",
+              "scale",
+              26,
+              "openness",
+              0.47,
+              "warp",
+              0.22,
+              "roughness",
+              0.28,
+              "landmarkRate",
+              0.36
+            ]
+          }
+        },
+        {
+          "id": "floor",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 1,
+            "max": 3
+          }
+        },
+        {
+          "id": "paths",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 2,
+            "max": 3
+          }
+        },
+        {
+          "id": "regional-candidates",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 3,
+            "max": 3
+          }
+        },
+        {
+          "id": "locale-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.03125,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "locale-index",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "locale-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.249999,
+                0
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                0.399999,
+                1
+              ],
+              [
+                0.4,
+                2
+              ],
+              [
+                0.549999,
+                2
+              ],
+              [
+                0.55,
+                3
+              ],
+              [
+                0.649999,
+                3
+              ],
+              [
+                0.65,
+                4
+              ],
+              [
+                1,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "id": "origin-distance",
+          "type": "radial-distance",
+          "params": {
+            "centerX": 0,
+            "centerY": 0,
+            "radius": 42
+          }
+        },
+        {
+          "id": "origin-mask",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "origin-distance"
+            }
+          },
+          "params": {
+            "min": 0,
+            "max": 0.99
+          }
+        },
+        {
+          "id": "outside-mask",
+          "type": "invert",
+          "inputs": {
+            "source": {
+              "ref": "origin-mask"
+            }
+          }
+        },
+        {
+          "id": "regional-locales",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locale-index"
+            },
+            "b": {
+              "ref": "outside-mask"
+            }
+          }
+        },
+        {
+          "id": "origin-heart",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "origin-mask"
+            },
+            "b": {
+              "literal": 3
+            }
+          }
+        },
+        {
+          "id": "locales",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "regional-locales"
+            },
+            "b": {
+              "ref": "origin-heart"
+            }
+          }
+        },
+        {
+          "id": "floor-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.085,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "floor-local-variant",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "floor-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.249999,
+                0
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                0.499999,
+                1
+              ],
+              [
+                0.5,
+                2
+              ],
+              [
+                0.749999,
+                2
+              ],
+              [
+                0.75,
+                3
+              ],
+              [
+                1,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "floor-locale-base",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locales"
+            },
+            "b": {
+              "literal": 4
+            }
+          }
+        },
+        {
+          "id": "floor-locale-materials",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "floor-locale-base"
+            },
+            "b": {
+              "ref": "floor-local-variant"
+            }
+          }
+        },
+        {
+          "id": "shared-floor-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.047,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "shared-floor-materials",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "shared-floor-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                20
+              ],
+              [
+                0.249999,
+                20
+              ],
+              [
+                0.25,
+                21
+              ],
+              [
+                0.499999,
+                21
+              ],
+              [
+                0.5,
+                22
+              ],
+              [
+                0.749999,
+                22
+              ],
+              [
+                0.75,
+                23
+              ],
+              [
+                1,
+                23
+              ]
+            ]
+          }
+        },
+        {
+          "id": "floor-materials",
+          "type": "blend",
+          "inputs": {
+            "a": {
+              "ref": "floor-locale-materials"
+            },
+            "b": {
+              "ref": "shared-floor-materials"
+            },
+            "amount": {
+              "ref": "paths"
+            }
+          }
+        },
+        {
+          "id": "wall-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.061,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "wall-local-variant",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "wall-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.333332,
+                0
+              ],
+              [
+                0.333333,
+                1
+              ],
+              [
+                0.666665,
+                1
+              ],
+              [
+                0.666666,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "wall-locale-base",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locales"
+            },
+            "b": {
+              "literal": 3
+            }
+          }
+        },
+        {
+          "id": "wall-locale-materials",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "wall-locale-base"
+            },
+            "b": {
+              "ref": "wall-local-variant"
+            }
+          }
+        },
+        {
+          "id": "wall-materials",
+          "type": "blend",
+          "inputs": {
+            "a": {
+              "ref": "wall-locale-materials"
+            },
+            "b": {
+              "literal": 15
+            },
+            "amount": {
+              "ref": "origin-mask"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "floorMask": {
+          "node": "floor",
+          "encoding": "normalized"
+        },
+        "biomeMap": {
+          "node": "locales",
+          "encoding": "index"
+        },
+        "floorMaterialMap": {
+          "node": "floor-materials",
+          "encoding": "index"
+        },
+        "wallMaterialMap": {
+          "node": "wall-materials",
+          "encoding": "index"
+        },
+        "decorationCandidates": {
+          "node": "regional-candidates",
+          "encoding": "normalized"
+        },
+        "protectedRouteMask": {
+          "node": "paths",
+          "encoding": "normalized"
+        }
+      },
+      "collision": "host-derived"
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-palace-gardens",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 107,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  },
+  {
+    "id": "buried-necropolis",
+    "name": "埋没墓都",
+    "description": "砂で閉じた通路と墓室を換気孔で結び、再封印材で王朝交代を示す。水源、風向、交易路が文明の位置を定め、都市は砂へ埋没して再び姿を現す。",
+    "semanticRoles": [
+      "generator.composition"
+    ],
+    "traits": [
+      "fantasy",
+      "dry",
+      "sand"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "sunlands",
+    "tags": [
+      "sunlands",
+      "fantasy",
+      "environmental-storytelling",
+      "grammar-6"
+    ],
+    "class": "graph",
+    "capabilities": [
+      "chunked"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "exploration",
+          "type": "fantasy-exploration-v2",
+          "params": {
+            "grammars": [
+              "Cellular Chambers"
+            ],
+            "regionSize": 66,
+            "passageWidth": 1.6,
+            "roomScale": 0.82,
+            "roughness": 0.29,
+            "cells": 6,
+            "naturalProfile": [
+              "natural",
+              "caves",
+              "scale",
+              22,
+              "openness",
+              0.4,
+              "warp",
+              0.4,
+              "roughness",
+              0.66,
+              "landmarkRate",
+              0.36,
+              "aspect",
+              1.8
+            ]
+          }
+        },
+        {
+          "id": "floor",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 1,
+            "max": 3
+          }
+        },
+        {
+          "id": "paths",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 2,
+            "max": 3
+          }
+        },
+        {
+          "id": "regional-candidates",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 3,
+            "max": 3
+          }
+        },
+        {
+          "id": "locale-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.03125,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "locale-index",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "locale-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.249999,
+                0
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                0.399999,
+                1
+              ],
+              [
+                0.4,
+                2
+              ],
+              [
+                0.549999,
+                2
+              ],
+              [
+                0.55,
+                3
+              ],
+              [
+                0.649999,
+                3
+              ],
+              [
+                0.65,
+                4
+              ],
+              [
+                1,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "id": "origin-distance",
+          "type": "radial-distance",
+          "params": {
+            "centerX": 0,
+            "centerY": 0,
+            "radius": 42
+          }
+        },
+        {
+          "id": "origin-mask",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "origin-distance"
+            }
+          },
+          "params": {
+            "min": 0,
+            "max": 0.99
+          }
+        },
+        {
+          "id": "outside-mask",
+          "type": "invert",
+          "inputs": {
+            "source": {
+              "ref": "origin-mask"
+            }
+          }
+        },
+        {
+          "id": "regional-locales",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locale-index"
+            },
+            "b": {
+              "ref": "outside-mask"
+            }
+          }
+        },
+        {
+          "id": "origin-heart",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "origin-mask"
+            },
+            "b": {
+              "literal": 3
+            }
+          }
+        },
+        {
+          "id": "locales",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "regional-locales"
+            },
+            "b": {
+              "ref": "origin-heart"
+            }
+          }
+        },
+        {
+          "id": "floor-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.085,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "floor-local-variant",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "floor-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.249999,
+                0
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                0.499999,
+                1
+              ],
+              [
+                0.5,
+                2
+              ],
+              [
+                0.749999,
+                2
+              ],
+              [
+                0.75,
+                3
+              ],
+              [
+                1,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "floor-locale-base",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locales"
+            },
+            "b": {
+              "literal": 4
+            }
+          }
+        },
+        {
+          "id": "floor-locale-materials",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "floor-locale-base"
+            },
+            "b": {
+              "ref": "floor-local-variant"
+            }
+          }
+        },
+        {
+          "id": "shared-floor-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.047,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "shared-floor-materials",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "shared-floor-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                20
+              ],
+              [
+                0.249999,
+                20
+              ],
+              [
+                0.25,
+                21
+              ],
+              [
+                0.499999,
+                21
+              ],
+              [
+                0.5,
+                22
+              ],
+              [
+                0.749999,
+                22
+              ],
+              [
+                0.75,
+                23
+              ],
+              [
+                1,
+                23
+              ]
+            ]
+          }
+        },
+        {
+          "id": "floor-materials",
+          "type": "blend",
+          "inputs": {
+            "a": {
+              "ref": "floor-locale-materials"
+            },
+            "b": {
+              "ref": "shared-floor-materials"
+            },
+            "amount": {
+              "ref": "paths"
+            }
+          }
+        },
+        {
+          "id": "wall-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.061,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "wall-local-variant",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "wall-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.333332,
+                0
+              ],
+              [
+                0.333333,
+                1
+              ],
+              [
+                0.666665,
+                1
+              ],
+              [
+                0.666666,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "wall-locale-base",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locales"
+            },
+            "b": {
+              "literal": 3
+            }
+          }
+        },
+        {
+          "id": "wall-locale-materials",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "wall-locale-base"
+            },
+            "b": {
+              "ref": "wall-local-variant"
+            }
+          }
+        },
+        {
+          "id": "wall-materials",
+          "type": "blend",
+          "inputs": {
+            "a": {
+              "ref": "wall-locale-materials"
+            },
+            "b": {
+              "literal": 15
+            },
+            "amount": {
+              "ref": "origin-mask"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "floorMask": {
+          "node": "floor",
+          "encoding": "normalized"
+        },
+        "biomeMap": {
+          "node": "locales",
+          "encoding": "index"
+        },
+        "floorMaterialMap": {
+          "node": "floor-materials",
+          "encoding": "index"
+        },
+        "wallMaterialMap": {
+          "node": "wall-materials",
+          "encoding": "index"
+        },
+        "decorationCandidates": {
+          "node": "regional-candidates",
+          "encoding": "normalized"
+        },
+        "protectedRouteMask": {
+          "node": "paths",
+          "encoding": "normalized"
+        }
+      },
+      "collision": "host-derived"
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-buried-necropolis",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 120,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  },
+  {
+    "id": "sun-pyramid-maze",
+    "name": "太陽ピラミッド迷宮",
+    "description": "外周祭道から螺旋下降路、太陽核へ進み、暗い深部にも摩耗した太陽紋を残す。水源、風向、交易路が文明の位置を定め、都市は砂へ埋没して再び姿を現す。",
+    "semanticRoles": [
+      "generator.composition"
+    ],
+    "traits": [
+      "fantasy",
+      "dry",
+      "sand"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "sunlands",
+    "tags": [
+      "sunlands",
+      "fantasy",
+      "environmental-storytelling",
+      "grammar-7"
+    ],
+    "class": "graph",
+    "capabilities": [
+      "chunked"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "exploration",
+          "type": "fantasy-exploration-v2",
+          "params": {
+            "grammars": [
+              "Nested Rings",
+              "Spiral"
+            ],
+            "ringShape": "square",
+            "ringCount": 2,
+            "layout": "radial",
+            "regionSize": 77,
+            "passageWidth": 1.4,
+            "roomScale": 0.86,
+            "roughness": 0.06,
+            "turns": 2.15,
+            "branches": 4
+          }
+        },
+        {
+          "id": "floor",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 1,
+            "max": 3
+          }
+        },
+        {
+          "id": "paths",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 2,
+            "max": 3
+          }
+        },
+        {
+          "id": "regional-candidates",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 3,
+            "max": 3
+          }
+        },
+        {
+          "id": "locale-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.03125,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "locale-index",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "locale-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.249999,
+                0
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                0.399999,
+                1
+              ],
+              [
+                0.4,
+                2
+              ],
+              [
+                0.549999,
+                2
+              ],
+              [
+                0.55,
+                3
+              ],
+              [
+                0.649999,
+                3
+              ],
+              [
+                0.65,
+                4
+              ],
+              [
+                1,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "id": "origin-distance",
+          "type": "radial-distance",
+          "params": {
+            "centerX": 0,
+            "centerY": 0,
+            "radius": 42
+          }
+        },
+        {
+          "id": "origin-mask",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "origin-distance"
+            }
+          },
+          "params": {
+            "min": 0,
+            "max": 0.99
+          }
+        },
+        {
+          "id": "outside-mask",
+          "type": "invert",
+          "inputs": {
+            "source": {
+              "ref": "origin-mask"
+            }
+          }
+        },
+        {
+          "id": "regional-locales",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locale-index"
+            },
+            "b": {
+              "ref": "outside-mask"
+            }
+          }
+        },
+        {
+          "id": "origin-heart",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "origin-mask"
+            },
+            "b": {
+              "literal": 3
+            }
+          }
+        },
+        {
+          "id": "locales",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "regional-locales"
+            },
+            "b": {
+              "ref": "origin-heart"
+            }
+          }
+        },
+        {
+          "id": "floor-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.085,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "floor-local-variant",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "floor-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.249999,
+                0
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                0.499999,
+                1
+              ],
+              [
+                0.5,
+                2
+              ],
+              [
+                0.749999,
+                2
+              ],
+              [
+                0.75,
+                3
+              ],
+              [
+                1,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "floor-locale-base",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locales"
+            },
+            "b": {
+              "literal": 4
+            }
+          }
+        },
+        {
+          "id": "floor-locale-materials",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "floor-locale-base"
+            },
+            "b": {
+              "ref": "floor-local-variant"
+            }
+          }
+        },
+        {
+          "id": "shared-floor-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.047,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "shared-floor-materials",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "shared-floor-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                20
+              ],
+              [
+                0.249999,
+                20
+              ],
+              [
+                0.25,
+                21
+              ],
+              [
+                0.499999,
+                21
+              ],
+              [
+                0.5,
+                22
+              ],
+              [
+                0.749999,
+                22
+              ],
+              [
+                0.75,
+                23
+              ],
+              [
+                1,
+                23
+              ]
+            ]
+          }
+        },
+        {
+          "id": "floor-materials",
+          "type": "blend",
+          "inputs": {
+            "a": {
+              "ref": "floor-locale-materials"
+            },
+            "b": {
+              "ref": "shared-floor-materials"
+            },
+            "amount": {
+              "ref": "paths"
+            }
+          }
+        },
+        {
+          "id": "wall-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.061,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "wall-local-variant",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "wall-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.333332,
+                0
+              ],
+              [
+                0.333333,
+                1
+              ],
+              [
+                0.666665,
+                1
+              ],
+              [
+                0.666666,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "wall-locale-base",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locales"
+            },
+            "b": {
+              "literal": 3
+            }
+          }
+        },
+        {
+          "id": "wall-locale-materials",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "wall-locale-base"
+            },
+            "b": {
+              "ref": "wall-local-variant"
+            }
+          }
+        },
+        {
+          "id": "wall-materials",
+          "type": "blend",
+          "inputs": {
+            "a": {
+              "ref": "wall-locale-materials"
+            },
+            "b": {
+              "literal": 15
+            },
+            "amount": {
+              "ref": "origin-mask"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "floorMask": {
+          "node": "floor",
+          "encoding": "normalized"
+        },
+        "biomeMap": {
+          "node": "locales",
+          "encoding": "index"
+        },
+        "floorMaterialMap": {
+          "node": "floor-materials",
+          "encoding": "index"
+        },
+        "wallMaterialMap": {
+          "node": "wall-materials",
+          "encoding": "index"
+        },
+        "decorationCandidates": {
+          "node": "regional-candidates",
+          "encoding": "normalized"
+        },
+        "protectedRouteMask": {
+          "node": "paths",
+          "encoding": "normalized"
+        }
+      },
+      "collision": "host-derived"
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-sun-pyramid-maze",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 133,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  },
+  {
+    "id": "glass-desert",
+    "name": "玻璃砂漠",
+    "description": "玻璃域を通常砂の安全路で分割し、低い共鳴を埋没都市格子と一致させる。水源、風向、交易路が文明の位置を定め、都市は砂へ埋没して再び姿を現す。",
+    "semanticRoles": [
+      "generator.composition"
+    ],
+    "traits": [
+      "fantasy",
+      "dry",
+      "sand"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "sunlands",
+    "tags": [
+      "sunlands",
+      "fantasy",
+      "environmental-storytelling",
+      "grammar-8"
+    ],
+    "class": "graph",
+    "capabilities": [
+      "chunked"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "exploration",
+          "type": "fantasy-exploration-v2",
+          "params": {
+            "grammars": [
+              "Voronoi Province"
+            ],
+            "regionSize": 91,
+            "passageWidth": 2.35,
+            "roomScale": 1.35,
+            "roughness": 0.55,
+            "naturalProfile": [
+              "natural",
+              "voronoi",
+              "scale",
+              44,
+              "openness",
+              0.41,
+              "warp",
+              1.05,
+              "roughness",
+              0.42,
+              "landmarkRate",
+              0.36,
+              "aspect",
+              1.65
+            ]
+          }
+        },
+        {
+          "id": "floor",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 1,
+            "max": 3
+          }
+        },
+        {
+          "id": "paths",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 2,
+            "max": 3
+          }
+        },
+        {
+          "id": "regional-candidates",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 3,
+            "max": 3
+          }
+        },
+        {
+          "id": "locale-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.03125,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "locale-index",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "locale-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.249999,
+                0
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                0.399999,
+                1
+              ],
+              [
+                0.4,
+                2
+              ],
+              [
+                0.549999,
+                2
+              ],
+              [
+                0.55,
+                3
+              ],
+              [
+                0.649999,
+                3
+              ],
+              [
+                0.65,
+                4
+              ],
+              [
+                1,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "id": "origin-distance",
+          "type": "radial-distance",
+          "params": {
+            "centerX": 0,
+            "centerY": 0,
+            "radius": 42
+          }
+        },
+        {
+          "id": "origin-mask",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "origin-distance"
+            }
+          },
+          "params": {
+            "min": 0,
+            "max": 0.99
+          }
+        },
+        {
+          "id": "outside-mask",
+          "type": "invert",
+          "inputs": {
+            "source": {
+              "ref": "origin-mask"
+            }
+          }
+        },
+        {
+          "id": "regional-locales",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locale-index"
+            },
+            "b": {
+              "ref": "outside-mask"
+            }
+          }
+        },
+        {
+          "id": "origin-heart",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "origin-mask"
+            },
+            "b": {
+              "literal": 3
+            }
+          }
+        },
+        {
+          "id": "locales",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "regional-locales"
+            },
+            "b": {
+              "ref": "origin-heart"
+            }
+          }
+        },
+        {
+          "id": "floor-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.085,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "floor-local-variant",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "floor-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.249999,
+                0
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                0.499999,
+                1
+              ],
+              [
+                0.5,
+                2
+              ],
+              [
+                0.749999,
+                2
+              ],
+              [
+                0.75,
+                3
+              ],
+              [
+                1,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "floor-locale-base",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locales"
+            },
+            "b": {
+              "literal": 4
+            }
+          }
+        },
+        {
+          "id": "floor-locale-materials",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "floor-locale-base"
+            },
+            "b": {
+              "ref": "floor-local-variant"
+            }
+          }
+        },
+        {
+          "id": "shared-floor-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.047,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "shared-floor-materials",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "shared-floor-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                20
+              ],
+              [
+                0.249999,
+                20
+              ],
+              [
+                0.25,
+                21
+              ],
+              [
+                0.499999,
+                21
+              ],
+              [
+                0.5,
+                22
+              ],
+              [
+                0.749999,
+                22
+              ],
+              [
+                0.75,
+                23
+              ],
+              [
+                1,
+                23
+              ]
+            ]
+          }
+        },
+        {
+          "id": "floor-materials",
+          "type": "blend",
+          "inputs": {
+            "a": {
+              "ref": "floor-locale-materials"
+            },
+            "b": {
+              "ref": "shared-floor-materials"
+            },
+            "amount": {
+              "ref": "paths"
+            }
+          }
+        },
+        {
+          "id": "wall-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.061,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "wall-local-variant",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "wall-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.333332,
+                0
+              ],
+              [
+                0.333333,
+                1
+              ],
+              [
+                0.666665,
+                1
+              ],
+              [
+                0.666666,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "wall-locale-base",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locales"
+            },
+            "b": {
+              "literal": 3
+            }
+          }
+        },
+        {
+          "id": "wall-locale-materials",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "wall-locale-base"
+            },
+            "b": {
+              "ref": "wall-local-variant"
+            }
+          }
+        },
+        {
+          "id": "wall-materials",
+          "type": "blend",
+          "inputs": {
+            "a": {
+              "ref": "wall-locale-materials"
+            },
+            "b": {
+              "literal": 15
+            },
+            "amount": {
+              "ref": "origin-mask"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "floorMask": {
+          "node": "floor",
+          "encoding": "normalized"
+        },
+        "biomeMap": {
+          "node": "locales",
+          "encoding": "index"
+        },
+        "floorMaterialMap": {
+          "node": "floor-materials",
+          "encoding": "index"
+        },
+        "wallMaterialMap": {
+          "node": "wall-materials",
+          "encoding": "index"
+        },
+        "decorationCandidates": {
+          "node": "regional-candidates",
+          "encoding": "normalized"
+        },
+        "protectedRouteMask": {
+          "node": "paths",
+          "encoding": "normalized"
+        }
+      },
+      "collision": "host-derived"
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-glass-desert",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 146,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  },
+  {
+    "id": "sunlands-convergence",
+    "name": "砂海収束界",
+    "description": "砂丘、峡谷、泉都、墓都、玻璃域を混合し、全時代の道を環状井戸へ集める。水源、風向、交易路が文明の位置を定め、都市は砂へ埋没して再び姿を現す。",
+    "semanticRoles": [
+      "generator.composition"
+    ],
+    "traits": [
+      "fantasy",
+      "dry",
+      "sand"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "sunlands",
+    "tags": [
+      "sunlands",
+      "fantasy",
+      "environmental-storytelling",
+      "grammar-9"
+    ],
+    "class": "graph",
+    "capabilities": [
+      "chunked"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "exploration",
+          "type": "fantasy-exploration-v2",
+          "params": {
+            "grammars": [
+              "Convergence"
+            ],
+            "regionSize": 97,
+            "member0": [
+              "grammars",
+              "Organic Province",
+              "regionSize",
+              94,
+              "passageWidth",
+              2.2,
+              "roomScale",
+              1.42,
+              "roughness",
+              0.54,
+              "natural.natural",
+              "dunes",
+              "natural.scale",
+              59,
+              "natural.openness",
+              0.57,
+              "natural.warp",
+              0.5,
+              "natural.roughness",
+              0.26,
+              "natural.aspect",
+              2.65,
+              "natural.landmarkRate",
+              0.18
+            ],
+            "member1": [
+              "grammars",
+              "Fractured Strata",
+              "regionSize",
+              82,
+              "passageWidth",
+              2.1,
+              "roomScale",
+              1.07,
+              "roughness",
+              0.76,
+              "branches",
+              4,
+              "natural.natural",
+              "fractured",
+              "natural.scale",
+              43,
+              "natural.openness",
+              0.51,
+              "natural.warp",
+              0.62,
+              "natural.roughness",
+              0.76,
+              "natural.aspect",
+              2.55,
+              "natural.landmarkRate",
+              0.27
+            ],
+            "member2": [
+              "grammars",
+              "Nested Rings+Settlement Hierarchy",
+              "ringShape",
+              "circular",
+              "ringCount",
+              3,
+              "layout",
+              "radial",
+              "regionSize",
+              76,
+              "passageWidth",
+              2.3,
+              "roomScale",
+              1.38,
+              "roughness",
+              0.16,
+              "cells",
+              5,
+              "branches",
+              5
+            ],
+            "member3": [
+              "grammars",
+              "Cellular Chambers",
+              "regionSize",
+              66,
+              "passageWidth",
+              1.6,
+              "roomScale",
+              0.82,
+              "roughness",
+              0.29,
+              "cells",
+              6,
+              "natural.natural",
+              "caves",
+              "natural.scale",
+              22,
+              "natural.openness",
+              0.4,
+              "natural.warp",
+              0.4,
+              "natural.roughness",
+              0.66,
+              "natural.landmarkRate",
+              0.36,
+              "natural.aspect",
+              1.8
+            ],
+            "member4": [
+              "grammars",
+              "Voronoi Province",
+              "regionSize",
+              91,
+              "passageWidth",
+              2.35,
+              "roomScale",
+              1.35,
+              "roughness",
+              0.55,
+              "natural.natural",
+              "voronoi",
+              "natural.scale",
+              44,
+              "natural.openness",
+              0.41,
+              "natural.warp",
+              1.05,
+              "natural.roughness",
+              0.42,
+              "natural.landmarkRate",
+              0.36,
+              "natural.aspect",
+              1.65
+            ]
+          }
+        },
+        {
+          "id": "floor",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 1,
+            "max": 3
+          }
+        },
+        {
+          "id": "paths",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 2,
+            "max": 3
+          }
+        },
+        {
+          "id": "regional-candidates",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "exploration"
+            }
+          },
+          "params": {
+            "min": 3,
+            "max": 3
+          }
+        },
+        {
+          "id": "locale-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.03125,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "locale-index",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "locale-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.249999,
+                0
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                0.399999,
+                1
+              ],
+              [
+                0.4,
+                2
+              ],
+              [
+                0.549999,
+                2
+              ],
+              [
+                0.55,
+                3
+              ],
+              [
+                0.649999,
+                3
+              ],
+              [
+                0.65,
+                4
+              ],
+              [
+                1,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "id": "origin-distance",
+          "type": "radial-distance",
+          "params": {
+            "centerX": 0,
+            "centerY": 0,
+            "radius": 42
+          }
+        },
+        {
+          "id": "origin-mask",
+          "type": "range",
+          "inputs": {
+            "source": {
+              "ref": "origin-distance"
+            }
+          },
+          "params": {
+            "min": 0,
+            "max": 0.99
+          }
+        },
+        {
+          "id": "outside-mask",
+          "type": "invert",
+          "inputs": {
+            "source": {
+              "ref": "origin-mask"
+            }
+          }
+        },
+        {
+          "id": "regional-locales",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locale-index"
+            },
+            "b": {
+              "ref": "outside-mask"
+            }
+          }
+        },
+        {
+          "id": "origin-heart",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "origin-mask"
+            },
+            "b": {
+              "literal": 3
+            }
+          }
+        },
+        {
+          "id": "locales",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "regional-locales"
+            },
+            "b": {
+              "ref": "origin-heart"
+            }
+          }
+        },
+        {
+          "id": "floor-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.085,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "floor-local-variant",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "floor-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.249999,
+                0
+              ],
+              [
+                0.25,
+                1
+              ],
+              [
+                0.499999,
+                1
+              ],
+              [
+                0.5,
+                2
+              ],
+              [
+                0.749999,
+                2
+              ],
+              [
+                0.75,
+                3
+              ],
+              [
+                1,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "floor-locale-base",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locales"
+            },
+            "b": {
+              "literal": 4
+            }
+          }
+        },
+        {
+          "id": "floor-locale-materials",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "floor-locale-base"
+            },
+            "b": {
+              "ref": "floor-local-variant"
+            }
+          }
+        },
+        {
+          "id": "shared-floor-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.047,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "shared-floor-materials",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "shared-floor-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                20
+              ],
+              [
+                0.249999,
+                20
+              ],
+              [
+                0.25,
+                21
+              ],
+              [
+                0.499999,
+                21
+              ],
+              [
+                0.5,
+                22
+              ],
+              [
+                0.749999,
+                22
+              ],
+              [
+                0.75,
+                23
+              ],
+              [
+                1,
+                23
+              ]
+            ]
+          }
+        },
+        {
+          "id": "floor-materials",
+          "type": "blend",
+          "inputs": {
+            "a": {
+              "ref": "floor-locale-materials"
+            },
+            "b": {
+              "ref": "shared-floor-materials"
+            },
+            "amount": {
+              "ref": "paths"
+            }
+          }
+        },
+        {
+          "id": "wall-cells",
+          "type": "voronoi",
+          "params": {
+            "frequency": 0.061,
+            "output": "cell"
+          }
+        },
+        {
+          "id": "wall-local-variant",
+          "type": "curve",
+          "inputs": {
+            "source": {
+              "ref": "wall-cells"
+            }
+          },
+          "params": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.333332,
+                0
+              ],
+              [
+                0.333333,
+                1
+              ],
+              [
+                0.666665,
+                1
+              ],
+              [
+                0.666666,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "id": "wall-locale-base",
+          "type": "multiply",
+          "inputs": {
+            "a": {
+              "ref": "locales"
+            },
+            "b": {
+              "literal": 3
+            }
+          }
+        },
+        {
+          "id": "wall-locale-materials",
+          "type": "add",
+          "inputs": {
+            "a": {
+              "ref": "wall-locale-base"
+            },
+            "b": {
+              "ref": "wall-local-variant"
+            }
+          }
+        },
+        {
+          "id": "wall-materials",
+          "type": "blend",
+          "inputs": {
+            "a": {
+              "ref": "wall-locale-materials"
+            },
+            "b": {
+              "literal": 15
+            },
+            "amount": {
+              "ref": "origin-mask"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "floorMask": {
+          "node": "floor",
+          "encoding": "normalized"
+        },
+        "biomeMap": {
+          "node": "locales",
+          "encoding": "index"
+        },
+        "floorMaterialMap": {
+          "node": "floor-materials",
+          "encoding": "index"
+        },
+        "wallMaterialMap": {
+          "node": "wall-materials",
+          "encoding": "index"
+        },
+        "decorationCandidates": {
+          "node": "regional-candidates",
+          "encoding": "normalized"
+        },
+        "protectedRouteMask": {
+          "node": "paths",
+          "encoding": "normalized"
+        }
+      },
+      "collision": "host-derived"
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-sunlands-convergence",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 159,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  }
+]

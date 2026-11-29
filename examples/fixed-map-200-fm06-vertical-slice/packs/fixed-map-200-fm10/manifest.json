@@ -1,0 +1,38 @@
+{
+  "api": "3.0",
+  "kind": "map-visual",
+  "id": "fixed-map-200-fm10",
+  "name": "Fixed Map 200 FM10 — FM-06 Vertical Slice (NON-SHIPPING)",
+  "version": "0.7.0",
+  "author": "Yu Sokai Action Project",
+  "description": "FM-06 vertical slice (Core Visual update redesign): FM10-02 冒険者の宿屋. Non-shipping; FM-10 owns the production pack.",
+  "mediaProfile": "normal",
+  "features": [
+    "core-procedural-assets-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    }
+  ],
+  "content": {
+    "fixedMaps": [
+      "maps/fm10-02.json"
+    ],
+    "visualScenes": "visuals/scenes.json"
+  },
+  "exports": {
+    "fixedMap": [
+      "fm10-02"
+    ],
+    "visualScene": [
+      "fm10-02-hearthlight"
+    ]
+  }
+}

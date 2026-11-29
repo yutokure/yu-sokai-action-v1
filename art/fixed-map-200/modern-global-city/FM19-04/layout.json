@@ -1,0 +1,490 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM19-04",
+  "id": "fm19-04",
+  "name": "海沿いのリゾート都市",
+  "description": "海岸に沿う緩やかな石の散歩道から、海上の木製ピアへ折れるリゾート都市。カフェは町側、ヤシは浜側に集める。",
+  "tags": [
+    "fixed-map-200",
+    "fm-19",
+    "modern-global-city",
+    "outdoor"
+  ],
+  "visualScene": "fm19-04-light",
+  "legend": {
+    "floor": {
+      "s": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#ddd9c6"
+        }
+      },
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-brick",
+        "appearance": {
+          "tint": "#b58970"
+        }
+      },
+      "a": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-sand",
+        "appearance": {
+          "tint": "#edd39d"
+        }
+      },
+      "d": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "tint": "#caab7d"
+        }
+      }
+    },
+    "wall": {
+      "#": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-concrete",
+        "appearance": {
+          "tint": "#657285"
+        }
+      },
+      "C": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-concrete",
+        "appearance": {
+          "tint": "#e3d2b0"
+        }
+      },
+      "G": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-metal",
+        "appearance": {
+          "tint": "#6393aa"
+        }
+      },
+      "~": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-deep-water-as-wall",
+        "appearance": {
+          "tint": "#286c9b"
+        }
+      }
+    },
+    "object": {
+      "A": {
+        "asset": "core:obstacle-park-bench",
+        "collision": "blocking"
+      },
+      "G": {
+        "asset": "core:obstacle-street-kiosk",
+        "collision": "blocking"
+      },
+      "K": {
+        "asset": "core:obstacle-palm-tree",
+        "collision": "blocking"
+      },
+      "Q": {
+        "asset": "core:obstacle-round-table",
+        "collision": "blocking"
+      },
+      "R": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable"
+      }
+    },
+    "decoration": {
+      "A": {
+        "asset": "core:decor-street-lamp"
+      },
+      "B": {
+        "asset": "core:decor-road-sign"
+      },
+      "K": {
+        "asset": "core:decor-rope-coil"
+      },
+      "P": {
+        "asset": "core:decor-canopy-trim"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm19",
+    "name": "Fixed Map 200 — Modern Global City",
+    "version": "0.1.0",
+    "author": "Yu Sokai Action Project",
+    "description": "FM-19 isolated content candidate; ten overseas public spaces. Production certification blocked by FM-07.",
+    "features": [
+      "core-procedural-assets-v1"
+    ],
+    "imports": [
+      {
+        "pack": "yu-standard-tiles",
+        "version": "^1.1.0",
+        "required": true,
+        "allow": [
+          "materialSet:standard-materials"
+        ]
+      }
+    ]
+  },
+  "scene": {
+    "id": "fm19-04-light",
+    "name": "海沿いのリゾート都市 — atmosphere",
+    "coreStyle": {
+      "theme": "core:scene-modern-metropolis",
+      "decorationDensity": 0
+    },
+    "lighting": {
+      "ambientColor": "#e2edf5",
+      "ambientIntensity": 0.88,
+      "lights": [
+        {
+          "x": 18.5,
+          "y": 38.5,
+          "radius": 5,
+          "color": "#ffe4a6",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 28.5,
+          "y": 30.5,
+          "radius": 5,
+          "color": "#ffe4a6",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 34.5,
+          "y": 20.5,
+          "radius": 5,
+          "color": "#ffe4a6",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 43.5,
+          "y": 10.5,
+          "radius": 5,
+          "color": "#ffe4a6",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 53.5,
+          "y": 32.5,
+          "radius": 5,
+          "color": "#ffe4a6",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "colorGrading": [
+      {
+        "type": "contrast",
+        "strength": 0.1
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.04,
+        "blur": 1
+      },
+      {
+        "type": "vignette",
+        "strength": 0.12
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "L",
+    "spatialStructure": [
+      "Organic",
+      "Axis"
+    ],
+    "densityClass": "low",
+    "primaryLandmark": "Long timber pier ending in a small open sea pavilion",
+    "themeStatement": "海岸に沿う緩やかな石の散歩道から、海上の木製ピアへ折れるリゾート都市。カフェは町側、ヤシは浜側に集める。",
+    "firstView": "ヤシ越しに海へ延びる木製ピア。",
+    "sightline": "Curved promenade releases a horizontal sightline along the pier to open water.",
+    "mainRoute": "South promenade → pier junction → pavilion → back to north promenade.",
+    "gameplayMovementSpace": "Open beach-side promenade with wide pier and unobstructed turning space at its end.",
+    "decorationPlan": "Rope at pier edge, cafe awning at shop frontage, no props scattered into open sand.",
+    "materialLanguage": "Sand, warm timber, white stone promenade and solid deep-water boundary.",
+    "lightingIntent": "Cool daylight and warm pedestrian-scale route lamps.",
+    "distinctiveVisualHook": "Horizontal wooden finger extending into a scalloped blue shoreline.",
+    "distinctionFromOtherNine": "Only coastline, organic public promenade and exposed sea pier.",
+    "primaryLandmarkBounds": [
+      39,
+      26,
+      64,
+      37
+    ],
+    "anchors": {
+      "entry": {
+        "x": 15,
+        "y": 41,
+        "label": "Authored arrival / interior transition staging"
+      },
+      "primaryLandmarkAccess": {
+        "x": 58,
+        "y": 32,
+        "label": "Primary landmark approach"
+      },
+      "exit": {
+        "x": 40,
+        "y": 4,
+        "label": "Return/transition staging (not a new runtime portal)"
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "secondary",
+          "x": 17,
+          "y": 14,
+          "label": "Supporting landmark approach"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "runtime-spawn",
+          "x": 34,
+          "y": 23,
+          "label": "Expected centre-nearest runtime spawn"
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "quiet",
+          "x": 36,
+          "y": 32,
+          "label": "Quiet public-space pocket"
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "exit"
+      ],
+      [
+        "entry",
+        "secondary"
+      ],
+      [
+        "entry",
+        "quiet"
+      ],
+      [
+        "runtime-spawn",
+        "entry"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "entry-to-primaryLandmarkAccess",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            15,
+            41
+          ],
+          [
+            43,
+            41
+          ],
+          [
+            43,
+            34
+          ],
+          [
+            58,
+            34
+          ],
+          [
+            58,
+            32
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "South promenade → pier junction → pavilion → back to north promenade."
+      },
+      {
+        "id": "primaryLandmarkAccess-to-exit",
+        "from": "primaryLandmarkAccess",
+        "to": "exit",
+        "waypoints": [
+          [
+            58,
+            32
+          ],
+          [
+            40,
+            32
+          ],
+          [
+            40,
+            4
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "South promenade → pier junction → pavilion → back to north promenade."
+      }
+    ],
+    "intendedEnclosures": [],
+    "audioIntent": {
+      "binding": null,
+      "reason": "No modern-city audio export in declared dependency; retain host music policy. No invented audio ID or duplicate media."
+    }
+  },
+  "terrain": [
+    "####################################################################",
+    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaassssssssaaa~~~~~~~~~~~~~~~~~~~~#",
+    "#aCCCCCCCCCCCCCCCCCCCCCCCCaaaaaaaaaassssssssaaaa~~~~~~~~~~~~~~~~~~~#",
+    "#aCCCCCCCCCCCCCCCCCCCCCCCCaaaaaaaaaassssssssaaaa~~~~~~~~~~~~~~~~~~~#",
+    "#aCCCCCCCCCCCCCCCCCCCCCCCCaaaaaaaaaassssssssaaaaa~~~~~~~~~~~~~~~~~~#",
+    "#aCCCCCCCCCCCCCCCCCCCCCCCCaaaaaaaaaassssssssaaaaa~~~~~~~~~~~~~~~~~~#",
+    "#aCCCCCCCCCCCCCCCCCCCCCCCCaaaaaaaaaassssssssaaaaa~~~~~~~~~~~~~~~~~~#",
+    "#aCCCCCCCCCCCCCCCCCCCCCCCCaaaaaaaaaassssssssaaaaaa~~~~~~~~~~~~~~~~~#",
+    "#aCCCCCCCCCCCCCCCCCCCCCCCCaaaaaaaaassssssssaaaaaaa~~~~~~~~~~~~~~~~~#",
+    "#aCCCCCCCCCCCCCCCCCCCCCCCCaaaaaaaaassssssssaaaaaaa~~~~~~~~~~~~~~~~~#",
+    "#aCGGCGGCGGCGGCGGCGGCGGCGGaaaaaaaaassssssssaaaaaaa~~~~~~~~~~~~~~~~~#",
+    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaassssssssaaaaaaa~~~~~~~~~~~~~~~~~#",
+    "#aabbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaassssssssaaaaaaa~~~~~~~~~~~~~~~~~#",
+    "#aabbbbbbbbbbbbbbbbbbbbbbbaaaaaaaasssssssssaaaaaaa~~~~~~~~~~~~~~~~~#",
+    "#aabbbbbbbbbbbbbbbbbbbbbbbaaaaaaassssssssssaaaaaaa~~~~~~~~~~~~~~~~~#",
+    "#aabbbbbbbbbbbbbbbbbbbbbbbaaaaaaassssssssssaaaaaaa~~~~~~~~~~~~~~~~~#",
+    "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaassssssssssaaaaaaa~~~~~~~~~~~~~~~~~~#",
+    "#aCCCCCCCCCCCCCCaaaaaaaaaaaaaaassssssssssaaaaaaaa~~~~~~~~~~~~~~~~~~#",
+    "#aCCCCCCCCCCCCCCaaaaaaaaaaaaaasssssssssssaaaaaaaa~~~~~~~~~~~~~~~~~~#",
+    "#aCCCCCCCCCCCCCCaaaaaaaaaaaaasssssssssssaaaaaaaa~~~~~~~~~~~~~~~~~~~#",
+    "#aCCCCCCCCCCCCCCaaaaaaaaaaaaassssssssssaaaaaaaaa~~~~~~~~~~~~~~~~~~~#",
+    "#aCCCCCCCCCCCCCCaaaaaaaaaaaassssssssssaaaaaaaaa~~~~~~~~~~~~~~~~~~~~#",
+    "#aCCCCCCCCCCCCCCaaaaaaaaaaassssssssssaaaaaaaaaa~~~~~~~~~~~~~~~~~~~~#",
+    "#aCCCCCCCCCCCCCCaaaaaaaaaaassssssssssaaaaaaaaaa~~~~~~~~~~~~~~~~~~~~#",
+    "#aCCCCCCCCCCCCCCaaaaaaaaaassssssssssaaaaaaaaaa~~~~~~~~~~~~~~~~~~~~~#",
+    "#aCCCCCCCCCCCCCCaaaaaaaaaasssssssssaaaaaaaaaaa~~~~~~~~~~~~~~~~~~~~~#",
+    "#aCCCCCCCCCCCCCCaaaaaaaaasssssssssaaaaaaaaaaa~~~~~~~~~dddddddd~~~~~#",
+    "#aCCCCCCCCCCCCCCaaaaaaaaasssssssssaaaaaaaaaaa~~~~~~~~~dddCCddd~~~~~#",
+    "#aCGGCGGCGGCGGCCaaaaaaaaassssssssaaaaaaaaaaaa~~~~~~~~~dddCCddd~~~~~#",
+    "#aaaaaaaaaaaaaaaaaaaaaaasssssssssaaaaaaddddddddddddddddddddddddd~~~#",
+    "#aaaaaaaaaaaaaaaaaaaaaaassssssssaaaaaaaddddddddddddddddddddddddd~~~#",
+    "#aaaaaaaaaaaaaaaaaaaaaasssssssssaaaaaaaddddddddddddddddddddddddd~~~#",
+    "#aaaaaaaaaaaaaaaaaaaaaasssssssssaaaaaaaddddddddddddddddddddddddd~~~#",
+    "#aaaaaaaaaaaaaaaaaaaassssssssssaaaaaaaaddddddddddddddddddddddddd~~~#",
+    "#aaaaaaaaaaaaaaaaaaasssssssssssaaaaaaaaddddddddddddddddddddddddd~~~#",
+    "#aaaaaaaaaaaaaaaaassssssssssssaaaaaaaaaaaaaa~~~~~~~~~~dddCCddd~~~~~#",
+    "#aaaaaaaaaaaaaaaasssssssssssssaaaaaaaaaaaaaa~~~~~~~~~~dddCCddd~~~~~#",
+    "#aaaaaaaaaaaaaassssssssssssssaaaaaaaaaaaaaaa~~~~~~~~~~~~~~~~~~~~~~~#",
+    "#aaaaaaaaaaaaassssssssssssssaaaaaaaaaaaaaaaaa~~~~~~~~~~~~~~~~~~~~~~#",
+    "#aaaaaaaaaaassssssssssssssaaaaaaaaaaaaaaaaaaa~~~~~~~~~~~~~~~~~~~~~~#",
+    "#aaaaaaaaaassssssssssssssaaaaaaaaaaaaaaaaaaaa~~~~~~~~~~~~~~~~~~~~~~#",
+    "#aaaaaaaaasssssssssssssaaaaaaaaaaaaaaaaaaaaaaa~~~~~~~~~~~~~~~~~~~~~#",
+    "#aaaaaaaaassssssssssssaaaaaaaaaaaaaaaaaaaaaaaa~~~~~~~~~~~~~~~~~~~~~#",
+    "#aaaaaaaaassssssssssaaaaaaaaaaaaaaaaaaaaaaaaaaa~~~~~~~~~~~~~~~~~~~~#",
+    "#aaaaaaaaasssssssssaaaaaaaaaaaaaaaaaaaaaaaaaaaa~~~~~~~~~~~~~~~~~~~~#",
+    "####################################################################"
+  ],
+  "objects": [
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "............................K.......................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "........Q.........Q.................................................",
+    ".......R...........R................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    ".....................K..............................................",
+    "....................................................................",
+    "...........................................K........................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "........................G...........................................",
+    "....................................................................",
+    "....................................................................",
+    "..................................K.................................",
+    "..................................................K.................",
+    "......................................A.............................",
+    ".............................................................A......",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    ".........................K..........................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "...................................................................."
+  ],
+  "decorations": [
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "...........................................A........................",
+    "....................................................................",
+    ".....P..............................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "..................................A.................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    ".....................................B..............................",
+    "....................................................................",
+    "............................A.................................K.....",
+    "....................................................................",
+    ".....................................................A..............",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "..................A.................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "...................................................................."
+  ]
+}

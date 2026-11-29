@@ -1,0 +1,1460 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM17-08",
+  "id": "fm17-08",
+  "name": "地下水路",
+  "description": "光のほとんど届かない地下水路と大貯水槽。竪穴の螺旋階段から、島を一周する黒い水路の石の回廊へ降り、中央の部屋の四角い池に落ちる昼光の柱、水没した円柱の森、ポンプの回廊と番人の部屋を巡る。",
+  "tags": [
+    "fixed-map-200",
+    "fm-17",
+    "desert",
+    "qanat",
+    "cistern",
+    "underground",
+    "water"
+  ],
+  "visualScene": "fm17-08-cistern-daylight",
+  "audioScene": "fantasy-ruins:audio-broken-aqueduct",
+  "legend": {
+    "floor": {
+      "0": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-shallow-water",
+        "appearance": {
+          "tint": "#2a6a78",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.52
+          }
+        }
+      },
+      "B": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-sand",
+        "appearance": {
+          "tint": "#f4e6bc",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.8,
+            "value": 1.1
+          }
+        }
+      },
+      "N": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#eadcbc",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.75,
+            "value": 1.04
+          }
+        }
+      },
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#f6f0e2",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.55,
+            "value": 1.14
+          }
+        }
+      },
+      "e": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "tint": "#c8986a",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.96
+          }
+        }
+      },
+      "f": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "tint": "#86603e",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.85,
+            "value": 0.74
+          }
+        }
+      },
+      "h": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "tint": "#38549c",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.1,
+            "value": 0.84
+          }
+        }
+      },
+      "n": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-shallow-water",
+        "appearance": {
+          "tint": "#2a7c84",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.95,
+            "value": 0.66
+          }
+        }
+      },
+      "w": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#9aaabc",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.7,
+            "value": 0.8
+          }
+        }
+      },
+      "x": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#5e6c80",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.7,
+            "value": 0.6
+          }
+        }
+      }
+    },
+    "wall": {
+      "-": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-cave-rock",
+        "appearance": {
+          "tint": "#7c6048",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.85,
+            "value": 0.58
+          }
+        }
+      },
+      "ñ": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-stone",
+        "appearance": {
+          "tint": "#8e9eb2",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.7,
+            "value": 0.78
+          }
+        }
+      },
+      "ò": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-cave-rock",
+        "appearance": {
+          "tint": "#4e5a6e",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.7,
+            "value": 0.55
+          }
+        }
+      },
+      "ó": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-cave-rock",
+        "appearance": {
+          "tint": "#2a3242",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.7,
+            "value": 0.4
+          }
+        }
+      },
+      "ô": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-deep-water-as-wall",
+        "appearance": {
+          "tint": "#16505e",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.95,
+            "value": 0.5
+          }
+        }
+      }
+    },
+    "object": {
+      "2": {
+        "asset": "core:obstacle-cupboard",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8a5a3a",
+            "surface": "#a87450",
+            "trim": "#4a2c1c"
+          }
+        }
+      },
+      "3": {
+        "asset": "core:obstacle-bookshelf",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#7a4c30",
+            "surface": "#9a6844",
+            "trim": "#3e2416"
+          }
+        }
+      },
+      "5": {
+        "asset": "core:obstacle-low-table",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8a5a3a",
+            "surface": "#b08058",
+            "trim": "#4a2c1c"
+          }
+        },
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-cup"
+          }
+        ]
+      },
+      "Y": {
+        "asset": "core:obstacle-stone-column",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#dcc49c",
+            "surface": "#ecd8b4",
+            "trim": "#a88a64"
+          }
+        }
+      },
+      "a": {
+        "asset": "core:obstacle-stone-column",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#48b4a8",
+            "surface": "#74d0c4",
+            "trim": "#2a7c78"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:obstacle-stone-column",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8a7a66",
+            "surface": "#a69680",
+            "trim": "#5a4c3e"
+          }
+        }
+      },
+      "s": {
+        "asset": "core:obstacle-mana-fountain",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d8d0b8",
+            "surface": "#ece4cc",
+            "trim": "#46b8b0",
+            "emissive": "#7ae8dc"
+          }
+        }
+      },
+      "x": {
+        "asset": "core:obstacle-well",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d8c49c",
+            "surface": "#e8d8b4",
+            "trim": "#8a6a44"
+          }
+        }
+      },
+      "y": {
+        "asset": "core:obstacle-hearth",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#a8643c",
+            "surface": "#c88050",
+            "trim": "#5a3420",
+            "emissive": "#ffb347"
+          }
+        }
+      },
+      "z": {
+        "asset": "core:obstacle-bed",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "surface": "#f0e4c8",
+            "fabric": "#b8402e"
+          }
+        }
+      },
+      "-": {
+        "asset": "core:obstacle-bench",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d0b890",
+            "surface": "#e4d0a8",
+            "trim": "#9a7e58"
+          }
+        }
+      },
+      "/": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable",
+        "appearance": {
+          "palette": {
+            "body": "#8a5a3a",
+            "surface": "#a87450",
+            "trim": "#4a2c1c"
+          }
+        }
+      },
+      "<": {
+        "asset": "core:obstacle-barrel-stack",
+        "collision": "blocking"
+      },
+      "=": {
+        "asset": "core:obstacle-crate-stack",
+        "collision": "blocking"
+      },
+      "?": {
+        "asset": "core:obstacle-handcart",
+        "collision": "blocking"
+      },
+      "_": {
+        "asset": "core:obstacle-siege-barricade",
+        "collision": "blocking"
+      },
+      "`": {
+        "asset": "core:obstacle-portcullis-section",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#6a5a48",
+            "surface": "#8a7a64",
+            "trim": "#3e3226"
+          }
+        }
+      },
+      "Â": {
+        "asset": "core:obstacle-wind-pump",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#a89070",
+            "surface": "#c0a888",
+            "trim": "#6a5238",
+            "metal": "#8a8478"
+          }
+        }
+      },
+      "Ã": {
+        "asset": "core:obstacle-stone-lantern",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#c0a478",
+            "surface": "#d8be94",
+            "trim": "#7a5e3a",
+            "emissive": "#ffd070"
+          }
+        }
+      }
+    },
+    "decoration": {
+      "3": {
+        "asset": "core:decor-reed-clump"
+      },
+      "5": {
+        "asset": "core:decor-lily-pad"
+      },
+      "7": {
+        "asset": "core:decor-water-lily"
+      },
+      "8": {
+        "asset": "core:decor-duckweed"
+      },
+      "9": {
+        "asset": "core:decor-tide-foam"
+      },
+      "A": {
+        "asset": "core:decor-cactus-sprout"
+      },
+      "B": {
+        "asset": "core:decor-desert-grass"
+      },
+      "D": {
+        "asset": "core:decor-bone-fragments"
+      },
+      "G": {
+        "asset": "core:decor-pebble-cluster"
+      },
+      "H": {
+        "asset": "core:decor-ash-pile"
+      },
+      "J": {
+        "asset": "core:decor-rug"
+      },
+      "L": {
+        "asset": "core:decor-blanket"
+      },
+      "O": {
+        "asset": "core:decor-scroll"
+      },
+      "W": {
+        "asset": "core:decor-bucket"
+      },
+      "X": {
+        "asset": "core:decor-candle"
+      },
+      "Y": {
+        "asset": "core:decor-candle-cluster"
+      },
+      "d": {
+        "asset": "core:decor-tool-set"
+      },
+      "i": {
+        "asset": "core:decor-bread-tray"
+      },
+      "j": {
+        "asset": "core:decor-rope-coil"
+      },
+      "s": {
+        "asset": "core:decor-brazier-flame"
+      },
+      "t": {
+        "asset": "core:decor-incense-burner"
+      },
+      "z": {
+        "asset": "core:decor-hanging-lantern"
+      },
+      ";": {
+        "asset": "core:decor-fern"
+      },
+      "<": {
+        "asset": "core:decor-moss-patch"
+      },
+      "=": {
+        "asset": "core:decor-leaf-litter"
+      },
+      ">": {
+        "asset": "core:decor-ivy-sprig"
+      },
+      "@": {
+        "asset": "core:decor-hanging-vine"
+      },
+      "}": {
+        "asset": "core:decor-rubble"
+      },
+      "Á": {
+        "asset": "core:decor-cobweb"
+      },
+      "Â": {
+        "asset": "core:decor-skull"
+      },
+      "Ã": {
+        "asset": "core:decor-bone-pile"
+      },
+      "Ê": {
+        "asset": "core:decor-geometric-glyph"
+      },
+      "Ë": {
+        "asset": "core:decor-tessellation-inlay"
+      },
+      "Ü": {
+        "asset": "core:decor-pipe-segment"
+      },
+      "Ý": {
+        "asset": "core:decor-valve-wheel"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm17",
+    "name": "Fixed Map 200 FM17 — Middle East / Desert",
+    "version": "1.0.0",
+    "author": "Yu Sokai Action Project",
+    "description": "FM-17 Middle East / Desert theme pack: ten authored fixed-tile maps — an oasis city around its lake, a caravanserai, a covered bazaar, a sandstone palace, a great prayer plaza, a cliff village, a ruined sun temple, an underground water channel, a single road over giant dunes and a royal tomb buried in the sand.",
+    "features": [
+      "core-procedural-assets-v1"
+    ]
+  },
+  "scene": {
+    "id": "fm17-08-cistern-daylight",
+    "name": "地下水路 — 井戸の光",
+    "description": "Black water, blue stone and one white pillar of daylight dropping into the central pool; everything else is lit by a few orange lamps and the cold glow of the channel.",
+    "coreStyle": {
+      "theme": "core:scene-arid-frontier",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#1e3a48",
+        "secondary": "#5a8a9a",
+        "line": "#f4e8c8",
+        "accent": "#4ae0d0",
+        "emissive": "#fff0b8",
+        "outline": "#2a2018",
+        "body": "#c8a878",
+        "surface": "#9ab4c0",
+        "trim": "#7a5a38",
+        "metal": "#8aa0a8",
+        "fabric": "#c0402e",
+        "detail": "#e0c898",
+        "leaf": "#3a7a6a",
+        "stem": "#7a5a3a",
+        "petal": "#e8a0a0",
+        "light": "#f0fbff"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#6a9ab4",
+      "ambientIntensity": 0.58,
+      "lights": [
+        {
+          "x": 30.5,
+          "y": 25.5,
+          "radius": 8.5,
+          "color": "#f4fbe8",
+          "intensity": 0.95,
+          "falloff": "smooth"
+        },
+        {
+          "x": 30.5,
+          "y": 25.5,
+          "radius": 4.5,
+          "color": "#bff3ff",
+          "intensity": 0.6,
+          "falloff": "smooth"
+        },
+        {
+          "x": 4.5,
+          "y": 4.5,
+          "radius": 6.5,
+          "color": "#fff0b8",
+          "intensity": 0.9,
+          "falloff": "smooth"
+        },
+        {
+          "x": 56.5,
+          "y": 4.5,
+          "radius": 6.5,
+          "color": "#fff0b8",
+          "intensity": 0.9,
+          "falloff": "smooth"
+        },
+        {
+          "x": 10.5,
+          "y": 7.5,
+          "radius": 3.6,
+          "color": "#ffcf80",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 10.5,
+          "y": 43.5,
+          "radius": 3.6,
+          "color": "#ffcf80",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 18.5,
+          "y": 7.5,
+          "radius": 3.6,
+          "color": "#ffcf80",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 18.5,
+          "y": 43.5,
+          "radius": 3.6,
+          "color": "#ffcf80",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 26.5,
+          "y": 7.5,
+          "radius": 3.6,
+          "color": "#ffcf80",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 26.5,
+          "y": 43.5,
+          "radius": 3.6,
+          "color": "#ffcf80",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 34.5,
+          "y": 7.5,
+          "radius": 3.6,
+          "color": "#ffcf80",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 34.5,
+          "y": 43.5,
+          "radius": 3.6,
+          "color": "#ffcf80",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 42.5,
+          "y": 7.5,
+          "radius": 3.6,
+          "color": "#ffcf80",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 42.5,
+          "y": 43.5,
+          "radius": 3.6,
+          "color": "#ffcf80",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 50.5,
+          "y": 7.5,
+          "radius": 3.6,
+          "color": "#ffcf80",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 50.5,
+          "y": 43.5,
+          "radius": 3.6,
+          "color": "#ffcf80",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 7.5,
+          "y": 11.5,
+          "radius": 3.4,
+          "color": "#ffcf80",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 53.5,
+          "y": 11.5,
+          "radius": 3.4,
+          "color": "#ffcf80",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 7.5,
+          "y": 18.5,
+          "radius": 3.4,
+          "color": "#ffcf80",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 53.5,
+          "y": 18.5,
+          "radius": 3.4,
+          "color": "#ffcf80",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 7.5,
+          "y": 25.5,
+          "radius": 3.4,
+          "color": "#ffcf80",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 53.5,
+          "y": 25.5,
+          "radius": 3.4,
+          "color": "#ffcf80",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 7.5,
+          "y": 32.5,
+          "radius": 3.4,
+          "color": "#ffcf80",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 53.5,
+          "y": 32.5,
+          "radius": 3.4,
+          "color": "#ffcf80",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 7.5,
+          "y": 39.5,
+          "radius": 3.4,
+          "color": "#ffcf80",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 53.5,
+          "y": 39.5,
+          "radius": 3.4,
+          "color": "#ffcf80",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 16.5,
+          "y": 18.5,
+          "radius": 5,
+          "color": "#6ae0d0",
+          "intensity": 0.45,
+          "falloff": "smooth"
+        },
+        {
+          "x": 16.5,
+          "y": 32.5,
+          "radius": 5,
+          "color": "#6ae0d0",
+          "intensity": 0.45,
+          "falloff": "smooth"
+        },
+        {
+          "x": 44.5,
+          "y": 18.5,
+          "radius": 5,
+          "color": "#6ae0d0",
+          "intensity": 0.45,
+          "falloff": "smooth"
+        },
+        {
+          "x": 44.5,
+          "y": 32.5,
+          "radius": 5,
+          "color": "#6ae0d0",
+          "intensity": 0.45,
+          "falloff": "smooth"
+        },
+        {
+          "x": 30.5,
+          "y": 13.5,
+          "radius": 5,
+          "color": "#ffb060",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 30.5,
+          "y": 36.5,
+          "radius": 5,
+          "color": "#ffb060",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 35.5,
+          "y": 37.5,
+          "radius": 3,
+          "color": "#ff8a40",
+          "intensity": 0.7,
+          "falloff": "smooth",
+          "flicker": 0.12
+        }
+      ]
+    },
+    "fog": {
+      "mode": "low-ground",
+      "color": "#4a8a9a",
+      "opacity": 0.2,
+      "speed": 0.02,
+      "scale": 1.6
+    },
+    "colorGrading": [
+      {
+        "type": "color-tint",
+        "color": "#4aa8c8",
+        "strength": 0.16
+      },
+      {
+        "type": "contrast",
+        "strength": 0.2
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.5,
+        "blur": 2
+      },
+      {
+        "type": "vignette",
+        "strength": 0.52
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "M",
+    "spatialStructure": [
+      "corridor",
+      "ring",
+      "layered"
+    ],
+    "densityClass": "medium",
+    "themeStatement": "光のほとんど届かない地下水路と大貯水槽。北西の竪穴の螺旋階段を降りると、黒い水路が島を一周する石の回廊に出る。島の中央の部屋では、真上の竪穴から落ちる一本の昼光の柱が四角い池に当たり、東西の水没した広間には膝まで水に浸かった円柱の森が並び、北にはポンプの回廊、南には番人の部屋がある。出口は北東の第二の竪穴。",
+    "primaryLandmark": {
+      "description": "中央の部屋の四角い池（真上の竪穴から落ちる白い昼光の柱、青緑の円柱の輪、浅い縁と黒い深み、二つの噴水と床の幾何学模様）",
+      "cells": [
+        [
+          16,
+          10
+        ],
+        [
+          32,
+          28
+        ]
+      ],
+      "viewOnly": false
+    },
+    "anchors": {
+      "entry": {
+        "x": 5,
+        "y": 5,
+        "passableRequired": true,
+        "note": "北西の竪穴の螺旋階段の底"
+      },
+      "primaryLandmarkAccess": {
+        "x": 27,
+        "y": 25,
+        "passableRequired": true,
+        "note": "中央の池の西の縁（開始地点付近）"
+      },
+      "exit": {
+        "x": 55,
+        "y": 5,
+        "passableRequired": true,
+        "note": "北東の第二の竪穴"
+      },
+      "exits": [],
+      "secondaryLandmarks": [
+        {
+          "id": "west-bridge",
+          "x": 10,
+          "y": 25,
+          "note": "西の板橋"
+        },
+        {
+          "id": "west-flooded-hall",
+          "x": 16,
+          "y": 25,
+          "note": "西の水没した円柱の森の石の通路"
+        },
+        {
+          "id": "east-flooded-hall",
+          "x": 44,
+          "y": 25,
+          "note": "東の水没した円柱の森の石の通路"
+        },
+        {
+          "id": "pump-gallery",
+          "x": 30,
+          "y": 14,
+          "note": "北のポンプの回廊"
+        },
+        {
+          "id": "keepers-room",
+          "x": 30,
+          "y": 36,
+          "note": "南の番人の部屋"
+        },
+        {
+          "id": "sealed-shaft",
+          "x": 8,
+          "y": 41,
+          "note": "南西の塞がれた竪穴"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "pool-chamber",
+          "x": 30,
+          "y": 18
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "south-ring",
+          "x": 20,
+          "y": 42
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "west-bridge"
+      ],
+      [
+        "west-bridge",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "pump-gallery"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "keepers-room"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "east-flooded-hall"
+      ],
+      [
+        "east-flooded-hall",
+        "exit"
+      ],
+      [
+        "west-bridge",
+        "west-flooded-hall"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "shaft-to-west-bridge",
+        "from": "entry",
+        "to": "west-bridge",
+        "waypoints": [
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            8,
+            24
+          ],
+          [
+            9,
+            24
+          ],
+          [
+            9,
+            25
+          ],
+          [
+            10,
+            25
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "竪穴の底から回廊を西の板橋へ"
+      },
+      {
+        "id": "bridge-to-pool",
+        "from": "west-bridge",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            10,
+            25
+          ],
+          [
+            27,
+            25
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "板橋から水没した広間の通路を通り中央の池へ"
+      },
+      {
+        "id": "pool-to-pumps",
+        "from": "primaryLandmarkAccess",
+        "to": "pump-gallery",
+        "waypoints": [
+          [
+            27,
+            25
+          ],
+          [
+            26,
+            25
+          ],
+          [
+            26,
+            20
+          ],
+          [
+            27,
+            20
+          ],
+          [
+            27,
+            19
+          ],
+          [
+            28,
+            19
+          ],
+          [
+            28,
+            18
+          ],
+          [
+            29,
+            18
+          ],
+          [
+            29,
+            17
+          ],
+          [
+            30,
+            17
+          ],
+          [
+            30,
+            14
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "中央の池から北のポンプの回廊へ"
+      },
+      {
+        "id": "pool-to-keeper",
+        "from": "primaryLandmarkAccess",
+        "to": "keepers-room",
+        "waypoints": [
+          [
+            27,
+            25
+          ],
+          [
+            26,
+            25
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            27,
+            30
+          ],
+          [
+            27,
+            31
+          ],
+          [
+            28,
+            31
+          ],
+          [
+            28,
+            32
+          ],
+          [
+            29,
+            32
+          ],
+          [
+            29,
+            33
+          ],
+          [
+            30,
+            33
+          ],
+          [
+            30,
+            36
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "中央の池から南の番人の部屋へ"
+      },
+      {
+        "id": "pool-to-east-hall",
+        "from": "primaryLandmarkAccess",
+        "to": "east-flooded-hall",
+        "waypoints": [
+          [
+            27,
+            25
+          ],
+          [
+            26,
+            25
+          ],
+          [
+            26,
+            30
+          ],
+          [
+            34,
+            30
+          ],
+          [
+            34,
+            28
+          ],
+          [
+            35,
+            28
+          ],
+          [
+            35,
+            26
+          ],
+          [
+            36,
+            26
+          ],
+          [
+            36,
+            25
+          ],
+          [
+            44,
+            25
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "中央の池から東の水没した広間へ"
+      },
+      {
+        "id": "east-hall-to-exit",
+        "from": "east-flooded-hall",
+        "to": "exit",
+        "waypoints": [
+          [
+            44,
+            25
+          ],
+          [
+            53,
+            25
+          ],
+          [
+            53,
+            8
+          ],
+          [
+            54,
+            8
+          ],
+          [
+            54,
+            7
+          ],
+          [
+            55,
+            7
+          ],
+          [
+            55,
+            5
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "東の広間から橋と回廊を北東の竪穴へ"
+      },
+      {
+        "id": "west-bridge-to-hall",
+        "from": "west-bridge",
+        "to": "west-flooded-hall",
+        "waypoints": [
+          [
+            10,
+            25
+          ],
+          [
+            16,
+            25
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "西の板橋から水没した広間の通路へ"
+      }
+    ],
+    "visualSelfQa": {
+      "V01_primaryLandmarkReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "中央の部屋の四角い池に落ちる白い光の柱は、暗い青緑の中で最も明るい面で、representative.jpg の中心として読める。"
+      },
+      "V02_themeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "黒い水、青い石、水没した円柱の森、板橋、ポンプと番人の部屋、ランプで地下水路として読める。"
+      },
+      "V03_routeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "石の回廊が島を一周し、四つの板橋と部屋の戸口が進行方向を示す。回廊は暗いが、ランプが道筋を照らす。"
+      },
+      "V04_decorationSemanticCoherence": {
+        "status": "SELF_QA_PASS",
+        "note": "ポンプ・バルブ・樽は北の回廊、寝台・暖炉・帳面は南の番人の部屋、苔と蜘蛛の巣は回廊と柱の足元に限って置いている。"
+      },
+      "V05_density": {
+        "status": "SELF_QA_PASS",
+        "note": "中密度。柱の森と回廊は疎、ポンプの回廊と番人の部屋は密。"
+      },
+      "V06_collisionReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "深い水・円柱・壁・ポンプ・荷が遮蔽。浅い水・板橋・回廊は歩ける。collision-overlayと見た目に重大なズレなし。"
+      },
+      "V07_screenshotDistinctiveness": {
+        "status": "SELF_QA_PASS",
+        "note": "唯一の地下で、暗い青緑と一本の光の柱は他の9マップと明確に異なる。"
+      },
+      "V08_compositionIntent": {
+        "status": "SELF_QA_PASS",
+        "note": "Corridor + Ring + Layered：回廊の環、水路の環、島、中央の部屋。"
+      }
+    },
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "óóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóó",
+    "óxwwxxxxòòòòòòòóóóóóóóóóóóóòòòòòòòòóóóóòòòòòòòòóóóóóóxwwxxxxó",
+    "óxwbbbwwxóóòòòòòòòòòòóóóóóóóóòòòòòòóóóóòóóòòòòòóóóóóxxwbbbwwó",
+    "óxbbBbbwxóóóóóóòòòòòòòòóóóóóóòòò--òóóóóóóóóòòòòóóóóóxxbbBbbwó",
+    "óxbBBBbxxóóóóóóòòòòòòòòóóòòòóóòòò-òòóòóóóóóóóòòóóóóóxxbBBBbxó",
+    "ówbbBbbxxóóóóóóòòòòòòòòóóóóòóóòòòò--óóóóóóóóóòòóóóóóxwbbBbbxó",
+    "ówwbbbwxxwwwwwwwwwwwwwxwwwwwwwwwwwwwwwxxwwwwwwwwwwwwxwwbbbwxó",
+    "óxxxxwwxwwwwwwwwwwwwwwxwwwwwwwwxwwwwwwxxxwwwwwwwwwwwwxxxxwwxó",
+    "óòxxxxxwwwwwwwwwwwwwwxxwwwwwwwwxwwwwwwxxwwwwwwwwxwwwwwxxxxxòó",
+    "óòòòòòwww0000000000000000000feeef0000000000000000000www--óò-ó",
+    "óòòòòòwxw0ôôôôôôôôôôôôôôôôôôfeeefôôôôôôôôôôôôôôôôôô0www---òòó",
+    "óóóóóówww0ô00000000000000000feeef00000000000000000ô0wwxò--òóó",
+    "óóóóóówww0ô000000nn000ñññññññNNNñññññññ0nnnn00nnn0ô0wwxò---óó",
+    "óóóóóówww0ô0nn00000000ñóóxxxxxxxxxxxóóñ0n000000nn0ô0xwwòò--óó",
+    "óóóóóówww0ô0nn00000000ñóxxxxxxxxxxxxxóñnn000000000ô0xxwòòóóóó",
+    "óòóóóówww0ô0nn000000nnñññññññNNNñññññññnn0000n0000ô0xxwòòóóóó",
+    "óòòóóòwww0ô0nn00000000ñññññññNNNñññññññnn000000000ô0wwwòòóóóó",
+    "óòòòòòwww0ô00nnn000000ñwxxwwxxxxwwxxwwñnn000000000ô0wwwòòóóóó",
+    "óòòòòòwww0ô00nnnn000nnñxxwwxxwwxxwwxxwñnn000000nn0ô0wwwóóóó-ó",
+    "óòòòòówww0ô000nnn00000ñxwwxxwwwwxxwwxxñn0000000nn0ô0wwwóóóóòó",
+    "óòòòóòwww0ô000nnn00000ñwwxxwwxxwwxxwwxñn0000nnn000ô0wwwóóóóòó",
+    "óòòòóówww0ô000nnn00000ñwxxw0000000xxwwñnn000nnn000ô0wwwóóóóòó",
+    "óòòóóówww0ô00000n00000ñxxww0ôôôôô0wxxwñnnnnnnnn000ô0wwwóóóóòó",
+    "óòó--ówwwfffwwwwwwwwwwñxwwx0ôôôôô0wwxxñwwwwwwwwwwfffwwwóóóóòó",
+    "óóó-óówxxeeexxxxxxxxxxNwwxx0ôôôôô0xwwxNxxxxxxxxxxeeewxwóóóóòó",
+    "óóó--óxxweeexxxxxxxxxxNwwxx0ôôôôô0xwwxNxxxxxxxxxxeeewwwóóóóòó",
+    "óóóó-ówxweeexxxxxxxxxxNxwwx0ôôôôô0wwxxNxxxxxxxxxxeeewww-óóóòó",
+    "ó--óóówxxfffwwwwwwwwwwñxxww0ôôôôô0wxxwñwwwwwwwwwwfffwwwóóóóòó",
+    "óòóóóówwx0ô0nn00000000ñwxxw0ôôôôô0xxwwñ000000n0000ô0wwxóóóóóó",
+    "óòòóóóxww0ô0n000000000ñwwxx0000000xwwxñ00000000000ô0wwwóóóóóó",
+    "óòòóóówww0ô0nnn0n00000ñxwwxxwwwwxxwwxxñnn00n000000ô0wwwóóóóóó",
+    "óòòóóówww0ô0nn00n00000ñxxwwxxwwxxwwxxwñnn000000000ô0wwwóóóóóó",
+    "óòòóóówww0ô00000000000ñwxxwwxxxxwwxxwwñ00000000000ô0wwwóóóóóó",
+    "óóóóóòwww0ô00000000000ñwwxxwwxxwwxxwwxñ00000nn0000ô0wwwóóóóóó",
+    "óóóòòòwww0ô0000000000nñññññññNNNñññññññ00000000000ô0wwwóóóòòó",
+    "óóóòòòwww0ô000000nnnnnñññññññNNNñññññññ000000000n0ô0wwwóóóòòó",
+    "óóóòòòwww0ô00000nnnnnnñhhhhheeeeeeeeeeñ000000000n0ô0wwwóóóóòó",
+    "óóòòòòwww0ô00000nnn0nnñhhhhheeeeeeeeóóñ000000000n0ô0wwwóóóòòó",
+    "óóóòòòwww0ô000000nn000ñññññññNNNñññññññ000000000n0ô0wwwóóóòòó",
+    "óóóòòòwww0ô00000000000000000feeef00000000000000000ô0www-óóóóó",
+    "óóóòòòwww0ôôôôôôôôôôôôôôôôôôfeeefôôôôôôôôôôôôôôôôôô0wwwóóóóóó",
+    "óóóòòòxww0000000000000000000feeef0000000000000000000wwwóóóóòó",
+    "ó-----wwwwwwwwwwxxxxwwwwwwwwwxxwwwwwwwwwwwwwwwwwwwwwwwwòóóóòó",
+    "óóóòòòwxwwwwwwwwxxwxwwwwwwwwwwwwwwwwwwwwwxwwwwwwwwxwwwwòòóòòó",
+    "óóóóóówwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwxwwwwwwwwwwwwwòòòòòó",
+    "óóóóóóò-ò--óóóóóóóóóóòòòòòòòòòóóóóóóóóóòòòò--óò-òò---óóòòòòòó",
+    "óòòóóóóóóóóóóóóóóóóóóòóóòòóóóóóóóóóóóóòòòòò---òòòòò-òòòòòòòòó",
+    "ó-óóóóóóóóóóóóóóóóóóóòóóóóóóóóóóóóóóóóóòòòóóóóóòòòòòòòòòòòòòó",
+    "ó--óóóóóóóóóóóóóóóóóóòóóóóóóóóóóó-óóóóóóòóóóóóòòòòòòòòòòòóòòó",
+    "ó-óóóóóóóóóóóóóóóóóóóòòòóóóóóóóóóóóóóóòòòòóóóòòòòòòòòòòòòòòòó",
+    "óóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóóó"
+  ],
+  "objects": [
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    "........Ã...........................................Ã........",
+    ".............................................................",
+    ".............................................................",
+    ".............=......?...................<......=.............",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".........................Â.........Â.........................",
+    "..............Y..Y..Y...<...Â....-..=....Y..Y..Y.............",
+    ".............................................................",
+    ".............................................................",
+    ".............b..b..b....................b..b..b..............",
+    "........................a...........a........................",
+    "..............................s..............................",
+    "..............Y..Y..Y....................Y..Y..Y.............",
+    "........................a...........a........................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".............b..b..b....a...........a...b..b..b..............",
+    ".............................................................",
+    "..............................s..............................",
+    ".......=......Y..Y..Y...a...........a....Y..Y..Y.....?.......",
+    ".........................-.........-.........................",
+    ".............................................................",
+    ".............b..b..b....................b..b..b..............",
+    "............................/.......=3.......................",
+    "........................z.5......2.y.........................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    "........x...........................................x........",
+    "................<...`....._.........`.....?..................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    "............................................................."
+  ],
+  "decorations": [
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".....B.................................................B.....",
+    ".............................................................",
+    "......A..................................................A...",
+    "...G..>.........>.....Á.........@..;......;...........G......",
+    "..........z.......s.......z<......z.......s.......z..H.......",
+    "..........;....................................@.............",
+    ".............................................................",
+    ".............................................................",
+    ".......z.............................................z.......",
+    "........>..................................8.3...............",
+    ".............Á5.3.9........W..Ü..j...........................",
+    "..........................d..@....Ý.......3..................",
+    ".......>........}...................................@........",
+    "................3...........................8.D9.............",
+    ".....................5.......>............3..................",
+    ".......z......................Ê.........9............zÁ......",
+    "...................3...=..<.....<.........9..................",
+    "..........................Ë..;....Ë..........................",
+    "...........................8....8............................",
+    ".......>...............=............>........................",
+    "...........................9.....7....................Á......",
+    ".......s....<.....................<....=........;....s.......",
+    ".......z...................8.........................z.......",
+    "................=........Y.........t..........;..............",
+    ".................................9.......=...................",
+    ".......>................=........7........3.8.8..............",
+    "...............3...........7..8..............................",
+    ".................5........Ë.Á..@..Ë........8........;........",
+    "......@..................................9...................",
+    ".........................Á....Ê..Á.........5.................",
+    "............5..9....3.......;................}...............",
+    "..............Â.........................3....8...............",
+    "..........................................Ã.........;........",
+    "........................L.X..................................",
+    ".............8...........J.O..i...........3..................",
+    ".......................................9............;........",
+    ".......z.............................................z.......",
+    ".............................................................",
+    ".............................................................",
+    "......Á............................>.........................",
+    "..........z.......s...............z...............z..........",
+    "..........;...............>..@...............................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    ".............................................................",
+    "............................................................."
+  ]
+}

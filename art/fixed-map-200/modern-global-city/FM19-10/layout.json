@@ -1,0 +1,531 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM19-10",
+  "id": "fm19-10",
+  "name": "夜の歓楽街",
+  "description": "直線では見通せない夜の歓楽街。路地の折れ目ごとに小さな広場が現れ、金色の入口と桃色・青色の照明が次の場所を予告する。",
+  "tags": [
+    "fixed-map-200",
+    "fm-19",
+    "modern-global-city",
+    "outdoor"
+  ],
+  "visualScene": "fm19-10-light",
+  "legend": {
+    "floor": {
+      "r": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-asphalt",
+        "appearance": {
+          "tint": "#687486"
+        }
+      },
+      "s": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#ddd9c6"
+        }
+      },
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-brick",
+        "appearance": {
+          "tint": "#b58970"
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#d6b968"
+        }
+      }
+    },
+    "wall": {
+      "#": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-concrete",
+        "appearance": {
+          "tint": "#657285"
+        }
+      },
+      "G": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-metal",
+        "appearance": {
+          "tint": "#6393aa"
+        }
+      },
+      "X": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-metal",
+        "appearance": {
+          "tint": "#303d56"
+        }
+      },
+      "R": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-metal",
+        "appearance": {
+          "tint": "#b86556"
+        }
+      }
+    },
+    "object": {
+      "A": {
+        "asset": "core:obstacle-park-bench",
+        "collision": "blocking"
+      },
+      "D": {
+        "asset": "core:obstacle-vending-machine",
+        "collision": "blocking"
+      },
+      "G": {
+        "asset": "core:obstacle-street-kiosk",
+        "collision": "blocking"
+      },
+      "H": {
+        "asset": "core:obstacle-hydroponic-planter",
+        "collision": "blocking"
+      },
+      "Q": {
+        "asset": "core:obstacle-round-table",
+        "collision": "blocking"
+      },
+      "R": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable"
+      }
+    },
+    "decoration": {
+      "A": {
+        "asset": "core:decor-street-lamp"
+      },
+      "D": {
+        "asset": "core:decor-drain-grate"
+      },
+      "E": {
+        "asset": "core:decor-poster"
+      },
+      "O": {
+        "asset": "core:decor-neon-arrow"
+      },
+      "P": {
+        "asset": "core:decor-canopy-trim"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm19",
+    "name": "Fixed Map 200 — Modern Global City",
+    "version": "0.1.0",
+    "author": "Yu Sokai Action Project",
+    "description": "FM-19 isolated content candidate; ten overseas public spaces. Production certification blocked by FM-07.",
+    "features": [
+      "core-procedural-assets-v1"
+    ],
+    "imports": [
+      {
+        "pack": "yu-standard-tiles",
+        "version": "^1.1.0",
+        "required": true,
+        "allow": [
+          "materialSet:standard-materials"
+        ]
+      }
+    ]
+  },
+  "scene": {
+    "id": "fm19-10-light",
+    "name": "夜の歓楽街 — atmosphere",
+    "coreStyle": {
+      "theme": "core:scene-modern-metropolis",
+      "decorationDensity": 0
+    },
+    "lighting": {
+      "ambientColor": "#b2b5e0",
+      "ambientIntensity": 0.65,
+      "lights": [
+        {
+          "x": 24.5,
+          "y": 43.5,
+          "radius": 5,
+          "color": "#ff8ad6",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 30.5,
+          "y": 29.5,
+          "radius": 5,
+          "color": "#ff8ad6",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 24.5,
+          "y": 20.5,
+          "radius": 5,
+          "color": "#ff8ad6",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 30.5,
+          "y": 8.5,
+          "radius": 5,
+          "color": "#ff8ad6",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 36.5,
+          "y": 22.5,
+          "radius": 5,
+          "color": "#ff8ad6",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 18.5,
+          "y": 34.5,
+          "radius": 5,
+          "color": "#73e7ff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 34.5,
+          "y": 39.5,
+          "radius": 5,
+          "color": "#73e7ff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 24.5,
+          "y": 5.5,
+          "radius": 5,
+          "color": "#73e7ff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "colorGrading": [
+      {
+        "type": "contrast",
+        "strength": 0.1
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.16,
+        "blur": 1
+      },
+      {
+        "type": "vignette",
+        "strength": 0.12
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "L",
+    "spatialStructure": [
+      "Reveal",
+      "Landmark Chain"
+    ],
+    "densityClass": "high",
+    "primaryLandmark": "Gold-lit corner venue and twin neon kiosks opening onto an offset night square",
+    "themeStatement": "直線では見通せない夜の歓楽街。路地の折れ目ごとに小さな広場が現れ、金色の入口と桃色・青色の照明が次の場所を予告する。",
+    "firstView": "暗い車道の先、角を越えてにじむ二色の街灯。",
+    "sightline": "Dogleg hides the warm venue apron until the first bend, then reveals the northern neon lane.",
+    "mainRoute": "South alley → offset night square → narrow northern avenue → return staging.",
+    "gameplayMovementSpace": "Three-tile-plus lane segments open into two broad gathering aprons with cafe pockets.",
+    "decorationPlan": "Posters on frontage aprons, neon arrows at bends, canopy over cafe edge, no neon scatter.",
+    "materialLanguage": "Dark asphalt ribbon, red/charcoal building masses, brick side pockets and gold venue threshold.",
+    "lightingIntent": "Selective magenta/cyan storefront lamps; traversable route remains lit.",
+    "distinctiveVisualHook": "An S-like pedestrian ribbon with alternating cyan and magenta pools.",
+    "distinctionFromOtherNine": "Only night scene; sequential reveals rather than a single long view.",
+    "primaryLandmarkBounds": [
+      16,
+      31,
+      37,
+      40
+    ],
+    "anchors": {
+      "entry": {
+        "x": 27,
+        "y": 47,
+        "label": "Authored arrival / interior transition staging"
+      },
+      "primaryLandmarkAccess": {
+        "x": 31,
+        "y": 35,
+        "label": "Primary landmark approach"
+      },
+      "exit": {
+        "x": 27,
+        "y": 4,
+        "label": "Return/transition staging (not a new runtime portal)"
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "secondary",
+          "x": 29,
+          "y": 21,
+          "label": "Supporting landmark approach"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "runtime-spawn",
+          "x": 27,
+          "y": 26,
+          "label": "Expected centre-nearest runtime spawn"
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "quiet",
+          "x": 10,
+          "y": 16,
+          "label": "Quiet public-space pocket"
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "exit"
+      ],
+      [
+        "entry",
+        "secondary"
+      ],
+      [
+        "entry",
+        "quiet"
+      ],
+      [
+        "runtime-spawn",
+        "entry"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "entry-to-primaryLandmarkAccess",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            27,
+            47
+          ],
+          [
+            31,
+            47
+          ],
+          [
+            31,
+            35
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "South alley → offset night square → narrow northern avenue → return staging."
+      },
+      {
+        "id": "primaryLandmarkAccess-to-exit",
+        "from": "primaryLandmarkAccess",
+        "to": "exit",
+        "waypoints": [
+          [
+            31,
+            35
+          ],
+          [
+            27,
+            35
+          ],
+          [
+            27,
+            4
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "South alley → offset night square → narrow northern avenue → return staging."
+      }
+    ],
+    "intendedEnclosures": [],
+    "audioIntent": {
+      "binding": null,
+      "reason": "No modern-city audio export in declared dependency; retain host music policy. No invented audio ID or duplicate media."
+    }
+  },
+  "terrain": [
+    "######################################################",
+    "#bbbbbbbbbbbbbbbbbbbbbbbrrrrrrbbbbbbbbbbbbbbbbbbbbbbb#",
+    "#bXXXXXXXXXXXXXXXXXXXbbbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bXXXXXXXXXXXXXXXXXXXbbbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bXXXXXXXXXXXXXXXXXXXbbbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bXXXXXXXXXXXXXXXXXXXbbbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bXXXXXXXXXXXXXXXXXXXbbbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bXXXXXXXXXXXXXXXXXXXbbbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bXXXXXXXXXXXXXXXXXXXbbbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bXXXXXXXXXXXXXXXXXXXbbbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bXXXXXXXXXXXXXXXXXXXbbbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bXGGXGGXGGXGGXGGXGGXbbbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bbbbbbbbbbbbbbbbbbbbbbbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bbbbbbbbbbbbbbbbbbbbbbbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bbbbbbbbbbbbbbbbbbbbbbbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bbbbbbbbbbbbbbbbbbbbbbbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bbbbbbbbbbbbbbbbbbbbbbbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bbbbbbbbbbbbbbbbbbbbbbbrrrrrrbbRGGRGGRGGRGGRGGRGGRRb#",
+    "#bbbbbbbbbbbbbbbbbbbbbbbrrrssssssssssssssssssbbbbbbbb#",
+    "#bRRRRRRRRRRRRRbbbbbbbbbrrrssssssssssssssssssbbbbbbbb#",
+    "#bRRRRRRRRRRRRRbbbbbbbbbrrrssssssssssssssssssbbbbbbbb#",
+    "#bRRRRRRRRRRRRRbbbbbbbbbrrrssssssssssssssssssbbbbbbbb#",
+    "#bRRRRRRRRRRRRRbbbbrrrrrrrrssssssssssssssssssbbbbbbbb#",
+    "#bRRRRRRRRRRRRRbbbrrrrrrrrrrrrbbbbbbbbbbbbbbbbbbbbbbb#",
+    "#bRRRRRRRRRRRRRbbbrrrrrrrrrrrrbbbbbbbbXXXXXXXXXXXXXXb#",
+    "#bRRRRRRRRRRRRRbbbrrrrrrrrrrrrbbbbbbbbXXXXXXXXXXXXXXb#",
+    "#bRRRRRRRRRRRRRbbbrrrrrrrrrrrrbbbbbbbbXXXXXXXXXXXXXXb#",
+    "#bRRRRRRRRRRRRRbbbrrrrrrrrrrrbbbbbbbbbXXXXXXXXXXXXXXb#",
+    "#bRRRRRRRRRRRRRbbbrrrrrrbbbbbbbbbbbbbbXXXXXXXXXXXXXXb#",
+    "#bRRRRRRRRRRRRRbbbrrrrrrbbbbbbbbbbbbbbXXXXXXXXXXXXXXb#",
+    "#bRRRRRRRRRRRRRbbbrrrrrrbbbbbbbbbbbbbbXXXXXXXXXXXXXXb#",
+    "#bRGGRGGRGGRGGRbbbrrrrrrbbbbbbbbgggggbXXXXXXXXXXXXXXb#",
+    "#bbbbbbbbbbbbbbbssssssssssssssssgggggbXXXXXXXXXXXXXXb#",
+    "#bbbbbbbbbbbbbbbssssssssssssssssgggggbXXXXXXXXXXXXXXb#",
+    "#bbbbbbbbbbbbbbbssssssssssssssssgggggbXXXXXXXXXXXXXXb#",
+    "#bbbbbbbbbbbbbbbssssssssssssssssgggggbXXXXXXXXXXXXXXb#",
+    "#bbbbbbbbbbbbbbbssssssssssssssssgggggbXXXXXXXXXXXXXXb#",
+    "#bbbbbbbbbbbbbbbssssssssssssssssgggggbXXXXXXXXXXXXXXb#",
+    "#bbbbbbbbbbbbbbbssssssssssssssssgggggbXGGXGGXGGXGGXXb#",
+    "#bbbbbbbbbbbbbbbssssssssssssssssssssbbbbbbbbbbbbbbbbb#",
+    "#bXXXXXXXXXXXXXXXXXXXXXbrrrrrrbbbbbbbbbbbbbbbbbbbbbbb#",
+    "#bXXXXXXXXXXXXXXXXXXXXXbrrrrrrbbbbbbbbbbbbbbbbbbbbbbb#",
+    "#bXXXXXXXXXXXXXXXXXXXXXbrrrrrrbbbbbbbbbbbbbbbbbbbbbbb#",
+    "#bXXXXXXXXXXXXXXXXXXXXXbrrrrrrbbbbbbbbbbbbbbbbbbbbbbb#",
+    "#bXXXXXXXXXXXXXXXXXXXXXbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bXXXXXXXXXXXXXXXXXXXXXbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bXXXXXXXXXXXXXXXXXXXXXbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bXXXXXXXXXXXXXXXXXXXXXbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bXXXXXXXXXXXXXXXXXXXXXbrrrrrrbbRRRRRRRRRRRRRRRRRRRRb#",
+    "#bXGGXGGXGGXGGXGGXGGXGGbrrrrrrbbRGGRGGRGGRGGRGGRGGRRb#",
+    "#bbbbbbbbbbbbbbbbbbbbbbbrrrrrrbbbbbbbbbbbbbbbbbbbbbbb#",
+    "######################################################"
+  ],
+  "objects": [
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "........................H.............................",
+    "......................................................",
+    "........Q.R...........................................",
+    ".................G....................................",
+    "......................................................",
+    "......................................................",
+    ".............................G........................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "..................................G...................",
+    "......................................................",
+    ".................A....................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "...................................D.......Q.R........",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................"
+  ],
+  "decorations": [
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "........................A.............................",
+    "......................................................",
+    "......................................................",
+    "..............................A.......................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................E...............................",
+    "........P.............................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "...............................E......................",
+    "......................................................",
+    "........................A.............................",
+    "......................................................",
+    "....................................A.................",
+    "......................................................",
+    "........................O.............................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "...............E......................................",
+    "..............................A.......................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "..................A...................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "..............................O.......................",
+    "..................................A...................",
+    ".....................................E................",
+    "......................................................",
+    "......................................................",
+    "........................A.............................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "............................D.........................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................"
+  ]
+}

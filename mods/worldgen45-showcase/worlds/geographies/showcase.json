@@ -1,0 +1,1747 @@
+[
+  {
+    "id": "world-01-climate-grid",
+    "name": "Gate N climate-grid geography",
+    "description": "Full macro-to-connector showcase for climate-grid.",
+    "landmass": "macro-01-continental",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "geology"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "rainfall"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "water-table"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "disturbance"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "fertility"
+      }
+    ],
+    "architecture": "worldgen-biomes:continental",
+    "biomeArchitecture": "climate-grid",
+    "networks": [
+      "k1-01-river",
+      "k2-01-road"
+    ],
+    "ecotones": [
+      "eco-01-forest-marsh"
+    ],
+    "backend": {
+      "mode": "fixed",
+      "cacheLimit": 3
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": -28,
+        "y": -20,
+        "width": 20,
+        "height": 16
+      },
+      "anchors": [
+        {
+          "id": "capital",
+          "x": -27,
+          "y": -19,
+          "role": "capital",
+          "weight": 3
+        },
+        {
+          "id": "village",
+          "x": -10,
+          "y": -19,
+          "role": "village",
+          "weight": 1
+        },
+        {
+          "id": "harbor",
+          "x": -26,
+          "y": -6,
+          "role": "harbor",
+          "weight": 1
+        },
+        {
+          "id": "outpost",
+          "x": -10,
+          "y": -6,
+          "role": "outpost",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "gate-n-intent-01",
+      "settlementIntentHash": "gate-n-intent-01-hash"
+    }
+  },
+  {
+    "id": "world-02-altitude-bands",
+    "name": "Gate N altitude-bands geography",
+    "description": "Full macro-to-connector showcase for altitude-bands.",
+    "landmass": "macro-02-multi-continent",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m02-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m02-temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m02-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m02-roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m02-geology"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m02-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m02-rainfall"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m02-water-table"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m02-disturbance"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m02-fertility"
+      }
+    ],
+    "architecture": "worldgen-biomes:archipelago",
+    "biomeArchitecture": "altitude-bands",
+    "networks": [
+      "k1-02-ridge",
+      "k2-02-route"
+    ],
+    "ecotones": [
+      "eco-02-alpine-snow"
+    ],
+    "backend": {
+      "mode": "chunked",
+      "chunkSize": 16,
+      "cacheLimit": 2
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": -8,
+        "y": -20,
+        "width": 18,
+        "height": 14
+      },
+      "anchors": [
+        {
+          "id": "capital",
+          "x": 8,
+          "y": -11,
+          "role": "capital",
+          "weight": 3
+        },
+        {
+          "id": "village",
+          "x": 9,
+          "y": -12,
+          "role": "village",
+          "weight": 1
+        },
+        {
+          "id": "harbor",
+          "x": 8,
+          "y": -8,
+          "role": "harbor",
+          "weight": 1
+        },
+        {
+          "id": "outpost",
+          "x": 8,
+          "y": -8,
+          "role": "outpost",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "gate-n-intent-02",
+      "settlementIntentHash": "gate-n-intent-02-hash"
+    }
+  },
+  {
+    "id": "world-03-moisture-gradient",
+    "name": "Gate N moisture-gradient geography",
+    "description": "Full macro-to-connector showcase for moisture-gradient.",
+    "landmass": "macro-03-archipelago",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m03-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m03-temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m03-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m03-roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m03-geology"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m03-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m03-rainfall"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m03-water-table"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m03-disturbance"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m03-fertility"
+      }
+    ],
+    "architecture": "worldgen-biomes:ring",
+    "biomeArchitecture": "moisture-gradient",
+    "networks": [
+      "k1-03-river",
+      "k2-03-settlement"
+    ],
+    "ecotones": [
+      "eco-03-marsh-riverlands"
+    ],
+    "backend": {
+      "mode": "fixed",
+      "cacheLimit": 2
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": 10,
+        "y": -18,
+        "width": 21,
+        "height": 17
+      },
+      "anchors": [
+        {
+          "id": "capital",
+          "x": 11,
+          "y": -17,
+          "role": "capital",
+          "weight": 3
+        },
+        {
+          "id": "village",
+          "x": 17,
+          "y": -14,
+          "role": "village",
+          "weight": 1
+        },
+        {
+          "id": "harbor",
+          "x": 12,
+          "y": -5,
+          "role": "harbor",
+          "weight": 1
+        },
+        {
+          "id": "outpost",
+          "x": 17,
+          "y": -9,
+          "role": "outpost",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "gate-n-intent-03",
+      "settlementIntentHash": "gate-n-intent-03-hash"
+    }
+  },
+  {
+    "id": "world-04-watershed-mosaic",
+    "name": "Gate N watershed-mosaic geography",
+    "description": "Full macro-to-connector showcase for watershed-mosaic.",
+    "landmass": "macro-04-island-chain",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m04-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-geology"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-rainfall"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-water-table"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-disturbance"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-fertility"
+      }
+    ],
+    "architecture": "worldgen-biomes:radial",
+    "biomeArchitecture": "watershed-mosaic",
+    "networks": [
+      "k1-04-watershed",
+      "k2-04-infrastructure"
+    ],
+    "ecotones": [
+      "eco-04-riverlands-meadow"
+    ],
+    "backend": {
+      "mode": "chunked",
+      "chunkSize": 32,
+      "cacheLimit": 2
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": -28,
+        "y": -2,
+        "width": 19,
+        "height": 15
+      },
+      "anchors": [
+        {
+          "id": "capital",
+          "x": -19,
+          "y": 5,
+          "role": "capital",
+          "weight": 3
+        },
+        {
+          "id": "village",
+          "x": -19,
+          "y": 5,
+          "role": "village",
+          "weight": 1
+        },
+        {
+          "id": "harbor",
+          "x": -19,
+          "y": 5,
+          "role": "harbor",
+          "weight": 1
+        },
+        {
+          "id": "outpost",
+          "x": -19,
+          "y": 5,
+          "role": "outpost",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "gate-n-intent-04",
+      "settlementIntentHash": "gate-n-intent-04-hash"
+    }
+  },
+  {
+    "id": "world-05-voronoi-ecology",
+    "name": "Gate N voronoi-ecology geography",
+    "description": "Full macro-to-connector showcase for voronoi-ecology.",
+    "landmass": "macro-05-supercontinent",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m05-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m05-temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m05-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m05-roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m05-geology"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m05-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m05-rainfall"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m05-water-table"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m05-disturbance"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m05-fertility"
+      }
+    ],
+    "architecture": "worldgen-biomes:watershed",
+    "biomeArchitecture": "voronoi-ecology",
+    "networks": [
+      "k1-05-coast",
+      "k2-05-road"
+    ],
+    "ecotones": [
+      "eco-05-forest-wildflower"
+    ],
+    "backend": {
+      "mode": "fixed",
+      "cacheLimit": 4
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": -9,
+        "y": -3,
+        "width": 17,
+        "height": 19
+      },
+      "anchors": [
+        {
+          "id": "capital",
+          "x": -8,
+          "y": -2,
+          "role": "capital",
+          "weight": 3
+        },
+        {
+          "id": "village",
+          "x": 6,
+          "y": -2,
+          "role": "village",
+          "weight": 1
+        },
+        {
+          "id": "harbor",
+          "x": -7,
+          "y": 14,
+          "role": "harbor",
+          "weight": 1
+        },
+        {
+          "id": "outpost",
+          "x": 6,
+          "y": 14,
+          "role": "outpost",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "gate-n-intent-05",
+      "settlementIntentHash": "gate-n-intent-05-hash"
+    }
+  },
+  {
+    "id": "world-06-patch-mosaic",
+    "name": "Gate N patch-mosaic geography",
+    "description": "Full macro-to-connector showcase for patch-mosaic.",
+    "landmass": "macro-06-fractured-continent",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m06-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m06-temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m06-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m06-roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m06-geology"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m06-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m06-rainfall"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m06-water-table"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m06-disturbance"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m06-fertility"
+      }
+    ],
+    "architecture": "worldgen-biomes:linear-journey",
+    "biomeArchitecture": "patch-mosaic",
+    "networks": [
+      "k1-06-valley",
+      "k2-06-route"
+    ],
+    "ecotones": [
+      "eco-06-desert-oasis"
+    ],
+    "backend": {
+      "mode": "chunked",
+      "chunkSize": 16,
+      "cacheLimit": 2
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": 9,
+        "y": 0,
+        "width": 20,
+        "height": 13
+      },
+      "anchors": [
+        {
+          "id": "capital",
+          "x": 10,
+          "y": 1,
+          "role": "capital",
+          "weight": 3
+        },
+        {
+          "id": "village",
+          "x": 27,
+          "y": 1,
+          "role": "village",
+          "weight": 1
+        },
+        {
+          "id": "harbor",
+          "x": 11,
+          "y": 11,
+          "role": "harbor",
+          "weight": 1
+        },
+        {
+          "id": "outpost",
+          "x": 27,
+          "y": 11,
+          "role": "outpost",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "gate-n-intent-06",
+      "settlementIntentHash": "gate-n-intent-06-hash"
+    }
+  },
+  {
+    "id": "world-07-nested-biomes",
+    "name": "Gate N nested-biomes geography",
+    "description": "Full macro-to-connector showcase for nested-biomes.",
+    "landmass": "macro-07-inland-sea",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m07-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m07-temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m07-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m07-roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m07-geology"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m07-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m07-rainfall"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m07-water-table"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m07-disturbance"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m07-fertility"
+      }
+    ],
+    "architecture": "worldgen-biomes:hub-and-spoke",
+    "biomeArchitecture": "nested-biomes",
+    "networks": [
+      "k1-07-ridge",
+      "k2-07-settlement"
+    ],
+    "ecotones": [
+      "eco-07-cave-crystal"
+    ],
+    "backend": {
+      "mode": "fixed",
+      "cacheLimit": 3
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": -28,
+        "y": 16,
+        "width": 23,
+        "height": 12
+      },
+      "anchors": [
+        {
+          "id": "capital",
+          "x": -27,
+          "y": 16,
+          "role": "capital",
+          "weight": 3
+        },
+        {
+          "id": "village",
+          "x": -7,
+          "y": 17,
+          "role": "village",
+          "weight": 1
+        },
+        {
+          "id": "harbor",
+          "x": -22,
+          "y": 20,
+          "role": "harbor",
+          "weight": 1
+        },
+        {
+          "id": "outpost",
+          "x": -7,
+          "y": 25,
+          "role": "outpost",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "gate-n-intent-07",
+      "settlementIntentHash": "gate-n-intent-07-hash"
+    }
+  },
+  {
+    "id": "world-08-coast-gradient",
+    "name": "Gate N coast-gradient geography",
+    "description": "Full macro-to-connector showcase for coast-gradient.",
+    "landmass": "macro-08-peninsula-world",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m08-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m08-temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m08-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m08-roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m08-geology"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m08-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m08-rainfall"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m08-water-table"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m08-disturbance"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m08-fertility"
+      }
+    ],
+    "architecture": "worldgen-biomes:nested",
+    "biomeArchitecture": "coast-gradient",
+    "networks": [
+      "k1-08-coast",
+      "k2-08-infrastructure"
+    ],
+    "ecotones": [
+      "eco-08-coast-island"
+    ],
+    "backend": {
+      "mode": "chunked",
+      "chunkSize": 32,
+      "cacheLimit": 2
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": -4,
+        "y": 15,
+        "width": 21,
+        "height": 17
+      },
+      "anchors": [
+        {
+          "id": "capital",
+          "x": -3,
+          "y": 16,
+          "role": "capital",
+          "weight": 3
+        },
+        {
+          "id": "village",
+          "x": 11,
+          "y": 15,
+          "role": "village",
+          "weight": 1
+        },
+        {
+          "id": "harbor",
+          "x": -2,
+          "y": 20,
+          "role": "harbor",
+          "weight": 1
+        },
+        {
+          "id": "outpost",
+          "x": 8,
+          "y": 18,
+          "role": "outpost",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "gate-n-intent-08",
+      "settlementIntentHash": "gate-n-intent-08-hash"
+    }
+  },
+  {
+    "id": "world-09-river-corridor",
+    "name": "Gate N river-corridor geography",
+    "description": "Full macro-to-connector showcase for river-corridor.",
+    "landmass": "macro-09-rifted-world",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m09-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m09-temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m09-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m09-roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m09-geology"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m09-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m09-rainfall"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m09-water-table"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m09-disturbance"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m09-fertility"
+      }
+    ],
+    "architecture": "worldgen-biomes:fractured",
+    "biomeArchitecture": "river-corridor",
+    "networks": [
+      "k1-09-river",
+      "k2-09-road"
+    ],
+    "ecotones": [
+      "eco-09-riverlands-meadow"
+    ],
+    "backend": {
+      "mode": "fixed",
+      "cacheLimit": 2
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": 18,
+        "y": 16,
+        "width": 12,
+        "height": 11
+      },
+      "anchors": [
+        {
+          "id": "capital",
+          "x": 19,
+          "y": 17,
+          "role": "capital",
+          "weight": 3
+        },
+        {
+          "id": "village",
+          "x": 25,
+          "y": 16,
+          "role": "village",
+          "weight": 1
+        },
+        {
+          "id": "harbor",
+          "x": 19,
+          "y": 21,
+          "role": "harbor",
+          "weight": 1
+        },
+        {
+          "id": "outpost",
+          "x": 23,
+          "y": 18,
+          "role": "outpost",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "gate-n-intent-09",
+      "settlementIntentHash": "gate-n-intent-09-hash"
+    }
+  },
+  {
+    "id": "world-10-ridge-valley",
+    "name": "Gate N ridge-valley geography",
+    "description": "Full macro-to-connector showcase for ridge-valley.",
+    "landmass": "macro-10-basin-world",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m10-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m10-temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m10-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m10-roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m10-geology"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m10-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m10-rainfall"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m10-water-table"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m10-disturbance"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m10-fertility"
+      }
+    ],
+    "architecture": "worldgen-biomes:twin",
+    "biomeArchitecture": "ridge-valley",
+    "networks": [
+      "k1-10-ridge",
+      "k1-10-valley",
+      "k2-10-route"
+    ],
+    "ecotones": [
+      "eco-10-ridge-alpine"
+    ],
+    "backend": {
+      "mode": "chunked",
+      "chunkSize": 16,
+      "cacheLimit": 2
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": -30,
+        "y": -30,
+        "width": 22,
+        "height": 18
+      },
+      "anchors": [
+        {
+          "id": "capital",
+          "x": -24,
+          "y": -19,
+          "role": "capital",
+          "weight": 3
+        },
+        {
+          "id": "village",
+          "x": -10,
+          "y": -26,
+          "role": "village",
+          "weight": 1
+        },
+        {
+          "id": "harbor",
+          "x": -28,
+          "y": -14,
+          "role": "harbor",
+          "weight": 1
+        },
+        {
+          "id": "outpost",
+          "x": -10,
+          "y": -14,
+          "role": "outpost",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "gate-n-intent-10",
+      "settlementIntentHash": "gate-n-intent-10-hash"
+    }
+  },
+  {
+    "id": "world-11-island-zonation",
+    "name": "Gate N island-zonation geography",
+    "description": "Full macro-to-connector showcase for island-zonation.",
+    "landmass": "macro-11-crater-landmass",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m11-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m11-temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m11-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m11-roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m11-geology"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m11-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m11-rainfall"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m11-water-table"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m11-disturbance"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m11-fertility"
+      }
+    ],
+    "architecture": "worldgen-biomes:spiral",
+    "biomeArchitecture": "island-zonation",
+    "networks": [
+      "k1-11-coast",
+      "k2-11-settlement"
+    ],
+    "ecotones": [
+      "eco-11-island-coast"
+    ],
+    "backend": {
+      "mode": "fixed",
+      "cacheLimit": 4
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": -6,
+        "y": -29,
+        "width": 25,
+        "height": 21
+      },
+      "anchors": [
+        {
+          "id": "capital",
+          "x": -5,
+          "y": -26,
+          "role": "capital",
+          "weight": 3
+        },
+        {
+          "id": "village",
+          "x": 15,
+          "y": -23,
+          "role": "village",
+          "weight": 1
+        },
+        {
+          "id": "harbor",
+          "x": -4,
+          "y": -10,
+          "role": "harbor",
+          "weight": 1
+        },
+        {
+          "id": "outpost",
+          "x": 17,
+          "y": -10,
+          "role": "outpost",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "gate-n-intent-11",
+      "settlementIntentHash": "gate-n-intent-11-hash"
+    }
+  },
+  {
+    "id": "world-12-disturbance-mosaic",
+    "name": "Gate N disturbance-mosaic geography",
+    "description": "Full macro-to-connector showcase for disturbance-mosaic.",
+    "landmass": "macro-12-noise-islands",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m12-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m12-temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m12-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m12-roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m12-geology"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m12-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m12-rainfall"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m12-water-table"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m12-disturbance"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m12-fertility"
+      }
+    ],
+    "architecture": "worldgen-biomes:grid-provinces",
+    "biomeArchitecture": "disturbance-mosaic",
+    "networks": [
+      "k1-12-watershed",
+      "k2-12-infrastructure"
+    ],
+    "ecotones": [
+      "eco-12-ruins-badlands"
+    ],
+    "backend": {
+      "mode": "chunked",
+      "chunkSize": 32,
+      "cacheLimit": 2
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": 20,
+        "y": -29,
+        "width": 11,
+        "height": 23
+      },
+      "anchors": [
+        {
+          "id": "capital",
+          "x": 25,
+          "y": -18,
+          "role": "capital",
+          "weight": 3
+        },
+        {
+          "id": "village",
+          "x": 25,
+          "y": -18,
+          "role": "village",
+          "weight": 1
+        },
+        {
+          "id": "harbor",
+          "x": 25,
+          "y": -18,
+          "role": "harbor",
+          "weight": 1
+        },
+        {
+          "id": "outpost",
+          "x": 25,
+          "y": -18,
+          "role": "outpost",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "gate-n-intent-12",
+      "settlementIntentHash": "gate-n-intent-12-hash"
+    }
+  },
+  {
+    "id": "world-13-radial-ecology",
+    "name": "Gate N radial-ecology geography",
+    "description": "Full macro-to-connector showcase for radial-ecology.",
+    "landmass": "macro-01-continental",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "geology"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "rainfall"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "water-table"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "disturbance"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "fertility"
+      }
+    ],
+    "architecture": "worldgen-biomes:voronoi-provinces",
+    "biomeArchitecture": "radial-ecology",
+    "networks": [
+      "k1-13-river",
+      "k2-13-road"
+    ],
+    "ecotones": [
+      "eco-13-city-ruins"
+    ],
+    "backend": {
+      "mode": "fixed",
+      "cacheLimit": 3
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": -31,
+        "y": -8,
+        "width": 15,
+        "height": 12
+      },
+      "anchors": [
+        {
+          "id": "capital",
+          "x": -30,
+          "y": -7,
+          "role": "capital",
+          "weight": 3
+        },
+        {
+          "id": "village",
+          "x": -18,
+          "y": -7,
+          "role": "village",
+          "weight": 1
+        },
+        {
+          "id": "harbor",
+          "x": -29,
+          "y": 2,
+          "role": "harbor",
+          "weight": 1
+        },
+        {
+          "id": "outpost",
+          "x": -18,
+          "y": 2,
+          "role": "outpost",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "gate-n-intent-13",
+      "settlementIntentHash": "gate-n-intent-13-hash"
+    }
+  },
+  {
+    "id": "world-14-linear-succession",
+    "name": "Gate N linear-succession geography",
+    "description": "Full macro-to-connector showcase for linear-succession.",
+    "landmass": "macro-02-multi-continent",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m02-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m02-temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m02-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m02-roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m02-geology"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m02-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m02-rainfall"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m02-water-table"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m02-disturbance"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m02-fertility"
+      }
+    ],
+    "architecture": "worldgen-biomes:mountain-spine",
+    "biomeArchitecture": "linear-succession",
+    "networks": [
+      "k1-14-ridge",
+      "k2-14-route"
+    ],
+    "ecotones": [
+      "eco-14-city-riverlands"
+    ],
+    "backend": {
+      "mode": "chunked",
+      "chunkSize": 16,
+      "cacheLimit": 2
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": -15,
+        "y": -7,
+        "width": 18,
+        "height": 13
+      },
+      "anchors": [
+        {
+          "id": "capital",
+          "x": -14,
+          "y": -6,
+          "role": "capital",
+          "weight": 3
+        },
+        {
+          "id": "village",
+          "x": -12,
+          "y": -6,
+          "role": "village",
+          "weight": 1
+        },
+        {
+          "id": "harbor",
+          "x": -15,
+          "y": 1,
+          "role": "harbor",
+          "weight": 1
+        },
+        {
+          "id": "outpost",
+          "x": -12,
+          "y": -3,
+          "role": "outpost",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "gate-n-intent-14",
+      "settlementIntentHash": "gate-n-intent-14-hash"
+    }
+  },
+  {
+    "id": "world-15-settlement-gradient",
+    "name": "Gate N settlement-gradient geography",
+    "description": "Full macro-to-connector showcase for settlement-gradient.",
+    "landmass": "macro-03-archipelago",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m03-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m03-temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m03-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m03-roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m03-geology"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m03-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m03-rainfall"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m03-water-table"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m03-disturbance"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m03-fertility"
+      }
+    ],
+    "architecture": "worldgen-biomes:coastline",
+    "biomeArchitecture": "settlement-gradient",
+    "networks": [
+      "k1-15-river",
+      "k2-15-settlement"
+    ],
+    "ecotones": [
+      "eco-15-city-oasis"
+    ],
+    "backend": {
+      "mode": "fixed",
+      "cacheLimit": 2
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": 4,
+        "y": -8,
+        "width": 20,
+        "height": 16
+      },
+      "anchors": [
+        {
+          "id": "capital",
+          "x": 5,
+          "y": -7,
+          "role": "capital",
+          "weight": 3
+        },
+        {
+          "id": "village",
+          "x": 16,
+          "y": -8,
+          "role": "village",
+          "weight": 1
+        },
+        {
+          "id": "harbor",
+          "x": 8,
+          "y": -4,
+          "role": "harbor",
+          "weight": 1
+        },
+        {
+          "id": "outpost",
+          "x": 13,
+          "y": -5,
+          "role": "outpost",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "gate-n-intent-15",
+      "settlementIntentHash": "gate-n-intent-15-hash"
+    }
+  },
+  {
+    "id": "world-16-hybrid-field",
+    "name": "Gate N hybrid-field geography",
+    "description": "Full macro-to-connector showcase for hybrid-field.",
+    "landmass": "macro-04-island-chain",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "m04-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-geology"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-rainfall"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-water-table"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-disturbance"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "m04-fertility"
+      }
+    ],
+    "architecture": "worldgen-biomes:crater-world",
+    "biomeArchitecture": "hybrid-field",
+    "networks": [
+      "k1-16-coast",
+      "k2-16-infrastructure"
+    ],
+    "ecotones": [
+      "eco-16-crystal-forest"
+    ],
+    "backend": {
+      "mode": "chunked",
+      "chunkSize": 32,
+      "cacheLimit": 2
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": 24,
+        "y": -8,
+        "width": 8,
+        "height": 14
+      },
+      "anchors": [
+        {
+          "id": "capital",
+          "x": 28,
+          "y": -1,
+          "role": "capital",
+          "weight": 3
+        },
+        {
+          "id": "village",
+          "x": 28,
+          "y": -1,
+          "role": "village",
+          "weight": 1
+        },
+        {
+          "id": "harbor",
+          "x": 28,
+          "y": -1,
+          "role": "harbor",
+          "weight": 1
+        },
+        {
+          "id": "outpost",
+          "x": 28,
+          "y": -1,
+          "role": "outpost",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "gate-n-intent-16",
+      "settlementIntentHash": "gate-n-intent-16-hash"
+    }
+  },
+  {
+    "id": "world-17-climate-grid-chunked",
+    "name": "Gate N climate-grid geography (Chunked parity)",
+    "description": "Same seed, bounds, resources, region identity, and intent as world-01 with only the declared backend mode changed.",
+    "landmass": "macro-01-continental",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "geology"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "rainfall"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "water-table"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "disturbance"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "fertility"
+      }
+    ],
+    "architecture": "worldgen-biomes:continental",
+    "biomeArchitecture": "climate-grid",
+    "networks": [
+      "k1-01-river",
+      "k2-01-road"
+    ],
+    "ecotones": [
+      "eco-01-forest-marsh"
+    ],
+    "backend": {
+      "mode": "chunked",
+      "chunkSize": 16,
+      "cacheLimit": 2
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": -28,
+        "y": -20,
+        "width": 20,
+        "height": 16
+      },
+      "anchors": [
+        {
+          "id": "capital",
+          "x": -27,
+          "y": -19,
+          "role": "capital",
+          "weight": 3
+        },
+        {
+          "id": "village",
+          "x": -10,
+          "y": -19,
+          "role": "village",
+          "weight": 1
+        },
+        {
+          "id": "harbor",
+          "x": -26,
+          "y": -6,
+          "role": "harbor",
+          "weight": 1
+        },
+        {
+          "id": "outpost",
+          "x": -10,
+          "y": -6,
+          "role": "outpost",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "gate-n-intent-01",
+      "settlementIntentHash": "gate-n-intent-01-hash"
+    }
+  }
+]
+

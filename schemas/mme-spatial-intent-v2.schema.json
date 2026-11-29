@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:yu-sokai-action:mme:spatial-intent:v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "anchors",
+    "regions",
+    "budget"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "mme-spatial-intent-v2"
+    },
+    "anchors": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "regionId"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "kind": {
+            "enum": [
+              "protected-route-v1",
+              "region-v1"
+            ]
+          },
+          "regionId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "regions": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "authority",
+          "selector",
+          "tags",
+          "relations",
+          "exclude",
+          "order",
+          "budget",
+          "ownership",
+          "consumer"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "authority": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "ref"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "biome-v1",
+                  "local-structure-room-floor-v1"
+                ]
+              },
+              "ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          },
+          "selector": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "anchorId",
+              "maxDistance"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "absolute-xy",
+                  "stable-seeded"
+                ]
+              },
+              "anchorId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "maxDistance": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 256
+              }
+            }
+          },
+          "tags": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            },
+            "uniqueItems": true
+          },
+          "relations": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "regionId"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "adjacent"
+                  ]
+                },
+                "regionId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                }
+              }
+            }
+          },
+          "exclude": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            },
+            "uniqueItems": true
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7
+          },
+          "budget": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cells"
+            ],
+            "properties": {
+              "cells": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 256
+              }
+            }
+          },
+          "ownership": {
+            "const": "exclusive-decoration"
+          },
+          "consumer": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "bindingId"
+            ],
+            "properties": {
+              "kind": {
+                "const": "local-source-decoration-v2"
+              },
+              "bindingId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              }
+            }
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxRegions",
+        "maxCells"
+      ],
+      "properties": {
+        "maxRegions": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "maxCells": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2048
+        }
+      }
+    }
+  }
+}

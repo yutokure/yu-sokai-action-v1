@@ -1,0 +1,410 @@
+[
+  {
+    "id": "pl03-giant-pass",
+    "name": "MME PL03 ridged→field-threshold→mask-invert (T03)",
+    "description": "尾根と通行谷: Ridged multifractal crests are thresholded into a ridge mask and inverted, so the passable space is the valley network between ridges.",
+    "inputs": {
+      "bounds": "region-bounds"
+    },
+    "outputs": {
+      "mask": {
+        "node": "invert",
+        "port": "mask",
+        "type": "binary-mask"
+      }
+    },
+    "nodes": [
+      {
+        "id": "ridged",
+        "kernel": "worldgen-research-algorithms:ridged-multifractal-kernel",
+        "params": {
+          "octaves": 4,
+          "frequency": 0.04,
+          "sharpness": 2
+        }
+      },
+      {
+        "id": "threshold",
+        "adapter": "field-threshold",
+        "params": {
+          "threshold": 0.7
+        }
+      },
+      {
+        "id": "invert",
+        "adapter": "mask-invert"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "ridged",
+          "port": "field"
+        },
+        "to": {
+          "node": "threshold",
+          "port": "field"
+        }
+      },
+      {
+        "from": {
+          "node": "threshold",
+          "port": "mask"
+        },
+        "to": {
+          "node": "invert",
+          "port": "mask"
+        }
+      }
+    ],
+    "budget": {
+      "cells": 18432,
+      "evaluations": 24576,
+      "iterations": 16,
+      "nodes": 3
+    },
+    "gameplayProjection": {
+      "version": "worldgen45-pipeline-gameplay-projection-v1",
+      "output": "mask",
+      "kind": "binary-mask",
+      "values": {
+        "0": "wall",
+        "1": "floor"
+      },
+      "boundsAuthority": "execution-bounds",
+      "materialBinding": "host-semantic-projection"
+    }
+  },
+  {
+    "id": "pl12-boundary-grove",
+    "name": "MME PL12 room-scatter→tunneling→paths-to-mask (T03)",
+    "description": "疎な遺跡網: Many small rooms are scattered; tunnelling links each to its nearest connected neighbour, and only the tunnel network is rasterised, so the ruin network stays sparse (thin corridors, no room floors).",
+    "inputs": {
+      "bounds": "region-bounds"
+    },
+    "outputs": {
+      "mask": {
+        "node": "mask",
+        "port": "mask",
+        "type": "binary-mask"
+      },
+      "rooms": {
+        "node": "scatter",
+        "port": "rooms",
+        "type": "room-set"
+      }
+    },
+    "nodes": [
+      {
+        "id": "scatter",
+        "kernel": "worldgen-research-algorithms:room-scatter-kernel",
+        "params": {
+          "roomCount": 28,
+          "maxRoomWidth": 6,
+          "maxRoomHeight": 5,
+          "minRoomWidth": 3,
+          "minRoomHeight": 3
+        }
+      },
+      {
+        "id": "tunnel",
+        "kernel": "worldgen-research-algorithms:tunneling-kernel"
+      },
+      {
+        "id": "mask",
+        "adapter": "paths-to-mask-v2"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "scatter",
+          "port": "rooms"
+        },
+        "to": {
+          "node": "tunnel",
+          "port": "rooms"
+        }
+      },
+      {
+        "from": {
+          "node": "tunnel",
+          "port": "paths"
+        },
+        "to": {
+          "node": "mask",
+          "port": "paths"
+        }
+      }
+    ],
+    "budget": {
+      "candidates": 1920,
+      "cells": 6192,
+      "evaluations": 4096,
+      "nodes": 3
+    },
+    "gameplayProjection": {
+      "version": "worldgen45-pipeline-gameplay-projection-v1",
+      "output": "mask",
+      "kind": "binary-mask",
+      "values": {
+        "0": "wall",
+        "1": "floor"
+      },
+      "boundsAuthority": "execution-bounds",
+      "materialBinding": "host-semantic-projection"
+    }
+  },
+  {
+    "id": "pl16-fjord-trails",
+    "name": "MME PL16 Poisson→relative-neighborhood→paths→mask (T03)",
+    "description": "疎な自然接続: Denser Poisson sites joined only by their relative-neighbourhood graph (empty lune): a sparse, natural-looking trail web with fewer links than the Gabriel graph but still connected.",
+    "inputs": {
+      "bounds": "region-bounds"
+    },
+    "outputs": {
+      "mask": {
+        "node": "mask",
+        "port": "mask",
+        "type": "binary-mask"
+      }
+    },
+    "nodes": [
+      {
+        "id": "poisson",
+        "kernel": "worldgen-research-algorithms:poisson-disk-kernel",
+        "params": {
+          "minDistance": 6,
+          "attempts": 16,
+          "maxPoints": 96
+        }
+      },
+      {
+        "id": "rng",
+        "kernel": "worldgen-research-algorithms:relative-neighborhood-graph-kernel"
+      },
+      {
+        "id": "paths",
+        "adapter": "graph-to-paths"
+      },
+      {
+        "id": "mask",
+        "adapter": "paths-to-mask-v2"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "poisson",
+          "port": "points"
+        },
+        "to": {
+          "node": "rng",
+          "port": "points"
+        }
+      },
+      {
+        "from": {
+          "node": "rng",
+          "port": "graph"
+        },
+        "to": {
+          "node": "paths",
+          "port": "graph"
+        }
+      },
+      {
+        "from": {
+          "node": "paths",
+          "port": "paths"
+        },
+        "to": {
+          "node": "mask",
+          "port": "paths"
+        }
+      }
+    ],
+    "budget": {
+      "candidates": 3072,
+      "cells": 4756,
+      "evaluations": 433200,
+      "nodes": 4
+    },
+    "gameplayProjection": {
+      "version": "worldgen45-pipeline-gameplay-projection-v1",
+      "output": "mask",
+      "kind": "binary-mask",
+      "values": {
+        "0": "wall",
+        "1": "floor"
+      },
+      "boundsAuthority": "execution-bounds",
+      "materialBinding": "host-semantic-projection"
+    }
+  },
+  {
+    "id": "pl22-divide-crests",
+    "name": "MME PL22 ridged→domain-warp→threshold (T03)",
+    "description": "歪んだ稜線: A ridged multifractal is domain-warped twice so its crest lines bend and braid; the crest band (field ≥ .45) is the traversable ridgeline, the lower slopes are impassable.",
+    "inputs": {
+      "bounds": "region-bounds"
+    },
+    "outputs": {
+      "mask": {
+        "node": "threshold",
+        "port": "mask",
+        "type": "binary-mask"
+      },
+      "field": {
+        "node": "warp",
+        "port": "field",
+        "type": "scalar-field"
+      }
+    },
+    "nodes": [
+      {
+        "id": "ridged",
+        "kernel": "worldgen-research-algorithms:ridged-multifractal-kernel",
+        "params": {
+          "octaves": 4,
+          "frequency": 0.05
+        }
+      },
+      {
+        "id": "warp",
+        "kernel": "worldgen-research-algorithms:domain-warp-kernel",
+        "params": {
+          "amplitude": 6,
+          "frequency": 0.08,
+          "iterations": 2
+        }
+      },
+      {
+        "id": "threshold",
+        "adapter": "field-threshold",
+        "params": {
+          "threshold": 0.45
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "ridged",
+          "port": "field"
+        },
+        "to": {
+          "node": "warp",
+          "port": "field"
+        }
+      },
+      {
+        "from": {
+          "node": "warp",
+          "port": "field"
+        },
+        "to": {
+          "node": "threshold",
+          "port": "field"
+        }
+      }
+    ],
+    "budget": {
+      "cells": 15360,
+      "evaluations": 20480,
+      "iterations": 16,
+      "nodes": 3
+    },
+    "gameplayProjection": {
+      "version": "worldgen45-pipeline-gameplay-projection-v1",
+      "output": "mask",
+      "kind": "binary-mask",
+      "values": {
+        "0": "wall",
+        "1": "floor"
+      },
+      "boundsAuthority": "execution-bounds",
+      "materialBinding": "host-semantic-projection"
+    }
+  },
+  {
+    "id": "pl44-starwatch-ring",
+    "name": "MME PL44 Braided Maze→tile投影 (T03)",
+    "description": "周回回廊: A recursive-backtracker tree is braided: each dead end is joined to a neighbour with probability .75 (preferring non-dead-end neighbours), so most dead ends become loops and corridors circle back.",
+    "inputs": {
+      "bounds": "region-bounds"
+    },
+    "outputs": {
+      "map": {
+        "node": "maze",
+        "port": "map",
+        "type": "tile-map"
+      }
+    },
+    "nodes": [
+      {
+        "id": "maze",
+        "kernel": "worldgen-research-algorithms:braided-maze-kernel",
+        "params": {
+          "braidProbability": 0.75
+        }
+      }
+    ],
+    "edges": [],
+    "budget": {
+      "iterations": 961,
+      "steps": 2416,
+      "cells": 5120,
+      "nodes": 1
+    },
+    "gameplayProjection": {
+      "version": "worldgen45-pipeline-gameplay-projection-v1",
+      "output": "map",
+      "kind": "tile-map",
+      "values": {
+        "0": "wall",
+        "1": "floor"
+      },
+      "boundsAuthority": "execution-bounds",
+      "materialBinding": "host-semantic-projection"
+    }
+  },
+  {
+    "id": "pl45-underworld-road",
+    "name": "MME PL45 Eller→tile投影 (T03)",
+    "description": "方向性のある迷路: Eller's algorithm builds the maze one row at a time with row sets: random horizontal merges inside the row, at least one downward passage per set, and a fully merged last row, giving a top-to-bottom progression with row-wise structure.",
+    "inputs": {
+      "bounds": "region-bounds"
+    },
+    "outputs": {
+      "map": {
+        "node": "maze",
+        "port": "map",
+        "type": "tile-map"
+      }
+    },
+    "nodes": [
+      {
+        "id": "maze",
+        "kernel": "worldgen-research-algorithms:eller-kernel"
+      }
+    ],
+    "edges": [],
+    "budget": {
+      "steps": 5264,
+      "cells": 5120,
+      "nodes": 1
+    },
+    "gameplayProjection": {
+      "version": "worldgen45-pipeline-gameplay-projection-v1",
+      "output": "map",
+      "kind": "tile-map",
+      "values": {
+        "0": "wall",
+        "1": "floor"
+      },
+      "boundsAuthority": "execution-bounds",
+      "materialBinding": "host-semantic-projection"
+    }
+  }
+]

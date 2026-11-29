@@ -1,0 +1,147 @@
+{
+  "api": "3.0",
+  "kind": "map-visual",
+  "id": "fixed-map-200-fm26",
+  "name": "Fixed Map 200 FM26 — High Fantasy Landmarks",
+  "version": "1.0.0",
+  "author": "Yu Sokai Action Project",
+  "description": "Fixed Map 200 Production Gate FM-26: ten hand-composed high-fantasy landmark places (Arcane academy, floating library, Celestial temple, Infernal palace, Frost crystal palace, Shadow cathedral, Sylvan spirit forest, Deepforge forge city, Tidemire sunken temple, Crown golden palace). Fixed-tile v1 maps built from shared Core, Standard Tiles and Fantasy Realms assets; no asset is copied into this package.",
+  "mediaProfile": "normal",
+  "features": [
+    "core-procedural-assets-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "fantasy-arcane",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-infinite-library",
+        "audioScene:audio-mage-academy",
+        "materialSet:materials"
+      ]
+    },
+    {
+      "pack": "fantasy-celestial",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-solar-temple-ring",
+        "materialSet:materials"
+      ]
+    },
+    {
+      "pack": "fantasy-crown",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-throne-forecourt",
+        "materialSet:materials"
+      ]
+    },
+    {
+      "pack": "fantasy-deepforge",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-great-forge-gallery",
+        "materialSet:materials"
+      ]
+    },
+    {
+      "pack": "fantasy-frost",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-giant-palace",
+        "materialSet:materials"
+      ]
+    },
+    {
+      "pack": "fantasy-infernal",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-demon-citadel",
+        "materialSet:materials"
+      ]
+    },
+    {
+      "pack": "fantasy-shadow",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-lunar-mausoleum",
+        "materialSet:materials"
+      ]
+    },
+    {
+      "pack": "fantasy-sylvan",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-moonlit-glade",
+        "materialSet:materials"
+      ]
+    },
+    {
+      "pack": "fantasy-tidemire",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-drowned-city",
+        "materialSet:materials"
+      ]
+    },
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    }
+  ],
+  "content": {
+    "fixedMaps": [
+      "maps/fm26-01.json",
+      "maps/fm26-02.json",
+      "maps/fm26-03.json",
+      "maps/fm26-04.json",
+      "maps/fm26-05.json",
+      "maps/fm26-06.json",
+      "maps/fm26-07.json",
+      "maps/fm26-08.json",
+      "maps/fm26-09.json",
+      "maps/fm26-10.json"
+    ],
+    "visualScenes": "visuals/scenes.json"
+  },
+  "exports": {
+    "fixedMap": [
+      "fm26-01",
+      "fm26-02",
+      "fm26-03",
+      "fm26-04",
+      "fm26-05",
+      "fm26-06",
+      "fm26-07",
+      "fm26-08",
+      "fm26-09",
+      "fm26-10"
+    ],
+    "visualScene": [
+      "fm26-01-academy-dusk",
+      "fm26-02-night-sky",
+      "fm26-03-dawn-ascent",
+      "fm26-04-ember-lake",
+      "fm26-05-crystal-chill",
+      "fm26-06-moonlight",
+      "fm26-07-moon-glade",
+      "fm26-08-forge-glow",
+      "fm26-09-tide-haze",
+      "fm26-10-gold-afternoon"
+    ]
+  }
+}

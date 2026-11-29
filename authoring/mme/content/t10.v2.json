@@ -1,0 +1,2450 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T10",
+  "categoryNameJa": "大規模インフラ",
+  "packageId": "mega-mega-expansion-t10",
+  "version": "0.6.0",
+  "activeGates": [
+    "G10A",
+    "G10B"
+  ],
+  "visualBundleCategory": "T10",
+  "audioSceneId": "as-t10",
+  "atmosphereProfileId": "AP-T10",
+  "biomes": [
+    {
+      "id": "t10-wet-channel",
+      "name": "湿潤な水路縁",
+      "description": "Terrain- and use-dependent infrastructure ground; each World retains its own physical producer.",
+      "generator": "worldgen-biomes:reservoir-web",
+      "visualScene": "mega-mega-expansion-t10:t10-dam-intake",
+      "tags": [
+        "mme",
+        "t10",
+        "wet-channel"
+      ]
+    },
+    {
+      "id": "t10-concrete-works",
+      "name": "堤体とコンクリート構造",
+      "description": "Terrain- and use-dependent infrastructure ground; each World retains its own physical producer.",
+      "generator": "worldgen-biomes:industrial-world-basins",
+      "visualScene": "mega-mega-expansion-t10:t10-dam-intake",
+      "tags": [
+        "mme",
+        "t10",
+        "concrete-works"
+      ]
+    },
+    {
+      "id": "t10-service-apron",
+      "name": "乾いた整備用地",
+      "description": "Terrain- and use-dependent infrastructure ground; each World retains its own physical producer.",
+      "generator": "worldgen-biomes:service-tunnel-grid",
+      "visualScene": "mega-mega-expansion-t10:t10-dam-intake",
+      "tags": [
+        "mme",
+        "t10",
+        "service-apron"
+      ]
+    },
+    {
+      "id": "t10-ballast-yard",
+      "name": "砕石と輸送の構内",
+      "description": "Terrain- and use-dependent infrastructure ground; each World retains its own physical producer.",
+      "generator": "worldgen-biomes:industrial-world-braid",
+      "visualScene": "mega-mega-expansion-t10:vs-t10-b",
+      "tags": [
+        "mme",
+        "t10",
+        "ballast-yard"
+      ]
+    },
+    {
+      "id": "t10-cut-bench",
+      "name": "切り立つ採掘段",
+      "description": "Terrain- and use-dependent infrastructure ground; each World retains its own physical producer.",
+      "generator": "worldgen-biomes:industrial-world-terraces",
+      "visualScene": "mega-mega-expansion-t10:vs-t10-c",
+      "tags": [
+        "mme",
+        "t10",
+        "cut-bench"
+      ]
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "regulator-core",
+      "class": "primary",
+      "nameJa": "調整・運用の核",
+      "intent": "A real context at which the World infrastructure collects or changes its function."
+    },
+    {
+      "id": "transfer-edge",
+      "class": "secondary",
+      "nameJa": "輸送・分配の境",
+      "intent": "A reachable interface between distinct working spaces, verified in physical geometry."
+    },
+    {
+      "id": "maintenance-recess",
+      "class": "minor",
+      "nameJa": "保守と観察の縁",
+      "intent": "A small reachable witness of the local system and surrounding terrain."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL19",
+      "resourceId": "pl19-intake-network",
+      "gate": "G10A",
+      "reason": "Actual preserve-raw weighted BSP parcels, centroids, Gabriel edges, path-set and raster become lake-contact intake/distribution beds and parcel-dependent hydraulic works.",
+      "outputs": {
+        "rooms": {
+          "node": "wbsp",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "points": {
+          "node": "centroids",
+          "port": "points",
+          "type": "point-set"
+        },
+        "graph": {
+          "node": "gabriel",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL10",
+      "resourceId": "pl10-cistern-spans",
+      "gate": "G10A",
+      "reason": "Genuine BSP room spans define support bays; the actual v2 room-corridor raster and edges define access apertures and inspection floors.",
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        }
+      }
+    }
+  ],
+  "notes": [
+    "World01–06 are implemented in this candidate. Each keeps its independent Geography, Pipeline, identity and evidence; implementation is not formal acceptance.",
+    "World04 static power bays/isolated courts use genuine build-time PL35/v2 models; no Runtime SAT or hazard/electrical simulation is claimed."
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-10-01",
+      "slug": "infrastructure-w01",
+      "gate": "G10A",
+      "name": {
+        "ja": "ダムと取水路",
+        "en": "Dam and Intake Channels"
+      },
+      "geography": {
+        "preset": "G13",
+        "size": 64,
+        "landmassParams": {
+          "basinRadius": 0.55,
+          "basinDepth": 0.32,
+          "noiseAmplitude": 0.1
+        }
+      },
+      "pipeline": {
+        "primary": "PL19",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "river-corridor",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "canal",
+            "biome": "t10-wet-channel",
+            "share": 0.2,
+            "weight": 0.2
+          },
+          {
+            "id": "levee",
+            "biome": "t10-concrete-works",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "works-yard",
+            "biome": "t10-service-apron",
+            "share": 0.5,
+            "weight": 0.5
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "basin-works",
+          "dx": 0,
+          "dy": 0,
+          "role": "intake-and-distribution",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "intake-control",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "distribution-apron",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "headwater-bank",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t10-w01-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t10-w01-depth",
+        "modelId": "d4-entrance-to-interior",
+        "progressionKey": "t10-w01-dam-intake",
+        "floors": [
+          {
+            "milestone": "dam-crest",
+            "requiredLandmarkIds": [
+              "intake-control",
+              "distribution-apron",
+              "headwater-bank"
+            ]
+          },
+          {
+            "milestone": "flow-baffles",
+            "requiredLandmarkIds": [
+              "intake-control",
+              "distribution-apron",
+              "headwater-bank"
+            ]
+          },
+          {
+            "milestone": "distribution-machinery",
+            "requiredLandmarkIds": [
+              "intake-control",
+              "distribution-apron",
+              "headwater-bank"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t10-dam-intake",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "A real endorheic catchment meets a lake-contact retaining dam and an executed BSP/Gabriel intake-distribution system. Channels, open concrete crest, wet banks and dry aprons remain distinct spatial authorities.",
+        "nearestExistingMatch": "worldgen-biomes:reservoir-web"
+      },
+      "card": {
+        "summary": "Follow real headwaters toward a retaining dam; explore the branching intake channels and working aprons.",
+        "summaryJa": "集水する川から堤頂へ。取水渠の枝と作業庭を歩き、湖と分配先の関係を見つける。",
+        "hooks": [
+          {
+            "ja": "湖へ集まる流れと堤頂",
+            "en": "湖へ集まる流れと堤頂"
+          },
+          {
+            "ja": "整流の隔壁と沈砂の庭",
+            "en": "整流の隔壁と沈砂の庭"
+          },
+          {
+            "ja": "分配渠の機械と下流の余白",
+            "en": "分配渠の機械と下流の余白"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "intake-control"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t10-w01-stage-1",
+          "geographyPreset": "G13",
+          "generatorVariant": "t10-w01-physical-1",
+          "physicalPredicate": "T10-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t10:t10-dam-intake"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t10-w01-stage-2",
+          "geographyPreset": "G13",
+          "generatorVariant": "t10-w01-physical-2",
+          "physicalPredicate": "T10-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t10:t10-dam-intake"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t10-w01-stage-3",
+          "geographyPreset": "G13",
+          "generatorVariant": "t10-w01-physical-3",
+          "physicalPredicate": "T10-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t10:t10-dam-intake"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "infrastructureContent"
+      ],
+      "sourceContracts": [
+        {
+          "bindingId": "w01-intake-network",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "infrastructureContent": {
+        "schemaVersion": "t10-infrastructure-content-v1",
+        "world": "W01",
+        "chapters": [
+          "湖へ集まる流れと堤頂",
+          "整流の隔壁と沈砂の庭",
+          "分配渠の機械と下流の余白"
+        ],
+        "destinationLandmarkId": "intake-control",
+        "landmarkAsset": "core:obstacle-navigation-console",
+        "places": [
+          {
+            "id": "intake-control",
+            "nameJa": "取水口の管理卓",
+            "asset": "core:obstacle-navigation-console"
+          },
+          {
+            "id": "distribution-apron",
+            "nameJa": "分配渠の操作庭",
+            "asset": "core:obstacle-valve-station"
+          },
+          {
+            "id": "headwater-bank",
+            "nameJa": "流域を望む護岸口",
+            "asset": "core:obstacle-pipe-junction"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL19",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w01-intake-network",
+          "resourceRef": "mega-mega-expansion-t10:pl19-intake-network",
+          "projectionRevision": "pl19-dam-intake-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-10-02",
+      "slug": "infrastructure-w02",
+      "gate": "G10A",
+      "name": {
+        "ja": "地下貯水池の柱廊",
+        "en": "Underground Reservoir Colonnade"
+      },
+      "geography": {
+        "preset": "G24",
+        "size": 64,
+        "k1": {
+          "coast": {
+            "ridgeThreshold": 0.68
+          },
+          "ridge": {
+            "ridgeThreshold": 0.68
+          }
+        }
+      },
+      "pipeline": {
+        "primary": "PL10",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "coast-gradient",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "waterline",
+            "biome": "t10-wet-channel",
+            "share": 0.2,
+            "weight": 0.2
+          },
+          {
+            "id": "support-bays",
+            "biome": "t10-concrete-works",
+            "share": 0.2,
+            "weight": 0.2
+          },
+          {
+            "id": "cave-service",
+            "biome": "t10-service-apron",
+            "share": 0.6,
+            "weight": 0.6
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "cistern-span",
+          "dx": 0,
+          "dy": 0,
+          "role": "underground-reservoir",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "waterline-meter",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "crossing-gallery",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "cave-listening-niche",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t10-w02-exploration",
+        "archetypeId": "megastructure-corridors",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t10-w02-depth",
+        "modelId": "d7-repetition-to-anomaly",
+        "progressionKey": "t10-w02-cistern-colonnade",
+        "floors": [
+          {
+            "milestone": "waterline-spans",
+            "requiredLandmarkIds": [
+              "waterline-meter",
+              "crossing-gallery",
+              "cave-listening-niche"
+            ]
+          },
+          {
+            "milestone": "column-footings",
+            "requiredLandmarkIds": [
+              "waterline-meter",
+              "crossing-gallery",
+              "cave-listening-niche"
+            ]
+          },
+          {
+            "milestone": "cross-bracing",
+            "requiredLandmarkIds": [
+              "waterline-meter",
+              "crossing-gallery",
+              "cave-listening-niche"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t10-cistern-colonnade",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "A genuine underground sea remains a continuous reference. BSP spans carry open repeated piers, interrupted by actual corridor apertures and natural cave walls; no closed office-room maze or channel-distribution network.",
+        "nearestExistingMatch": "mme-02-02"
+      },
+      "card": {
+        "summary": "Walk among supports by the underground water; find inspection crossings and quieter cave recesses.",
+        "summaryJa": "地下の水鏡を脇に、支持柱の間と点検廊を辿る。洞壁の切れ目では反復がほどける。",
+        "hooks": [
+          {
+            "ja": "水鏡と細い支持列",
+            "en": "水鏡と細い支持列"
+          },
+          {
+            "ja": "柱脚と点検の脇道",
+            "en": "柱脚と点検の脇道"
+          },
+          {
+            "ja": "横控えの奥に残る静水",
+            "en": "横控えの奥に残る静水"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "waterline-meter"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t10-w02-stage-1",
+          "geographyPreset": "G24",
+          "generatorVariant": "t10-w02-physical-1",
+          "physicalPredicate": "T10-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t10:t10-cistern-colonnade"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t10-w02-stage-2",
+          "geographyPreset": "G24",
+          "generatorVariant": "t10-w02-physical-2",
+          "physicalPredicate": "T10-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t10:t10-cistern-colonnade"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t10-w02-stage-3",
+          "geographyPreset": "G24",
+          "generatorVariant": "t10-w02-physical-3",
+          "physicalPredicate": "T10-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t10:t10-cistern-colonnade"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "infrastructureContent"
+      ],
+      "sourceContracts": [
+        {
+          "bindingId": "w02-cistern-spans",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "infrastructureContent": {
+        "schemaVersion": "t10-infrastructure-content-v1",
+        "world": "W02",
+        "chapters": [
+          "水鏡と細い支持列",
+          "柱脚と点検の脇道",
+          "横控えの奥に残る静水"
+        ],
+        "destinationLandmarkId": "waterline-meter",
+        "landmarkAsset": "core:obstacle-storage-tank",
+        "places": [
+          {
+            "id": "waterline-meter",
+            "nameJa": "水位を測る岸の間",
+            "asset": "core:obstacle-storage-tank"
+          },
+          {
+            "id": "crossing-gallery",
+            "nameJa": "支持列を横切る点検廊",
+            "asset": "core:obstacle-valve-station"
+          },
+          {
+            "id": "cave-listening-niche",
+            "nameJa": "洞壁に残る聴水の窪み",
+            "asset": "core:obstacle-pipe-junction"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL10",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w02-cistern-spans",
+          "resourceRef": "mega-mega-expansion-t10:pl10-cistern-spans",
+          "projectionRevision": "pl10-cistern-colonnade-v2"
+        },
+        "supportAsset": "core:obstacle-stone-column"
+      }
+    },
+    {
+      "logicalWorldId": "mme-10-03",
+      "slug": "infrastructure-w03",
+      "gate": "G10A",
+      "name": {
+        "ja": "鉄道操車場の分岐",
+        "en": "Branching Railway Marshalling Yard"
+      },
+      "geography": {
+        "preset": "G31",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL26",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "watershed-mosaic",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "sorting-ballast",
+            "biome": "t10-ballast-yard",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "waterside-transfer",
+            "biome": "t10-concrete-works",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "service-ground",
+            "biome": "t10-service-apron",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "dispatch-fan",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "freight-berth",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "inspection-siding",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t10-w03-exploration",
+        "archetypeId": "branching-service-yard",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t10-w03-depth",
+        "modelId": "d4-entrance-to-interior",
+        "progressionKey": "t10-w03-marshalling-yard",
+        "floors": [
+          {
+            "milestone": "sorting-fan",
+            "requiredLandmarkIds": [
+              "dispatch-fan",
+              "freight-berth",
+              "inspection-siding"
+            ]
+          },
+          {
+            "milestone": "freight-rows",
+            "requiredLandmarkIds": [
+              "dispatch-fan",
+              "freight-berth",
+              "inspection-siding"
+            ]
+          },
+          {
+            "milestone": "dense-service-loops",
+            "requiredLandmarkIds": [
+              "dispatch-fan",
+              "freight-berth",
+              "inspection-siding"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t10-marshalling-yard",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "worldgen-biomes:industrial-world-braid",
+        "rationale": "Formal G31 river catchment and genuine K2 transport spine intersect an actual PL26 relative-neighborhood fan. Freight berths use the true rewritten quarter intervals; real degree-three forks, cargo-row obstacles and maintenance detours replace a fixed urban workshop grid."
+      },
+      "card": {
+        "summary": "Explore branching ballast and freight berths around the catchment transport spine.",
+        "summaryJa": "流域の搬送幹線を横目に、分岐する砕石線と積置列の間を歩く。",
+        "hooks": [
+          {
+            "ja": "分岐と空いた区分床",
+            "en": "分岐と空いた区分床"
+          },
+          {
+            "ja": "貨物列の間を回り込む",
+            "en": "貨物列の間を回り込む"
+          },
+          {
+            "ja": "集積する構内と保守の抜け",
+            "en": "集積する構内と保守の抜け"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "dispatch-fan"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t10-w03-stage-1",
+          "geographyPreset": "G31",
+          "generatorVariant": "t10-w03-physical-1",
+          "physicalPredicate": "T10-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t10:t10-marshalling-yard"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t10-w03-stage-2",
+          "geographyPreset": "G31",
+          "generatorVariant": "t10-w03-physical-2",
+          "physicalPredicate": "T10-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t10:t10-marshalling-yard"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t10-w03-stage-3",
+          "geographyPreset": "G31",
+          "generatorVariant": "t10-w03-physical-3",
+          "physicalPredicate": "T10-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t10:t10-marshalling-yard"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "infrastructureContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "infrastructureContent": {
+        "schemaVersion": "t10-infrastructure-content-v1",
+        "world": "W03",
+        "chapters": [
+          "分岐と空いた区分床",
+          "貨物列の間を回り込む",
+          "集積する構内と保守の抜け"
+        ],
+        "destinationLandmarkId": "dispatch-fan",
+        "landmarkAsset": "core:obstacle-navigation-console",
+        "places": [
+          {
+            "id": "dispatch-fan",
+            "nameJa": "分岐を集める構内運転盤",
+            "asset": "core:obstacle-navigation-console"
+          },
+          {
+            "id": "freight-berth",
+            "nameJa": "区分された貨物の積置岸",
+            "asset": "core:obstacle-cargo-crate"
+          },
+          {
+            "id": "inspection-siding",
+            "nameJa": "四分区間の保守待避床",
+            "asset": "core:obstacle-improvised-workbench"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL26",
+          "file": "authoring/mme/content/sources/t10-yard-pl26.v2.json",
+          "fileSha256": "afe084660d102a4f9d96451c948bf2939f7af03deb375c7710087ae2e3ec95ac",
+          "projectionRevision": "pl26-marshalling-v2",
+          "poolId": "t10-yard-pl26-v2",
+          "poolSha256": "3c25e598b0758fb59ddf277adfce1e325b38bf9b1a85507d29d162527712d83f"
+        },
+        "railAsset": "core:floor-cargo-rail",
+        "cargoAsset": "core:obstacle-cargo-container",
+        "signalAsset": "core:obstacle-signal-tower"
+      }
+    },
+    {
+      "logicalWorldId": "mme-10-04",
+      "slug": "infrastructure-w04",
+      "gate": "G10B",
+      "name": {
+        "ja": "変電所の区画網",
+        "en": "Substation Isolation Grid"
+      },
+      "geography": {
+        "preset": "G33",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL35",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "switching-plinth",
+            "biome": "t10-concrete-works",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "isolation-gravel",
+            "biome": "t10-ballast-yard",
+            "share": 0.33,
+            "weight": 0.33
+          },
+          {
+            "id": "service-grid",
+            "biome": "t10-service-apron",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "bus-control",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "isolation-court",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "service-tie",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t10-w04-exploration",
+        "archetypeId": "isolated-switchyard-grid",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t10-w04-depth",
+        "modelId": "d4-entrance-to-interior",
+        "progressionKey": "t10-w04-substation",
+        "floors": [
+          {
+            "milestone": "isolated-bays",
+            "requiredLandmarkIds": [
+              "bus-control",
+              "isolation-court",
+              "service-tie"
+            ]
+          },
+          {
+            "milestone": "lengthened-banks",
+            "requiredLandmarkIds": [
+              "bus-control",
+              "isolation-court",
+              "service-tie"
+            ]
+          },
+          {
+            "milestone": "dense-maintenance-bypasses",
+            "requiredLandmarkIds": [
+              "bus-control",
+              "isolation-court",
+              "service-tie"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t10-substation",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "worldgen-biomes:service-tunnel-grid",
+        "rationale": "Formal G33 ground and K2 are preserved, while actual PL35 SAT assignments divide static power-machine bays from mandatory open isolation courts. Source streets become walkable cable buses and service ties; variable-domain instances alter real built/open patterns, rather than recoloring a maze or railway."
+      },
+      "card": {
+        "summary": "Walk between sparse isolation courts and parallel power equipment banks.",
+        "summaryJa": "空いた隔離区画と送配電機器の列を、母線脇の整備道から巡る。",
+        "hooks": [
+          {
+            "ja": "空いた隔離区画と単列機器",
+            "en": "空いた隔離区画と単列機器"
+          },
+          {
+            "ja": "延びる機器列と母線の交差",
+            "en": "延びる機器列と母線の交差"
+          },
+          {
+            "ja": "密な機器列を抜ける整備通路",
+            "en": "密な機器列を抜ける整備通路"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "bus-control"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t10-w04-stage-1",
+          "geographyPreset": "G33",
+          "generatorVariant": "t10-w04-physical-1",
+          "physicalPredicate": "T10-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t10:t10-substation"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t10-w04-stage-2",
+          "geographyPreset": "G33",
+          "generatorVariant": "t10-w04-physical-2",
+          "physicalPredicate": "T10-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t10:t10-substation"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t10-w04-stage-3",
+          "geographyPreset": "G33",
+          "generatorVariant": "t10-w04-physical-3",
+          "physicalPredicate": "T10-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t10:t10-substation"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "infrastructureContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "infrastructureContent": {
+        "schemaVersion": "t10-infrastructure-content-v1",
+        "world": "W04",
+        "chapters": [
+          "空いた隔離区画と単列機器",
+          "延びる機器列と母線の交差",
+          "密な機器列を抜ける整備通路"
+        ],
+        "destinationLandmarkId": "bus-control",
+        "landmarkAsset": "core:obstacle-navigation-console",
+        "places": [
+          {
+            "id": "bus-control",
+            "nameJa": "母線脇の区画制御盤",
+            "asset": "core:obstacle-navigation-console"
+          },
+          {
+            "id": "isolation-court",
+            "nameJa": "機器列の間に残る隔離空地",
+            "asset": "core:obstacle-bulkhead-console"
+          },
+          {
+            "id": "service-tie",
+            "nameJa": "連絡母線の整備交差床",
+            "asset": "core:obstacle-improvised-workbench"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL35",
+          "file": "authoring/mme/content/sources/t10-switchyard-pl35.v2.json",
+          "fileSha256": "7d6a666f585aef70a0abd916bab7e156c1acfc4f237db530f743195e58fa489c",
+          "projectionRevision": "pl35-substation-v2",
+          "poolId": "t10-switchyard-pl35-v2",
+          "poolSha256": "3b71703f2ea8e483eb88a53808a7b2f54c1c2e68352a4a9a23fd72e91dc7fdcf"
+        },
+        "machineAsset": "core:obstacle-server-rack",
+        "busAsset": "core:floor-cable-tray",
+        "coolerAsset": "core:obstacle-generator"
+      }
+    },
+    {
+      "logicalWorldId": "mme-10-05",
+      "slug": "infrastructure-w05",
+      "gate": "G10B",
+      "name": {
+        "ja": "配管の集約施設",
+        "en": "Pipe Aggregation Facility"
+      },
+      "geography": {
+        "preset": "G31",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL25",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "watershed-mosaic",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "collection-apron",
+            "biome": "t10-concrete-works",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "pipe-clearance",
+            "biome": "t10-service-apron",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "quiet-margin",
+            "biome": "t10-ballast-yard",
+            "share": 0.4,
+            "weight": 0.4
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "collection-manifold",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "capped-branch",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "service-crossover",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t10-w05-exploration",
+        "archetypeId": "pipe-aggregation-clearances",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t10-w05-depth",
+        "modelId": "d4-entrance-to-interior",
+        "progressionKey": "t10-w05-pipe-aggregation",
+        "floors": [
+          {
+            "milestone": "separated-collection-vessels",
+            "requiredLandmarkIds": [
+              "collection-manifold",
+              "capped-branch",
+              "service-crossover"
+            ]
+          },
+          {
+            "milestone": "paired-vessel-banks",
+            "requiredLandmarkIds": [
+              "collection-manifold",
+              "capped-branch",
+              "service-crossover"
+            ]
+          },
+          {
+            "milestone": "dense-collection-clearances",
+            "requiredLandmarkIds": [
+              "collection-manifold",
+              "capped-branch",
+              "service-crossover"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t10-pipe-aggregation",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "worldgen-biomes:industrial-world-braid",
+        "rationale": "Actual bounded PL25/v2 Delaunay/rewritten-MST trunks and blind branch stubs become blocking pipes, with passable covered service crossovers. Source-site vessel banks collect those branches over intact formal G31 catchment/K2, contrasting the walkable railway and SAT built/open grid."
+      },
+      "card": {
+        "summary": "Walk between real gathering pipes, collection vessels and covered maintenance crossings.",
+        "summaryJa": "集まる配管と貯槽の間を回り、覆い床を越えて枝の終端と空地へ出る。",
+        "hooks": [
+          {
+            "ja": "集約槽に寄る配管の枝",
+            "en": "集約槽に寄る配管の枝"
+          },
+          {
+            "ja": "貯槽列の間に残る保守床",
+            "en": "貯槽列の間に残る保守床"
+          },
+          {
+            "ja": "太い集積の先の空いた縁",
+            "en": "太い集積の先の空いた縁"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "collection-manifold"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t10-w05-stage-1",
+          "geographyPreset": "G31",
+          "generatorVariant": "t10-w05-physical-1",
+          "physicalPredicate": "T10-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t10:t10-pipe-aggregation"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t10-w05-stage-2",
+          "geographyPreset": "G31",
+          "generatorVariant": "t10-w05-physical-2",
+          "physicalPredicate": "T10-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t10:t10-pipe-aggregation"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t10-w05-stage-3",
+          "geographyPreset": "G31",
+          "generatorVariant": "t10-w05-physical-3",
+          "physicalPredicate": "T10-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t10:t10-pipe-aggregation"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "infrastructureContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "infrastructureContent": {
+        "schemaVersion": "t10-infrastructure-content-v1",
+        "world": "W05",
+        "chapters": [
+          "集約槽に寄る配管の枝",
+          "貯槽列の間に残る保守床",
+          "太い集積の先の空いた縁"
+        ],
+        "destinationLandmarkId": "collection-manifold",
+        "landmarkAsset": "core:obstacle-navigation-console",
+        "places": [
+          {
+            "id": "collection-manifold",
+            "nameJa": "枝を集める貯槽脇の配管運用盤",
+            "asset": "core:obstacle-navigation-console"
+          },
+          {
+            "id": "capped-branch",
+            "nameJa": "終端を閉じた枝の点検床",
+            "asset": "core:obstacle-valve-station"
+          },
+          {
+            "id": "service-crossover",
+            "nameJa": "書換え接続点を越す保守覆い床",
+            "asset": "core:obstacle-improvised-workbench"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL25",
+          "file": "authoring/mme/content/sources/t10-pipe-pl25.v2.json",
+          "fileSha256": "346fb7d26e0c61b34a6a20e7e9d7b1787adc0e75bc7dbf9bf59bda981f5fa619",
+          "projectionRevision": "pl25-pipe-aggregation-v2",
+          "poolId": "t10-pipe-pl25-v2",
+          "poolSha256": "f128a8e1dd38880c419b65635f09f962920281b8bc0ddc96fd75f38416d4f994"
+        },
+        "pipeAsset": "core:obstacle-pipe-junction",
+        "tankAsset": "core:obstacle-storage-tank",
+        "crossingAsset": "core:floor-drainage-mesh"
+      }
+    },
+    {
+      "logicalWorldId": "mme-10-06",
+      "slug": "infrastructure-w06",
+      "gate": "G10B",
+      "name": {
+        "ja": "採石場の運搬段丘",
+        "en": "Quarry Haul Terraces"
+      },
+      "geography": {
+        "preset": "G17",
+        "size": 64,
+        "k2": [
+          {
+            "id": "haul-access",
+            "kind": "road",
+            "primaryFeature": "valley",
+            "constraints": {
+              "maxAnchors": 3,
+              "maxCandidateEdges": 3,
+              "maxExtraEdges": 1,
+              "maxFeatures": 4,
+              "maxPathLength": 128,
+              "maxRepairAttempts": 1,
+              "maxMemoryBytes": 67108864,
+              "maxOutputCells": 1000000,
+              "maxWork": 1000000,
+              "extraEdgeRatio": 0,
+              "landWater": "land-only",
+              "regionBoundary": "allow"
+            }
+          }
+        ]
+      },
+      "pipeline": {
+        "primary": "PL27",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "altitude-bands",
+        "fields": [
+          "elevation",
+          "roughness"
+        ],
+        "archetypes": [
+          {
+            "id": "cut-bench",
+            "biome": "t10-cut-bench",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "haul-apron",
+            "biome": "t10-ballast-yard",
+            "share": 0.33,
+            "weight": 0.33
+          },
+          {
+            "id": "unworked-margin",
+            "biome": "t10-service-apron",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "quarry-shelves",
+          "dx": 0,
+          "dy": 0,
+          "role": "extraction-shelves",
+          "weight": 2
+        },
+        {
+          "id": "haul-transfer-west",
+          "dx": -12,
+          "dy": 12,
+          "role": "haul-transfer",
+          "weight": 1
+        },
+        {
+          "id": "upper-working-shelf",
+          "dx": 12,
+          "dy": -12,
+          "role": "upper-extraction-shelf",
+          "weight": 1
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "loading-bench",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "cut-face",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "haul-gap",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t10-w06-exploration",
+        "archetypeId": "quarry-cut-and-haul",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t10-w06-depth",
+        "modelId": "d4-entrance-to-interior",
+        "progressionKey": "t10-w06-quarry-haul",
+        "floors": [
+          {
+            "milestone": "open-extraction-front",
+            "requiredLandmarkIds": [
+              "loading-bench",
+              "cut-face",
+              "haul-gap"
+            ]
+          },
+          {
+            "milestone": "extended-cut-faces",
+            "requiredLandmarkIds": [
+              "loading-bench",
+              "cut-face",
+              "haul-gap"
+            ]
+          },
+          {
+            "milestone": "deep-haul-benches",
+            "requiredLandmarkIds": [
+              "loading-bench",
+              "cut-face",
+              "haul-gap"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t10-quarry-haul",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "worldgen-biomes:cliff-plateaus",
+        "rationale": "Genuine PL27 leaves form one-sided height-ranked extraction faces and real loading floors over G17 terraces. Wide open hauling ground and physical cut gaps differ from walled rooms, the tea-road ribbons, walkable rail fans and blocking pipe networks."
+      },
+      "card": {
+        "summary": "Explore open quarry faces, terraced hauling ground and loading clearances.",
+        "summaryJa": "切羽の切れ目を抜け、段丘の採掘面と広い積出し床を歩く。",
+        "hooks": [
+          {
+            "ja": "開いた切羽と積出しの余白",
+            "en": "Open cut faces and loading clearances"
+          },
+          {
+            "ja": "延びる採掘面と段の切れ目",
+            "en": "Extending extraction fronts and hauling gaps"
+          },
+          {
+            "ja": "深い石壁の先の運搬床",
+            "en": "Hauling floors beyond deep stone fronts"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "loading-bench"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t10-w06-stage-1",
+          "geographyPreset": "G17",
+          "generatorVariant": "t10-w06-physical-1",
+          "physicalPredicate": "T10-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t10:t10-quarry-haul"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t10-w06-stage-2",
+          "geographyPreset": "G17",
+          "generatorVariant": "t10-w06-physical-2",
+          "physicalPredicate": "T10-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t10:t10-quarry-haul"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t10-w06-stage-3",
+          "geographyPreset": "G17",
+          "generatorVariant": "t10-w06-physical-3",
+          "physicalPredicate": "T10-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t10:t10-quarry-haul"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "infrastructureContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "infrastructureContent": {
+        "schemaVersion": "t10-infrastructure-content-v1",
+        "world": "W06",
+        "chapters": [
+          "開いた切羽と積出しの余白",
+          "延びる採掘面と段の切れ目",
+          "深い石壁の先の運搬床"
+        ],
+        "destinationLandmarkId": "loading-bench",
+        "landmarkAsset": "core:obstacle-improvised-workbench",
+        "places": [
+          {
+            "id": "loading-bench",
+            "nameJa": "段丘の積出し作業床",
+            "asset": "core:obstacle-improvised-workbench"
+          },
+          {
+            "id": "cut-face",
+            "nameJa": "切羽を望む石の観測点",
+            "asset": "core:obstacle-standing-stone"
+          },
+          {
+            "id": "haul-gap",
+            "nameJa": "切羽の搬出口",
+            "asset": "core:obstacle-handcart"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL27",
+          "file": "authoring/mme/content/sources/t10-quarry-pl27.v2.json",
+          "fileSha256": "781d4ccabcd3eb1b2ff1c8b14f8ed5e21765d19280a1b06822942ceda3b8dee4",
+          "projectionRevision": "pl27-quarry-terraces-v5",
+          "poolId": "t10-quarry-pl27-v2",
+          "poolSha256": "66ad3d603946dd0a830b89a2214dc14cfeedb770910a25e2d406219abc26c89a"
+        }
+      }
+    }
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "colorGrading": [
+          {
+            "color": "#c8dce4",
+            "strength": 0.12,
+            "type": "color-tint"
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.5,
+          "palette": {
+            "accent": "#d8a040",
+            "base": "#a8aca6",
+            "emissive": "#e8f4f4",
+            "light": "#e8f4f4",
+            "line": "#3e4440",
+            "metal": "#7a807c",
+            "outline": "#181c1a",
+            "panel": "#b8bcb6",
+            "secondary": "#d0d4ce",
+            "warning": "#d8a040"
+          },
+          "theme": "core:scene-minimalist-bauhaus"
+        },
+        "decorationSets": [
+          "t10-dam-instruments",
+          "t10-dam-deck-details"
+        ],
+        "description": "Actual retaining concrete, dry crest, metal channel covers, wet banks and the G13 reservoir. Treatments follow physical material ownership.",
+        "fog": {
+          "color": "#dce8ec",
+          "mode": "drifting-bands",
+          "opacity": 0.07,
+          "scale": 1.4,
+          "speed": 0.12
+        },
+        "id": "t10-dam-intake",
+        "lighting": {
+          "ambientColor": "#e8f2f4",
+          "ambientIntensity": 0.94
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "ダムと取水路 / Dam and Intake Channels",
+        "particleEmitters": [
+          "pe-t10-spillway-spray"
+        ],
+        "surfaceTreatmentSets": [
+          "t10-dam-walk",
+          "t10-dam-grates",
+          "t10-dam-body",
+          "t10-dam-formwork",
+          "st-t10-reservoir",
+          "st-t10-intake-flow",
+          "st-t10-spillway-foam"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t10",
+          "vs-t10-a",
+          "openness-open-embankment",
+          "density-sparse",
+          "register-civil-engineering",
+          "mood-massive",
+          "scale-system",
+          "light-overcast-cool"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "color": "#6398a1",
+            "strength": 0.16,
+            "type": "color-tint"
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.5,
+          "palette": {
+            "accent": "#bca77c",
+            "base": "#829396",
+            "emissive": "#d9ece5",
+            "light": "#d9ece5",
+            "line": "#3e4440",
+            "metal": "#7a807c",
+            "outline": "#181c1a",
+            "panel": "#a2b0ad",
+            "secondary": "#bac9c3",
+            "warning": "#d8a040"
+          },
+          "theme": "core:scene-minimalist-bauhaus"
+        },
+        "decorationSets": [
+          "t10-cistern-gauges"
+        ],
+        "description": "Sparse mineral concrete supports around actual underground water, with raw cave walls and metal inspection crossings.",
+        "fog": {
+          "color": "#526e78",
+          "mode": "drifting-bands",
+          "opacity": 0.11,
+          "scale": 1.4,
+          "speed": 0.025
+        },
+        "id": "t10-cistern-colonnade",
+        "lighting": {
+          "ambientColor": "#a6c9cc",
+          "ambientIntensity": 0.85
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "地下貯水池の柱廊 / Underground Reservoir Colonnade",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [
+          "t10-cistern-floor",
+          "t10-cistern-columns"
+        ],
+        "tags": [
+          "mme",
+          "t10",
+          "cistern",
+          "openness-intercolumn",
+          "density-sparse",
+          "mood-still"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "color": "#6398a1",
+            "strength": 0.16,
+            "type": "color-tint"
+          }
+        ],
+        "coreStyle": {
+          "theme": "core:scene-industrial-factory",
+          "decorationDensity": 0.12,
+          "palette": {
+            "base": "#98968b",
+            "secondary": "#b9b4a4",
+            "line": "#494e49",
+            "accent": "#bc8b4c",
+            "emissive": "#c8be8c",
+            "outline": "#252e2c",
+            "metal": "#65716b",
+            "panel": "#9ca18c",
+            "light": "#d0c485",
+            "warning": "#bf974c"
+          }
+        },
+        "decorationSets": [],
+        "description": "Real source-derived ballast rails, freight rows and service clearances within a preserved river catchment.",
+        "fog": {
+          "color": "#526e78",
+          "mode": "drifting-bands",
+          "opacity": 0.025,
+          "scale": 1.4,
+          "speed": 0.025
+        },
+        "id": "t10-marshalling-yard",
+        "lighting": {
+          "ambientColor": "#a6c9cc",
+          "ambientIntensity": 0.85
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "Marshalling Yard",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t10",
+          "rail",
+          "transport",
+          "functional-branches"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "color": "#6398a1",
+            "strength": 0.16,
+            "type": "color-tint"
+          }
+        ],
+        "coreStyle": {
+          "theme": "core:scene-industrial-factory",
+          "decorationDensity": 0.12,
+          "palette": {
+            "base": "#929d9a",
+            "secondary": "#bac4bd",
+            "line": "#4f6065",
+            "accent": "#af9672",
+            "emissive": "#8caca9",
+            "outline": "#2c3e43",
+            "metal": "#71858a",
+            "panel": "#69878e",
+            "light": "#a2bfbc",
+            "warning": "#baa27b"
+          }
+        },
+        "decorationSets": [],
+        "description": "Genuine SAT built/open use zoning, static machine banks and walkable cable buses over preserved formal G33 ground.",
+        "fog": {
+          "color": "#617d87",
+          "mode": "drifting-bands",
+          "opacity": 0.016,
+          "scale": 1.7,
+          "speed": 0.018
+        },
+        "id": "t10-substation",
+        "lighting": {
+          "ambientColor": "#acc8cf",
+          "ambientIntensity": 0.88
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "Substation Isolation Grid",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t10",
+          "power",
+          "sat-isolation",
+          "maintenance-grid"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "color": "#b5c09a",
+            "strength": 0.09,
+            "type": "color-tint"
+          }
+        ],
+        "coreStyle": {
+          "theme": "core:scene-industrial-factory",
+          "decorationDensity": 0.12,
+          "palette": {
+            "base": "#b6b5a0",
+            "secondary": "#cbc5ad",
+            "line": "#63766b",
+            "accent": "#b9a16c",
+            "emissive": "#8caca9",
+            "outline": "#34463b",
+            "metal": "#8eaa98",
+            "panel": "#8ca28c",
+            "light": "#a2bfbc",
+            "warning": "#c3a776"
+          }
+        },
+        "decorationSets": [],
+        "description": "Genuine rewritten-MST pipe obstructions, collection vessel banks and covered service crossings over preserved formal G31 ground.",
+        "fog": {
+          "color": "#a6b7a3",
+          "mode": "drifting-bands",
+          "opacity": 0.025,
+          "scale": 1.7,
+          "speed": 0.012
+        },
+        "id": "t10-pipe-aggregation",
+        "lighting": {
+          "ambientColor": "#dae1c7",
+          "ambientIntensity": 0.94
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "配管の集約施設 / Pipe Aggregation Facility",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t10",
+          "pipe-aggregation",
+          "trunk-and-capped-stubs",
+          "service-clearances"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#c0a985",
+            "strength": 0.07
+          }
+        ],
+        "coreStyle": {
+          "theme": "core:scene-arid-frontier",
+          "decorationDensity": 0.07,
+          "palette": {
+            "base": "#b1a28c",
+            "secondary": "#d2c5a8",
+            "line": "#63766b",
+            "accent": "#baa16c",
+            "emissive": "#8caca9",
+            "outline": "#4b4b41",
+            "metal": "#77796d",
+            "panel": "#9b9e87",
+            "light": "#a2bfbc",
+            "warning": "#c3a776"
+          }
+        },
+        "decorationSets": [],
+        "description": "One-sided PL27 extraction faces over actual G17 relief, wide loading floors and physical hauling gaps.",
+        "fog": {
+          "color": "#cec3a7",
+          "mode": "drifting-bands",
+          "opacity": 0.025,
+          "scale": 1.7,
+          "speed": 0.01
+        },
+        "id": "t10-quarry-haul",
+        "lighting": {
+          "ambientColor": "#eee6d0",
+          "ambientIntensity": 0.96
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "採石場の運搬段丘 / Quarry Haul Terraces",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t10",
+          "quarry",
+          "terraces",
+          "open-haul-ground"
+        ]
+      }
+    ],
+    "surfaceTreatmentSets": [
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 1.7,
+        "entries": [
+          {
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 0.48,
+            "tint": "#b8bab4"
+          }
+        ],
+        "id": "t10-dam-walk",
+        "name": "t10-dam-walk",
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t10",
+          "role-floor"
+        ],
+        "target": "floor",
+        "filters": {
+          "floorMaterials": [
+            "surface-concrete"
+          ]
+        }
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 1.7,
+        "entries": [
+          {
+            "id": "drainage-mesh",
+            "minimumQuality": "light",
+            "opacity": 0.4,
+            "proceduralAsset": "core:floor-drainage-mesh"
+          }
+        ],
+        "id": "t10-dam-grates",
+        "name": "t10-dam-grates",
+        "placement": {
+          "axis": "x",
+          "density": 1,
+          "mode": "repeated-line",
+          "period": 4,
+          "width": 1
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t10",
+          "role-floor"
+        ],
+        "target": "floor",
+        "filters": {
+          "floorMaterials": [
+            "surface-metal-floor"
+          ]
+        }
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 1.7,
+        "entries": [
+          {
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 0.7,
+            "tint": "#687c86"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "wall-concrete"
+          ]
+        },
+        "id": "t10-dam-body",
+        "name": "t10-dam-body",
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t10",
+          "role-wall"
+        ],
+        "target": "wall"
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 1.7,
+        "entries": [
+          {
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 0.3,
+            "tint": "#5e6460"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "wall-concrete"
+          ]
+        },
+        "id": "t10-dam-formwork",
+        "name": "t10-dam-formwork",
+        "placement": {
+          "axis": "y",
+          "density": 1,
+          "mode": "repeated-line",
+          "period": 3,
+          "width": 1
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t10",
+          "role-wall"
+        ],
+        "target": "wall"
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 1.7,
+        "entries": [
+          {
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 0.48,
+            "tint": "#adb7ac"
+          }
+        ],
+        "id": "t10-cistern-floor",
+        "name": "t10-cistern-floor",
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t10",
+          "role-floor"
+        ],
+        "target": "floor",
+        "filters": {
+          "floorMaterials": [
+            "surface-concrete"
+          ]
+        }
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 1.7,
+        "entries": [
+          {
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 0.7,
+            "tint": "#63818b"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "wall-concrete"
+          ]
+        },
+        "id": "t10-cistern-columns",
+        "name": "t10-cistern-columns",
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t10",
+          "role-wall"
+        ],
+        "target": "wall"
+      }
+    ],
+    "decorationSets": [
+      {
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "allowedLayers": [
+              "floor"
+            ],
+            "blocking": false,
+            "id": "pressure-gauge",
+            "passable": true,
+            "placementRole": "contextual-detail",
+            "proceduralAsset": "core:decor-pressure-gauge",
+            "randomAmbientEligible": false,
+            "renderLayer": "lower-decoration",
+            "salience": "medium",
+            "selectionWeight": 2,
+            "visualFamily": "mme-ds-t10-intake-gauges"
+          },
+          {
+            "allowedLayers": [
+              "floor"
+            ],
+            "blocking": false,
+            "id": "chain-hook",
+            "passable": true,
+            "placementRole": "contextual-detail",
+            "proceduralAsset": "core:decor-chain-hook",
+            "randomAmbientEligible": false,
+            "renderLayer": "lower-decoration",
+            "salience": "medium",
+            "selectionWeight": 1,
+            "visualFamily": "mme-ds-t10-intake-gauges"
+          }
+        ],
+        "id": "t10-dam-instruments",
+        "name": "t10-dam-instruments",
+        "placement": {
+          "density": 0.06,
+          "mode": "floor-edge"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t10",
+          "role-primary"
+        ],
+        "filters": {
+          "floorMaterials": [
+            "surface-concrete"
+          ]
+        }
+      },
+      {
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "allowedLayers": [
+              "floor"
+            ],
+            "blocking": false,
+            "id": "drain-grate",
+            "passable": true,
+            "placementRole": "ground-scatter",
+            "proceduralAsset": "core:decor-drain-grate",
+            "randomAmbientEligible": false,
+            "renderLayer": "lower-decoration",
+            "salience": "low",
+            "selectionWeight": 2,
+            "visualFamily": "mme-ds-t10-wet-grates"
+          },
+          {
+            "allowedLayers": [
+              "floor"
+            ],
+            "blocking": false,
+            "id": "rust-patch",
+            "passable": true,
+            "placementRole": "ground-scatter",
+            "proceduralAsset": "core:decor-rust-patch",
+            "randomAmbientEligible": false,
+            "renderLayer": "lower-decoration",
+            "salience": "low",
+            "selectionWeight": 1,
+            "visualFamily": "mme-ds-t10-wet-grates"
+          }
+        ],
+        "id": "t10-dam-deck-details",
+        "name": "t10-dam-deck-details",
+        "placement": {
+          "density": 0.4,
+          "minSpacing": 7,
+          "mode": "jittered-grid"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t10",
+          "role-props"
+        ],
+        "filters": {
+          "floorMaterials": [
+            "surface-metal-floor"
+          ]
+        }
+      },
+      {
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "allowedLayers": [
+              "floor"
+            ],
+            "blocking": false,
+            "id": "pressure-gauge",
+            "passable": true,
+            "placementRole": "contextual-detail",
+            "proceduralAsset": "core:decor-pressure-gauge",
+            "randomAmbientEligible": false,
+            "renderLayer": "lower-decoration",
+            "salience": "medium",
+            "selectionWeight": 2,
+            "visualFamily": "mme-ds-t10-intake-gauges"
+          },
+          {
+            "allowedLayers": [
+              "floor"
+            ],
+            "blocking": false,
+            "id": "chain-hook",
+            "passable": true,
+            "placementRole": "contextual-detail",
+            "proceduralAsset": "core:decor-chain-hook",
+            "randomAmbientEligible": false,
+            "renderLayer": "lower-decoration",
+            "salience": "medium",
+            "selectionWeight": 1,
+            "visualFamily": "mme-ds-t10-intake-gauges"
+          }
+        ],
+        "id": "t10-cistern-gauges",
+        "name": "t10-cistern-gauges",
+        "placement": {
+          "density": 0.015,
+          "mode": "floor-edge"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t10",
+          "role-primary"
+        ],
+        "filters": {
+          "floorMaterials": [
+            "surface-concrete"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,2819 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T16",
+  "categoryNameJa": "崩壊後・放棄景観",
+  "packageId": "mega-mega-expansion-t16",
+  "version": "0.6.2",
+  "activeGates": [
+    "G16A",
+    "G16B"
+  ],
+  "visualBundleCategory": "T16",
+  "audioSceneId": "as-t16",
+  "atmosphereProfileId": "at-t16",
+  "biomes": [
+    {
+      "id": "t16-old-hardscape",
+      "name": "旧硬質舗装",
+      "description": "Old pavement, former streets and durable artificial surfaces.",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t16:vs-t16-a",
+      "tags": [
+        "mme",
+        "t16",
+        "old-hardscape"
+      ]
+    },
+    {
+      "id": "t16-exposed-substrate",
+      "name": "露出した基層",
+      "description": "Roots, soil and structural substrate exposed beneath the old surface.",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t16:vs-t16-a",
+      "tags": [
+        "mme",
+        "t16",
+        "exposed-substrate"
+      ]
+    },
+    {
+      "id": "t16-invasive-cover",
+      "name": "侵入植生",
+      "description": "Vegetation conditioned by broken ground and shelter.",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t16:vs-t16-a",
+      "tags": [
+        "mme",
+        "t16",
+        "invasive-cover"
+      ]
+    },
+    {
+      "id": "t16-sediment-drift",
+      "name": "堆積ドリフト",
+      "description": "Accumulated sand or silt interrupting former uses.",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t16:vs-t16-a",
+      "tags": [
+        "mme",
+        "t16",
+        "sediment-drift"
+      ]
+    },
+    {
+      "id": "t16-waterlogged-margin",
+      "name": "滞水縁",
+      "description": "Wet margins around standing water and flooded structures.",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t16:vs-t16-a",
+      "tags": [
+        "mme",
+        "t16",
+        "waterlogged-margin"
+      ]
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "invaded-use",
+      "class": "primary",
+      "nameJa": "侵入された旧用途",
+      "intent": "A genuine mandatory contact between a former artificial use and its invading terrain."
+    },
+    {
+      "id": "surviving-threshold",
+      "class": "secondary",
+      "nameJa": "残された境界",
+      "intent": "A candidate surviving threshold or detour; optional unless the World requires it."
+    },
+    {
+      "id": "quiet-remnant",
+      "class": "minor",
+      "nameJa": "静かな痕跡",
+      "intent": "Conditional discoveries without a fixed quantity or visit order."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL10",
+      "resourceId": "pl10-retail-partitions",
+      "contractVersion": "mme-pipeline-library-v2",
+      "gate": "G16A",
+      "reason": "Actual BSP room/corridor union supplies former retail partitions, tiled room extents and dry gallery provenance. The existing v2 envelope is retained, not widened.",
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        }
+      }
+    },
+    {
+      "plId": "PL19",
+      "resourceId": "pl19-frozen-harbor-links",
+      "contractVersion": "mme-pipeline-library-v2",
+      "gate": "G16B",
+      "reason": "Actual weighted BSP partitions and Gabriel paths supply obsolete harbor logistics links and source-supported frozen ruptures.",
+      "outputs": {
+        "rooms": {
+          "node": "wbsp",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "graph": {
+          "node": "gabriel",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        },
+        "points": {
+          "node": "centroids",
+          "port": "points",
+          "type": "point-set"
+        }
+      }
+    },
+    {
+      "plId": "PL06",
+      "resourceId": "pl06-grass-colonies",
+      "contractVersion": "mme-pipeline-library-v2",
+      "gate": "G16B",
+      "reason": "Actual majority CA and one Moore dilation provide organic grass patch shape, invasion fronts and physical walking obstacles on the original terraced airfield carrier.",
+      "outputs": {
+        "majority": {
+          "node": "majority",
+          "port": "mask",
+          "type": "binary-mask"
+        },
+        "domain": {
+          "node": "domain",
+          "port": "domain",
+          "type": "tile-domain"
+        }
+      }
+    }
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-16-01",
+      "slug": "t16-w01",
+      "gate": "G16A",
+      "name": {
+        "ja": "根に割られた大通り",
+        "en": "Root-split Boulevard"
+      },
+      "geography": {
+        "preset": "G33",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL20",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "old-hardscape",
+            "biome": "t16-old-hardscape",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "exposed-substrate",
+            "biome": "t16-exposed-substrate",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "invasive-cover",
+            "biome": "t16-invasive-cover",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "upheaved-crossing",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t16-w01-exploration",
+        "archetypeId": "ruin-network",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t16-w01-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t16-w01-root-invasion",
+        "floors": [
+          {
+            "milestone": "fractured-verges",
+            "requiredLandmarkIds": [
+              "upheaved-crossing"
+            ]
+          },
+          {
+            "milestone": "upheaved-blocks",
+            "requiredLandmarkIds": [
+              "upheaved-crossing"
+            ]
+          },
+          {
+            "milestone": "root-shadow-ground",
+            "requiredLandmarkIds": [
+              "upheaved-crossing"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t16-w01-root-boulevard",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-08-02",
+        "rationale": "Formal G33 world-origin grid/coast/arterial remains a ruined city. Genuine sealed build-time DLA/growth is transformed into pavement-breaking root bodies with actual blocking cores, soil shoulders and topology-changing detours. No central tree/trunk/pilgrimage from T02, no intact estate/common-court itinerary from T08. Whole source support and untouched formal ownership are re-read."
+      },
+      "card": {
+        "summary": "Explore the broken grid where old avenues are lifted by roots; discover surviving paving and quiet overgrown blocks.",
+        "summaryJa": "根に持ち上げられた舗装を回り、旧街路の先に残る小さな空地や草の街区を探す。",
+        "hooks": [
+          {
+            "ja": "舗装の縁を割る若い根と残る大通り",
+            "en": "Young roots break the road verges while the old boulevard remains."
+          },
+          {
+            "ja": "街区を押し開く太い根と露出した基層",
+            "en": "Thick roots push through city blocks and expose the ground below."
+          },
+          {
+            "ja": "根の陰へ広がる草地と残された舗道",
+            "en": "Grass spreads into root shadows around the surviving pavement."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "upheaved-crossing"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t16-w01-stage-1",
+          "geographyPreset": "G33",
+          "generatorVariant": "t16-w01-physical-1",
+          "physicalPredicate": "T16-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t16:t16-w01-root-boulevard"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t16-w01-stage-2",
+          "geographyPreset": "G33",
+          "generatorVariant": "t16-w01-physical-2",
+          "physicalPredicate": "T16-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t16:t16-w01-root-boulevard"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t16-w01-stage-3",
+          "geographyPreset": "G33",
+          "generatorVariant": "t16-w01-physical-3",
+          "physicalPredicate": "T16-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t16:t16-w01-root-boulevard"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "decayContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "decayContent": {
+        "schemaVersion": "t16-decay-content-v1",
+        "world": "W01",
+        "chapters": [
+          "舗装の縁を割る若い根と残る大通り",
+          "街区を押し開く太い根と露出した基層",
+          "根の陰へ広がる草地と残された舗道"
+        ],
+        "destinationLandmarkId": "upheaved-crossing",
+        "landmarkAsset": "core:obstacle-root-cluster",
+        "places": [
+          {
+            "id": "upheaved-crossing",
+            "nameJa": "根に持ち上げられた交差点",
+            "asset": "core:obstacle-root-cluster"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL20",
+          "file": "authoring/mme/pipelines/stamps/pl20.stamps.json",
+          "fileSha256": "9f4bbc73f603023383dddf2e0757ef26fe02fcfd993c622e12fda46d7e1e6b64",
+          "projectionRevision": "pl20-boulevard-fracture-v2",
+          "stamps": [
+            {
+              "id": "a",
+              "bounds": {
+                "x": -160,
+                "y": -96,
+                "width": 64,
+                "height": 64
+              },
+              "sourceSeed": 240725,
+              "outputType": "binary-mask",
+              "encoding": "rows-01-v1",
+              "outputHash": "c43a0234195076e0a91df9dc2f3baf4644a77a4e62b2d3f233a34025928ce61b",
+              "metrics": {
+                "cells": 4096,
+                "openCells": 470,
+                "openRatio": 0.1147,
+                "components": 1,
+                "largestComponentShare": 1,
+                "boundaryDensity": 0.0298,
+                "thinShare": 0.1383,
+                "meanRunLength": 7.5806,
+                "edgeAnisotropy": 0.0333
+              },
+              "budgetUsage": {
+                "iterations": 1,
+                "steps": 395989,
+                "nodes": 2,
+                "cells": 12288
+              },
+              "nodeOrder": [
+                "dla",
+                "grow"
+              ],
+              "data": [
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000011100000000000000000000000000000000",
+                "0000000000000000000000000000011111100000000000000000000000000000",
+                "0000000000000000000000000000011111100000000000000000000000000000",
+                "0000000000000000000000000000011111100000000000000000000000000000",
+                "0000000000000000000000000011111110000000000000000000000000000000",
+                "0000000000000000000000000011111100000000000000000000000000000000",
+                "0000000000000000000000000011111111100000000000000000000000000000",
+                "0000000000000000000000000011111111100000000000000000000000000000",
+                "0000000000000001110001110011111111100000000000000000000000000000",
+                "0000000000000001111001111001111111100000000000000000000000000000",
+                "0000000000000001111101111100011111100000000000000000000000000000",
+                "0000000000000000111100111101111110000000000000000000000000000000",
+                "0000000000000000111110011101111110000000000000000000000000000000",
+                "0000000000000111111110011111111111100000000000000000000000000000",
+                "0000000000001111111111011111111111100000000011100000000000000000",
+                "0000000000001111111111111111111111110000000011110000000000000000",
+                "0000000000001111111111111111111111110000000011110000000000000000",
+                "0000000000000111111111111111111111110000000011110000000000000000",
+                "0000000000000111111111110000111111111000111111100000000000000000",
+                "0000000000000111111111100000111011111111111111100000000000000000",
+                "0000000000000111111000000000000011111111111111000000000000000000",
+                "0000000000000000111000000000000011111111111111100000000000000000",
+                "0000000000000000000000000000001111111111111111111100000000000000",
+                "0000000000000000000000000000001111111111110011111100000000000000",
+                "0000000000000000000000000000001111111111000001111100000000000000",
+                "0000000000000000000000000000000011111111100000111100000000000000",
+                "0000000000000000000000000000000011111111100000011100000000000000",
+                "0000000000000000000000000000000111111111100000000000000000000000",
+                "0000000000000000000000000000001111100111000000000000000000000000",
+                "0000000000000000000000000000001111000111100000000000000000000000",
+                "0000000000000000000000000000001110001111100000000000000000000000",
+                "0000000000000000000000000000000000001111100000000000000000000000",
+                "0000000000000000000000000000000000001111100000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ]
+            },
+            {
+              "id": "b",
+              "bounds": {
+                "x": -64,
+                "y": -64,
+                "width": 48,
+                "height": 48
+              },
+              "sourceSeed": 4511,
+              "outputType": "binary-mask",
+              "encoding": "rows-01-v1",
+              "outputHash": "22870df1b80b0e54ada8a870483f8794829f9ead91a4e7ee7957933429703c8c",
+              "metrics": {
+                "cells": 2304,
+                "openCells": 873,
+                "openRatio": 0.3789,
+                "components": 1,
+                "largestComponentShare": 1,
+                "boundaryDensity": 0.0953,
+                "thinShare": 0.1455,
+                "meanRunLength": 7.9364,
+                "edgeAnisotropy": 0.0233
+              },
+              "budgetUsage": {
+                "iterations": 1,
+                "steps": 171442,
+                "nodes": 2,
+                "cells": 6912
+              },
+              "nodeOrder": [
+                "dla",
+                "grow"
+              ],
+              "data": [
+                "000000000111111100000000000000000000000000000000",
+                "000000000111111110000000000000000000000000000000",
+                "000000000111111111000000000000000000000000000000",
+                "000000000111111111100000111000000000000000000000",
+                "000000000000000111110001111000000000000000000000",
+                "000000000011100011111011111000000000000000000000",
+                "000000000011111001111111111000000000000000000000",
+                "000000000011111011111111111000000000000000000000",
+                "000000000001111111111111111000000000000000000000",
+                "000000000001111111111111100000000000000000000000",
+                "000000000001111111111111100000000000000000000000",
+                "000000000000111111111111111000000000000000000000",
+                "000000000000111101111111111100000000000000000000",
+                "001111000000000000111111111100000000000000000000",
+                "001111100000000000001111111100000000000000000000",
+                "001111110000000000111111111100000000000000000000",
+                "000111111000000000111111111100000000000000000000",
+                "000111111000000000111111111100000000000000000000",
+                "000001111001110000011111100000000000000000000000",
+                "000001111101111000111111000000000001110000000000",
+                "001110111111111101111110000011101111111000000000",
+                "001111011111111111111111000111101111111100000000",
+                "001111101111111111111111110111111111111100000000",
+                "001111110111111111101111110111111111111100000000",
+                "011111111111111110011111111111111111111000000000",
+                "011111111111100001111111111111111011100000000000",
+                "011111111111000001111111111110000011100000000000",
+                "000011111111011111111011111110000000000000000000",
+                "000011111111011111110011111110011100000000000000",
+                "000011111100011111110011111110111100000000000000",
+                "000001110000011111110000111111111110011100000000",
+                "000000000000111100000000111111111111111100000000",
+                "000000000000111100000000111111111111111100000000",
+                "000000000000111000000011111111111111111000000000",
+                "000000000000000000000111111101111111110000000000",
+                "000000000000000000000111111111111110000000000000",
+                "000000000000000000000111111110011110000000000000",
+                "000000000000000000000111111110011111000000000000",
+                "000000000000000000001111100000011111110000000000",
+                "000000000000000000011111110000001111110000000000",
+                "000000000000000011111111110000001111111100000000",
+                "000000000000000011111111110000000111111100000000",
+                "000000000000000011111111110000001111111100000000",
+                "000000000000000001111111110000011111111110000000",
+                "000000000000111001111111100000011110111110000000",
+                "000000000001111111111111100000011100111110000000",
+                "000000000001111111111111100000000000000000000000",
+                "000000000001111111111111000000000000000000000000"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-16-02",
+      "slug": "t16-w02",
+      "gate": "G16A",
+      "name": {
+        "ja": "砂に埋もれる都市",
+        "en": "Sand-buried City"
+      },
+      "geography": {
+        "preset": "G21",
+        "size": 64,
+        "noiseABI": "mme-noise-v2",
+        "k2": [
+          {
+            "id": "old-civic-access",
+            "kind": "road",
+            "constraints": {
+              "maxAnchors": 3,
+              "maxCandidateEdges": 3,
+              "maxExtraEdges": 1,
+              "maxFeatures": 4,
+              "maxPathLength": 128,
+              "maxRepairAttempts": 1,
+              "maxMemoryBytes": 67108864,
+              "maxOutputCells": 1000000,
+              "maxWork": 1000000,
+              "extraEdgeRatio": 0,
+              "landWater": "land-only",
+              "regionBoundary": "allow"
+            }
+          }
+        ]
+      },
+      "pipeline": {
+        "primary": "PL27",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "old-hardscape",
+            "biome": "t16-old-hardscape",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "exposed-substrate",
+            "biome": "t16-exposed-substrate",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "sediment-drift",
+            "biome": "t16-sediment-drift",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "entrance",
+          "dx": 0,
+          "dy": 0,
+          "role": "entrance",
+          "weight": 1
+        },
+        {
+          "id": "core",
+          "dx": 20,
+          "dy": 0,
+          "role": "core",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "buried-civic-threshold",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t16-w02-exploration",
+        "archetypeId": "ruin-network",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t16-w02-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t16-w02-sand-burial",
+        "floors": [
+          {
+            "milestone": "scoured-courts",
+            "requiredLandmarkIds": [
+              "buried-civic-threshold"
+            ]
+          },
+          {
+            "milestone": "drift-over-parapets",
+            "requiredLandmarkIds": [
+              "buried-civic-threshold"
+            ]
+          },
+          {
+            "milestone": "roofline-sand-sea",
+            "requiredLandmarkIds": [
+              "buried-civic-threshold"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t16-w02-buried-city",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-06-06",
+        "rationale": "Complete original build-time PL27 feature leaves, converted walls and doors underlie an outdoor city quarter. A seed-oriented meandering wind/sand surface modulated by real formal G21 elevation/moisture exposes windward former floors, leaves masonry islands, and turns buried parapets into traversable sand. Different seed registrations and deposition change actual collision and discoveries. This differs from T06 intact four-room dwellings, T08 solid estate slabs and T12 cavern/packed-street burial: no living courtyard itinerary, no apartment superblocks, no underground natural cavern replacement."
+      },
+      "card": {
+        "summary": "Cross wind-scoured former floors and sand-covered parapets; follow the broken civic quarter into the dune sea.",
+        "summaryJa": "風に露出した旧床と、砂へ沈んだ壁の縁を渡る。街の敷地が見え隠れする砂海を探る。",
+        "hooks": [
+          {
+            "ja": "砂の筋から覗く旧広場と部屋の床",
+            "en": "Wind-scoured courts and old room floors emerge between drifts."
+          },
+          {
+            "ja": "砂の下へ沈む戸口と歩いて越えられる壁際",
+            "en": "Thresholds sink below sand while buried parapets become walkable."
+          },
+          {
+            "ja": "屋根の高さに迫る砂海と残る都市の断片",
+            "en": "The dune sea approaches former rooflines, leaving isolated urban traces."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "buried-civic-threshold"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t16-w02-stage-1",
+          "geographyPreset": "G21",
+          "generatorVariant": "t16-w02-physical-1",
+          "physicalPredicate": "T16-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t16:t16-w02-buried-city"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t16-w02-stage-2",
+          "geographyPreset": "G21",
+          "generatorVariant": "t16-w02-physical-2",
+          "physicalPredicate": "T16-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t16:t16-w02-buried-city"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t16-w02-stage-3",
+          "geographyPreset": "G21",
+          "generatorVariant": "t16-w02-physical-3",
+          "physicalPredicate": "T16-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t16:t16-w02-buried-city"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "decayContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "decayContent": {
+        "schemaVersion": "t16-decay-content-v1",
+        "world": "W02",
+        "chapters": [
+          "風に洗われた旧床と浅い砂の筋",
+          "壁を越える堆砂と沈んだ戸口",
+          "屋根際へ達する砂海と都市の断片"
+        ],
+        "destinationLandmarkId": "buried-civic-threshold",
+        "landmarkAsset": "core:obstacle-ruined-column",
+        "places": [
+          {
+            "id": "buried-civic-threshold",
+            "nameJa": "砂際に残る旧公共床の柱",
+            "asset": "core:obstacle-ruined-column"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL27",
+          "file": "authoring/mme/pipelines/stamps/pl27.stamps.json",
+          "fileSha256": "a91f731936397443a599f9e2a52f0e414a8d309ebf3b350fc6e47c163dc29b02",
+          "projectionRevision": "pl27-wind-burial-v1",
+          "stamps": [
+            {
+              "id": "a",
+              "bounds": {
+                "x": -96,
+                "y": -64,
+                "width": 64,
+                "height": 48
+              },
+              "sourceSeed": 240725,
+              "outputType": "feature-set",
+              "raw": {
+                "outputHash": "a2926d5eac61cbe7cd0b876ece96ae96846e68bc5171b34629ec2eb471f5ee59",
+                "metrics": {
+                  "featureCount": 16,
+                  "meanFeatureArea": 165,
+                  "coveredShare": 0.8594,
+                  "minFeatureSide": 7
+                },
+                "hostMetadata": {
+                  "algorithm": "shape-grammar",
+                  "rewriteCounts": [
+                    1,
+                    2,
+                    4,
+                    8
+                  ],
+                  "steps": 4,
+                  "count": 16,
+                  "memoryEstimateBytes": 4960
+                },
+                "encoding": "feature-items-v1",
+                "data": [
+                  {
+                    "id": "lot/0/0/0/0",
+                    "bounds": {
+                      "height": 7,
+                      "width": 10,
+                      "x": -94,
+                      "y": -62
+                    },
+                    "grammarParent": "lot/0/0/0"
+                  },
+                  {
+                    "id": "lot/0/0/0/1",
+                    "bounds": {
+                      "height": 11,
+                      "width": 10,
+                      "x": -94,
+                      "y": -55
+                    },
+                    "grammarParent": "lot/0/0/0"
+                  },
+                  {
+                    "id": "lot/0/0/1/0",
+                    "bounds": {
+                      "height": 7,
+                      "width": 14,
+                      "x": -84,
+                      "y": -62
+                    },
+                    "grammarParent": "lot/0/0/1"
+                  },
+                  {
+                    "id": "lot/0/0/1/1",
+                    "bounds": {
+                      "height": 11,
+                      "width": 14,
+                      "x": -84,
+                      "y": -55
+                    },
+                    "grammarParent": "lot/0/0/1"
+                  },
+                  {
+                    "id": "lot/0/1/0/0",
+                    "bounds": {
+                      "height": 10,
+                      "width": 10,
+                      "x": -94,
+                      "y": -44
+                    },
+                    "grammarParent": "lot/0/1/0"
+                  },
+                  {
+                    "id": "lot/0/1/0/1",
+                    "bounds": {
+                      "height": 10,
+                      "width": 14,
+                      "x": -84,
+                      "y": -44
+                    },
+                    "grammarParent": "lot/0/1/0"
+                  },
+                  {
+                    "id": "lot/0/1/1/0",
+                    "bounds": {
+                      "height": 16,
+                      "width": 10,
+                      "x": -94,
+                      "y": -34
+                    },
+                    "grammarParent": "lot/0/1/1"
+                  },
+                  {
+                    "id": "lot/0/1/1/1",
+                    "bounds": {
+                      "height": 16,
+                      "width": 14,
+                      "x": -84,
+                      "y": -34
+                    },
+                    "grammarParent": "lot/0/1/1"
+                  },
+                  {
+                    "id": "lot/1/0/0/0",
+                    "bounds": {
+                      "height": 7,
+                      "width": 14,
+                      "x": -70,
+                      "y": -62
+                    },
+                    "grammarParent": "lot/1/0/0"
+                  },
+                  {
+                    "id": "lot/1/0/0/1",
+                    "bounds": {
+                      "height": 11,
+                      "width": 14,
+                      "x": -70,
+                      "y": -55
+                    },
+                    "grammarParent": "lot/1/0/0"
+                  },
+                  {
+                    "id": "lot/1/0/1/0",
+                    "bounds": {
+                      "height": 18,
+                      "width": 9,
+                      "x": -56,
+                      "y": -62
+                    },
+                    "grammarParent": "lot/1/0/1"
+                  },
+                  {
+                    "id": "lot/1/0/1/1",
+                    "bounds": {
+                      "height": 18,
+                      "width": 13,
+                      "x": -47,
+                      "y": -62
+                    },
+                    "grammarParent": "lot/1/0/1"
+                  },
+                  {
+                    "id": "lot/1/1/0/0",
+                    "bounds": {
+                      "height": 10,
+                      "width": 14,
+                      "x": -70,
+                      "y": -44
+                    },
+                    "grammarParent": "lot/1/1/0"
+                  },
+                  {
+                    "id": "lot/1/1/0/1",
+                    "bounds": {
+                      "height": 16,
+                      "width": 14,
+                      "x": -70,
+                      "y": -34
+                    },
+                    "grammarParent": "lot/1/1/0"
+                  },
+                  {
+                    "id": "lot/1/1/1/0",
+                    "bounds": {
+                      "height": 10,
+                      "width": 22,
+                      "x": -56,
+                      "y": -44
+                    },
+                    "grammarParent": "lot/1/1/1"
+                  },
+                  {
+                    "id": "lot/1/1/1/1",
+                    "bounds": {
+                      "height": 16,
+                      "width": 22,
+                      "x": -56,
+                      "y": -34
+                    },
+                    "grammarParent": "lot/1/1/1"
+                  }
+                ]
+              },
+              "budgetUsage": {
+                "steps": 4,
+                "nodes": 1,
+                "cells": 16
+              },
+              "nodeOrder": [
+                "grammar"
+              ],
+              "interpretation": {
+                "converter": "feature-rect-v1",
+                "version": "mme-e2-authoring-converter-v2",
+                "counts": {
+                  "features": 16,
+                  "rooms": 16,
+                  "solidFeatures": 0,
+                  "doors": 51,
+                  "entranceDoors": 1
+                },
+                "outputHash": "f490143fd53c304a0f2afd82622f300cdda343e2d9a0641addb901d055c97857",
+                "encoding": "rows-hex-v1",
+                "data": [
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0022222222222222222222222222222222222222222222222222222222222200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111133111111111111331111111111113311111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0022223222222222223222222222222232222222211111112211111111111200",
+                  "0022223222222222223222222222222232222222211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111113311111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111133111111111111331111111111113311111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0022223222222222223222222222222232222222222232222222222322222200",
+                  "0022223222222222223222222222222232222222222232222222222322222200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111133111111111111331111111111113311111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0022223222222222223222222222222232222222222222222232222222222200",
+                  "0022223222222222223222222222222232222222222222222232222222222200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111133111111111111331111111111113311111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0022222322222222222222222222222222222222222222222222222222222200",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ]
+              },
+              "projection": {
+                "policy": {
+                  "output": "interpreted",
+                  "kind": "tile-map",
+                  "values": {
+                    "0": "floor",
+                    "1": "floor",
+                    "2": "wall",
+                    "3": "floor"
+                  }
+                },
+                "evidence": {
+                  "version": "worldgen45-pipeline-gameplay-projection-v1",
+                  "output": "interpreted",
+                  "kind": "tile-map",
+                  "floorCells": 2363,
+                  "wallCells": 709
+                },
+                "projectedHash": "195b73dbd194add649ba7be4c6c06567a2a5575c44e5eac13fdb926558705fd8",
+                "metrics": {
+                  "cells": 3072,
+                  "openCells": 2363,
+                  "openRatio": 0.7692,
+                  "components": 1,
+                  "largestComponentShare": 1,
+                  "boundaryDensity": 0.1582,
+                  "thinShare": 0.0504,
+                  "meanRunLength": 8.8835,
+                  "edgeAnisotropy": -0.086
+                },
+                "encoding": "rows-01-v1",
+                "data": [
+                  "1111111111111111111111111111111111111111111111111111111111111111",
+                  "1111111111111111111111111111111111111111111111111111111111111111",
+                  "1100000000000000000000000000000000000000000000000000000000000011",
+                  "1101111111100111111111111001111111111110011111110011111111111011",
+                  "1101111111100111111111111001111111111110011111110011111111111011",
+                  "1101111111111111111111111111111111111111111111110011111111111011",
+                  "1101111111100111111111111001111111111110011111110011111111111011",
+                  "1101111111100111111111111001111111111110011111110011111111111011",
+                  "1100001000000000001000000000000010000000011111110011111111111011",
+                  "1100001000000000001000000000000010000000011111110011111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111100111111111111001111111111110011111110011111111111011",
+                  "1101111111100111111111111001111111111110011111110011111111111011",
+                  "1101111111100111111111111001111111111110011111110011111111111011",
+                  "1101111111111111111111111111111111111111111111110011111111111011",
+                  "1101111111100111111111111001111111111110011111110011111111111011",
+                  "1101111111100111111111111001111111111110011111110011111111111011",
+                  "1101111111100111111111111001111111111110011111110011111111111011",
+                  "1101111111100111111111111001111111111110011111110011111111111011",
+                  "1100001000000000001000000000000010000000000010000000000100000011",
+                  "1100001000000000001000000000000010000000000010000000000100000011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111111111111111111111111111111111111111111111111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1100001000000000001000000000000010000000000000000010000000000011",
+                  "1100001000000000001000000000000010000000000000000010000000000011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111111111111111111111111111111111111111111111111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1101111111100111111111111001111111111110011111111111111111111011",
+                  "1100000100000000000000000000000000000000000000000000000000000011",
+                  "1111111111111111111111111111111111111111111111111111111111111111",
+                  "1111111111111111111111111111111111111111111111111111111111111111"
+                ]
+              }
+            },
+            {
+              "id": "b",
+              "bounds": {
+                "x": -64,
+                "y": -64,
+                "width": 40,
+                "height": 40
+              },
+              "sourceSeed": 4511,
+              "outputType": "feature-set",
+              "raw": {
+                "outputHash": "dbb2f83c30411f15d87140c3b25dfa9bb6cef98e49d4a6c946f4642b6013ffcb",
+                "metrics": {
+                  "featureCount": 16,
+                  "meanFeatureArea": 81,
+                  "coveredShare": 0.81,
+                  "minFeatureSide": 6
+                },
+                "hostMetadata": {
+                  "algorithm": "shape-grammar",
+                  "rewriteCounts": [
+                    1,
+                    2,
+                    4,
+                    8
+                  ],
+                  "steps": 4,
+                  "count": 16,
+                  "memoryEstimateBytes": 4960
+                },
+                "encoding": "feature-items-v1",
+                "data": [
+                  {
+                    "id": "lot/0/0/0/0",
+                    "bounds": {
+                      "height": 6,
+                      "width": 6,
+                      "x": -62,
+                      "y": -62
+                    },
+                    "grammarParent": "lot/0/0/0"
+                  },
+                  {
+                    "id": "lot/0/0/0/1",
+                    "bounds": {
+                      "height": 8,
+                      "width": 6,
+                      "x": -62,
+                      "y": -56
+                    },
+                    "grammarParent": "lot/0/0/0"
+                  },
+                  {
+                    "id": "lot/0/0/1/0",
+                    "bounds": {
+                      "height": 6,
+                      "width": 8,
+                      "x": -56,
+                      "y": -62
+                    },
+                    "grammarParent": "lot/0/0/1"
+                  },
+                  {
+                    "id": "lot/0/0/1/1",
+                    "bounds": {
+                      "height": 8,
+                      "width": 8,
+                      "x": -56,
+                      "y": -56
+                    },
+                    "grammarParent": "lot/0/0/1"
+                  },
+                  {
+                    "id": "lot/0/1/0/0",
+                    "bounds": {
+                      "height": 9,
+                      "width": 6,
+                      "x": -62,
+                      "y": -48
+                    },
+                    "grammarParent": "lot/0/1/0"
+                  },
+                  {
+                    "id": "lot/0/1/0/1",
+                    "bounds": {
+                      "height": 9,
+                      "width": 8,
+                      "x": -56,
+                      "y": -48
+                    },
+                    "grammarParent": "lot/0/1/0"
+                  },
+                  {
+                    "id": "lot/0/1/1/0",
+                    "bounds": {
+                      "height": 13,
+                      "width": 6,
+                      "x": -62,
+                      "y": -39
+                    },
+                    "grammarParent": "lot/0/1/1"
+                  },
+                  {
+                    "id": "lot/0/1/1/1",
+                    "bounds": {
+                      "height": 13,
+                      "width": 8,
+                      "x": -56,
+                      "y": -39
+                    },
+                    "grammarParent": "lot/0/1/1"
+                  },
+                  {
+                    "id": "lot/1/0/0/0",
+                    "bounds": {
+                      "height": 6,
+                      "width": 9,
+                      "x": -48,
+                      "y": -62
+                    },
+                    "grammarParent": "lot/1/0/0"
+                  },
+                  {
+                    "id": "lot/1/0/0/1",
+                    "bounds": {
+                      "height": 8,
+                      "width": 9,
+                      "x": -48,
+                      "y": -56
+                    },
+                    "grammarParent": "lot/1/0/0"
+                  },
+                  {
+                    "id": "lot/1/0/1/0",
+                    "bounds": {
+                      "height": 6,
+                      "width": 13,
+                      "x": -39,
+                      "y": -62
+                    },
+                    "grammarParent": "lot/1/0/1"
+                  },
+                  {
+                    "id": "lot/1/0/1/1",
+                    "bounds": {
+                      "height": 8,
+                      "width": 13,
+                      "x": -39,
+                      "y": -56
+                    },
+                    "grammarParent": "lot/1/0/1"
+                  },
+                  {
+                    "id": "lot/1/1/0/0",
+                    "bounds": {
+                      "height": 9,
+                      "width": 9,
+                      "x": -48,
+                      "y": -48
+                    },
+                    "grammarParent": "lot/1/1/0"
+                  },
+                  {
+                    "id": "lot/1/1/0/1",
+                    "bounds": {
+                      "height": 13,
+                      "width": 9,
+                      "x": -48,
+                      "y": -39
+                    },
+                    "grammarParent": "lot/1/1/0"
+                  },
+                  {
+                    "id": "lot/1/1/1/0",
+                    "bounds": {
+                      "height": 9,
+                      "width": 13,
+                      "x": -39,
+                      "y": -48
+                    },
+                    "grammarParent": "lot/1/1/1"
+                  },
+                  {
+                    "id": "lot/1/1/1/1",
+                    "bounds": {
+                      "height": 13,
+                      "width": 13,
+                      "x": -39,
+                      "y": -39
+                    },
+                    "grammarParent": "lot/1/1/1"
+                  }
+                ]
+              },
+              "budgetUsage": {
+                "steps": 4,
+                "nodes": 1,
+                "cells": 16
+              },
+              "nodeOrder": [
+                "grammar"
+              ],
+              "interpretation": {
+                "converter": "feature-rect-v1",
+                "version": "mme-e2-authoring-converter-v2",
+                "counts": {
+                  "features": 16,
+                  "rooms": 16,
+                  "solidFeatures": 0,
+                  "doors": 49,
+                  "entranceDoors": 1
+                },
+                "outputHash": "9d81a7abf25e357bef1a5135aeaec9fa72942bbf795935df6e4bf9867d1e088f",
+                "encoding": "rows-hex-v1",
+                "data": [
+                  "0000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000",
+                  "0022222222222222222222222222222222222200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111331111113311111113311111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0022322222232222222232222222222322222200",
+                  "0022322222232222222232222222222322222200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111331111113311111113311111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0022322222232222222232222222222322222200",
+                  "0022322222232222222232222222222322222200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111331111113311111113311111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0022322222232222222232222222222322222200",
+                  "0022322222232222222232222222222322222200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111331111113311111113311111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0022232222222222222222222222222222222200",
+                  "0000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000"
+                ]
+              },
+              "projection": {
+                "policy": {
+                  "output": "interpreted",
+                  "kind": "tile-map",
+                  "values": {
+                    "0": "floor",
+                    "1": "floor",
+                    "2": "wall",
+                    "3": "floor"
+                  }
+                },
+                "evidence": {
+                  "version": "worldgen45-pipeline-gameplay-projection-v1",
+                  "output": "interpreted",
+                  "kind": "tile-map",
+                  "floorCells": 1137,
+                  "wallCells": 463
+                },
+                "projectedHash": "e80c890c9634220717f4f42e26d8906e1f471154fb2332df7061fd8771d644b3",
+                "metrics": {
+                  "cells": 1600,
+                  "openCells": 1137,
+                  "openRatio": 0.7106,
+                  "components": 1,
+                  "largestComponentShare": 1,
+                  "boundaryDensity": 0.2051,
+                  "thinShare": 0.1029,
+                  "meanRunLength": 5.6567,
+                  "edgeAnisotropy": 0.0063
+                },
+                "encoding": "rows-01-v1",
+                "data": [
+                  "1111111111111111111111111111111111111111",
+                  "1111111111111111111111111111111111111111",
+                  "1100000000000000000000000000000000000011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111111111111111111111111111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1100100000010000000010000000000100000011",
+                  "1100100000010000000010000000000100000011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111111111111111111111111111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1100100000010000000010000000000100000011",
+                  "1100100000010000000010000000000100000011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111111111111111111111111111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1100100000010000000010000000000100000011",
+                  "1100100000010000000010000000000100000011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111111111111111111111111111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1101111001111110011111110011111111111011",
+                  "1100010000000000000000000000000000000011",
+                  "1111111111111111111111111111111111111111",
+                  "1111111111111111111111111111111111111111"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-16-03",
+      "slug": "t16-w03",
+      "gate": "G16A",
+      "name": {
+        "ja": "浸水した地下街",
+        "en": "Flooded Underground Arcades"
+      },
+      "geography": {
+        "preset": "G24",
+        "size": 64,
+        "noiseABI": "mme-noise-v2",
+        "k2": [
+          {
+            "id": "old-public-spine",
+            "kind": "road",
+            "constraints": {
+              "maxAnchors": 3,
+              "maxCandidateEdges": 3,
+              "maxExtraEdges": 1,
+              "maxFeatures": 4,
+              "maxPathLength": 128,
+              "maxRepairAttempts": 1,
+              "maxMemoryBytes": 67108864,
+              "maxOutputCells": 1000000,
+              "maxWork": 1000000,
+              "extraEdgeRatio": 0,
+              "landWater": "land-only",
+              "regionBoundary": "allow"
+            }
+          }
+        ],
+        "k1": {
+          "coast": {
+            "ridgeThreshold": 0.68
+          },
+          "ridge": {
+            "ridgeThreshold": 0.68
+          }
+        }
+      },
+      "pipeline": {
+        "primary": "PL10",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "coast-gradient",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "old-hardscape",
+            "biome": "t16-old-hardscape",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "exposed-substrate",
+            "biome": "t16-exposed-substrate",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "waterlogged-margin",
+            "biome": "t16-waterlogged-margin",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "entrance",
+          "dx": 0,
+          "dy": 0,
+          "role": "entrance",
+          "weight": 1
+        },
+        {
+          "id": "core",
+          "dx": 0,
+          "dy": 20,
+          "role": "core",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "stranded-shopping-concourse",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t16-w03-exploration",
+        "archetypeId": "ruin-network",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t16-w03-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t16-w03-rising-room-water",
+        "floors": [
+          {
+            "milestone": "first-inundated-thresholds",
+            "requiredLandmarkIds": [
+              "stranded-shopping-concourse"
+            ]
+          },
+          {
+            "milestone": "shops-behind-still-water",
+            "requiredLandmarkIds": [
+              "stranded-shopping-concourse"
+            ]
+          },
+          {
+            "milestone": "last-dry-arcades",
+            "requiredLandmarkIds": [
+              "stranded-shopping-concourse"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t16-w03-flooded-arcades",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-10-02",
+        "rationale": "Genuine PL10 BSP room/corridor union supports old shop floors, concrete partition boundaries and public galleries around the real G24 cave sea. Static low room pockets become actual nonwalkable standing water; surviving dry thresholds change walking and discoveries with Floor. This is a former-use retail fabric being interrupted, not T10 regular load-bearing columns/inspection spans, T12 natural shore crosscuts, T09 an intact indoor room program, W01 rooted origin-grid streets or W02 wind-buried masonry. No compulsory shop tour or swimming is assumed."
+      },
+      "card": {
+        "summary": "Dry public galleries survive between tiled former shops and still water that has crossed their thresholds.",
+        "summaryJa": "旧店舗のタイル床と、水に沈んだ区画の間に乾いた通路が残る。敷居の向こうを確かめながら地下街を歩く。",
+        "hooks": [
+          {
+            "ja": "静水をたたえる旧店舗と、残る乾いた敷居",
+            "en": "Still water occupies former shops behind surviving dry thresholds."
+          },
+          {
+            "ja": "通路から覗く短い旧床と、途切れた区画壁",
+            "en": "Short old tiled floors and broken partitions appear beside public galleries."
+          },
+          {
+            "ja": "深い浸水の縁で、最後の街路を探る",
+            "en": "The last dry arcades skirt deeper standing water."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "stranded-shopping-concourse"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t16-w03-stage-1",
+          "geographyPreset": "G24",
+          "generatorVariant": "t16-w03-physical-1",
+          "physicalPredicate": "T16-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t16:t16-w03-flooded-arcades"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t16-w03-stage-2",
+          "geographyPreset": "G24",
+          "generatorVariant": "t16-w03-physical-2",
+          "physicalPredicate": "T16-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t16:t16-w03-flooded-arcades"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t16-w03-stage-3",
+          "geographyPreset": "G24",
+          "generatorVariant": "t16-w03-physical-3",
+          "physicalPredicate": "T16-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t16:t16-w03-flooded-arcades"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "decayContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "decayContent": {
+        "schemaVersion": "t16-decay-content-v1",
+        "world": "W03",
+        "chapters": [
+          "最初の浸水と敷居",
+          "店舗の奥に残る静水",
+          "最後の乾いた地下通路"
+        ],
+        "destinationLandmarkId": "stranded-shopping-concourse",
+        "landmarkAsset": "core:obstacle-street-kiosk",
+        "places": [
+          {
+            "id": "stranded-shopping-concourse",
+            "nameJa": "静水の向こうに残る売店前",
+            "asset": "core:obstacle-street-kiosk"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL10",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w03-retail-partitions",
+          "resourceRef": "mega-mega-expansion-t16:pl10-retail-partitions",
+          "projectionRevision": "pl10-flooded-arcades-v4"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w03-retail-partitions",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-16-04",
+      "slug": "t16-w04",
+      "gate": "G16B",
+      "name": {
+        "ja": "凍結した港湾",
+        "en": "Frozen Harbor"
+      },
+      "geography": {
+        "preset": "G32",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL19",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "coast-gradient",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "old-hardscape",
+            "biome": "t16-old-hardscape",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "exposed-substrate",
+            "biome": "t16-exposed-substrate",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "waterlogged-margin",
+            "biome": "t16-waterlogged-margin",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "stranded-cargo-depot",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t16-w04-exploration",
+        "archetypeId": "ruin-network",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t16-w04-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t16-w04-frost-fracture",
+        "floors": [
+          {
+            "milestone": "abandoned-loading-yards",
+            "requiredLandmarkIds": [
+              "stranded-cargo-depot"
+            ]
+          },
+          {
+            "milestone": "pressure-ridges-and-bypasses",
+            "requiredLandmarkIds": [
+              "stranded-cargo-depot"
+            ]
+          },
+          {
+            "milestone": "silent-icebound-depots",
+            "requiredLandmarkIds": [
+              "stranded-cargo-depot"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t16-w04-frozen-harbor",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-08-05",
+        "rationale": "Actual uneven PL19 partition/Gabriel logistics links survive as frozen harbor yards and broken old connections. Multi-cell source-supported ice-pressure curtains interrupt old load paths and force global backshore detours with reunion. Distinct from intact T08 warehouses/underpasses, T05 coastal industrial work, W03 submerged retail interiors and natural frozen fjords. Original G32 coastline/settlement/required coastal route is protected; snow/ice are static land-surface states, not new ice-walking over sea. Real source-room loading aprons and coast-supported cargo/crane footprints carry former port use separately from navigation symbols."
+      },
+      "card": {
+        "summary": "A silent port where snow and pressure ridges interrupt obsolete loading routes and lead around abandoned yards.",
+        "summaryJa": "雪と氷圧で物流路が途切れた無人の港。積み荷と岸壁の間を迂回し、別の庭へ戻る。",
+        "hooks": [
+          {
+            "ja": "氷圧で断ち切られた荷役路と残る舗装",
+            "en": "Ice pressure interrupts surviving logistics pavement."
+          },
+          {
+            "ja": "倉庫の背後を回り、元の物流路へ再合流",
+            "en": "Backshore bypasses reunite with former loading links."
+          },
+          {
+            "ja": "凍った岸と静かな積み荷の余白",
+            "en": "Frozen margins and quiet stranded cargo yards."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "stranded-cargo-depot"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t16-w04-stage-1",
+          "geographyPreset": "G32",
+          "generatorVariant": "t16-w04-physical-1",
+          "physicalPredicate": "T16-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t16:t16-w04-frozen-harbor"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t16-w04-stage-2",
+          "geographyPreset": "G32",
+          "generatorVariant": "t16-w04-physical-2",
+          "physicalPredicate": "T16-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t16:t16-w04-frozen-harbor"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t16-w04-stage-3",
+          "geographyPreset": "G32",
+          "generatorVariant": "t16-w04-physical-3",
+          "physicalPredicate": "T16-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t16:t16-w04-frozen-harbor"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "decayContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "decayContent": {
+        "schemaVersion": "t16-decay-content-v1",
+        "world": "W04",
+        "chapters": [
+          "凍った荷捌き庭",
+          "氷圧で途切れた物流路",
+          "最後の岸壁と積み荷"
+        ],
+        "destinationLandmarkId": "stranded-cargo-depot",
+        "landmarkAsset": "core:obstacle-cargo-crate",
+        "places": [
+          {
+            "id": "stranded-cargo-depot",
+            "nameJa": "凍結に取り残された荷役区画",
+            "asset": "core:obstacle-cargo-crate"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL19",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w04-harbor-links",
+          "resourceRef": "mega-mega-expansion-t16:pl19-frozen-harbor-links",
+          "projectionRevision": "pl19-frozen-harbor-v5"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w04-harbor-links",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-16-05",
+      "slug": "t16-w05",
+      "gate": "G16B",
+      "name": {
+        "ja": "崩れた環状高速路",
+        "en": "Broken Ring Highway"
+      },
+      "geography": {
+        "preset": "G28",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL26",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "coast-gradient",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "old-hardscape",
+            "biome": "t16-old-hardscape",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "exposed-substrate",
+            "biome": "t16-exposed-substrate",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "waterlogged-margin",
+            "biome": "t16-waterlogged-margin",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "abandoned-interchange",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t16-w05-exploration",
+        "archetypeId": "ruin-network",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t16-w05-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t16-w05-deck-fracture",
+        "floors": [
+          {
+            "milestone": "empty-annular-carriageways",
+            "requiredLandmarkIds": [
+              "abandoned-interchange"
+            ]
+          },
+          {
+            "milestone": "failed-expansion-joints",
+            "requiredLandmarkIds": [
+              "abandoned-interchange"
+            ]
+          },
+          {
+            "milestone": "rooted-interchanges",
+            "requiredLandmarkIds": [
+              "abandoned-interchange"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t16-w05-broken-highway",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-03-03",
+        "rationale": "Real G28 inner/outer waters, medial wall and maintenance half-ring retained. A disclosed polar consumer maps genuine build PL26 quarter-segments into old access lanes; expansion-joint collapse forces final-grid side-road detours and reunion. Unlike T03 annular maze/sanctuary and W04 freight-yard ice curtains, source-quarter radial road failure, abandoned road markings, vehicle wrecks and rooted verges carry former highway use. No vertical overpass/underpass claim."
+      },
+      "card": {
+        "summary": "Empty ring carriageways fail at expansion joints; former access lanes and actual gates lead around the breaks.",
+        "summaryJa": "環状車道の伸縮継手が崩れ、残された側道と門を回って本線へ戻る。",
+        "hooks": [
+          {
+            "ja": "海と内水の間に残る環状車道",
+            "en": "An annular carriageway between inner water and the sea."
+          },
+          {
+            "ja": "破断した継手と側道からの再合流",
+            "en": "Failed joints and real side-road reunion."
+          },
+          {
+            "ja": "空白の舗装、廃車と根づく縁石",
+            "en": "Empty paving, abandoned vehicles and rooted verges."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "abandoned-interchange"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t16-w05-stage-1",
+          "geographyPreset": "G28",
+          "generatorVariant": "t16-w05-physical-1",
+          "physicalPredicate": "T16-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t16:t16-w05-broken-highway"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t16-w05-stage-2",
+          "geographyPreset": "G28",
+          "generatorVariant": "t16-w05-physical-2",
+          "physicalPredicate": "T16-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t16:t16-w05-broken-highway"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t16-w05-stage-3",
+          "geographyPreset": "G28",
+          "generatorVariant": "t16-w05-physical-3",
+          "physicalPredicate": "T16-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t16:t16-w05-broken-highway"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "decayContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "decayContent": {
+        "schemaVersion": "t16-decay-content-v1",
+        "world": "W05",
+        "chapters": [
+          "無人の環状車道",
+          "伸縮継手の破断",
+          "根づく側道と再合流"
+        ],
+        "destinationLandmarkId": "abandoned-interchange",
+        "landmarkAsset": "core:obstacle-traffic-barrier",
+        "places": [
+          {
+            "id": "abandoned-interchange",
+            "nameJa": "破断本線に残る旧合流部",
+            "asset": "core:obstacle-traffic-barrier"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL26",
+          "file": "authoring/mme/content/sources/t16-highway-pl26.v1.json",
+          "fileSha256": "9793223e3255fe5fc7387f10cd1252c3a1e1c29f6ced077371d95a78ea849a3d",
+          "projectionRevision": "pl26-ring-highway-v1",
+          "poolId": "t16-highway-pl26-v1",
+          "poolSha256": "91ed25be455a12527b6eec017e1fd8e0c4f98684d90beb894751fe70471e884e"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-16-06",
+      "slug": "t16-w06",
+      "gate": "G16B",
+      "name": {
+        "ja": "放棄空港の草地群",
+        "en": "Meadows of an Abandoned Airport"
+      },
+      "geography": {
+        "preset": "G34",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL06",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "voronoi-ecology",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "old-hardscape",
+            "biome": "t16-old-hardscape",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "invasive-cover",
+            "biome": "t16-invasive-cover",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "exposed-substrate",
+            "biome": "t16-exposed-substrate",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "abandoned-airfield-beacon",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t16-w06-exploration",
+        "archetypeId": "ruin-network",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t16-w06-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t16-w06-grass-succession",
+        "floors": [
+          {
+            "milestone": "quiet-landing-strips",
+            "requiredLandmarkIds": [
+              "abandoned-airfield-beacon"
+            ]
+          },
+          {
+            "milestone": "grass-island-bypasses",
+            "requiredLandmarkIds": [
+              "abandoned-airfield-beacon"
+            ]
+          },
+          {
+            "milestone": "saplings-and-final-beacon",
+            "requiredLandmarkIds": [
+              "abandoned-airfield-beacon"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t16-w06-grass-airfield",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-09-04",
+        "rationale": "The actual G34 terraced/Voronoi land and protected ascent survive. Obsolete airstrip fragments and threshold markings are interrupted by genuine PL06 majority/dilation biomass islands; wide quiet meadows and airport-side paths bypass real overgrowth and rejoin former use. Distinct from intact T09 public airport halls, W04 cargo yards and W05 annular roads. No flight or vertical traversal is claimed."
+      },
+      "card": {
+        "summary": "Terraced grassland swallows a former airstrip. Silent pavement fragments and a weathered beacon remain.",
+        "summaryJa": "段丘の草の海に着陸帯が断片として残る。草島を回ると、消えかけた標識灯が見つかる。",
+        "hooks": [
+          {
+            "ja": "広い空白と着陸帯の白い痕跡",
+            "en": "Large quiet clearings and pale runway traces."
+          },
+          {
+            "ja": "草島を回って誘導路へ戻る",
+            "en": "Bypass grass islands and rejoin old taxiways."
+          },
+          {
+            "ja": "段丘と不規則な草地の向こうに残る標識灯",
+            "en": "An abandoned beacon across terraced irregular meadows."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "abandoned-airfield-beacon"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t16-w06-stage-1",
+          "geographyPreset": "G34",
+          "generatorVariant": "t16-w06-physical-1",
+          "physicalPredicate": "T16-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t16:t16-w06-grass-airfield"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t16-w06-stage-2",
+          "geographyPreset": "G34",
+          "generatorVariant": "t16-w06-physical-2",
+          "physicalPredicate": "T16-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t16:t16-w06-grass-airfield"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t16-w06-stage-3",
+          "geographyPreset": "G34",
+          "generatorVariant": "t16-w06-physical-3",
+          "physicalPredicate": "T16-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t16:t16-w06-grass-airfield"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "decayContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "decayContent": {
+        "schemaVersion": "t16-decay-content-v1",
+        "world": "W06",
+        "chapters": [
+          "草の海に残る着陸帯",
+          "草島と途切れた誘導路",
+          "最後の標識灯と若木"
+        ],
+        "destinationLandmarkId": "abandoned-airfield-beacon",
+        "landmarkAsset": "core:obstacle-signal-tower",
+        "places": [
+          {
+            "id": "abandoned-airfield-beacon",
+            "nameJa": "草地に沈んだ飛行場標識灯",
+            "asset": "core:obstacle-signal-tower"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL06",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w06-grass-colonies",
+          "resourceRef": "mega-mega-expansion-t16:pl06-grass-colonies",
+          "projectionRevision": "pl06-grass-airfield-v3"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w06-grass-colonies",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "World01 and World02 implemented serially; World03 onward remain dedicated author work.",
+    "Formal G33 patch-mosaic/12-cell grid is the original carrier. World-owned disturbance/invasion ecology changes physical ground only in unreserved dry floor.",
+    "PL20 DLA/growth is executed at build time; runtime transforms sealed full source rasters. No runtime DLA or static screenshot is claimed.",
+    "T16-CONTENT-QUANTITY-v1 proposes candidate archetypes rather than fixed optional-landmark counts; required primary/route/3Biome/2Depth remain.",
+    "World02 preserves full original build-time PL27 features/converter/work; own wind deposition crosses its urban strata on formal G21 and uses no Runtime grammar."
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "colorGrading": [
+          {
+            "color": "#b8e090",
+            "strength": 0.2,
+            "type": "color-tint"
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.5,
+          "palette": {
+            "accent": "#d8b040",
+            "base": "#7a7a70",
+            "body": "#4a8a3a",
+            "emissive": "#f0f0d8",
+            "leaf": "#6aa848",
+            "line": "#2a2a24",
+            "outline": "#101010",
+            "petal": "#e0e0a0",
+            "secondary": "#b0b0a0",
+            "stem": "#3a5a28",
+            "thorn": "#203018"
+          },
+          "theme": "core:scene-post-apocalyptic-scrapyard"
+        },
+        "decorationSets": [
+          "ds-t16-toppled-street",
+          "ds-t16-reclaim-litter"
+        ],
+        "description": "A surviving paved urban grid invaded by real roots. Faded markings remain on old hard paving and do not direct travel through soil or root openings.",
+        "id": "t16-w01-root-boulevard",
+        "lighting": {
+          "ambientColor": "#eef8dc",
+          "ambientIntensity": 0.9
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "根に割られた大通り / Root-split Boulevard",
+        "particleEmitters": [
+          "pe-t16-pollen"
+        ],
+        "surfaceTreatmentSets": [
+          "t16-w01-pavement-lines",
+          "st-t16-root-cracks",
+          "st-t16-greening",
+          "st-t16-overgrown-concrete",
+          "st-t16-ivy-curtain"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t16",
+          "vs-t16-a",
+          "openness-boulevard",
+          "density-medium",
+          "register-post-modern-ruin",
+          "mood-quiet-renewal",
+          "scale-urban",
+          "light-green-soft"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t16"
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#e8d8b0",
+            "strength": 0.13
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.24,
+          "palette": {
+            "accent": "#997955",
+            "base": "#bf9c67",
+            "body": "#cbb17d",
+            "emissive": "#f0f0d8",
+            "leaf": "#948b54",
+            "line": "#4e4133",
+            "outline": "#101010",
+            "petal": "#e0e0a0",
+            "secondary": "#e1cb98",
+            "stem": "#3a5a28",
+            "thorn": "#203018"
+          },
+          "theme": "core:scene-arid-frontier"
+        },
+        "decorationSets": [],
+        "description": "Wind and coherent deposition expose old masonry floors and bury parapets in a former civic quarter. Sand has no road arrows; old structural details occur on exposed masonry.",
+        "id": "t16-w02-buried-city",
+        "lighting": {
+          "ambientColor": "#fff1d4",
+          "ambientIntensity": 0.94
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "砂に埋もれる都市 / Sand-buried City",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t16",
+          "wind-burial",
+          "old-city",
+          "open-drifts",
+          "quiet"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t16"
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#b6d6d1",
+            "strength": 0.14
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.18,
+          "palette": {
+            "accent": "#c5b277",
+            "base": "#718a89",
+            "body": "#809c96",
+            "emissive": "#dbebcf",
+            "leaf": "#456b5b",
+            "line": "#334b4c",
+            "outline": "#101010",
+            "petal": "#e0e0a0",
+            "secondary": "#a7b7ad",
+            "stem": "#3a5a28",
+            "thorn": "#203018"
+          },
+          "theme": "core:scene-post-apocalyptic-scrapyard"
+        },
+        "decorationSets": [],
+        "description": "Old tiled shop floors and concrete partitions meet readable blocked standing water. Dry public gallery fragments remain between flooded interiors; no FX is required to read the route.",
+        "id": "t16-w03-flooded-arcades",
+        "lighting": {
+          "ambientColor": "#d1e5df",
+          "ambientIntensity": 0.88
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "浸水した地下街 / Flooded Underground Arcades",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t16",
+          "underground-arcades",
+          "standing-water",
+          "former-retail",
+          "quiet"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t16"
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#c4dce7",
+            "strength": 0.16
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.12,
+          "palette": {
+            "accent": "#8babbc",
+            "base": "#b6cbd5",
+            "body": "#b0c4d6",
+            "emissive": "#e8f3f8",
+            "leaf": "#738b8b",
+            "line": "#4c6476",
+            "outline": "#273844",
+            "petal": "#e0e0a0",
+            "secondary": "#e3ecf1",
+            "stem": "#526374",
+            "thorn": "#41566a"
+          },
+          "theme": "core:scene-ice-snow"
+        },
+        "decorationSets": [],
+        "description": "Static snow and ice over surviving concrete logistics yards, blocked ice-pressure curtains, dark old warehouse edges and the original sea. Dry required coastal roads remain passable.",
+        "id": "t16-w04-frozen-harbor",
+        "lighting": {
+          "ambientColor": "#e3eff7",
+          "ambientIntensity": 0.88
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "凍結した港湾 / Frozen Harbor",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t16",
+          "frozen-harbor",
+          "broken-logistics",
+          "quiet",
+          "backshore-detours"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t16"
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#c7caa9",
+            "strength": 0.1
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.1,
+          "palette": {
+            "accent": "#c3ac64",
+            "base": "#747a72",
+            "body": "#7d8372",
+            "emissive": "#e8f3f8",
+            "leaf": "#55704b",
+            "line": "#454c49",
+            "outline": "#273844",
+            "petal": "#e0e0a0",
+            "secondary": "#b8b8a0",
+            "stem": "#526374",
+            "thorn": "#41566a"
+          },
+          "theme": "core:scene-post-apocalyptic-scrapyard"
+        },
+        "decorationSets": [],
+        "description": "Original annular waters and medial walls frame empty asphalt. Faded source access lanes end at broad radial expansion-joint collapse; real gates and surviving side roads provide reunion. Vehicle wrecks and rooted inner verges are conditional physical features. Two-dimensional deck only.",
+        "id": "t16-w05-broken-highway",
+        "lighting": {
+          "ambientColor": "#e2e4d1",
+          "ambientIntensity": 0.9
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "崩れた環状高速路 / Broken Ring Highway",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t16",
+          "annular-highway",
+          "expansion-joint-collapse",
+          "empty-carriageway",
+          "side-road-reunion"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t16"
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#d4dc9a",
+            "strength": 0.1
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.1,
+          "palette": {
+            "accent": "#d8b040",
+            "base": "#7a7a70",
+            "body": "#4a8a3a",
+            "emissive": "#f0f0d8",
+            "leaf": "#6aa848",
+            "line": "#2a2a24",
+            "outline": "#101010",
+            "petal": "#e0e0a0",
+            "secondary": "#b0b0a0",
+            "stem": "#3a5a28",
+            "thorn": "#203018"
+          },
+          "theme": "core:scene-post-apocalyptic-scrapyard"
+        },
+        "decorationSets": [],
+        "description": "Wide quiet airstrip fragments, faded threshold marks and a real signal beacon among organic grass islands. Original terraces, irregular zones and the protected climbing road survive.",
+        "id": "t16-w06-grass-airfield",
+        "lighting": {
+          "ambientColor": "#eff4d5",
+          "ambientIntensity": 0.94
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "放棄空港の草地群 / Abandoned Airfield Meadows",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t16",
+          "grass-airfield",
+          "quiet-wide-meadow",
+          "terraced-land",
+          "organic-invasion"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t16"
+      }
+    ],
+    "surfaceTreatmentSets": [
+      {
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "id": "road-marking",
+            "minimumQuality": "light",
+            "opacity": 0.35,
+            "proceduralAsset": "core:decor-road-marking"
+          }
+        ],
+        "id": "t16-w01-pavement-lines",
+        "name": "Faded markings on surviving pavement",
+        "placement": {
+          "axis": "y",
+          "density": 1,
+          "mode": "repeated-line",
+          "period": 6,
+          "width": 1
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t16",
+          "role-floor"
+        ],
+        "target": "floor",
+        "filters": {
+          "floorMaterials": [
+            "surface-asphalt",
+            "surface-paved-road"
+          ]
+        }
+      }
+    ],
+    "decorationSets": [],
+    "particleEmitters": []
+  }
+}

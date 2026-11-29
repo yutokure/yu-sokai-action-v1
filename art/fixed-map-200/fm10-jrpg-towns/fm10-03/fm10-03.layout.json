@@ -1,0 +1,1138 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM10-03",
+  "id": "fm10-03",
+  "name": "武器屋と鍛冶場",
+  "description": "夕闇の通りに面した武器屋の店先から、アーチを抜けた作業場と北の大炉、柵で囲った鍛冶の庭までが一続きになった、炉の灯が全体を橙に染める鍛冶場。",
+  "tags": [
+    "fixed-map-200",
+    "fm-10",
+    "jrpg-town",
+    "shop",
+    "smithy",
+    "forge",
+    "layered",
+    "dusk"
+  ],
+  "visualScene": "fm10-03-forgeglow",
+  "legend": {
+    "floor": {
+      "a": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-barren-ground"
+      },
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-gravel"
+      },
+      "c": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-dirt",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.7
+          }
+        }
+      },
+      "d": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-cobblestone",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.7
+          }
+        }
+      },
+      "e": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-cobblestone"
+      },
+      "f": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-cobblestone",
+        "appearance": {
+          "tint": "#d9b98f"
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-ash"
+      },
+      "h": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-ash",
+        "appearance": {
+          "tint": "#d08060"
+        }
+      },
+      "j": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.6,
+            "value": 0.55
+          }
+        }
+      },
+      "k": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#e3cfae"
+        }
+      },
+      "l": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.55,
+            "value": 0.9
+          }
+        }
+      },
+      "m": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "tint": "#b9694f"
+        }
+      },
+      "n": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.95,
+            "value": 0.78
+          }
+        }
+      },
+      "o": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-brick",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.8,
+            "value": 0.72
+          }
+        }
+      },
+      "p": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-brick",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.85,
+            "value": 1.05
+          }
+        }
+      },
+      "q": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-metal-floor",
+        "appearance": {
+          "tint": "#d8a070"
+        }
+      },
+      "s": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.7,
+            "value": 0.66
+          }
+        }
+      }
+    },
+    "wall": {
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-brick",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 1.15
+          }
+        }
+      },
+      "r": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-shallow-water-as-wall"
+      },
+      "t": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-wood",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1,
+            "value": 0.7
+          }
+        }
+      }
+    },
+    "object": {
+      "a": {
+        "asset": "core:obstacle-furnace",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#4a3c36",
+            "surface": "#6a5648",
+            "emissive": "#ff7a2a"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:obstacle-boiler",
+        "collision": "blocking"
+      },
+      "c": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-smith-tools"
+          }
+        ]
+      },
+      "d": {
+        "asset": "core:obstacle-barrel-stack",
+        "collision": "blocking"
+      },
+      "e": {
+        "asset": "core:obstacle-crate-stack",
+        "collision": "blocking"
+      },
+      "f": {
+        "asset": "core:obstacle-storage-tank",
+        "collision": "blocking"
+      },
+      "g": {
+        "asset": "core:obstacle-improvised-workbench",
+        "collision": "blocking"
+      },
+      "h": {
+        "asset": "core:obstacle-weapon-rack",
+        "collision": "blocking"
+      },
+      "i": {
+        "asset": "core:obstacle-armor-stand",
+        "collision": "passable"
+      },
+      "j": {
+        "asset": "core:obstacle-gear-stack",
+        "collision": "blocking"
+      },
+      "k": {
+        "asset": "core:obstacle-bed",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "surface": "#e8dfc8",
+            "fabric": "#8f3b35"
+          }
+        }
+      },
+      "l": {
+        "asset": "core:obstacle-bed",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "surface": "#dfe6f2",
+            "fabric": "#3b5a8f"
+          }
+        }
+      },
+      "m": {
+        "asset": "core:obstacle-wardrobe",
+        "collision": "blocking"
+      },
+      "n": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable"
+      },
+      "o": {
+        "asset": "core:obstacle-scrap-heap",
+        "collision": "blocking"
+      },
+      "p": {
+        "asset": "core:obstacle-handcart",
+        "collision": "blocking"
+      },
+      "q": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-tool-set"
+          }
+        ]
+      },
+      "r": {
+        "asset": "core:obstacle-drum-stand",
+        "collision": "passable"
+      },
+      "s": {
+        "asset": "core:obstacle-machine-press",
+        "collision": "blocking"
+      },
+      "t": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-crossed-weapons"
+          }
+        ]
+      },
+      "u": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-coin-pile"
+          }
+        ]
+      },
+      "v": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-weighing-scale"
+          }
+        ]
+      },
+      "w": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-book"
+          }
+        ]
+      },
+      "x": {
+        "asset": "core:obstacle-knight-statue",
+        "collision": "blocking"
+      },
+      "y": {
+        "asset": "core:obstacle-folding-screen",
+        "collision": "blocking"
+      },
+      "z": {
+        "asset": "core:obstacle-bench",
+        "collision": "blocking"
+      },
+      "A": {
+        "asset": "core:obstacle-well",
+        "collision": "blocking"
+      },
+      "B": {
+        "asset": "core:obstacle-stone-lantern",
+        "collision": "blocking"
+      },
+      "C": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#4f8a40",
+            "leaf": "#4a8a3a",
+            "stem": "#5a4030"
+          }
+        }
+      }
+    },
+    "decoration": {
+      "a": {
+        "asset": "core:decor-shield-display"
+      },
+      "b": {
+        "asset": "core:decor-crossed-weapons"
+      },
+      "c": {
+        "asset": "core:decor-crest-plaque"
+      },
+      "d": {
+        "asset": "core:decor-banner"
+      },
+      "e": {
+        "asset": "core:decor-coin-pile"
+      },
+      "f": {
+        "asset": "core:decor-weighing-scale"
+      },
+      "g": {
+        "asset": "core:decor-scroll"
+      },
+      "h": {
+        "asset": "core:decor-book"
+      },
+      "i": {
+        "asset": "core:decor-cup"
+      },
+      "j": {
+        "asset": "core:decor-candle"
+      },
+      "k": {
+        "asset": "core:decor-rug"
+      },
+      "l": {
+        "asset": "core:decor-signboard"
+      },
+      "m": {
+        "asset": "core:decor-tool-set"
+      },
+      "n": {
+        "asset": "core:decor-broom"
+      },
+      "o": {
+        "asset": "core:decor-smith-tools"
+      },
+      "p": {
+        "asset": "core:decor-chain-coil"
+      },
+      "q": {
+        "asset": "core:decor-ember-fissure"
+      },
+      "r": {
+        "asset": "core:decor-ash-pile"
+      },
+      "s": {
+        "asset": "core:decor-brazier-flame"
+      },
+      "t": {
+        "asset": "core:decor-small-gear"
+      },
+      "u": {
+        "asset": "core:decor-chain-hook"
+      },
+      "v": {
+        "asset": "core:decor-rope-coil"
+      },
+      "w": {
+        "asset": "core:decor-sack"
+      },
+      "x": {
+        "asset": "core:decor-rust-patch"
+      },
+      "y": {
+        "asset": "core:decor-bucket"
+      },
+      "z": {
+        "asset": "core:decor-steam-puff"
+      },
+      "A": {
+        "asset": "core:decor-blanket"
+      },
+      "B": {
+        "asset": "core:decor-oil-stain"
+      },
+      "C": {
+        "asset": "core:decor-hanging-lantern"
+      },
+      "D": {
+        "asset": "core:decor-firewood"
+      },
+      "E": {
+        "asset": "core:decor-cracked-plaster"
+      },
+      "F": {
+        "asset": "core:decor-scratch-marks"
+      },
+      "G": {
+        "asset": "core:decor-pebble-cluster"
+      },
+      "H": {
+        "asset": "core:decor-grass-tuft"
+      },
+      "I": {
+        "asset": "core:decor-tall-grass"
+      },
+      "J": {
+        "asset": "core:decor-leaf-litter"
+      },
+      "K": {
+        "asset": "core:decor-street-lamp"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm10"
+  },
+  "scene": {
+    "id": "fm10-03-forgeglow",
+    "name": "武器屋と鍛冶場 — 夕闇と炉の灯",
+    "description": "Cool dusk over the street, warm lamps at the shop door, and the furnaces of the back bay burning orange over the whole workshop.",
+    "coreStyle": {
+      "theme": "core:scene-steampunk-clockwork",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#2b2430",
+        "secondary": "#4a3a3a",
+        "line": "#d8c2a4",
+        "accent": "#e07a2a",
+        "emissive": "#ff8a2a",
+        "outline": "#140f12",
+        "body": "#6a5040",
+        "surface": "#a08262",
+        "trim": "#3a2a24",
+        "metal": "#8a8478",
+        "fabric": "#a8402f",
+        "detail": "#cdb890",
+        "light": "#ffd9a0",
+        "leaf": "#4a7a3a",
+        "stem": "#4a3428"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#4a3d56",
+      "ambientIntensity": 0.64,
+      "lights": [
+        {
+          "x": 19,
+          "y": 5.5,
+          "radius": 9.5,
+          "color": "#ff8a2a",
+          "intensity": 0.95,
+          "falloff": "smooth",
+          "flicker": 0.14
+        },
+        {
+          "x": 16.5,
+          "y": 4.8,
+          "radius": 3.2,
+          "color": "#ff6a1a",
+          "intensity": 0.8,
+          "falloff": "smooth",
+          "flicker": 0.15
+        },
+        {
+          "x": 18.5,
+          "y": 4.8,
+          "radius": 3.2,
+          "color": "#ff6a1a",
+          "intensity": 0.8,
+          "falloff": "smooth",
+          "flicker": 0.15
+        },
+        {
+          "x": 20.5,
+          "y": 4.8,
+          "radius": 3.2,
+          "color": "#ff6a1a",
+          "intensity": 0.8,
+          "falloff": "smooth",
+          "flicker": 0.15
+        },
+        {
+          "x": 22.5,
+          "y": 4.8,
+          "radius": 3.2,
+          "color": "#ff6a1a",
+          "intensity": 0.8,
+          "falloff": "smooth",
+          "flicker": 0.15
+        },
+        {
+          "x": 19.5,
+          "y": 9.5,
+          "radius": 8,
+          "color": "#ff9a4a",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 12,
+          "y": 13,
+          "radius": 6,
+          "color": "#ff9a4a",
+          "intensity": 0.26,
+          "falloff": "smooth",
+          "flicker": 0.08
+        },
+        {
+          "x": 26,
+          "y": 13,
+          "radius": 6,
+          "color": "#ff9a4a",
+          "intensity": 0.26,
+          "falloff": "smooth",
+          "flicker": 0.08
+        },
+        {
+          "x": 37.5,
+          "y": 8.5,
+          "radius": 6,
+          "color": "#ff6a1a",
+          "intensity": 0.7,
+          "falloff": "smooth",
+          "flicker": 0.14
+        },
+        {
+          "x": 11.5,
+          "y": 12.5,
+          "radius": 3,
+          "color": "#7fb8ff",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 19.5,
+          "y": 21.5,
+          "radius": 7,
+          "color": "#ffc27a",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.04
+        },
+        {
+          "x": 12,
+          "y": 21,
+          "radius": 5,
+          "color": "#ffc27a",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 26,
+          "y": 21,
+          "radius": 5,
+          "color": "#ffc27a",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 19.5,
+          "y": 27.5,
+          "radius": 5,
+          "color": "#ffd08a",
+          "intensity": 0.55,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 14,
+          "y": 28,
+          "radius": 3.4,
+          "color": "#ffd08a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 25,
+          "y": 28,
+          "radius": 3.4,
+          "color": "#ffd08a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 5,
+          "y": 28,
+          "radius": 3.4,
+          "color": "#ffd08a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 38,
+          "y": 28,
+          "radius": 3.4,
+          "color": "#ffd08a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 15,
+          "y": 27.5,
+          "radius": 3.4,
+          "color": "#ffd08a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 24,
+          "y": 27.5,
+          "radius": 3.4,
+          "color": "#ffd08a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 9.5,
+          "y": 9.5,
+          "radius": 3,
+          "color": "#ffc27a",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 2.5,
+          "y": 16.5,
+          "radius": 3,
+          "color": "#ffd08a",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 26,
+          "y": 12,
+          "radius": 4,
+          "color": "#ff9a4a",
+          "intensity": 0.22,
+          "falloff": "smooth"
+        },
+        {
+          "x": 36,
+          "y": 20,
+          "radius": 4,
+          "color": "#ff6a1a",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "fog": {
+      "mode": "low-ground",
+      "color": "#7a5a4a",
+      "opacity": 0.08,
+      "speed": 0.03,
+      "scale": 1.3
+    },
+    "colorGrading": [
+      {
+        "type": "color-tint",
+        "color": "#ff8030",
+        "strength": 0.08
+      },
+      {
+        "type": "contrast",
+        "strength": 0.16
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.24,
+        "blur": 1.4
+      },
+      {
+        "type": "vignette",
+        "strength": 0.36
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "S",
+    "spatialStructure": [
+      "layered",
+      "corridor",
+      "landmark-chain"
+    ],
+    "densityClass": "dense",
+    "themeStatement": "夕闇の通りに面した武器屋。灯りの漏れる店先、陳列の棚と帳場、アーチを抜けた先の作業場、その北の張り出しに据えた大炉。裏には柵で囲った鍛冶の庭（窯、炭、試し斬りの人形）と細い裏路地が続く。",
+    "primaryLandmark": {
+      "type": "forge-bay",
+      "description": "作業場の北に張り出した大炉（四基の炉と鍛冶台、最も強い橙の光。通りの正面の軸線が突き当たる）",
+      "cells": [
+        [
+          19,
+          4
+        ]
+      ],
+      "viewOnly": false
+    },
+    "anchors": {
+      "entry": {
+        "x": 19,
+        "y": 28,
+        "passableRequired": true,
+        "note": "夕闇の通り。店の扉と軒の灯りの正面"
+      },
+      "primaryLandmarkAccess": {
+        "x": 19,
+        "y": 7,
+        "passableRequired": true,
+        "note": "大炉の前、鍛冶台の間の通路"
+      },
+      "exit": null,
+      "secondaryLandmarks": [
+        {
+          "id": "shopCounter",
+          "x": 19,
+          "y": 23,
+          "note": "陳列棚と帳場の間の赤い通路"
+        },
+        {
+          "id": "archway",
+          "x": 19,
+          "y": 18,
+          "note": "店と作業場をつなぐアーチ"
+        },
+        {
+          "id": "quenchPit",
+          "x": 11,
+          "y": 15,
+          "note": "焼き入れの水槽"
+        },
+        {
+          "id": "apprentice",
+          "x": 10,
+          "y": 10,
+          "note": "弟子の寝床"
+        },
+        {
+          "id": "yardKiln",
+          "x": 37,
+          "y": 11,
+          "note": "庭の窯と炭"
+        },
+        {
+          "id": "dummies",
+          "x": 37,
+          "y": 19,
+          "note": "試し斬りの人形"
+        },
+        {
+          "id": "alley",
+          "x": 2,
+          "y": 14,
+          "note": "裏路地"
+        },
+        {
+          "id": "yardDoor",
+          "x": 31,
+          "y": 12,
+          "note": "作業場から庭へ出る扉の内側"
+        },
+        {
+          "id": "yardSpine",
+          "x": 36,
+          "y": 12,
+          "note": "庭の中央"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "forgeBay",
+          "x": 19,
+          "y": 6
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "apprenticeLoft",
+          "x": 8,
+          "y": 9
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "entry",
+        "shopCounter"
+      ],
+      [
+        "entry",
+        "archway"
+      ],
+      [
+        "entry",
+        "quenchPit"
+      ],
+      [
+        "entry",
+        "apprentice"
+      ],
+      [
+        "entry",
+        "yardKiln"
+      ],
+      [
+        "entry",
+        "dummies"
+      ],
+      [
+        "entry",
+        "alley"
+      ],
+      [
+        "yardDoor",
+        "yardSpine"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "street-to-forge",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            19,
+            28
+          ],
+          [
+            19,
+            7
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "通りから店の扉、赤い通路、アーチ、作業場を通って大炉の前へ"
+      },
+      {
+        "id": "workshop-to-yard",
+        "from": "yardDoor",
+        "to": "yardSpine",
+        "waypoints": [
+          [
+            31,
+            12
+          ],
+          [
+            36,
+            12
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "作業場の東の扉から鍛冶の庭へ"
+      }
+    ],
+    "evidenceShots": [
+      {
+        "name": "representative",
+        "x": 19.5,
+        "y": 9.5,
+        "zoom": 0.9,
+        "player": {
+          "x": 19.5,
+          "y": 12.5
+        },
+        "note": "Primary Landmark: the great forge bay with its four furnaces at the end of the red shop aisle and the archway."
+      },
+      {
+        "name": "arrival",
+        "x": 19.5,
+        "y": 25.5,
+        "zoom": 0.9,
+        "player": {
+          "x": 19.5,
+          "y": 28.5
+        },
+        "note": "Entry: the dusk street, the lit door and sign of the weapon shop."
+      },
+      {
+        "name": "shop",
+        "x": 18.5,
+        "y": 22.5,
+        "zoom": 0.95,
+        "player": {
+          "x": 19.5,
+          "y": 24.5
+        },
+        "note": "Shop floor: racks, armour stands and the counter."
+      },
+      {
+        "name": "workshop",
+        "x": 15.5,
+        "y": 12.5,
+        "zoom": 0.95,
+        "player": {
+          "x": 19.5,
+          "y": 12.5
+        },
+        "note": "Workshop: quench pit, workbenches, apprentice loft."
+      },
+      {
+        "name": "yard",
+        "x": 37.5,
+        "y": 13.5,
+        "zoom": 0.8,
+        "player": {
+          "x": 36.5,
+          "y": 12.5
+        },
+        "note": "Forge yard: kiln, charcoal, practice dummies."
+      },
+      {
+        "name": "overview",
+        "x": 22,
+        "y": 16,
+        "zoom": 0.42,
+        "player": {
+          "x": 19.5,
+          "y": 28.5
+        },
+        "note": "Zoomed-out gameplay overview."
+      }
+    ],
+    "visualSelfQa": {
+      "V01_primaryLandmarkReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "作業場の北に張り出した大炉（四基の炉が橙に燃え、通りから赤い通路とアーチの軸線がまっすぐ突き当たる）が最も強い光で、representative の上端に主役として読める。"
+      },
+      "V02_themeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "夕闇の通り、武器の陳列と帳場、作業場の鍛冶台・焼き入れの水槽・弟子の寝床、柵で囲った庭の窯と試し斬りの人形が揃い、武器屋と鍛冶場として読める。"
+      },
+      "V03_routeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "通りの灯りから店の扉、赤い通路、アーチ、作業場を通って大炉の前へ。扉から炉まで blocking なし。庭への扉も開けてある。"
+      },
+      "V04_decorationSemanticCoherence": {
+        "status": "SELF_QA_PASS",
+        "note": "剣と盾は店の壁面、帳簿と硬貨は帳場、鍛冶道具と鎖は炉端、灰と炭は炉と庭の窯の周りに限定。装飾は用途の場所にだけ置いた。"
+      },
+      "V05_density": {
+        "status": "SELF_QA_PASS",
+        "note": "店は陳列で密、作業場は台と素材で密だが中央の通路は広く空けた。外の通りと路地は疎。高密度。"
+      },
+      "V06_collisionReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "遮蔽は壁、台、棚、樽、炉だけ。鎧掛けは通れる。collision overlay と screenshot に意味論ズレなし。"
+      },
+      "V07_screenshotDistinctiveness": {
+        "status": "SELF_QA_PASS",
+        "note": "夕闇の青に炉の橙。月夜の宿の暖炉、午後の広場の光とは明確に異なる。"
+      },
+      "V08_compositionIntent": {
+        "status": "SELF_QA_PASS",
+        "note": "layered（通り→店→アーチ→作業場→炉の張り出し→庭）+ corridor（一本の赤い通路）+ landmark chain。"
+      }
+    },
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+    "iabbbbaaaaaaaaaaaaaabbbaaaaaaaaaaaabbbaaaaai",
+    "ibbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaai",
+    "ibbbbaaaaaaaaiiiiiiiiiiiiiiaaaaattttttttttti",
+    "ibbbbaaaaaaabijhgghhhhghhjiaaaaatgccccccccti",
+    "ibbbaaaaaaaabijhhghhhhghhjiaaaaatgccgggcccti",
+    "ibbbbbbbaaaaaijhhhhhhhghhjibbaaatccgggggccti",
+    "ibbbiiiiiiiiiijhhhhhhhghhjiiiiiitcgghhhggcti",
+    "ibbbijjjjjjjjjjqqqkkkkqqqjjjjjjjicgghhhggcti",
+    "ibbbijsssssssopqqqkkkkqqqjjjpppjicgghhhggcti",
+    "ibbbijsssssssojqqqkkkkqqqjjppppjiccgggggccti",
+    "ibbbijojjkkkkkpqqqkkkkqqqojjjoojigccgggcccti",
+    "ibbbkjpjjkrrrkpqqqkkkkqqqoojjoojkccccgggggti",
+    "ibbbkjpjokrrrkppookkkkjjooojjoojkcgcccccgcti",
+    "ibbbijoppkkkkkpppokkkkoooopjpppjiggcccccccti",
+    "ibbbijopppppjppppokkkkpooopppppjiggcccccccti",
+    "ibbbijopppppppppppkkkkpooopppppjigccccccccti",
+    "ibbbijojppppppppppkkkkjjoopppppjigccccccccti",
+    "ibbbiiiiiiiiiiiiiikkkkiiiiiiiiiiicccccccccti",
+    "ibbbbbijllllllllllmmmmlllllllljiccccccccccti",
+    "ibbbccijllllllllllmmmmlllllllljiccccccccccti",
+    "ibbbcaijllllllllllmmmmlllllllljiacccccccccti",
+    "ibbbcaijnnnnnnnnnnmmmmnnnnnnnnjiacccccccccti",
+    "ibbbaaijllllllllllmmmmlllllllljiaggcccccccti",
+    "ibbbbbijllllllllllmmmmlllllllljiaggccccccgti",
+    "ibbbbbijllllllllllmmmmlllllllljiatttccttttti",
+    "ibbbffiiiiiiiiiiiiikkiiiiiiiiiiifffffffffffi",
+    "idddddddddddddddddddddddddddddddddddddddddei",
+    "ieddddddedddddeeeeedddddedddddddeeeedddddddi",
+    "idddddddddddddddddddddddedddddddeddddddddddi",
+    "idddddddddddddddddddddddedddddddddddddddeddi",
+    "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii"
+  ],
+  "objects": [
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "...............ba.a.a.a.b...................",
+    "..d............f........................dd..",
+    "................c.....c.e.........ee........",
+    "...............d........d...................",
+    ".....................................a...o..",
+    "..e....k.l.mq...............ee..............",
+    "........n......c.......c.i.o.......c....p...",
+    "................d.............d.............",
+    "......g.......j.......pd.r.o................",
+    "................i............sj.............",
+    ".......g.......i.......h..e.p............A..",
+    "............................................",
+    "..B...h.g.h..i..e.....g.d.q..he.............",
+    "............................................",
+    "...................................i.i.i....",
+    "........h.h.h.h.......h.h.h.h...............",
+    "..d.....................................h...",
+    ".........i.i.i.........i.i..x......i.i......",
+    "...e......t.u.v.t.....t.w.u.............h...",
+    "........y.........................e.........",
+    "..p.......z..dd.e......i.i.h............d...",
+    ".............................d..............",
+    "............................................",
+    ".....B.........B........B........d....B.....",
+    "...C........de..............p...............",
+    "............................................",
+    "............................................",
+    "............................................"
+  ],
+  "decorations": [
+    "............................................",
+    "............................................",
+    "............................................",
+    "..I.........................................",
+    "............................................",
+    ".I...............o.ps..r....................",
+    "...G....................................w...",
+    ".I...............rqm.q.o..........DD.q......",
+    "............................................",
+    "......v.A.u.....wCr.t.Ct..m.........r..r....",
+    ".H.......Ahjx.r..............w..............",
+    ".........y.yz.....m..r.....mw...........p...",
+    ".I.I...o........r.......z...................",
+    "..............yt..v.B.x....t................",
+    "..........ozzw......w...................y...",
+    ".H.I....om...u....uB.....................v..",
+    "............v......C........................",
+    ".......v..........x.m..F............a.b.....",
+    ".I.G........................................",
+    ".........i...i..i......g...h........E.......",
+    "...H.....a.b.a.c.d....................F.....",
+    "........m.....g.........h.g.................",
+    ".I...........................a..............",
+    ".........i..e.f.g......h.ia.................",
+    "...........h...j........a....n..............",
+    "..I.....ak...e.....lb.j.....i...............",
+    "............................................",
+    "........J..........CClb....x..............J.",
+    "..x...........K..........K..................",
+    "...............................G..G...G.....",
+    "......G...............G.....................",
+    "............................................"
+  ]
+}

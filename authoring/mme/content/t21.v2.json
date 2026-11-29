@@ -1,0 +1,3201 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T21",
+  "categoryNameJa": "美術・媒体",
+  "packageId": "mega-mega-expansion-t21",
+  "version": "0.6.0",
+  "activeGates": [
+    "G21A",
+    "G21B"
+  ],
+  "visualBundleCategory": "T21",
+  "audioSceneId": "as-t21",
+  "atmosphereProfileId": "at-t21",
+  "biomes": [
+    {
+      "id": "t21-blank-paper",
+      "name": "Blank Paper",
+      "description": "Unpainted paper remains walkable negative space.",
+      "tags": [
+        "mme",
+        "t21",
+        "blank-paper"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t21:t21-w01-ink-margins"
+    },
+    {
+      "id": "t21-pale-wash",
+      "name": "Pale Wash",
+      "description": "Passable dilute wash at moist margins.",
+      "tags": [
+        "mme",
+        "t21",
+        "pale-wash"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t21:t21-w01-ink-margins"
+    },
+    {
+      "id": "t21-dry-brush",
+      "name": "Dry Brush",
+      "description": "Granular strokes on the shoulder of ink mountains.",
+      "tags": [
+        "mme",
+        "t21",
+        "dry-brush"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t21:t21-w01-ink-margins"
+    },
+    {
+      "id": "t21-cut-paper",
+      "name": "Cut Paper",
+      "description": "Category candidate for physical cut layers.",
+      "tags": [
+        "mme",
+        "t21",
+        "cut-paper"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t21:t21-w01-ink-margins"
+    },
+    {
+      "id": "t21-glass-light",
+      "name": "Glass Light",
+      "description": "Category candidate for transmitted pane regions.",
+      "tags": [
+        "mme",
+        "t21",
+        "glass-light"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t21:t21-w01-ink-margins"
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "medium-workplace",
+      "class": "primary",
+      "nameJa": "媒体に残された作業場",
+      "intent": "A reachable physical instrument/workplace shaped by its surrounding medium."
+    },
+    {
+      "id": "medium-seam",
+      "class": "secondary",
+      "nameJa": "媒体の継ぎ目",
+      "intent": "Conditional physical edge, dry gap, fold or pane seam; no fixed count."
+    },
+    {
+      "id": "loose-impression",
+      "class": "minor",
+      "nameJa": "残された印象",
+      "intent": "Conditional brush, note or material fragment at an internally coherent location."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL22",
+      "resourceId": "pl22-ink-wash",
+      "gate": "G21A",
+      "reason": "Genuine warped crest mask drives physical ink masses and negative-space margins.",
+      "contractVersion": "mme-pipeline-library-v2"
+    },
+    {
+      "plId": "PL17",
+      "resourceId": "pl17-cut-sheet-mesh",
+      "gate": "G21A",
+      "reason": "Genuine Poisson/Lloyd/Delaunay endpoints support cut-sheet overlap and selected sea seams.",
+      "contractVersion": "mme-pipeline-library-v2",
+      "outputs": {
+        "sites": {
+          "node": "poisson",
+          "port": "points",
+          "type": "point-set"
+        },
+        "points": {
+          "node": "lloyd",
+          "port": "points",
+          "type": "point-set"
+        },
+        "graph": {
+          "node": "delaunay",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL42",
+      "resourceId": "pl42-glass-partition",
+      "gate": "G21A",
+      "reason": "Actual categorical Raw nearest-site partition drives open seam walks and inset glass courts with apertures. Closed W03 successor; no generic host projection.",
+      "contractVersion": "mme-pipeline-library-v2"
+    },
+    {
+      "plId": "PL25",
+      "resourceId": "pl25-blueprint-hierarchy",
+      "gate": "G21B",
+      "reason": "Genuine PL25 hierarchy read through an exact World04 Raw consumer; Library classification and graph nodes retained. Bounded v2 work successor.",
+      "contractVersion": "mme-pipeline-library-v2",
+      "budget": {
+        "candidates": 1280,
+        "cells": 5000,
+        "evaluations": 9000,
+        "iterations": 40,
+        "nodes": 6,
+        "steps": 1
+      },
+      "outputs": {
+        "sites": {
+          "node": "sites",
+          "port": "points",
+          "type": "point-set"
+        },
+        "mesh": {
+          "node": "mesh",
+          "port": "graph",
+          "type": "graph"
+        },
+        "grammar": {
+          "node": "grammar",
+          "port": "graph",
+          "type": "graph"
+        },
+        "tree": {
+          "node": "tree",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL03",
+      "resourceId": "pl03-graphite-relief",
+      "gate": "G21B",
+      "contractVersion": "mme-pipeline-library-v2",
+      "reason": "Original ridged-threshold-invert source retains its valley mask. Exact intermediate field and ridge readouts drive narrow scored contours and pencil-pressure widening on genuine G19 banks.",
+      "outputs": {
+        "field": {
+          "node": "ridged",
+          "port": "field",
+          "type": "scalar-field"
+        },
+        "ridges": {
+          "node": "threshold",
+          "port": "mask",
+          "type": "binary-mask"
+        }
+      }
+    }
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-21-01",
+      "slug": "art-w01",
+      "gate": "G21A",
+      "name": {
+        "ja": "墨の山水と余白道",
+        "en": "Ink Mountains and Unpainted Margins"
+      },
+      "geography": {
+        "preset": "G16",
+        "size": 64,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL22",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "hybrid-field",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "blank-paper",
+            "biome": "t21-blank-paper",
+            "share": 0.5,
+            "weight": 0.5
+          },
+          {
+            "id": "pale-wash",
+            "biome": "t21-pale-wash",
+            "share": 0.27,
+            "weight": 0.27
+          },
+          {
+            "id": "dry-brush",
+            "biome": "t21-dry-brush",
+            "share": 0.23,
+            "weight": 0.23
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "ink-mountain-spine",
+          "dx": 0,
+          "dy": 0,
+          "role": "brush-ridge-and-open-margin",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "forgotten-inkstone",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t21-w01-exploration",
+        "archetypeId": "unpainted-margins-between-warped-brush-masses",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t21-w01-depth",
+        "modelId": "d1-ink-pressure",
+        "progressionKey": "t21-w01-sheet-depth",
+        "floors": [
+          {
+            "milestone": "dry-open-strokes",
+            "requiredLandmarkIds": [
+              "forgotten-inkstone"
+            ]
+          },
+          {
+            "milestone": "gathering-ink",
+            "requiredLandmarkIds": [
+              "forgotten-inkstone"
+            ]
+          },
+          {
+            "milestone": "heavy-ink-and-white-margins",
+            "requiredLandmarkIds": [
+              "forgotten-inkstone"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t21-w01-ink-margins-v3",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-15-02",
+        "rationale": "Canonical G16 is a mountain page whose genuine warped PL22 crests deposit physical brush masses. The traversable negative space is the subject: broad bare margins contrast dilute wash and dry brush, with an abandoned inkstone selected from distant real ink edges. No runoff simulation, heath shelters, pilgrim paving or prescribed itinerary. More ink pressure changes real collision and dry gaps by Floor."
+      },
+      "card": {
+        "summary": "Walk the untouched page between mountains of deposited ink.",
+        "summaryJa": "墨の山体の切れ目を回り、何も描かれていない余白を歩く。",
+        "hooks": [
+          {
+            "ja": "曲がり重なる筆稜と白い空地。",
+            "en": "Warped brush ridges frame an unpainted open page."
+          },
+          {
+            "ja": "濃くなる墨に合わせて変わる抜け道。",
+            "en": "Ink pressure changes real openings across Depth."
+          },
+          {
+            "ja": "人のいない硯台と途切れた紙片。",
+            "en": "An absent painter leaves an inkstone and occasional fragments."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "forgotten-inkstone"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t21-w01-stage-1",
+          "geographyPreset": "G16",
+          "generatorVariant": "t21-w01-physical-1",
+          "physicalPredicate": "T21-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t21:t21-w01-ink-margins-v3"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t21-w01-stage-2",
+          "geographyPreset": "G16",
+          "generatorVariant": "t21-w01-physical-2",
+          "physicalPredicate": "T21-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t21:t21-w01-ink-margins-v3"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t21-w01-stage-3",
+          "geographyPreset": "G16",
+          "generatorVariant": "t21-w01-physical-3",
+          "physicalPredicate": "T21-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t21:t21-w01-ink-margins-v3"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "artMediumContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w01-warped-ink",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "artMediumContent": {
+        "schemaVersion": "t21-art-medium-content-v1",
+        "world": "W01",
+        "geographyPreset": "G16",
+        "chapters": [
+          "乾いた筆と開いた紙面",
+          "滲みが寄る山の肩",
+          "濃墨を回る白い余白"
+        ],
+        "destinationLandmarkId": "forgotten-inkstone",
+        "landmarkAsset": "core:obstacle-low-table",
+        "places": [
+          {
+            "id": "forgotten-inkstone",
+            "nameJa": "余白に残された硯台",
+            "asset": "core:obstacle-low-table"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL22",
+          "bindingId": "w01-warped-ink",
+          "resourceRef": "mega-mega-expansion-t21:pl22-ink-wash",
+          "projectionRevision": "pl22-ink-margins-v1",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-21-02",
+      "slug": "art-w02",
+      "gate": "G21A",
+      "name": {
+        "ja": "切り絵の重なる島",
+        "en": "Islands of Overlapping Paper Cuts"
+      },
+      "geography": {
+        "preset": "G04",
+        "size": 128,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL17",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "hybrid-field",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "blank-paper",
+            "biome": "t21-blank-paper",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "cut-paper",
+            "biome": "t21-cut-paper",
+            "share": 0.45,
+            "weight": 0.45
+          },
+          {
+            "id": "dry-brush",
+            "biome": "t21-dry-brush",
+            "share": 0.25,
+            "weight": 0.25
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "overlapping-cut-sheets",
+          "dx": 0,
+          "dy": 0,
+          "role": "archipelago-sheet-overlap",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "layered-silhouette-screen",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t21-w02-exploration",
+        "archetypeId": "overlapping-paper-cuts-and-exposed-undersheets",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t21-w02-depth",
+        "modelId": "d1-cut-sheet-overlap",
+        "progressionKey": "t21-w02-sheet-depth",
+        "floors": [
+          {
+            "milestone": "separate-cut-sheets",
+            "requiredLandmarkIds": [
+              "layered-silhouette-screen"
+            ]
+          },
+          {
+            "milestone": "lapping-cut-edges",
+            "requiredLandmarkIds": [
+              "layered-silhouette-screen"
+            ]
+          },
+          {
+            "milestone": "dense-overlapping-silhouettes",
+            "requiredLandmarkIds": [
+              "layered-silhouette-screen"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t21-w02-cut-sheets",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-04-04",
+        "rationale": "G04 islands carry actual overlapping cut sheets: Lloyd-supported shifted silhouettes expose lower paper through cut windows and raised rims alter collision. Only a weighted spanning subset and conditional loops of the genuine PL17 mesh become sea seams. No folded flower, crane, orchard, full mesh walkway or ink mountain complement."
+      },
+      "card": {
+        "summary": "Cross thin seams and walk around the raised edges of overlapping paper islands.",
+        "summaryJa": "細い紙の継ぎ目を渡り、重なった切り絵の縁と窓を回る。",
+        "hooks": [
+          {
+            "ja": "紙の上に重なる別の紙と、見えている裏面。",
+            "en": "Upper cut sheets reveal the paper beneath them."
+          },
+          {
+            "ja": "島をつなぐ細い継ぎ目と、切り抜きの窓。",
+            "en": "Narrow seams join islands beside cutout windows."
+          },
+          {
+            "ja": "奥へ重なる紙片と、見本を残した屏風。",
+            "en": "Deeper overlapping silhouettes surround an abandoned sample screen."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "layered-silhouette-screen"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t21-w02-stage-1",
+          "geographyPreset": "G04",
+          "generatorVariant": "t21-w02-physical-1",
+          "physicalPredicate": "T21-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t21:t21-w02-cut-sheets"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t21-w02-stage-2",
+          "geographyPreset": "G04",
+          "generatorVariant": "t21-w02-physical-2",
+          "physicalPredicate": "T21-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t21:t21-w02-cut-sheets"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t21-w02-stage-3",
+          "geographyPreset": "G04",
+          "generatorVariant": "t21-w02-physical-3",
+          "physicalPredicate": "T21-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t21:t21-w02-cut-sheets"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "artMediumContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w02-cut-sheet-mesh",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "artMediumContent": {
+        "schemaVersion": "t21-art-medium-content-v1",
+        "world": "W02",
+        "geographyPreset": "G04",
+        "chapters": [
+          "離れた紙と細い継ぎ目",
+          "ずれた切り口と裏の紙",
+          "重なる輪郭と覗き窓"
+        ],
+        "destinationLandmarkId": "layered-silhouette-screen",
+        "landmarkAsset": "core:obstacle-folding-screen",
+        "places": [
+          {
+            "id": "layered-silhouette-screen",
+            "nameJa": "重ね切りの見本屏風",
+            "asset": "core:obstacle-folding-screen"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL17",
+          "bindingId": "w02-cut-sheet-mesh",
+          "resourceRef": "mega-mega-expansion-t21:pl17-cut-sheet-mesh",
+          "projectionRevision": "pl17-cut-sheets-v1",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-21-03",
+      "slug": "art-w03",
+      "gate": "G21A",
+      "name": {
+        "ja": "ステンドグラスの庭",
+        "en": "Garden of Stained Glass"
+      },
+      "geography": {
+        "preset": "G34",
+        "size": 64,
+        "noiseABI": "mme-noise-v2",
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL42",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "voronoi-ecology",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "blank-paper",
+            "biome": "t21-blank-paper",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "pale-wash",
+            "biome": "t21-pale-wash",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "glass-light",
+            "biome": "t21-glass-light",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "abandoned-glass-prism",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t21-w03-exploration",
+        "archetypeId": "open-seam-walks-and-aperture-glass-courts",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t21-w03-depth",
+        "modelId": "d1-glass-thickness-aperture",
+        "progressionKey": "t21-w03-glass-depth",
+        "floors": [
+          {
+            "milestone": "thin-glass-open-courts",
+            "requiredLandmarkIds": [
+              "abandoned-glass-prism"
+            ]
+          },
+          {
+            "milestone": "thicker-coloured-enclosures",
+            "requiredLandmarkIds": [
+              "abandoned-glass-prism"
+            ]
+          },
+          {
+            "milestone": "narrow-apertures-inner-gardens",
+            "requiredLandmarkIds": [
+              "abandoned-glass-prism"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t21-w03-glass-garden",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-17-06",
+        "rationale": "Genuine runtime Raw Voronoi equality seams stay open while interior inset contours form coloured glass enclosures with geometric apertures and walkable small courts. Original G34 terrace roads remain exact. Neither climate beds nor rectangular glass corridors or paper islands."
+      },
+      "card": {
+        "summary": "Walk between colour-casting glass enclosures and find the quiet gardens through their apertures.",
+        "summaryJa": "色を落とすガラスの囲いを巡り、開口から静かな内庭を見つける。",
+        "hooks": [
+          {
+            "ja": "不規則な鉛の継ぎ目が続く外周道。",
+            "en": "Irregular lead seams remain exterior walks."
+          },
+          {
+            "ja": "厚みを持つ色ガラスと、開いた小さな庭。",
+            "en": "Thick coloured panes enclose small open gardens."
+          },
+          {
+            "ja": "奥ほど狭まる開口と、残されたプリズム。",
+            "en": "Narrower apertures surround an abandoned prism."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "abandoned-glass-prism"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t21-w03-stage-1",
+          "geographyPreset": "G34",
+          "generatorVariant": "t21-w03-physical-1",
+          "physicalPredicate": "T21-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t21:t21-w03-glass-garden"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t21-w03-stage-2",
+          "geographyPreset": "G34",
+          "generatorVariant": "t21-w03-physical-2",
+          "physicalPredicate": "T21-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t21:t21-w03-glass-garden"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t21-w03-stage-3",
+          "geographyPreset": "G34",
+          "generatorVariant": "t21-w03-physical-3",
+          "physicalPredicate": "T21-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t21:t21-w03-glass-garden"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "artMediumContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w03-glass-partition",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "artMediumContent": {
+        "schemaVersion": "t21-art-medium-content-v1",
+        "world": "W03",
+        "geographyPreset": "G34",
+        "chapters": [
+          "薄いガラスと外周の道",
+          "厚い色板と庭の入口",
+          "狭まる開口と奥の光"
+        ],
+        "destinationLandmarkId": "abandoned-glass-prism",
+        "landmarkAsset": "core:obstacle-mirror-prism",
+        "places": [
+          {
+            "id": "abandoned-glass-prism",
+            "nameJa": "庭に残された色分けのプリズム",
+            "asset": "core:obstacle-mirror-prism"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL42",
+          "bindingId": "w03-glass-partition",
+          "resourceRef": "mega-mega-expansion-t21:pl42-glass-partition",
+          "projectionRevision": "pl42-open-seams-glass-courts-v1",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-21-04",
+      "slug": "art-w04",
+      "gate": "G21B",
+      "name": {
+        "ja": "青写真の工業回廊",
+        "en": "Industrial Corridors of a Blueprint"
+      },
+      "geography": {
+        "preset": "G31",
+        "size": 64,
+        "noiseABI": "mme-noise-v2",
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL25",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "watershed-mosaic",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "blank-paper",
+            "biome": "t21-blank-paper",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "pale-wash",
+            "biome": "t21-pale-wash",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "cut-paper",
+            "biome": "t21-cut-paper",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "unfinished-master-drawing",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t21-w04-exploration",
+        "archetypeId": "drafted-trunks-service-stubs-and-open-bays",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t21-w04-depth",
+        "modelId": "d1-blueprint-extrusion",
+        "progressionKey": "t21-w04-blueprint-depth",
+        "floors": [
+          {
+            "milestone": "unfinished-footprints",
+            "requiredLandmarkIds": [
+              "unfinished-master-drawing"
+            ]
+          },
+          {
+            "milestone": "standing-drafted-enclosures",
+            "requiredLandmarkIds": [
+              "unfinished-master-drawing"
+            ]
+          },
+          {
+            "milestone": "deep-service-bays",
+            "requiredLandmarkIds": [
+              "unfinished-master-drawing"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t21-w04-blueprint-corridors",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-10-05",
+        "rationale": "Fresh genuine PL25 hierarchy on formal G31 drives cyanotype corridors, open-ended drafted building outlines and unfinished service bays. Source trunks and grammar stubs remain distinct. The drawing turns into walls with Depth, rather than a pipe motif, fixed machinery tour, glass partition or ink mass."
+      },
+      "card": {
+        "summary": "Walk through the unfinished industrial drawing, where white relationship lines lead into drafted service bays.",
+        "summaryJa": "工業原図の白い関係線を辿り、建ち上がる輪郭と行き止まりのサービス区画を探索する。",
+        "hooks": [
+          {
+            "ja": "青い余白に分かれる白い幹線。",
+            "en": "White trunk lines divide the cyanotype field."
+          },
+          {
+            "ja": "途中で止まる枝線と、未完成の作業区画。",
+            "en": "Half-edge stubs end in unfinished service bays."
+          },
+          {
+            "ja": "奥ほど立ち上がる図面の輪郭。",
+            "en": "Drafted footprints rise into real walls with Depth."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "unfinished-master-drawing"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t21-w04-stage-1",
+          "geographyPreset": "G31",
+          "generatorVariant": "t21-w04-physical-1",
+          "physicalPredicate": "T21-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t21:t21-w04-blueprint-corridors"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t21-w04-stage-2",
+          "geographyPreset": "G31",
+          "generatorVariant": "t21-w04-physical-2",
+          "physicalPredicate": "T21-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t21:t21-w04-blueprint-corridors"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t21-w04-stage-3",
+          "geographyPreset": "G31",
+          "generatorVariant": "t21-w04-physical-3",
+          "physicalPredicate": "T21-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t21:t21-w04-blueprint-corridors"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "artMediumContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w04-blueprint-hierarchy",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "artMediumContent": {
+        "schemaVersion": "t21-art-medium-content-v1",
+        "world": "W04",
+        "geographyPreset": "G31",
+        "chapters": [
+          "輪郭だけの工業原図",
+          "立ち上がる壁と幹線",
+          "厚い設備区画と止まる枝線"
+        ],
+        "destinationLandmarkId": "unfinished-master-drawing",
+        "landmarkAsset": "core:obstacle-navigation-console",
+        "places": [
+          {
+            "id": "unfinished-master-drawing",
+            "nameJa": "未完成の工業原図台",
+            "asset": "core:obstacle-navigation-console"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL25",
+          "bindingId": "w04-blueprint-hierarchy",
+          "resourceRef": "mega-mega-expansion-t21:pl25-blueprint-hierarchy",
+          "projectionRevision": "pl25-drafted-service-bays-v2",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-21-05",
+      "slug": "art-w05",
+      "gate": "G21B",
+      "name": {
+        "ja": "鉛筆線の峡谷",
+        "en": "Canyon of Pencil Lines"
+      },
+      "geography": {
+        "preset": "G19",
+        "size": 64,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL03",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "ridge-valley",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "blank-paper",
+            "biome": "t21-blank-paper",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "pale-wash",
+            "biome": "t21-pale-wash",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "dry-brush",
+            "biome": "t21-dry-brush",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "pencil-canyon-country",
+          "dx": 0,
+          "dy": 0,
+          "role": "scored-opposing-banks-and-dry-crossing",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "broken-graphite-needle",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t21-w05-exploration",
+        "archetypeId": "scored-opposing-banks-and-rubbed-gullies",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t21-w05-depth",
+        "modelId": "d1-pencil-pressure",
+        "progressionKey": "t21-w05-pencil-depth",
+        "floors": [
+          {
+            "milestone": "light-scored-banks",
+            "requiredLandmarkIds": [
+              "broken-graphite-needle"
+            ]
+          },
+          {
+            "milestone": "double-pressure-contours",
+            "requiredLandmarkIds": [
+              "broken-graphite-needle"
+            ]
+          },
+          {
+            "milestone": "deep-graphite-crossing",
+            "requiredLandmarkIds": [
+              "broken-graphite-needle"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t21-w05-pencil-canyon",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-14-01",
+        "rationale": "Real G19 opposite banks and limited dry crossing remain authoritative. Original PL03 scalar/ridge/inverse-valley output supports narrow contours and pressure widening, not PL22 warped cliff strata or filled W01 ink masses. Source contours, open rubbed paper and variable fragments guide exploratory choices without a fixed route or new renderer."
+      },
+      "card": {
+        "summary": "Cross a canyon drawn in pencil, where thin scored contours become real graphite ribs.",
+        "summaryJa": "細い芯線が実際の地形になる峡谷を横断し、擦れた余白と対岸の折れた芯柱を探す。",
+        "hooks": [
+          {
+            "ja": "地理の傾きに沿う細い平行線。",
+            "en": "Thin contours follow the real bank coordinate."
+          },
+          {
+            "ja": "稜線から広がる芯の圧と、残された白い抜け。",
+            "en": "Pencil pressure widens real ridges around surviving white gaps."
+          },
+          {
+            "ja": "谷にだけ残る消し跡と、対岸の芯柱。",
+            "en": "Rubbed paper in the gully and a graphite needle across the canyon."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "broken-graphite-needle"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t21-w05-stage-1",
+          "geographyPreset": "G19",
+          "generatorVariant": "t21-w05-physical-1",
+          "physicalPredicate": "T21-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t21:t21-w05-pencil-canyon"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t21-w05-stage-2",
+          "geographyPreset": "G19",
+          "generatorVariant": "t21-w05-physical-2",
+          "physicalPredicate": "T21-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t21:t21-w05-pencil-canyon"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t21-w05-stage-3",
+          "geographyPreset": "G19",
+          "generatorVariant": "t21-w05-physical-3",
+          "physicalPredicate": "T21-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t21:t21-w05-pencil-canyon"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "artMediumContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w05-graphite-relief",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "artMediumContent": {
+        "schemaVersion": "t21-art-medium-content-v1",
+        "world": "W05",
+        "geographyPreset": "G19",
+        "chapters": [
+          "浅い芯線と白い岸",
+          "重ね描きの傾斜",
+          "擦り込まれた深い谷"
+        ],
+        "destinationLandmarkId": "broken-graphite-needle",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "broken-graphite-needle",
+            "nameJa": "対岸の折れた芯柱",
+            "asset": "core:obstacle-standing-stone"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL03",
+          "bindingId": "w05-graphite-relief",
+          "resourceRef": "mega-mega-expansion-t21:pl03-graphite-relief",
+          "projectionRevision": "pl03-scored-gullies-v1",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-21-06",
+      "slug": "art-w06",
+      "gate": "G21B",
+      "name": {
+        "ja": "紙層の入れ子街",
+        "en": "Nested Town of Paper Layers"
+      },
+      "geography": {
+        "preset": "G36",
+        "size": 64,
+        "noiseABI": "mme-noise-v2",
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL27",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "nested-biomes",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "blank-paper",
+            "biome": "t21-blank-paper",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "pale-wash",
+            "biome": "t21-pale-wash",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "cut-paper",
+            "biome": "t21-cut-paper",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "innermost-paper-press",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t21-w06-exploration",
+        "archetypeId": "finite-paper-districts-inside-folded-districts",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t21-w06-depth",
+        "modelId": "d1-finite-paper-layers",
+        "progressionKey": "t21-w06-paper-layer-depth",
+        "floors": [
+          {
+            "milestone": "outer-folds-and-open-courts",
+            "requiredLandmarkIds": [
+              "innermost-paper-press"
+            ]
+          },
+          {
+            "milestone": "districts-inside-the-sheet",
+            "requiredLandmarkIds": [
+              "innermost-paper-press"
+            ]
+          },
+          {
+            "milestone": "small-streets-within-folds",
+            "requiredLandmarkIds": [
+              "innermost-paper-press"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t21-w06-nested-paper-town",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-06-06",
+        "rationale": "Original build-time PL27 leaf/ancestor rectangles fit seed-specific formal G36 rec/gap fields into finite paper districts with nested courts, layers and thresholds. Source dimensions, orientation, fit and conditional adoption vary actual space; this is not an unchanged16-room stamp, earthen dwelling, glass court or blue drafting bay."
+      },
+      "card": {
+        "summary": "Walk a town folded inside larger paper districts, following thresholds to a real inner press.",
+        "summaryJa": "大きな紙街区の内側に小さな街路が入り込み、折れ目の閾を越えて奥の刷り台を探す。",
+        "hooks": [
+          {
+            "ja": "大きな囲いの内側に、さらに小さな紙の街区。",
+            "en": "Smaller paper districts within larger enclosures."
+          },
+          {
+            "ja": "地理の階層と形文法がずれる場所に残る、通れる隙間。",
+            "en": "Walkable seams where the real hierarchy and grammar do not quite coincide."
+          },
+          {
+            "ja": "紙をめくるように増す内外の関係と、静かな刷り台。",
+            "en": "Nested thresholds and a quiet inner press."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "innermost-paper-press"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t21-w06-stage-1",
+          "geographyPreset": "G36",
+          "generatorVariant": "t21-w06-physical-1",
+          "physicalPredicate": "T21-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t21:t21-w06-nested-paper-town"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t21-w06-stage-2",
+          "geographyPreset": "G36",
+          "generatorVariant": "t21-w06-physical-2",
+          "physicalPredicate": "T21-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t21:t21-w06-nested-paper-town"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t21-w06-stage-3",
+          "geographyPreset": "G36",
+          "generatorVariant": "t21-w06-physical-3",
+          "physicalPredicate": "T21-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t21:t21-w06-nested-paper-town"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "artMediumContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "artMediumContent": {
+        "schemaVersion": "t21-art-medium-content-v1",
+        "world": "W06",
+        "geographyPreset": "G36",
+        "chapters": [
+          "外側の折り目と開いた庭",
+          "街区の中の小さな街区",
+          "折り込まれた紙の路地"
+        ],
+        "destinationLandmarkId": "innermost-paper-press",
+        "landmarkAsset": "core:obstacle-machine-press",
+        "places": [
+          {
+            "id": "innermost-paper-press",
+            "nameJa": "入れ子の奥の刷り台",
+            "asset": "core:obstacle-machine-press"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL27",
+          "projectionRevision": "pl27-finite-paper-town-v1",
+          "file": "authoring/mme/content/sources/t21-paper-town-pl27.v1.json",
+          "fileSha256": "a09c6951472e53e51bbdc1abf5df6b16e92907ab8de4174b2299a45a10d9c8d1",
+          "librarySha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "poolSha256": "d44070d91b36799958876fb38cc2e254b651f79abbe9e7b500c66aeddecbb5d2"
+        }
+      }
+    }
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "colorGrading": [
+          {
+            "strength": 0.6,
+            "type": "desaturation"
+          },
+          {
+            "color": "#f0d8a8",
+            "strength": 0.1,
+            "type": "color-tint"
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.3,
+          "palette": {
+            "accent": "#3a3a3a",
+            "base": "#ece4d0",
+            "body": "#2a2a2a",
+            "emissive": "#f8f4ea",
+            "leaf": "#3a3a38",
+            "line": "#1c1c1e",
+            "outline": "#0c0c0c",
+            "petal": "#5a5a58",
+            "secondary": "#a8a49c",
+            "stem": "#1a1a1a",
+            "thorn": "#101010"
+          },
+          "theme": "core:scene-paper-ink"
+        },
+        "decorationSets": [],
+        "description": "Variable physical warped ink crests and unpainted open page; sparse pines and inkstone traces.",
+        "fog": {
+          "color": "#f4efe4",
+          "mode": "drifting-bands",
+          "opacity": 0.16,
+          "scale": 1.6,
+          "speed": 0.06
+        },
+        "id": "t21-w01-ink-margins",
+        "lighting": {
+          "ambientColor": "#fffaf0",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "筆稜と白い余白",
+        "surfaceTreatmentSets": [
+          "st-t21-paper",
+          "st-t21-ink-mass",
+          "st-t21-wash-bleed",
+          "t21-w01-pale-wash",
+          "t21-w01-dry-grain"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t21",
+          "vs-t21-a",
+          "openness-margins",
+          "density-empty",
+          "register-ink-painting",
+          "mood-contemplative",
+          "scale-sheet-landscape",
+          "light-paper-white"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "strength": 0.6,
+            "type": "desaturation"
+          },
+          {
+            "color": "#f0d8a8",
+            "strength": 0.1,
+            "type": "color-tint"
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.3,
+          "palette": {
+            "accent": "#3a3a3a",
+            "base": "#ece4d0",
+            "body": "#2a2a2a",
+            "emissive": "#f8f4ea",
+            "leaf": "#3a3a38",
+            "line": "#1c1c1e",
+            "outline": "#0c0c0c",
+            "petal": "#5a5a58",
+            "secondary": "#a8a49c",
+            "stem": "#1a1a1a",
+            "thorn": "#101010"
+          },
+          "theme": "core:scene-paper-ink"
+        },
+        "decorationSets": [],
+        "description": "Presentation successor: opaque warm paper suppresses ash/gravel grain; dilute wash and dark ink remain physically identical. Original Scene is retained for real old saves.",
+        "fog": {
+          "color": "#f4efe4",
+          "mode": "drifting-bands",
+          "opacity": 0.08,
+          "scale": 1.6,
+          "speed": 0.06
+        },
+        "id": "t21-w01-ink-margins-v2",
+        "lighting": {
+          "ambientColor": "#fffaf0",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "白い紙面と濃墨の山体",
+        "surfaceTreatmentSets": [
+          "t21-w01-paper-sheet-v2",
+          "t21-w01-wash-pool-v2",
+          "t21-w01-dry-stroke-v2",
+          "t21-w01-ink-body-v2",
+          "t21-w01-water-ink-v2",
+          "st-t21-wash-bleed"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t21",
+          "vs-t21-a",
+          "openness-margins",
+          "density-empty",
+          "register-ink-painting",
+          "mood-contemplative",
+          "scale-sheet-landscape",
+          "light-paper-white"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "strength": 0.6,
+            "type": "desaturation"
+          },
+          {
+            "color": "#f0d8a8",
+            "strength": 0.1,
+            "type": "color-tint"
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.3,
+          "palette": {
+            "accent": "#3a3a3a",
+            "base": "#ece4d0",
+            "body": "#2a2a2a",
+            "emissive": "#f8f4ea",
+            "leaf": "#3a3a38",
+            "line": "#1c1c1e",
+            "outline": "#0c0c0c",
+            "petal": "#5a5a58",
+            "secondary": "#a8a49c",
+            "stem": "#1a1a1a",
+            "thorn": "#101010"
+          },
+          "theme": "core:scene-paper-ink"
+        },
+        "decorationSets": [],
+        "description": "Continuous paper/ink presentation. Set density4 compensates existing standard/light quality density; floor tint is nonblocking and covers critical ground without painting actors or objects. Original v1/v2 resources retained.",
+        "fog": {
+          "color": "#f4efe4",
+          "mode": "drifting-bands",
+          "opacity": 0.08,
+          "scale": 1.6,
+          "speed": 0.06
+        },
+        "id": "t21-w01-ink-margins-v3",
+        "lighting": {
+          "ambientColor": "#fffaf0",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "白い紙面と濃墨の山体",
+        "surfaceTreatmentSets": [
+          "t21-w01-paper-sheet-v3",
+          "t21-w01-wash-pool-v3",
+          "t21-w01-dry-stroke-v3",
+          "t21-w01-ink-body-v3",
+          "t21-w01-water-ink-v3",
+          "st-t21-wash-bleed"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t21",
+          "vs-t21-a",
+          "openness-margins",
+          "density-empty",
+          "register-ink-painting",
+          "mood-contemplative",
+          "scale-sheet-landscape",
+          "light-paper-white"
+        ]
+      },
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.3,
+          "palette": {
+            "accent": "#bb7359",
+            "base": "#eee5cb",
+            "body": "#38676a",
+            "emissive": "#f8f4ea",
+            "leaf": "#3a3a38",
+            "line": "#364c4d",
+            "outline": "#23383c",
+            "petal": "#5a5a58",
+            "secondary": "#c49463",
+            "stem": "#1a1a1a",
+            "thorn": "#101010"
+          },
+          "theme": "core:scene-paper-ink"
+        },
+        "decorationSets": [],
+        "description": "Genuine archipelago with muted cut sheets, exposed undersides, dark raised paper rims and narrow sea seams.",
+        "fog": {
+          "color": "#bfc7c4",
+          "mode": "drifting-bands",
+          "opacity": 0.05,
+          "scale": 1.6,
+          "speed": 0.06
+        },
+        "id": "t21-w02-cut-sheets",
+        "lighting": {
+          "ambientColor": "#fffaf0",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "切り口と重なる紙面",
+        "surfaceTreatmentSets": [
+          "t21-w02-backing",
+          "t21-w02-sheet",
+          "t21-w02-overlap",
+          "t21-w02-seam",
+          "t21-w02-raised-rim",
+          "t21-w02-sea"
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "cut-paper",
+          "overlapping-sheets",
+          "archipelago"
+        ]
+      },
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.3,
+          "palette": {
+            "accent": "#b86582",
+            "base": "#eef0e4",
+            "body": "#6d9192",
+            "emissive": "#e9dcb0",
+            "leaf": "#3a3a38",
+            "line": "#333c42",
+            "outline": "#252a34",
+            "petal": "#5a5a58",
+            "secondary": "#afc6a6",
+            "stem": "#1a1a1a",
+            "thorn": "#101010"
+          },
+          "theme": "core:scene-crystal-geometric"
+        },
+        "decorationSets": [],
+        "description": "Open equality seams surround coloured solid glass contours with physical apertures and quiet garden courts. Static ground colour is a design projection; no ray tracing.",
+        "fog": {
+          "color": "#bfc7c4",
+          "mode": "drifting-bands",
+          "opacity": 0.025,
+          "scale": 1.6,
+          "speed": 0.06
+        },
+        "id": "t21-w03-glass-garden",
+        "lighting": {
+          "ambientColor": "#fffaf0",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "鉛の外周道と色ガラスの庭",
+        "surfaceTreatmentSets": [
+          "t21-w03-walk",
+          "t21-w03-rose-light",
+          "t21-w03-amber-light",
+          "t21-w03-green-light",
+          "t21-w03-rose-pane",
+          "t21-w03-amber-pane",
+          "t21-w03-green-pane"
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "stained-glass",
+          "irregular-courts",
+          "apertures"
+        ]
+      },
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.3,
+          "palette": {
+            "accent": "#f0d19a",
+            "base": "#163b61",
+            "body": "#3b6d8f",
+            "emissive": "#e9dcb0",
+            "leaf": "#3a3a38",
+            "line": "#d7f4ee",
+            "outline": "#08243c",
+            "petal": "#5a5a58",
+            "secondary": "#678e9e",
+            "stem": "#1a1a1a",
+            "thorn": "#101010"
+          },
+          "theme": "core:scene-industrial-factory"
+        },
+        "decorationSets": [],
+        "description": "A cyanotype drawing of industrial relationships: pale floor lines, dark blue open sheet, and raised white building outlines. Existing renderer and collision geometry only.",
+        "fog": {
+          "color": "#123d63",
+          "mode": "drifting-bands",
+          "opacity": 0.02,
+          "scale": 1.6,
+          "speed": 0.06
+        },
+        "id": "t21-w04-blueprint-corridors",
+        "lighting": {
+          "ambientColor": "#fffaf0",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "青写真の工業原図",
+        "surfaceTreatmentSets": [
+          "t21-w04-sheet",
+          "t21-w04-trunk",
+          "t21-w04-service",
+          "t21-w04-raised"
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "blueprint",
+          "industrial-drawing",
+          "service-bays"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "strength": 0.6,
+            "type": "desaturation"
+          },
+          {
+            "color": "#f0d8a8",
+            "strength": 0.1,
+            "type": "color-tint"
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.3,
+          "palette": {
+            "accent": "#67645d",
+            "base": "#ede9df",
+            "body": "#a8a5a0",
+            "emissive": "#e9e3d0",
+            "leaf": "#3a3a38",
+            "line": "#4c4b4b",
+            "outline": "#2e3034",
+            "petal": "#5a5a58",
+            "secondary": "#d3cec2",
+            "stem": "#1a1a1a",
+            "thorn": "#101010"
+          },
+          "theme": "core:scene-paper-ink"
+        },
+        "decorationSets": [],
+        "description": "Real dry G19 canyon banks with narrow graphite contours, rubbed paper and pressure-grown collision ribs. Existing renderer, no simulated pencil physics.",
+        "fog": {
+          "color": "#ddd8ca",
+          "mode": "drifting-bands",
+          "opacity": 0.018,
+          "scale": 1.8,
+          "speed": 0.025
+        },
+        "id": "t21-w05-pencil-canyon",
+        "lighting": {
+          "ambientColor": "#fffaf0",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "鉛筆で刻まれた峡谷",
+        "surfaceTreatmentSets": [
+          "t21-w05-paper",
+          "t21-w05-rubbed",
+          "t21-w05-hatch",
+          "t21-w05-graphite"
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "pencil-canyon",
+          "scored-contours"
+        ]
+      },
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.3,
+          "palette": {
+            "accent": "#b4775b",
+            "base": "#e8d9be",
+            "body": "#cfb38f",
+            "emissive": "#e9dcb0",
+            "leaf": "#3a3a38",
+            "line": "#704d3e",
+            "outline": "#422c27",
+            "petal": "#5a5a58",
+            "secondary": "#f7eddb",
+            "stem": "#1a1a1a",
+            "thorn": "#101010"
+          },
+          "theme": "core:scene-ancient-ruins"
+        },
+        "decorationSets": [],
+        "description": "Finite nested paper streets: warm paper floors, terracotta-colored raised folds and pale inner sheets. Geography remains exposed at protected boundaries.",
+        "fog": {
+          "mode": "drifting-bands",
+          "color": "#cdb49a",
+          "opacity": 0.02,
+          "scale": 1.6,
+          "speed": 0.04
+        },
+        "id": "t21-w06-nested-paper-town",
+        "lighting": {
+          "ambientColor": "#fffaf0",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "紙街区の重なる余白",
+        "surfaceTreatmentSets": [
+          "t21-w06-paper",
+          "t21-w06-pressed",
+          "t21-w06-inner",
+          "t21-w06-raised"
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "blueprint",
+          "industrial-drawing",
+          "service-bays"
+        ]
+      }
+    ],
+    "surfaceTreatmentSets": [
+      {
+        "id": "t21-w01-pale-wash",
+        "name": "t21-w01-pale-wash",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "decorationDensity": 1,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-gravel"
+          ]
+        },
+        "entries": [
+          {
+            "id": "wash",
+            "minimumQuality": "light",
+            "opacity": 0.4,
+            "tint": "#a8a49c"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "material-medium"
+        ]
+      },
+      {
+        "id": "t21-w01-dry-grain",
+        "name": "t21-w01-dry-grain",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "decorationDensity": 1,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-rough-rock"
+          ]
+        },
+        "entries": [
+          {
+            "id": "wash",
+            "minimumQuality": "light",
+            "opacity": 0.4,
+            "tint": "#777570"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "material-medium"
+        ]
+      },
+      {
+        "id": "t21-w01-paper-sheet-v2",
+        "name": "Warm unpainted paper",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "decorationDensity": 1,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "entries": [
+          {
+            "id": "medium-ground",
+            "minimumQuality": "light",
+            "opacity": 0.96,
+            "tint": "#eee8d7"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "medium-v2"
+        ]
+      },
+      {
+        "id": "t21-w01-wash-pool-v2",
+        "name": "Dilute ink wash",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "decorationDensity": 1,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-gravel"
+          ]
+        },
+        "entries": [
+          {
+            "id": "medium-ground",
+            "minimumQuality": "light",
+            "opacity": 0.87,
+            "tint": "#bcbab0"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "medium-v2"
+        ]
+      },
+      {
+        "id": "t21-w01-dry-stroke-v2",
+        "name": "Dry brush remnant",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "decorationDensity": 1,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-rough-rock"
+          ]
+        },
+        "entries": [
+          {
+            "id": "medium-ground",
+            "minimumQuality": "light",
+            "opacity": 0.86,
+            "tint": "#918f86"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "medium-v2"
+        ]
+      },
+      {
+        "id": "t21-w01-ink-body-v2",
+        "name": "Deposited black ink",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "decorationDensity": 1,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-cliff-rock",
+            "wall-cave-rock",
+            "surface-rough-rock-as-wall",
+            "surface-cliff-as-wall"
+          ]
+        },
+        "entries": [
+          {
+            "id": "medium-ground",
+            "minimumQuality": "light",
+            "opacity": 0.98,
+            "tint": "#242422"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "medium-v2"
+        ]
+      },
+      {
+        "id": "t21-w01-water-ink-v2",
+        "name": "Grisaille water outside the paper",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "decorationDensity": 1,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "surface-deep-water-as-wall",
+            "surface-shallow-water-as-wall"
+          ]
+        },
+        "entries": [
+          {
+            "id": "medium-ground",
+            "minimumQuality": "light",
+            "opacity": 0.93,
+            "tint": "#656763"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "medium-v2"
+        ]
+      },
+      {
+        "id": "t21-w01-paper-sheet-v3",
+        "name": "Warm unpainted paper",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "entries": [
+          {
+            "id": "medium-ground",
+            "minimumQuality": "light",
+            "opacity": 0.96,
+            "tint": "#eee8d7"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "medium-v2"
+        ]
+      },
+      {
+        "id": "t21-w01-wash-pool-v3",
+        "name": "Dilute ink wash",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-gravel"
+          ]
+        },
+        "entries": [
+          {
+            "id": "medium-ground",
+            "minimumQuality": "light",
+            "opacity": 0.87,
+            "tint": "#bcbab0"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "medium-v2"
+        ]
+      },
+      {
+        "id": "t21-w01-dry-stroke-v3",
+        "name": "Dry brush remnant",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-rough-rock"
+          ]
+        },
+        "entries": [
+          {
+            "id": "medium-ground",
+            "minimumQuality": "light",
+            "opacity": 0.86,
+            "tint": "#918f86"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "medium-v2"
+        ]
+      },
+      {
+        "id": "t21-w01-ink-body-v3",
+        "name": "Deposited black ink",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "entries": [
+          {
+            "id": "medium-ground",
+            "minimumQuality": "light",
+            "opacity": 0.98,
+            "tint": "#242422"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "medium-v2"
+        ]
+      },
+      {
+        "id": "t21-w01-water-ink-v3",
+        "name": "Grisaille water outside the paper",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "surface-deep-water-as-wall",
+            "surface-shallow-water-as-wall"
+          ]
+        },
+        "entries": [
+          {
+            "id": "medium-ground",
+            "minimumQuality": "light",
+            "opacity": 0.93,
+            "tint": "#656763"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "medium-v2"
+        ]
+      },
+      {
+        "id": "t21-w02-backing",
+        "name": "backing",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "entries": [
+          {
+            "id": "cut-paper-ground",
+            "minimumQuality": "light",
+            "opacity": 0.98,
+            "tint": "#eee5cb"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "cut-paper"
+        ],
+        "filters": {
+          "floorMaterials": [
+            "surface-snow"
+          ]
+        }
+      },
+      {
+        "id": "t21-w02-sheet",
+        "name": "sheet",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "entries": [
+          {
+            "id": "cut-paper-ground",
+            "minimumQuality": "light",
+            "opacity": 0.98,
+            "tint": "#c6926a"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "cut-paper"
+        ],
+        "filters": {
+          "floorMaterials": [
+            "surface-sand"
+          ]
+        }
+      },
+      {
+        "id": "t21-w02-overlap",
+        "name": "overlap",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "entries": [
+          {
+            "id": "cut-paper-ground",
+            "minimumQuality": "light",
+            "opacity": 0.98,
+            "tint": "#638c87"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "cut-paper"
+        ],
+        "filters": {
+          "floorMaterials": [
+            "surface-gravel"
+          ]
+        }
+      },
+      {
+        "id": "t21-w02-seam",
+        "name": "seam",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "entries": [
+          {
+            "id": "cut-paper-ground",
+            "minimumQuality": "light",
+            "opacity": 0.98,
+            "tint": "#e7d6ad"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "cut-paper"
+        ],
+        "filters": {
+          "floorMaterials": [
+            "surface-ash"
+          ]
+        }
+      },
+      {
+        "id": "t21-w02-raised-rim",
+        "name": "raised-rim",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "entries": [
+          {
+            "id": "cut-paper-ground",
+            "minimumQuality": "light",
+            "opacity": 0.98,
+            "tint": "#365b5c"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "cut-paper"
+        ],
+        "filters": {
+          "wallMaterials": [
+            "wall-crystal"
+          ]
+        }
+      },
+      {
+        "id": "t21-w02-sea",
+        "name": "sea",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "entries": [
+          {
+            "id": "cut-paper-ground",
+            "minimumQuality": "light",
+            "opacity": 0.98,
+            "tint": "#273b4e"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "cut-paper"
+        ],
+        "filters": {
+          "wallMaterials": [
+            "surface-deep-water-as-wall",
+            "surface-shallow-water-as-wall"
+          ]
+        }
+      },
+      {
+        "id": "t21-w03-walk",
+        "name": "walk",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-polished-stone"
+          ]
+        },
+        "entries": [
+          {
+            "id": "glass-colour",
+            "minimumQuality": "light",
+            "opacity": 0.96,
+            "tint": "#565962"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "stained-glass"
+        ]
+      },
+      {
+        "id": "t21-w03-rose-light",
+        "name": "rose-light",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-snow"
+          ]
+        },
+        "entries": [
+          {
+            "id": "glass-colour",
+            "minimumQuality": "light",
+            "opacity": 0.96,
+            "tint": "#e6bdc8"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "stained-glass"
+        ]
+      },
+      {
+        "id": "t21-w03-amber-light",
+        "name": "amber-light",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-sand"
+          ]
+        },
+        "entries": [
+          {
+            "id": "glass-colour",
+            "minimumQuality": "light",
+            "opacity": 0.96,
+            "tint": "#e8d49b"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "stained-glass"
+        ]
+      },
+      {
+        "id": "t21-w03-green-light",
+        "name": "green-light",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-moss"
+          ]
+        },
+        "entries": [
+          {
+            "id": "glass-colour",
+            "minimumQuality": "light",
+            "opacity": 0.96,
+            "tint": "#aac9b0"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "stained-glass"
+        ]
+      },
+      {
+        "id": "t21-w03-rose-pane",
+        "name": "rose-pane",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-crystal"
+          ]
+        },
+        "entries": [
+          {
+            "id": "glass-colour",
+            "minimumQuality": "light",
+            "opacity": 0.96,
+            "tint": "#98516c"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "stained-glass"
+        ]
+      },
+      {
+        "id": "t21-w03-amber-pane",
+        "name": "amber-pane",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-ice"
+          ]
+        },
+        "entries": [
+          {
+            "id": "glass-colour",
+            "minimumQuality": "light",
+            "opacity": 0.96,
+            "tint": "#a28a42"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "stained-glass"
+        ]
+      },
+      {
+        "id": "t21-w03-green-pane",
+        "name": "green-pane",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-brick"
+          ]
+        },
+        "entries": [
+          {
+            "id": "glass-colour",
+            "minimumQuality": "light",
+            "opacity": 0.96,
+            "tint": "#416b66"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "stained-glass"
+        ]
+      },
+      {
+        "id": "t21-w04-sheet",
+        "name": "sheet",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-concrete"
+          ]
+        },
+        "entries": [
+          {
+            "id": "cyanotype",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#163b61"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "blueprint"
+        ]
+      },
+      {
+        "id": "t21-w04-trunk",
+        "name": "trunk",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-polished-stone"
+          ]
+        },
+        "entries": [
+          {
+            "id": "cyanotype",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#92c1cd"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "blueprint"
+        ]
+      },
+      {
+        "id": "t21-w04-service",
+        "name": "service",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-metal-floor"
+          ]
+        },
+        "entries": [
+          {
+            "id": "cyanotype",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#496f87"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "blueprint"
+        ]
+      },
+      {
+        "id": "t21-w04-raised",
+        "name": "raised",
+        "target": "wall",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-concrete"
+          ]
+        },
+        "entries": [
+          {
+            "id": "cyanotype",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#f0e8cb"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "blueprint"
+        ]
+      },
+      {
+        "id": "t21-w05-paper",
+        "name": "paper",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-ash"
+          ]
+        },
+        "entries": [
+          {
+            "id": "pencil",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#f2eee3"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "pencil",
+          "relief"
+        ]
+      },
+      {
+        "id": "t21-w05-rubbed",
+        "name": "rubbed",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-sand"
+          ]
+        },
+        "entries": [
+          {
+            "id": "pencil",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#e4e0d5"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "pencil",
+          "relief"
+        ]
+      },
+      {
+        "id": "t21-w05-hatch",
+        "name": "hatch",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-gravel"
+          ]
+        },
+        "entries": [
+          {
+            "id": "pencil",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#9b9995"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "pencil",
+          "relief"
+        ]
+      },
+      {
+        "id": "t21-w05-graphite",
+        "name": "graphite",
+        "target": "wall",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-cliff-rock"
+          ]
+        },
+        "entries": [
+          {
+            "id": "pencil",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#37383b"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "pencil",
+          "relief"
+        ]
+      },
+      {
+        "id": "t21-w06-paper",
+        "name": "paper",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-concrete"
+          ]
+        },
+        "entries": [
+          {
+            "id": "paper-layer",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#eee5d3"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "finite-paper-town"
+        ]
+      },
+      {
+        "id": "t21-w06-pressed",
+        "name": "pressed",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-sand"
+          ]
+        },
+        "entries": [
+          {
+            "id": "paper-layer",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#cfb995"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "finite-paper-town"
+        ]
+      },
+      {
+        "id": "t21-w06-inner",
+        "name": "inner",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-wood-floor"
+          ]
+        },
+        "entries": [
+          {
+            "id": "paper-layer",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#e5c6b7"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "finite-paper-town"
+        ]
+      },
+      {
+        "id": "t21-w06-raised",
+        "name": "raised",
+        "target": "wall",
+        "criticalCellExclusion": false,
+        "decorationDensity": 4,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-concrete"
+          ]
+        },
+        "entries": [
+          {
+            "id": "paper-layer",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#8b604e"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t21",
+          "finite-paper-town"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Only completed World01 is implemented. Other Worlds remain design context.",
+    "Old Primary1/Secondary2-4/Minor4-12 is preserved in the World01 quantity successor; mandatory physical inkstone1, optional impressions/seams vary.",
+    "Explicit generation-v2/noise-v2 and Library-v2 authentic PL22; source normal generation identity is not imported into legacy Worlds.",
+    "W01 presentation v2 adds a new Scene/treatments only. Original Scene/resources remain exact for genuine old profiles; GEN/source/physics are preserved and compared.",
+    "Presentation-v3 corrects author density settings proven by actual v2 cell readback: original v2 coverage1520/2504 standard and674/2504 light; density4 covers2502 and floor-only critical opt-out covers remaining2. ecotone nonzero cells0.",
+    "G21B World05 adds genuine PL03 scored contours on actual G19, separate from ink masses and blueprint rooms. Earlier World01–04 canonical resources and GEN remain unchanged; World06 is not implemented."
+  ]
+}

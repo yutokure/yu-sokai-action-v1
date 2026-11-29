@@ -1,0 +1,198 @@
+{
+  "api": "3.0",
+  "minimumRuntime": "4.0.0",
+  "features": [
+    "global-field-seeding-v1",
+    "indexed-map-output-v1",
+    "local-biome-scenes-v1",
+    "filtered-decorations-v1",
+    "candidate-landmarks-v1",
+    "fixed-region-map-v1",
+    "resource-federation-v1",
+    "terrain-modifiers-v1",
+    "terrain-modifiers-v2",
+    "modifier-kernels-v1",
+    "core-procedural-assets-v1",
+    "fantasy-exploration-v2"
+  ],
+  "kind": "map-visual",
+  "id": "fantasy-crown",
+  "name": "Fantasy Realms: 王冠諸国",
+  "version": "1.2.0",
+  "author": "Fantasy Realms Project",
+  "description": "国家が滅びても道、広場、城壁の軸線は土地の秩序として残り続ける。",
+  "mediaProfile": "large",
+  "imports": [
+    {
+      "pack": "fantasy-realms-core",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "decorationSet:shared-motifs",
+        "animation:star-gate-pulse",
+        "particleEmitter:gate-dust"
+      ]
+    }
+  ],
+  "content": {
+    "generators": "generators/worlds.json",
+    "modifiers": "generators/modifiers.json",
+    "biomes": "biomes/locales.json",
+    "imageAtlases": "visuals/atlases.json",
+    "materialSets": "visuals/materials.json",
+    "visualScenes": "visuals/scenes.json",
+    "decorationSets": "visuals/decorations.json",
+    "animations": "visuals/animations.json",
+    "particleEmitters": "visuals/particles.json",
+    "audioScenes": "audio/scenes.json",
+    "fixedMaps": "maps/fixed-maps.json",
+    "realmProfiles": "realms/profile.json",
+    "palettes": "realms/palette.json",
+    "assetCollections": "realms/collections.json",
+    "objectSets": "visuals/objects.json",
+    "audioAssets": "audio/assets.json"
+  },
+  "defaultVisualScene": "scene-fringe",
+  "defaultAudioScene": "audio-locale-fringe",
+  "usePolicy": "allow-list",
+  "exports": {
+    "generator": [
+      "royal-capital",
+      "ring-fortress",
+      "market-city",
+      "border-hamlets",
+      "kings-road",
+      "abandoned-garden-maze",
+      "castle-waterworks",
+      "old-battlefield",
+      "kingdom-convergence"
+    ],
+    "modifier": [
+      "crown-aura",
+      "crown-patina",
+      "crown-growth",
+      "crown-path",
+      "crown-scar",
+      "crown-current"
+    ],
+    "biome": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "visualScene": [
+      "scene-fringe",
+      "scene-threshold",
+      "scene-wound",
+      "scene-heart",
+      "scene-echo",
+      "scene-afterglow"
+    ],
+    "materialSet": [
+      "materials"
+    ],
+    "imageAtlas": [
+      "atlas"
+    ],
+    "decorationSet": [
+      "decor-fringe",
+      "decor-threshold",
+      "decor-wound",
+      "decor-heart",
+      "decor-echo",
+      "decor-afterglow",
+      "origin-landmarks",
+      "regional-landmarks",
+      "procedural-decor"
+    ],
+    "animation": [
+      "ambient-animation-1",
+      "ambient-animation-2",
+      "ambient-animation-3",
+      "ambient-animation-4",
+      "ambient-animation-5",
+      "ambient-animation-6",
+      "ambient-animation-7",
+      "ambient-animation-8"
+    ],
+    "particleEmitter": [
+      "particle-1",
+      "particle-2",
+      "particle-3",
+      "particle-4",
+      "particle-5",
+      "particle-6",
+      "particle-7",
+      "particle-8",
+      "particle-9",
+      "particle-10"
+    ],
+    "audioScene": [
+      "audio-locale-fringe",
+      "audio-locale-threshold",
+      "audio-locale-wound",
+      "audio-locale-heart",
+      "audio-locale-echo",
+      "audio-locale-afterglow",
+      "audio-royal-capital",
+      "audio-ring-fortress",
+      "audio-market-city",
+      "audio-border-hamlets",
+      "audio-kings-road",
+      "audio-abandoned-garden-maze",
+      "audio-castle-waterworks",
+      "audio-old-battlefield",
+      "audio-kingdom-convergence",
+      "audio-throne-forecourt"
+    ],
+    "fixedMap": [
+      "throne-forecourt"
+    ],
+    "realmProfile": [
+      "profile"
+    ],
+    "palette": [
+      "palette"
+    ],
+    "assetCollection": [
+      "realm-assets"
+    ],
+    "objectSet": [
+      "objects"
+    ],
+    "audioAsset": [
+      "bgm-1",
+      "bgm-2",
+      "ambient-1",
+      "ambient-2",
+      "ambient-3",
+      "ambient-4",
+      "ambient-5",
+      "ambient-6",
+      "ambient-7",
+      "ambient-8",
+      "intermittent-1",
+      "intermittent-2",
+      "intermittent-3",
+      "intermittent-4",
+      "intermittent-5",
+      "intermittent-6",
+      "intermittent-7",
+      "intermittent-8",
+      "intermittent-9",
+      "intermittent-10",
+      "intermittent-11",
+      "intermittent-12",
+      "intermittent-13",
+      "intermittent-14",
+      "intermittent-15",
+      "intermittent-16",
+      "positional-1",
+      "positional-2",
+      "positional-3",
+      "positional-4"
+    ]
+  }
+}

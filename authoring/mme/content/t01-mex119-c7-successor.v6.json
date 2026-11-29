@@ -1,0 +1,2001 @@
+{
+  "schemaVersion": "mme-category-content-v1",
+  "categoryId": "T01",
+  "categoryNameJa": "自然",
+  "packageId": "mega-mega-expansion-t01",
+  "version": "1.0.6",
+  "activeGates": [
+    "G01A",
+    "G01B"
+  ],
+  "visualBundleCategory": "T01",
+  "audioSceneId": "as-t01",
+  "atmosphereProfileId": "AP-T01",
+  "biomes": [
+    {
+      "id": "t01-wind-prairie",
+      "name": "T01 Wind Prairie",
+      "description": "Exposed prairie that the wind keeps low and open.",
+      "tags": [
+        "mme",
+        "t01",
+        "open"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t01:vs-t01-a"
+    },
+    {
+      "id": "t01-canopy-forest",
+      "name": "T01 Canopy Forest",
+      "description": "Closed, shaded forest: groves, fog-drip stands and old growth.",
+      "tags": [
+        "mme",
+        "t01",
+        "forest"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t01:vs-t01-b"
+    },
+    {
+      "id": "t01-spring-wetland",
+      "name": "T01 Spring Wetland",
+      "description": "Saturated ground around springs, hollows and floodwater.",
+      "tags": [
+        "mme",
+        "t01",
+        "wet"
+      ],
+      "generator": "worldgen-biomes:spring-fed-channels",
+      "visualScene": "mega-mega-expansion-t01:vs-t01-b"
+    },
+    {
+      "id": "t01-burn-scar-badlands",
+      "name": "T01 Burn Scar",
+      "description": "Ash ground that disturbance has stripped back to pioneers.",
+      "tags": [
+        "mme",
+        "t01",
+        "disturbed"
+      ],
+      "generator": "worldgen-biomes:rocky-badlands",
+      "visualScene": "mega-mega-expansion-t01:vs-t01-c"
+    },
+    {
+      "id": "t01-lichen-rock-heath",
+      "name": "T01 Lichen Rock Heath",
+      "description": "Exposed rock, scree and lichen heath above or beside the forest.",
+      "tags": [
+        "mme",
+        "t01",
+        "rock"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t01:vs-t01-a"
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "lone-sentinel",
+      "class": "primary",
+      "nameJa": "孤立する歩哨木",
+      "intent": "A single standing tree or stone that reads from far away across open ground and fixes the World's main destination."
+    },
+    {
+      "id": "seep-lantern",
+      "class": "secondary",
+      "nameJa": "湧き口の灯石",
+      "intent": "A small marker at a spring, hollow or ember bed: a reason to leave the straight line."
+    },
+    {
+      "id": "lichen-cairn",
+      "class": "minor",
+      "nameJa": "地衣の積み石",
+      "intent": "Waymark cairns that confirm a route is a trail, not an accident."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL41",
+      "resourceId": "pl41-windbreak-groves",
+      "gate": "G01A",
+      "reason": "Measured 3000-seed local-patch reliability (reports/mme/g01-pipeline-reliability.json): eligible = no kernel failure and no mask with fewer than 12 interior wall cells. PL04 (sparse simplex groves) composes a wall-free mask on 2/3000 seeds and thin masks on 51/3000; PL03 belts are thin on 170/3000. PL41 (Worley cells -> threshold -> growth) is 0/3000 and its cell clumps read as groves."
+    },
+    {
+      "plId": "PL08",
+      "resourceId": "pl08-headwater-outcrops",
+      "gate": "G01A",
+      "reason": "Measured 3000-seed local-patch reliability (reports/mme/g01-pipeline-reliability.json): eligible = no kernel failure and no mask with fewer than 12 interior wall cells. PL01 and PL02 (fixed-threshold value-noise masks) compose a wall-free mask on 78/3000 and 991/3000 seeds, PL22 is thin on 5/3000. PL08 (drunkard's walk -> morphological growth) is 0/3000 and gives meandering stone outcrops."
+    },
+    {
+      "plId": "PL05",
+      "resourceId": "pl05-scar-hollows",
+      "gate": "G01A",
+      "reason": "Measured 3000-seed local-patch reliability (reports/mme/g01-pipeline-reliability.json): eligible = no kernel failure and no mask with fewer than 12 interior wall cells. PL06 composes a wall-free mask on 8/3000 seeds and a thin one on 105/3000. PL05 (cave-CA -> morphological growth) is 0/3000 and gives the same organic hollows."
+    },
+    {
+      "plId": "PL09",
+      "resourceId": "pl09-sinkhole-passages",
+      "gate": "G01B",
+      "reason": "Measured 3000-seed local-patch reliability (reports/mme/g01-pipeline-reliability.json): eligible = no kernel failure and no mask with fewer than 12 interior wall cells. PL07 throws (Delaunay with no points) on 4/3000 seeds, a hard generation failure, and is playable only under some resource ids. PL09 (multi-walker -> mask-difference) is 0/3000 and carves passages through a slab."
+    },
+    {
+      "plId": "PL16",
+      "resourceId": "pl16-seed-trails",
+      "gate": "G01B"
+    }
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-01-01",
+      "slug": "w01-windbreak",
+      "gate": "G01A",
+      "name": {
+        "ja": "風衝樹林の開地群",
+        "en": "Windbreak Groves and Open Clearings"
+      },
+      "geography": {
+        "preset": "G02",
+        "size": 128
+      },
+      "pipeline": {
+        "primary": "PL41",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "climate-grid",
+        "fields": [
+          "temperature",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "heath",
+            "biome": "t01-lichen-rock-heath",
+            "share": 0.15,
+            "weight": 0.3323
+          },
+          {
+            "id": "grove",
+            "biome": "t01-canopy-forest",
+            "share": 0.3,
+            "weight": 0.0205
+          },
+          {
+            "id": "prairie",
+            "biome": "t01-wind-prairie",
+            "share": 0.45,
+            "weight": 0.0505
+          },
+          {
+            "id": "hollow",
+            "biome": "t01-spring-wetland",
+            "share": 0.1,
+            "weight": 0.5967
+          }
+        ],
+        "calibration": {
+          "method": "selector CDF over the Gameplay window on land: coarse 8-bin pass, then 8 bins over the occupied selector range; authored shares inverted through the CDF",
+          "seeds": [
+            240725,
+            4511,
+            1,
+            77,
+            9001,
+            31337,
+            2026,
+            65537,
+            3,
+            5,
+            8,
+            13
+          ],
+          "measuredCuts": [
+            0.3323,
+            0.3528,
+            0.4033
+          ],
+          "measuredFineShares": [
+            0,
+            0.0008,
+            0.139,
+            0.5607,
+            0.2289,
+            0.0567,
+            0.0135,
+            0.0004
+          ]
+        }
+      },
+      "ecotones": [
+        {
+          "id": "windbreak-edge",
+          "biomes": [
+            "t01-wind-prairie",
+            "t01-canopy-forest"
+          ],
+          "profile": "TR-T01-C",
+          "type": "continuous",
+          "width": 5,
+          "curve": "smooth",
+          "density": {
+            "min": 0.3,
+            "max": 0.8,
+            "curve": "smooth"
+          },
+          "boundaryNoise": {
+            "kind": "value-noise",
+            "scale": 0.12,
+            "amplitude": 0.45,
+            "seedPolicy": "world-definition"
+          }
+        }
+      ],
+      "anchors": [
+        {
+          "id": "lee-heart",
+          "dx": 0,
+          "dy": 0,
+          "role": "lee-hollow",
+          "weight": 2
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [
+        {
+          "id": "aisle-nw",
+          "role": "windbreak aisles (parallel tree rows)",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:canopy-aisles"
+          },
+          "bounds": {
+            "x": -28,
+            "y": -24,
+            "width": 14,
+            "height": 16
+          }
+        },
+        {
+          "id": "thicket-n",
+          "role": "sheltered grove with internal glades",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:forest-glades"
+          },
+          "bounds": {
+            "x": -6,
+            "y": -30,
+            "width": 12,
+            "height": 12
+          }
+        },
+        {
+          "id": "grove-ne",
+          "role": "windbreak groves",
+          "source": {
+            "type": "algorithmPipeline",
+            "ref": "pl41-windbreak-groves",
+            "pl": "PL41"
+          },
+          "bounds": {
+            "x": 12,
+            "y": -22,
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "id": "downs-w",
+          "role": "rolling chalk downs",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:chalk-downs"
+          },
+          "bounds": {
+            "x": -30,
+            "y": -2,
+            "width": 16,
+            "height": 12
+          }
+        },
+        {
+          "id": "clearing-e",
+          "role": "lee clearing",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:meadow-patches"
+          },
+          "bounds": {
+            "x": 14,
+            "y": 2,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "id": "aisle-sw",
+          "role": "windbreak aisles",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:canopy-aisles"
+          },
+          "bounds": {
+            "x": -20,
+            "y": 14,
+            "width": 16,
+            "height": 14
+          }
+        },
+        {
+          "id": "ridge-s",
+          "role": "exposed rock outcrop",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:folded-ridges"
+          },
+          "bounds": {
+            "x": 2,
+            "y": 12,
+            "width": 12,
+            "height": 16
+          }
+        },
+        {
+          "id": "wash-se",
+          "role": "dry wash cutting the plain",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:oxbow-country"
+          },
+          "bounds": {
+            "x": 18,
+            "y": 18,
+            "width": 12,
+            "height": 12
+          }
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lee-sentinel-tree",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "hollow-lantern",
+          "class": "secondary",
+          "requiredness": "optional",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "belt-cairn",
+          "class": "minor",
+          "requiredness": "optional",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t01-w01-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t01-w01-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t01-w01-descent",
+        "floors": [
+          {
+            "milestone": "lee-hollow",
+            "requiredLandmarkIds": [
+              "lee-sentinel-tree"
+            ]
+          },
+          {
+            "milestone": "grove-belt",
+            "requiredLandmarkIds": [
+              "lee-sentinel-tree"
+            ]
+          },
+          {
+            "milestone": "windward-upland",
+            "requiredLandmarkIds": [
+              "lee-sentinel-tree"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t01-a",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Open continental prairie shaped into wind-aligned shelter belts with set-piece groves; no standard WorldGen field/Fantasy realm combines belt-aligned climate bands with authored grove patches.",
+        "nearestExistingMatch": "worldgen45-showcase:world-01-climate-grid"
+      },
+      "card": {
+        "summary": "Wind-flattened open prairie dotted with sheltered groves and damp hollows; a lone sentinel marks the far side.",
+        "summaryJa": "風が低く押さえた開けた草原。避風林の小さな樹林と湿った窪地が点在し、遠くに孤立した歩哨木が見える。",
+        "hooks": [
+          {
+            "ja": "ほぼ一続きの広い草原を、孤立した歩哨木を目印に横断する",
+            "en": "cross one wide, almost fully connected prairie toward a lone sentinel landmark"
+          },
+          {
+            "ja": "気候グリッドに沿って草原・樹林・湿地・岩質ヒースが入れ替わり、その配置はシードごとにずれる",
+            "en": "prairie, forest, wetland and rock heath trade places along a temperature/moisture grid that shifts with the seed"
+          },
+          {
+            "ja": "避風林・開地・涸れ沢・白亜の丘陵が矩形の小区画として点在し、近づくと地面の質が変わる",
+            "en": "windbreak groves, clearings, a dry wash and chalk downs sit as small authored plots whose ground changes when you reach them"
+          }
+        ]
+      }
+    },
+    {
+      "logicalWorldId": "mme-01-02",
+      "slug": "w02-headwater",
+      "gate": "G01A",
+      "name": {
+        "ja": "霧滴の源流林",
+        "en": "Fog-drip Headwater Forest"
+      },
+      "geography": {
+        "preset": "G13",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL08",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "river-corridor",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "bank",
+            "biome": "t01-spring-wetland",
+            "share": 0.3,
+            "weight": 0.3555
+          },
+          {
+            "id": "gallery",
+            "biome": "t01-canopy-forest",
+            "share": 0.45,
+            "weight": 0.3652
+          },
+          {
+            "id": "slope",
+            "biome": "t01-lichen-rock-heath",
+            "share": 0.25,
+            "weight": 0.2793
+          }
+        ],
+        "calibration": {
+          "method": "selector CDF over the Gameplay window on land: coarse 8-bin pass, then 8 bins over the occupied selector range; authored shares inverted through the CDF",
+          "seeds": [
+            240725,
+            4511,
+            1,
+            77,
+            9001,
+            31337,
+            2026,
+            65537,
+            3,
+            5,
+            8,
+            13
+          ],
+          "measuredCuts": [
+            0.3555,
+            0.7207
+          ],
+          "measuredFineShares": [
+            0.1169,
+            0,
+            0.1692,
+            0.1502,
+            0.2417,
+            0.1577,
+            0.137,
+            0.0273
+          ]
+        }
+      },
+      "ecotones": [
+        {
+          "id": "wet-margin",
+          "biomes": [
+            "t01-spring-wetland",
+            "t01-canopy-forest"
+          ],
+          "profile": "TR-T01-G",
+          "type": "geographic-threshold",
+          "width": 2,
+          "curve": "ease-in",
+          "density": {
+            "min": 0.25,
+            "max": 0.75,
+            "curve": "linear"
+          },
+          "boundaryNoise": {
+            "kind": "value-noise",
+            "scale": 0.35,
+            "amplitude": 0.12,
+            "seedPolicy": "world-definition"
+          }
+        }
+      ],
+      "anchors": [
+        {
+          "id": "lake-shore",
+          "dx": 0,
+          "dy": 0,
+          "role": "lake-shore",
+          "weight": 2
+        },
+        {
+          "id": "headwater",
+          "dx": -18,
+          "dy": -14,
+          "role": "headwater",
+          "weight": 1
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [
+        {
+          "id": "reed-shore",
+          "role": "lake-shore reed channels",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:reed-channels"
+          },
+          "bounds": {
+            "x": 9,
+            "y": -9,
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "id": "fog-grove-nw",
+          "role": "fog-drip grove",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:forest-glades"
+          },
+          "bounds": {
+            "x": -24,
+            "y": -18,
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "id": "fog-grove-se",
+          "role": "fog-drip grove",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:forest-glades"
+          },
+          "bounds": {
+            "x": 6,
+            "y": 10,
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "id": "spring-n",
+          "role": "headwater spring channels",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:spring-fed-channels"
+          },
+          "bounds": {
+            "x": -8,
+            "y": -24,
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "id": "outcrop-w",
+          "role": "meandering stone outcrops above the western springs",
+          "source": {
+            "type": "algorithmPipeline",
+            "ref": "pl08-headwater-outcrops",
+            "pl": "PL08"
+          },
+          "bounds": {
+            "x": -20,
+            "y": 2,
+            "width": 16,
+            "height": 16
+          }
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "headwater-sentinel",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "spring-lantern",
+          "class": "secondary",
+          "requiredness": "optional",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "mossy-cairn",
+          "class": "minor",
+          "requiredness": "optional",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t01-w02-exploration",
+        "archetypeId": "river-following",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t01-w02-depth",
+        "modelId": "d2-downstream-to-upstream",
+        "progressionKey": "t01-w02-descent",
+        "floors": [
+          {
+            "milestone": "lake-shore",
+            "requiredLandmarkIds": [
+              "headwater-sentinel"
+            ]
+          },
+          {
+            "milestone": "gallery-forest",
+            "requiredLandmarkIds": [
+              "headwater-sentinel"
+            ]
+          },
+          {
+            "milestone": "headwater-source",
+            "requiredLandmarkIds": [
+              "headwater-sentinel"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t01-b",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Radial watershed: every river runs from a rim source to one central lake and the Biome bands follow the river, so walking upstream is the structure of the map.",
+        "nearestExistingMatch": "worldgen45-showcase:world-09-river-corridor"
+      },
+      "card": {
+        "summary": "An island forest around a central lake: fog groves, spring wetland and rock outcrops follow the river lines.",
+        "summaryJa": "中央の湖を核にした島の森。霧の樹林・湧水湿地・岩の露頭が川筋に沿って並ぶ。",
+        "hooks": [
+          {
+            "ja": "湖畔から出発し、川筋に沿ってバイオームが帯状に入れ替わる島を巡る",
+            "en": "start by the lake and walk an island whose Biome bands follow the river lines"
+          },
+          {
+            "ja": "樹林が約半分、湧水湿地と岩質ヒースが残りを分け合い、ルート上で地面が頻繁に変わる",
+            "en": "forest covers about half, wetland and rock heath share the rest, and the ground changes often along a route"
+          },
+          {
+            "ja": "湧水の水路・霧の樹林・蛇行する岩の露頭が小区画として川筋の周りに置かれる",
+            "en": "spring channels, fog groves and meandering rock outcrops are placed as small plots around the river lines"
+          }
+        ]
+      }
+    },
+    {
+      "logicalWorldId": "mme-01-03",
+      "slug": "w03-burn-mosaic",
+      "gate": "G01A",
+      "name": {
+        "ja": "火跡と若木のモザイク",
+        "en": "Burn Scar and Sapling Mosaic"
+      },
+      "geography": {
+        "preset": "G09",
+        "size": 128
+      },
+      "pipeline": {
+        "primary": "PL05",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "survivor",
+            "biome": "t01-canopy-forest",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "pioneer",
+            "biome": "t01-wind-prairie",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "scar",
+            "biome": "t01-burn-scar-badlands",
+            "share": 0.4,
+            "weight": 0.4
+          }
+        ]
+      },
+      "ecotones": [
+        {
+          "id": "firebreak",
+          "biomes": [
+            "t01-burn-scar-badlands",
+            "t01-canopy-forest"
+          ],
+          "profile": "TR-T01-A",
+          "type": "artificial-abrupt",
+          "width": 1,
+          "curve": "linear",
+          "density": {
+            "min": 0.1,
+            "max": 0.9,
+            "curve": "step"
+          }
+        }
+      ],
+      "anchors": [
+        {
+          "id": "ember-bed",
+          "dx": 0,
+          "dy": 0,
+          "role": "ember-bed",
+          "weight": 2
+        }
+      ],
+      "window": {
+        "x": -8,
+        "y": -40,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [
+        {
+          "id": "scar-hollow",
+          "role": "organic burnt hollows",
+          "source": {
+            "type": "algorithmPipeline",
+            "ref": "pl05-scar-hollows",
+            "pl": "PL05"
+          },
+          "bounds": {
+            "x": 0,
+            "y": -30,
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "id": "snag-aisles",
+          "role": "fire-killed snag stands",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:canopy-aisles"
+          },
+          "bounds": {
+            "x": 24,
+            "y": -20,
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "id": "pioneer-clearing",
+          "role": "pioneer clearing",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:meadow-patches"
+          },
+          "bounds": {
+            "x": 6,
+            "y": -8,
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "id": "ash-ridge",
+          "role": "wind-scoured ash ridge",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:scree-passes"
+          },
+          "bounds": {
+            "x": 28,
+            "y": -4,
+            "width": 16,
+            "height": 16
+          }
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "survivor-sentinel",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "ember-lantern",
+          "class": "secondary",
+          "requiredness": "optional",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "ash-cairn",
+          "class": "minor",
+          "requiredness": "optional",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t01-w03-exploration",
+        "archetypeId": "patch-discovery",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t01-w03-depth",
+        "modelId": "d1-scar-core-to-edge",
+        "progressionKey": "t01-w03-descent",
+        "floors": [
+          {
+            "milestone": "ember-bed",
+            "requiredLandmarkIds": [
+              "survivor-sentinel"
+            ]
+          },
+          {
+            "milestone": "pioneer-mosaic",
+            "requiredLandmarkIds": [
+              "survivor-sentinel"
+            ]
+          },
+          {
+            "milestone": "survivor-stand",
+            "requiredLandmarkIds": [
+              "survivor-sentinel"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t01-c",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Disturbance mosaic cut by a rift-shaped firebreak: burnt, pioneer and survivor patches abut with an abrupt material line instead of a gradient.",
+        "nearestExistingMatch": "worldgen45-showcase:world-06-patch-mosaic"
+      },
+      "card": {
+        "summary": "A burn scar cut by a rift-shaped firebreak, where scar, pioneer meadow and surviving forest sit side by side.",
+        "summaryJa": "裂け目の形をした火防帯に切られた焼け跡。焼け跡・先駆草地・生き残りの樹林が帯ではなくモザイクで隣り合う。",
+        "hooks": [
+          {
+            "ja": "焼け跡・先駆草地・生き残りの樹林がほぼ三分され、境界が帯ではなくパッチ状に接する",
+            "en": "scar, pioneer meadow and surviving forest each hold about a third and meet as patches, not bands"
+          },
+          {
+            "ja": "西側は裂け目の水が走り、対岸の一部は見えても歩いて渡れない",
+            "en": "the rift runs as water along the west; part of the far bank is visible but not walkable"
+          },
+          {
+            "ja": "焼けた窪地・風で削られた灰の尾根・先駆草地・倒木の並木が小区画として点在する",
+            "en": "burnt hollows, a wind-scoured ash ridge, a pioneer clearing and snag aisles sit as small authored plots"
+          }
+        ]
+      }
+    },
+    {
+      "logicalWorldId": "mme-01-04",
+      "slug": "w04-karst-oldwood",
+      "gate": "G01B",
+      "name": {
+        "ja": "石灰穴の古森林",
+        "en": "Sinkhole Old Forest"
+      },
+      "geography": {
+        "preset": "G30",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL09",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "altitude-bands",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "doline",
+            "biome": "t01-spring-wetland",
+            "share": 0.2,
+            "weight": 0.3275
+          },
+          {
+            "id": "old-wood",
+            "biome": "t01-canopy-forest",
+            "share": 0.5,
+            "weight": 0.0774
+          },
+          {
+            "id": "pavement",
+            "biome": "t01-lichen-rock-heath",
+            "share": 0.3,
+            "weight": 0.5951
+          }
+        ],
+        "calibration": {
+          "method": "selector CDF over the Gameplay window on land: coarse 8-bin pass, then 8 bins over the occupied selector range; authored shares inverted through the CDF",
+          "seeds": [
+            240725,
+            4511,
+            1,
+            77,
+            9001,
+            31337,
+            2026,
+            65537,
+            3,
+            5,
+            8,
+            13
+          ],
+          "measuredCuts": [
+            0.3275,
+            0.4049
+          ],
+          "measuredFineShares": [
+            0,
+            0.1998,
+            0.4753,
+            0.2551,
+            0.0149,
+            0.0107,
+            0.01,
+            0.0342
+          ]
+        }
+      },
+      "ecotones": [
+        {
+          "id": "karst-edge",
+          "biomes": [
+            "t01-canopy-forest",
+            "t01-lichen-rock-heath"
+          ],
+          "profile": "TR-T01-C",
+          "type": "continuous",
+          "width": 2,
+          "curve": "linear",
+          "density": {
+            "min": 0.2,
+            "max": 0.8,
+            "curve": "linear"
+          }
+        }
+      ],
+      "anchors": [
+        {
+          "id": "doline-heart",
+          "dx": 0,
+          "dy": 0,
+          "role": "doline-heart",
+          "weight": 2
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [
+        {
+          "id": "pavement-nw",
+          "role": "limestone pavement carved by passages",
+          "source": {
+            "type": "algorithmPipeline",
+            "ref": "pl09-sinkhole-passages",
+            "pl": "PL09"
+          },
+          "bounds": {
+            "x": -24,
+            "y": -22,
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "id": "pits-ne",
+          "role": "honeycomb sinkhole pits",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:honeycomb-caverns"
+          },
+          "bounds": {
+            "x": 8,
+            "y": -24,
+            "width": 12,
+            "height": 16
+          }
+        },
+        {
+          "id": "terrace-e",
+          "role": "stepped limestone terrace",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:cliff-plateaus"
+          },
+          "bounds": {
+            "x": 12,
+            "y": -4,
+            "width": 14,
+            "height": 12
+          }
+        },
+        {
+          "id": "old-aisles-w",
+          "role": "ancient canopy aisles",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:canopy-aisles"
+          },
+          "bounds": {
+            "x": -28,
+            "y": -2,
+            "width": 12,
+            "height": 12
+          }
+        },
+        {
+          "id": "spring-s",
+          "role": "spring in a closed basin",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:spring-fed-channels"
+          },
+          "bounds": {
+            "x": -12,
+            "y": 12,
+            "width": 16,
+            "height": 10
+          }
+        },
+        {
+          "id": "glade-se",
+          "role": "old-growth glade",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:forest-glades"
+          },
+          "bounds": {
+            "x": 8,
+            "y": 14,
+            "width": 12,
+            "height": 12
+          }
+        },
+        {
+          "id": "grotto-sw",
+          "role": "branching cave mouth",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:branching-cave"
+          },
+          "bounds": {
+            "x": -30,
+            "y": 12,
+            "width": 14,
+            "height": 12
+          }
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "rim-sentinel",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "doline-lantern",
+          "class": "secondary",
+          "requiredness": "optional",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "pavement-cairn",
+          "class": "minor",
+          "requiredness": "optional",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t01-w04-exploration",
+        "archetypeId": "basin-hopping",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t01-w04-depth",
+        "modelId": "d4-canopy-to-doline",
+        "progressionKey": "t01-w04-descent",
+        "floors": [
+          {
+            "milestone": "old-canopy",
+            "requiredLandmarkIds": [
+              "rim-sentinel"
+            ]
+          },
+          {
+            "milestone": "pavement-edge",
+            "requiredLandmarkIds": [
+              "rim-sentinel"
+            ]
+          },
+          {
+            "milestone": "doline-floor",
+            "requiredLandmarkIds": [
+              "rim-sentinel"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t01-b",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Old forest on karst: low closed pits (sinkhole wetland) sit in an elevation-banded plateau of old forest and bare limestone pavement, with cave-link pavement and honeycomb pits as set pieces; no river or ridge line organises it.",
+        "nearestExistingMatch": "worldgen45-showcase:world-02-altitude-bands"
+      },
+      "card": {
+        "summary": "Old forest on a karst plateau: closed sinkhole pits, bare limestone pavement and ancient canopy.",
+        "summaryJa": "石灰岩台地の古森林。閉じた陥没穴の湿地、露岩の石灰床、古い樹冠が標高で重なる。",
+        "hooks": [
+          {
+            "ja": "標高に沿って、低い陥没湿地・古い樹林・露岩の石灰床が重なる台地を歩く",
+            "en": "walk a plateau where low sinkhole wetland, old forest and bare limestone pavement stack by elevation"
+          },
+          {
+            "ja": "通路で穿たれた石灰床・蜂の巣状の陥没穴・段状の石灰テラスが小区画として散らばる",
+            "en": "passage-cut limestone pavement, honeycomb pits and stepped terraces sit as small authored plots"
+          },
+          {
+            "ja": "歩ける床は全体の約4割で、細い通路と行き止まりが多い",
+            "en": "only about 40% of the map is walkable floor, with many narrow passages and dead ends"
+          }
+        ]
+      }
+    },
+    {
+      "logicalWorldId": "mme-01-05",
+      "slug": "w05-mycelial-flood",
+      "gate": "G01B",
+      "name": {
+        "ja": "菌糸の氾濫原",
+        "en": "Mycelial Floodplain"
+      },
+      "geography": {
+        "preset": "G14",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL20",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "voronoi-ecology",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "flood",
+            "biome": "t01-spring-wetland",
+            "share": 0.38,
+            "weight": 0.3584
+          },
+          {
+            "id": "fungal-wood",
+            "biome": "t01-canopy-forest",
+            "share": 0.3,
+            "weight": 0.2065
+          },
+          {
+            "id": "levee",
+            "biome": "t01-wind-prairie",
+            "share": 0.2,
+            "weight": 0.1593
+          },
+          {
+            "id": "scar",
+            "biome": "t01-lichen-rock-heath",
+            "share": 0.12,
+            "weight": 0.2758
+          }
+        ]
+      },
+      "ecotones": [
+        {
+          "id": "colony-seam",
+          "biomes": [
+            "t01-spring-wetland",
+            "t01-canopy-forest"
+          ],
+          "profile": "TR-T01-G",
+          "type": "continuous",
+          "width": 3,
+          "curve": "ease-in",
+          "density": {
+            "min": 0.2,
+            "max": 0.8,
+            "curve": "linear"
+          }
+        }
+      ],
+      "anchors": [
+        {
+          "id": "flood-heart",
+          "dx": 0,
+          "dy": 16,
+          "role": "flood-heart",
+          "weight": 2
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [
+        {
+          "id": "colony-nw",
+          "role": "PL20 hyphal body, passable mycelial fringe and fruiting mushrooms; unchanged floodplain outside",
+          "source": {
+            "type": "generator",
+            "ref": "mega-mega-expansion-t01:t01-colony-west"
+          },
+          "bounds": {
+            "x": -29,
+            "y": -3,
+            "width": 16,
+            "height": 16
+          },
+          "cooperativePlacement": {
+            "schemaVersion": "mme-cooperative-placement-v2",
+            "strategy": "owner-safe-rigid-translation-v1",
+            "groupId": "t01-pl20",
+            "originRegion": {
+              "x": -30,
+              "y": -30,
+              "width": 15,
+              "height": 46
+            },
+            "maxTranslationManhattan": 64,
+            "maxSearchVisits": 100000
+          }
+        },
+        {
+          "id": "colony-se",
+          "role": "PL20 hyphal body, passable mycelial fringe and fruiting mushrooms; unchanged floodplain outside",
+          "source": {
+            "type": "generator",
+            "ref": "mega-mega-expansion-t01:t01-colony-east"
+          },
+          "bounds": {
+            "x": 13,
+            "y": -3,
+            "width": 16,
+            "height": 16
+          },
+          "cooperativePlacement": {
+            "schemaVersion": "mme-cooperative-placement-v2",
+            "strategy": "owner-safe-rigid-translation-v1",
+            "groupId": "t01-pl20",
+            "originRegion": {
+              "x": 0,
+              "y": -30,
+              "width": 16,
+              "height": 46
+            },
+            "maxTranslationManhattan": 64,
+            "maxSearchVisits": 100000
+          }
+        },
+        {
+          "id": "braids-s",
+          "role": "flood delta islands",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:delta-islands"
+          },
+          "bounds": {
+            "x": -11,
+            "y": 8,
+            "width": 14,
+            "height": 12
+          }
+        },
+        {
+          "id": "marsh-se",
+          "role": "marsh mosaic between colonies",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:marsh-mosaic"
+          },
+          "bounds": {
+            "x": 4,
+            "y": 13,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "id": "wetwood-sw",
+          "role": "fungal wet wood",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:wet-forest"
+          },
+          "bounds": {
+            "x": -27,
+            "y": 13,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "id": "oxbows-nw",
+          "role": "abandoned meanders",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:oxbow-country"
+          },
+          "bounds": {
+            "x": -22,
+            "y": -26,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "id": "channels-ne",
+          "role": "spring-fed channels",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:spring-fed-channels"
+          },
+          "bounds": {
+            "x": 8,
+            "y": -26,
+            "width": 14,
+            "height": 14
+          }
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ring-sentinel",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "spore-lantern",
+          "class": "secondary",
+          "requiredness": "optional",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "colony-cairn",
+          "class": "minor",
+          "requiredness": "optional",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t01-w05-exploration",
+        "archetypeId": "territory-hopping",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t01-w05-depth",
+        "modelId": "d5-levee-to-colony-heart",
+        "progressionKey": "t01-w05-descent",
+        "floors": [
+          {
+            "milestone": "levee",
+            "requiredLandmarkIds": [
+              "ring-sentinel"
+            ]
+          },
+          {
+            "milestone": "flood-seam",
+            "requiredLandmarkIds": [
+              "ring-sentinel"
+            ]
+          },
+          {
+            "milestone": "colony-heart",
+            "requiredLandmarkIds": [
+              "ring-sentinel"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t01-fungal-floodplain",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Voronoi floodplain territories with PL20-derived hyphal bodies and walkable fruiting fringe. Cooperative placement v2 relocates only cells blocked by Geography-owned features while preserving each authentic PL20 source component and body count; all Geography-owned cells remain unchanged. The G14 lake similarity and Landmark/Depth semantic review remain unresolved.",
+        "nearestExistingMatch": "worldgen45-showcase:world-07-nested-biomes"
+      },
+      "card": {
+        "summary": "A delta-lake floodplain split into ecological territories; PL20 hyphal bodies have walkable fruiting fringes and uncolonised gaps.",
+        "summaryJa": "三角州の湖を囲む氾濫原に、生態領域と菌糸の枝が接する。菌糸の塊の縁に歩ける菌床とキノコが現れる。",
+        "hooks": [
+          {
+            "ja": "既存の氾濫原と湖岸を維持し、生態領域と菌糸の周縁を区別する",
+            "en": "preserve the existing floodplain and shore while distinguishing ecological territories and hyphal fringes"
+          },
+          {
+            "ja": "PL20由来の菌糸の塊・歩ける菌糸の縁・周囲の未侵食地が接する",
+            "en": "PL20 bodies meet walkable hyphal fringes and uncolonised ground"
+          },
+          {
+            "ja": "目的地は現行hostの到達可能候補から選ばれ、コロニー探索の終着点という保証は未実装",
+            "en": "landmarks remain reachable markers; a colony destination is not yet guaranteed"
+          }
+        ]
+      }
+    },
+    {
+      "logicalWorldId": "mme-01-06",
+      "slug": "w06-seed-valley",
+      "gate": "G01B",
+      "name": {
+        "ja": "隔絶した種子の谷",
+        "en": "Isolated Seed Valley"
+      },
+      "geography": {
+        "preset": "G19",
+        "size": 64,
+        "k2": [
+          {
+            "id": "seed-trail",
+            "kind": "road",
+            "primaryFeature": "ridge",
+            "constraints": {
+              "maxAnchors": 3,
+              "maxCandidateEdges": 3,
+              "maxExtraEdges": 1,
+              "maxFeatures": 4,
+              "maxPathLength": 64,
+              "maxRepairAttempts": 1,
+              "maxMemoryBytes": 67108864,
+              "maxOutputCells": 1000000,
+              "maxWork": 1000000,
+              "extraEdgeRatio": 0,
+              "landWater": "land-only",
+              "regionBoundary": "allow"
+            }
+          }
+        ]
+      },
+      "pipeline": {
+        "primary": "PL16",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "ridge-valley",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "valley-floor",
+            "biome": "t01-canopy-forest",
+            "share": 0.4,
+            "weight": 0.2174
+          },
+          {
+            "id": "valley-wet",
+            "biome": "t01-spring-wetland",
+            "share": 0.15,
+            "weight": 0.0536
+          },
+          {
+            "id": "slope",
+            "biome": "t01-wind-prairie",
+            "share": 0.2,
+            "weight": 0.1007
+          },
+          {
+            "id": "ridge",
+            "biome": "t01-lichen-rock-heath",
+            "share": 0.25,
+            "weight": 0.6283
+          }
+        ],
+        "calibration": {
+          "method": "selector CDF over the Gameplay window on land: coarse 8-bin pass, then 8 bins over the occupied selector range; authored shares inverted through the CDF",
+          "seeds": [
+            240725,
+            4511,
+            1,
+            77,
+            9001,
+            31337,
+            2026,
+            65537,
+            3,
+            5,
+            8,
+            13
+          ],
+          "measuredCuts": [
+            0.2174,
+            0.271,
+            0.3717
+          ],
+          "measuredFineShares": [
+            0.0035,
+            0.2195,
+            0.3568,
+            0.2405,
+            0.1333,
+            0.0024,
+            0.0399,
+            0.0042
+          ]
+        }
+      },
+      "ecotones": [
+        {
+          "id": "ridge-line",
+          "biomes": [
+            "t01-lichen-rock-heath",
+            "t01-canopy-forest"
+          ],
+          "profile": "TR-T01-G",
+          "type": "geographic-threshold",
+          "width": 2,
+          "curve": "ease-in",
+          "density": {
+            "min": 0.25,
+            "max": 0.75,
+            "curve": "linear"
+          },
+          "boundaryNoise": {
+            "kind": "value-noise",
+            "scale": 0.35,
+            "amplitude": 0.12,
+            "seedPolicy": "world-definition"
+          }
+        }
+      ],
+      "anchors": [
+        {
+          "id": "valley-mouth",
+          "dx": 0,
+          "dy": 18,
+          "role": "valley-mouth"
+        },
+        {
+          "id": "west-grove",
+          "dx": -18,
+          "dy": 0,
+          "role": "seed-grove"
+        },
+        {
+          "id": "seed-refuge",
+          "dx": 16,
+          "dy": 12,
+          "role": "seed-sanctuary"
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [
+        {
+          "id": "trails-s",
+          "role": "relative-neighbourhood trail web",
+          "source": {
+            "type": "algorithmPipeline",
+            "ref": "pl16-seed-trails",
+            "pl": "PL16"
+          },
+          "bounds": {
+            "x": -8,
+            "y": 14,
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "id": "ridge-nw",
+          "role": "scree slope of the rim",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:scree-passes"
+          },
+          "bounds": {
+            "x": -26,
+            "y": -26,
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "id": "cliffs-ne",
+          "role": "open pale rim shoulder with low chalk outcrops",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:chalk-downs"
+          },
+          "bounds": {
+            "x": 10,
+            "y": -26,
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "id": "aisles-w",
+          "role": "seed-bank canopy aisles",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:canopy-aisles"
+          },
+          "bounds": {
+            "x": -28,
+            "y": -8,
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "id": "springs-e",
+          "role": "valley springs",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:spring-fed-channels"
+          },
+          "bounds": {
+            "x": 14,
+            "y": -8,
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "id": "folds-sw",
+          "role": "pale downs below the rim",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:chalk-downs"
+          },
+          "bounds": {
+            "x": -28,
+            "y": 10,
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "id": "glade-se",
+          "role": "enclave glade",
+          "source": {
+            "type": "generator",
+            "ref": "worldgen-biomes:forest-glades"
+          },
+          "bounds": {
+            "x": 14,
+            "y": 10,
+            "width": 16,
+            "height": 16
+          }
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "enclave-sentinel",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "trail-lantern",
+          "class": "secondary",
+          "requiredness": "optional",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "ridge-cairn",
+          "class": "minor",
+          "requiredness": "optional",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t01-w06-exploration",
+        "archetypeId": "trail-following",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 40,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t01-w06-depth",
+        "modelId": "d6-rim-to-enclave",
+        "progressionKey": "t01-w06-descent",
+        "floors": [
+          {
+            "milestone": "valley-mouth",
+            "requiredLandmarkIds": [
+              "enclave-sentinel"
+            ]
+          },
+          {
+            "milestone": "trail-web",
+            "requiredLandmarkIds": [
+              "enclave-sentinel"
+            ]
+          },
+          {
+            "milestone": "seed-bank",
+            "requiredLandmarkIds": [
+              "enclave-sentinel"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t01-a",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Canyon enclave: K1 ridge and valley distance cut the map into a high bare rim and a sheltered valley floor, and a relative-neighbourhood trail web is the only authored route structure.",
+        "nearestExistingMatch": "worldgen45-showcase:world-10-ridge-valley"
+      },
+      "card": {
+        "summary": "A sheltered seed valley behind a bare rim, reached along a trail web.",
+        "summaryJa": "裸の稜線の内側に守られた種子の谷。小道の網をたどって奥へ入る。",
+        "hooks": [
+          {
+            "ja": "中央を縦に走る谷底は森と湿地、両側は岩質の稜線と草の斜面に分かれる",
+            "en": "a valley floor of forest and wetland runs down the middle, flanked by bare rock ridges and grassy slopes"
+          },
+          {
+            "ja": "谷の南側は小道の網（相対近傍グラフ）が通路を決める",
+            "en": "on the south side a relative-neighbourhood trail web decides where you can walk"
+          },
+          {
+            "ja": "稜線の崖・スクリー・白亜の丘・谷の泉が小区画として点在する",
+            "en": "ridge cliffs, scree, pale downs and valley springs sit as small authored plots"
+          },
+          {
+            "ja": "南の小道から西の樹林を経由して保護区側の空地へつながる、既存K2の保護された小道をたどる。分岐・再合流の保証は未達",
+            "en": "follow a protected trail from the southern path through the western grove toward the refuge glade; split/rejoin remains unverified"
+          }
+        ]
+      }
+    }
+  ],
+  "notes": "G01A defines the T01 Biome5 and landmark archetypes; G01B appends mme-01-04..06. C7 successor 1.0.4 adds bounded PL20 cooperative placement v2; original 1.0.1–1.0.3 inputs are retained unchanged.",
+  "stamps": [
+    {
+      "artifactId": "psc-pl20-b-c14",
+      "pipelineId": "PL20",
+      "stampId": "b",
+      "window": {
+        "x": 28,
+        "y": 34,
+        "width": 14,
+        "height": 14
+      },
+      "projection": {
+        "values": {
+          "0": "floor",
+          "1": "wall"
+        }
+      }
+    },
+    {
+      "artifactId": "psc-pl20-a-c14",
+      "pipelineId": "PL20",
+      "stampId": "a",
+      "window": {
+        "x": 14,
+        "y": 16,
+        "width": 14,
+        "height": 14
+      },
+      "projection": {
+        "values": {
+          "0": "floor",
+          "1": "wall"
+        }
+      }
+    }
+  ],
+  "colonySources": [
+    {
+      "id": "t01-colony-west",
+      "artifactId": "psc-pl20-b-c14",
+      "worldId": "mme-01-05",
+      "patchId": "colony-nw"
+    },
+    {
+      "id": "t01-colony-east",
+      "artifactId": "psc-pl20-a-c14",
+      "worldId": "mme-01-05",
+      "patchId": "colony-se"
+    }
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "colorGrading": [
+          {
+            "color": "#6fa58a",
+            "strength": 0.3,
+            "type": "color-tint"
+          },
+          {
+            "strength": 0.25,
+            "type": "vignette"
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.8,
+          "palette": {
+            "accent": "#c8b060",
+            "base": "#3e5a40",
+            "body": "#3f7044",
+            "emissive": "#d8f0c0",
+            "leaf": "#4e8a4e",
+            "line": "#1e2e22",
+            "outline": "#0e1a12",
+            "petal": "#d8c8a8",
+            "secondary": "#5f7f52",
+            "stem": "#3a4a2a",
+            "thorn": "#2a3a22"
+          },
+          "theme": "core:scene-wetland-fungal"
+        },
+        "decorationSets": [
+          "t01-fruiting-clusters"
+        ],
+        "description": "Hyphal walls and fruiting fringes divide wet territories around a small offset remnant pool.",
+        "fog": {
+          "color": "#d4e6da",
+          "mode": "low-ground",
+          "opacity": 0.12,
+          "scale": 1,
+          "speed": 0.05
+        },
+        "id": "t01-fungal-floodplain",
+        "lighting": {
+          "ambientColor": "#d8f0e0",
+          "ambientIntensity": 0.86
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "菌糸の氾濫原 / Hyphal Floodplain",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [
+          "worldgen-biomes:identity-floor-puddles"
+        ],
+        "tags": [
+          "mme",
+          "t01",
+          "fungal-floodplain"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t01"
+      }
+    ],
+    "decorationSets": [
+      {
+        "id": "t01-fruiting-clusters",
+        "name": "Fruiting mushrooms",
+        "selectionMode": "all",
+        "criticalCellExclusion": true,
+        "placement": {
+          "mode": "clustered",
+          "density": 0.18,
+          "minSpacing": 3
+        },
+        "entries": [
+          {
+            "id": "small-mushroom",
+            "proceduralAsset": "core:decor-small-mushroom",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "randomAmbientEligible": false,
+            "allowedLayers": [
+              "floor"
+            ],
+            "placementRole": "ground-scatter",
+            "salience": "low",
+            "selectionWeight": 1,
+            "visualFamily": "fungal-fruiting"
+          }
+        ]
+      }
+    ]
+  }
+}

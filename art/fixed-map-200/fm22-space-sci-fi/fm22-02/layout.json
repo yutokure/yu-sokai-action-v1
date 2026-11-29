@@ -1,0 +1,700 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM22-02",
+  "id": "fm22-02",
+  "name": "宇宙船ブリッジ",
+  "description": "船尾の細い背骨通路から、船首へ向かって扇状に広がる指揮区画。操舵席は観測窓を向き、航法卓と艦長席が軸線上に並ぶ。",
+  "tags": [
+    "fixed-map-200",
+    "fm22",
+    "space",
+    "sci-fi"
+  ],
+  "visualScene": "fm22-02-atmosphere",
+  "audioScene": "fm22-02-quiet-mix",
+  "legend": {
+    "floor": {
+      "a": {
+        "asset": "core:floor-navigation-deck",
+        "appearance": {
+          "palette": {
+            "base": "#161b36",
+            "secondary": "#222a4e",
+            "line": "#38457a",
+            "accent": "#6c80c8",
+            "emissive": "#a9bcff",
+            "outline": "#080a1c"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:floor-glass-deck",
+        "appearance": {
+          "palette": {
+            "base": "#0c2a48",
+            "secondary": "#14406a",
+            "line": "#3a78c0",
+            "accent": "#78b8ff",
+            "emissive": "#d8ecff",
+            "outline": "#06162a"
+          }
+        }
+      },
+      "c": {
+        "asset": "core:floor-pressure-deck",
+        "appearance": {
+          "palette": {
+            "base": "#2a2036",
+            "secondary": "#3a2d4a",
+            "line": "#6a4c70",
+            "accent": "#d28a4a",
+            "emissive": "#ffc27a",
+            "outline": "#120c18"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:floor-maintenance-hatch",
+        "appearance": {
+          "palette": {
+            "base": "#1c2030",
+            "secondary": "#272c42",
+            "line": "#3d4560",
+            "accent": "#7c86b0",
+            "emissive": "#bcc6ec",
+            "outline": "#0a0c16"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:floor-hangar-guideline",
+        "appearance": {
+          "palette": {
+            "base": "#10142a",
+            "secondary": "#1a2040",
+            "line": "#2c3764",
+            "accent": "#5a6cb0",
+            "emissive": "#9fb4ff",
+            "outline": "#060818"
+          }
+        }
+      },
+      "f": {
+        "asset": "core:floor-service-trench",
+        "appearance": {
+          "palette": {
+            "base": "#1c2030",
+            "secondary": "#272c42",
+            "line": "#3d4560",
+            "accent": "#7c86b0",
+            "emissive": "#bcc6ec",
+            "outline": "#0a0c16"
+          }
+        }
+      }
+    },
+    "wall": {
+      "g": {
+        "asset": "core:wall-void-frame",
+        "appearance": {
+          "palette": {
+            "base": "#050916",
+            "secondary": "#070d1a",
+            "line": "#0d192c",
+            "accent": "#142035",
+            "emissive": "#162739",
+            "outline": "#02040b"
+          }
+        }
+      },
+      "h": {
+        "asset": "core:wall-navigation-wall",
+        "appearance": {
+          "palette": {
+            "base": "#1a1f38",
+            "secondary": "#272e52",
+            "line": "#44508a",
+            "accent": "#7a8cd0",
+            "emissive": "#b8c8ff",
+            "outline": "#080a1a"
+          }
+        }
+      },
+      "i": {
+        "asset": "core:wall-observation-window",
+        "appearance": {
+          "palette": {
+            "base": "#04081c",
+            "secondary": "#0a1234",
+            "line": "#5a78d0",
+            "accent": "#9ab4ff",
+            "emissive": "#e0e8ff",
+            "outline": "#02040e"
+          }
+        }
+      }
+    },
+    "object": {
+      "a": {
+        "asset": "core:obstacle-navigation-console",
+        "collision": "passable",
+        "appearance": {
+          "palette": {
+            "body": "#2a2438",
+            "surface": "#3c3350",
+            "trim": "#2a2438",
+            "metal": "#2a2438",
+            "fabric": "#2a2438",
+            "emissive": "#ffd9a0",
+            "outline": "#100c18"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:obstacle-bulkhead-console",
+        "collision": "passable",
+        "appearance": {
+          "palette": {
+            "body": "#2a2438",
+            "surface": "#3c3350",
+            "trim": "#2a2438",
+            "metal": "#2a2438",
+            "fabric": "#2a2438",
+            "emissive": "#ffd9a0",
+            "outline": "#100c18"
+          }
+        }
+      },
+      "c": {
+        "asset": "core:obstacle-holo-table",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#2a2438",
+            "surface": "#3c3350",
+            "trim": "#2a2438",
+            "metal": "#2a2438",
+            "fabric": "#2a2438",
+            "emissive": "#ffd9a0",
+            "outline": "#100c18"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable",
+        "appearance": {
+          "palette": {
+            "body": "#2a2438",
+            "surface": "#3c3350",
+            "trim": "#2a2438",
+            "metal": "#2a2438",
+            "fabric": "#2a2438",
+            "emissive": "#ffd9a0",
+            "outline": "#100c18"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:obstacle-server-rack",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#1c2030",
+            "surface": "#272c42",
+            "trim": "#3d4560",
+            "metal": "#1c2030",
+            "fabric": "#7c86b0",
+            "emissive": "#bcc6ec",
+            "outline": "#0a0c16"
+          }
+        }
+      },
+      "f": {
+        "asset": "core:obstacle-life-support-unit",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#1c2030",
+            "surface": "#272c42",
+            "trim": "#3d4560",
+            "metal": "#1c2030",
+            "fabric": "#7c86b0",
+            "emissive": "#bcc6ec",
+            "outline": "#0a0c16"
+          }
+        }
+      },
+      "g": {
+        "asset": "core:obstacle-cargo-container",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#1c2030",
+            "surface": "#272c42",
+            "trim": "#3d4560",
+            "metal": "#1c2030",
+            "fabric": "#7c86b0",
+            "emissive": "#bcc6ec",
+            "outline": "#0a0c16"
+          }
+        }
+      },
+      "h": {
+        "asset": "core:obstacle-airlock-frame",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#1c2030",
+            "surface": "#272c42",
+            "trim": "#3d4560",
+            "metal": "#1c2030",
+            "fabric": "#7c86b0",
+            "emissive": "#bcc6ec",
+            "outline": "#0a0c16"
+          }
+        }
+      },
+      "i": {
+        "asset": "core:obstacle-generator",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "metal": "#1c2030",
+            "secondary": "#272c42",
+            "panel": "#272c42",
+            "light": "#7c86b0",
+            "warning": "#bcc6ec",
+            "emissive": "#bcc6ec",
+            "outline": "#0a0c16"
+          }
+        }
+      }
+    },
+    "decoration": {
+      "a": {
+        "asset": "core:decor-holo-screen",
+        "appearance": {
+          "palette": {
+            "base": "#2a2438",
+            "secondary": "#3c3350",
+            "line": "#53496a",
+            "accent": "#ffb860",
+            "emissive": "#ffd9a0",
+            "outline": "#100c18"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:decor-star-map",
+        "appearance": {
+          "palette": {
+            "base": "#2a2438",
+            "secondary": "#3c3350",
+            "line": "#53496a",
+            "accent": "#ffb860",
+            "emissive": "#ffd9a0",
+            "outline": "#100c18"
+          }
+        }
+      },
+      "c": {
+        "asset": "core:decor-control-lights",
+        "appearance": {
+          "palette": {
+            "base": "#2a2438",
+            "secondary": "#3c3350",
+            "line": "#53496a",
+            "accent": "#ffb860",
+            "emissive": "#ffd9a0",
+            "outline": "#100c18"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:decor-airlock-marking",
+        "appearance": {
+          "palette": {
+            "base": "#1c2030",
+            "secondary": "#272c42",
+            "line": "#3d4560",
+            "accent": "#7c86b0",
+            "emissive": "#bcc6ec",
+            "outline": "#0a0c16"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:decor-warning-stripe",
+        "appearance": {
+          "palette": {
+            "metal": "#2a2438",
+            "secondary": "#3c3350",
+            "panel": "#53496a",
+            "light": "#ffb860",
+            "warning": "#ff8a3d",
+            "emissive": "#ffd9a0",
+            "outline": "#100c18"
+          }
+        }
+      },
+      "f": {
+        "asset": "core:decor-cable-port",
+        "appearance": {
+          "palette": {
+            "base": "#1c2030",
+            "secondary": "#272c42",
+            "line": "#3d4560",
+            "accent": "#7c86b0",
+            "emissive": "#bcc6ec",
+            "outline": "#0a0c16"
+          }
+        }
+      },
+      "g": {
+        "asset": "core:decor-tool-case",
+        "appearance": {
+          "palette": {
+            "base": "#1c2030",
+            "secondary": "#272c42",
+            "line": "#3d4560",
+            "accent": "#7c86b0",
+            "emissive": "#bcc6ec",
+            "outline": "#0a0c16"
+          }
+        }
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm22",
+    "version": "1.0.0",
+    "name": "Fixed Map 200 — FM-22 Space / Sci-Fi",
+    "author": "Fixed Map 200"
+  },
+  "scene": {
+    "id": "fm22-02-atmosphere",
+    "name": "宇宙船ブリッジ — 細い背骨通路から船首の窓へ開く指揮区画",
+    "coreStyle": {
+      "theme": "core:scene-space-hologram",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#10142a",
+        "secondary": "#1a2040",
+        "line": "#2c3764",
+        "accent": "#5a6cb0",
+        "emissive": "#9fb4ff",
+        "outline": "#060818"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#2c3460",
+      "ambientIntensity": 0.82,
+      "lights": [
+        {
+          "x": 16.5,
+          "y": 3.5,
+          "radius": 13,
+          "color": "#9bb8ff",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 16.5,
+          "y": 6.5,
+          "radius": 5,
+          "color": "#9fd8ff",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 16.5,
+          "y": 10.5,
+          "radius": 5,
+          "color": "#ffb860",
+          "intensity": 0.32,
+          "falloff": "smooth"
+        },
+        {
+          "x": 8,
+          "y": 4.5,
+          "radius": 5,
+          "color": "#ffb860",
+          "intensity": 0.22,
+          "falloff": "smooth"
+        },
+        {
+          "x": 25,
+          "y": 4.5,
+          "radius": 5,
+          "color": "#ffb860",
+          "intensity": 0.22,
+          "falloff": "smooth"
+        },
+        {
+          "x": 16.5,
+          "y": 22,
+          "radius": 7,
+          "color": "#7c86d8",
+          "intensity": 0.18,
+          "falloff": "smooth"
+        },
+        {
+          "x": 16.5,
+          "y": 28,
+          "radius": 8,
+          "color": "#c8a060",
+          "intensity": 0.15,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "colorGrading": [
+      {
+        "type": "vignette",
+        "strength": 0.24
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "S",
+    "spatialStructure": [
+      "Symmetry",
+      "Reveal"
+    ],
+    "densityClass": "Medium",
+    "primaryLandmark": {
+      "name": "観測窓に向いた航法卓と指揮席",
+      "type": "command-fan",
+      "viewOnly": true,
+      "accessPoint": [
+        16,
+        8
+      ]
+    },
+    "secondaryLandmark": {
+      "name": "左右の操舵列",
+      "at": [
+        9,
+        5
+      ]
+    },
+    "themeStatement": "船尾の細い背骨通路から、船首へ向かって扇状に広がる指揮区画。操舵席は観測窓を向き、航法卓と艦長席が軸線上に並ぶ。",
+    "firstView": "船尾の背骨通路の中。前方の戸口の先に、青黒い指揮区画の下端と琥珀色の端末光。",
+    "sightline": "通路の軸線上に艦長席と航法卓。四歩進むと扇が開き、さらに進むと船首窓が現れる。",
+    "movementSpace": "背骨は幅5、指揮区画は軸線上に広い通路。操舵席は壁際。",
+    "decorationLanguage": "琥珀の端末光で操作系を示す。画面は操舵席の前、星図は航法卓の両脇、整備区画は無飾の産業系。",
+    "tileLanguage": "場所ごとに異なる床・壁・パレット。発光する誘導床は機能上必要な箇所に限定。真空は通行不能のvoid wall。",
+    "lightingIntent": "船首窓からの星明かりと、琥珀の操作端末だけが光源になる",
+    "mainDesignHook": "細い背骨通路から船首の窓へ開く指揮区画",
+    "differenceFromOtherMaps": "パック唯一の紺と琥珀の指揮空間。扇形と軸対称、窓が主役。",
+    "journey": "背骨通路(スポーン)→戸口→指揮席・航法卓→船首窓",
+    "anchors": {
+      "entry": {
+        "x": 16,
+        "y": 17,
+        "note": "実Runtimeの開始地点。マップ中心から最寄りの通行可能セル。審査用到着点と同一。"
+      },
+      "primaryLandmarkAccess": {
+        "x": 16,
+        "y": 8,
+        "note": "主景に近接して見渡せる歩行可能点"
+      },
+      "exit": {
+        "x": 16,
+        "y": 28,
+        "note": "内側の帰還／移行予定点。境界の開口ではない。"
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "secondary",
+          "x": 9,
+          "y": 5,
+          "note": "左右の操舵列"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "activity",
+          "x": 16,
+          "y": 12,
+          "note": "移動・戦闘余地を残す機能空間"
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "quiet",
+          "x": 16,
+          "y": 22,
+          "note": "主景との密度差を作る休止地点"
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "exit"
+      ],
+      [
+        "entry",
+        "secondary"
+      ],
+      [
+        "entry",
+        "activity"
+      ],
+      [
+        "entry",
+        "quiet"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "main-route",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "minWidth": 3,
+        "waypoints": [
+          [
+            16,
+            17
+          ],
+          [
+            16,
+            8
+          ]
+        ]
+      }
+    ],
+    "intendedEnclosures": [],
+    "shots": {
+      "representative": [
+        16,
+        8,
+        0.95
+      ],
+      "secondary": [
+        9,
+        5,
+        1
+      ],
+      "dense": [
+        16,
+        26,
+        1
+      ]
+    }
+  },
+  "terrain": [
+    "ggggggggggggggggggggggggggggggggg",
+    "ggggggggggggggggggggggggggggggggg",
+    "ghiiiiiiiiiiiiiiiiiiiiiiiiiiiiihg",
+    "ghaaaaaaaaaaaaaaaaaaaaaaaaaaaaahg",
+    "gghaaaaaaaaaaaaaaaaaaaaaaaaaaahgg",
+    "ggghaaaaaaaabbbbbbbbbaaaaaaaahggg",
+    "gggghaaaaaaabbbbbbbbbaaaaaaahgggg",
+    "gggghaaaaaaabbbbbbbbbaaaaaaahgggg",
+    "ggggghaaaaaaaaaaaaaaaaaaaaahggggg",
+    "gggggghaaaaacccccccccaaaaahgggggg",
+    "ggggggghaaaacccccccccaaaahggggggg",
+    "ggggggghaaaacccccccccaaaahggggggg",
+    "gggggggghaaaaaeeeeeaaaaahgggggggg",
+    "ggggggggghaaaaeeeeeaaaahggggggggg",
+    "ggggggggggggghdddddhggggggggggggg",
+    "ggggggggggggghdddddhggggggggggggg",
+    "ggggggggggggghdddddhggggggggggggg",
+    "gggggggggggggheeeeehggggggggggggg",
+    "ggggggggggghhhdddddhhhggggggggggg",
+    "ggggggggggghdddddddddhggggggggggg",
+    "ggggggggggghdddddddddhggggggggggg",
+    "ggggggggggghhhdddddhhhggggggggggg",
+    "ggggggggggggghdddddhggggggggggggg",
+    "ggggggggggggghdddddhggggggggggggg",
+    "gggggggghhhhhhdddddhhhhhhgggggggg",
+    "gggggggghfffffdddddfffffhgggggggg",
+    "gggggggghfffffdddddfffffhgggggggg",
+    "gggggggghfffffdddddfffffhgggggggg",
+    "gggggggghfffffdddddfffffhgggggggg",
+    "gggggggghfffffdddddfffffhgggggggg",
+    "gggggggghfffffdddddfffffhgggggggg",
+    "gggggggghhhhhhhhhhhhhhhhhgggggggg",
+    "ggggggggggggggggggggggggggggggggg",
+    "ggggggggggggggggggggggggggggggggg"
+  ],
+  "objects": [
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    "......a.a.a.a.......a.a.a.a......",
+    ".................................",
+    "................c................",
+    "......b...................b......",
+    ".................................",
+    "........b...............b........",
+    "................d................",
+    ".........b.............b.........",
+    "...........e........e............",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    "............h......h.............",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    "..........f..f.....f..f..........",
+    ".................................",
+    ".................................",
+    "..........g.....i.....g..........",
+    ".................................",
+    ".................................",
+    ".................................",
+    "................................."
+  ],
+  "decorations": [
+    ".................................",
+    ".................................",
+    ".................................",
+    ".......a.a.a.a.....a.a.a.a.......",
+    ".................................",
+    "...........c.........c...........",
+    "...............b.b...............",
+    ".................................",
+    ".................................",
+    ".............c.....c.............",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    "..............d...d..............",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    "..........e...........e..........",
+    "............f.......f............",
+    ".................................",
+    ".........g.............g.........",
+    ".................................",
+    ".................................",
+    "................................."
+  ]
+}

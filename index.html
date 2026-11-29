@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#081329">
+  <meta name="description" data-l10n-content="shell.description" content="大量の敵を薙ぎ倒して無限に成長する見下ろし型2Dアクション">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23081329'/%3E%3Cpath d='M14 12l18 22 18-22-13 31v10H27V43z' fill='%23f5c451' stroke='%23fff1ac' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="./assets/icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title data-l10n="shell.title">Yuソーカイアクション</title>
+</head>
+<body>
+  <main id="game-shell">
+    <div id="runtime-update-notice" role="status" aria-live="polite" hidden>
+      <span id="runtime-update-message"></span>
+      <button id="runtime-update-reload" aria-describedby="runtime-update-message" type="button" data-l10n="shell.update-reload" hidden>再読み込み</button>
+    </div>
+    <canvas id="game" width="1280" height="720" tabindex="0" role="application" aria-label="Yuソーカイアクション ゲーム画面。キーボード、タッチ、ゲームパッド対応。" data-l10n-aria-label="shell.game-accessibility-label"></canvas>
+    <input id="detail-search" type="search" inputmode="search" autocomplete="off" placeholder="名前・ID・タグを検索" aria-label="詳細生成の候補を検索" data-l10n-placeholder="shell.generation-search" data-l10n-aria-label="shell.generation-search-label" hidden>
+    <input id="workshop-text" type="text" inputmode="text" enterkeyhint="done" autocomplete="off" hidden>
+    <input id="sandbox-import" type="file" accept="application/json,.json" hidden>
+    <input id="mod-import" type="file" accept=".yuactionmod,application/zip" hidden>
+    <input id="save-import" type="file" accept="application/json,.json" hidden>
+    <input id="fixed-base-image" type="file" accept="image/png,image/webp,image/jpeg" hidden>
+    <input id="fixed-foreground-image" type="file" accept="image/png,image/webp,image/jpeg" hidden>
+    <input id="fixed-collision-import" type="file" accept=".json,.bin,image/png,application/json,application/octet-stream" hidden>
+    <input id="fixed-region-import" type="file" accept=".png,image/png" hidden>
+    <input id="music-files-import" type="file" accept="audio/mpeg,audio/mp4,audio/aac,audio/wav,audio/ogg,audio/flac,.mp3,.m4a,.aac,.wav,.ogg,.flac" multiple hidden>
+    <input id="music-folder-import" type="file" accept="audio/mpeg,audio/mp4,audio/aac,audio/wav,audio/ogg,audio/flac,.mp3,.m4a,.aac,.wav,.ogg,.flac" webkitdirectory directory multiple hidden data-l10n-title="shell.music-folder-fallback" title="フォールバック用：通常は「フォルダをリンク」ボタンから選択">
+    <div id="rotate-prompt" role="status" tabindex="-1" aria-label="横向きでプレイしてください" data-l10n-aria-label="shell.orientation-label">
+      <div class="rotate-emblem" aria-hidden="true">↻</div>
+      <strong data-l10n="shell.orientation-title">端末を横向きにしてください</strong>
+      <span data-l10n="shell.orientation-detail">横向きでタッチ操作・ゲームパッドを含む全機能を利用できます。</span>
+    </div>
+    <div id="boot-status" data-l10n="shell.boot-initial" role="status" aria-live="polite" aria-atomic="true">ゲームを準備しています…</div>
+    <dialog id="language-picker" class="menu-surface" aria-labelledby="language-picker-title">
+      <h2 id="language-picker-title">言語</h2>
+      <div class="language-picker__choices"></div>
+      <p role="status"></p>
+      <button type="button" value="close">閉じる</button>
+    </dialog>
+    <div id="research-lab" hidden></div>
+    <dialog id="detail-description" class="menu-surface" aria-labelledby="detail-description-title">
+      <form method="dialog">
+        <header>
+          <h2 id="detail-description-title"></h2>
+          <button data-l10n="dialog.close">閉じる</button>
+        </header>
+        <div id="detail-description-reading" tabindex="0">
+          <p id="detail-description-text"></p>
+          <p id="detail-description-appearance"></p>
+          <p id="detail-description-tags"></p>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="numeric-input" class="menu-surface" aria-labelledby="numeric-input-heading">
+      <form>
+        <h2 id="numeric-input-heading" data-l10n="dialog.numeric-title">数値を入力</h2>
+        <label for="numeric-direct-value" data-l10n="dialog.numeric-value">値</label>
+        <input id="numeric-direct-value" type="text" inputmode="decimal" maxlength="32"
+          aria-describedby="numeric-input-range numeric-input-error" autocomplete="off" autofocus>
+        <p id="numeric-input-range"></p>
+        <p id="numeric-input-error" role="status"></p>
+        <div><button type="button" value="cancel" data-l10n="dialog.cancel">取消</button><button type="submit" value="accept" data-menu-variant="primary" data-l10n="dialog.confirm">確定</button></div>
+      </form>
+    </dialog>
+    <dialog id="save-management" class="menu-surface" aria-labelledby="save-management-title">
+      <form method="dialog">
+        <h2 id="save-management-title" data-l10n="dialog.manage-saves">保存データ管理</h2>
+        <div>
+          <button value="cancel" data-l10n="dialog.back" autofocus>戻る</button>
+          <button value="mme" data-menu-variant="danger" data-l10n="dialog.discard-mme-saves">MMEの保存をすべて破棄</button>
+          <button value="all" data-menu-variant="danger" data-l10n="dialog.discard-adventure-saves">冒険の再開保存をすべて破棄</button>
+          <button value="rescue-continue" data-menu-variant="danger" data-l10n="dialog.discard-unowned-saves">所有者不明の再開データを隔離して破棄</button>
+          <button value="quarantine" data-l10n="dialog.quarantined-saves">隔離した保存</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="save-quarantine" class="menu-surface" aria-labelledby="save-quarantine-title">
+      <form method="dialog">
+        <h2 id="save-quarantine-title" data-l10n="dialog.quarantined-saves">隔離した保存</h2>
+        <label><span data-l10n="dialog.choose-save">保存を選択</span><select id="quarantined-save"></select></label>
+        <p id="save-quarantine-status" role="status"></p>
+        <input id="quarantine-import" type="file" accept=".json,.yuq,application/json,application/octet-stream" hidden>
+        <div>
+          <button value="cancel" data-l10n="dialog.back" autofocus>戻る</button>
+          <button value="import" data-l10n="dialog.choose-file">ファイルを選ぶ</button>
+          <button value="export" data-l10n="dialog.export">書き出す</button>
+          <button value="restore" data-l10n="dialog.restore-save">空の保存枠へ復元</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="save-confirmation" class="menu-surface" aria-labelledby="save-confirmation-title" aria-describedby="save-confirmation-message">
+      <form method="dialog">
+        <h2 id="save-confirmation-title" data-l10n="dialog.change-save">保存内容の変更</h2>
+        <p id="save-confirmation-message"></p>
+        <p id="save-confirmation-export-status" role="status" hidden></p>
+        <div><button value="cancel" data-l10n="dialog.cancel-confirmation" autofocus>キャンセル</button><button type="button" value="export" data-l10n="dialog.export-backup" hidden>バックアップを書き出す</button><button value="accept" data-menu-variant="danger" data-l10n="dialog.apply-save-change">変更して続行</button></div>
+      </form>
+    </dialog>
+    <dialog id="mod-startup" class="menu-surface" aria-labelledby="mod-startup-title" aria-describedby="mod-startup-help">
+      <form method="dialog">
+        <h2 id="mod-startup-title" data-l10n="mod-manager.action.startup">次回起動時のMOD操作</h2>
+        <p id="mod-startup-help" data-l10n="mod-bulk.startup-help">選んだ操作を次回起動時に一度だけ実行します。セーブの破棄が必要な場合は、現在の構成で起動します。</p>
+        <div>
+          <button value="close" data-l10n="dialog.close" autofocus>閉じる</button>
+          <button value="none" data-menu-variant="danger" data-l10n="mod-bulk.startup-cancel">予約を取り消す</button>
+          <button value="all" data-l10n="mod-bulk.startup.all">配布MODをすべて導入・更新</button>
+          <button value="vanilla" data-l10n="mod-bulk.startup.vanilla">追加MODをすべて外す</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="menu-text-entry" class="menu-surface" aria-labelledby="menu-text-entry-heading">
+      <form method="dialog">
+        <h2 id="menu-text-entry-heading"></h2>
+        <label><span data-l10n="dialog.text-to-enter">入力内容</span><input name="text" type="text" inputmode="text" enterkeyhint="done" autocomplete="off"></label>
+        <label><span data-l10n="dialog.character-type">文字の種類</span><select name="characters"></select></label>
+        <label><span data-l10n="dialog.character">文字</span><select name="character"></select></label>
+        <div>
+          <button type="button" value="insert" data-l10n="dialog.insert-character">文字を入れる</button>
+          <button type="button" value="space" data-l10n="dialog.insert-space">空白</button>
+          <button type="button" value="left" data-l10n="dialog.move-insertion-left">入力位置を左へ</button>
+          <button type="button" value="right" data-l10n="dialog.move-insertion-right">入力位置を右へ</button>
+          <button type="button" value="erase" data-l10n="dialog.erase-character">一文字消す</button>
+          <button type="button" value="clear" data-l10n="dialog.clear-input">すべて消す</button>
+        </div>
+        <div>
+          <button value="cancel" data-l10n="dialog.cancel">取消</button>
+          <button type="button" value="platform" data-l10n="dialog.platform-text-entry">端末の文字入力</button>
+          <button value="accept" data-menu-variant="primary" data-l10n="dialog.confirm">確定</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="mod-handoff" class="menu-surface" aria-labelledby="mod-handoff-title">
+      <form method="dialog">
+        <h2 id="mod-handoff-title" data-l10n="dialog.mod-handoff">MODの受け渡し</h2>
+        <label><span id="mod-handoff-file-label" data-l10n="dialog.mod-file">MODファイル</span><select id="mod-handoff-file" disabled></select></label>
+        <p id="mod-handoff-status" role="status"></p>
+        <div>
+          <button value="cancel" data-l10n="dialog.back" autofocus>戻る</button>
+          <button value="device" data-l10n="dialog.choose-device-file">端末のファイルを選ぶ</button>
+          <button value="folder" data-l10n="dialog.choose-handoff-folder" hidden>受け渡しフォルダーを選ぶ</button>
+          <button value="import" data-menu-variant="primary" data-l10n="dialog.validate-import" disabled>検査して取り込む</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="mod-creator" class="menu-surface" aria-labelledby="mod-creator-heading">
+      <form>
+        <h2 id="mod-creator-heading" data-l10n="dialog.create-mod">MODを作成</h2>
+        <label><span data-l10n="dialog.mod-template">テンプレート</span><select name="template">
+          <option value="world" data-l10n="dialog.mod-template-world">1つのWorld</option><option value="fixed" data-l10n="dialog.mod-template-fixed-map">固定マップ</option><option value="shared" data-l10n="dialog.mod-template-shared-scene">別のMODの背景を使うWorld</option>
+        </select></label>
+        <label><span data-l10n="dialog.mod-name">MOD名</span><input name="name" required maxlength="100"></label>
+        <label><span data-l10n="dialog.pack-id">パックID</span><input name="id" required pattern="[a-z0-9][a-z0-9_\x2d]{0,63}" maxlength="64" placeholder="my-world" data-l10n-title="dialog.pack-id-help" title="英小文字か数字で始め、英小文字・数字・ハイフン・下線を使います"></label>
+        <label><span data-l10n="dialog.author">作者</span><input name="author" required maxlength="80"></label>
+        <label><span data-l10n="dialog.background-color">背景色</span><input name="color" type="color" value="#57456d"></label>
+        <label hidden><span data-l10n="dialog.background-reference">参照する背景</span><select name="scene"></select></label>
+        <p role="status" aria-live="polite"></p>
+        <div><button type="submit" data-menu-variant="primary" data-l10n="dialog.validate-export">検査して書き出す</button><button type="button" data-close data-l10n="dialog.close">閉じる</button></div>
+      </form>
+    </dialog>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

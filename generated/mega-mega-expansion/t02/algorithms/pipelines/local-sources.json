@@ -1,0 +1,364 @@
+[
+  {
+    "id": "pl07-root-aquifer",
+    "name": "MME PL07 cave-CA→regions→centroids→Delaunay→paths→mask (T02)",
+    "description": "洞窟間接続: Wall-heavy cave regions are labelled, their centroids triangulated, and the Delaunay edges converted to paths and rasterised as an inter-cave connection mask.",
+    "inputs": {
+      "bounds": "region-bounds"
+    },
+    "outputs": {
+      "mask": {
+        "node": "mask",
+        "port": "mask",
+        "type": "binary-mask"
+      }
+    },
+    "nodes": [
+      {
+        "id": "domain",
+        "adapter": "bounds-to-tile-domain"
+      },
+      {
+        "id": "cave",
+        "kernel": "worldgen-research-algorithms:cave-cellular-automata-kernel",
+        "params": {
+          "wallChance": 0.55,
+          "iterations": 4
+        }
+      },
+      {
+        "id": "regions",
+        "adapter": "mask-to-regions"
+      },
+      {
+        "id": "centroids",
+        "adapter": "regions-to-centroids"
+      },
+      {
+        "id": "delaunay",
+        "kernel": "worldgen-research-algorithms:delaunay-kernel"
+      },
+      {
+        "id": "paths",
+        "adapter": "graph-to-paths"
+      },
+      {
+        "id": "mask",
+        "adapter": "paths-to-mask-v2"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "domain",
+          "port": "domain"
+        },
+        "to": {
+          "node": "cave",
+          "port": "domain"
+        }
+      },
+      {
+        "from": {
+          "node": "cave",
+          "port": "mask"
+        },
+        "to": {
+          "node": "regions",
+          "port": "mask"
+        }
+      },
+      {
+        "from": {
+          "node": "regions",
+          "port": "regions"
+        },
+        "to": {
+          "node": "centroids",
+          "port": "regions"
+        }
+      },
+      {
+        "from": {
+          "node": "centroids",
+          "port": "points"
+        },
+        "to": {
+          "node": "delaunay",
+          "port": "points"
+        }
+      },
+      {
+        "from": {
+          "node": "delaunay",
+          "port": "graph"
+        },
+        "to": {
+          "node": "paths",
+          "port": "graph"
+        }
+      },
+      {
+        "from": {
+          "node": "paths",
+          "port": "paths"
+        },
+        "to": {
+          "node": "mask",
+          "port": "paths"
+        }
+      }
+    ],
+    "budget": {
+      "cells": 36960,
+      "evaluations": 4096,
+      "iterations": 68,
+      "nodes": 7
+    },
+    "gameplayProjection": {
+      "version": "worldgen45-pipeline-gameplay-projection-v1",
+      "output": "mask",
+      "kind": "binary-mask",
+      "values": {
+        "0": "wall",
+        "1": "floor"
+      },
+      "boundsAuthority": "execution-bounds",
+      "materialBinding": "host-semantic-projection"
+    }
+  },
+  {
+    "id": "pl13-sap-city",
+    "name": "MME PL13 room-packing→room-corridor (T02)",
+    "description": "密集構造: Many small rooms are packed area-descending from the patch corner with a one-cell margin, then joined by single-width corridors: a dense block of small chambers, not a few large halls.",
+    "inputs": {
+      "bounds": "region-bounds"
+    },
+    "outputs": {
+      "map": {
+        "node": "corridor",
+        "port": "map",
+        "type": "tile-map"
+      },
+      "rooms": {
+        "node": "packing",
+        "port": "rooms",
+        "type": "room-set"
+      }
+    },
+    "nodes": [
+      {
+        "id": "packing",
+        "kernel": "worldgen-research-algorithms:room-packing-kernel",
+        "params": {
+          "roomCount": 96,
+          "minRoomWidth": 3,
+          "minRoomHeight": 3,
+          "maxRoomWidth": 6,
+          "maxRoomHeight": 5,
+          "margin": 1,
+          "maxCandidates": 196608
+        }
+      },
+      {
+        "id": "corridor",
+        "kernel": "worldgen-research-algorithms:room-corridor-kernel",
+        "params": {
+          "corridorWidth": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "packing",
+          "port": "rooms"
+        },
+        "to": {
+          "node": "corridor",
+          "port": "rooms"
+        }
+      }
+    ],
+    "budget": {
+      "candidates": 196608,
+      "cells": 5248,
+      "nodes": 2,
+      "steps": 12208
+    },
+    "gameplayProjection": {
+      "version": "worldgen45-pipeline-gameplay-projection-v1",
+      "output": "map",
+      "kind": "tile-map",
+      "values": {
+        "0": "wall",
+        "1": "floor"
+      },
+      "boundsAuthority": "execution-bounds",
+      "materialBinding": "host-semantic-projection"
+    }
+  },
+  {
+    "id": "pl14-crown-network",
+    "name": "MME PL14 Poisson→Delaunay→MST→paths→mask (T02)",
+    "description": "最小接続網: Evenly spaced Poisson sites are triangulated and reduced to their Euclidean minimum spanning tree; only the tree is rasterised, so every site is reachable by exactly one thin route (no loops).",
+    "inputs": {
+      "bounds": "region-bounds"
+    },
+    "outputs": {
+      "mask": {
+        "node": "mask",
+        "port": "mask",
+        "type": "binary-mask"
+      },
+      "points": {
+        "node": "poisson",
+        "port": "points",
+        "type": "point-set"
+      },
+      "delaunay": {
+        "node": "delaunay",
+        "port": "graph",
+        "type": "graph"
+      },
+      "tree": {
+        "node": "mst",
+        "port": "graph",
+        "type": "graph"
+      },
+      "paths": {
+        "node": "paths",
+        "port": "paths",
+        "type": "path-set"
+      }
+    },
+    "nodes": [
+      {
+        "id": "poisson",
+        "kernel": "worldgen-research-algorithms:poisson-disk-kernel",
+        "params": {
+          "minDistance": 7,
+          "attempts": 16,
+          "maxPoints": 64
+        }
+      },
+      {
+        "id": "delaunay",
+        "kernel": "worldgen-research-algorithms:delaunay-kernel"
+      },
+      {
+        "id": "mst",
+        "kernel": "worldgen-research-algorithms:minimum-spanning-tree-kernel"
+      },
+      {
+        "id": "paths",
+        "adapter": "graph-to-paths"
+      },
+      {
+        "id": "mask",
+        "adapter": "paths-to-mask-v2"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "poisson",
+          "port": "points"
+        },
+        "to": {
+          "node": "delaunay",
+          "port": "points"
+        }
+      },
+      {
+        "from": {
+          "node": "delaunay",
+          "port": "graph"
+        },
+        "to": {
+          "node": "mst",
+          "port": "graph"
+        }
+      },
+      {
+        "from": {
+          "node": "mst",
+          "port": "graph"
+        },
+        "to": {
+          "node": "paths",
+          "port": "graph"
+        }
+      },
+      {
+        "from": {
+          "node": "paths",
+          "port": "paths"
+        },
+        "to": {
+          "node": "mask",
+          "port": "paths"
+        }
+      }
+    ],
+    "budget": {
+      "candidates": 2048,
+      "cells": 4473,
+      "evaluations": 4282,
+      "iterations": 64,
+      "nodes": 5
+    },
+    "gameplayProjection": {
+      "version": "worldgen45-pipeline-gameplay-projection-v1",
+      "output": "mask",
+      "kind": "binary-mask",
+      "values": {
+        "0": "wall",
+        "1": "floor"
+      },
+      "boundsAuthority": "execution-bounds",
+      "materialBinding": "host-semantic-projection"
+    }
+  },
+  {
+    "id": "pl47-seed-veins",
+    "name": "MME PL47 Growing Tree→tile投影 (T02)",
+    "description": "根・樹状路: Growing tree that grows from a uniformly chosen active cell (host selection random): every active tip may sprout, so the tree spreads outward from its origin cell like a root system — paths from the origin stay nearly direct while short side rootlets branch off everywhere.",
+    "inputs": {
+      "bounds": "region-bounds"
+    },
+    "outputs": {
+      "map": {
+        "node": "maze",
+        "port": "map",
+        "type": "tile-map"
+      }
+    },
+    "nodes": [
+      {
+        "id": "maze",
+        "kernel": "worldgen-research-algorithms:growing-tree-kernel",
+        "params": {
+          "selection": "random"
+        }
+      }
+    ],
+    "edges": [],
+    "budget": {
+      "steps": 2416,
+      "cells": 5120,
+      "nodes": 1
+    },
+    "gameplayProjection": {
+      "version": "worldgen45-pipeline-gameplay-projection-v1",
+      "output": "map",
+      "kind": "tile-map",
+      "values": {
+        "0": "wall",
+        "1": "floor"
+      },
+      "boundsAuthority": "execution-bounds",
+      "materialBinding": "host-semantic-projection"
+    }
+  }
+]

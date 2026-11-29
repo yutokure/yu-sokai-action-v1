@@ -1,0 +1,1832 @@
+{
+  "schemaVersion": 1,
+  "atlas": {
+    "id": "fantasy-infernal:atlas-main",
+    "realm": "infernal",
+    "output": "generated/fantasy-realms/fantasy-infernal/assets/tiles/atlas.png",
+    "width": 2048,
+    "height": 2048,
+    "tileWidth": 48,
+    "tileHeight": 48,
+    "stride": 50,
+    "columns": 40
+  },
+  "families": [
+    {
+      "id": "infernal-floor-cool-ash-hardpan",
+      "runtimeId": "floor-00",
+      "kind": "floor",
+      "slot": 0,
+      "name": "冷灰の硬盤床",
+      "description": "灰原の基礎面。冷えて締まった中明度の灰土で、安全な歩行面を壁や溶岩から明確に分ける。",
+      "material": "cool compacted ash hardpan",
+      "localeRoles": [
+        "ash-wastes",
+        "foundation"
+      ],
+      "connectGroup": "infernal-floor-ash-wastes",
+      "source": {
+        "id": "infernal-floor-cool-ash-hardpan-source-v1",
+        "path": "sources/floor-cool-ash-hardpan-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "92e904046bb38b267c7b99bd9cc7709db9cd09c5d3b22da8879ff4c63f447b0c",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 冷灰の硬盤床: 灰原の基礎面。冷えて締まった中明度の灰土で、安全な歩行面を壁や溶岩から明確に分ける。 Material: cool compacted ash hardpan. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "92e904046bb38b267c7b99bd9cc7709db9cd09c5d3b22da8879ff4c63f447b0c",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "連続した平坦な冷灰面を確認。発光・穴・溶岩なし。"
+      }
+    },
+    {
+      "id": "infernal-floor-soot-compacted-pilgrim-track",
+      "runtimeId": "floor-01",
+      "kind": "floor",
+      "slot": 1,
+      "name": "煤締めの巡礼路",
+      "description": "灰原の通路面。煤と往来で締まった灰石を、帯や方向線を作らずに表す。",
+      "material": "soot-compacted ash passage",
+      "localeRoles": [
+        "ash-wastes",
+        "passage"
+      ],
+      "connectGroup": "infernal-floor-ash-wastes",
+      "source": {
+        "id": "infernal-floor-soot-compacted-pilgrim-track-source-v1",
+        "path": "sources/floor-soot-compacted-pilgrim-track-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "8d53e38dc0b8fafa0f60998a2f7004e744440794db791594063b2f59f5aecc72",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 煤締めの巡礼路: 灰原の通路面。煤と往来で締まった灰石を、帯や方向線を作らずに表す。 Material: soot-compacted ash passage. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "8d53e38dc0b8fafa0f60998a2f7004e744440794db791594063b2f59f5aecc72",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初稿の2x3パネル状格子を退け、連続した平坦面へ修正した版を確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-buried-black-star-inlay",
+      "runtimeId": "floor-02",
+      "kind": "floor",
+      "slot": 2,
+      "name": "埋没黒星鉱の灰床",
+      "description": "灰原の特徴面。黒い鉱物片が灰へ面一に埋没した局所目印で、星形紋章や障害物にはしない。",
+      "material": "ash hardpan with buried matte black mineral",
+      "localeRoles": [
+        "ash-wastes",
+        "feature"
+      ],
+      "connectGroup": "infernal-floor-ash-wastes",
+      "source": {
+        "id": "infernal-floor-buried-black-star-inlay-source-v1",
+        "path": "sources/floor-buried-black-star-inlay-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "bb3c2e2fd27c43dcc1665011037e4777e531823a8e12a002cdf6bcb92ae645b8",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 埋没黒星鉱の灰床: 灰原の特徴面。黒い鉱物片が灰へ面一に埋没した局所目印で、星形紋章や障害物にはしない。 Material: ash hardpan with buried matte black mineral. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "bb3c2e2fd27c43dcc1665011037e4777e531823a8e12a002cdf6bcb92ae645b8",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初稿の突出した黒片を退け、面一の埋没鉱物へ修正した版を確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-wind-eroded-dead-char",
+      "runtimeId": "floor-03",
+      "kind": "floor",
+      "slot": 3,
+      "name": "風蝕の消炭床",
+      "description": "灰原の経年面。風で擦れた消炭と冷灰の薄層を持つ古い歩行床。",
+      "material": "wind-eroded dead char and ash",
+      "localeRoles": [
+        "ash-wastes",
+        "aged"
+      ],
+      "connectGroup": "infernal-floor-ash-wastes",
+      "source": {
+        "id": "infernal-floor-wind-eroded-dead-char-source-v1",
+        "path": "sources/floor-wind-eroded-dead-char-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "e2e4a992f84780297e2248536bdf14783184efa56a7d2672e9001c2949883aae",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 風蝕の消炭床: 灰原の経年面。風で擦れた消炭と冷灰の薄層を持つ古い歩行床。 Material: wind-eroded dead char and ash. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "e2e4a992f84780297e2248536bdf14783184efa56a7d2672e9001c2949883aae",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初稿の3x2パネル配置を退け、連続する低い経年層へ修正した版を確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-matte-obsidian-causeway",
+      "runtimeId": "floor-04",
+      "kind": "floor",
+      "slot": 4,
+      "name": "艶消し黒曜路床",
+      "description": "黒曜道の基礎面。艶を抑えた黒曜舗装で、暗くても歩行床として読める連続面。",
+      "material": "matte obsidian paving",
+      "localeRoles": [
+        "obsidian-road",
+        "foundation"
+      ],
+      "connectGroup": "infernal-floor-obsidian-road",
+      "source": {
+        "id": "infernal-floor-matte-obsidian-causeway-source-v1",
+        "path": "sources/floor-matte-obsidian-causeway-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "edbb57c93a330a6375b252d8b96709edba6cc03c46c91f06f245416696f28111",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 艶消し黒曜路床: 黒曜道の基礎面。艶を抑えた黒曜舗装で、暗くても歩行床として読める連続面。 Material: matte obsidian paving. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "edbb57c93a330a6375b252d8b96709edba6cc03c46c91f06f245416696f28111",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "非発光・非鏡面の平坦な黒曜舗装として確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-smoke-polished-obsidian-road",
+      "runtimeId": "floor-05",
+      "kind": "floor",
+      "slot": 5,
+      "name": "煙磨きの黒曜道",
+      "description": "黒曜道の通路面。煙と往来で鈍く磨かれた黒曜石を、区画線なしで表す。",
+      "material": "smoke-polished flat obsidian road stone",
+      "localeRoles": [
+        "obsidian-road",
+        "passage"
+      ],
+      "connectGroup": "infernal-floor-obsidian-road",
+      "source": {
+        "id": "infernal-floor-smoke-polished-obsidian-road-source-v1",
+        "path": "sources/floor-smoke-polished-obsidian-road-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "276a71a97d201eac3460066aa450d06e10ffd8aaa95d1ab62f992822592b7622",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 煙磨きの黒曜道: 黒曜道の通路面。煙と往来で鈍く磨かれた黒曜石を、区画線なしで表す。 Material: smoke-polished flat obsidian road stone. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "276a71a97d201eac3460066aa450d06e10ffd8aaa95d1ab62f992822592b7622",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初稿のパネル格子と盛り上がった石を退け、連続した平坦通路へ修正した版を確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-chain-fastened-ancient-road-joints",
+      "runtimeId": "floor-06",
+      "kind": "floor",
+      "slot": 6,
+      "name": "鎖留め古道の継床",
+      "description": "黒曜道の特徴面。短い独立した鉄留めが古い補修を示すが、鎖・柵・レールには見えない。",
+      "material": "obsidian paving with short flush iron tie plates",
+      "localeRoles": [
+        "obsidian-road",
+        "feature"
+      ],
+      "connectGroup": "infernal-floor-obsidian-road",
+      "source": {
+        "id": "infernal-floor-chain-fastened-ancient-road-joints-source-v1",
+        "path": "sources/floor-chain-fastened-ancient-road-joints-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "5674ba1551825ac7ebbbdf7bbadadcecaed5f362941d7b148d53d352776c6d4c",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 鎖留め古道の継床: 黒曜道の特徴面。短い独立した鉄留めが古い補修を示すが、鎖・柵・レールには見えない。 Material: obsidian paving with short flush iron tie plates. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "5674ba1551825ac7ebbbdf7bbadadcecaed5f362941d7b148d53d352776c6d4c",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "短い鉄留めが散在し、方向線や障害物を作らないことを確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-ash-frosted-aged-obsidian",
+      "runtimeId": "floor-07",
+      "kind": "floor",
+      "slot": 7,
+      "name": "灰霜の古黒曜床",
+      "description": "黒曜道の経年面。薄い灰霜と柔らかな摩耗を持つ古い黒曜舗装。",
+      "material": "ash-frosted aged obsidian paving",
+      "localeRoles": [
+        "obsidian-road",
+        "aged"
+      ],
+      "connectGroup": "infernal-floor-obsidian-road",
+      "source": {
+        "id": "infernal-floor-ash-frosted-aged-obsidian-source-v1",
+        "path": "sources/floor-ash-frosted-aged-obsidian-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "16022a84df9dfa55f127eec11602505b1e944072d7ba958b9940b0d59434fdfe",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 灰霜の古黒曜床: 黒曜道の経年面。薄い灰霜と柔らかな摩耗を持つ古い黒曜舗装。 Material: ash-frosted aged obsidian paving. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "16022a84df9dfa55f127eec11602505b1e944072d7ba958b9940b0d59434fdfe",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "灰摩耗が連続し、床の平坦さと暗部の可読性を保つことを確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-heat-tempered-basalt-scar",
+      "runtimeId": "floor-08",
+      "kind": "floor",
+      "slot": 8,
+      "name": "熱履歴の玄武岩床",
+      "description": "裂傷の基礎面。微量の冷えた錆茶鉱物を含む熱処理玄武岩の安全床。",
+      "material": "heat-tempered basalt with cooled mineral freckles",
+      "localeRoles": [
+        "rift-scar",
+        "foundation"
+      ],
+      "connectGroup": "infernal-floor-rift-scar",
+      "source": {
+        "id": "infernal-floor-heat-tempered-basalt-scar-source-v1",
+        "path": "sources/floor-heat-tempered-basalt-scar-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "d8eda6ec35960c0875c716d8d5cc528b441331d29c40dded2ec0cef0644ac020",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 熱履歴の玄武岩床: 裂傷の基礎面。微量の冷えた錆茶鉱物を含む熱処理玄武岩の安全床。 Material: heat-tempered basalt with cooled mineral freckles. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "d8eda6ec35960c0875c716d8d5cc528b441331d29c40dded2ec0cef0644ac020",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "赤橙は微量・非発光で、亀裂や溶岩に見えないことを確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-cinder-sealed-rift-passage",
+      "runtimeId": "floor-09",
+      "kind": "floor",
+      "slot": 9,
+      "name": "燃殻封じの裂傷通路",
+      "description": "裂傷の通路面。燃殻で封じられ、往来で滑らかになった玄武岩通路。",
+      "material": "cinder-sealed worn basalt passage",
+      "localeRoles": [
+        "rift-scar",
+        "passage"
+      ],
+      "connectGroup": "infernal-floor-rift-scar",
+      "source": {
+        "id": "infernal-floor-cinder-sealed-rift-passage-source-v1",
+        "path": "sources/floor-cinder-sealed-rift-passage-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "745722429ed1ad3b6b747babc4ddac52778862254eff76e8f1190dcb9dd39539",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 燃殻封じの裂傷通路: 裂傷の通路面。燃殻で封じられ、往来で滑らかになった玄武岩通路。 Material: cinder-sealed worn basalt passage. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "745722429ed1ad3b6b747babc4ddac52778862254eff76e8f1190dcb9dd39539",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "基礎面より滑らかだが帯を作らず、暗い染みも穴に見えないことを確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-dull-copper-fracture-inlay",
+      "runtimeId": "floor-10",
+      "kind": "floor",
+      "slot": 10,
+      "name": "鈍銅封止の裂傷床",
+      "description": "裂傷の特徴面。短い独立した鈍銅補修片を床へ面一に埋めた古い封止痕。",
+      "material": "basalt with isolated flush tarnished copper repairs",
+      "localeRoles": [
+        "rift-scar",
+        "feature"
+      ],
+      "connectGroup": "infernal-floor-rift-scar",
+      "source": {
+        "id": "infernal-floor-dull-copper-fracture-inlay-source-v1",
+        "path": "sources/floor-dull-copper-fracture-inlay-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "3c4eafc7d87cea5d186909fa0bfa8193201016194d99d0443d9a94ed17219980",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 鈍銅封止の裂傷床: 裂傷の特徴面。短い独立した鈍銅補修片を床へ面一に埋めた古い封止痕。 Material: basalt with isolated flush tarnished copper repairs. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "3c4eafc7d87cea5d186909fa0bfa8193201016194d99d0443d9a94ed17219980",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初稿の連結する銅色亀裂網を退け、8個の独立した面一補修片へ修正した版を確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-quenched-spall-rift-floor",
+      "runtimeId": "floor-11",
+      "kind": "floor",
+      "slot": 11,
+      "name": "冷却剥離の裂傷床",
+      "description": "裂傷の経年面。冷却で浅く剥離し、灰が擦れへ沈んだ古い玄武岩床。",
+      "material": "quenched weathered basalt paving",
+      "localeRoles": [
+        "rift-scar",
+        "aged"
+      ],
+      "connectGroup": "infernal-floor-rift-scar",
+      "source": {
+        "id": "infernal-floor-quenched-spall-rift-floor-source-v1",
+        "path": "sources/floor-quenched-spall-rift-floor-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "b82375a632ad8f03d5d7faf1fb4a6fe359cb3d40da6d4c213437d15ec039922d",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 冷却剥離の裂傷床: 裂傷の経年面。冷却で浅く剥離し、灰が擦れへ沈んだ古い玄武岩床。 Material: quenched weathered basalt paving. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "b82375a632ad8f03d5d7faf1fb4a6fe359cb3d40da6d4c213437d15ec039922d",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "剥離は浅く、瓦礫・穴・発光部がないことを確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-otherworld-violet-stone",
+      "runtimeId": "floor-12",
+      "kind": "floor",
+      "slot": 12,
+      "name": "異界灰紫石床",
+      "description": "異界中核の基礎面。中明度の灰紫石を平坦に敷き、暗い壁から明確に分ける。",
+      "material": "medium gray-violet otherworld stone",
+      "localeRoles": [
+        "otherworld-core",
+        "foundation"
+      ],
+      "connectGroup": "infernal-floor-otherworld-core",
+      "source": {
+        "id": "infernal-floor-otherworld-violet-stone-source-v1",
+        "path": "sources/floor-otherworld-violet-stone-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "f0bbe34ce31ad65e69d8647b32c7a86dce7fbfe2d771800a096444d93cb0bc4a",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 異界灰紫石床: 異界中核の基礎面。中明度の灰紫石を平坦に敷き、暗い壁から明確に分ける。 Material: medium gray-violet otherworld stone. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "f0bbe34ce31ad65e69d8647b32c7a86dce7fbfe2d771800a096444d93cb0bc4a",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "中明度の連続平面と静かな変化、壁より明るい余地を確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-smoothed-purple-transit-stone",
+      "runtimeId": "floor-13",
+      "kind": "floor",
+      "slot": 13,
+      "name": "紫磨きの中核通路",
+      "description": "異界中核の通路面。通行で滑らかになった灰紫石を、帯や矢印なしで表す。",
+      "material": "smoothed gray-purple transit stone",
+      "localeRoles": [
+        "otherworld-core",
+        "passage"
+      ],
+      "connectGroup": "infernal-floor-otherworld-core",
+      "source": {
+        "id": "infernal-floor-smoothed-purple-transit-stone-source-v1",
+        "path": "sources/floor-smoothed-purple-transit-stone-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "c5283090a3fad996b5363d2bb75649c34cfc6ad50a409950fbad4e0a09fde5fd",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 紫磨きの中核通路: 異界中核の通路面。通行で滑らかになった灰紫石を、帯や矢印なしで表す。 Material: smoothed gray-purple transit stone. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "c5283090a3fad996b5363d2bb75649c34cfc6ad50a409950fbad4e0a09fde5fd",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "基礎面より滑らかで明るく、方向記号なしの通路面として確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-void-iron-flush-inlay",
+      "runtimeId": "floor-14",
+      "kind": "floor",
+      "slot": 14,
+      "name": "虚無鉄の面一床",
+      "description": "異界中核の特徴面。擦り傷のある黒鉄片を灰紫石へ面一に埋め、穴ではない局所目印にする。",
+      "material": "gray-violet paving with flush void-iron inlays",
+      "localeRoles": [
+        "otherworld-core",
+        "feature"
+      ],
+      "connectGroup": "infernal-floor-otherworld-core",
+      "source": {
+        "id": "infernal-floor-void-iron-flush-inlay-source-v1",
+        "path": "sources/floor-void-iron-flush-inlay-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "57d0f58e8e8dacdaa06c7d38ecbf842257d5267bf1d68135ed786b52e0df72d6",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 虚無鉄の面一床: 異界中核の特徴面。擦り傷のある黒鉄片を灰紫石へ面一に埋め、穴ではない局所目印にする。 Material: gray-violet paving with flush void-iron inlays. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "57d0f58e8e8dacdaa06c7d38ecbf842257d5267bf1d68135ed786b52e0df72d6",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初稿の面取り厚と片側影を退け、投影のない面一金属片へ修正した版を確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-ash-muted-otherworld-stone",
+      "runtimeId": "floor-15",
+      "kind": "floor",
+      "slot": 15,
+      "name": "灰鈍りの異界床",
+      "description": "異界中核の経年面。冷灰で紫の鉱物色が不均一に鈍った古い歩行床。",
+      "material": "ash-muted old gray-purple paving",
+      "localeRoles": [
+        "otherworld-core",
+        "aged"
+      ],
+      "connectGroup": "infernal-floor-otherworld-core",
+      "source": {
+        "id": "infernal-floor-ash-muted-otherworld-stone-source-v1",
+        "path": "sources/floor-ash-muted-otherworld-stone-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "53ad1420deedabc6e25eb2538f2cf17b019cf213bf13b1e7ebd551a9dfc73489",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 灰鈍りの異界床: 異界中核の経年面。冷灰で紫の鉱物色が不均一に鈍った古い歩行床。 Material: ash-muted old gray-purple paving. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "53ad1420deedabc6e25eb2538f2cf17b019cf213bf13b1e7ebd551a9dfc73489",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "灰被膜と柔らかな継ぎ目だけで、瓦礫や段差がないことを確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-black-star-granite",
+      "runtimeId": "floor-16",
+      "kind": "floor",
+      "slot": 16,
+      "name": "黒星門の暗色花崗岩床",
+      "description": "黒星門の基礎面。星形を描かず、密な暗色花崗岩だけで門前の安全床を作る。",
+      "material": "dense charcoal gate granite",
+      "localeRoles": [
+        "black-star-gate",
+        "foundation"
+      ],
+      "connectGroup": "infernal-floor-black-star-gate",
+      "source": {
+        "id": "infernal-floor-black-star-granite-source-v1",
+        "path": "sources/floor-black-star-granite-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "0570e936918267d0edf0cd5745425d7edb9868ecc833cfa710d14ae59cf737b6",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 黒星門の暗色花崗岩床: 黒星門の基礎面。星形を描かず、密な暗色花崗岩だけで門前の安全床を作る。 Material: dense charcoal gate granite. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "0570e936918267d0edf0cd5745425d7edb9868ecc833cfa710d14ae59cf737b6",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "星・円・門章なしの連続床として確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-eclipse-approach-dark-setts",
+      "runtimeId": "floor-17",
+      "kind": "floor",
+      "slot": 17,
+      "name": "蝕路の暗色小舗石",
+      "description": "黒星門の通路面。門への往来で磨かれた暗色小舗石を、境界帯なしで表す。",
+      "material": "worn dark granite gate-approach setts",
+      "localeRoles": [
+        "black-star-gate",
+        "passage"
+      ],
+      "connectGroup": "infernal-floor-black-star-gate",
+      "source": {
+        "id": "infernal-floor-eclipse-approach-dark-setts-source-v1",
+        "path": "sources/floor-eclipse-approach-dark-setts-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "0ff2c9928a224e6923a5ff49ece76a4cd0beb31dba57ce1ac7bc59724608f1ab",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 蝕路の暗色小舗石: 黒星門の通路面。門への往来で磨かれた暗色小舗石を、境界帯なしで表す。 Material: worn dark granite gate-approach setts. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "0ff2c9928a224e6923a5ff49ece76a4cd0beb31dba57ce1ac7bc59724608f1ab",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "矩形敷石は全面連続し、パネル分割や一本道の帯ではないことを確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-dull-amber-gate-inlay",
+      "runtimeId": "floor-18",
+      "kind": "floor",
+      "slot": 18,
+      "name": "鈍琥珀留めの門前床",
+      "description": "黒星門の特徴面。非発光の鈍琥珀金属を小さく面一に埋めた古い門留め床。",
+      "material": "dark granite with sparse flush dull-amber inlays",
+      "localeRoles": [
+        "black-star-gate",
+        "feature"
+      ],
+      "connectGroup": "infernal-floor-black-star-gate",
+      "source": {
+        "id": "infernal-floor-dull-amber-gate-inlay-source-v1",
+        "path": "sources/floor-dull-amber-gate-inlay-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "3de057734c23448f222caca97f7f5b740512f99a1edf8bf2e5b9ad5119cc29a3",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 鈍琥珀留めの門前床: 黒星門の特徴面。非発光の鈍琥珀金属を小さく面一に埋めた古い門留め床。 Material: dark granite with sparse flush dull-amber inlays. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "3de057734c23448f222caca97f7f5b740512f99a1edf8bf2e5b9ad5119cc29a3",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "金属が独立し、星・円・線や通行障害を作らないことを確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-smoke-tarnished-gate-stone",
+      "runtimeId": "floor-19",
+      "kind": "floor",
+      "slot": 19,
+      "name": "煙曇りの古門床",
+      "description": "黒星門の経年面。煙と灰で不均一に鈍った古い矩形舗装。",
+      "material": "smoke-tarnished old gate paving",
+      "localeRoles": [
+        "black-star-gate",
+        "aged"
+      ],
+      "connectGroup": "infernal-floor-black-star-gate",
+      "source": {
+        "id": "infernal-floor-smoke-tarnished-gate-stone-source-v1",
+        "path": "sources/floor-smoke-tarnished-gate-stone-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "42961036c4012c6517cec90d27f3c4178d6876ffc92e41778579801c5f1e944b",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 煙曇りの古門床: 黒星門の経年面。煙と灰で不均一に鈍った古い矩形舗装。 Material: smoke-tarnished old gate paving. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "42961036c4012c6517cec90d27f3c4178d6876ffc92e41778579801c5f1e944b",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "表面摩耗だけで段差や門壁の厚みを持たないことを確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-ancient-obsidian-road",
+      "runtimeId": "floor-20",
+      "kind": "floor",
+      "slot": 20,
+      "name": "古黒曜道の共有舗床",
+      "description": "locale間の古道だけに使う共有床。固有色を避けた古い黒曜・木炭舗装。",
+      "material": "ancient shared obsidian-charcoal road paving",
+      "localeRoles": [
+        "shared",
+        "ancient-road"
+      ],
+      "connectGroup": "infernal-shared-boundaries",
+      "source": {
+        "id": "infernal-floor-ancient-obsidian-road-source-v1",
+        "path": "sources/floor-ancient-obsidian-road-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "ebfe8205908575b7d24f34ef22990f6c28d0082371c437020c543f4e62fcb207",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 古黒曜道の共有舗床: locale間の古道だけに使う共有床。固有色を避けた古い黒曜・木炭舗装。 Material: ancient shared obsidian-charcoal road paving. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "ebfe8205908575b7d24f34ef22990f6c28d0082371c437020c543f4e62fcb207",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "locale固有色・境界線・方向帯がなく、古道用途へ限定できることを確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-neutral-cinder-transition",
+      "runtimeId": "floor-21",
+      "kind": "floor",
+      "slot": 21,
+      "name": "中立燃殻の遷移床",
+      "description": "隣接localeの境目だけに使う中立灰の共有遷移面。",
+      "material": "neutral cool cinder-gray transition surface",
+      "localeRoles": [
+        "shared",
+        "transition"
+      ],
+      "connectGroup": "infernal-shared-boundaries",
+      "source": {
+        "id": "infernal-floor-neutral-cinder-transition-source-v1",
+        "path": "sources/floor-neutral-cinder-transition-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "84f8c9c8a39b19091a5630409f18a489cd04e0d6a96746197f41bdfddd5abe3f",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 中立燃殻の遷移床: 隣接localeの境目だけに使う中立灰の共有遷移面。 Material: neutral cool cinder-gray transition surface. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "84f8c9c8a39b19091a5630409f18a489cd04e0d6a96746197f41bdfddd5abe3f",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "最も静かな中明度面で、固有記号や境界帯がないことを確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-origin-boundary-cooled-black-iron",
+      "runtimeId": "floor-22",
+      "kind": "floor",
+      "slot": 22,
+      "name": "冷却黒鉄の原点境界床",
+      "description": "原点境界の足元だけに使う、黒鉄と玄武岩が面一に融合した安全床。",
+      "material": "cooled black-iron and basalt composite floor",
+      "localeRoles": [
+        "shared",
+        "origin-boundary"
+      ],
+      "connectGroup": "infernal-shared-boundaries",
+      "source": {
+        "id": "infernal-floor-origin-boundary-cooled-black-iron-source-v1",
+        "path": "sources/floor-origin-boundary-cooled-black-iron-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "a6c600f10f84308348ac36ad52581590b09706cb0c22c8f40dff70ca8a2669ce",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 冷却黒鉄の原点境界床: 原点境界の足元だけに使う、黒鉄と玄武岩が面一に融合した安全床。 Material: cooled black-iron and basalt composite floor. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "a6c600f10f84308348ac36ad52581590b09706cb0c22c8f40dff70ca8a2669ce",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "境界用途でも壁・帯・穴に見えず、平坦な安全床であることを確認。"
+      }
+    },
+    {
+      "id": "infernal-floor-residual-ember-afterglow",
+      "runtimeId": "floor-23",
+      "kind": "floor",
+      "slot": 23,
+      "name": "残火鉱粉の後景床",
+      "description": "静かな残火後景だけに使う共有床。消えた火の鈍い鉱物粉を表し、活動熱は描かない。",
+      "material": "charcoal cinderstone with cooled burnt-ochre mineral dust",
+      "localeRoles": [
+        "shared",
+        "residual-ember"
+      ],
+      "connectGroup": "infernal-shared-boundaries",
+      "source": {
+        "id": "infernal-floor-residual-ember-afterglow-source-v1",
+        "path": "sources/floor-residual-ember-afterglow-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "15367bed42f82330a3159720ca5a6b4f47c51997558164a3f5688cdac647bc95",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 残火鉱粉の後景床: 静かな残火後景だけに使う共有床。消えた火の鈍い鉱物粉を表し、活動熱は描かない。 Material: charcoal cinderstone with cooled burnt-ochre mineral dust. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one continuous safe walkable surface suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "15367bed42f82330a3159720ca5a6b4f47c51997558164a3f5688cdac647bc95",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "暖色は鈍い非発光鉱物粉で、熱亀裂や炎に見えないことを確認。"
+      }
+    },
+    {
+      "id": "infernal-wall-massive-ashstone-windbreak",
+      "runtimeId": "wall-00",
+      "kind": "wall",
+      "slot": 0,
+      "name": "巨灰石の防風壁",
+      "description": "灰原の基礎壁。大きな粗面灰石と深い目地を持つ重い防風構造材。",
+      "material": "massive coarse ashstone masonry",
+      "localeRoles": [
+        "ash-wastes",
+        "foundation"
+      ],
+      "connectGroup": "infernal-wall-ash-wastes",
+      "source": {
+        "id": "infernal-wall-massive-ashstone-windbreak-source-v1",
+        "path": "sources/wall-massive-ashstone-windbreak-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "bb6048ac9ff45f02826e5255f0c0fe6cda88f2b76a81a89e18abe6d051b63123",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 巨灰石の防風壁: 灰原の基礎壁。大きな粗面灰石と深い目地を持つ重い防風構造材。 Material: massive coarse ashstone masonry. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "bb6048ac9ff45f02826e5255f0c0fe6cda88f2b76a81a89e18abe6d051b63123",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "床より暗い大石と深目地を確認。接続形状なし。"
+      }
+    },
+    {
+      "id": "infernal-wall-iron-bound-ash-shelter",
+      "runtimeId": "wall-01",
+      "kind": "wall",
+      "slot": 1,
+      "name": "鉄留めの灰原護壁",
+      "description": "灰原の特徴壁。短い黒鉄留めで灰石を局所補強した重い護壁。",
+      "material": "iron-bound ashstone shelter masonry",
+      "localeRoles": [
+        "ash-wastes",
+        "feature"
+      ],
+      "connectGroup": "infernal-wall-ash-wastes",
+      "source": {
+        "id": "infernal-wall-iron-bound-ash-shelter-source-v1",
+        "path": "sources/wall-iron-bound-ash-shelter-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "9a3cf3ea41fd4d980cb0eefe576354fef9a231934ab7567e2059f637dc7f0edc",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 鉄留めの灰原護壁: 灰原の特徴壁。短い黒鉄留めで灰石を局所補強した重い護壁。 Material: iron-bound ashstone shelter masonry. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "9a3cf3ea41fd4d980cb0eefe576354fef9a231934ab7567e2059f637dc7f0edc",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "短い留め板は独立し、レールや接続線を作らないことを確認。"
+      }
+    },
+    {
+      "id": "infernal-wall-ash-caked-weathered-bulwark",
+      "runtimeId": "wall-02",
+      "kind": "wall",
+      "slot": 2,
+      "name": "灰被りの古護壁",
+      "description": "灰原の経年壁。灰白の摩耗を帯びても深い目地と重量を保つ古い灰石壁。",
+      "material": "ash-caked weathered volcanic bulwark",
+      "localeRoles": [
+        "ash-wastes",
+        "aged"
+      ],
+      "connectGroup": "infernal-wall-ash-wastes",
+      "source": {
+        "id": "infernal-wall-ash-caked-weathered-bulwark-source-v1",
+        "path": "sources/wall-ash-caked-weathered-bulwark-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "8164dd1d1869f6a7929c6065b2abacd9516c1c7727b96e0d36cf30677cc91971",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 灰被りの古護壁: 灰原の経年壁。灰白の摩耗を帯びても深い目地と重量を保つ古い灰石壁。 Material: ash-caked weathered volcanic bulwark. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "8164dd1d1869f6a7929c6065b2abacd9516c1c7727b96e0d36cf30677cc91971",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "経年灰があっても床へ近づかず、壁の粗さと厚みを維持することを確認。"
+      }
+    },
+    {
+      "id": "infernal-wall-rough-obsidian-retaining",
+      "runtimeId": "wall-03",
+      "kind": "wall",
+      "slot": 3,
+      "name": "粗面黒曜の擁壁",
+      "description": "黒曜道の基礎壁。大きな破断黒曜塊と深い陰を持つ擁壁材。",
+      "material": "rough massive obsidian retaining masonry",
+      "localeRoles": [
+        "obsidian-road",
+        "foundation"
+      ],
+      "connectGroup": "infernal-wall-obsidian-road",
+      "source": {
+        "id": "infernal-wall-rough-obsidian-retaining-source-v1",
+        "path": "sources/wall-rough-obsidian-retaining-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "95d5807edeb83d91c6cd3cc654a17656e9a041b5a07d8947cc4eb1d8358dbf80",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 粗面黒曜の擁壁: 黒曜道の基礎壁。大きな破断黒曜塊と深い陰を持つ擁壁材。 Material: rough massive obsidian retaining masonry. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "95d5807edeb83d91c6cd3cc654a17656e9a041b5a07d8947cc4eb1d8358dbf80",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "床舗装より大きな破断塊・深い陰・強い厚み感を確認。"
+      }
+    },
+    {
+      "id": "infernal-wall-iron-clamped-obsidian-barrier",
+      "runtimeId": "wall-04",
+      "kind": "wall",
+      "slot": 4,
+      "name": "鉄締めの黒曜障壁",
+      "description": "黒曜道の特徴壁。短い鉄クランプで破断黒曜塊を局所締結した障壁。",
+      "material": "iron-clamped rough obsidian barrier",
+      "localeRoles": [
+        "obsidian-road",
+        "feature"
+      ],
+      "connectGroup": "infernal-wall-obsidian-road",
+      "source": {
+        "id": "infernal-wall-iron-clamped-obsidian-barrier-source-v1",
+        "path": "sources/wall-iron-clamped-obsidian-barrier-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "a871ff44bc1849f8e49b684460663803ac5fc9f9b1aa92d185fae98fa192cfec",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 鉄締めの黒曜障壁: 黒曜道の特徴壁。短い鉄クランプで破断黒曜塊を局所締結した障壁。 Material: iron-clamped rough obsidian barrier. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "a871ff44bc1849f8e49b684460663803ac5fc9f9b1aa92d185fae98fa192cfec",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "留め板は散在し、列・帯・方向性を形成しないことを確認。"
+      }
+    },
+    {
+      "id": "infernal-wall-smoke-polished-aged-obsidian",
+      "runtimeId": "wall-05",
+      "kind": "wall",
+      "slot": 5,
+      "name": "煙磨耗の古黒曜壁",
+      "description": "黒曜道の経年壁。高い面だけが煙で鈍く磨かれ、深い目地を残す古壁。",
+      "material": "smoke-polished aged obsidian masonry",
+      "localeRoles": [
+        "obsidian-road",
+        "aged"
+      ],
+      "connectGroup": "infernal-wall-obsidian-road",
+      "source": {
+        "id": "infernal-wall-smoke-polished-aged-obsidian-source-v1",
+        "path": "sources/wall-smoke-polished-aged-obsidian-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "a2b7a67ad36b4590d762006e3139740f47c4315dab8a85d1f90d5987662ad431",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 煙磨耗の古黒曜壁: 黒曜道の経年壁。高い面だけが煙で鈍く磨かれ、深い目地を残す古壁。 Material: smoke-polished aged obsidian masonry. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "a2b7a67ad36b4590d762006e3139740f47c4315dab8a85d1f90d5987662ad431",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "磨耗後も深い目地と立体破断が残り、床に見えないことを確認。"
+      }
+    },
+    {
+      "id": "infernal-wall-heat-tempered-basalt-rift",
+      "runtimeId": "wall-06",
+      "kind": "wall",
+      "slot": 6,
+      "name": "熱処理玄武岩の裂傷壁",
+      "description": "裂傷の基礎壁。微量の非発光錆茶鉱を含む完全冷却玄武岩壁。",
+      "material": "heat-tempered cooled basalt masonry",
+      "localeRoles": [
+        "rift-scar",
+        "foundation"
+      ],
+      "connectGroup": "infernal-wall-rift-scar",
+      "source": {
+        "id": "infernal-wall-heat-tempered-basalt-rift-source-v1",
+        "path": "sources/wall-heat-tempered-basalt-rift-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "b23cf542630ecd47d7a5520c51ce11291f16bd63567ebcc36e0ef34379bd3c19",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 熱処理玄武岩の裂傷壁: 裂傷の基礎壁。微量の非発光錆茶鉱を含む完全冷却玄武岩壁。 Material: heat-tempered cooled basalt masonry. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "b23cf542630ecd47d7a5520c51ce11291f16bd63567ebcc36e0ef34379bd3c19",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "錆茶は微量・非発光で、床より暗い粗面と深目地を確認。"
+      }
+    },
+    {
+      "id": "infernal-wall-dull-copper-sealed-fracture",
+      "runtimeId": "wall-07",
+      "kind": "wall",
+      "slot": 7,
+      "name": "鈍銅封止の裂傷壁",
+      "description": "裂傷の特徴壁。短い鈍銅留めで損傷した玄武岩を局所封止した防壁。",
+      "material": "basalt bulwark with isolated tarnished copper staples",
+      "localeRoles": [
+        "rift-scar",
+        "feature"
+      ],
+      "connectGroup": "infernal-wall-rift-scar",
+      "source": {
+        "id": "infernal-wall-dull-copper-sealed-fracture-source-v1",
+        "path": "sources/wall-dull-copper-sealed-fracture-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "99059234933e06b3fe66a87bb0e0fb1b59ccf41287ed1e8ca979c8587be951a3",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 鈍銅封止の裂傷壁: 裂傷の特徴壁。短い鈍銅留めで損傷した玄武岩を局所封止した防壁。 Material: basalt bulwark with isolated tarnished copper staples. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "99059234933e06b3fe66a87bb0e0fb1b59ccf41287ed1e8ca979c8587be951a3",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "銅留めは短く散在し、発光亀裂網や接続線を作らないことを確認。"
+      }
+    },
+    {
+      "id": "infernal-wall-quenched-spalled-rift",
+      "runtimeId": "wall-08",
+      "kind": "wall",
+      "slot": 8,
+      "name": "冷却剥離の裂傷壁",
+      "description": "裂傷の経年壁。浅い表面剥離と灰白摩耗を持つ重い玄武岩壁。",
+      "material": "quenched spalled basalt masonry",
+      "localeRoles": [
+        "rift-scar",
+        "aged"
+      ],
+      "connectGroup": "infernal-wall-rift-scar",
+      "source": {
+        "id": "infernal-wall-quenched-spalled-rift-source-v1",
+        "path": "sources/wall-quenched-spalled-rift-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "3720dc44287c7c6ea322fc9c004c3106227cdadfac903fc2259fca3d7c127671",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 冷却剥離の裂傷壁: 裂傷の経年壁。浅い表面剥離と灰白摩耗を持つ重い玄武岩壁。 Material: quenched spalled basalt masonry. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "3720dc44287c7c6ea322fc9c004c3106227cdadfac903fc2259fca3d7c127671",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "剥離は表面層に留まり、空洞・穴・瓦礫がないことを確認。"
+      }
+    },
+    {
+      "id": "infernal-wall-otherworld-violet-ashlar",
+      "runtimeId": "wall-09",
+      "kind": "wall",
+      "slot": 9,
+      "name": "異界紫の切石壁",
+      "description": "異界中核の基礎壁。灰紫の大判粗面と深い紫黒目地を持つ切石壁。",
+      "material": "massive gray-violet otherworld ashlar",
+      "localeRoles": [
+        "otherworld-core",
+        "foundation"
+      ],
+      "connectGroup": "infernal-wall-otherworld-core",
+      "source": {
+        "id": "infernal-wall-otherworld-violet-ashlar-source-v1",
+        "path": "sources/wall-otherworld-violet-ashlar-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "ced33aedd9a694888b07162bc41057715ccf30555ccb713b59bf0dff662a7e3d",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 異界紫の切石壁: 異界中核の基礎壁。灰紫の大判粗面と深い紫黒目地を持つ切石壁。 Material: massive gray-violet otherworld ashlar. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "ced33aedd9a694888b07162bc41057715ccf30555ccb713b59bf0dff662a7e3d",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "灰紫床より暗い深目地、大判粗面、厚い陰を確認。"
+      }
+    },
+    {
+      "id": "infernal-wall-void-iron-local-clamps",
+      "runtimeId": "wall-10",
+      "kind": "wall",
+      "slot": 10,
+      "name": "虚無鉄留めの異界壁",
+      "description": "異界中核の特徴壁。固体の黒鉄クランプを大判灰紫石へ局所固定した壁。",
+      "material": "gray-violet ashlar with isolated void-iron clamps",
+      "localeRoles": [
+        "otherworld-core",
+        "feature"
+      ],
+      "connectGroup": "infernal-wall-otherworld-core",
+      "source": {
+        "id": "infernal-wall-void-iron-local-clamps-source-v1",
+        "path": "sources/wall-void-iron-local-clamps-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "b8b73823688b6c01d3ce1e80ac57cdbe5f8fac1e82519d4bb76583c5ccc0c5f4",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 虚無鉄留めの異界壁: 異界中核の特徴壁。固体の黒鉄クランプを大判灰紫石へ局所固定した壁。 Material: gray-violet ashlar with isolated void-iron clamps. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "b8b73823688b6c01d3ce1e80ac57cdbe5f8fac1e82519d4bb76583c5ccc0c5f4",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初稿の反復L字角金具を退け、方向を示さない短い矩形クランプへ修正した版を確認。"
+      }
+    },
+    {
+      "id": "infernal-wall-ash-muted-old-purple",
+      "runtimeId": "wall-11",
+      "kind": "wall",
+      "slot": 11,
+      "name": "灰鈍りの古異界壁",
+      "description": "異界中核の経年壁。灰で紫が鈍っても大判粗面と深い目地を保つ古壁。",
+      "material": "ash-muted old gray-purple masonry",
+      "localeRoles": [
+        "otherworld-core",
+        "aged"
+      ],
+      "connectGroup": "infernal-wall-otherworld-core",
+      "source": {
+        "id": "infernal-wall-ash-muted-old-purple-source-v1",
+        "path": "sources/wall-ash-muted-old-purple-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "2241c3dce8d9defef7cb3a419a8aed09a58ea917b9d61dc50ffbb7713eb2b355",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 灰鈍りの古異界壁: 異界中核の経年壁。灰で紫が鈍っても大判粗面と深い目地を保つ古壁。 Material: ash-muted old gray-purple masonry. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "2241c3dce8d9defef7cb3a419a8aed09a58ea917b9d61dc50ffbb7713eb2b355",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "経年後も床より暗く粗く、壁の遮蔽重量を保つことを確認。"
+      }
+    },
+    {
+      "id": "infernal-wall-black-star-gatekeeper",
+      "runtimeId": "wall-12",
+      "kind": "wall",
+      "slot": 12,
+      "name": "黒星門の門守壁",
+      "description": "黒星門の基礎壁。門章を描かない大判暗色花崗岩の重い門構造材。",
+      "material": "monumental charcoal gatekeeper granite",
+      "localeRoles": [
+        "black-star-gate",
+        "foundation"
+      ],
+      "connectGroup": "infernal-wall-black-star-gate",
+      "source": {
+        "id": "infernal-wall-black-star-gatekeeper-source-v1",
+        "path": "sources/wall-black-star-gatekeeper-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "c893cfe6c6ea711a97fe44075d7ea60824c4e07d6f86f5629feada83fc63099f",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 黒星門の門守壁: 黒星門の基礎壁。門章を描かない大判暗色花崗岩の重い門構造材。 Material: monumental charcoal gatekeeper granite. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "c893cfe6c6ea711a97fe44075d7ea60824c4e07d6f86f5629feada83fc63099f",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "床の小舗石と異なる大判・深目地、記号なしの重量壁を確認。"
+      }
+    },
+    {
+      "id": "infernal-wall-eclipse-iron-amber-clasped",
+      "runtimeId": "wall-13",
+      "kind": "wall",
+      "slot": 13,
+      "name": "蝕鉄・鈍琥珀留めの門壁",
+      "description": "黒星門の特徴壁。短い黒鉄と極小の鈍琥珀留めを持つ門壁。",
+      "material": "gate granite with isolated eclipse-iron and dull-amber clasps",
+      "localeRoles": [
+        "black-star-gate",
+        "feature"
+      ],
+      "connectGroup": "infernal-wall-black-star-gate",
+      "source": {
+        "id": "infernal-wall-eclipse-iron-amber-clasped-source-v1",
+        "path": "sources/wall-eclipse-iron-amber-clasped-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "fd97e0287c99412da6f296cf28a3b8e4ad651e1a24b926afa68236eddc0d9c51",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 蝕鉄・鈍琥珀留めの門壁: 黒星門の特徴壁。短い黒鉄と極小の鈍琥珀留めを持つ門壁。 Material: gate granite with isolated eclipse-iron and dull-amber clasps. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "fd97e0287c99412da6f296cf28a3b8e4ad651e1a24b926afa68236eddc0d9c51",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "留め具は短く独立し、暖色は極小・非発光で星や線を作らないことを確認。"
+      }
+    },
+    {
+      "id": "infernal-wall-smoke-tarnished-ancient-gate",
+      "runtimeId": "wall-14",
+      "kind": "wall",
+      "slot": 14,
+      "name": "煙曇りの古門壁",
+      "description": "黒星門の経年壁。煙で鈍り崩れた粗面と深い暗目地を持つ古門壁。",
+      "material": "smoke-tarnished ancient gate masonry",
+      "localeRoles": [
+        "black-star-gate",
+        "aged"
+      ],
+      "connectGroup": "infernal-wall-black-star-gate",
+      "source": {
+        "id": "infernal-wall-smoke-tarnished-ancient-gate-source-v1",
+        "path": "sources/wall-smoke-tarnished-ancient-gate-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "87667bd8c433588a861cb1d6de0ea34d1f81097775e875d8ea7ae1ac22672290",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 煙曇りの古門壁: 黒星門の経年壁。煙で鈍り崩れた粗面と深い暗目地を持つ古門壁。 Material: smoke-tarnished ancient gate masonry. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "87667bd8c433588a861cb1d6de0ea34d1f81097775e875d8ea7ae1ac22672290",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "経年後も崩れた粗面と深目地が遮蔽物感を維持することを確認。"
+      }
+    },
+    {
+      "id": "infernal-wall-origin-boundary-cooled-black-iron-fused",
+      "runtimeId": "wall-15",
+      "kind": "wall",
+      "slot": 15,
+      "name": "冷却黒鉄融合の原点境界壁",
+      "description": "原点境界だけに使う共有壁。黒鉄と玄武岩が大きな暗い粗面へ融合した不通過境界。",
+      "material": "cooled black-iron fused basalt boundary wall",
+      "localeRoles": [
+        "shared",
+        "origin-boundary"
+      ],
+      "connectGroup": "infernal-shared-boundaries",
+      "source": {
+        "id": "infernal-wall-origin-boundary-cooled-black-iron-fused-source-v1",
+        "path": "sources/wall-origin-boundary-cooled-black-iron-fused-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "11e9dd8655f1046683f11a79076faf638c586da553a13356ae57a4db6e72ed6f",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 冷却黒鉄融合の原点境界壁: 原点境界だけに使う共有壁。黒鉄と玄武岩が大きな暗い粗面へ融合した不通過境界。 Material: cooled black-iron fused basalt boundary wall. Use the Infernal Realm style anchor only for palette, brushwork, scale, and atmosphere. Keep one direction-neutral dense load-bearing material suitable for the same surface across all 47 BLOB connection masks, uniform scale, neutral overhead material light, and clear 48px readability. No atlas panels, horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, creatures, watermark, logo, recognizable IP, active lava, or emissive cracks.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "11e9dd8655f1046683f11a79076faf638c586da553a13356ae57a4db6e72ed6f",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "対応床より大きな塊・深い陰・粗い凹凸を持ち、微量の錆茶も非発光であることを確認。"
+      }
+    }
+  ]
+}

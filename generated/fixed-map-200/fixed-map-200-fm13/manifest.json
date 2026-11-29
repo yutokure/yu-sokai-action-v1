@@ -1,0 +1,65 @@
+{
+  "api": "3.0",
+  "kind": "map-visual",
+  "id": "fixed-map-200-fm13",
+  "name": "Fixed Map 200 FM13 — JRPG Fields",
+  "version": "1.0.0",
+  "author": "Yu Sokai Action Project",
+  "description": "Fixed Map 200 Production Gate FM-13: ten hand-authored fixed-tile JRPG field maps (王都へ続く草原街道 … 世界樹の根元). Shared Standard Tiles materials and Core procedural objects / decorations are referenced, never copied.",
+  "mediaProfile": "normal",
+  "features": [
+    "core-procedural-assets-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    }
+  ],
+  "content": {
+    "fixedMaps": [
+      "maps/fm13-01.json",
+      "maps/fm13-02.json",
+      "maps/fm13-03.json",
+      "maps/fm13-04.json",
+      "maps/fm13-05.json",
+      "maps/fm13-06.json",
+      "maps/fm13-07.json",
+      "maps/fm13-08.json",
+      "maps/fm13-09.json",
+      "maps/fm13-10.json"
+    ],
+    "visualScenes": "visuals/scenes.json"
+  },
+  "exports": {
+    "fixedMap": [
+      "fm13-01",
+      "fm13-02",
+      "fm13-03",
+      "fm13-04",
+      "fm13-05",
+      "fm13-06",
+      "fm13-07",
+      "fm13-08",
+      "fm13-09",
+      "fm13-10"
+    ],
+    "visualScene": [
+      "fm13-01-royal-morning",
+      "fm13-02-pass-dawn",
+      "fm13-03-green-dusk",
+      "fm13-04-green-cathedral",
+      "fm13-05-blossom-afternoon",
+      "fm13-06-sea-morning",
+      "fm13-07-canyon-sundown",
+      "fm13-08-ember-dusk",
+      "fm13-09-dust-noon",
+      "fm13-10-pale-gold-grove"
+    ]
+  }
+}

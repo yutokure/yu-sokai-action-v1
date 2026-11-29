@@ -1,0 +1,2908 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T02",
+  "categoryNameJa": "世界樹・巨大自然",
+  "packageId": "mega-mega-expansion-t02",
+  "version": "0.1.0",
+  "activeGates": [
+    "G02A",
+    "G02B"
+  ],
+  "visualBundleCategory": "T02",
+  "audioSceneId": "as-t02",
+  "atmosphereProfileId": "at-t02",
+  "biomes": [
+    {
+      "id": "t02-root-grass",
+      "name": "Root Plain",
+      "description": "Root Plain world-tree ecology",
+      "tags": [
+        "mme",
+        "t02",
+        "root-grass"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t02:vs-t02-a"
+    },
+    {
+      "id": "t02-root-bark",
+      "name": "Ancient Root Bark",
+      "description": "Ancient Root Bark world-tree ecology",
+      "tags": [
+        "mme",
+        "t02",
+        "root-bark"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t02:vs-t02-a"
+    },
+    {
+      "id": "t02-root-shade",
+      "name": "Trunk Shade",
+      "description": "Trunk Shade world-tree ecology",
+      "tags": [
+        "mme",
+        "t02",
+        "root-shade"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t02:vs-t02-a"
+    },
+    {
+      "id": "t02-mycelial-soil",
+      "name": "Mycelial Cave Soil",
+      "description": "Moist fungal chambers between underground root banks",
+      "tags": [
+        "mme",
+        "t02",
+        "mycelial-soil"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t02:t02-root-aquifer"
+    },
+    {
+      "id": "t02-root-water",
+      "name": "Aquifer Root Bank",
+      "description": "Walkable mineral shore beside blocked underground water",
+      "tags": [
+        "mme",
+        "t02",
+        "root-water"
+      ],
+      "generator": "worldgen-biomes:spring-fed-channels",
+      "visualScene": "mega-mega-expansion-t02:t02-root-aquifer"
+    },
+    {
+      "id": "t02-sap-gallery",
+      "name": "Sap Storage Gallery",
+      "description": "Resin-stained chambers and blocked amber sap cisterns",
+      "tags": [
+        "mme",
+        "t02",
+        "sap-gallery"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t02:t02-sap-city"
+    },
+    {
+      "id": "t02-hollow-town",
+      "name": "Hollow Dwelling Quarter",
+      "description": "Small furnished wood-floor dwellings sharing narrow doorways and corridor streets",
+      "tags": [
+        "mme",
+        "t02",
+        "hollow-town"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t02:t02-sap-city"
+    },
+    {
+      "id": "t02-branch-bark",
+      "name": "Watershed Branch Bark",
+      "description": "Raised walkable bark ribbons drawn from PL28 grammar branches",
+      "tags": [
+        "mme",
+        "t02",
+        "branch-bark"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t02:t02-branch-lake"
+    },
+    {
+      "id": "t02-lake-rim",
+      "name": "Treetop Lake Rim",
+      "description": "Mineral shore retained by expanded branch forks",
+      "tags": [
+        "mme",
+        "t02",
+        "lake-rim"
+      ],
+      "generator": "worldgen-biomes:spring-fed-channels",
+      "visualScene": "mega-mega-expansion-t02:t02-branch-lake"
+    },
+    {
+      "id": "t02-crown-bloom",
+      "name": "Crown Bloom",
+      "description": "Sunlit rounded floral crowns at genuine Poisson sites",
+      "tags": [
+        "mme",
+        "t02",
+        "crown-bloom"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t02:t02-crown-cloud"
+    },
+    {
+      "id": "t02-spore-veil",
+      "name": "Spore Veil",
+      "description": "Pale fungal pads and airborne spores in moist crown hollows",
+      "tags": [
+        "mme",
+        "t02",
+        "spore-veil"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t02:t02-crown-cloud"
+    },
+    {
+      "id": "t02-dead-husk",
+      "name": "Dead Husk",
+      "description": "Dry chambers and source-zero deadwood ribs around surviving cambial veins",
+      "tags": [
+        "mme",
+        "t02",
+        "dead-husk"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t02:t02-dead-seed"
+    },
+    {
+      "id": "t02-seed-sanctum",
+      "name": "Seed Sanctum",
+      "description": "Pale living seed chambers supported by genuine Growing Tree junctions and tips",
+      "tags": [
+        "mme",
+        "t02",
+        "seed-sanctum"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t02:t02-dead-seed"
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "tree-buttress",
+      "class": "primary",
+      "nameJa": "世界樹の幹際",
+      "intent": "Reach the trunk buttress, a real root body with an open approach."
+    },
+    {
+      "id": "root-meadow",
+      "class": "secondary",
+      "nameJa": "巨大根平原",
+      "intent": "Wide light ground between root ridges."
+    },
+    {
+      "id": "root-braid",
+      "class": "minor",
+      "nameJa": "根の迷宮",
+      "intent": "Dendritic root walls and connected passages at their edge."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL07",
+      "resourceId": "pl07-root-aquifer",
+      "gate": "G02A",
+      "reason": "Source-only typed Raw mask is consumed by the opt-in W02 chamber and root-bank producer; no collision patch or itinerary is authored."
+    },
+    {
+      "plId": "PL13",
+      "resourceId": "pl13-sap-city",
+      "gate": "G02A",
+      "reason": "The unmodified room-packing → room-corridor graph exposes genuine packing.rooms plus map for the W03 physical room/door/corridor sidecar."
+    },
+    {
+      "plId": "PL14",
+      "resourceId": "pl14-crown-network",
+      "gate": "G02B",
+      "reason": "Unchanged genuine Poisson→Delaunay→MST→paths→mask graph supplies typed sites, tree, paths and raster to the source-only W05 crown generator."
+    },
+    {
+      "plId": "PL47",
+      "resourceId": "pl47-seed-veins",
+      "gate": "G02B",
+      "reason": "Original Growing Tree random tile-map is consumed as the W06 source-only vein/rib topology and source-supported seed chambers; original one-node finite envelope."
+    }
+  ],
+  "notes": [
+    "G02A candidate: independent review and human C10/C22 PENDING. PL20 is build-time DLA and growth; runtime projects sealed static motif data."
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-02-01",
+      "slug": "tree-w01",
+      "gate": "G02A",
+      "name": {
+        "ja": "巨大根の巡礼平原",
+        "en": "Pilgrimage Plain of Giant Roots"
+      },
+      "geography": {
+        "preset": "G25",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL20",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "nested-biomes",
+        "fields": [
+          "temperature",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "root-grass",
+            "biome": "t02-root-grass",
+            "share": 0.45,
+            "weight": 0.4
+          },
+          {
+            "id": "root-bark",
+            "biome": "t02-root-bark",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "root-shade",
+            "biome": "t02-root-shade",
+            "share": 0.25,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "trunk-heart",
+          "dx": 0,
+          "dy": 0,
+          "role": "trunk-root",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "tree-surround",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "root-plain",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "root-maze",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t02-w01-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t02-w01-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t02-w01-roots",
+        "floors": [
+          {
+            "milestone": "lee-hollow",
+            "requiredLandmarkIds": [
+              "tree-surround",
+              "root-plain",
+              "root-maze"
+            ]
+          },
+          {
+            "milestone": "grove-belt",
+            "requiredLandmarkIds": [
+              "tree-surround",
+              "root-plain",
+              "root-maze"
+            ]
+          },
+          {
+            "milestone": "windward-upland",
+            "requiredLandmarkIds": [
+              "tree-surround",
+              "root-plain",
+              "root-maze"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t02-a",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "A coast-bound radial root realm with sealed DLA root masses, broad root-meadows and braided passages. Not a scattered forest.",
+        "nearestExistingMatch": "worldgen-biomes:giant-tree-basin"
+      },
+      "card": {
+        "summary": "Follow huge root bodies through variable meadow and braided passages to the trunk.",
+        "summaryJa": "巨根の間を歩き、平原と根の迷宮をめぐって世界樹の幹際へ至る。",
+        "hooks": [
+          {
+            "ja": "根間の明るい平原",
+            "en": "根間の明るい平原"
+          },
+          {
+            "ja": "湿った根襞の陰",
+            "en": "湿った根襞の陰"
+          },
+          {
+            "ja": "古根に包まれる幹際",
+            "en": "古根に包まれる幹際"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "tree-surround"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t02-w01-stage-1",
+          "geographyPreset": "G25",
+          "generatorVariant": "t02-w01-physical-1",
+          "physicalPredicate": "T02-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t02:vs-t02-a"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t02-w01-stage-2",
+          "geographyPreset": "G25",
+          "generatorVariant": "t02-w01-physical-2",
+          "physicalPredicate": "T02-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t02:vs-t02-a"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t02-w01-stage-3",
+          "geographyPreset": "G25",
+          "generatorVariant": "t02-w01-physical-3",
+          "physicalPredicate": "T02-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t02:vs-t02-a"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "worldTreeContent"
+      ],
+      "worldTreeContent": {
+        "schemaVersion": "t02-world-tree-content-v1",
+        "world": "W01",
+        "chapters": [
+          "根間の明るい平原",
+          "湿った根襞の陰",
+          "古根に包まれる幹際"
+        ],
+        "destinationLandmarkId": "tree-surround",
+        "landmarkAsset": "core:obstacle-broadleaf-tree",
+        "places": [
+          {
+            "id": "tree-surround",
+            "nameJa": "世界樹周辺",
+            "asset": "core:obstacle-broadleaf-tree"
+          },
+          {
+            "id": "root-plain",
+            "nameJa": "巨大根平原",
+            "asset": "core:obstacle-standing-stone"
+          },
+          {
+            "id": "root-maze",
+            "nameJa": "根の迷宮",
+            "asset": "core:obstacle-standing-stone"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL20",
+          "file": "authoring/mme/pipelines/stamps/pl20.stamps.json",
+          "fileSha256": "9f4bbc73f603023383dddf2e0757ef26fe02fcfd993c622e12fda46d7e1e6b64",
+          "stamps": [
+            {
+              "id": "a",
+              "width": 64,
+              "height": 64,
+              "outputHash": "c43a0234195076e0a91df9dc2f3baf4644a77a4e62b2d3f233a34025928ce61b",
+              "rows": [
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000011100000000000000000000000000000000",
+                "0000000000000000000000000000011111100000000000000000000000000000",
+                "0000000000000000000000000000011111100000000000000000000000000000",
+                "0000000000000000000000000000011111100000000000000000000000000000",
+                "0000000000000000000000000011111110000000000000000000000000000000",
+                "0000000000000000000000000011111100000000000000000000000000000000",
+                "0000000000000000000000000011111111100000000000000000000000000000",
+                "0000000000000000000000000011111111100000000000000000000000000000",
+                "0000000000000001110001110011111111100000000000000000000000000000",
+                "0000000000000001111001111001111111100000000000000000000000000000",
+                "0000000000000001111101111100011111100000000000000000000000000000",
+                "0000000000000000111100111101111110000000000000000000000000000000",
+                "0000000000000000111110011101111110000000000000000000000000000000",
+                "0000000000000111111110011111111111100000000000000000000000000000",
+                "0000000000001111111111011111111111100000000011100000000000000000",
+                "0000000000001111111111111111111111110000000011110000000000000000",
+                "0000000000001111111111111111111111110000000011110000000000000000",
+                "0000000000000111111111111111111111110000000011110000000000000000",
+                "0000000000000111111111110000111111111000111111100000000000000000",
+                "0000000000000111111111100000111011111111111111100000000000000000",
+                "0000000000000111111000000000000011111111111111000000000000000000",
+                "0000000000000000111000000000000011111111111111100000000000000000",
+                "0000000000000000000000000000001111111111111111111100000000000000",
+                "0000000000000000000000000000001111111111110011111100000000000000",
+                "0000000000000000000000000000001111111111000001111100000000000000",
+                "0000000000000000000000000000000011111111100000111100000000000000",
+                "0000000000000000000000000000000011111111100000011100000000000000",
+                "0000000000000000000000000000000111111111100000000000000000000000",
+                "0000000000000000000000000000001111100111000000000000000000000000",
+                "0000000000000000000000000000001111000111100000000000000000000000",
+                "0000000000000000000000000000001110001111100000000000000000000000",
+                "0000000000000000000000000000000000001111100000000000000000000000",
+                "0000000000000000000000000000000000001111100000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ]
+            },
+            {
+              "id": "b",
+              "width": 48,
+              "height": 48,
+              "outputHash": "22870df1b80b0e54ada8a870483f8794829f9ead91a4e7ee7957933429703c8c",
+              "rows": [
+                "000000000111111100000000000000000000000000000000",
+                "000000000111111110000000000000000000000000000000",
+                "000000000111111111000000000000000000000000000000",
+                "000000000111111111100000111000000000000000000000",
+                "000000000000000111110001111000000000000000000000",
+                "000000000011100011111011111000000000000000000000",
+                "000000000011111001111111111000000000000000000000",
+                "000000000011111011111111111000000000000000000000",
+                "000000000001111111111111111000000000000000000000",
+                "000000000001111111111111100000000000000000000000",
+                "000000000001111111111111100000000000000000000000",
+                "000000000000111111111111111000000000000000000000",
+                "000000000000111101111111111100000000000000000000",
+                "001111000000000000111111111100000000000000000000",
+                "001111100000000000001111111100000000000000000000",
+                "001111110000000000111111111100000000000000000000",
+                "000111111000000000111111111100000000000000000000",
+                "000111111000000000111111111100000000000000000000",
+                "000001111001110000011111100000000000000000000000",
+                "000001111101111000111111000000000001110000000000",
+                "001110111111111101111110000011101111111000000000",
+                "001111011111111111111111000111101111111100000000",
+                "001111101111111111111111110111111111111100000000",
+                "001111110111111111101111110111111111111100000000",
+                "011111111111111110011111111111111111111000000000",
+                "011111111111100001111111111111111011100000000000",
+                "011111111111000001111111111110000011100000000000",
+                "000011111111011111111011111110000000000000000000",
+                "000011111111011111110011111110011100000000000000",
+                "000011111100011111110011111110111100000000000000",
+                "000001110000011111110000111111111110011100000000",
+                "000000000000111100000000111111111111111100000000",
+                "000000000000111100000000111111111111111100000000",
+                "000000000000111000000011111111111111111000000000",
+                "000000000000000000000111111101111111110000000000",
+                "000000000000000000000111111111111110000000000000",
+                "000000000000000000000111111110011110000000000000",
+                "000000000000000000000111111110011111000000000000",
+                "000000000000000000001111100000011111110000000000",
+                "000000000000000000011111110000001111110000000000",
+                "000000000000000011111111110000001111111100000000",
+                "000000000000000011111111110000000111111100000000",
+                "000000000000000011111111110000001111111100000000",
+                "000000000000000001111111110000011111111110000000",
+                "000000000000111001111111100000011110111110000000",
+                "000000000001111111111111100000011100111110000000",
+                "000000000001111111111111100000000000000000000000",
+                "000000000001111111111111000000000000000000000000"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-02-02",
+      "slug": "tree-w02",
+      "gate": "G02A",
+      "name": {
+        "ja": "地下根と水脈の界",
+        "en": "Realm of Underground Roots and Aquifers"
+      },
+      "geography": {
+        "preset": "G24",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL07",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "nested-biomes",
+        "fields": [
+          "temperature",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "root-shade",
+            "biome": "t02-root-shade",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "mycelial-soil",
+            "biome": "t02-mycelial-soil",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "root-water",
+            "biome": "t02-root-water",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "aquifer-basin",
+          "dx": 0,
+          "dy": 0,
+          "role": "underground-water",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "underground-root",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "mycelial-layer",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "underground-water",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t02-w02-exploration",
+        "archetypeId": "basin-hopping",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t02-w02-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t02-w02-aquifer",
+        "floors": [
+          {
+            "milestone": "lee-hollow",
+            "requiredLandmarkIds": [
+              "underground-root",
+              "mycelial-layer",
+              "underground-water"
+            ]
+          },
+          {
+            "milestone": "grove-belt",
+            "requiredLandmarkIds": [
+              "underground-root",
+              "mycelial-layer",
+              "underground-water"
+            ]
+          },
+          {
+            "milestone": "windward-upland",
+            "requiredLandmarkIds": [
+              "underground-root",
+              "mycelial-layer",
+              "underground-water"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t02-root-aquifer",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "An inland underground sea with PL07-connected chambers, root banks and moisture-conditioned mycelial ground; topology is independent of the W01 DLA root plain.",
+        "nearestExistingMatch": "worldgen-biomes:underground-river-cave"
+      },
+      "card": {
+        "summary": "Explore root shores, moist mycelial chambers and the blocked aquifer beyond.",
+        "summaryJa": "根の岸道と菌糸の洞室をめぐり、地下の水脈を見つける。",
+        "hooks": [
+          {
+            "ja": "浅根の乾いた洞岸",
+            "en": "浅根の乾いた洞岸"
+          },
+          {
+            "ja": "菌糸に覆われる大洞室",
+            "en": "菌糸に覆われる大洞室"
+          },
+          {
+            "ja": "根が抱く水脈の奥",
+            "en": "根が抱く水脈の奥"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "underground-root"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t02-w02-stage-1",
+          "geographyPreset": "G24",
+          "generatorVariant": "t02-w02-physical-1",
+          "physicalPredicate": "T02-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t02:t02-root-aquifer"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t02-w02-stage-2",
+          "geographyPreset": "G24",
+          "generatorVariant": "t02-w02-physical-2",
+          "physicalPredicate": "T02-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t02:t02-root-aquifer"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t02-w02-stage-3",
+          "geographyPreset": "G24",
+          "generatorVariant": "t02-w02-physical-3",
+          "physicalPredicate": "T02-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t02:t02-root-aquifer"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "worldTreeContent"
+      ],
+      "worldTreeContent": {
+        "schemaVersion": "t02-world-tree-content-v1",
+        "world": "W02",
+        "chapters": [
+          "浅根の乾いた洞岸",
+          "菌糸に覆われる大洞室",
+          "根が抱く水脈の奥"
+        ],
+        "destinationLandmarkId": "underground-root",
+        "landmarkAsset": "core:obstacle-broadleaf-tree",
+        "places": [
+          {
+            "id": "underground-root",
+            "nameJa": "地下根界",
+            "asset": "core:obstacle-broadleaf-tree"
+          },
+          {
+            "id": "mycelial-layer",
+            "nameJa": "菌糸層",
+            "asset": "core:obstacle-standing-stone"
+          },
+          {
+            "id": "underground-water",
+            "nameJa": "地下水脈",
+            "asset": "core:obstacle-standing-stone"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL07",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w02-cave-network",
+          "resourceRef": "mega-mega-expansion-t02:pl07-root-aquifer",
+          "budgetRevision": "pl07-w02-bounded-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-02-03",
+      "slug": "tree-w03",
+      "gate": "G02A",
+      "name": {
+        "ja": "樹液洞と樹洞都市",
+        "en": "Sap Caves and the Hollow City"
+      },
+      "geography": {
+        "preset": "G29",
+        "size": 64,
+        "k2": [
+          {
+            "id": "trunk-circulation",
+            "kind": "settlement-connection",
+            "primaryFeature": "ridge",
+            "constraints": {
+              "maxAnchors": 4,
+              "maxCandidateEdges": 6,
+              "maxExtraEdges": 1,
+              "maxFeatures": 4,
+              "maxPathLength": 128,
+              "maxRepairAttempts": 1,
+              "maxMemoryBytes": 67108864,
+              "maxOutputCells": 1000000,
+              "maxWork": 1000000,
+              "extraEdgeRatio": 0,
+              "landWater": "land-only",
+              "regionBoundary": "allow"
+            }
+          }
+        ]
+      },
+      "pipeline": {
+        "primary": "PL13",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "nested-biomes",
+        "fields": [
+          "temperature",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "root-bark",
+            "biome": "t02-root-bark",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "sap-gallery",
+            "biome": "t02-sap-gallery",
+            "share": 0.33,
+            "weight": 0.33
+          },
+          {
+            "id": "hollow-town",
+            "biome": "t02-hollow-town",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "trunk-core",
+          "dx": 0,
+          "dy": 0,
+          "role": "trunk-interior",
+          "weight": 3
+        },
+        {
+          "id": "outer-gate",
+          "dx": 23,
+          "dy": 3,
+          "role": "entrance",
+          "weight": 1
+        },
+        {
+          "id": "lower-service",
+          "dx": -15,
+          "dy": -15,
+          "role": "service",
+          "weight": 1
+        },
+        {
+          "id": "upper-service",
+          "dx": -15,
+          "dy": 15,
+          "role": "service",
+          "weight": 1
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "sap-cave",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "trunk-interior",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "hollow-city",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t02-w03-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t02-w03-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t02-w03-sap-city",
+        "floors": [
+          {
+            "milestone": "lee-hollow",
+            "requiredLandmarkIds": [
+              "sap-cave",
+              "trunk-interior",
+              "hollow-city"
+            ]
+          },
+          {
+            "milestone": "grove-belt",
+            "requiredLandmarkIds": [
+              "sap-cave",
+              "trunk-interior",
+              "hollow-city"
+            ]
+          },
+          {
+            "milestone": "windward-upland",
+            "requiredLandmarkIds": [
+              "sap-cave",
+              "trunk-interior",
+              "hollow-city"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t02-sap-city",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Genuine PL13 small packed rooms, width-one door apertures and corridor streets within G29 nested heartwood, with spatial sap stores and furnished dwellings. Neither a DLA root maze nor an aquifer ring.",
+        "nearestExistingMatch": "worldgen-biomes:forest-hamlet"
+      },
+      "card": {
+        "summary": "Discover sap stores and furnished hollow dwellings through tightly packed heartwood chambers.",
+        "summaryJa": "小さな木の部屋と扉を抜け、樹液の貯蔵房と樹洞の暮らしを見つける。",
+        "hooks": [
+          {
+            "ja": "乾いた木肌と樹液の小房",
+            "en": "乾いた木肌と樹液の小房"
+          },
+          {
+            "ja": "樹液貯蔵と居住回廊の重なり",
+            "en": "樹液貯蔵と居住回廊の重なり"
+          },
+          {
+            "ja": "樹液を抱く幹奥の街区",
+            "en": "樹液を抱く幹奥の街区"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "trunk-interior"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t02-w03-stage-1",
+          "geographyPreset": "G29",
+          "generatorVariant": "t02-w03-physical-1",
+          "physicalPredicate": "T02-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t02:t02-sap-city"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t02-w03-stage-2",
+          "geographyPreset": "G29",
+          "generatorVariant": "t02-w03-physical-2",
+          "physicalPredicate": "T02-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t02:t02-sap-city"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t02-w03-stage-3",
+          "geographyPreset": "G29",
+          "generatorVariant": "t02-w03-physical-3",
+          "physicalPredicate": "T02-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t02:t02-sap-city"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "worldTreeContent"
+      ],
+      "worldTreeContent": {
+        "schemaVersion": "t02-world-tree-content-v1",
+        "world": "W03",
+        "chapters": [
+          "乾いた木肌と樹液の小房",
+          "樹液貯蔵と居住回廊の重なり",
+          "樹液を抱く幹奥の街区"
+        ],
+        "destinationLandmarkId": "trunk-interior",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "sap-cave",
+            "nameJa": "樹液洞",
+            "asset": "core:obstacle-barrel-stack"
+          },
+          {
+            "id": "trunk-interior",
+            "nameJa": "巨大幹内部",
+            "asset": "core:obstacle-standing-stone"
+          },
+          {
+            "id": "hollow-city",
+            "nameJa": "樹洞都市",
+            "asset": "core:obstacle-low-table"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL13",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w03-packed-chambers",
+          "resourceRef": "mega-mega-expansion-t02:pl13-sap-city",
+          "roomSidecarRevision": "pl13-physical-rooms-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-02-04",
+      "slug": "tree-w04",
+      "gate": "G02B",
+      "name": {
+        "ja": "枝の分水回廊",
+        "en": "Watershed Corridors of the Boughs"
+      },
+      "geography": {
+        "preset": "G26",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL28",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "nested-biomes",
+        "fields": [
+          "temperature",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "branch-bark",
+            "biome": "t02-branch-bark",
+            "share": 0.5,
+            "weight": 0.5
+          },
+          {
+            "id": "lake-rim",
+            "biome": "t02-lake-rim",
+            "share": 0.2,
+            "weight": 0.2
+          },
+          {
+            "id": "root-shade",
+            "biome": "t02-root-shade",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "branch-fork",
+          "dx": 0,
+          "dy": 0,
+          "role": "trunk-root",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "giant-branch",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "treetop-lake",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t02-w04-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t02-w04-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t02-w04-boughs",
+        "floors": [
+          {
+            "milestone": "bough-1",
+            "requiredLandmarkIds": [
+              "giant-branch",
+              "treetop-lake"
+            ]
+          },
+          {
+            "milestone": "bough-2",
+            "requiredLandmarkIds": [
+              "giant-branch",
+              "treetop-lake"
+            ]
+          },
+          {
+            "milestone": "bough-3",
+            "requiredLandmarkIds": [
+              "giant-branch",
+              "treetop-lake"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t02-branch-lake",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Walk the grammar-drawn boughs themselves; expanded source forks retain blocked lakes, moss shoulders and optional canopy pockets. Seed transforms alter the connected ribbon network.",
+        "nearestExistingMatch": "worldgen-biomes:giant-tree-basin"
+      },
+      "card": {
+        "summary": "Find water held in the forks of giant branching boughs.",
+        "summaryJa": "幾重にも分かれる大枝を歩き、枝のふくらみに抱かれた樹上湖を探す。",
+        "hooks": [
+          {
+            "ja": "太枝と浅い分水皿",
+            "en": "太枝と浅い分水皿"
+          },
+          {
+            "ja": "枝分かれと保水の縁",
+            "en": "枝分かれと保水の縁"
+          },
+          {
+            "ja": "細枝の連なる高い湖畔",
+            "en": "細枝の連なる高い湖畔"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "giant-branch"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t02-w04-stage-1",
+          "geographyPreset": "G26",
+          "generatorVariant": "t02-w04-physical-1",
+          "physicalPredicate": "T02-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t02:t02-branch-lake"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t02-w04-stage-2",
+          "geographyPreset": "G26",
+          "generatorVariant": "t02-w04-physical-2",
+          "physicalPredicate": "T02-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t02:t02-branch-lake"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t02-w04-stage-3",
+          "geographyPreset": "G26",
+          "generatorVariant": "t02-w04-physical-3",
+          "physicalPredicate": "T02-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t02:t02-branch-lake"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "worldTreeContent"
+      ],
+      "worldTreeContent": {
+        "schemaVersion": "t02-world-tree-content-v1",
+        "world": "W04",
+        "chapters": [
+          "太枝と浅い分水皿",
+          "枝分かれと保水の縁",
+          "細枝の連なる高い湖畔"
+        ],
+        "destinationLandmarkId": "giant-branch",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "giant-branch",
+            "nameJa": "巨大枝回廊",
+            "asset": "core:obstacle-standing-stone"
+          },
+          {
+            "id": "treetop-lake",
+            "nameJa": "樹上湖",
+            "asset": "core:obstacle-standing-stone"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL28",
+          "file": "authoring/mme/pipelines/stamps/pl28.stamps.json",
+          "fileSha256": "3245b5016741c5a4efffb496386333330549e407e3dac8df0386ff272cf2f545",
+          "librarySha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "converter": {
+            "file": "tools/mega-mega-expansion/grammar-converter.mjs",
+            "version": "mme-e2-authoring-converter-v2",
+            "sha256": "b79305f9189d08edb554da019d19dd6a9f6a0c4aa998388207c4c047041f713c",
+            "interpretation": {
+              "converter": "turtle-v1",
+              "spec": {
+                "commands": {
+                  "A": "draw",
+                  "B": "draw",
+                  "+": "turn-right",
+                  "-": "turn-left",
+                  "[": "push",
+                  "]": "pop",
+                  "X": "noop"
+                },
+                "step": 2,
+                "maxSymbols": 16384,
+                "maxStackDepth": 16,
+                "maxSteps": 4096
+              }
+            }
+          },
+          "stamps": [
+            {
+              "id": "a",
+              "bounds": {
+                "x": -96,
+                "y": -64,
+                "width": 64,
+                "height": 48
+              },
+              "sourceSeed": 240725,
+              "raw": {
+                "outputHash": "38f15c728979ec8102b10a6af78b27b58a38b24220387d1214d7578778adb350",
+                "metrics": {
+                  "symbolCount": 185,
+                  "distinctSymbols": 7,
+                  "maxBracketDepth": 3,
+                  "drawShare": 0
+                },
+                "hostMetadata": {
+                  "algorithm": "stochastic-l-system",
+                  "iterations": 2,
+                  "count": 185,
+                  "symbolsExpanded": 312,
+                  "randomDraws": 312,
+                  "memoryEstimateBytes": 7296
+                },
+                "encoding": "symbols-v1",
+                "data": "AA[+ABA[+ABA[+X]AA[-X]+X]AA[-ABA[+X]ABA[-X]+X]+AA[+X]A[-X]+X]ABA[-AA[+ABA[+X]AB[-X]+X]ABA[-ABA[+X]ABA[-X]+X]+AA[+X]ABA[-X]+X]+ABA[+AA[+X]AA[-X]+X]ABA[-ABA[+X]ABA[-X]+X]+ABA[+X]ABA[-X]+X"
+              },
+              "budgetUsage": {
+                "iterations": 5,
+                "nodes": 2,
+                "cells": 329
+              },
+              "nodeOrder": [
+                "trunk",
+                "twigs"
+              ],
+              "interpretation": {
+                "converter": "turtle-v1",
+                "version": "mme-e2-authoring-converter-v2",
+                "counts": {
+                  "symbols": 185,
+                  "steps": 67,
+                  "drawnCells": 119,
+                  "clippedCells": 12,
+                  "maxStackDepth": 3,
+                  "noops": 27,
+                  "turns": 39
+                },
+                "outputHash": "4c6e63591dc8d57157b14c4057c41df8776e07cf070e60e253023eeff9045433",
+                "encoding": "rows-hex-v1",
+                "data": [
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000010000000000000000000",
+                  "0000000000000000000000000000000000000000000010000000000000000000",
+                  "0000000000000000000000100000100000000000000010000000000000000000",
+                  "0000000000000000000000100000100000000000000010000000000000000000",
+                  "0000000000000000000000100000100000000000000010000000000000000000",
+                  "0000000000000000000000100000100000000000000010000000000000000000",
+                  "0000000000000000000000100000100000000000001010000000000000000000",
+                  "0000000000000000000000100000100000000000001010000000000000000000",
+                  "0000000000000000000000100000100000000000001010000000000000000000",
+                  "0000000000000000000000100000100000000000001010000000000000000000",
+                  "0000000000000000000000100000100000000000001010000000000000000000",
+                  "0000000000000000000000100000100000000000001010000000000000000000",
+                  "0000000000000000000000111111111111111111111110000000000000000000",
+                  "0000000000000000000000100000000010000010001010000000000000000000",
+                  "0000000000000000000000100000000010000010001010000000000000000000",
+                  "0000000000000000000000100000000010000010001010000000000000000000",
+                  "0000000000000000000000100000000010000010001010000000000000000000",
+                  "0000000000000000000000100000000010000010001010000000000000000000",
+                  "0000000000000000000000100000000011111111111010000000000000000000",
+                  "0000000000000000000000100000000010000010001010000000000000000000",
+                  "0000000000000000000000100000000010000010001010000000000000000000",
+                  "0000000000000000000000100000000010000010001010000000000000000000",
+                  "0000000000000000000000100000000010000010001010000000000000000000"
+                ]
+              }
+            },
+            {
+              "id": "b",
+              "bounds": {
+                "x": -64,
+                "y": -64,
+                "width": 48,
+                "height": 48
+              },
+              "sourceSeed": 4511,
+              "raw": {
+                "outputHash": "fab469bf0434174c1b885e2d84aec0de299dccff42dbd21c3cbb0e6897ec41b9",
+                "metrics": {
+                  "symbolCount": 180,
+                  "distinctSymbols": 7,
+                  "maxBracketDepth": 3,
+                  "drawShare": 0
+                },
+                "hostMetadata": {
+                  "algorithm": "stochastic-l-system",
+                  "iterations": 2,
+                  "count": 180,
+                  "symbolsExpanded": 302,
+                  "randomDraws": 302,
+                  "memoryEstimateBytes": 7296
+                },
+                "encoding": "symbols-v1",
+                "data": "ABA[+AB[+ABA[+X]AB[-X]+X]ABA[-AB[+X]ABA[-X]+X]+ABA[+X]AA[-X]+X]AB[-ABA[+AB[+X]AB[-X]+X]ABA[-A[+X]ABA[-X]+X]+AB[+X]AB[-X]+X]+ABA[+ABA[+X]AB[-X]+X]ABA[-ABA[+X]AA[-X]+X]+A[+X]AB[-X]+X"
+              },
+              "budgetUsage": {
+                "iterations": 5,
+                "nodes": 2,
+                "cells": 324
+              },
+              "nodeOrder": [
+                "trunk",
+                "twigs"
+              ],
+              "interpretation": {
+                "converter": "turtle-v1",
+                "version": "mme-e2-authoring-converter-v2",
+                "counts": {
+                  "symbols": 180,
+                  "steps": 62,
+                  "drawnCells": 115,
+                  "clippedCells": 8,
+                  "maxStackDepth": 3,
+                  "noops": 27,
+                  "turns": 39
+                },
+                "outputHash": "c0a90f6a9cd11e18a4fdb51b4e531fedc19ccff86bc135dc23eb779ae59414fa",
+                "encoding": "rows-hex-v1",
+                "data": [
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000000000000000",
+                  "000000000000000000000000000000000000100000000000",
+                  "000000000000000000000000000000000000100000000000",
+                  "000000000000100000100000000000000000100000000000",
+                  "000000000000100000100000000000000000100000000000",
+                  "000000000000100000100000000000000010100000000000",
+                  "000000000000100000100000000000000010100000000000",
+                  "000000000000100000100000000000000010100000000000",
+                  "000000000000100000100000000000000010100000000000",
+                  "000000000000100000100000000000000010100000000000",
+                  "000000000000100000100000000000000010100000000000",
+                  "000000000000111111111111111111111111100000000000",
+                  "000000000000100000000000100000100010100000000000",
+                  "000000000000100000000000100000100010100000000000",
+                  "000000000000100000000000100000100010100000000000",
+                  "000000000000100000000000111111111110100000000000",
+                  "000000000000100000000000100010100010100000000000",
+                  "000000000000100000000000100010100010100000000000",
+                  "000000000000100000000000100010100010000000000000",
+                  "000000000000100000000000100010100010000000000000",
+                  "000000000000000000000000100010100010000000000000",
+                  "000000000000000000000000100010100010000000000000"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-02-05",
+      "slug": "tree-w05",
+      "gate": "G02B",
+      "name": {
+        "ja": "花冠と雲上湖",
+        "en": "Flower Crown and the Cloud Lake"
+      },
+      "geography": {
+        "preset": "G27",
+        "size": 64,
+        "k2": [
+          {
+            "id": "crown-bridges",
+            "kind": "road",
+            "constraints": {
+              "maxAnchors": 4,
+              "maxCandidateEdges": 6,
+              "maxExtraEdges": 1,
+              "maxFeatures": 4,
+              "maxPathLength": 128,
+              "maxRepairAttempts": 1,
+              "maxMemoryBytes": 67108864,
+              "maxOutputCells": 1000000,
+              "maxWork": 1000000,
+              "extraEdgeRatio": 0,
+              "landWater": "land-only",
+              "regionBoundary": "allow"
+            }
+          }
+        ]
+      },
+      "pipeline": {
+        "primary": "PL14",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "nested-biomes",
+        "fields": [
+          "temperature",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "crown-bloom",
+            "biome": "t02-crown-bloom",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "spore-veil",
+            "biome": "t02-spore-veil",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "lake-rim",
+            "biome": "t02-lake-rim",
+            "share": 0.25,
+            "weight": 0.25
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "entrance",
+          "dx": 0,
+          "dy": 0,
+          "role": "entrance",
+          "weight": 1
+        },
+        {
+          "id": "core",
+          "dx": 40,
+          "dy": 0,
+          "role": "core",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "flower-crown",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "spore-layer",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "cloud-crown",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t02-w05-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t02-w05-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t02-w05-crowns",
+        "floors": [
+          {
+            "milestone": "crown-1",
+            "requiredLandmarkIds": [
+              "flower-crown",
+              "spore-layer",
+              "cloud-crown"
+            ]
+          },
+          {
+            "milestone": "crown-2",
+            "requiredLandmarkIds": [
+              "flower-crown",
+              "spore-layer",
+              "cloud-crown"
+            ]
+          },
+          {
+            "milestone": "crown-3",
+            "requiredLandmarkIds": [
+              "flower-crown",
+              "spore-layer",
+              "cloud-crown"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t02-crown-cloud",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Round Poisson flower and fungal pads gathered by the genuine sparse MST, with clouded gaps and blue inland lens lakes. Explore the rounded sites and narrow joins rather than the branching wooden ribbons of W04.",
+        "nearestExistingMatch": "worldgen-biomes:skyland-world-basins"
+      },
+      "card": {
+        "summary": "Follow sparse crown links through flowers, spore hollows and clouded lake shores.",
+        "summaryJa": "丸い花冠と胞子の皿をつなぐ細道を歩き、雲の切れ目から青い湖面を見つける。",
+        "hooks": [
+          {
+            "ja": "花の丸い冠と雲の切れ目",
+            "en": "花の丸い冠と雲の切れ目"
+          },
+          {
+            "ja": "湿った胞子皿と細い連絡帯",
+            "en": "湿った胞子皿と細い連絡帯"
+          },
+          {
+            "ja": "雲にほどける樹冠と青いレンズ湖",
+            "en": "雲にほどける樹冠と青いレンズ湖"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "cloud-crown"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t02-w05-stage-1",
+          "geographyPreset": "G27",
+          "generatorVariant": "t02-w05-physical-1",
+          "physicalPredicate": "T02-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t02:t02-crown-cloud"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t02-w05-stage-2",
+          "geographyPreset": "G27",
+          "generatorVariant": "t02-w05-physical-2",
+          "physicalPredicate": "T02-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t02:t02-crown-cloud"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t02-w05-stage-3",
+          "geographyPreset": "G27",
+          "generatorVariant": "t02-w05-physical-3",
+          "physicalPredicate": "T02-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t02:t02-crown-cloud"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "worldTreeContent"
+      ],
+      "worldTreeContent": {
+        "schemaVersion": "t02-world-tree-content-v1",
+        "world": "W05",
+        "chapters": [
+          "花の丸い冠と雲の切れ目",
+          "湿った胞子皿と細い連絡帯",
+          "雲にほどける樹冠と青いレンズ湖"
+        ],
+        "destinationLandmarkId": "cloud-crown",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "flower-crown",
+            "nameJa": "花冠層",
+            "asset": "core:obstacle-standing-stone"
+          },
+          {
+            "id": "spore-layer",
+            "nameJa": "胞子層",
+            "asset": "core:obstacle-standing-stone"
+          },
+          {
+            "id": "cloud-crown",
+            "nameJa": "雲上樹冠",
+            "asset": "core:obstacle-standing-stone"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL14",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w05-crown-network",
+          "resourceRef": "mega-mega-expansion-t02:pl14-crown-network",
+          "projectionRevision": "pl14-crown-pads-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-02-06",
+      "slug": "tree-w06",
+      "gate": "G02B",
+      "name": {
+        "ja": "枯死層と種子中枢",
+        "en": "The Dead Husk and Seed Heart"
+      },
+      "geography": {
+        "preset": "G26",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL47",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "nested-biomes",
+        "fields": [
+          "temperature",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "dead-husk",
+            "biome": "t02-dead-husk",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "root-bark",
+            "biome": "t02-root-bark",
+            "share": 0.5,
+            "weight": 0.5
+          },
+          {
+            "id": "seed-sanctum",
+            "biome": "t02-seed-sanctum",
+            "share": 0.2,
+            "weight": 0.2
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "seed-heart",
+          "dx": 0,
+          "dy": 0,
+          "role": "trunk-root",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "dead-layer",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "seed-sanctuary",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "sacred-core",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t02-w06-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t02-w06-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t02-w06-seed-heart",
+        "floors": [
+          {
+            "milestone": "husk-1",
+            "requiredLandmarkIds": [
+              "dead-layer",
+              "seed-sanctuary",
+              "sacred-core"
+            ]
+          },
+          {
+            "milestone": "husk-2",
+            "requiredLandmarkIds": [
+              "dead-layer",
+              "seed-sanctuary",
+              "sacred-core"
+            ]
+          },
+          {
+            "milestone": "husk-3",
+            "requiredLandmarkIds": [
+              "dead-layer",
+              "seed-sanctuary",
+              "sacred-core"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t02-dead-seed",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "A genuine Growing Tree supplies thin cambial veins and the deadwood ribs between them. Junction-supported seed chambers survive inside the tightening husk; this changes local corridor/chamber scale and quiet dead-end exploration rather than painting the broad PL28 boughs.",
+        "nearestExistingMatch": "worldgen-biomes:rootbound-thicket"
+      },
+      "card": {
+        "summary": "Follow surviving veins through the dead husk to the seed chambers.",
+        "summaryJa": "枯れた木質の裂け目をたどり、残された種子の室と核を見つける。",
+        "hooks": [
+          {
+            "ja": "枯れた木質の肋と細い生きた筋",
+            "en": "枯れた木質の肋と細い生きた筋"
+          },
+          {
+            "ja": "崩れた層の種子の隔室",
+            "en": "崩れた層の種子の隔室"
+          },
+          {
+            "ja": "静かな核を抱く最後の木質",
+            "en": "静かな核を抱く最後の木質"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "sacred-core"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t02-w06-stage-1",
+          "geographyPreset": "G26",
+          "generatorVariant": "t02-w06-physical-1",
+          "physicalPredicate": "T02-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t02:t02-dead-seed"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t02-w06-stage-2",
+          "geographyPreset": "G26",
+          "generatorVariant": "t02-w06-physical-2",
+          "physicalPredicate": "T02-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t02:t02-dead-seed"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t02-w06-stage-3",
+          "geographyPreset": "G26",
+          "generatorVariant": "t02-w06-physical-3",
+          "physicalPredicate": "T02-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t02:t02-dead-seed"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "worldTreeContent"
+      ],
+      "worldTreeContent": {
+        "schemaVersion": "t02-world-tree-content-v1",
+        "world": "W06",
+        "chapters": [
+          "枯れた木質の肋と細い生きた筋",
+          "崩れた層の種子の隔室",
+          "静かな核を抱く最後の木質"
+        ],
+        "destinationLandmarkId": "sacred-core",
+        "landmarkAsset": "core:obstacle-crystal-cluster",
+        "places": [
+          {
+            "id": "dead-layer",
+            "nameJa": "枯死層",
+            "asset": "core:obstacle-root-cluster"
+          },
+          {
+            "id": "seed-sanctuary",
+            "nameJa": "種子聖域",
+            "asset": "core:obstacle-altar"
+          },
+          {
+            "id": "sacred-core",
+            "nameJa": "神聖中枢",
+            "asset": "core:obstacle-crystal-cluster"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL47",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w06-seed-veins",
+          "resourceRef": "mega-mega-expansion-t02:pl47-seed-veins",
+          "projectionRevision": "pl47-dead-seed-v1"
+        }
+      }
+    }
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "id": "t02-root-aquifer",
+        "name": "地下根の水脈 / Root Aquifer",
+        "description": "W02 root banks, pale mycelial chambers and clearly blue blocked underground water; material-specific colors survive reduced effects.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "surfaceTreatmentSets": [
+          "t02-aquifer-water",
+          "t02-aquifer-root",
+          "t02-aquifer-mycelium",
+          "t02-aquifer-bank"
+        ],
+        "decorationSets": [
+          "ds-t02-hollow-fungi"
+        ],
+        "coreStyle": {
+          "theme": "core:scene-wetland-fungal",
+          "decorationDensity": 0.55,
+          "palette": {
+            "base": "#4f665c",
+            "secondary": "#829d88",
+            "line": "#263c38",
+            "accent": "#58adbb",
+            "emissive": "#9acfc8",
+            "outline": "#152a2c",
+            "leaf": "#77a580",
+            "stem": "#68513a"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#d2e7e4",
+          "ambientIntensity": 0.82
+        },
+        "fog": {
+          "color": "#173f4c",
+          "mode": "vignette-fog",
+          "opacity": 0.1
+        },
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#85b6c6",
+            "strength": 0.035
+          },
+          {
+            "type": "vignette",
+            "strength": 0.12
+          }
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t02",
+        "tags": [
+          "mme",
+          "t02",
+          "w02",
+          "root-aquifer"
+        ]
+      },
+      {
+        "id": "t02-sap-city",
+        "name": "樹液洞の街区 / Sap Hollow City",
+        "description": "W03 dark heartwood walls, pale corridor thresholds, amber sap chambers and furnished wooden dwellings. Material distinctions survive reduced effects.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "surfaceTreatmentSets": [
+          "t02-hollow-wall",
+          "t02-hollow-sap",
+          "t02-hollow-gallery",
+          "t02-hollow-town",
+          "t02-hollow-passage",
+          "t02-hollow-bark"
+        ],
+        "decorationSets": [],
+        "coreStyle": {
+          "theme": "core:scene-wetland-fungal",
+          "decorationDensity": 0.55,
+          "palette": {
+            "base": "#91704b",
+            "secondary": "#b6b391",
+            "line": "#3f2d21",
+            "accent": "#edb84c",
+            "emissive": "#f2c96b",
+            "outline": "#241d15",
+            "leaf": "#9ca98a",
+            "stem": "#6e442d"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#fff0d6",
+          "ambientIntensity": 0.88
+        },
+        "fog": {
+          "color": "#483119",
+          "mode": "vignette-fog",
+          "opacity": 0.08
+        },
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#e9c78d",
+            "strength": 0.025
+          },
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t02",
+        "tags": [
+          "mme",
+          "t02",
+          "w03",
+          "sap-city"
+        ]
+      },
+      {
+        "id": "t02-branch-lake",
+        "name": "枝の分水回廊 / Branch Watershed",
+        "description": "Warm bark ribbons with green moss shoulders and genuine blue blocked treetop water.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "coreStyle": {
+          "theme": "core:scene-wetland-fungal",
+          "decorationDensity": 0.55,
+          "palette": {
+            "base": "#9b784a",
+            "secondary": "#7e9c71",
+            "line": "#3f2d21",
+            "accent": "#59bed5",
+            "emissive": "#f2c96b",
+            "outline": "#241d15",
+            "leaf": "#9ca98a",
+            "stem": "#6e442d"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#eef5de",
+          "ambientIntensity": 0.92
+        },
+        "fog": {
+          "color": "#597e85",
+          "mode": "vignette-fog",
+          "opacity": 0.04
+        },
+        "colorGrading": [
+          {
+            "type": "vignette",
+            "strength": 0.08
+          }
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t02",
+        "tags": [
+          "mme",
+          "t02",
+          "w04",
+          "branch-lake"
+        ]
+      },
+      {
+        "id": "t02-crown-cloud",
+        "name": "花冠と雲上湖 / Crown and Cloud",
+        "description": "Pale cloud sea around rounded pink flower crowns, violet spore pads and visibly blue blocked inland lakes.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "surfaceTreatmentSets": [],
+        "decorationSets": [
+          "t02-crown-flora",
+          "t02-crown-spores"
+        ],
+        "coreStyle": {
+          "theme": "core:scene-wetland-fungal",
+          "decorationDensity": 0.55,
+          "palette": {
+            "base": "#9ebc89",
+            "secondary": "#bcb5d3",
+            "line": "#3f2d21",
+            "accent": "#efb0d2",
+            "emissive": "#d6e5f2",
+            "outline": "#241d15",
+            "leaf": "#a1bb8c",
+            "stem": "#82724b"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#faf2ff",
+          "ambientIntensity": 0.92
+        },
+        "fog": {
+          "color": "#d8e3e9",
+          "mode": "vignette-fog",
+          "opacity": 0.035
+        },
+        "colorGrading": [
+          {
+            "type": "vignette",
+            "strength": 0.08
+          }
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t02",
+        "tags": [
+          "mme",
+          "t02",
+          "w05",
+          "crown-cloud"
+        ]
+      },
+      {
+        "id": "t02-dead-seed",
+        "name": "枯死層と種子中枢 / Dead Husk and Seed Heart",
+        "description": "Ashen deadwood ribs and thin warm cambial routes surround pale seed chambers.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "surfaceTreatmentSets": [],
+        "decorationSets": [
+          "t02-dead-leaves",
+          "t02-seed-life"
+        ],
+        "coreStyle": {
+          "theme": "core:scene-wetland-fungal",
+          "decorationDensity": 0.35,
+          "palette": {
+            "base": "#77715f",
+            "secondary": "#af9857",
+            "line": "#302d24",
+            "accent": "#e3c76d",
+            "emissive": "#f4db8c",
+            "outline": "#211f19",
+            "leaf": "#aab96a",
+            "stem": "#83714a"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#e8dfc2",
+          "ambientIntensity": 0.86
+        },
+        "fog": {
+          "color": "#37352f",
+          "mode": "vignette-fog",
+          "opacity": 0.035
+        },
+        "colorGrading": [
+          {
+            "type": "vignette",
+            "strength": 0.08
+          }
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t02",
+        "tags": [
+          "mme",
+          "t02",
+          "w06",
+          "dead-seed"
+        ]
+      }
+    ],
+    "surfaceTreatmentSets": [
+      {
+        "id": "t02-aquifer-water",
+        "name": "t02-aquifer-water",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "surface-deep-water-as-wall",
+            "surface-shallow-water-as-wall"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#176d88",
+            "opacity": 0.86,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t02",
+          "w02",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t02-aquifer-root",
+        "name": "t02-aquifer-root",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-root"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#68402b",
+            "opacity": 0.72,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t02",
+          "w02",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t02-aquifer-mycelium",
+        "name": "t02-aquifer-mycelium",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-swamp"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#8bbaa4",
+            "opacity": 0.38,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t02",
+          "w02",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t02-aquifer-bank",
+        "name": "t02-aquifer-bank",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-sand"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#b7a47d",
+            "opacity": 0.25,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t02",
+          "w02",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t02-hollow-wall",
+        "name": "t02-hollow-wall",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-root"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#4d2d1d",
+            "opacity": 0.72,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t02",
+          "w03",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t02-hollow-sap",
+        "name": "t02-hollow-sap",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "surface-shallow-water-as-wall"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#dd9a26",
+            "opacity": 0.9,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t02",
+          "w03",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t02-hollow-gallery",
+        "name": "t02-hollow-gallery",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-sand"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#ddad54",
+            "opacity": 0.4,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t02",
+          "w03",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t02-hollow-town",
+        "name": "t02-hollow-town",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-wood-floor"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#b6c1a7",
+            "opacity": 0.4,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t02",
+          "w03",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t02-hollow-passage",
+        "name": "t02-hollow-passage",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-gravel"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#ded0ae",
+            "opacity": 0.45,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t02",
+          "w03",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t02-hollow-bark",
+        "name": "t02-hollow-bark",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-dirt"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#987148",
+            "opacity": 0.25,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t02",
+          "w03",
+          "material-specific"
+        ]
+      }
+    ],
+    "decorationSets": [
+      {
+        "id": "t02-crown-flora",
+        "name": "t02-crown-flora",
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 0.72
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-grass"
+          ]
+        },
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "id": "wildflower-cluster",
+            "proceduralAsset": "core:decor-wildflower-cluster",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 3
+          },
+          {
+            "id": "flower",
+            "proceduralAsset": "core:decor-flower",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          },
+          {
+            "id": "pollen-sac",
+            "proceduralAsset": "core:decor-pollen-sac",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t02",
+          "w05",
+          "source-pad-flora"
+        ]
+      },
+      {
+        "id": "t02-crown-spores",
+        "name": "t02-crown-spores",
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 0.72
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-swamp"
+          ]
+        },
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "id": "small-mushroom",
+            "proceduralAsset": "core:decor-small-mushroom",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 4
+          },
+          {
+            "id": "spore-cloud",
+            "proceduralAsset": "core:decor-spore-cloud",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t02",
+          "w05",
+          "source-pad-flora"
+        ]
+      },
+      {
+        "id": "t02-dead-leaves",
+        "name": "t02-dead-leaves",
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 0.14
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-forest-floor"
+          ]
+        },
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "id": "leaf-litter",
+            "proceduralAsset": "core:decor-leaf-litter",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          },
+          {
+            "id": "pebble-cluster",
+            "proceduralAsset": "core:decor-pebble-cluster",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t02",
+          "w06",
+          "conditional-seed-ecology"
+        ]
+      },
+      {
+        "id": "t02-seed-life",
+        "name": "t02-seed-life",
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 0.3
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-sand"
+          ]
+        },
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "id": "seedling",
+            "proceduralAsset": "core:decor-seedling",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          },
+          {
+            "id": "root-sprout",
+            "proceduralAsset": "core:decor-root-sprout",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t02",
+          "w06",
+          "conditional-seed-ecology"
+        ]
+      }
+    ]
+  }
+}

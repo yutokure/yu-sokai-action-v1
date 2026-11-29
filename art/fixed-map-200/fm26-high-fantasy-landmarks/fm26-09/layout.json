@@ -1,0 +1,1266 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM26-09",
+  "id": "fm26-09",
+  "name": "Tidemire水没神殿",
+  "description": "潮に沈んだ神殿。マングローブの湿地から潮の門をくぐり、深い運河の間を四角い螺旋の石の参道で内へ進むと、真珠の壇に巨大な貝の祭壇が待つ。",
+  "tags": [
+    "fixed-map-200",
+    "fm-26",
+    "high-fantasy",
+    "landmark",
+    "tidemire",
+    "temple",
+    "water",
+    "ring",
+    "reveal",
+    "landmark-chain"
+  ],
+  "visualScene": "fm26-09-tide-haze",
+  "audioScene": "fantasy-tidemire:audio-drowned-city",
+  "legend": {
+    "floor": {
+      "a": {
+        "materialSet": "fantasy-tidemire:materials",
+        "material": "floor-16"
+      },
+      "b": {
+        "materialSet": "fantasy-tidemire:materials",
+        "material": "floor-17"
+      },
+      "c": {
+        "materialSet": "fantasy-tidemire:materials",
+        "material": "floor-18"
+      },
+      "d": {
+        "materialSet": "fantasy-tidemire:materials",
+        "material": "floor-12"
+      },
+      "e": {
+        "materialSet": "fantasy-tidemire:materials",
+        "material": "floor-14"
+      },
+      "f": {
+        "materialSet": "fantasy-tidemire:materials",
+        "material": "floor-22"
+      },
+      "i": {
+        "materialSet": "fantasy-tidemire:materials",
+        "material": "floor-04"
+      },
+      "j": {
+        "materialSet": "fantasy-tidemire:materials",
+        "material": "floor-06"
+      },
+      "l": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-shallow-water",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.95
+          }
+        }
+      },
+      "m": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-shallow-water",
+        "appearance": {
+          "tint": "#4fb0a8",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.8
+          }
+        }
+      },
+      "n": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-mud",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.8,
+            "value": 0.8
+          }
+        }
+      },
+      "o": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-riverbank",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.8,
+            "value": 0.85
+          }
+        }
+      },
+      "p": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-sand",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.55,
+            "value": 0.9
+          }
+        }
+      }
+    },
+    "wall": {
+      "s": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-deep-water-as-wall",
+        "appearance": {
+          "tint": "#1a6a7a",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.85
+          }
+        }
+      },
+      "t": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-deep-water-as-wall",
+        "appearance": {
+          "tint": "#2a8a8a",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.8,
+            "value": 0.75
+          }
+        }
+      },
+      "u": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-canal",
+        "appearance": {
+          "tint": "#9ab8a8"
+        }
+      },
+      "v": {
+        "materialSet": "fantasy-tidemire:materials",
+        "material": "wall-12"
+      },
+      "w": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-coral",
+        "appearance": {
+          "tint": "#e8a090",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.1,
+            "value": 1
+          }
+        }
+      },
+      "x": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-dense-forest-as-wall",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.7,
+            "value": 0.55
+          }
+        }
+      },
+      "y": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-root",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.7,
+            "value": 0.55
+          }
+        }
+      },
+      "z": {
+        "materialSet": "fantasy-tidemire:materials",
+        "material": "wall-03"
+      }
+    },
+    "object": {
+      "a": {
+        "asset": "core:obstacle-giant-shell",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#f2e4d4",
+            "surface": "#fff6ee",
+            "trim": "#f0a0c0",
+            "metal": "#e8d8b0",
+            "emissive": "#fff0e8"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:obstacle-giant-shell",
+        "collision": "blocking"
+      },
+      "c": {
+        "asset": "core:obstacle-coral-column",
+        "collision": "blocking"
+      },
+      "d": {
+        "asset": "core:obstacle-coral-boulder",
+        "collision": "blocking"
+      },
+      "e": {
+        "asset": "core:obstacle-giant-anemone",
+        "collision": "blocking"
+      },
+      "f": {
+        "asset": "core:obstacle-kelp-trunk",
+        "collision": "blocking"
+      },
+      "g": {
+        "asset": "core:obstacle-shipwreck-section",
+        "collision": "blocking"
+      },
+      "h": {
+        "asset": "core:obstacle-driftwood-pile",
+        "collision": "passable"
+      },
+      "i": {
+        "asset": "core:obstacle-tide-pool-rock",
+        "collision": "blocking"
+      },
+      "j": {
+        "asset": "core:obstacle-mangrove-tree",
+        "collision": "blocking"
+      },
+      "k": {
+        "asset": "core:obstacle-cypress-cluster",
+        "collision": "blocking"
+      },
+      "l": {
+        "asset": "core:obstacle-giant-lily",
+        "collision": "blocking"
+      },
+      "m": {
+        "asset": "core:obstacle-hydrothermal-vent",
+        "collision": "blocking"
+      },
+      "n": {
+        "asset": "core:obstacle-stone-column",
+        "collision": "blocking",
+        "appearance": {
+          "state": "overgrown"
+        }
+      },
+      "o": {
+        "asset": "core:obstacle-stone-column",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#e8e0d0",
+            "surface": "#fff8f0",
+            "trim": "#e8a0b8",
+            "metal": "#d8c8a0",
+            "emissive": "#fff0e0"
+          }
+        }
+      },
+      "q": {
+        "asset": "core:obstacle-broken-arch",
+        "collision": "blocking",
+        "appearance": {
+          "state": "overgrown"
+        }
+      },
+      "r": {
+        "asset": "core:obstacle-guardian-statue",
+        "collision": "blocking",
+        "appearance": {
+          "state": "overgrown"
+        }
+      },
+      "s": {
+        "asset": "core:obstacle-standing-stone",
+        "collision": "passable"
+      },
+      "t": {
+        "asset": "core:obstacle-stone-lantern",
+        "collision": "blocking",
+        "appearance": {
+          "state": "overgrown"
+        }
+      },
+      "u": {
+        "asset": "core:obstacle-altar",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#e8e0d0",
+            "surface": "#fff8f0",
+            "trim": "#e8a0b8",
+            "metal": "#d8c8a0",
+            "emissive": "#fff0e0"
+          }
+        }
+      },
+      "x": {
+        "asset": "core:obstacle-bonsai-pedestal",
+        "collision": "blocking"
+      },
+      "B": {
+        "asset": "core:obstacle-crate-stack",
+        "collision": "blocking"
+      },
+      "C": {
+        "asset": "core:obstacle-barrel-stack",
+        "collision": "blocking"
+      }
+    },
+    "decoration": {
+      "a": {
+        "asset": "core:decor-lily-pad"
+      },
+      "b": {
+        "asset": "core:decor-duckweed"
+      },
+      "c": {
+        "asset": "core:decor-lotus"
+      },
+      "d": {
+        "asset": "core:decor-water-lily"
+      },
+      "e": {
+        "asset": "core:decor-reed-clump"
+      },
+      "f": {
+        "asset": "core:decor-cattail"
+      },
+      "g": {
+        "asset": "core:decor-mud-bubbles"
+      },
+      "h": {
+        "asset": "core:decor-mangrove-shoot"
+      },
+      "i": {
+        "asset": "core:decor-seashell-scatter"
+      },
+      "j": {
+        "asset": "core:decor-starfish"
+      },
+      "k": {
+        "asset": "core:decor-beachgrass"
+      },
+      "l": {
+        "asset": "core:decor-seaweed"
+      },
+      "m": {
+        "asset": "core:decor-kelp-sprig"
+      },
+      "n": {
+        "asset": "core:decor-coral-sprig"
+      },
+      "o": {
+        "asset": "core:decor-sponge"
+      },
+      "p": {
+        "asset": "core:decor-barnacles"
+      },
+      "q": {
+        "asset": "core:decor-pearl-shell"
+      },
+      "r": {
+        "asset": "core:decor-tide-foam"
+      },
+      "s": {
+        "asset": "core:decor-pebble-cluster"
+      },
+      "u": {
+        "asset": "core:decor-moss-patch"
+      },
+      "v": {
+        "asset": "core:decor-ivy-sprig"
+      },
+      "y": {
+        "asset": "core:decor-grass-tuft"
+      },
+      "z": {
+        "asset": "core:decor-lichen-patch"
+      },
+      "A": {
+        "asset": "core:decor-candle-cluster"
+      },
+      "B": {
+        "asset": "core:decor-offering-tray"
+      },
+      "C": {
+        "asset": "core:decor-incense-burner"
+      },
+      "D": {
+        "asset": "core:decor-ritual-bowl"
+      },
+      "E": {
+        "asset": "core:decor-prayer-paper"
+      },
+      "F": {
+        "asset": "core:decor-knot-charm"
+      },
+      "G": {
+        "asset": "core:decor-banner"
+      },
+      "H": {
+        "asset": "core:decor-crest-plaque"
+      },
+      "I": {
+        "asset": "core:decor-floor-rune"
+      },
+      "L": {
+        "asset": "core:decor-mana-spark"
+      },
+      "M": {
+        "asset": "core:decor-stardust"
+      },
+      "P": {
+        "asset": "core:decor-rubble"
+      },
+      "Q": {
+        "asset": "core:decor-cracked-plaster"
+      },
+      "S": {
+        "asset": "core:decor-salt-crystals"
+      },
+      "T": {
+        "asset": "core:decor-ghost-wisp"
+      },
+      "U": {
+        "asset": "core:decor-cobweb"
+      },
+      "W": {
+        "asset": "core:decor-moon-symbol"
+      }
+    }
+  },
+  "scene": {
+    "id": "fm26-09-tide-haze",
+    "name": "Tidemire水没神殿 — 潮の霞",
+    "description": "Blue-green daylight filtered through haze: pearl-white light at the altar, teal glimmer on every canal, low mist over the marsh.",
+    "coreStyle": {
+      "theme": "core:scene-waterways-coast",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#14343a",
+        "secondary": "#24565a",
+        "line": "#d8fff4",
+        "accent": "#6fe8d8",
+        "emissive": "#e0fff4",
+        "outline": "#08181c",
+        "body": "#c8d8c8",
+        "surface": "#eef8ee",
+        "trim": "#9ab8a8",
+        "metal": "#a8c0b8",
+        "fabric": "#a0c8c0",
+        "detail": "#6ab0a8",
+        "light": "#f0fff0",
+        "leaf": "#4a8a6a",
+        "stem": "#4a5a40"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#12303a",
+      "ambientIntensity": 0.52,
+      "lights": [
+        {
+          "x": 29,
+          "y": 16.5,
+          "radius": 9.5,
+          "color": "#fff0e0",
+          "intensity": 0.9,
+          "falloff": "smooth"
+        },
+        {
+          "x": 28.5,
+          "y": 15.5,
+          "radius": 4,
+          "color": "#fffaf0",
+          "intensity": 0.75,
+          "falloff": "smooth"
+        },
+        {
+          "x": 29,
+          "y": 14,
+          "radius": 3,
+          "color": "#ffc8e0",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 24,
+          "y": 15,
+          "radius": 2.6,
+          "color": "#8fe8e0",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 33,
+          "y": 15,
+          "radius": 2.6,
+          "color": "#8fe8e0",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 24,
+          "y": 18,
+          "radius": 2.6,
+          "color": "#8fe8e0",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 33,
+          "y": 18,
+          "radius": 2.6,
+          "color": "#8fe8e0",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 28,
+          "y": 38,
+          "radius": 4.2,
+          "color": "#8fe8e0",
+          "intensity": 0.42,
+          "falloff": "smooth"
+        },
+        {
+          "x": 28,
+          "y": 36,
+          "radius": 4.2,
+          "color": "#8fe8e0",
+          "intensity": 0.42,
+          "falloff": "smooth"
+        },
+        {
+          "x": 11,
+          "y": 20,
+          "radius": 4.2,
+          "color": "#8fe8e0",
+          "intensity": 0.42,
+          "falloff": "smooth"
+        },
+        {
+          "x": 29,
+          "y": 5,
+          "radius": 4.2,
+          "color": "#8fe8e0",
+          "intensity": 0.42,
+          "falloff": "smooth"
+        },
+        {
+          "x": 47,
+          "y": 16,
+          "radius": 4.2,
+          "color": "#8fe8e0",
+          "intensity": 0.42,
+          "falloff": "smooth"
+        },
+        {
+          "x": 32,
+          "y": 27,
+          "radius": 4.2,
+          "color": "#8fe8e0",
+          "intensity": 0.42,
+          "falloff": "smooth"
+        },
+        {
+          "x": 17,
+          "y": 19,
+          "radius": 4.2,
+          "color": "#8fe8e0",
+          "intensity": 0.42,
+          "falloff": "smooth"
+        },
+        {
+          "x": 29,
+          "y": 11,
+          "radius": 4.2,
+          "color": "#8fe8e0",
+          "intensity": 0.42,
+          "falloff": "smooth"
+        },
+        {
+          "x": 41,
+          "y": 16,
+          "radius": 4.2,
+          "color": "#8fe8e0",
+          "intensity": 0.42,
+          "falloff": "smooth"
+        },
+        {
+          "x": 34,
+          "y": 21,
+          "radius": 4.2,
+          "color": "#8fe8e0",
+          "intensity": 0.42,
+          "falloff": "smooth"
+        },
+        {
+          "x": 11,
+          "y": 33,
+          "radius": 4.2,
+          "color": "#8fe8e0",
+          "intensity": 0.42,
+          "falloff": "smooth"
+        },
+        {
+          "x": 22,
+          "y": 33,
+          "radius": 4.2,
+          "color": "#8fe8e0",
+          "intensity": 0.42,
+          "falloff": "smooth"
+        },
+        {
+          "x": 38,
+          "y": 27,
+          "radius": 4.2,
+          "color": "#8fe8e0",
+          "intensity": 0.42,
+          "falloff": "smooth"
+        },
+        {
+          "x": 28,
+          "y": 33,
+          "radius": 3.6,
+          "color": "#ffd8a0",
+          "intensity": 0.36,
+          "falloff": "smooth",
+          "flicker": 0.08
+        },
+        {
+          "x": 11,
+          "y": 33,
+          "radius": 3.6,
+          "color": "#ffd8a0",
+          "intensity": 0.36,
+          "falloff": "smooth",
+          "flicker": 0.08
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "radius": 3.6,
+          "color": "#ffd8a0",
+          "intensity": 0.36,
+          "falloff": "smooth",
+          "flicker": 0.08
+        },
+        {
+          "x": 47,
+          "y": 5,
+          "radius": 3.6,
+          "color": "#ffd8a0",
+          "intensity": 0.36,
+          "falloff": "smooth",
+          "flicker": 0.08
+        },
+        {
+          "x": 47,
+          "y": 27,
+          "radius": 3.6,
+          "color": "#ffd8a0",
+          "intensity": 0.36,
+          "falloff": "smooth",
+          "flicker": 0.08
+        },
+        {
+          "x": 17,
+          "y": 27,
+          "radius": 3.6,
+          "color": "#ffd8a0",
+          "intensity": 0.36,
+          "falloff": "smooth",
+          "flicker": 0.08
+        },
+        {
+          "x": 17,
+          "y": 11,
+          "radius": 3.6,
+          "color": "#ffd8a0",
+          "intensity": 0.36,
+          "falloff": "smooth",
+          "flicker": 0.08
+        },
+        {
+          "x": 41,
+          "y": 11,
+          "radius": 3.6,
+          "color": "#ffd8a0",
+          "intensity": 0.36,
+          "falloff": "smooth",
+          "flicker": 0.08
+        },
+        {
+          "x": 41,
+          "y": 21,
+          "radius": 3.6,
+          "color": "#ffd8a0",
+          "intensity": 0.36,
+          "falloff": "smooth",
+          "flicker": 0.08
+        },
+        {
+          "x": 4,
+          "y": 18,
+          "radius": 4,
+          "color": "#9fd8ff",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 53,
+          "y": 14,
+          "radius": 4,
+          "color": "#9fd8ff",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 53,
+          "y": 30,
+          "radius": 4,
+          "color": "#9fd8ff",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 38,
+          "y": 40,
+          "radius": 4,
+          "color": "#9fd8ff",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 17,
+          "y": 41,
+          "radius": 4,
+          "color": "#9fd8ff",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 5,
+          "y": 36,
+          "radius": 4,
+          "color": "#9fd8ff",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 5,
+          "y": 40,
+          "radius": 3,
+          "color": "#a8ffd0",
+          "intensity": 0.3,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 20,
+          "y": 41,
+          "radius": 3,
+          "color": "#a8ffd0",
+          "intensity": 0.3,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 45,
+          "y": 41,
+          "radius": 3,
+          "color": "#a8ffd0",
+          "intensity": 0.3,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 51,
+          "y": 38,
+          "radius": 3,
+          "color": "#a8ffd0",
+          "intensity": 0.3,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 3,
+          "y": 24,
+          "radius": 3,
+          "color": "#a8ffd0",
+          "intensity": 0.3,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 52,
+          "y": 22,
+          "radius": 3,
+          "color": "#a8ffd0",
+          "intensity": 0.3,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "radius": 3,
+          "color": "#a8ffd0",
+          "intensity": 0.3,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 49,
+          "y": 8,
+          "radius": 3,
+          "color": "#a8ffd0",
+          "intensity": 0.3,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 8,
+          "y": 28,
+          "radius": 3,
+          "color": "#a8ffd0",
+          "intensity": 0.3,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 49,
+          "y": 38,
+          "radius": 3,
+          "color": "#a8ffd0",
+          "intensity": 0.3,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 28,
+          "y": 42,
+          "radius": 6,
+          "color": "#8fe8e0",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "fog": {
+      "mode": "low-ground",
+      "color": "#8fe0d8",
+      "opacity": 0.14,
+      "speed": 0.02,
+      "scale": 1.3
+    },
+    "colorGrading": [
+      {
+        "type": "color-tint",
+        "color": "#6fe0d0",
+        "strength": 0.12
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.4,
+        "blur": 1.6
+      },
+      {
+        "type": "vignette",
+        "strength": 0.34
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "M",
+    "spatialStructure": [
+      "ring",
+      "reveal",
+      "landmark-chain"
+    ],
+    "densityClass": "sparse-contemplative",
+    "themeStatement": "潮に沈んだ神殿。南のマングローブの湿地から潮の門をくぐると、石の参道が深い運河の間を時計回りに四角い螺旋を描いて内へ進み、苔むした円柱と運河の石岸を過ぎて、真珠の壇の巨大な貝の祭壇に至る。運河は渡れない深い水、湿地は歩ける浅瀬。",
+    "primaryLandmark": {
+      "description": "真珠の壇の巨大な貝の祭壇（2×2）。螺旋の参道の終点で、画面で最も強い真珠色の光（半径9.5、0.9）を受ける。参道の途中から何度も壇が内側に見え、近づく",
+      "cells": [
+        [
+          28,
+          15
+        ]
+      ],
+      "viewOnly": false
+    },
+    "anchors": {
+      "entry": {
+        "x": 28,
+        "y": 43,
+        "passableRequired": true,
+        "note": "南の湿地、潮の門の手前"
+      },
+      "primaryLandmarkAccess": {
+        "x": 28,
+        "y": 19,
+        "passableRequired": true,
+        "note": "祭壇への最後の階段、真珠の壇の入口"
+      },
+      "exit": null,
+      "secondaryLandmarks": [
+        {
+          "id": "tideGate",
+          "x": 28,
+          "y": 36,
+          "note": "潮の門の石アーチ"
+        },
+        {
+          "id": "westQuay",
+          "x": 11,
+          "y": 20,
+          "note": "最初の曲がり、西の石岸"
+        },
+        {
+          "id": "northQuay",
+          "x": 29,
+          "y": 5,
+          "note": "北の長い石岸"
+        },
+        {
+          "id": "eastQuay",
+          "x": 47,
+          "y": 16,
+          "note": "東の石岸"
+        },
+        {
+          "id": "innerWest",
+          "x": 17,
+          "y": 19,
+          "note": "二周目の西の石岸"
+        },
+        {
+          "id": "innerBell",
+          "x": 33,
+          "y": 21,
+          "note": "三周目、鐘のそば"
+        },
+        {
+          "id": "wreck",
+          "x": 7,
+          "y": 41,
+          "note": "湿地の座礁船"
+        },
+        {
+          "id": "anemoneBed",
+          "x": 44,
+          "y": 41,
+          "note": "湿地のイソギンチャクの床"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "marshSouth",
+          "x": 28,
+          "y": 42
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "marshWest",
+          "x": 4,
+          "y": 12
+        },
+        {
+          "id": "marshEast",
+          "x": 52,
+          "y": 36
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "entry",
+        "tideGate"
+      ],
+      [
+        "entry",
+        "westQuay"
+      ],
+      [
+        "entry",
+        "northQuay"
+      ],
+      [
+        "entry",
+        "eastQuay"
+      ],
+      [
+        "entry",
+        "innerWest"
+      ],
+      [
+        "entry",
+        "innerBell"
+      ],
+      [
+        "entry",
+        "wreck"
+      ],
+      [
+        "entry",
+        "anemoneBed"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "spiral",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            28,
+            43
+          ],
+          [
+            28,
+            33
+          ],
+          [
+            11,
+            33
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            47,
+            5
+          ],
+          [
+            47,
+            27
+          ],
+          [
+            17,
+            27
+          ],
+          [
+            17,
+            11
+          ],
+          [
+            41,
+            11
+          ],
+          [
+            41,
+            21
+          ],
+          [
+            28,
+            21
+          ],
+          [
+            28,
+            19
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "潮の門から時計回りの四角い螺旋の参道を内へ、巨大な貝の祭壇へ",
+        "narrowIntent": "三マス幅の参道の外縁に円柱が並ぶ"
+      }
+    ],
+    "visualSelfQa": {
+      "V01_primaryLandmarkReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "螺旋の終点に巨大な貝の祭壇を置き、最強の真珠色の光で照らす。運河と石岸が螺旋の形を描き、画面全体の構図が中心を指す。"
+      },
+      "V02_themeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "運河の深い水、石岸と苔むした円柱、潮の門、湿地のマングローブと座礁船、イソギンチャクと貝。水没した神殿として読める。"
+      },
+      "V03_routeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "三マス幅の石の参道が深い水の壁と石岸ではっきり縁取られ、角ごとの灯りが進行方向を示す。"
+      },
+      "V04_decorationSemanticCoherence": {
+        "status": "SELF_QA_PASS",
+        "note": "貝と珊瑚は祭壇と湿地、蓮と睡蓮は湿地の水、蝋燭と供物は祭壇と門に限定。参道の苔と貝は石の上のみ。"
+      },
+      "V05_density": {
+        "status": "SELF_QA_PASS",
+        "note": "疎で静かなマップ。参道の外の湿地は低密度、祭壇の壇は小さく密にする（sparse-contemplative）。"
+      },
+      "V06_collisionReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "運河は深い水の壁として通れず、石岸が縁を示す。浅瀬は歩ける。"
+      },
+      "V07_screenshotDistinctiveness": {
+        "status": "SELF_QA_PASS",
+        "note": "青緑の霞、四角い螺旋と運河の構図。軸線・円・島・森・都市のどれとも異なる。"
+      },
+      "V08_compositionIntent": {
+        "status": "SELF_QA_PASS",
+        "note": "ring（螺旋の周回）+ reveal（周回ごとに祭壇が現れる）+ landmark-chain（門、岸、鐘、壇）。"
+      }
+    },
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "xzolloolllllonnooonnppppnoooolonnnnooooooollloooonppppxx",
+    "xynnonnlssttttssssssssttttstttttttttsstttsstttsstttnnpxx",
+    "xxnnnppnssvuuuuvuuuuuuuuuuuuuuwwuwwuuuwvvvvvvuuuuttonpxx",
+    "xxonnnnnsubbbccbbbbbaaaaabbbaabbcccccccccccbbbcbbvtonpxx",
+    "xxooooootubbbcbbbbbaaaaaaaaaaabbbbbccccccccbbacbbvtnnnxx",
+    "xxllloootvabbbbbbbbccaaaaaaaaabbbabbbbbccbbbaaaaavtnppxx",
+    "xxllooontvaaauuvvvvvvvvvuvvvvvvuuuuvwvvvvuuvvvaaavsnppxx",
+    "xxooolontvaaausssssssssttssssssssssssssssssssvaaausppnxx",
+    "xxooollotvaaavssvvvvvvvvvvuuvvvvuuvvvvvvvvvssvaaauspnnxx",
+    "xxoollmmsuaaavsvbbaaaaaaaaaaaaaabbbaaaabbbavsvaaausnnnxx",
+    "xxooollmsuaaavsvcaaaaaaaaaaabccccbbcccbaaaavsvbaavsnmmxx",
+    "xxxoollltuaaavsvaaaaaaaaaaabbbbbbbcccbbaaaausvbbavsmmmmx",
+    "xxxooooltvaaavsuaaauuuvvvvvvvvvuuvvvuuuuaaautvbbbusmttmx",
+    "xxxmmoootvbbbvsvbaaussvveeddeeeeedvvtttvaaausvbbbwsmttmx",
+    "xxmmmmootvbccusvbaavsveeeeffffffeeedussvbaausubbbusmmmmx",
+    "xxmttmlotvbcbuswaabvvxeffffffffffffdxvsvbbausubaauslmmxx",
+    "xxttttlotubbbvtvaccvsvxeeeffffffdddxussubbavsubaavsmlzxx",
+    "xxttttootubaavtvcccvssuueeeeeeddddvusssubbavsubaavslllzx",
+    "xxmttmnntuaaavtvcbausssttuvcccuuvuvvwuuucaavsvbbbusooolx",
+    "xxmmmmootuaaavsvcbauttsssswbbbbbbbbbbaaccbavsvbbbusoooox",
+    "xxxmmooosuaaausvcaauttsssswcaaaaacaaaaaccbavsvbbbuslooox",
+    "xxoonnpnsuaaausucaauttssssucccaaaccaaaaccbausubbbusooozx",
+    "xyllonppsuaaausubbbvtssssssuuvvvuuvvvvvvvvvssvaaausooxzx",
+    "xolllonpsvaaavsubbbvtssssssssstttssssssssssssvaaavsooxxx",
+    "xlllonnptvaaavsvaabvvuuuuuvvvvwvvvvvvvvvvuuvvvaaavsooxxx",
+    "xymlonnntwaaausvacccabbbcaaabbbbbaaaaaaaaaaaaaaaausnoxxx",
+    "xyllooootwaaausvacccabbbcaaabbbbbcaaaaaaaaaaaaaaausommxx",
+    "xyllooooswcaavsubccbaaabbbabbbbbbccaaabaaaaaaaaaavsmttxx",
+    "xyllooooswcaavssuvvvvvvvvuuuuuuuvvvuvvvvvvvuuuuvvssttttx",
+    "xzooooooswcaaussssssstssssssttsssstttssssssssssssssttttx",
+    "xznnnooosucaauuvvvvvvvwvvvvuuutsssssssstsssssssssssmttxx",
+    "xznnnooosuccaaabbbbabbbaaaaaaausssssssstssssssssssspmmxx",
+    "xzppnoolsvccccbbbbbccbaacaaaaavssssssstttssstsssssspoxxx",
+    "xxpmttmlsubaabbbabcbbaaacabbbbbssssssstttttttssssssnoxyx",
+    "xxxttttlssuuuuuuuuuvvvvvwvbbbbbsssssssstttttttsssssnozzx",
+    "xxxttttlstttttssssttsssssscccccsssssssssstttttsssssolzzx",
+    "xxxmttmollllmmmmmlllloonnnbbbbbonnnpnnnoolonollollmmmzzx",
+    "xxnnonnollllmmmmlllllooojjjjiiiiinnmmmmmmlonoooollmmmmzx",
+    "xoonnnonolllmmlommoooolljjjiiiiiinmmmttmmmoooooollloolzx",
+    "xolonooolmllmmmmttmmmolliiiijjiiinmmmttmmmolloooollnnozx",
+    "xylloooolmlllmmmttmmmolliiiijjjiinnmmmmmmolmloloooonnnzx",
+    "xyoooonollllmmlnmmnoooooiiiijjjiinnooonnnnoloooooooooozx",
+    "xynnnnnyyyyllllnppnoooxxiiiijjjiixxxxnnnnnnnnnnxxzlloonx",
+    "xyzppnxxxxxxxzyynyyoxxxxijjjiiijixxxxxxxxyyynnxxzzzmlonx",
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ],
+  "objects": [
+    "........................................................",
+    "......k.................................................",
+    "..k.....................................................",
+    "........................................................",
+    "................................................s.......",
+    "........................................................",
+    "..j.....................................................",
+    "........................................................",
+    "........................................................",
+    "........................................................",
+    "..........................................s.............",
+    "........................................................",
+    "......l.................................................",
+    "........................................................",
+    "..........................c....c........................",
+    "........................o...a....o......................",
+    "......................d............d....................",
+    ".......................x.r..u...r.x.....................",
+    "........................o........o......................",
+    "........................................................",
+    "........................................................",
+    "........................................................",
+    "......k.............................................m...",
+    "........................................................",
+    "...m....................................................",
+    "........................................................",
+    "........................................................",
+    "....f...................................................",
+    "................s.......................................",
+    "....i..d................................................",
+    "...f....................................................",
+    "........................................................",
+    ".......k................................................",
+    "...k....................................................",
+    "..........s.............................................",
+    "..........................q...q.........................",
+    "..........................n...n.........................",
+    "..........j.........................f........if.........",
+    ".....kh.......k...........t...t.........i........d.b....",
+    "...h.....d.........i....................................",
+    ".....g.C...................................i....i.......",
+    "....B.....j.........e.....r...r....d.........e..........",
+    "............d..........h............f.......k......i....",
+    "...k....................c...............k.dh............",
+    "...................i....................................",
+    "........................................................"
+  ],
+  "decorations": [
+    "........................................................",
+    "...a.r.y.d.m.m.d.o.d.b...i.a..o.c.b.m..o.e..j..j..e.....",
+    "....................................................c...",
+    "..g..f.e................................................",
+    "..........q...U.s...u...s...s......q.Q..P.q.u.l.....n...",
+    "...a.......I..s...z..q......U...q......r....v..I........",
+    "......y...u.u..........z..l..q....U.p....s.....s...y.m..",
+    "...............................................U........",
+    "...m..d...z.....................................v..f....",
+    "............u.................................v......e..",
+    "...e..n.................r..u.....u.U....r..........h....",
+    "...........r....UIi..q........u.....p....I......i.......",
+    "...n.d..........u........r.Sl.....r...q...z...l.....e.j.",
+    "........................................l.U.............",
+    "...n.y......i...........GI.iLHI.iG....................k.",
+    "......Mk..i......Qr...ji..qj..jq..Ir.....i.....s....b...",
+    "..j..k..........z......IjAC....CAqF.............Q.......",
+    "........................E..B.D.j.E..............s..c....",
+    "......r.....i...up.......Ini.rI.i........u....i......k..",
+    "..o....L..i....................................S...f....",
+    ".....n.....................v..i...v..l.U..z.....p.....y.",
+    "...g...m....i....pQ.............r.S......I..............",
+    ".............................u.....q....u.S....s...o.j..",
+    "....j..g..r.S.................................P.........",
+    ".k..............i...................................f...",
+    "....c..c....z.....z.............................i.......",
+    "..........v.........l..l..q....qP...s.........p.........",
+    "...o.L...........I......P...u....r.......l.....I...o.h..",
+    ".....b.r...z.....z...p..r.....s......s.....r..Q.r..T....",
+    "...h....................................................",
+    ".....r......q...........................................",
+    "..b.......i.............................................",
+    "....n.n......p....q..u......s...........................",
+    "..........UI...u..S.....v..SI.......................o...",
+    "..k....a...i.......u..lu...i............................",
+    "...........................GWG.....................M....",
+    ".......d............................................b...",
+    "...M.........b..i.y.mM.j.g.....j......h.f..r......a.....",
+    "....k...b........M.........CiC...h...........o.f.....r..",
+    "..y...o......b.r..o..r.d..y........r....g..k.....c......",
+    "....e...o..e.T..........k...Ae.s.a..T.........c.........",
+    "..f...............o...f.............y....r..m.......d...",
+    "........d.....b...............s...i....i.........o......",
+    "..e..g......a......b.e..........i....f...r..k.k....l....",
+    "................o..........y.........................d..",
+    "........................................................"
+  ]
+}

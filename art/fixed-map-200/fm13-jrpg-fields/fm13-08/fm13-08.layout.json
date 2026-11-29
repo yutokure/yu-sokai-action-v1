@@ -1,0 +1,1014 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM13-08",
+  "id": "fm13-08",
+  "name": "火山麓",
+  "description": "燃える火山の円錐と、麓に流れ込む二本の火の川。灰の街道が黒曜石の板で川を渡り、噴気原を抜けて山裾の祭壇へ登る。",
+  "tags": [
+    "fixed-map-200",
+    "fm-13",
+    "jrpg-field",
+    "volcano",
+    "lava",
+    "ash",
+    "reveal"
+  ],
+  "visualScene": "fm13-08-ember-dusk",
+  "legend": {
+    "floor": {
+      "a": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-ash"
+      },
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-rough-rock",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.5,
+            "value": 0.4
+          }
+        }
+      },
+      "c": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-ash",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.8,
+            "value": 0.6
+          }
+        }
+      },
+      "d": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-ash",
+        "appearance": {
+          "tint": "#d08060"
+        }
+      },
+      "e": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-rough-rock",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.8,
+            "value": 0.62
+          }
+        }
+      },
+      "k": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-gravel",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.66
+          }
+        }
+      },
+      "l": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.6,
+            "value": 0.55
+          }
+        }
+      }
+    },
+    "wall": {
+      "f": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-volcanic",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.62
+          }
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-volcanic"
+      },
+      "h": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-cave-rock"
+      },
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-lava-as-wall",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.3,
+            "value": 1.35
+          }
+        }
+      },
+      "j": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-deep-water-as-wall",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.15,
+            "value": 1.15
+          }
+        }
+      }
+    },
+    "object": {
+      "a": {
+        "asset": "core:obstacle-occult-altar",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#3a3234",
+            "surface": "#6a5a5c",
+            "trim": "#18141a",
+            "emissive": "#ff8a30"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:obstacle-ruined-column",
+        "collision": "blocking",
+        "appearance": {
+          "state": "overgrown"
+        }
+      },
+      "c": {
+        "asset": "core:obstacle-ruined-column",
+        "collision": "blocking"
+      },
+      "d": {
+        "asset": "core:obstacle-gargoyle-statue",
+        "collision": "blocking"
+      },
+      "e": {
+        "asset": "core:obstacle-stone-lantern",
+        "collision": "blocking"
+      },
+      "f": {
+        "asset": "core:obstacle-obsidian-cluster",
+        "collision": "blocking"
+      },
+      "k": {
+        "asset": "core:obstacle-lava-vent",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "emissive": "#ff8a30"
+          }
+        }
+      },
+      "l": {
+        "asset": "core:obstacle-basalt-spire",
+        "collision": "blocking"
+      },
+      "m": {
+        "asset": "core:obstacle-basalt-spire",
+        "collision": "blocking",
+        "appearance": {
+          "state": "burnt"
+        }
+      },
+      "n": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "state": "burnt"
+        }
+      },
+      "o": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "state": "withered"
+        }
+      },
+      "p": {
+        "asset": "core:obstacle-conifer-tree",
+        "collision": "blocking",
+        "appearance": {
+          "state": "withered"
+        }
+      }
+    },
+    "decoration": {
+      "a": {
+        "asset": "core:decor-ash-pile"
+      },
+      "b": {
+        "asset": "core:decor-obsidian-shards"
+      },
+      "c": {
+        "asset": "core:decor-pebble-cluster"
+      },
+      "d": {
+        "asset": "core:decor-sulfur-deposit"
+      },
+      "e": {
+        "asset": "core:decor-volcanic-bomb"
+      },
+      "f": {
+        "asset": "core:decor-bone-fragments"
+      },
+      "g": {
+        "asset": "core:decor-steam-vent"
+      },
+      "h": {
+        "asset": "core:decor-ember-fissure"
+      },
+      "i": {
+        "asset": "core:decor-brazier-flame"
+      },
+      "k": {
+        "asset": "core:decor-occult-circle"
+      },
+      "l": {
+        "asset": "core:decor-incense-burner"
+      },
+      "m": {
+        "asset": "core:decor-eye-symbol"
+      },
+      "n": {
+        "asset": "core:decor-bone-pile"
+      },
+      "o": {
+        "asset": "core:decor-skull"
+      },
+      "p": {
+        "asset": "core:decor-rubble"
+      },
+      "r": {
+        "asset": "core:decor-wall-rune"
+      },
+      "s": {
+        "asset": "core:decor-signboard"
+      },
+      "t": {
+        "asset": "core:decor-warning-stripe"
+      },
+      "u": {
+        "asset": "core:decor-hazard-symbol"
+      },
+      "v": {
+        "asset": "core:decor-rope-coil"
+      },
+      "w": {
+        "asset": "core:decor-firewood"
+      },
+      "x": {
+        "asset": "core:decor-bucket"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm13"
+  },
+  "scene": {
+    "id": "fm13-08-ember-dusk",
+    "name": "火山麓 — 噴煙の黄昏",
+    "description": "Smoky red-brown dusk: the crater and the lava rivers are the only bright things; everything else is ash, cinder and long shadow.",
+    "coreStyle": {
+      "theme": "core:scene-volcanic-infernal",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#6a4a44",
+        "secondary": "#8a6458",
+        "line": "#f0c890",
+        "accent": "#ff7a2a",
+        "emissive": "#ff9a40",
+        "outline": "#180e0e",
+        "body": "#4a3a3a",
+        "surface": "#7a6660",
+        "trim": "#1c1416",
+        "leaf": "#4a3a2a",
+        "stem": "#2a1c14"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#a47a68",
+      "ambientIntensity": 0.72,
+      "lights": [
+        {
+          "x": 33,
+          "y": 3.5,
+          "radius": 16,
+          "color": "#ff9a40",
+          "intensity": 0.7,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 33,
+          "y": 3,
+          "radius": 7,
+          "color": "#ffd080",
+          "intensity": 0.6,
+          "falloff": "smooth",
+          "flicker": 0.08
+        },
+        {
+          "x": 22.37037037037037,
+          "y": 10.62962962962963,
+          "radius": 5,
+          "color": "#ff8a30",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 16.074074074074076,
+          "y": 18.037037037037038,
+          "radius": 5,
+          "color": "#ff8a30",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 14,
+          "y": 25,
+          "radius": 5,
+          "color": "#ff8a30",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 19,
+          "y": 29.248148148148147,
+          "radius": 5,
+          "color": "#ff8a30",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 29.88888888888889,
+          "y": 29.211111111111112,
+          "radius": 5,
+          "color": "#ff8a30",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 43.7037037037037,
+          "y": 10.62962962962963,
+          "radius": 5,
+          "color": "#ff8a30",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 48.51851851851852,
+          "y": 18.111111111111114,
+          "radius": 5,
+          "color": "#ff8a30",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 50,
+          "y": 24,
+          "radius": 5,
+          "color": "#ff8a30",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 44.7037037037037,
+          "y": 28.562962962962963,
+          "radius": 5,
+          "color": "#ff8a30",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 10,
+          "y": 31,
+          "radius": 5,
+          "color": "#ff8a30",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 27.11111111111111,
+          "y": 29.566666666666666,
+          "radius": 5,
+          "color": "#ff8a30",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 37.037037037037045,
+          "y": 28.96666666666667,
+          "radius": 5,
+          "color": "#ff8a30",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 52,
+          "y": 27,
+          "radius": 5,
+          "color": "#ff8a30",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 6,
+          "y": 38,
+          "radius": 5,
+          "color": "#ff8a30",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 22.259259259259256,
+          "y": 40.111111111111114,
+          "radius": 5,
+          "color": "#ff8a30",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 39.74074074074074,
+          "y": 40.851851851851855,
+          "radius": 5,
+          "color": "#ff8a30",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 56,
+          "y": 39,
+          "radius": 5,
+          "color": "#ff8a30",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 33.5,
+          "y": 24,
+          "radius": 8,
+          "color": "#ffb060",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 33,
+          "y": 46,
+          "radius": 8,
+          "color": "#ffd9a0",
+          "intensity": 0.38,
+          "falloff": "smooth"
+        },
+        {
+          "x": 31,
+          "y": 40,
+          "radius": 6,
+          "color": "#ff9a50",
+          "intensity": 0.45,
+          "falloff": "smooth"
+        },
+        {
+          "x": 37,
+          "y": 29,
+          "radius": 6,
+          "color": "#ff9a50",
+          "intensity": 0.45,
+          "falloff": "smooth"
+        },
+        {
+          "x": 10,
+          "y": 42,
+          "radius": 7,
+          "color": "#c87848",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 56,
+          "y": 44,
+          "radius": 7,
+          "color": "#c87848",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 10,
+          "y": 27,
+          "radius": 7,
+          "color": "#c87848",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 58,
+          "y": 25,
+          "radius": 7,
+          "color": "#c87848",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 22,
+          "y": 36,
+          "radius": 7,
+          "color": "#c87848",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 47,
+          "y": 36,
+          "radius": 7,
+          "color": "#c87848",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "fog": {
+      "mode": "low-ground",
+      "color": "#8a6458",
+      "opacity": 0.16,
+      "speed": 0.03,
+      "scale": 1.4
+    },
+    "colorGrading": [
+      {
+        "type": "color-tint",
+        "color": "#ff8a50",
+        "strength": 0.1
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.26,
+        "blur": 1.5
+      },
+      {
+        "type": "vignette",
+        "strength": 0.32
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "L",
+    "spatialStructure": [
+      "reveal",
+      "fragmented",
+      "landmark chain"
+    ],
+    "densityClass": "medium",
+    "themeStatement": "火山麓。地図の北半分は噴煙の火山で、火口が赤く燃え、溶岩の流れが山腹を下って麓の二本の火の川になる。南の谷の野営から灰の街道が登り、黒曜石の板で最初の火の川を渡り、尖塔と焼けた木の噴気原を抜け、二つ目の川を渡って、山裾の古い祭壇の広場で終わる。",
+    "primaryLandmark": {
+      "type": "burning-volcano-cone",
+      "description": "北にそびえる火山の円錐（暗い山腹の筋、赤く燃える火口、麓へ流れる溶岩）。入口から最初に見え、祭壇の広場でも視線の先を占める",
+      "cells": [
+        [
+          33,
+          4
+        ]
+      ],
+      "viewOnly": true
+    },
+    "anchors": {
+      "entry": {
+        "x": 33,
+        "y": 47,
+        "passableRequired": true,
+        "note": "南の谷の野営。案内板と注意札"
+      },
+      "primaryLandmarkAccess": {
+        "x": 33,
+        "y": 24,
+        "passableRequired": true,
+        "note": "祭壇の広場。火口の真下、山裾の石畳"
+      },
+      "exit": null,
+      "secondaryLandmarks": [
+        {
+          "id": "camp",
+          "x": 33,
+          "y": 46,
+          "note": "谷の野営地"
+        },
+        {
+          "id": "firstSlab",
+          "x": 31,
+          "y": 40,
+          "note": "最初の火の川に架かる黒曜石の板"
+        },
+        {
+          "id": "ventField",
+          "x": 36,
+          "y": 34,
+          "note": "噴気原の中ほど"
+        },
+        {
+          "id": "secondSlab",
+          "x": 37,
+          "y": 29,
+          "note": "二つ目の火の川の黒曜石の板"
+        },
+        {
+          "id": "westShore",
+          "x": 13,
+          "y": 34,
+          "note": "西の岸の尖塔の原"
+        },
+        {
+          "id": "eastShore",
+          "x": 50,
+          "y": 34,
+          "note": "東の岸の焼けた木々"
+        },
+        {
+          "id": "plazaWest",
+          "x": 29,
+          "y": 24,
+          "note": "祭壇広場の西"
+        },
+        {
+          "id": "plazaEast",
+          "x": 38,
+          "y": 24,
+          "note": "祭壇広場の東"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "ventClearing",
+          "x": 33,
+          "y": 33
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "ravine",
+          "x": 28,
+          "y": 47
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "entry",
+        "camp"
+      ],
+      [
+        "entry",
+        "firstSlab"
+      ],
+      [
+        "entry",
+        "ventField"
+      ],
+      [
+        "entry",
+        "secondSlab"
+      ],
+      [
+        "entry",
+        "westShore"
+      ],
+      [
+        "entry",
+        "eastShore"
+      ],
+      [
+        "entry",
+        "plazaWest"
+      ],
+      [
+        "entry",
+        "plazaEast"
+      ],
+      [
+        "entry",
+        "ventClearing"
+      ],
+      [
+        "entry",
+        "ravine"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "ash-road",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            33,
+            47
+          ],
+          [
+            33,
+            34
+          ],
+          [
+            34,
+            34
+          ],
+          [
+            34,
+            32
+          ],
+          [
+            35,
+            32
+          ],
+          [
+            35,
+            26
+          ],
+          [
+            34,
+            26
+          ],
+          [
+            34,
+            24
+          ],
+          [
+            33,
+            24
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "谷の野営から灰の街道を登り、二枚の黒曜石の板で火の川を越えて祭壇の広場へ"
+      }
+    ],
+    "evidenceShots": [
+      {
+        "name": "representative",
+        "x": 33,
+        "y": 24,
+        "zoom": 0.36,
+        "player": {
+          "x": 34.5,
+          "y": 23.5
+        },
+        "note": "Primary Landmark: the burning volcano cone fills the north, lava flows run down into the rivers; the altar plaza at its foot."
+      },
+      {
+        "name": "arrival",
+        "x": 33,
+        "y": 44,
+        "zoom": 0.75,
+        "note": "Entry: the ravine camp, ash apron, the first lava river ahead."
+      },
+      {
+        "name": "slab",
+        "x": 32,
+        "y": 38,
+        "zoom": 0.8,
+        "note": "The first obsidian slab over the lava river."
+      },
+      {
+        "name": "ventField",
+        "x": 34,
+        "y": 33,
+        "zoom": 0.7,
+        "note": "Vent field: spires, burnt trees, ember cracks."
+      },
+      {
+        "name": "altar",
+        "x": 33,
+        "y": 22,
+        "zoom": 0.8,
+        "note": "Altar plaza at the cone's foot with braziers and broken columns."
+      },
+      {
+        "name": "overview",
+        "x": 33,
+        "y": 25,
+        "zoom": 0.3,
+        "note": "Zoomed-out gameplay overview."
+      }
+    ],
+    "visualSelfQa": {
+      "V01_primaryLandmarkReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "北にそびえる火山の円錐（暗い山腹、赤く燃える火口、麓へ下る溶岩の流れ）が representative で最大の面。祭壇の広場が視線の終点になる。"
+      },
+      "V02_themeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "灰と黒曜石の麓、溶岩の川、噴気、焼けた木、火口。火山麓として一貫。"
+      },
+      "V03_routeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "灰の街道が黒曜石の板で二本の溶岩の川を渡り、祭壇の広場まで続く。板は暗い石で溶岩の橙と明確に区別。protected route は blocking なし。"
+      },
+      "V04_decorationSemanticCoherence": {
+        "status": "SELF_QA_PASS",
+        "note": "噴気・硫黄・黒曜石片・火の裂け目は灰と溶岩の縁、骨・瓦礫は祭壇、警告札は野営と橋の手前。habitat テスト通過。"
+      },
+      "V05_density": {
+        "status": "SELF_QA_PASS",
+        "note": "中程度。溶岩の面が大きく、物は噴気原と祭壇に集中。"
+      },
+      "V06_collisionReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "溶岩は明るい橙の壁（歩けない）、周囲の床は暗い灰で橙と混ざらない。danger の境界が一目で分かる（mismatches 0）。"
+      },
+      "V07_screenshotDistinctiveness": {
+        "status": "SELF_QA_PASS",
+        "note": "黒と橙の高コントラストで、他の9マップのどれとも色が重ならない。"
+      },
+      "V08_compositionIntent": {
+        "status": "SELF_QA_PASS",
+        "note": "reveal（谷から山が開く）＋ fragmented（溶岩の川が地を分ける）＋ landmark chain（野営→板→噴気原→板→祭壇）。"
+      }
+    },
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "fgggffffffffffffffffffffffffgiiiiiiigffffffffffffffffffffffffffggf",
+    "fggggfffffffffffffffffffffffffiiiiiifffffffffffffffffffffffffffggf",
+    "fggggffffffffffffffffffgffiiifiiiiiifiiiffgffffffffffffffffffffggf",
+    "fggggfffffffffffffffffggffiiifiiiiijfiiiffggfffffffffffffffffffggf",
+    "fggggfffffffffffffffggggfiiiifiiiiiifiiiifggggfffffffffffffffffggf",
+    "fgggffffffffffffffgggggfiiiiffffffffffiiiifgggggfffffffffffffffggf",
+    "ffggfffffffffffffgggfffiiiiffffffffffffiiiifffgggffffffffffffffggf",
+    "ffffffffffffffffggffffiiiiffffffffffffffiiiiffffggfffffffffffffggf",
+    "ffgffffffffffffgfffffiiiiifgffffffffffgfiiiiifffffgffffffffffffggf",
+    "ffggffffffffffffffgfiiiiifgffgffffffgffgfiiiiifgffffffffffffffgggf",
+    "fgggffffffffffffggfiiiiifgffgffgffgffgffffiiiiifggffffffffffffgggf",
+    "ffggfffffffffgggffiiiiifggffgffgffgffgfffgffiiiiffgggfffffffffgggf",
+    "ffggfffffffffffffiiiiifggffggffgffgffggffggffiiifffggggfffffffgggf",
+    "ffggfffffffffffffiiiifggfffgffggffggffgfffggffiiiffffgggfffffffggf",
+    "fffgfffffgffffffiiiifgggffggffggffggffgfffggffiiifgfffhggfffffffgf",
+    "fffgffffggffffciiiifgggffgggffggffggffgffffgfffiiifggfffggffffffgf",
+    "fffgfffggffffcciiifgggfffggffgggffgggfffffffggfiiifgggfffgffffffgf",
+    "fffgffggggfffciiiifgggffgggffgggffgggffffgffggfiiifggggggggfffffff",
+    "fffgfgggggffcciiicgggffggggffgggccgggffffggffgfiiiffggggggggffffgf",
+    "fggfggggggggciiiccggfffggggfgggckkcggffffggfffgciiicgggggggffffggf",
+    "fffgffffffffciiicffffffffffffffcddcffffffffffffciiicfffffffffffggf",
+    "ffffcaaccbbcciiicddddddddbflllllddlllllllbcccddciiiccaacccbbbfffgf",
+    "ffffccaccbdciiiccdddbbdddbblbbllddllllbblcccbbbcciiicaaccbbbbfffff",
+    "ffffcccccbdciiiccdddbbdddddlbbllddllllbblacbbdbccccccccccbbbbdffff",
+    "ffffcccccbdcciiiccddddddddblbbllddllllbblacccccciiiiiicccbbbbfffff",
+    "fgffbccccbddciiiiccdbbbddbclllllddlllllllcciiiiiiiiiiiiiccbdbfffff",
+    "fgffbbbdcbddcciiiicccccccccciiiiiicblllbiiiiiiiiiiiiiiiiiccddggfff",
+    "fgffddbbccccccccccciiiiiiiiiiiiiiiiblllbiiiiiiiiiiiiiiiiiiccddfggf",
+    "fgffdddcciiiiiiiiiiiiiiiiiiiiiiiiiiblllbiiiiiiiccccccciiiiicddffff",
+    "ffffdddciiiiiiiiiiiiiiiiiiiiiiiiiiiblllbiiccccccddcddcciiiicddffff",
+    "ffffdddciiiiiiiiiiiiiiiiiiiccccccccblllbcccddcddddccddcciiccddffff",
+    "ffffbddcciiiiiiiccccccccccccdbdbbbcblllbadddcccdbbcccddccccdddffff",
+    "ffffddddcccccccccdddbcddcdddddddbckkkcaaaadcccbbbbbccaddddddadffff",
+    "ffffcdddddddddddddddbbdddddddddbbckkkcaaaaaaccbddddbcddddddaafffff",
+    "fffcccccdddddddddeaddbdddddddddbckkkcccaaaaaacbbdddbcdddcbdaagffff",
+    "ffffciiccccccddddeaddbcddddddadckkkkcccccaaaaccbdddbccccccdaagffff",
+    "fffciiiiiiiicccccccccbcccccccblllbkcdccccaadaccbcccccciiicccdgffff",
+    "fggciiiiiiiiiiiiiiiiccciiiiiiblllbccccccccccccccciiiiiiiiiiccfffff",
+    "fggcciiiiiiiiiiiiiiiiiiiiiiiiblllbiiiiiiiiiiiiiiiiiiiiiiiiiiifffgf",
+    "fgggccccccciiiiiiiiiiiiiiiiiiblllbiiiiiiiiiiiiiiiiiiiiiiiiiiiiffff",
+    "fgggdddaddccccccciiiiiiiiiiiiblkkkkkiiiiiiiiiiiiiiiccccccciiiiifff",
+    "fggffddadddddbddcccccccccccccbkkkkkkkccciiiiicccccccddddacciiiifgf",
+    "fggffaaaaaddbbddaadaddddbcccckkkkkkkkkdcccccccdddddddddddacciiffgf",
+    "fggfaaaaaccbbbbdddddddddddcckkkkkkkkkkkccddddddbbccdaaaaadccccffff",
+    "fggcaaaaacbbdbbbbbbddbbbcccckkkkkkkkkkkccddddfbddbbccaacccddccffff",
+    "fggfaffgggffffbbcccbgfbfffcckkkkkkkkkkkccffffffddbbccfffccffffffff",
+    "fgffffffffffffffffgggfffffcckkkkkkkkkkkccfffffffffffffffffffffffff",
+    "fgfffffffffffffffffffggfffcckkkkkkkkkkkccfffffffffffffffffffffffff",
+    "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  ],
+  "objects": [
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    ".........n.........f........bf...a...fb...........................",
+    "....l...................o................l....o.......m...........",
+    "..................k....l...e............e....................f....",
+    "....o...k....................cd.....dc............................",
+    "............l.............................................o.......",
+    "......n...........................................................",
+    "..........................................................f.......",
+    "..................................................................",
+    ".....m............................................................",
+    "...............................................m............k.....",
+    "....n...............................................p.............",
+    ".............................p..m.......k....n.....m.......n......",
+    "....f...o..............................................o..........",
+    "..............k...f......l...k.............k...............f......",
+    ".....................o................k.........o.................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "................l.....m...........................................",
+    ".......k.................................l........................",
+    "...........n.......k.....m........................................",
+    "...m..............................................................",
+    "................m.................................................",
+    "..................................................................",
+    "..................................................................",
+    ".................................................................."
+  ],
+  "decorations": [
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "..............................pl...lp.............................",
+    "...........f....h......c....ci...b...i......d........d.h..........",
+    ".......dhb.g....c..f......g...d...........e.....f..f....g...f.....",
+    ".................g...............k.a....e.........................",
+    ".................e..g..e..ci.n.r.m....oi..........................",
+    ".........f..................................................g.....",
+    "...........h.d.............................................f.b....",
+    "....d...b..............................b.............d............",
+    "......f..............................a.....g..gf..a...h...........",
+    "................................g...........b..............e.e....",
+    "................f.....d..............e..b......b......b.h.........",
+    "........h.b.d.a................h........................c....d....",
+    "................h..g.b.....e...d..........b....b..........f.......",
+    "................c......e........g.a..........a....................",
+    ".......e.f...b.h..f.e.........u..........b.d..h...a.b.....g.b.....",
+    ".............h..d........d...b........a......b...........h..h.....",
+    "...............................t...f.....d.h...ch...........f.....",
+    "...g..............................................................",
+    ".........g.....................e..................................",
+    "....g..a..g........................................a.hc.h.........",
+    "...........b..f....c...c.b.c...g..c.a..h.......e..................",
+    "................c.....g.........u......d......h......f..e..e......",
+    "....g.b..b.....g..h.........e.b....t.......b......fg..............",
+    "..............g......a.....h....e.g.c..h.g..........a..e....f.....",
+    ".................d........e..........v............c...............",
+    "............................gxesa....w............................",
+    "..................................................................",
+    ".................................................................."
+  ]
+}

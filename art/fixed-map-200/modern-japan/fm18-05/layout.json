@@ -1,0 +1,606 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM18-05",
+  "id": "fm18-05",
+  "name": "コンビニ前",
+  "description": "夜道に浮かぶコンビニ前。広い駐車枠の向こうで白い入口と緑の帯だけが強く光る。店舗内は今回の範囲外。",
+  "tags": [
+    "fixed-map-200",
+    "fm-18",
+    "modern-japan",
+    "night"
+  ],
+  "visualScene": "fm18-05-scene",
+  "legend": {
+    "floor": {
+      "Ā": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-concrete",
+        "appearance": {
+          "tint": "#b8b7af"
+        }
+      },
+      "ā": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-asphalt"
+      },
+      "Ă": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#d8d4c8"
+        }
+      },
+      "Ċ": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-concrete",
+        "appearance": {
+          "tint": "#f6f0d9"
+        }
+      },
+      "ċ": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-concrete",
+        "appearance": {
+          "tint": "#d8b640"
+        }
+      },
+      "č": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-concrete",
+        "appearance": {
+          "tint": "#4f8b68"
+        }
+      }
+    },
+    "wall": {
+      "ď": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-concrete",
+        "appearance": {
+          "tint": "#52636a"
+        }
+      },
+      "Ē": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-metal",
+        "appearance": {
+          "tint": "#66939a"
+        }
+      },
+      "ē": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-metal",
+        "appearance": {
+          "tint": "#b0bfca"
+        }
+      },
+      "Ę": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-metal",
+        "appearance": {
+          "tint": "#386b77"
+        }
+      }
+    },
+    "object": {
+      "ę": {
+        "asset": "core:obstacle-vending-machine",
+        "collision": "blocking"
+      },
+      "ě": {
+        "asset": "core:obstacle-park-bench",
+        "collision": "blocking"
+      },
+      "Ğ": {
+        "asset": "core:obstacle-hydroponic-planter",
+        "collision": "blocking"
+      },
+      "Ĩ": {
+        "asset": "core:obstacle-dumpster",
+        "collision": "blocking"
+      }
+    },
+    "decoration": {
+      "ı": {
+        "asset": "core:decor-road-sign"
+      },
+      "Ĳ": {
+        "asset": "core:decor-street-lamp"
+      },
+      "ĳ": {
+        "asset": "core:decor-poster"
+      },
+      "ĵ": {
+        "asset": "core:decor-road-marking"
+      },
+      "Ķ": {
+        "asset": "core:decor-drain-grate"
+      },
+      "ŉ": {
+        "asset": "core:decor-signboard"
+      },
+      "Ŋ": {
+        "asset": "core:decor-cardboard-stack"
+      },
+      "ŋ": {
+        "asset": "core:decor-trash-bag"
+      },
+      "ō": {
+        "asset": "core:decor-security-camera"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm18",
+    "name": "Fixed Map 200 — Modern Japan",
+    "version": "0.1.0",
+    "author": "Yu Sokai Action Project",
+    "description": "FM-18: ten authored places in modern Japan. Content review candidate; FM-07R release certification remains open.",
+    "features": [
+      "core-procedural-assets-v1"
+    ],
+    "imports": [
+      {
+        "pack": "yu-standard-tiles",
+        "version": "^1.1.0",
+        "required": true,
+        "allow": [
+          "materialSet:standard-materials"
+        ]
+      }
+    ]
+  },
+  "scene": {
+    "id": "fm18-05-scene",
+    "name": "コンビニ前 — night",
+    "coreStyle": {
+      "theme": "core:scene-modern-metropolis",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#68757d",
+        "secondary": "#96a5ad",
+        "line": "#e1e4df",
+        "accent": "#dfb14c",
+        "emissive": "#e7f1c9",
+        "outline": "#26333e",
+        "body": "#728793",
+        "surface": "#c6c9bc",
+        "trim": "#53636b",
+        "metal": "#9babb0",
+        "fabric": "#a55f54",
+        "detail": "#dde1d7",
+        "leaf": "#547d3e",
+        "stem": "#5a623b",
+        "petal": "#dd9aab",
+        "light": "#e4edbd"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#8294b2",
+      "ambientIntensity": 0.7,
+      "lights": [
+        {
+          "x": 12.5,
+          "y": 9.5,
+          "radius": 4,
+          "color": "#d7f7ff",
+          "intensity": 0.6,
+          "falloff": "smooth"
+        },
+        {
+          "x": 18.5,
+          "y": 9.5,
+          "radius": 4,
+          "color": "#d7f7ff",
+          "intensity": 0.6,
+          "falloff": "smooth"
+        },
+        {
+          "x": 3.5,
+          "y": 15.5,
+          "radius": 4,
+          "color": "#ffe2a4",
+          "intensity": 0.45,
+          "falloff": "smooth"
+        },
+        {
+          "x": 2.5,
+          "y": 4.5,
+          "radius": 5,
+          "color": "#a7f0cf",
+          "intensity": 0.55,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "colorGrading": [
+      {
+        "type": "vignette",
+        "strength": 0.12
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "S",
+    "spatialStructure": [
+      "Reveal",
+      "Axis"
+    ],
+    "densityClass": "medium",
+    "themeStatement": "夜道に浮かぶコンビニ前。広い駐車枠の向こうで白い入口と緑の帯だけが強く光る。店舗内は今回の範囲外。",
+    "primaryLandmark": {
+      "description": "緑・白・青の水平帯で縁取った光る店舗正面",
+      "cells": [
+        [
+          16,
+          5
+        ]
+      ],
+      "viewOnly": true
+    },
+    "design": {
+      "tier": "S",
+      "structure": [
+        "Reveal",
+        "Axis"
+      ],
+      "density": "medium",
+      "period": "night",
+      "entry": [
+        15,
+        21
+      ],
+      "access": [
+        15,
+        10
+      ],
+      "exit": [
+        3,
+        18
+      ],
+      "quiet": [
+        3,
+        13
+      ],
+      "landmarkCell": [
+        16,
+        5
+      ],
+      "landmark": "緑・白・青の水平帯で縁取った光る店舗正面",
+      "premise": "夜道に浮かぶコンビニ前。広い駐車枠の向こうで白い入口と緑の帯だけが強く光る。店舗内は今回の範囲外。",
+      "hook": "最小のマップ。道路から数歩で安心できる明るい入口へ出る。",
+      "firstView": "暗い道路から白い駐車線越しに見える水平の光帯。",
+      "sightline": "駐車枠は左右へ退け、道路から入口まで石床の軸を抜く。",
+      "decor": "掲示は店頭、段ボールとごみは搬入側、自販機とベンチは西側。",
+      "secondary": [
+        [
+          "rest",
+          [
+            3,
+            13
+          ],
+          "自販機横のベンチ"
+        ],
+        [
+          "service",
+          [
+            25,
+            12
+          ],
+          "搬入口側の余白"
+        ]
+      ],
+      "decorationLanguage": "掲示は店頭、段ボールとごみは搬入側、自販機とベンチは西側。",
+      "gameplayMovement": "主要経路は2マス以上。隣接の広場・側廊で回避と方向転換が可能。",
+      "audio": "既存FM-06駅前と同じく専用audioSceneなし。現代環境に無関係なFantasy音源を依存追加しない。"
+    },
+    "anchors": {
+      "entry": {
+        "x": 15,
+        "y": 21,
+        "passableRequired": true,
+        "note": "入口のreview anchor（runtime spawn overrideではない）"
+      },
+      "primaryLandmarkAccess": {
+        "x": 15,
+        "y": 10,
+        "passableRequired": true,
+        "note": "主景の前の歩行・観賞地点"
+      },
+      "exit": {
+        "x": 3,
+        "y": 18,
+        "passableRequired": true,
+        "note": "内周の退出方向"
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "rest",
+          "x": 3,
+          "y": 13,
+          "passableRequired": true,
+          "note": "自販機横のベンチ"
+        },
+        {
+          "id": "service",
+          "x": 25,
+          "y": 12,
+          "passableRequired": true,
+          "note": "搬入口側の余白"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "activity",
+          "x": 15,
+          "y": 10,
+          "passableRequired": true,
+          "note": "主景前の移動空間"
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "quiet",
+          "x": 3,
+          "y": 13,
+          "passableRequired": true,
+          "note": "密度を抑えた退避・休憩域"
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "exit"
+      ],
+      [
+        "entry",
+        "rest"
+      ],
+      [
+        "entry",
+        "service"
+      ],
+      [
+        "entry",
+        "quiet"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "arrival",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            15,
+            21
+          ],
+          [
+            15,
+            20
+          ],
+          [
+            15,
+            19
+          ],
+          [
+            15,
+            18
+          ],
+          [
+            15,
+            17
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            14
+          ],
+          [
+            15,
+            13
+          ],
+          [
+            15,
+            12
+          ],
+          [
+            15,
+            11
+          ],
+          [
+            15,
+            10
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "最小のマップ。道路から数歩で安心できる明るい入口へ出る。"
+      },
+      {
+        "id": "onward",
+        "from": "primaryLandmarkAccess",
+        "to": "exit",
+        "waypoints": [
+          [
+            15,
+            10
+          ],
+          [
+            14,
+            10
+          ],
+          [
+            13,
+            10
+          ],
+          [
+            12,
+            10
+          ],
+          [
+            11,
+            10
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            4,
+            14
+          ],
+          [
+            3,
+            14
+          ],
+          [
+            3,
+            15
+          ],
+          [
+            3,
+            16
+          ],
+          [
+            3,
+            17
+          ],
+          [
+            3,
+            18
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "主景から退出方向へ"
+      }
+    ],
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "ďďďďďďďďďďďďďďďďďďďďďďďďďďďďďď",
+    "ďĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀď",
+    "ďĀĀĀĀĘĘĘĘĘĘĘĘĘĘĘĘĘĘĘĘĘĘĘĘĘĘĀĀď",
+    "ďĀĀĀĀĘĘĘĘĘĘĘĘĘĘĘĘĘĘĘĘĘĘĘĘĘĘĀĀď",
+    "ďĀĀĀĀččččččččččččččččččččččĀĀď",
+    "ďĀĀĀĀēēēēēēēēēēēēēēēēēēēēēēĀĀď",
+    "ďĀĀĀĀĒĒĒĒĒĒĒĒĒĒĒĒĒĒĒĒĒĒĒĒĒĒĀĀď",
+    "ďĀĀĀĀĒĒĒĒĒĒĒĒĒĂĂĂĂĒĒĒĒĒĒĒĒĒĀĀď",
+    "ďĀĀĀĀĒĒĒĒĒĒĒĒĒĂĂĂĂĒĒĒĒĒĒĒĒĒĀĀď",
+    "ďĀĀĀĀĀĀĀĀĀĀĀĀĀĂĂĂĂĀĀĀĀĀĀĀĀĀĀĀď",
+    "ďĀĀĀĀĀċċċċċċċċċċċċċċċċċċċċĀĀĀď",
+    "ďĀĀĀĀĊĀĀĀĀĊĀĀĀĂĂĂĂĀĀĊĀĀĀĀĊĀĀĀď",
+    "ďĀĀĀĀĊĀĀĀĀĊĀĀĀĂĂĂĂĀĀĊĀĀĀĀĊĀĀĀď",
+    "ďĀĀĀĀĊĀĀĀĀĊĀĀĀĂĂĂĂĀĀĊĀĀĀĀĊĀĀĀď",
+    "ďĀĀĀĀĊĀĀĀĀĊĀĀĀĂĂĂĂĀĀĊĀĀĀĀĊĀĀĀď",
+    "ďĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀď",
+    "ďāāāāāāāāāāāāāāāāāāāāāāāāāāāāď",
+    "ďāāāāāāāāāāāāāāāāāāāāāāāāāāāāď",
+    "ďāāāāāāāāāāāāāāāāāāāāāāāāāāāāď",
+    "ďāāāāāāāāāāāāāāāāāāāāāāāāāāāāď",
+    "ďāāāāāāāāāāāāāāāāāāāāāāāāāāāāď",
+    "ďāāāāāāāāāāāāāāāāāāāāāāāāāāāāď",
+    "ďāāāāāāāāāāāāāāāāāāāāāāāāāāāāď",
+    "ďďďďďďďďďďďďďďďďďďďďďďďďďďďďďď"
+  ],
+  "objects": [
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "...ęę.........................",
+    "......................Ğ.......",
+    "..........................Ĩ...",
+    "..............................",
+    "...ě..........................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    ".............................."
+  ],
+  "decorations": [
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..ı...........................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    ".......ĳ..ĳ.Ĳ.....Ĳŉ....ō..Ŋ..",
+    "..............................",
+    "...........................ŋ..",
+    "..............................",
+    "..............................",
+    "......ĵ....ĵ.........ĵ....ĵ...",
+    "...Ĳ.......................Ķ..",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    "..............................",
+    ".............................."
+  ]
+}

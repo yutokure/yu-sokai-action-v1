@@ -1,0 +1,1220 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM13-04",
+  "id": "fm13-04",
+  "name": "巨木の森",
+  "description": "環状の道に囲まれた苔の広場、その外に並ぶ六本の巨大な幹、そして北縁に口を開ける空洞の大樹。緑の大聖堂のような森。",
+  "tags": [
+    "fixed-map-200",
+    "fm-13",
+    "jrpg-field",
+    "forest",
+    "giant-trees",
+    "ring",
+    "glade"
+  ],
+  "visualScene": "fm13-04-green-cathedral",
+  "legend": {
+    "floor": {
+      "a": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-forest-floor"
+      },
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-forest-floor",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.05,
+            "value": 0.7
+          }
+        }
+      },
+      "c": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-moss",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.05,
+            "value": 0.7
+          }
+        }
+      },
+      "d": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-dense-forest",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.05,
+            "value": 0.72
+          }
+        }
+      },
+      "e": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-moss"
+      },
+      "f": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-moss",
+        "appearance": {
+          "hsv": {
+            "hue": 14,
+            "saturation": 0.9,
+            "value": 1.1
+          }
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-grass",
+        "appearance": {
+          "hsv": {
+            "hue": 18,
+            "saturation": 0.85,
+            "value": 1.16
+          }
+        }
+      },
+      "h": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-grass",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.12,
+            "value": 1
+          }
+        }
+      },
+      "n": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-dirt"
+      },
+      "o": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-trail"
+      },
+      "p": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.55,
+            "value": 0.9
+          }
+        }
+      },
+      "q": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor"
+      },
+      "r": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.7,
+            "value": 0.66
+          }
+        }
+      }
+    },
+    "wall": {
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-root",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.1,
+            "value": 0.6
+          }
+        }
+      },
+      "j": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-dense-forest-as-wall",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.1,
+            "value": 0.62
+          }
+        }
+      },
+      "k": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-root",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.82
+          }
+        }
+      },
+      "l": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-root",
+        "appearance": {
+          "tint": "#d8b080",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1,
+            "value": 1.45
+          }
+        }
+      },
+      "m": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-root",
+        "appearance": {
+          "tint": "#b08a58",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1,
+            "value": 1.1
+          }
+        }
+      }
+    },
+    "object": {
+      "a": {
+        "asset": "core:obstacle-baobab-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#2f6a3a",
+            "leaf": "#357a42",
+            "stem": "#5a4a30"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:obstacle-baobab-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#4f8a46",
+            "leaf": "#58964e",
+            "stem": "#6a5a3a"
+          }
+        }
+      },
+      "c": {
+        "asset": "core:obstacle-baobab-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#9fc89a",
+            "leaf": "#b4dcb0",
+            "stem": "#8a7a58"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:obstacle-baobab-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#c0b04a",
+            "leaf": "#d0c050",
+            "stem": "#6a5a3a"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:obstacle-mana-fountain",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d8c88a",
+            "surface": "#fff0b8",
+            "trim": "#7a6a40",
+            "emissive": "#ffe9a0"
+          }
+        }
+      },
+      "f": {
+        "asset": "core:obstacle-giant-mushroom",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#6fa8d8"
+          }
+        }
+      },
+      "g": {
+        "asset": "core:obstacle-giant-mushroom",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#e08aa8"
+          }
+        }
+      },
+      "h": {
+        "asset": "core:obstacle-standing-stone",
+        "collision": "passable",
+        "appearance": {
+          "state": "overgrown"
+        }
+      },
+      "j": {
+        "asset": "core:obstacle-stone-lantern",
+        "collision": "blocking"
+      },
+      "k": {
+        "asset": "core:obstacle-giant-stump",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#7a6a48",
+            "leaf": "#5f8a4a",
+            "stem": "#6a5a3a"
+          }
+        }
+      },
+      "l": {
+        "asset": "core:obstacle-giant-stump",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#a89060",
+            "leaf": "#c0b050",
+            "stem": "#6a5a3a"
+          }
+        }
+      },
+      "m": {
+        "asset": "core:obstacle-conifer-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#2f6a46",
+            "leaf": "#2f6a46",
+            "stem": "#4a3428"
+          }
+        }
+      },
+      "n": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#4f8a40",
+            "leaf": "#4a8a3a",
+            "stem": "#5a4030"
+          }
+        }
+      },
+      "o": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#2f6a34",
+            "leaf": "#2f6a3a",
+            "stem": "#4a3a28"
+          }
+        }
+      },
+      "p": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#7ab04a",
+            "leaf": "#78b048",
+            "stem": "#6a4a30"
+          }
+        }
+      },
+      "q": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#a8b04a",
+            "leaf": "#b8b04a",
+            "stem": "#6a5030"
+          }
+        }
+      },
+      "r": {
+        "asset": "core:obstacle-root-cluster",
+        "collision": "blocking"
+      },
+      "s": {
+        "asset": "core:obstacle-fallen-log",
+        "collision": "blocking"
+      },
+      "t": {
+        "asset": "core:obstacle-thorn-thicket",
+        "collision": "blocking"
+      }
+    },
+    "decoration": {
+      "a": {
+        "asset": "core:decor-fern"
+      },
+      "b": {
+        "asset": "core:decor-moss-patch"
+      },
+      "c": {
+        "asset": "core:decor-leaf-litter"
+      },
+      "d": {
+        "asset": "core:decor-small-mushroom"
+      },
+      "e": {
+        "asset": "core:decor-root-sprout"
+      },
+      "f": {
+        "asset": "core:decor-lichen-patch"
+      },
+      "g": {
+        "asset": "core:decor-grass-tuft"
+      },
+      "h": {
+        "asset": "core:decor-tall-grass"
+      },
+      "i": {
+        "asset": "core:decor-wildflower-cluster"
+      },
+      "j": {
+        "asset": "core:decor-flower"
+      },
+      "k": {
+        "asset": "core:decor-daisy"
+      },
+      "l": {
+        "asset": "core:decor-clover-patch"
+      },
+      "m": {
+        "asset": "core:decor-mana-spark"
+      },
+      "n": {
+        "asset": "core:decor-fairy-ring"
+      },
+      "o": {
+        "asset": "core:decor-stardust"
+      },
+      "p": {
+        "asset": "core:decor-floor-rune"
+      },
+      "q": {
+        "asset": "core:decor-hanging-vine"
+      },
+      "r": {
+        "asset": "core:decor-ivy-sprig"
+      },
+      "s": {
+        "asset": "core:decor-vine-runner"
+      },
+      "t": {
+        "asset": "core:decor-bramble-sprig"
+      },
+      "u": {
+        "asset": "core:decor-berry-cluster"
+      },
+      "v": {
+        "asset": "core:decor-signboard"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm13"
+  },
+  "scene": {
+    "id": "fm13-04-green-cathedral",
+    "name": "巨木の森 — 緑の大聖堂",
+    "description": "Green-gold air under colossal crowns: slanting shafts on the glade, a cool teal glow in the hollow tree, deep shade around the pillar trunks.",
+    "coreStyle": {
+      "theme": "core:scene-verdant-forest",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#3f6a34",
+        "secondary": "#7aa04a",
+        "line": "#eef0b8",
+        "accent": "#c8d04a",
+        "emissive": "#fff0b0",
+        "outline": "#16241a",
+        "body": "#6a5a3a",
+        "surface": "#a8a070",
+        "trim": "#3a2e20",
+        "leaf": "#3f7a3a",
+        "stem": "#4a3624",
+        "petal": "#e8b0c0"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#a8c8a0",
+      "ambientIntensity": 0.78,
+      "lights": [
+        {
+          "x": 35,
+          "y": 19,
+          "radius": 6,
+          "color": "#9ff0e0",
+          "intensity": 0.62,
+          "falloff": "smooth",
+          "flicker": 0.04
+        },
+        {
+          "x": 35,
+          "y": 23,
+          "radius": 5,
+          "color": "#fff3b8",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 30,
+          "y": 28,
+          "radius": 5,
+          "color": "#fff0a8",
+          "intensity": 0.38,
+          "falloff": "smooth"
+        },
+        {
+          "x": 41,
+          "y": 32,
+          "radius": 5,
+          "color": "#fff0a8",
+          "intensity": 0.38,
+          "falloff": "smooth"
+        },
+        {
+          "x": 35,
+          "y": 36,
+          "radius": 5,
+          "color": "#fff0a8",
+          "intensity": 0.38,
+          "falloff": "smooth"
+        },
+        {
+          "x": 27,
+          "y": 37,
+          "radius": 4,
+          "color": "#fff0a8",
+          "intensity": 0.38,
+          "falloff": "smooth"
+        },
+        {
+          "x": 43,
+          "y": 39,
+          "radius": 4,
+          "color": "#fff0a8",
+          "intensity": 0.38,
+          "falloff": "smooth"
+        },
+        {
+          "x": 52.85415979493226,
+          "y": 36.4983827231877,
+          "radius": 3.2,
+          "color": "#e6e8a0",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 44.5,
+          "y": 46.45448267190433,
+          "radius": 3.2,
+          "color": "#e6e8a0",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 31.700684624328325,
+          "y": 48.711347307231954,
+          "radius": 3.2,
+          "color": "#e6e8a0",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 20.44515558073942,
+          "y": 42.21296458404425,
+          "radius": 3.2,
+          "color": "#e6e8a0",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 16,
+          "y": 30.000000000000004,
+          "radius": 3.2,
+          "color": "#e6e8a0",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 20.445155580739417,
+          "y": 17.787035415955756,
+          "radius": 3.2,
+          "color": "#e6e8a0",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 31.700684624328325,
+          "y": 11.288652692768046,
+          "radius": 3.2,
+          "color": "#e6e8a0",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 44.5,
+          "y": 13.545517328095666,
+          "radius": 3.2,
+          "color": "#e6e8a0",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 52.85415979493226,
+          "y": 23.501617276812297,
+          "radius": 3.2,
+          "color": "#e6e8a0",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 52.67766952966369,
+          "y": 12.322330470336315,
+          "radius": 5,
+          "color": "#c8e8a0",
+          "intensity": 0.16,
+          "falloff": "smooth"
+        },
+        {
+          "x": 60.11407148351577,
+          "y": 36.72929517266554,
+          "radius": 5,
+          "color": "#c8e8a0",
+          "intensity": 0.16,
+          "falloff": "smooth"
+        },
+        {
+          "x": 41.47047612756302,
+          "y": 54.148145657226706,
+          "radius": 5,
+          "color": "#c8e8a0",
+          "intensity": 0.16,
+          "falloff": "smooth"
+        },
+        {
+          "x": 16.615223689149765,
+          "y": 48.38477631085024,
+          "radius": 5,
+          "color": "#c8e8a0",
+          "intensity": 0.16,
+          "falloff": "smooth"
+        },
+        {
+          "x": 10.85185434277329,
+          "y": 23.52952387243699,
+          "radius": 5,
+          "color": "#c8e8a0",
+          "intensity": 0.16,
+          "falloff": "smooth"
+        },
+        {
+          "x": 28.270704827334463,
+          "y": 4.885928516484224,
+          "radius": 5,
+          "color": "#c8e8a0",
+          "intensity": 0.16,
+          "falloff": "smooth"
+        },
+        {
+          "x": 35,
+          "y": 52,
+          "radius": 5,
+          "color": "#f4e6a0",
+          "intensity": 0.35,
+          "falloff": "smooth"
+        },
+        {
+          "x": 35,
+          "y": 7,
+          "radius": 4,
+          "color": "#f4e6a0",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "fog": {
+      "mode": "flat",
+      "color": "#c8e0a8",
+      "opacity": 0.07
+    },
+    "colorGrading": [
+      {
+        "type": "color-tint",
+        "color": "#9ccf7a",
+        "strength": 0.07
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.22,
+        "blur": 1.4
+      },
+      {
+        "type": "vignette",
+        "strength": 0.28
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "L",
+    "spatialStructure": [
+      "ring",
+      "organic",
+      "reveal"
+    ],
+    "densityClass": "dense",
+    "themeStatement": "巨木の森。環状の道が苔の広場を囲み、その外に六本の巨大な幹が緑の大聖堂の柱のように並ぶ。広場の北縁には、幹の太さ五マスの「空洞の大樹」が口を開け、奥には光る泉がある。南から広場へ登る参道の上で、輪・柱・扉の構成が一望できる。",
+    "primaryLandmark": {
+      "type": "hollow-great-tree",
+      "description": "広場の北縁にそびえる幹の太さ五マスの空洞の大樹（樹皮の壁と根の張り出し、広場に向かって開く扉、奥に光る泉。最も大きな単体の構造物）",
+      "cells": [
+        [
+          35,
+          19
+        ]
+      ],
+      "viewOnly": false
+    },
+    "anchors": {
+      "entry": {
+        "x": 35,
+        "y": 57,
+        "passableRequired": true,
+        "note": "南の森の入口。案内板"
+      },
+      "primaryLandmarkAccess": {
+        "x": 35,
+        "y": 28,
+        "passableRequired": true,
+        "note": "広場側から見た大樹の扉の前"
+      },
+      "exit": {
+        "x": 35,
+        "y": 5,
+        "passableRequired": true,
+        "note": "環状路の北点から続く北の出口"
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "heart",
+          "x": 35,
+          "y": 21,
+          "note": "大樹の洞の中、光る泉の前"
+        },
+        {
+          "id": "eastRing",
+          "x": 54,
+          "y": 30,
+          "note": "環状路の東点"
+        },
+        {
+          "id": "westRing",
+          "x": 16,
+          "y": 30,
+          "note": "環状路の西点"
+        },
+        {
+          "id": "northwestRing",
+          "x": 22,
+          "y": 17,
+          "note": "環状路の北西、柱の幹の近く"
+        },
+        {
+          "id": "mushroomLawn",
+          "x": 42,
+          "y": 32,
+          "note": "広場南の巨大キノコの芝"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "glade",
+          "x": 29,
+          "y": 35
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "ringBack",
+          "x": 45,
+          "y": 14
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "exit"
+      ],
+      [
+        "entry",
+        "heart"
+      ],
+      [
+        "entry",
+        "eastRing"
+      ],
+      [
+        "entry",
+        "westRing"
+      ],
+      [
+        "entry",
+        "northwestRing"
+      ],
+      [
+        "entry",
+        "mushroomLawn"
+      ],
+      [
+        "entry",
+        "glade"
+      ],
+      [
+        "entry",
+        "ringBack"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "approach",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            35,
+            57
+          ],
+          [
+            35,
+            28
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "南の入口から参道を登り、広場を横切って大樹の扉の前へ"
+      },
+      {
+        "id": "to-the-north-exit",
+        "from": "primaryLandmarkAccess",
+        "to": "exit",
+        "waypoints": [
+          [
+            35,
+            28
+          ],
+          [
+            34,
+            28
+          ],
+          [
+            34,
+            29
+          ],
+          [
+            24,
+            29
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            17,
+            28
+          ],
+          [
+            17,
+            19
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            18,
+            17
+          ],
+          [
+            19,
+            17
+          ],
+          [
+            19,
+            16
+          ],
+          [
+            20,
+            16
+          ],
+          [
+            20,
+            15
+          ],
+          [
+            21,
+            15
+          ],
+          [
+            21,
+            14
+          ],
+          [
+            22,
+            14
+          ],
+          [
+            22,
+            13
+          ],
+          [
+            23,
+            13
+          ],
+          [
+            23,
+            12
+          ],
+          [
+            25,
+            12
+          ],
+          [
+            25,
+            11
+          ],
+          [
+            31,
+            11
+          ],
+          [
+            31,
+            10
+          ],
+          [
+            32,
+            10
+          ],
+          [
+            32,
+            9
+          ],
+          [
+            33,
+            9
+          ],
+          [
+            33,
+            7
+          ],
+          [
+            34,
+            7
+          ],
+          [
+            34,
+            5
+          ],
+          [
+            35,
+            5
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "広場から環状路を回って北の出口へ"
+      }
+    ],
+    "evidenceShots": [
+      {
+        "name": "representative",
+        "x": 35,
+        "y": 27,
+        "zoom": 0.5,
+        "player": {
+          "x": 35.5,
+          "y": 33.5
+        },
+        "note": "Primary Landmark: the hollow great tree at the north rim of the glade, its door facing the viewer, ring road and two young giants around the lawn."
+      },
+      {
+        "name": "arrival",
+        "x": 35,
+        "y": 52,
+        "zoom": 0.75,
+        "note": "Entry: the south approach into the green cathedral, signboard at the mouth."
+      },
+      {
+        "name": "hollow",
+        "x": 35,
+        "y": 20,
+        "zoom": 0.8,
+        "note": "The hollow great tree: bark walls, root flares, the arched door and the glowing spring inside."
+      },
+      {
+        "name": "pillars",
+        "x": 20,
+        "y": 50,
+        "zoom": 0.6,
+        "note": "Ring road and a colossal pillar trunk with root flares outside the ring."
+      },
+      {
+        "name": "glade",
+        "x": 35,
+        "y": 34,
+        "zoom": 0.8,
+        "note": "The glade lawn: fairy rings, giant mushrooms, young giants."
+      },
+      {
+        "name": "overview",
+        "x": 35,
+        "y": 30,
+        "zoom": 0.3,
+        "note": "Zoomed-out gameplay overview."
+      }
+    ],
+    "visualSelfQa": {
+      "V01_primaryLandmarkReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "広場の北縁に口を開ける空洞の大樹（幅5マスの樹皮の壁、根の張り出し、開く扉、奥の光る泉）が representative で最大の暗い面＋最も明るい点として読める。"
+      },
+      "V02_themeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "苔の広場、環状の道、六本の巨木、空洞の大樹。『巨木の森』として一貫。"
+      },
+      "V03_routeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "南の参道が環状路を貫いて広場へ入り、扉の前まで一直線。環状路と三本の支路は常に幅3。protected route は blocking なし。"
+      },
+      "V04_decorationSemanticCoherence": {
+        "status": "SELF_QA_PASS",
+        "note": "キノコの輪と妖精の輪は広場の芝、蔓と茨は巨木の根元、光の粒は大樹の扉の前、案内板は入口。"
+      },
+      "V05_density": {
+        "status": "SELF_QA_PASS",
+        "note": "密（広場の外は樹と根で詰まる）だが、広場と環状路は広く空けて呼吸域にした。"
+      },
+      "V06_collisionReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "樹皮・根・樹・キノコは blocking、妖精の輪と光の粒は装飾のみ。大樹の扉は通れる開口として床で描いた（mismatches 0）。"
+      },
+      "V07_screenshotDistinctiveness": {
+        "status": "SELF_QA_PASS",
+        "note": "環状構図と緑金の光。花畑の丘（開放）、世界樹の根元（放射・淡金）とは違い、暗い緑の閉じた輪。"
+      },
+      "V08_compositionIntent": {
+        "status": "SELF_QA_PASS",
+        "note": "ring（環状路）＋ organic（根と樹）＋ reveal（参道から広場が開く）。"
+      }
+    },
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+    "jiiiiiiiiiiijjjjjjjjjjjjjjkkiiiijjjjjjjjjjjjjjjjiijjjiiiiiijjjjiiiiiij",
+    "jiiiiiiiiiiijjjjjjjjjiijiikkbiiiinnnnijiijjjjjjjjiijiiiiiiijjjjiiiiijj",
+    "jjiijiiiiiijjjjjjjjjjiiiiibbbbbiinnnniiiiiijjjjkkjiiiikkiiiijjjiiijjjj",
+    "jjjjjjiiiiijjjjjjjjjjjjiiibbbbbiinoonjiiiijjjjjjkkiiiikkiiiijjjiiijjjj",
+    "jjjjjjiiiddiiddbccjjiiiiibbbbbbbinoonccbbjjjjccjkkkccjkkiiiccjjiiiiiij",
+    "jjjjjiiiiddjiddbcajjiiiiiibbbbbkknoonkbbcjjjjccjjkkccjkkiijbcjjjjiiiij",
+    "jjjjjiddjjdbddibcaacbbijjkbbbbbbbnoonkkbbccccciijkkkikkiijbcjjkkjiiiij",
+    "jjjijjbbjjddddjiiicccbikkkkibkiibnooncbbbbbccciiijkkjkkiijbckkkkjjjjjj",
+    "jjiiicbbbddddddbbciccckkkbbiikinnnoonnnnbbbcccaiiiikkbiijkkkkkjbbjjjjj",
+    "jjiiiccbbbdddddbbciccckkccbnnnnoonoonoonnnnccaajiiibbbbbkkkkjjjcciiijj",
+    "jiiiiccbbiddddjbcccccccacnnoooooonoonoooooonniiiiiibbbbbkkcaaaaaajjjjj",
+    "jiiiiccbbiddddjjiicccccnnooooooonnnnnnooooooonniiibbbbbbbiaaaaaaajjjjj",
+    "jjiiicbbbbddddbbccccccnnoooonnnnkklllinnnnoooonncaabbbbbkiiiiiaaaijjjj",
+    "jjiiibbbbbbbbbbbbbcccnoooonnbiiilkkliiliicnnooooncibbbbbkkiiiijjjjjjjj",
+    "jjiiibbbbbbcbbbbbbbcnoooonbbbbiiikllliiicccanooooniiibkkkkkkaaacjjjiij",
+    "jjjiibbbibbcbibbbbbnooonnbiibbliilmimlillccaannooondiikkijkkaaacjjjiij",
+    "jjiiibbiiibbiiikkbnooonnbbiiiiilliiiijlllaaakcnnooonidkkicckiaajjjiiij",
+    "jiiiibbjiibbiijkknnoonnbbbcciiilmppippmlkkkkkkinnoonnddkkccjjaajjiiiij",
+    "jiiiiijjiibbiikkcnooonbbbkkkkkklipppppjlkkkaaiiinooonddkkiccaaaaciiiij",
+    "jiiiiiijjiibikkknooonbbbbkkkkkklmqppppmlkkkkccbddnooonbkkjcccccccjiiij",
+    "jiiiiiiiiiibkkkcnoonccbbbcaafglllprrrpllkkkkkcbddnnoonbbbbbbbibccjjjjj",
+    "jikkiiiiibbbbbknoooncccbccaffgiiilrrrlkklggcccbbbbnoooncbbbbbjjjjjjjjj",
+    "jkkkkkkkibbbbbknooncaccbccgggiiiiirrrllkkffgcccbbbnnooncbbbbbbbjjjjjjj",
+    "jiiikkkkbbbbbbbnooniaacccfgfiiiiilrrrllgkkkggccccbbnooncbbbbbbbjjjjjjj",
+    "jiiiibbjibbbbbnoooniiicccfggiiiiffeergfgfkkggccccbbnooonbbbjbbbiiijjjj",
+    "jiiiibciibbbbbnoonnciccccffggiiiggeerigffgggffcccbbnnoonbbbjjjjiijjjjj",
+    "jjiiiiiiikkbkknoonbbccccfffffiiffgeeriggggffffcccccbnoonccccjjjiiijjjj",
+    "jiiiiiijjkkkkbnnnnnnnnnnnhhffigffgeekigggggffnnnnnnnnnnnbbbciiiiiiiiij",
+    "jiiiiijjjkkkkbnoooooooooonffffggfgeekigggggfnoooooooooondiijiiibbiiiij",
+    "jjjiiiijkkiikknoooooooooonffhfggggeekigfffffnoooooooooondiijiiibbiiiij",
+    "jjjjjicckkbbkknnnnnnnnnnnfgffffffgeehggffffffnnnnnnnnnnnddiiiibbiiiiij",
+    "jjjjjjcciicckknoonddbbbbffgffffffheehhgfffffffbccbbbnoonbbiiiibciiiiij",
+    "jjjjjiiccccikknoonddbbbbbfgfffffhheehhhfffffffcccbbknooncciiiijiiiiiij",
+    "jjjjiiiccccijknooondbbdddffffggfhheehhhggggggfbbbbknoooncccibiiiijjjjj",
+    "jjiiiicccccccccnoonbbbdddffggggghheehhhggggggbbbbbbnoonkkkbbbbbijjjiij",
+    "jjiiiicbcccccccnoonbbbddddggggggghhhhhggfffgfbbbbbnnoonkkkbbbbbiiiiiij",
+    "jjjijjibcccccccbooonbbddddbggggggghhhgggffffbbbbbbnoooniibbbbbbbiiiiij",
+    "jjjijjjccccccckbnoonnbbddbbbgffggffgggggggfbbbbbbnnooniiiibbbbbiiiiiij",
+    "jjjijjcccbcccckknooonbbbbbbbcfffffnngggggfbbbbbbbnoooniiiibbbbbiijjjjj",
+    "jjjjjjccccbbbbkkinooonbbbbbbbccffnoonfffbbbbbbbbnooonbiiiikkbkaiiiiiij",
+    "jjjiiaaaicbbbbkkinnoonncccccbbbbbnoonbbbbbcccccnnoonniiiikkikkccbiiiij",
+    "jjjiiaaaiccbbbbkiinooonnccccbbbddnoonbbbbbccacnnooonbbddkkiiikkcbiiiij",
+    "jjjjiaaaaccbbbbkiibnooonncccbbbbdnoonbbbbbcccnnooonbbbbkkkccikkijiiiij",
+    "jjjjijjjccbbbbbkiibknoooonbbbbbbbnoondbbbcccnoooonbbbbbkkjccikkjjjiiij",
+    "jjjjjjjjiiiibbbbibkkbnoooonnnbbbbnoonddbbcnnooooncccccccbcccckkbbjiiij",
+    "jjjjiiijiiiiiiibbbbbkknnoooonnnnnnoonbbnnnoooonnccccaaacccccciibcjiiij",
+    "jjjjbbbdjjjiiiibbbbbkccnnooooooonnnnnnooooooonnaaaaaaaaaacbbbbbjccjijj",
+    "jjjibbddikkkkkbbbbbbbiiiinnoooooonoonoooooonnbkkaaaaaaaaacbddbbjcajjjj",
+    "jjjjjjiddkkkkkkbbbbbiiiiiiinnnnoonoonoonnnkkbkkkaaaaaaiaaciibbbccjjjjj",
+    "jjjjjjjddjjjkkkbbbbbbccccbbbccnnnnoonnniibkkkkkcaiiaaaiaccjjiiiccjjjjj",
+    "jijjjjddjikkkkkkkbkkkbbbbbbbcccbbnoonbbiibkkkkiiiiiaccjccccccccajjjjjj",
+    "jijjjjddjkkkkjkkcckkkbbbbbbbbccbbnoonkkbbbbbiiiiijjjjjjjjjcaaaaaijjjjj",
+    "jijjjddjkkkjjkkcccckkkbbbbbbbcbbbnoonkkbbbbbiiijjijccccjjaaaaiiiijjjjj",
+    "jjiiiddijijjkkkjjjckkkbbjjjjbbbbbnoonkbbbbbbbiiiijjccccjjaaaaiiiiiijij",
+    "jjiiiiiiiiiikkjjjjikkkiijjjjjjjibnoonjibbbbbiiiiijjjjjjjjjjjiiiiiiijij",
+    "jjjiiijiijiikkijjjjjkkiiijjjjjjjjnooniibbbbbjjiiijjjiijiijjjjiiiiijjjj",
+    "jiiiijjjiiiiiiiiiijjkkiiiiijjjjjjnooniikkbkkkjiiiijjjiiiijjjjjjiiijjjj",
+    "jiiiijjjiiiiiiiiiijjjjiiiiiijjjjjnooniikkjkkkkiiiiijjjiiijjjjjjiijjiij",
+    "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj"
+  ],
+  "objects": [
+    "......................................................................",
+    "......................................................................",
+    "......................................................................",
+    "......................................................................",
+    "...........................d..........................................",
+    ".........n...n.a.......................p.....n.....o.......o..........",
+    "......................................................................",
+    "......n...n.n.....o.o...................o.n.o.............o...........",
+    "......................................................................",
+    ".....n.o.p.o.o.b...n.........................o.................n......",
+    "......................................................................",
+    "......b...m.o.....p.................................a.....o.n.a.......",
+    "......................................................................",
+    ".........n.o.o.p.m....................................................",
+    "......................................................................",
+    "..............o.........................r...................p.n.......",
+    "......................................................................",
+    ".....o.....................................s.............o...n........",
+    ".................................f..g.................................",
+    "...................................e......................m.n.a.......",
+    "......................................................................",
+    ".......................q.o.r.....h...h...................p.p..........",
+    "............................................t.........................",
+    "..........b...............................................n.b.........",
+    ".....................r..c...................b.........................",
+    ".....o.........................................q.r.......m............",
+    "......................................................................",
+    "...........................f....j.....j...................p...........",
+    "......................................................................",
+    "...............................................................m......",
+    "......................................................................",
+    "......o...o...................................................m.......",
+    "......................................................................",
+    ".......m.n...........n.....g...............f..........................",
+    ".......................r........................s.....................",
+    "......o.o.a...........................................................",
+    "......................d....................................b..........",
+    ".......p.................o....f.........g.............................",
+    "......................................................................",
+    "......o.o.o.o...........o.q.................p.........................",
+    ".......................r....rk.............s..........................",
+    ".....a...n.o.............n.o............l......................o......",
+    "......................................s...............................",
+    "........p.o.o.................n...........................n...........",
+    "......................................................................",
+    ".....................................................m.o.p.n...p......",
+    "......................................................................",
+    "....o.o.........c.................................n.o.m.n.m.b...m.....",
+    "......................................................................",
+    ".......m...........................................b...b.......p......",
+    "......................................................................",
+    "......o...............o.m.n...............................o.o.o.......",
+    "......................................................................",
+    ".....o.......................p..........a..........n.o...o.p..........",
+    "......................................................................",
+    "......................................................................",
+    "......................................................................",
+    "......................................................................",
+    "......................................................................",
+    "......................................................................"
+  ],
+  "decorations": [
+    "......................................................................",
+    "......................................................................",
+    "............................u.........................................",
+    "..........................e.h.a.......................................",
+    "......................................................................",
+    "..........................b...h.......................................",
+    "......................................................................",
+    "..........................a.a..q......................................",
+    "............................u...d....g.g..............................",
+    "..........................f..............b............................",
+    ".....................c..s..................h........h..e..............",
+    ".....e................................................................",
+    ".....................a............................f.....h.............",
+    ".....d.................................................r..............",
+    ".......f.................................b.......r.....b..............",
+    "...................h.......c.g.......................c................",
+    ".......c..e.a.........................................................",
+    "..........u......h......b................h...e........................",
+    "..........d..........................................c................",
+    ".......................a...................f.........t................",
+    "...........a......................o.o.................g...............",
+    "...............b....c.h......f................e.g.....................",
+    ".........fub.h.....................m...................b..............",
+    "....................b...d.a.d..............f.....d....................",
+    "........h....e.................................b.......c.f............",
+    ".........u............a....c.....m...m..b.............................",
+    "..........h.a.....................e.......h......b....................",
+    "...........s.......a.f.g.h.........p...c.i..ka.e.........c............",
+    ".............d.................g.i.......d.g..........................",
+    "......................................j.i.j.k.........................",
+    ".................................m....a..d..............f.............",
+    ".........................b.g.j.g..a.i...k.jg..........................",
+    "...................d.e.h...m.b.l.j...g.c.d..k...a.c......e............",
+    ".............................l..c.....i.......e.........r.............",
+    "........................b.m..g....l.....j................h............",
+    ".............h.....a.e.....d....h...lhj.e..e....g.a.........etc.......",
+    ".........................g....l.j.......m.m...h.......................",
+    ".........d...........b.....eld....m..k.h..e.h....d.......g.....e......",
+    "............e..f.............n.................c..............u.......",
+    ".....................f.......b.j.f....i.b.g...............dra.........",
+    "......................................b..............c........c.......",
+    "................................e............d................t.......",
+    "..............f.........b..............c..............g...............",
+    ".............................g..h..................d..................",
+    "..................b........g..........b..g.e.........g................",
+    ".............u.................e.................b....................",
+    "..................e...................c.............d.................",
+    "...............e......g.........................e.....................",
+    "..............s....c..................................................",
+    "............................................d....h....................",
+    "................a.g.q...f..d.d.................gt.....................",
+    ".....................h...............a...h............................",
+    "................f...........e..b.......c..r...........................",
+    "...............q..r......e............................................",
+    "..................h...c.....f.........h....g..........................",
+    "...........................................u..........................",
+    ".................................v......a.f...........................",
+    "......................................................................",
+    "......................................................................",
+    "......................................................................"
+  ]
+}

@@ -1,0 +1,483 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM19-08",
+  "id": "fm19-08",
+  "name": "空港ターミナル",
+  "description": "縦の到着動線が横長の出発コンコースに合流する空港。金色のチェックイン帯、三本のゲート、端の待合席が距離感を作る。",
+  "tags": [
+    "fixed-map-200",
+    "fm-19",
+    "modern-global-city",
+    "indoor"
+  ],
+  "visualScene": "fm19-08-light",
+  "legend": {
+    "floor": {
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-concrete",
+        "appearance": {
+          "tint": "#f1eee0"
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#d6b968"
+        }
+      },
+      "u": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#6a9fa9"
+        }
+      }
+    },
+    "wall": {
+      "#": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-concrete",
+        "appearance": {
+          "tint": "#657285"
+        }
+      },
+      "G": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-metal",
+        "appearance": {
+          "tint": "#6393aa"
+        }
+      },
+      "X": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-metal",
+        "appearance": {
+          "tint": "#303d56"
+        }
+      }
+    },
+    "object": {
+      "A": {
+        "asset": "core:obstacle-park-bench",
+        "collision": "blocking"
+      },
+      "C": {
+        "asset": "core:obstacle-office-desk",
+        "collision": "blocking"
+      },
+      "D": {
+        "asset": "core:obstacle-vending-machine",
+        "collision": "blocking"
+      },
+      "E": {
+        "asset": "core:obstacle-locker-bank",
+        "collision": "blocking"
+      },
+      "H": {
+        "asset": "core:obstacle-hydroponic-planter",
+        "collision": "blocking"
+      },
+      "J": {
+        "asset": "core:obstacle-polygon-sculpture",
+        "collision": "blocking"
+      }
+    },
+    "decoration": {
+      "A": {
+        "asset": "core:decor-street-lamp"
+      },
+      "B": {
+        "asset": "core:decor-road-sign"
+      },
+      "F": {
+        "asset": "core:decor-security-camera"
+      },
+      "Q": {
+        "asset": "core:decor-floor-guidance"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm19",
+    "name": "Fixed Map 200 — Modern Global City",
+    "version": "0.1.0",
+    "author": "Yu Sokai Action Project",
+    "description": "FM-19 isolated content candidate; ten overseas public spaces. Production certification blocked by FM-07.",
+    "features": [
+      "core-procedural-assets-v1"
+    ],
+    "imports": [
+      {
+        "pack": "yu-standard-tiles",
+        "version": "^1.1.0",
+        "required": true,
+        "allow": [
+          "materialSet:standard-materials"
+        ]
+      }
+    ]
+  },
+  "scene": {
+    "id": "fm19-08-light",
+    "name": "空港ターミナル — atmosphere",
+    "coreStyle": {
+      "theme": "core:scene-modern-metropolis",
+      "decorationDensity": 0
+    },
+    "lighting": {
+      "ambientColor": "#e5e6eb",
+      "ambientIntensity": 0.88,
+      "lights": [
+        {
+          "x": 11.5,
+          "y": 25.5,
+          "radius": 5,
+          "color": "#dcefff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 29.5,
+          "y": 25.5,
+          "radius": 5,
+          "color": "#dcefff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 48.5,
+          "y": 25.5,
+          "radius": 5,
+          "color": "#dcefff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 67.5,
+          "y": 25.5,
+          "radius": 5,
+          "color": "#dcefff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 32.5,
+          "y": 35.5,
+          "radius": 5,
+          "color": "#dcefff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 45.5,
+          "y": 35.5,
+          "radius": 5,
+          "color": "#dcefff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "colorGrading": [
+      {
+        "type": "contrast",
+        "strength": 0.1
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.04,
+        "blur": 1
+      },
+      {
+        "type": "vignette",
+        "strength": 0.12
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "L",
+    "spatialStructure": [
+      "Axis",
+      "Hub",
+      "Layered"
+    ],
+    "densityClass": "medium",
+    "primaryLandmark": "Long blue departure spine beneath the gold check-in bank and three gate fingers",
+    "themeStatement": "縦の到着動線が横長の出発コンコースに合流する空港。金色のチェックイン帯、三本のゲート、端の待合席が距離感を作る。",
+    "firstView": "細い到着廊下の先に横へ大きく広がる青い出発動線。",
+    "sightline": "Narrow arrival stem reveals the full transverse concourse and three evenly spaced gate fingers.",
+    "mainRoute": "Arrival stem → departure spine → east check-in gap → eastern gate staging.",
+    "gameplayMovementSpace": "Very wide transverse circulation with multiple counter gaps, reachable gate arms and side lounges.",
+    "decorationPlan": "Signs only at gate necks, guidance at check-in approaches, lamps beside passenger flow.",
+    "materialLanguage": "White terrazzo-like stone, blue circulation band, gold counter band, glass gate ends.",
+    "lightingIntent": "Even public-interior illumination, localized warm service counters.",
+    "distinctiveVisualHook": "A giant T-shaped circulation field with three short gate prongs.",
+    "distinctionFromOtherNine": "Widest interior and longest cross-concourse; strong public-transport scale.",
+    "primaryLandmarkBounds": [
+      3,
+      7,
+      74,
+      25
+    ],
+    "anchors": {
+      "entry": {
+        "x": 39,
+        "y": 43,
+        "label": "Authored arrival / interior transition staging"
+      },
+      "primaryLandmarkAccess": {
+        "x": 39,
+        "y": 23,
+        "label": "Primary landmark approach"
+      },
+      "exit": {
+        "x": 57,
+        "y": 5,
+        "label": "Return/transition staging (not a new runtime portal)"
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "secondary",
+          "x": 21,
+          "y": 5,
+          "label": "Supporting landmark approach"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "runtime-spawn",
+          "x": 39,
+          "y": 24,
+          "label": "Expected centre-nearest runtime spawn"
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "quiet",
+          "x": 68,
+          "y": 30,
+          "label": "Quiet public-space pocket"
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "exit"
+      ],
+      [
+        "entry",
+        "secondary"
+      ],
+      [
+        "entry",
+        "quiet"
+      ],
+      [
+        "runtime-spawn",
+        "entry"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "entry-to-primaryLandmarkAccess",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            39,
+            43
+          ],
+          [
+            39,
+            23
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "Arrival stem → departure spine → east check-in gap → eastern gate staging."
+      },
+      {
+        "id": "primaryLandmarkAccess-to-exit",
+        "from": "primaryLandmarkAccess",
+        "to": "exit",
+        "waypoints": [
+          [
+            39,
+            23
+          ],
+          [
+            57,
+            23
+          ],
+          [
+            57,
+            5
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "Arrival stem → departure spine → east check-in gap → eastern gate staging."
+      }
+    ],
+    "intendedEnclosures": [],
+    "audioIntent": {
+      "binding": null,
+      "reason": "No modern-city audio export in declared dependency; retain host music policy. No invented audio ID or duplicate media."
+    }
+  },
+  "terrain": [
+    "##############################################################################",
+    "#XXXXXXXXXXXXXXXGGGGGGGXXXXXXXXXXXXGGGGGGGXXXXXXXXXXXXGGGGGGGXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXGGGGGGGXXXXXXXXXXXXGGGGGGGXXXXXXXXXXXXGGGGGGGXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXGGGGGGGXXXXXXXXXXXXGGGGGGGXXXXXXXXXXXXGGGGGGGXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXiiiiiiiXXXXXXXXXXXXiiiiiiiXXXXXXXXXXXXiiiiiiiXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXXXXXXX#",
+    "#XXXXXXXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXXXXXXX#",
+    "#XXXXXXXiiiiiiigiiiiiiiggggggggggggiiiiiiiggggggggggggiiiiiiigiiiiiiiiXXXXXXX#",
+    "#XXXXXXXiiiiiiigggggggggggggggggggggggggggggggggggggggggggggggiiiiiiiiXXXXXXX#",
+    "#XXXXXXXiiiiiiigggggggggggggggggggggggggggggggggggggggggggggggiiiiiiiiXXXXXXX#",
+    "#XXXXXXXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXXXXXXX#",
+    "#XXXXXXXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXXXXXXX#",
+    "#XXXXXXXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXXXXXXX#",
+    "#XXXXXXXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXXXXXXX#",
+    "#XXXXXXXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXXXXXXX#",
+    "#XXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXX#",
+    "#XXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXX#",
+    "#XXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXX#",
+    "#XXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXX#",
+    "#XXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXX#",
+    "#XXuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuXX#",
+    "#XXuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuXX#",
+    "#XXuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuXX#",
+    "#XXuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuXX#",
+    "#XXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXX#",
+    "#XXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXX#",
+    "#XXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXX#",
+    "#XXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXX#",
+    "#XXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXX#",
+    "#XXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiuuuuuuuuuuuuiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXX#",
+    "#XXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiuuuuuuuuuuuuiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXX#",
+    "#XXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiuuuuuuuuuuuuiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXX#",
+    "#XXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiuuuuuuuuuuuuiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXX#",
+    "#XXiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiuuuuuuuuuuuuiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXiiiiuuuuuuuuuuuuiiiiXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXiiiiuuuuuuuuuuuuiiiiXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXiiiiuuuuuuuuuuuuiiiiXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXiiiiuuuuuuuuuuuuiiiiXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXiiiiuuuuuuuuuuuuiiiiXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXiiiiuuuuuuuuuuuuiiiiXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXiiiiuuuuuuuuuuuuiiiiXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXiiiiuuuuuuuuuuuuiiiiXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXiiiiuuuuuuuuuuuuiiiiXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXiiiiuuuuuuuuuuuuiiiiXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXiiiiuuuuuuuuuuuuiiiiXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXuuuuuuuuuuuuXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXuuuuuuuuuuuuXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "##############################################################################"
+  ],
+  "objects": [
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "............C.....C.....C.....C.................C.....C.....C.....C...........",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "......H..................H............J.............H..................H......",
+    "..............................................................................",
+    "........E..D.....................................................E..D.........",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "........A.A....A.A.....A.A............................A.A.....A.A....A.A......",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..................................E..D........................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    ".............................................................................."
+  ],
+  "decorations": [
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "...................B..................B..................B....................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................F...............................",
+    "..............................................................................",
+    "..............................................................................",
+    "............Q.....Q.....Q.....Q.................Q.....Q.....Q.....Q...........",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "...........A.................A..................A..................A..........",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "...............................B..............................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "................................A............A................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    "..............................................................................",
+    ".............................................................................."
+  ]
+}

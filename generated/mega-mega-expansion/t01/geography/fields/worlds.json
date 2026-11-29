@@ -1,0 +1,1942 @@
+[
+  {
+    "id": "w01-windbreak-elevation",
+    "name": "Windbreak Groves and Open Clearings elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -64,
+      "y": -64,
+      "width": 128,
+      "height": 128
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "w01-windbreak-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w01-windbreak-temperature",
+    "name": "Windbreak Groves and Open Clearings temperature",
+    "kind": "temperature",
+    "bounds": {
+      "x": -64,
+      "y": -64,
+      "width": 128,
+      "height": 128
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w01-windbreak-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w01-windbreak-moisture",
+    "name": "Windbreak Groves and Open Clearings moisture",
+    "kind": "moisture",
+    "bounds": {
+      "x": -64,
+      "y": -64,
+      "width": 128,
+      "height": 128
+    },
+    "scale": 0.009,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w01-windbreak-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w01-windbreak-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w01-windbreak-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "w01-windbreak-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w01-windbreak-continentality",
+    "name": "Windbreak Groves and Open Clearings continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -64,
+      "y": -64,
+      "width": 128,
+      "height": 128
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "w01-windbreak-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w02-headwater-elevation",
+    "name": "Fog-drip Headwater Forest elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "w02-headwater-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w02-headwater-temperature",
+    "name": "Fog-drip Headwater Forest temperature",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w02-headwater-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w02-headwater-moisture",
+    "name": "Fog-drip Headwater Forest moisture",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w02-headwater-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w02-headwater-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w02-headwater-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "w02-headwater-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w02-headwater-continentality",
+    "name": "Fog-drip Headwater Forest continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "w02-headwater-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w02-headwater-roughness",
+    "name": "Fog-drip Headwater Forest roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w02-headwater-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w03-burn-mosaic-elevation",
+    "name": "Burn Scar and Sapling Mosaic elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -64,
+      "y": -64,
+      "width": 128,
+      "height": 128
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "w03-burn-mosaic-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-elevation",
+    "name": "Sinkhole Old Forest elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0.1,
+        "outMax": 0.9
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-spiral"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-continentality",
+    "name": "Sinkhole Old Forest continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "w04-karst-oldwood-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-roughness",
+    "name": "Sinkhole Old Forest roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-ring-a-lo",
+    "name": "Sinkhole Old Forest geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.35,
+        "inMax": 0.42,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-ring-a-hr",
+    "name": "Sinkhole Old Forest geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.42,
+        "inMax": 0.49,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-ring-a-hi",
+    "name": "Sinkhole Old Forest geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-ring-a-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-ring-a",
+    "name": "Sinkhole Old Forest geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-ring-a-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-ring-a-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-ring-b-lo",
+    "name": "Sinkhole Old Forest geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.5700000000000001,
+        "inMax": 0.64,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-ring-b-hr",
+    "name": "Sinkhole Old Forest geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.64,
+        "inMax": 0.71,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-ring-b-hi",
+    "name": "Sinkhole Old Forest geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-ring-b-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-ring-b",
+    "name": "Sinkhole Old Forest geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-ring-b-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-ring-b-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-ring-c-lo",
+    "name": "Sinkhole Old Forest geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.79,
+        "inMax": 0.86,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-ring-c-hr",
+    "name": "Sinkhole Old Forest geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.86,
+        "inMax": 0.9299999999999999,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-ring-c-hi",
+    "name": "Sinkhole Old Forest geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-ring-c-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-ring-c",
+    "name": "Sinkhole Old Forest geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-ring-c-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-ring-c-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-side-n",
+    "name": "Sinkhole Old Forest roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.02,
+        "octaves": 1,
+        "salt": "spiral-side"
+      }
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-side-hi",
+    "name": "Sinkhole Old Forest roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.47,
+        "inMax": 0.53,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-side-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-side-lo",
+    "name": "Sinkhole Old Forest roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-side-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-spot-n",
+    "name": "Sinkhole Old Forest roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.1,
+        "octaves": 1,
+        "salt": "spiral-spot"
+      }
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-spot",
+    "name": "Sinkhole Old Forest roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.5,
+        "inMax": 0.56,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-spot-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-rare-n",
+    "name": "Sinkhole Old Forest roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.06,
+        "octaves": 1,
+        "salt": "spiral-rare"
+      }
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-rare",
+    "name": "Sinkhole Old Forest roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.6,
+        "inMax": 0.66,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-rare-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-rare2-n",
+    "name": "Sinkhole Old Forest roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.07,
+        "octaves": 1,
+        "salt": "spiral-rare-2"
+      }
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-rare2",
+    "name": "Sinkhole Old Forest roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.6,
+        "inMax": 0.66,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-rare2-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-rare-any",
+    "name": "Sinkhole Old Forest roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-rare"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-rare2"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-open-hi",
+    "name": "Sinkhole Old Forest roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-side-hi"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-spot"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-open-lo",
+    "name": "Sinkhole Old Forest roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-side-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-spot"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-open-a",
+    "name": "Sinkhole Old Forest roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-open-hi"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-rare-any"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-open-b",
+    "name": "Sinkhole Old Forest roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-open-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-rare-any"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-gate-a",
+    "name": "Sinkhole Old Forest roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-open-a"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-gate-b",
+    "name": "Sinkhole Old Forest roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-open-b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-wall-a",
+    "name": "Sinkhole Old Forest geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-ring-a"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-gate-a"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-wall-b",
+    "name": "Sinkhole Old Forest geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-ring-b"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-gate-b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-wall-c",
+    "name": "Sinkhole Old Forest geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-ring-c"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-gate-a"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-rings-doored",
+    "name": "Sinkhole Old Forest geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-wall-a"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-wall-b"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-wall-c"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-floor",
+    "name": "Sinkhole Old Forest geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.1,
+        "inMax": 1,
+        "outMin": 0.25,
+        "outMax": 0.42
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-x-spiral",
+    "name": "Sinkhole Old Forest geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-floor"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w04-karst-oldwood-x-rings-doored"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w05-mycelial-flood-elevation",
+    "name": "Mycelial Floodplain elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0.14,
+        "outMax": 0.42
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w05-mycelial-flood-x-delta-surface"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w05-mycelial-flood-temperature",
+    "name": "Mycelial Floodplain temperature",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w05-mycelial-flood-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w05-mycelial-flood-moisture",
+    "name": "Mycelial Floodplain moisture",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.024,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w05-mycelial-flood-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w05-mycelial-flood-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w05-mycelial-flood-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "w05-mycelial-flood-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w05-mycelial-flood-continentality",
+    "name": "Mycelial Floodplain continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "w05-mycelial-flood-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w05-mycelial-flood-roughness",
+    "name": "Mycelial Floodplain roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w05-mycelial-flood-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w05-mycelial-flood-x-meander-n",
+    "name": "Mycelial Floodplain roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.09,
+        "octaves": 2,
+        "salt": "meander"
+      }
+    }
+  },
+  {
+    "id": "w05-mycelial-flood-x-plain",
+    "name": "Mycelial Floodplain geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.1,
+        "inMax": 1,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w05-mycelial-flood-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w05-mycelial-flood-x-delta-surface",
+    "name": "Mycelial Floodplain geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "blend",
+      "params": {
+        "weight": 0.18
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w05-mycelial-flood-x-plain"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w05-mycelial-flood-x-meander-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-elevation",
+    "name": "Isolated Seed Valley elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0.1,
+        "outMax": 0.86
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-canyon-relief"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-continentality",
+    "name": "Isolated Seed Valley continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "w06-seed-valley-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-roughness",
+    "name": "Isolated Seed Valley roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-drift-n",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.05,
+        "octaves": 1,
+        "salt": "canyon"
+      }
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-driver",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "blend",
+      "params": {
+        "weight": 0.8
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-continentality"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-drift-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-floor-lo",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.47,
+        "inMax": 0.5,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-driver"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-floor-hr",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.5,
+        "inMax": 0.53,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-driver"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-floor-hi",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-floor-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-floor",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-floor-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-floor-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-rim-a-lo",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.415,
+        "inMax": 0.44,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-driver"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-rim-a-hr",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.44,
+        "inMax": 0.465,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-driver"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-rim-a-hi",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-rim-a-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-rim-a",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-rim-a-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-rim-a-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-rim-b-lo",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.535,
+        "inMax": 0.56,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-driver"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-rim-b-hr",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.56,
+        "inMax": 0.5850000000000001,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-driver"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-rim-b-hi",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-rim-b-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-rim-b",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-rim-b-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-rim-b-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-rims",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-rim-a"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-rim-b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-notch-n",
+    "name": "Isolated Seed Valley roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.1,
+        "octaves": 1,
+        "salt": "notch"
+      }
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-notch",
+    "name": "Isolated Seed Valley roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.1,
+        "inMax": 0.2,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-notch-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-rims-gapped",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-rims"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-notch"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-plateau",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "constant",
+      "params": {
+        "value": 0.5
+      }
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-floor-cut",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-floor"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-floor"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-cut",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "subtract",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-plateau"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-floor-cut"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w06-seed-valley-x-canyon-relief",
+    "name": "Isolated Seed Valley geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-cut"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "w06-seed-valley-x-rims-gapped"
+        }
+      ]
+    }
+  }
+]

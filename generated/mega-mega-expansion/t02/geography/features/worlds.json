@@ -1,0 +1,273 @@
+[
+  {
+    "id": "tree-w01-k1-coast",
+    "name": "Pilgrimage Plain of Giant Roots coast",
+    "description": "root shores; the land channel that keeps the route on the roots",
+    "stage": "primary",
+    "kind": "coast",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "tree-w01-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "tree-w01-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "tree-w01-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "ridgeThreshold": 1,
+      "valleyConcavityThreshold": 0.08,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "tree-w02-k1-coast",
+    "name": "Realm of Underground Roots and Aquifers coast",
+    "description": "the underground sea shore",
+    "stage": "primary",
+    "kind": "coast",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "tree-w02-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "tree-w02-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "tree-w02-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "ridgeThreshold": 0.45,
+      "valleyConcavityThreshold": 0.08,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "tree-w02-k1-ridge",
+    "name": "Realm of Underground Roots and Aquifers ridge",
+    "description": "cave walls forming chambers and passages along the shore",
+    "stage": "primary",
+    "kind": "ridge",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "tree-w02-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "tree-w02-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "tree-w02-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "ridgeThreshold": 0.45,
+      "valleyConcavityThreshold": 0.08,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "tree-w03-k1-ridge",
+    "name": "Sap Caves and the Hollow City ridge",
+    "description": "shell walls",
+    "stage": "primary",
+    "kind": "ridge",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "tree-w03-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "tree-w03-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "tree-w03-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "ridgeThreshold": 0.6,
+      "valleyConcavityThreshold": 0.08,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "tree-w03-k2-trunk-circulation",
+    "name": "Sap Caves and the Hollow City trunk-circulation",
+    "stage": "secondary",
+    "kind": "settlement-connection",
+    "sources": [
+      {
+        "type": "biomeArchitecture",
+        "resource": "tree-w03-ecology"
+      },
+      {
+        "type": "macroFeatureNetwork",
+        "resource": "tree-w03-k1-ridge",
+        "stage": "primary"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "maxAnchors": 4,
+      "maxCandidateEdges": 6,
+      "maxExtraEdges": 1,
+      "maxFeatures": 4,
+      "maxPathLength": 128,
+      "maxRepairAttempts": 1,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000,
+      "maxWork": 1000000,
+      "extraEdgeRatio": 0,
+      "landWater": "land-only",
+      "regionBoundary": "allow"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "tree-w04-k1-coast",
+    "name": "Watershed Corridors of the Boughs coast",
+    "description": "rift shore; the land channel that keeps the journey on one bank",
+    "stage": "primary",
+    "kind": "coast",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "tree-w04-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "tree-w04-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "tree-w04-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "ridgeThreshold": 1,
+      "valleyConcavityThreshold": 0.08,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "tree-w05-k2-crown-bridges",
+    "name": "Flower Crown and the Cloud Lake crown-bridges",
+    "stage": "secondary",
+    "kind": "road",
+    "sources": [
+      {
+        "type": "biomeArchitecture",
+        "resource": "tree-w05-ecology"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "maxAnchors": 4,
+      "maxCandidateEdges": 6,
+      "maxExtraEdges": 1,
+      "maxFeatures": 4,
+      "maxPathLength": 128,
+      "maxRepairAttempts": 1,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000,
+      "maxWork": 1000000,
+      "extraEdgeRatio": 0,
+      "landWater": "land-only",
+      "regionBoundary": "allow"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "tree-w06-k1-coast",
+    "name": "The Dead Husk and Seed Heart coast",
+    "description": "rift shore; the land channel that keeps the journey on one bank",
+    "stage": "primary",
+    "kind": "coast",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "tree-w06-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "tree-w06-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "tree-w06-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "ridgeThreshold": 1,
+      "valleyConcavityThreshold": 0.08,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  }
+]

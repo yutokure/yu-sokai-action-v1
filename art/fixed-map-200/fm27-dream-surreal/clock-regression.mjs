@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { compileFixedTileDescriptor } from '../../../src/mods3/fixed-tile-compiler.js';
+const file='generated/fixed-map-200/fixed-map-200-fm27/maps/fm27-03.json';
+const map=JSON.parse(process.argv.includes('--baseline')?execFileSync('git',['show',`35dcc964:${file}`],{encoding:'utf8'}):await readFile(file,'utf8'));
+compileFixedTileDescriptor(structuredClone(map),{ownerPackId:'fixed-map-200-fm27'});
+const tint=(x,y)=>map.tileMap.bindings.wall[map.tileMap.wall[y*map.space.width+x]]?.appearance?.tint;
+assert.equal(tint(34,30),'#0e1119','shared dark hub');
+for(let n=1;n<=3;n++)assert.equal(tint(34,30-n),'#0e1119','minute hand points up');
+for(let n=1;n<=2;n++)assert.equal(tint(34-n,30),'#c43030','short hour hand left');
+assert.notEqual(tint(35,31),'#c43030','no detached horizontal hour stripe');
+assert.equal(tint(37,30),'#7a5a28','three-o-clock tick gives a cardinal reference');
+console.log('clock regression: 8 assertions PASS (production fixed-tile compiler; visual judgment remains independent)');

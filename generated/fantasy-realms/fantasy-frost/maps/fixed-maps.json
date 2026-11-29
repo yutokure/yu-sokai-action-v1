@@ -1,0 +1,64 @@
+[
+  {
+    "id": "giant-throne",
+    "name": "巨人王座",
+    "description": "空の巨人王座、極光、星門、人間寸法の門へ届く影を96×72で描く。広い空白の中で shelter、火、道標だけが生存と文化の秩序を示す。",
+    "tags": [
+      "frost",
+      "fantasy",
+      "fixed-tableau"
+    ],
+    "semanticRoles": [
+      "scene.visual"
+    ],
+    "traits": [
+      "fantasy",
+      "frozen",
+      "ice"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "frost",
+    "kind": "fixed-image",
+    "space": {
+      "mode": "fixed",
+      "width": 96,
+      "height": 72
+    },
+    "imageMap": {
+      "base": "assets/maps/frost-giant-throne-base.png",
+      "foreground": "assets/maps/frost-giant-throne-foreground.png",
+      "collision": "maps/frost-giant-throne-collision.bin",
+      "regionMap": "maps/frost-giant-throne-regions.png",
+      "pixelsPerTile": 24
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-giant-throne",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 151,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  }
+]

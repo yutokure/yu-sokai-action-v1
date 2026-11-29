@@ -1,0 +1,73 @@
+[
+  {
+    "id": "t07-w01-k1-river",
+    "name": "Old Capital on the River Plain river",
+    "description": "long rivers running from the rim down to one terminal lake, merging on the way",
+    "stage": "primary",
+    "kind": "river",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "t07-w01-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "t07-w01-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "t07-w01-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "riverSourceThreshold": 1,
+      "maxRiverSources": 40,
+      "minRiverLength": 6,
+      "maxPathLength": 128,
+      "maxFeatures": 96,
+      "ridgeThreshold": 1,
+      "valleyConcavityThreshold": 0.08,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "t07-w01-k1-watershed",
+    "name": "Old Capital on the River Plain watershed",
+    "description": "every basin outlet lies on the same terminal lake",
+    "stage": "primary",
+    "kind": "watershed",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "t07-w01-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "t07-w01-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "t07-w01-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "riverSourceThreshold": 6,
+      "maxRiverSources": 24,
+      "maxPathLength": 128,
+      "maxFeatures": 96,
+      "ridgeThreshold": 1,
+      "valleyConcavityThreshold": 0.08,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  }
+]

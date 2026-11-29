@@ -1,0 +1,50 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Yuソーカイアクション",
+  "version": "1.0.0",
+  "identifier": "com.yutokure.yusokaiaction",
+  "build": {
+    "frontendDist": "../tauri-dist",
+    "beforeDevCommand": "node tools/prepare-tauri-build.mjs --dev",
+    "beforeBuildCommand": "node tools/prepare-tauri-build.mjs"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Yuソーカイアクション",
+        "width": 1280,
+        "height": 720,
+        "minWidth": 640,
+        "minHeight": 360,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; worker-src 'self' blob:; frame-src 'self'; img-src 'self' blob: data: asset: http://asset.localhost; style-src 'self'; media-src 'self' blob: data: asset: http://asset.localhost http://127.0.0.1:* yu-music: http://yu-music.localhost; connect-src 'self' ipc: http://ipc.localhost http://127.0.0.1:* yu-music: http://yu-music.localhost",
+      "assetProtocol": {
+        "enable": true,
+        "scope": []
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "android": {
+      "debugApplicationIdSuffix": ".debug",
+      "minSdkVersion": 26
+    }
+  }
+}

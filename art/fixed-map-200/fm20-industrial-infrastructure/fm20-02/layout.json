@@ -1,0 +1,682 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM20-02",
+  "id": "fm20-02",
+  "name": "製鉄所",
+  "description": "炉前の熱と冷えた退避床を明確に分けた鋳造棟。炉列から伸びる封鎖された湯道を、二本の横断橋で越える。",
+  "tags": [
+    "fm-20",
+    "non-shipping-draft",
+    "industrial-infrastructure"
+  ],
+  "package": {
+    "id": "fixed-map-200-fm20",
+    "name": "FM-20 Industrial & Infrastructure (NON-SHIPPING DRAFT)",
+    "version": "0.1.0",
+    "author": "Fixed Map 200 / FM-20"
+  },
+  "legend": {
+    "floor": {
+      ".": {
+        "asset": "core:floor-hydraulic-plate",
+        "appearance": {
+          "palette": {
+            "panel": "#394c58",
+            "metal": "#526873",
+            "secondary": "#40535e",
+            "warning": "#596a6d",
+            "light": "#64777c",
+            "emissive": "#64777c"
+          }
+        }
+      },
+      "=": {
+        "asset": "core:floor-sterile-seam",
+        "appearance": {
+          "palette": {
+            "panel": "#68796f",
+            "metal": "#8b9b8f",
+            "secondary": "#677a71",
+            "warning": "#89988a",
+            "light": "#9baca0",
+            "emissive": "#9baca0"
+          }
+        }
+      },
+      ":": {
+        "asset": "core:floor-turbine-grid",
+        "appearance": {
+          "palette": {
+            "panel": "#394c58",
+            "metal": "#526873",
+            "secondary": "#40535e",
+            "warning": "#596a6d",
+            "light": "#64777c",
+            "emissive": "#64777c"
+          }
+        }
+      },
+      "+": {
+        "asset": "core:floor-cable-tray",
+        "appearance": {
+          "palette": {
+            "panel": "#394c58",
+            "metal": "#526873",
+            "secondary": "#40535e",
+            "warning": "#596a6d",
+            "light": "#64777c",
+            "emissive": "#64777c"
+          }
+        }
+      },
+      "r": {
+        "asset": "core:floor-cargo-rail",
+        "appearance": {
+          "palette": {
+            "base": "#263a43",
+            "secondary": "#475c65",
+            "line": "#9a9174",
+            "accent": "#879384",
+            "emissive": "#b7c8c8",
+            "outline": "#142029"
+          }
+        }
+      },
+      "s": {
+        "asset": "core:floor-scrap-composite",
+        "appearance": {
+          "palette": {
+            "panel": "#394c58",
+            "metal": "#526873",
+            "secondary": "#40535e",
+            "warning": "#596a6d",
+            "light": "#64777c",
+            "emissive": "#64777c"
+          }
+        }
+      },
+      "c": {
+        "asset": "core:floor-sterile-seam",
+        "appearance": {
+          "palette": {
+            "panel": "#4b6570",
+            "metal": "#78969e",
+            "secondary": "#3c5864",
+            "warning": "#748983",
+            "light": "#849da0",
+            "emissive": "#849da0"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:floor-drainage-mesh",
+        "appearance": {
+          "palette": {
+            "panel": "#394c58",
+            "metal": "#526873",
+            "secondary": "#40535e",
+            "warning": "#596a6d",
+            "light": "#64777c",
+            "emissive": "#64777c"
+          }
+        }
+      }
+    },
+    "wall": {
+      "#": {
+        "asset": "core:wall-laboratory-panel",
+        "appearance": {
+          "palette": {
+            "panel": "#15212b",
+            "metal": "#34454f",
+            "secondary": "#243640"
+          }
+        }
+      },
+      "P": {
+        "asset": "core:wall-utility-pipe-wall",
+        "appearance": {
+          "palette": {
+            "panel": "#15212b",
+            "metal": "#34454f",
+            "secondary": "#243640"
+          }
+        }
+      },
+      "T": {
+        "asset": "core:wall-turbine-wall",
+        "appearance": {
+          "palette": {
+            "panel": "#15212b",
+            "metal": "#34454f",
+            "secondary": "#243640"
+          }
+        }
+      },
+      "H": {
+        "asset": "core:wall-reactor-conduit",
+        "appearance": {
+          "palette": {
+            "panel": "#682f20",
+            "metal": "#ad6033",
+            "secondary": "#8e4027",
+            "light": "#ffbe66",
+            "emissive": "#ff9b45"
+          }
+        }
+      },
+      "C": {
+        "asset": "core:wall-containment-wall",
+        "appearance": {
+          "palette": {
+            "panel": "#153d4b",
+            "metal": "#386e80",
+            "secondary": "#235667",
+            "light": "#a6d9e0",
+            "emissive": "#7dbdc9"
+          }
+        }
+      },
+      "R": {
+        "asset": "core:wall-scrap-composite-wall",
+        "appearance": {
+          "palette": {
+            "panel": "#15212b",
+            "metal": "#34454f",
+            "secondary": "#243640"
+          }
+        }
+      }
+    },
+    "object": {
+      "m": {
+        "asset": "core:obstacle-machine-press",
+        "collision": "blocking"
+      },
+      "g": {
+        "asset": "core:obstacle-generator",
+        "collision": "blocking"
+      },
+      "b": {
+        "asset": "core:obstacle-boiler",
+        "collision": "blocking"
+      },
+      "t": {
+        "asset": "core:obstacle-storage-tank",
+        "collision": "blocking"
+      },
+      "p": {
+        "asset": "core:obstacle-pipe-junction",
+        "collision": "blocking"
+      },
+      "v": {
+        "asset": "core:obstacle-conveyor-machine",
+        "collision": "blocking"
+      },
+      "u": {
+        "asset": "core:obstacle-turbine",
+        "collision": "blocking"
+      },
+      "a": {
+        "asset": "core:obstacle-valve-station",
+        "collision": "blocking"
+      },
+      "k": {
+        "asset": "core:obstacle-cargo-crate",
+        "collision": "blocking"
+      },
+      "l": {
+        "asset": "core:obstacle-pallet-stack",
+        "collision": "blocking"
+      },
+      "f": {
+        "asset": "core:obstacle-safety-barricade",
+        "collision": "blocking"
+      },
+      "n": {
+        "asset": "core:obstacle-crane-base",
+        "collision": "blocking"
+      },
+      "e": {
+        "asset": "core:obstacle-clockwork-engine",
+        "collision": "blocking"
+      },
+      "h": {
+        "asset": "core:obstacle-furnace",
+        "collision": "blocking"
+      },
+      "j": {
+        "asset": "core:obstacle-scrap-heap",
+        "collision": "blocking"
+      },
+      "w": {
+        "asset": "core:obstacle-vehicle-wreck",
+        "collision": "blocking"
+      },
+      "q": {
+        "asset": "core:obstacle-brass-console",
+        "collision": "passable"
+      },
+      "z": {
+        "asset": "core:obstacle-steam-pump",
+        "collision": "blocking"
+      }
+    },
+    "decoration": {
+      "!": {
+        "asset": "core:decor-warning-stripe"
+      },
+      "?": {
+        "asset": "core:decor-hazard-symbol"
+      },
+      "o": {
+        "asset": "core:decor-oil-stain"
+      },
+      "r": {
+        "asset": "core:decor-rust-patch"
+      },
+      "i": {
+        "asset": "core:decor-rivet-line"
+      },
+      "p": {
+        "asset": "core:decor-pipe-segment"
+      },
+      "v": {
+        "asset": "core:decor-valve-wheel"
+      },
+      "g": {
+        "asset": "core:decor-pressure-gauge"
+      },
+      "c": {
+        "asset": "core:decor-cable-bundle"
+      },
+      "s": {
+        "asset": "core:decor-small-gear"
+      },
+      "t": {
+        "asset": "core:decor-steam-puff"
+      },
+      "h": {
+        "asset": "core:decor-chain-hook"
+      },
+      "b": {
+        "asset": "core:decor-blueprint"
+      },
+      "x": {
+        "asset": "core:decor-scrap-parts"
+      },
+      "l": {
+        "asset": "core:decor-cargo-label"
+      },
+      "m": {
+        "asset": "core:decor-monitor-screen"
+      },
+      "a": {
+        "asset": "core:decor-warning-beacon"
+      },
+      "d": {
+        "asset": "core:decor-drain-grate"
+      }
+    }
+  },
+  "terrain": [
+    "############################################",
+    "############################################",
+    "############################################",
+    "###############cccccccccccccc###############",
+    "###............cccccccccccccc............###",
+    "###............cccccccccccccc............###",
+    "###............cccccccccccccc............###",
+    "###............cccccccccccccc............###",
+    "###............cccccccccccccc............###",
+    "###....HHHH....cccccccccccccc....HHHH....###",
+    "###....HHHH......................HHHH....###",
+    "###....HHHH......................HHHH....###",
+    "###....HHHH......................HHHH....###",
+    "###....HHHH......................HHHH....###",
+    "###....HHHH......................HHHH....###",
+    "###....HHHH........ccccccc.......HHHH....###",
+    "###....HHHH........ccccccc.......HHHH....###",
+    "###....HHHH........ccccccc.......HHHH....###",
+    "###....HHHH........ccccccc.......HHHH....###",
+    "###....HHHH........ccccccc.......HHHH....###",
+    "###....HHHH........ccccccc.......HHHH....###",
+    "###....HHHH........ccccccc.......HHHH....###",
+    "###....HHHH........ccccccc.......HHHH....###",
+    "###.===============ccccccc==============.###",
+    "###.===============ccccccc==============.###",
+    "###.===============ccccccc==============.###",
+    "###.===============ccccccc==============.###",
+    "###....HHHH........ccccccc.......HHHH....###",
+    "###....HHHH........ccccccc.......HHHH....###",
+    "###....HHHH........ccccccc.......HHHH....###",
+    "###....HHHH........ccccccc.......HHHH....###",
+    "###....HHHH........ccccccc.......HHHH....###",
+    "###....HHHH........ccccccc.......HHHH....###",
+    "###....HHHH........ccccccc.......HHHH....###",
+    "###....HHHH......................HHHH....###",
+    "###....HHHH......................HHHH....###",
+    "###....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH....###",
+    "###....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH....###",
+    "###......................................###",
+    "###.====================================.###",
+    "###.====================================.###",
+    "###.====================================.###",
+    "###......................................###",
+    "###......................................###",
+    "############################################",
+    "############################################",
+    "############################################",
+    "############################################"
+  ],
+  "objects": [
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "..................h...h...h.................",
+    "............................................",
+    "............................................",
+    "..................h...h...h.................",
+    "............................................",
+    "............................................",
+    "............................................",
+    ".....q......................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    ".............b...............b..............",
+    "............................................",
+    "......................................k.....",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................"
+  ],
+  "decorations": [
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............!..................!............",
+    "............................................",
+    "................t...........t...............",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    ".....b......................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............!..................!............",
+    "............................................",
+    "..................?.......?.................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................",
+    "............................................"
+  ],
+  "visualScene": "fm20-02-scene",
+  "scene": {
+    "id": "fm20-02-scene",
+    "name": "製鉄所 — 炉の橙光と冷却床",
+    "coreStyle": {
+      "theme": "core:scene-industrial-factory",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#26343d",
+        "secondary": "#435967",
+        "line": "#90abb2",
+        "accent": "#e89743",
+        "emissive": "#ffbc70",
+        "outline": "#111c23",
+        "body": "#61747c",
+        "detail": "#b1c1c1",
+        "metal": "#9c8c7a",
+        "light": "#fff0c2",
+        "warning": "#f0b536",
+        "pipe": "#5e8592",
+        "surface": "#4e6570",
+        "trim": "#b6c7cd"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#ffcfab",
+      "ambientIntensity": 0.82,
+      "lights": [
+        {
+          "x": 18.5,
+          "y": 10.5,
+          "color": "#ff8844",
+          "radius": 5,
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 22.5,
+          "y": 10.5,
+          "color": "#ff8844",
+          "radius": 5,
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 26.5,
+          "y": 10.5,
+          "color": "#ff8844",
+          "radius": 5,
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 18.5,
+          "y": 13.5,
+          "color": "#ff8844",
+          "radius": 5,
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 22.5,
+          "y": 13.5,
+          "color": "#ff8844",
+          "radius": 5,
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 26.5,
+          "y": 13.5,
+          "color": "#ff8844",
+          "radius": 5,
+          "intensity": 0.5,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "colorGrading": [
+      {
+        "type": "contrast",
+        "strength": 0.08
+      },
+      {
+        "type": "vignette",
+        "strength": 0.12
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "M",
+    "spatialStructure": [
+      "Symmetry",
+      "Reveal"
+    ],
+    "densityClass": "medium",
+    "primaryLandmark": {
+      "description": "六連炉と二股の橙色湯道",
+      "type": "furnace-bank",
+      "viewOnly": true,
+      "accessAnchor": "primaryLandmarkAccess"
+    },
+    "themeStatement": "炉前の熱と冷えた退避床を明確に分けた鋳造棟。炉列から伸びる封鎖された湯道を、二本の横断橋で越える。",
+    "design": {
+      "fiction": "炉前の熱と冷えた退避床を明確に分けた鋳造棟。炉列から伸びる封鎖された湯道を、二本の横断橋で越える。",
+      "firstView": "炉列の橙光と左右に走る湯道、その手前の静かな灰色床。",
+      "landmark": "六連炉と二股の橙色湯道",
+      "landmarkType": "furnace-bank",
+      "structure": [
+        "Symmetry",
+        "Reveal"
+      ],
+      "density": "medium",
+      "route": "中央の冷却床から炉前の観察線まで北進。",
+      "sightline": "左右の湯道の間から六連炉が現れる。",
+      "movement": "広い中央退避床と左右の周回路、二箇所の横断橋。",
+      "quiet": "南端の冷却待ち床",
+      "decoration": "熱境界に警告線、炉脇に灰と蒸気、工具は調整場所に限定。",
+      "materials": "sterile-seam / hot reactor-conduit walls",
+      "atmosphere": "炉の橙光と冷却床",
+      "palette": {
+        "accent": "#e89743",
+        "emissive": "#ffbc70",
+        "metal": "#9c8c7a"
+      },
+      "ambient": "#ffcfab",
+      "hook": "通れる冷却床と通れない湯道を構図と衝突で一致させる。",
+      "difference": "熱の左右対称と二本の橋。"
+    },
+    "anchors": {
+      "entry": {
+        "x": 22,
+        "y": 24,
+        "passableRequired": true
+      },
+      "primaryLandmarkAccess": {
+        "x": 22,
+        "y": 18,
+        "passableRequired": true
+      },
+      "exit": {
+        "x": 22,
+        "y": 41,
+        "passableRequired": true
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "secondary",
+          "x": 14,
+          "y": 25,
+          "passableRequired": true
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "activity",
+          "x": 22,
+          "y": 24,
+          "passableRequired": true
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "quiet",
+          "x": 22,
+          "y": 40,
+          "passableRequired": true
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "exit"
+      ],
+      [
+        "entry",
+        "secondary"
+      ],
+      [
+        "entry",
+        "quiet"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "main",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "purpose": "中央の冷却床から炉前の観察線まで北進。",
+        "waypoints": [
+          [
+            22,
+            24
+          ],
+          [
+            22,
+            18
+          ]
+        ],
+        "minWidth": 3
+      }
+    ],
+    "intendedEnclosures": [],
+    "spawnPolicy": "Existing gameplay floor nearest map centre; entry is verified against the production spawn algorithm."
+  }
+}

@@ -1,0 +1,2064 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T11",
+  "categoryNameJa": "海洋・海底",
+  "packageId": "mega-mega-expansion-t11",
+  "version": "0.1.6",
+  "activeGates": [
+    "G11A",
+    "G11B"
+  ],
+  "visualBundleCategory": "T11",
+  "audioSceneId": "as-t11",
+  "atmosphereProfileId": "at-t11",
+  "biomes": [
+    {
+      "id": "t11-reef-flat",
+      "name": "Coral Reef Flat",
+      "description": "Genuine branching coral shoulders and their walkable rubble fringes.",
+      "tags": [
+        "mme",
+        "t11",
+        "reef-flat"
+      ],
+      "generator": "worldgen-biomes:coral-coast",
+      "visualScene": "mega-mega-expansion-t11:vs-t11-a"
+    },
+    {
+      "id": "t11-lagoon-sand",
+      "name": "Lagoon Sand",
+      "description": "Pale, clear sea-floor channels with occasional shell depressions.",
+      "tags": [
+        "mme",
+        "t11",
+        "lagoon-sand"
+      ],
+      "generator": "worldgen-biomes:coral-coast",
+      "visualScene": "mega-mega-expansion-t11:vs-t11-a"
+    },
+    {
+      "id": "t11-kelp-meadow",
+      "name": "Marine Meadow",
+      "description": "Sheltered marine vegetation and silty open patches.",
+      "tags": [
+        "mme",
+        "t11",
+        "kelp-meadow"
+      ],
+      "generator": "worldgen-biomes:coral-coast",
+      "visualScene": "mega-mega-expansion-t11:vs-t11-a"
+    },
+    {
+      "id": "t11-mineral-bed",
+      "name": "Mineral Sea-floor",
+      "description": "Mineral beds reserved for later thermal and trench Worlds.",
+      "tags": [
+        "mme",
+        "t11",
+        "mineral-bed"
+      ],
+      "generator": "worldgen-biomes:coral-coast",
+      "visualScene": "mega-mega-expansion-t11:vs-t11-a"
+    },
+    {
+      "id": "t11-drowned-stone",
+      "name": "Drowned Masonry",
+      "description": "Silt-covered artificial surfaces reserved for wrecks and drowned structures.",
+      "tags": [
+        "mme",
+        "t11",
+        "drowned-stone"
+      ],
+      "generator": "worldgen-biomes:coral-coast",
+      "visualScene": "mega-mega-expansion-t11:vs-t11-a"
+    },
+    {
+      "id": "t11-thermal-crust",
+      "name": "Hydrothermal Precipitate",
+      "description": "Walkable pale mineral aprons around genuine Worley nucleation rocks on the submerged crater floor.",
+      "tags": [
+        "mme",
+        "t11",
+        "thermal-crust"
+      ],
+      "generator": "worldgen-biomes:coral-coast",
+      "visualScene": "mega-mega-expansion-t11:vs-t11-a"
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "marine-focus",
+      "class": "primary",
+      "nameJa": "海底の目印",
+      "intent": "One required reachable place materialized in the World's actual marine structure."
+    },
+    {
+      "id": "sheltered-habitat",
+      "class": "secondary",
+      "nameJa": "流れの陰の生息域",
+      "intent": "Conditional spatial habitats, with no fixed real-map quota."
+    },
+    {
+      "id": "sea-floor-trace",
+      "class": "minor",
+      "nameJa": "海底の小さな発見",
+      "intent": "Optional shells, broken fragments and local traces can be absent, single or plural."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL04",
+      "resourceId": "pl04-kelp-recruitment",
+      "gate": "G11A",
+      "reason": "Original simplex/strict-threshold/one-step growth Raw outputs control mature kelp cores, recruitment canopy and current-scoured sand negative space.",
+      "budget": {
+        "cells": 30720,
+        "iterations": 16,
+        "nodes": 3
+      },
+      "outputs": {
+        "field": {
+          "node": "simplex",
+          "port": "field",
+          "type": "scalar-field"
+        },
+        "seeds": {
+          "node": "threshold",
+          "port": "mask",
+          "type": "binary-mask"
+        }
+      }
+    },
+    {
+      "plId": "PL12",
+      "resourceId": "pl12-wreck-drift",
+      "gate": "G11A",
+      "reason": "Genuine scattered rooms determine hold size/placement; nearest tunneling determines hull orientation and broken cargo drift; its exact raster conditions debris scour. Room floors are explicitly materialized by the wreck producer.",
+      "outputs": {
+        "rooms": {
+          "node": "scatter",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "paths": {
+          "node": "tunnel",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL41",
+      "resourceId": "pl41-mineral-nucleation",
+      "gate": "G11B",
+      "reason": "Original Runtime Worley .1/jitter1 → threshold .78 → dilate1. Actual field, nuclei and grown mask drive rock accretion, precipitate aprons and conditional thermal traces.",
+      "outputs": {
+        "field": {
+          "node": "worley",
+          "port": "field",
+          "type": "scalar-field"
+        },
+        "seeds": {
+          "node": "threshold",
+          "port": "mask",
+          "type": "binary-mask"
+        }
+      }
+    },
+    {
+      "plId": "PL18",
+      "resourceId": "pl18-drowned-city",
+      "gate": "G11B",
+      "reason": "All six original Runtime BSP/centroid/Delaunay/MST/path/mask endpoints remain genuine. Public ruins are World architecture within source districts, and the thin graph raster becomes backstreet traces.",
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "points": {
+          "node": "centroids",
+          "port": "points",
+          "type": "point-set"
+        },
+        "delaunay": {
+          "node": "delaunay",
+          "port": "graph",
+          "type": "graph"
+        },
+        "tree": {
+          "node": "mst",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      },
+      "budget": {
+        "cells": 4761,
+        "evaluations": 65536,
+        "iterations": 288,
+        "nodes": 6
+      }
+    }
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-11-01",
+      "slug": "ocean-w01",
+      "gate": "G11A",
+      "name": {
+        "ja": "珊瑚環礁の水路",
+        "en": "Channels of the Coral Atoll"
+      },
+      "geography": {
+        "preset": "G06",
+        "size": 128
+      },
+      "pipeline": {
+        "primary": "PL20",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "island-zonation",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "reef-flat",
+            "biome": "t11-reef-flat",
+            "share": 0.32,
+            "weight": 0.32
+          },
+          {
+            "id": "lagoon-sand",
+            "biome": "t11-lagoon-sand",
+            "share": 0.45,
+            "weight": 0.45
+          },
+          {
+            "id": "kelp-meadow",
+            "biome": "t11-kelp-meadow",
+            "share": 0.23,
+            "weight": 0.23
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "atoll-lagoon",
+          "dx": 0,
+          "dy": 0,
+          "role": "blocked-lagoon-shallow-ring",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": 0,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "lagoon-reef",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t11-w01-exploration",
+        "archetypeId": "braided-routes",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t11-w01-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t11-w01-atoll",
+        "floors": [
+          {
+            "milestone": "sunlit-outer-reef",
+            "requiredLandmarkIds": [
+              "lagoon-reef"
+            ]
+          },
+          {
+            "milestone": "sheltered-coral-shoulders",
+            "requiredLandmarkIds": [
+              "lagoon-reef"
+            ]
+          },
+          {
+            "milestone": "lagoon-meadows",
+            "requiredLandmarkIds": [
+              "lagoon-reef"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t11-a",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "G06 is an actual closed lagoon and outer abyss. The pale annular sea-floor is walkable without diving. Genuine PL20 DLA bodies accrete in the prevailing current, creating coral peninsulas, parallel sand channels and lee-side meadows; neither settlement court routes nor a root labyrinth is copied.",
+        "nearestExistingMatch": "worldgen-biomes:coral-coast"
+      },
+      "card": {
+        "summary": "A pale sand sea-floor winds between coral growth and a dark enclosed lagoon.",
+        "summaryJa": "暗い礁湖と外洋のあいだ、珊瑚の張り出しを回り、明るい砂底を辿る。",
+        "hooks": [
+          {
+            "ja": "珊瑚の枝と砂の水路が、環礁の内外を行き来する道をseedごとに作る。",
+            "en": "Coral branches and sand channels shape crossings between the inner and outer shores by seed."
+          },
+          {
+            "ja": "深い水は暗い障害、明るい砂底は歩ける海底。潜水や泳ぎは必要ない。",
+            "en": "Dark deep water is blocked; the pale sand sea-floor is walkable without diving or swimming."
+          },
+          {
+            "ja": "深いFloorでは珊瑚の肩が張り出し、流れの陰の海草床が広がる。",
+            "en": "Coral shoulders thicken and lee-side seagrass beds expand with Depth."
+          },
+          {
+            "ja": "貝の溜まる砂の窪地は、流れと礁の組合せによって無いことも、複数あることもある。",
+            "en": "Shell-bearing sand bowls may be absent or plural, conditioned by current and reef shelter."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "lagoon-reef"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t11-w01-stage-1",
+          "geographyPreset": "G06",
+          "generatorVariant": "t11-w01-physical-1",
+          "physicalPredicate": "T11-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t11:vs-t11-a"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t11-w01-stage-2",
+          "geographyPreset": "G06",
+          "generatorVariant": "t11-w01-physical-2",
+          "physicalPredicate": "T11-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t11:vs-t11-a"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t11-w01-stage-3",
+          "geographyPreset": "G06",
+          "generatorVariant": "t11-w01-physical-3",
+          "physicalPredicate": "T11-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t11:vs-t11-a"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "oceanContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "oceanContent": {
+        "schemaVersion": "t11-ocean-content-v1",
+        "world": "W01",
+        "geographyPreset": "G06",
+        "chapters": [
+          "陽光の外礁と砂の枝道",
+          "珊瑚の肩と流れの陰",
+          "礁湖縁の海草床"
+        ],
+        "destinationLandmarkId": "lagoon-reef",
+        "landmarkAsset": "core:obstacle-coral-column",
+        "places": [
+          {
+            "id": "lagoon-reef",
+            "nameJa": "礁湖を望む珊瑚柱",
+            "asset": "core:obstacle-coral-column"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL20",
+          "file": "authoring/mme/pipelines/stamps/pl20.stamps.json",
+          "fileSha256": "9f4bbc73f603023383dddf2e0757ef26fe02fcfd993c622e12fda46d7e1e6b64",
+          "projectionRevision": "pl20-coral-atoll-v2",
+          "stamps": [
+            {
+              "id": "a",
+              "width": 64,
+              "height": 64,
+              "outputHash": "c43a0234195076e0a91df9dc2f3baf4644a77a4e62b2d3f233a34025928ce61b",
+              "rows": [
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000011100000000000000000000000000000000",
+                "0000000000000000000000000000011111100000000000000000000000000000",
+                "0000000000000000000000000000011111100000000000000000000000000000",
+                "0000000000000000000000000000011111100000000000000000000000000000",
+                "0000000000000000000000000011111110000000000000000000000000000000",
+                "0000000000000000000000000011111100000000000000000000000000000000",
+                "0000000000000000000000000011111111100000000000000000000000000000",
+                "0000000000000000000000000011111111100000000000000000000000000000",
+                "0000000000000001110001110011111111100000000000000000000000000000",
+                "0000000000000001111001111001111111100000000000000000000000000000",
+                "0000000000000001111101111100011111100000000000000000000000000000",
+                "0000000000000000111100111101111110000000000000000000000000000000",
+                "0000000000000000111110011101111110000000000000000000000000000000",
+                "0000000000000111111110011111111111100000000000000000000000000000",
+                "0000000000001111111111011111111111100000000011100000000000000000",
+                "0000000000001111111111111111111111110000000011110000000000000000",
+                "0000000000001111111111111111111111110000000011110000000000000000",
+                "0000000000000111111111111111111111110000000011110000000000000000",
+                "0000000000000111111111110000111111111000111111100000000000000000",
+                "0000000000000111111111100000111011111111111111100000000000000000",
+                "0000000000000111111000000000000011111111111111000000000000000000",
+                "0000000000000000111000000000000011111111111111100000000000000000",
+                "0000000000000000000000000000001111111111111111111100000000000000",
+                "0000000000000000000000000000001111111111110011111100000000000000",
+                "0000000000000000000000000000001111111111000001111100000000000000",
+                "0000000000000000000000000000000011111111100000111100000000000000",
+                "0000000000000000000000000000000011111111100000011100000000000000",
+                "0000000000000000000000000000000111111111100000000000000000000000",
+                "0000000000000000000000000000001111100111000000000000000000000000",
+                "0000000000000000000000000000001111000111100000000000000000000000",
+                "0000000000000000000000000000001110001111100000000000000000000000",
+                "0000000000000000000000000000000000001111100000000000000000000000",
+                "0000000000000000000000000000000000001111100000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000",
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ]
+            },
+            {
+              "id": "b",
+              "width": 48,
+              "height": 48,
+              "outputHash": "22870df1b80b0e54ada8a870483f8794829f9ead91a4e7ee7957933429703c8c",
+              "rows": [
+                "000000000111111100000000000000000000000000000000",
+                "000000000111111110000000000000000000000000000000",
+                "000000000111111111000000000000000000000000000000",
+                "000000000111111111100000111000000000000000000000",
+                "000000000000000111110001111000000000000000000000",
+                "000000000011100011111011111000000000000000000000",
+                "000000000011111001111111111000000000000000000000",
+                "000000000011111011111111111000000000000000000000",
+                "000000000001111111111111111000000000000000000000",
+                "000000000001111111111111100000000000000000000000",
+                "000000000001111111111111100000000000000000000000",
+                "000000000000111111111111111000000000000000000000",
+                "000000000000111101111111111100000000000000000000",
+                "001111000000000000111111111100000000000000000000",
+                "001111100000000000001111111100000000000000000000",
+                "001111110000000000111111111100000000000000000000",
+                "000111111000000000111111111100000000000000000000",
+                "000111111000000000111111111100000000000000000000",
+                "000001111001110000011111100000000000000000000000",
+                "000001111101111000111111000000000001110000000000",
+                "001110111111111101111110000011101111111000000000",
+                "001111011111111111111111000111101111111100000000",
+                "001111101111111111111111110111111111111100000000",
+                "001111110111111111101111110111111111111100000000",
+                "011111111111111110011111111111111111111000000000",
+                "011111111111100001111111111111111011100000000000",
+                "011111111111000001111111111110000011100000000000",
+                "000011111111011111111011111110000000000000000000",
+                "000011111111011111110011111110011100000000000000",
+                "000011111100011111110011111110111100000000000000",
+                "000001110000011111110000111111111110011100000000",
+                "000000000000111100000000111111111111111100000000",
+                "000000000000111100000000111111111111111100000000",
+                "000000000000111000000011111111111111111000000000",
+                "000000000000000000000111111101111111110000000000",
+                "000000000000000000000111111111111110000000000000",
+                "000000000000000000000111111110011110000000000000",
+                "000000000000000000000111111110011111000000000000",
+                "000000000000000000001111100000011111110000000000",
+                "000000000000000000011111110000001111110000000000",
+                "000000000000000011111111110000001111111100000000",
+                "000000000000000011111111110000000111111100000000",
+                "000000000000000011111111110000001111111100000000",
+                "000000000000000001111111110000011111111110000000",
+                "000000000000111001111111100000011110111110000000",
+                "000000000001111111111111100000011100111110000000",
+                "000000000001111111111111100000000000000000000000",
+                "000000000001111111111111000000000000000000000000"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-11-02",
+      "slug": "ocean-w02",
+      "gate": "G11A",
+      "name": {
+        "ja": "海藻林の砂道",
+        "en": "Sand Paths in the Kelp Forest"
+      },
+      "geography": {
+        "preset": "G23",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL04",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "island-zonation",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "kelp-meadow",
+            "biome": "t11-kelp-meadow",
+            "share": 0.44,
+            "weight": 0.44
+          },
+          {
+            "id": "lagoon-sand",
+            "biome": "t11-lagoon-sand",
+            "share": 0.38,
+            "weight": 0.38
+          },
+          {
+            "id": "mineral-bed",
+            "biome": "t11-mineral-bed",
+            "share": 0.18,
+            "weight": 0.18
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "kelp-basin",
+          "dx": 0,
+          "dy": 0,
+          "role": "submarine-basin",
+          "weight": 1
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "ancient-holdfast",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t11-w02-exploration",
+        "archetypeId": "patch-discovery",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t11-w02-depth",
+        "modelId": "d5-surface-to-depth",
+        "progressionKey": "t11-w02-kelp-basin",
+        "floors": [
+          {
+            "milestone": "sunlit-recruitment-fringe",
+            "requiredLandmarkIds": [
+              "ancient-holdfast"
+            ]
+          },
+          {
+            "milestone": "sheltered-canopy-interior",
+            "requiredLandmarkIds": [
+              "ancient-holdfast"
+            ]
+          },
+          {
+            "milestone": "current-scoured-forest-gaps",
+            "requiredLandmarkIds": [
+              "ancient-holdfast"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t11-a",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Actual G23 abyss/seamounts carry original Runtime PL04 recruitment, not DLA coral reefs or a road graph. Separate thickets, young forest margins and current-scoured negative space vary by seed. Depth changes canopy extent/trunk recruitment and sand-wash width without prescribing a visit order.",
+        "nearestExistingMatch": "worldgen-biomes:kelp-coast"
+      },
+      "card": {
+        "summary": "Pale sand slips between tall kelp stands over a real sea-floor basin.",
+        "summaryJa": "海山と深淵のあいだ、海藻の林縁と流れの洗う砂の隙間を歩く。",
+        "hooks": [
+          {
+            "ja": "海藻の濃い塊と砂の開口が、seedで異なる見通しと脇道を作る。",
+            "en": "Kelp stands and sandy gaps produce changing sightlines and detours by seed."
+          },
+          {
+            "ja": "淡い砂と低い海草は歩ける床、海藻の幹と深淵は通れない障害。潜水は不要。",
+            "en": "Pale sand and low growth are walkable; kelp trunks and the abyss block movement without diving."
+          },
+          {
+            "ja": "密な林の奥では、やがて流れに洗われた広い砂の舌が現れる。",
+            "en": "Beyond denser canopy, wider current-scoured sand tongues emerge with Depth."
+          },
+          {
+            "ja": "貝の洗掘窪地は林縁と流れの条件が合う場所にだけ現れる。",
+            "en": "Shell washouts appear only where forest edge and current conditions align."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "ancient-holdfast"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t11-w02-stage-1",
+          "geographyPreset": "G23",
+          "generatorVariant": "t11-w02-physical-1",
+          "physicalPredicate": "T11-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t11:vs-t11-a"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t11-w02-stage-2",
+          "geographyPreset": "G23",
+          "generatorVariant": "t11-w02-physical-2",
+          "physicalPredicate": "T11-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t11:vs-t11-a"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t11-w02-stage-3",
+          "geographyPreset": "G23",
+          "generatorVariant": "t11-w02-physical-3",
+          "physicalPredicate": "T11-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t11:vs-t11-a"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "oceanContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "oceanContent": {
+        "schemaVersion": "t11-ocean-content-v1",
+        "world": "W02",
+        "geographyPreset": "G23",
+        "chapters": [
+          "光の届く海藻の林縁",
+          "流れの陰の濃い林冠",
+          "砂の舌と古い根留め"
+        ],
+        "destinationLandmarkId": "ancient-holdfast",
+        "landmarkAsset": "core:obstacle-kelp-trunk",
+        "places": [
+          {
+            "id": "ancient-holdfast",
+            "nameJa": "古い海藻の根留め",
+            "asset": "core:obstacle-kelp-trunk"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL04",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w02-kelp-recruitment",
+          "resourceRef": "mega-mega-expansion-t11:pl04-kelp-recruitment",
+          "projectionRevision": "pl04-kelp-canopy-v2"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w02-kelp-recruitment",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-11-03",
+      "slug": "ocean-w03",
+      "gate": "G11A",
+      "name": {
+        "ja": "沈没船の墓場",
+        "en": "Graveyard of Sunken Ships"
+      },
+      "geography": {
+        "preset": "G23",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL12",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "island-zonation",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "lagoon-sand",
+            "biome": "t11-lagoon-sand",
+            "share": 0.48,
+            "weight": 0.48
+          },
+          {
+            "id": "drowned-stone",
+            "biome": "t11-drowned-stone",
+            "share": 0.32,
+            "weight": 0.32
+          },
+          {
+            "id": "mineral-bed",
+            "biome": "t11-mineral-bed",
+            "share": 0.2,
+            "weight": 0.2
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "wreck-shelf",
+          "dx": 0,
+          "dy": 0,
+          "role": "submarine-wreck-field",
+          "weight": 1
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "silent-cargo-hold",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t11-w03-exploration",
+        "archetypeId": "patch-discovery",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t11-w03-depth",
+        "modelId": "d5-surface-to-depth",
+        "progressionKey": "t11-w03-wreck-shelf",
+        "floors": [
+          {
+            "milestone": "exposed-hulls",
+            "requiredLandmarkIds": [
+              "silent-cargo-hold"
+            ]
+          },
+          {
+            "milestone": "overlapping-cargo-decks",
+            "requiredLandmarkIds": [
+              "silent-cargo-hold"
+            ]
+          },
+          {
+            "milestone": "buried-ribs",
+            "requiredLandmarkIds": [
+              "silent-cargo-hold"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t11-a",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Actual G23 seabed and K1 carry PL12-sized holds expanded into tapered timber hulls. Nearest-tunnel direction determines heading; genuine tunnel raster conditions drifting cargo traces. Ruptured sides admit exploration from open sea floor. Source-conditioned settlement and burial change footprints, interiors and discoveries by seed and Floor.",
+        "nearestExistingMatch": "worldgen-biomes:coral-coast"
+      },
+      "card": {
+        "summary": "Broken timber hulls and quiet cargo holds settle onto a rifted sea floor.",
+        "summaryJa": "裂けた船腹から静かな貨物室へ。海底の砂地に、船の形と崩れ方を探す。",
+        "hooks": [
+          {
+            "ja": "先細りの船首、残った舷側、破口のある甲板がseedごとに別の沈船群を作る。",
+            "en": "Pointed bows, surviving sides and ruptured decks form a different wreck field for each seed."
+          },
+          {
+            "ja": "砂地と甲板は歩ける床、木の船殻と深淵は通れない障害。潜水は不要。",
+            "en": "Sand and decks are walkable; timber hull walls and the abyss block movement without diving."
+          },
+          {
+            "ja": "露出した船体から寄り重なる甲板、砂に埋もれた肋骨へ、Floorで残り方が変わる。",
+            "en": "Depth changes exposed hulls into overlapping decks and ribs returning to sediment."
+          },
+          {
+            "ja": "漂流した縄や船縁の海草は、実際の流出痕と残骸の位置に応じて現れる。",
+            "en": "Rope drift and marine growth follow actual source traces and the edges of settled timber."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "silent-cargo-hold"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t11-w03-stage-1",
+          "geographyPreset": "G23",
+          "generatorVariant": "t11-w03-physical-1",
+          "physicalPredicate": "T11-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t11:vs-t11-a"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t11-w03-stage-2",
+          "geographyPreset": "G23",
+          "generatorVariant": "t11-w03-physical-2",
+          "physicalPredicate": "T11-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t11:vs-t11-a"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t11-w03-stage-3",
+          "geographyPreset": "G23",
+          "generatorVariant": "t11-w03-physical-3",
+          "physicalPredicate": "T11-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t11:vs-t11-a"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "oceanContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "oceanContent": {
+        "schemaVersion": "t11-ocean-content-v1",
+        "world": "W03",
+        "geographyPreset": "G23",
+        "chapters": [
+          "露出した船腹と漂流貨物",
+          "重なり合う甲板と破れた船倉",
+          "砂へ還る肋骨と静かな船底"
+        ],
+        "destinationLandmarkId": "silent-cargo-hold",
+        "landmarkAsset": "core:obstacle-barrel-stack",
+        "places": [
+          {
+            "id": "silent-cargo-hold",
+            "nameJa": "静かな貨物船倉",
+            "asset": "core:obstacle-barrel-stack"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL12",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w03-wreck-drift",
+          "resourceRef": "mega-mega-expansion-t11:pl12-wreck-drift",
+          "projectionRevision": "pl12-wreck-graveyard-v3"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w03-wreck-drift",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-11-04",
+      "slug": "ocean-w04",
+      "gate": "G11B",
+      "name": {
+        "ja": "熱水域の鉱物庭",
+        "en": "Mineral Garden of the Thermal Sea"
+      },
+      "geography": {
+        "preset": "G11",
+        "size": 128
+      },
+      "pipeline": {
+        "primary": "PL41",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "coast-gradient",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "lagoon-sand",
+            "biome": "t11-lagoon-sand",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "mineral-bed",
+            "biome": "t11-mineral-bed",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "thermal-crust",
+            "biome": "t11-thermal-crust",
+            "share": 0.4,
+            "weight": 0.4
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "submerged-caldera",
+          "dx": 0,
+          "dy": 0,
+          "role": "submarine-mineral-rim",
+          "weight": 1
+        }
+      ],
+      "window": {
+        "x": -8,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "white-smoker",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t11-w04-exploration",
+        "archetypeId": "patch-discovery",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t11-w04-depth",
+        "modelId": "d5-surface-to-depth",
+        "progressionKey": "t11-w04-mineral-garden",
+        "floors": [
+          {
+            "milestone": "young-nucleation-aprons",
+            "requiredLandmarkIds": [
+              "white-smoker"
+            ]
+          },
+          {
+            "milestone": "coalescing-rock-gardens",
+            "requiredLandmarkIds": [
+              "white-smoker"
+            ]
+          },
+          {
+            "milestone": "spent-mineral-fans",
+            "requiredLandmarkIds": [
+              "white-smoker"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t11-a",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "A submerged G11 caldera has its actual central water and rising rim. Original PL41 nucleation bodies accrete into clustered basalt barriers with chalky precipitate skirts and interstitial clear sand. It has no coral branches, trunk forest, timber interiors, WFC corridor or BSP street. Depth changes physical accretion and mineral apron extent. Endpoints follow the completed landscape.",
+        "nearestExistingMatch": "worldgen-biomes:coral-coast"
+      },
+      "card": {
+        "summary": "Pale mineral aprons surround dark nucleation rocks on a submerged caldera.",
+        "summaryJa": "海底火口の縁と内海のあいだ、黒い鉱岩と白い沈殿の裾を回り込む。",
+        "hooks": [
+          {
+            "ja": "黒い鉱岩は通れない障害、白い沈殿と冷たい砂は歩ける海底。潜水は不要。",
+            "en": "Dark mineral rocks block movement; pale precipitate and cool sand are walkable sea floor without diving."
+          },
+          {
+            "ja": "鉱物の核が合流し、広い砂地や狭い岩間がseedごとに異なる位置に現れる。",
+            "en": "Nucleation bodies merge and leave broad sand or narrow interstices in different places by seed."
+          },
+          {
+            "ja": "若い沈殿域から合流した岩庭、古い鉱物扇へ、岩の衝突形と沈殿の幅が変わる。",
+            "en": "Depth changes rock collision and precipitate spread, from young aprons through coalesced gardens to spent mineral fans."
+          },
+          {
+            "ja": "白い鉱物の盆や副噴出口は、地理と核の条件が合う場所だけに現れる。",
+            "en": "Pale mineral bowls and satellite vents occur only where geography and nucleation conditions align."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "white-smoker"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t11-w04-stage-1",
+          "geographyPreset": "G11",
+          "generatorVariant": "t11-w04-physical-1",
+          "physicalPredicate": "T11-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t11:vs-t11-a"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t11-w04-stage-2",
+          "geographyPreset": "G11",
+          "generatorVariant": "t11-w04-physical-2",
+          "physicalPredicate": "T11-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t11:vs-t11-a"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t11-w04-stage-3",
+          "geographyPreset": "G11",
+          "generatorVariant": "t11-w04-physical-3",
+          "physicalPredicate": "T11-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t11:vs-t11-a"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "oceanContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "oceanContent": {
+        "schemaVersion": "t11-ocean-content-v1",
+        "world": "W04",
+        "geographyPreset": "G11",
+        "chapters": [
+          "若い鉱核と白い沈殿の裾",
+          "合流する黒い岩庭",
+          "冷えた鉱物扇と静かな噴出口"
+        ],
+        "destinationLandmarkId": "white-smoker",
+        "landmarkAsset": "core:obstacle-hydrothermal-vent",
+        "places": [
+          {
+            "id": "white-smoker",
+            "nameJa": "白い沈殿の噴出口",
+            "asset": "core:obstacle-hydrothermal-vent"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL41",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w04-mineral-nucleation",
+          "resourceRef": "mega-mega-expansion-t11:pl41-mineral-nucleation",
+          "projectionRevision": "pl41-thermal-garden-v2"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w04-mineral-nucleation",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-11-05",
+      "slug": "ocean-w05",
+      "gate": "G11B",
+      "name": {
+        "ja": "海溝縁の観測回廊",
+        "en": "Observation Corridors at the Trench Edge"
+      },
+      "geography": {
+        "preset": "G19",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL31",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "coast-gradient",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "lagoon-sand",
+            "biome": "t11-lagoon-sand",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "mineral-bed",
+            "biome": "t11-mineral-bed",
+            "share": 0.33,
+            "weight": 0.33
+          },
+          {
+            "id": "drowned-stone",
+            "biome": "t11-drowned-stone",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "canyon-survey",
+          "dx": 0,
+          "dy": 0,
+          "role": "submarine-canyon-observation",
+          "weight": 1
+        }
+      ],
+      "window": {
+        "x": -29,
+        "y": -29,
+        "width": 58,
+        "height": 58
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "trench-recorder",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t11-w05-exploration",
+        "archetypeId": "hub-and-spoke",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t11-w05-depth",
+        "modelId": "d5-surface-to-depth",
+        "progressionKey": "t11-w05-observation-shelf",
+        "floors": [
+          {
+            "milestone": "rim-survey-stations",
+            "requiredLandmarkIds": [
+              "trench-recorder"
+            ]
+          },
+          {
+            "milestone": "deep-instrument-fingers",
+            "requiredLandmarkIds": [
+              "trench-recorder"
+            ]
+          },
+          {
+            "milestone": "silent-maintenance-shelf",
+            "requiredLandmarkIds": [
+              "trench-recorder"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t11-a",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Formal G19 valley, two notched rims and unchanged macro water surround whole genuine Boundary WFC observation and maintenance shells. Open submarine shelf separates buildings; geography-conditioned metal survey fingers reach actual rim proximity. Shoreline ecology and canyon structural coordinates have separate meanings. Depth changes shell distribution, survey reach and equipment density without a prescribed visit order.",
+        "nearestExistingMatch": "worldgen-biomes:coral-coast"
+      },
+      "card": {
+        "summary": "Whole observation shells and metal survey fingers overlook a notched submarine canyon.",
+        "summaryJa": "切れ目のある海底の峡谷縁で、観測棟から金属の枝路へ。開放された砂地が保守棟と観測の先端を結ぶ。",
+        "hooks": [
+          {
+            "ja": "峡谷の谷筋と二つの崖縁、その切れ目を残した歩ける海底。潜水は不要。",
+            "en": "Walkable sea floor preserves the canyon valley, two rims and their notches without diving."
+          },
+          {
+            "ja": "観測棟と保守棟の壁・床・方向付き入口は、真正Boundary WFCを丸ごと保持する。",
+            "en": "Observation and maintenance shells preserve whole genuine Boundary WFC walls, floors and directional doors."
+          },
+          {
+            "ja": "金属の観測枝路は実際の崖へ近づく。海岸からの距離は海溝の深さとは別に扱う。",
+            "en": "Metal survey fingers approach actual rims; shoreline distance remains distinct from trench depth."
+          },
+          {
+            "ja": "Floorで棟の分布、枝路の長さ、観測機器の疎密が変わり、巡回順は固定しない。",
+            "en": "Depth changes station distribution, survey reach and equipment density without fixing a tour."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "trench-recorder"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t11-w05-stage-1",
+          "geographyPreset": "G19",
+          "generatorVariant": "t11-w05-physical-1",
+          "physicalPredicate": "T11-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t11:vs-t11-a"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t11-w05-stage-2",
+          "geographyPreset": "G19",
+          "generatorVariant": "t11-w05-physical-2",
+          "physicalPredicate": "T11-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t11:vs-t11-a"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t11-w05-stage-3",
+          "geographyPreset": "G19",
+          "generatorVariant": "t11-w05-physical-3",
+          "physicalPredicate": "T11-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t11:vs-t11-a"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "oceanContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "oceanContent": {
+        "schemaVersion": "t11-ocean-content-v1",
+        "world": "W05",
+        "geographyPreset": "G19",
+        "chapters": [
+          "峡谷縁の観測棟と開放砂地",
+          "長い計測枝路と保守の配線",
+          "静かな観測室と短い金属の指"
+        ],
+        "destinationLandmarkId": "trench-recorder",
+        "landmarkAsset": "core:obstacle-navigation-console",
+        "places": [
+          {
+            "id": "trench-recorder",
+            "nameJa": "海溝の記録卓",
+            "asset": "core:obstacle-navigation-console"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL31",
+          "file": "authoring/mme/content/sources/t11-trench-pl31.v1.json",
+          "fileSha256": "16fe2782a72ba23bea658ebd19bb04e77cc51c2eb449ebbecb5538dc86dcd613",
+          "projectionRevision": "pl31-trench-observatory-v1",
+          "templates": [
+            {
+              "id": "t11-trench-1",
+              "width": 6,
+              "height": 10,
+              "rows": [
+                "002000",
+                "001110",
+                "011110",
+                "011110",
+                "030010",
+                "001110",
+                "011115",
+                "411110",
+                "011110",
+                "000300"
+              ],
+              "rawOutputHash": "cedcbb8949b2bd3f7b96023ee26a939cf4b260f9598edc0e3443d581ca3a5f3a",
+              "artifactContentHash": "031e9e90dadb6f424eea185364c9110a84fb84d132db32ddbc5d541a0560a3f9",
+              "doorSidecarSha256": "b0469507ecb2348e88ac4df23bffde4a1bb12b384d2eb07afdee282ddd5acbd7",
+              "buildReceiptSha256": "99ebb76e3e479a7ee70a57f7c2e56a28a882fd770a454a6b8f68209212086485",
+              "buildSeed": 110501,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 110,
+                "nodes": 1,
+                "evaluations": 2226,
+                "cells": 60
+              }
+            },
+            {
+              "id": "t11-trench-2",
+              "width": 10,
+              "height": 6,
+              "rows": [
+                "0020000000",
+                "0111501020",
+                "4111011110",
+                "0101111110",
+                "4111111100",
+                "0000000300"
+              ],
+              "rawOutputHash": "d7a4baa3687e5f20495bbe8d5a45fb6457541cfb4ac1804d74fe36ca6d24fcca",
+              "artifactContentHash": "080542c7547717a0da9de63faa3a5d252c300b3f0f49acdf7213c6ff3363f875",
+              "doorSidecarSha256": "ad0f7be75d9867b65645a07c55d19455d36b6a60c1a78ca2f72df162ad440a54",
+              "buildReceiptSha256": "44ee214b4f6e3d72fd47353c8cff165f5726bf743ce3f473fb712fc5c2cbf0d4",
+              "buildSeed": 110502,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 109,
+                "nodes": 1,
+                "evaluations": 2213,
+                "cells": 60
+              }
+            },
+            {
+              "id": "t11-trench-3",
+              "width": 6,
+              "height": 14,
+              "rows": [
+                "000200",
+                "004150",
+                "010100",
+                "004150",
+                "010300",
+                "411010",
+                "011110",
+                "011110",
+                "410110",
+                "001110",
+                "003010",
+                "410110",
+                "011100",
+                "030000"
+              ],
+              "rawOutputHash": "8610986261df4b520f712d2b70109064fe262f14b48857c7b529b8c1e999e1d2",
+              "artifactContentHash": "52dcf7cebf7d2bcfee0f6ed41e3de29798bf5d6752bb974f9e3460c2376fe159",
+              "doorSidecarSha256": "edd3734108e247941e45347f30d53343da53d5f946d606cca1f25ad0edb7d1e8",
+              "buildReceiptSha256": "7bcd1761b5fa93d11dda37a76a8e6acb1bcf10db9d27787821b8eebc789366e5",
+              "buildSeed": 110503,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 152,
+                "nodes": 1,
+                "evaluations": 3202,
+                "cells": 84
+              }
+            },
+            {
+              "id": "t11-trench-4",
+              "width": 14,
+              "height": 6,
+              "rows": [
+                "00000020000000",
+                "41111011501010",
+                "01111101011110",
+                "01101041503010",
+                "01111101010115",
+                "03000300030300"
+              ],
+              "rawOutputHash": "c68eb8c1a19ecf4094456c122754fd1200a6252e38b7d96d1579b02441d2395d",
+              "artifactContentHash": "d95df1156a27dd02388d9163cf6c025692683a886d69b871a8c9d10091b3efea",
+              "doorSidecarSha256": "2e4a05b124cede10381a5c12dd468f557d0d110daa6218abc25fcfda44b960dd",
+              "buildReceiptSha256": "1d44dfd5bda4d6b48ff5cfb2ef1eb420a5b1687e8aef5ded0be13131f7654ebc",
+              "buildSeed": 110504,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 155,
+                "nodes": 1,
+                "evaluations": 3352,
+                "cells": 84
+              }
+            },
+            {
+              "id": "t11-trench-5",
+              "width": 8,
+              "height": 12,
+              "rows": [
+                "02020020",
+                "01010110",
+                "01111110",
+                "41111115",
+                "01111110",
+                "01011115",
+                "01110000",
+                "41001015",
+                "01500110",
+                "01015015",
+                "41110410",
+                "00300030"
+              ],
+              "rawOutputHash": "fb4f45e1bbc91021c4fd49e7c1392da7475348e03372512ec874877596baa779",
+              "artifactContentHash": "1697b742c7e01f77540a417e652223afca90def5db371f30cf9a3d92ccc385ab",
+              "doorSidecarSha256": "99bb8891d8812e162769fa3259efc35f21cf8b7a037a1bf2f77183e68bea3a83",
+              "buildReceiptSha256": "662dd5cb7607b2a742e593fe56bbec10633f4ad5e0dc7ce9c337f46f9d656c0a",
+              "buildSeed": 110505,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 190,
+                "nodes": 1,
+                "evaluations": 4068,
+                "cells": 96
+              }
+            },
+            {
+              "id": "t11-trench-6",
+              "width": 12,
+              "height": 8,
+              "rows": [
+                "020002000020",
+                "411111111110",
+                "030111100115",
+                "001111111010",
+                "410011111500",
+                "011111111015",
+                "011111101110",
+                "030003003000"
+              ],
+              "rawOutputHash": "9c178ce9630f6ce5ed54c56d1d5c4da2ae28657facee391447eaa7f06b84a4bd",
+              "artifactContentHash": "9a824dd99b14ee4e1edc3cd55dcc2fa47498d2b21f2bcb2e720740b1f7987654",
+              "doorSidecarSha256": "a12417a0c748a7b581e480c1cf24dbb152a7b05c44ed2e337aa00831ba499133",
+              "buildReceiptSha256": "dbac4c1d2c1ece2cf07c73eb8f5687f167638f9f721a170216c605d235f53184",
+              "buildSeed": 110506,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 189,
+                "nodes": 1,
+                "evaluations": 3939,
+                "cells": 96
+              }
+            },
+            {
+              "id": "t11-trench-7",
+              "width": 8,
+              "height": 8,
+              "rows": [
+                "02000000",
+                "01111115",
+                "41111110",
+                "01111115",
+                "00011110",
+                "01111110",
+                "00111115",
+                "00303030"
+              ],
+              "rawOutputHash": "9b417b28b589782aeb4a50fd1eef3d869e1a19198dcf4bafb92e1b5db0e29b66",
+              "artifactContentHash": "975f53a9445f87d610641fbe23836ff1608a8a8b9e278053e56c9b6219026ce3",
+              "doorSidecarSha256": "c57d6d882c65bd18d5e4ae7fa868189131d619f01ca6253b6b4b9d2e7cbf641a",
+              "buildReceiptSha256": "536596c7bd1d31087023efa7aff82789ff940b0c5dec5a49286587aafb00db5e",
+              "buildSeed": 110507,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 122,
+                "nodes": 1,
+                "evaluations": 2416,
+                "cells": 64
+              }
+            },
+            {
+              "id": "t11-trench-8",
+              "width": 10,
+              "height": 10,
+              "rows": [
+                "0200000200",
+                "0111000100",
+                "0301015010",
+                "0011110110",
+                "0010111115",
+                "0111111110",
+                "0101101110",
+                "4111111015",
+                "0111111110",
+                "0003030000"
+              ],
+              "rawOutputHash": "42e8e92d2305bd5710ebc65858fa981a3e38e393f98ec789995b90e5cad1504f",
+              "artifactContentHash": "441d6c041ece2135532eccf68ef8bfe7fef8f12764cb1be0a1183a5f309fdbdc",
+              "doorSidecarSha256": "e5e140d32e44f73d7291739f85c71c40ac96ae7d60f798228c903d003ceb6163",
+              "buildReceiptSha256": "587dab1d6b668f6f415a11dc85404a59acef1c4120639d5e152157b386dbccd7",
+              "buildSeed": 110508,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 203,
+                "nodes": 1,
+                "evaluations": 4292,
+                "cells": 100
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-11-06",
+      "slug": "ocean-w06",
+      "gate": "G11B",
+      "name": {
+        "ja": "水没都市の旧大通り",
+        "en": "Old Boulevard of the Drowned City"
+      },
+      "geography": {
+        "preset": "G33",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL18",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "lagoon-sand",
+            "biome": "t11-lagoon-sand",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "kelp-meadow",
+            "biome": "t11-kelp-meadow",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "drowned-stone",
+            "biome": "t11-drowned-stone",
+            "share": 0.4,
+            "weight": 0.4
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "civic-well",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t11-w06-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t11-w06-depth",
+        "modelId": "d5-surface-to-depth",
+        "progressionKey": "t11-w06-drowned-city",
+        "floors": [
+          {
+            "milestone": "recognizable-frontages",
+            "requiredLandmarkIds": [
+              "civic-well"
+            ]
+          },
+          {
+            "milestone": "breached-public-blocks",
+            "requiredLandmarkIds": [
+              "civic-well"
+            ]
+          },
+          {
+            "milestone": "silt-invaded-courts",
+            "requiredLandmarkIds": [
+              "civic-well"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t11-drowned-boulevard",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-09-06",
+        "rationale": "Genuine full64 formal G33 public K2 boulevard and world-origin twelve-cell grid meet complete six-output Runtime PL18. Broken masonry frontages and open public courts contrast with coast-conditioned silt and marine intrusion. This is outdoor ruined civic circulation with broad optional space and source-defined backstreet traces, rather than insulated cold chambers, racks, pallet approaches, a chained room tour or a colored warehouse."
+      },
+      "card": {
+        "summary": "Walk the old public boulevard between broken masonry blocks and marine-invaded civic courts.",
+        "summaryJa": "かつての大通りと欠けた街区を歩く。裏路地の先には砂に戻りつつある広場。",
+        "hooks": [
+          {
+            "ja": "大通りと石造街区の外を自由に回り込み、割れた入口から公共の空地へ。",
+            "en": "Circle the street blocks and enter public open ground through broken frontages."
+          },
+          {
+            "ja": "水面に見える外海は通れない境界。砂と石畳は歩ける海底。",
+            "en": "The outer water blocks movement; sand and old paving are walkable sea floor."
+          },
+          {
+            "ja": "階層により街区の倒壊と海からの砂・海藻の侵入が変わる。",
+            "en": "Depth changes collapsed boundaries and the spread of sand and marine growth."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "civic-well"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t11-w06-stage-1",
+          "geographyPreset": "G33",
+          "generatorVariant": "t11-w06-physical-1",
+          "physicalPredicate": "T11-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t11:t11-drowned-boulevard"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t11-w06-stage-2",
+          "geographyPreset": "G33",
+          "generatorVariant": "t11-w06-physical-2",
+          "physicalPredicate": "T11-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t11:t11-drowned-boulevard"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t11-w06-stage-3",
+          "geographyPreset": "G33",
+          "generatorVariant": "t11-w06-physical-3",
+          "physicalPredicate": "T11-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t11:t11-drowned-boulevard"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "oceanContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "oceanContent": {
+        "schemaVersion": "t11-ocean-content-v1",
+        "world": "W06",
+        "geographyPreset": "G33",
+        "chapters": [
+          "残る街路と石造の正面",
+          "割れた街区と公共の空地",
+          "砂と海藻の侵入した広場"
+        ],
+        "destinationLandmarkId": "civic-well",
+        "landmarkAsset": "core:obstacle-well",
+        "places": [
+          {
+            "id": "civic-well",
+            "nameJa": "水没した市民広場の井戸",
+            "asset": "core:obstacle-well"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL18",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w06-drowned-city",
+          "resourceRef": "mega-mega-expansion-t11:pl18-drowned-city",
+          "projectionRevision": "pl18-drowned-city-v2"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w06-drowned-city",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "G11A World01 and World02 implemented; World03–06 remain unimplemented.",
+    "PL20 heavy kernels execute only at build time; the source byte SHA and embedded rasters are checked by the official Builder.",
+    "The successor quantitative contract separates one required lagoon reef focus from optional secondary/minor scenery. Old counts/results are retained historically.",
+    "World02 executes original bounded Runtime Raw PL04; continuous simplex recruits young canopy even when the original strict mature mask is empty. The actual mask is never forged.",
+    "G11B World04 is an explicit G11/PL41 submarine mineral-garden candidate. World05/06 remain unimplemented. Prior W01–03 definitions are unchanged.",
+    "G11B World05 uses genuine whole build-time PL31 shells on formal64 G19; World06 remains unimplemented. Prior W01–04 rows and category assets are unchanged.",
+    "World06 retains full64 formal G33 patch-mosaic ownership, K2 road and twelve-cell grid. Its World-scoped ecology successor reads genuine existing K1 coast distance for physical silt/growth instead of relabelling formal zoning as coast-gradient. Original five Worlds and six Biomes/three archetypes are unchanged."
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#70b3aa",
+            "strength": 0.13
+          }
+        ],
+        "coreStyle": {
+          "theme": "core:scene-waterways-coast",
+          "decorationDensity": 0.15,
+          "palette": {
+            "accent": "#a3bca2",
+            "base": "#8da69d",
+            "secondary": "#c5d2bf",
+            "line": "#3c5655",
+            "outline": "#203a3e",
+            "body": "#6c9d8f",
+            "metal": "#789494",
+            "emissive": "#d6e8c9",
+            "light": "#d8f0dc",
+            "leaf": "#447a68"
+          }
+        },
+        "decorationSets": [],
+        "description": "The full formal city survey grid, a real public road, broken masonry courts, pale stone backstreets, sand and seaweed intrusion. Quiet green underwater light over civic ruins.",
+        "id": "t11-drowned-boulevard",
+        "lighting": {
+          "ambientColor": "#d6eee1",
+          "ambientIntensity": 0.96
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "水没都市の旧大通り / Drowned Public Boulevard",
+        "particleEmitters": [
+          "pe-t11-bubbles"
+        ],
+        "surfaceTreatmentSets": [
+          "st-t11-sand-ripples",
+          "st-t11-caustics",
+          "st-t11-shallow-drop",
+          "st-t11-drop-shadow"
+        ],
+        "tags": [
+          "mme",
+          "t11",
+          "world06",
+          "drowned-city",
+          "public-streets",
+          "quiet-marine"
+        ]
+      }
+    ]
+  }
+}

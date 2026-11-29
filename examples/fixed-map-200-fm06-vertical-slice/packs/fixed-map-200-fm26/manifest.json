@@ -1,0 +1,47 @@
+{
+  "api": "3.0",
+  "kind": "map-visual",
+  "id": "fixed-map-200-fm26",
+  "name": "Fixed Map 200 FM26 — FM-06 Vertical Slice (NON-SHIPPING)",
+  "version": "0.7.0",
+  "author": "Yu Sokai Action Project",
+  "description": "FM-06 vertical slice (Core Visual update redesign): 月光大聖堂 (inheritance candidate FM26-06). Non-shipping; FM-26 owns the production pack.",
+  "mediaProfile": "normal",
+  "features": [
+    "core-procedural-assets-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    },
+    {
+      "pack": "fantasy-shadow",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:materials",
+        "audioScene:audio-lunar-mausoleum"
+      ]
+    }
+  ],
+  "content": {
+    "fixedMaps": [
+      "maps/fm26-06.json"
+    ],
+    "visualScenes": "visuals/scenes.json"
+  },
+  "exports": {
+    "fixedMap": [
+      "fm26-06"
+    ],
+    "visualScene": [
+      "fm26-06-moonlight"
+    ]
+  }
+}

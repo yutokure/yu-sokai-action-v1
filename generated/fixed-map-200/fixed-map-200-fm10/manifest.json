@@ -1,0 +1,65 @@
+{
+  "api": "3.0",
+  "kind": "map-visual",
+  "id": "fixed-map-200-fm10",
+  "name": "Fixed Map 200 FM10 — JRPG Towns",
+  "version": "1.0.0",
+  "author": "Yu Sokai Action Project",
+  "description": "Fixed Map 200 Production Gate FM-10: ten hand-authored fixed-tile JRPG town and settlement maps (城下町の中央広場 … 辺境の交易所). Shared Standard Tiles materials and Core procedural objects / decorations are referenced, never copied.",
+  "mediaProfile": "normal",
+  "features": [
+    "core-procedural-assets-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    }
+  ],
+  "content": {
+    "fixedMaps": [
+      "maps/fm10-01.json",
+      "maps/fm10-02.json",
+      "maps/fm10-03.json",
+      "maps/fm10-04.json",
+      "maps/fm10-05.json",
+      "maps/fm10-06.json",
+      "maps/fm10-07.json",
+      "maps/fm10-08.json",
+      "maps/fm10-09.json",
+      "maps/fm10-10.json"
+    ],
+    "visualScenes": "visuals/scenes.json"
+  },
+  "exports": {
+    "fixedMap": [
+      "fm10-01",
+      "fm10-02",
+      "fm10-03",
+      "fm10-04",
+      "fm10-05",
+      "fm10-06",
+      "fm10-07",
+      "fm10-08",
+      "fm10-09",
+      "fm10-10"
+    ],
+    "visualScene": [
+      "fm10-01-festival",
+      "fm10-02-hearthlight",
+      "fm10-03-forgeglow",
+      "fm10-04-moonlit-curios",
+      "fm10-05-seamist",
+      "fm10-06-ridge-morning",
+      "fm10-07-golden-lake",
+      "fm10-08-glowforest",
+      "fm10-09-lava-deep",
+      "fm10-10-noon-dust"
+    ]
+  }
+}

@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 1,
+  "policy": {
+    "sourceRole": "ImageGen outputs are art-direction and source artwork; deterministic tools own seams, 47 masks, atlas coordinates, collision, and region IDs.",
+    "prohibited": [
+      "readable text",
+      "watermarks",
+      "unintended people",
+      "recognizable existing-IP designs",
+      "gore"
+    ],
+    "sourceOriginalsRemainInCodexGeneratedImages": true
+  },
+  "assets": [
+    {
+      "id": "sylvan-style-anchor-v1",
+      "realm": "sylvan",
+      "kind": "style-anchor",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-09",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/sylvan/style-anchor.png",
+      "prompt": "Wide environmental key art for the Sylvan Faerie Realm: ancient heart-tree embracing a dormant circular star gate, moss-covered lost roads, moonlit clearing, thorn-scarred transition, bioluminescent mushrooms, pollen and vine bridges; no characters, text, UI, watermark or gore; readable ground versus blocking roots; emerald, moon-silver, muted violet and warm dappled light.",
+      "review": {
+        "readableTraversal": true,
+        "realmLawVisible": true,
+        "sharedMotifsVisible": [
+          "star-gate",
+          "ring",
+          "lost-road"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Strong separation of quiet green road, moonlit wonder, and violet thorn wound. Suitable as palette/material/form anchor."
+      },
+      "postprocess": [
+        "none yet"
+      ]
+    },
+    {
+      "id": "sylvan-queen-heart-garden-fixed-v1",
+      "realm": "sylvan",
+      "kind": "fixed-map-source",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-09",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/sylvan/fixed-map.png",
+      "prompt": "Strict orthographic top-down 4:3 fixed map painting for the Queen's Heart-Tree Garden: circular walkable garden, central living-wood star gate, moon pool, violet thorn quarter, mushroom groves and three entrances; no horizon, characters, text, UI, grid or watermark.",
+      "review": {
+        "trueTopDown": true,
+        "readableTraversal": true,
+        "localesVisible": [
+          "fringe",
+          "threshold",
+          "wound",
+          "heart",
+          "echo"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Suitable fixed-map source. Collision and 1px region map remain deterministic outputs."
+      },
+      "postprocess": [
+        "crop/resample to 2304x1728",
+        "deterministic collision-safe tonal overlay",
+        "separate deterministic foreground"
+      ]
+    },
+    {
+      "id": "crown-style-anchor-v1",
+      "realm": "crown",
+      "kind": "style-anchor",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/crown/style-anchor.png",
+      "prompt": "Ruined royal capital whose roads, plazas and concentric walls survive; farm fringe, battle scar, empty civic heart and pale-stone/bronze star gate; no people, text, watermark or gore.",
+      "review": {
+        "readableTraversal": true,
+        "realmLawVisible": true,
+        "sharedMotifsVisible": [
+          "star-gate",
+          "rings",
+          "lost-road"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Strong settlement hierarchy and road axes; accepted."
+      },
+      "postprocess": [
+        "none yet"
+      ]
+    },
+    {
+      "id": "arcane-style-anchor-v1",
+      "realm": "arcane",
+      "kind": "style-anchor",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/arcane/style-anchor.png",
+      "prompt": "Abandoned magical academy, impossible library, rune transit, crystal leak wound, golem workshop and brass astronomical star gate; no people, readable text, watermark or gore.",
+      "review": {
+        "readableTraversal": true,
+        "realmLawVisible": true,
+        "sharedMotifsVisible": [
+          "star-gate",
+          "ritual-rings",
+          "rune-road"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Excellent material separation and local-scene range; accepted."
+      },
+      "postprocess": [
+        "none yet"
+      ]
+    },
+    {
+      "id": "celestial-style-anchor-v2",
+      "realm": "celestial",
+      "kind": "style-anchor",
+      "status": "accepted-after-edit",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in edit",
+      "projectPath": "art/fantasy-realms/celestial/style-anchor.png",
+      "prompt": "Celestial pilgrimage terraces, cloud islands, lunar basin and alabaster/gold dawn gate; edit removed a signature-like mark; no people, text, watermark or gore.",
+      "review": {
+        "readableTraversal": true,
+        "realmLawVisible": true,
+        "sharedMotifsVisible": [
+          "dawn-star-gate",
+          "rings",
+          "pilgrim-road"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "First version rejected for signature-like lower-left text; edited version re-inspected and accepted."
+      },
+      "postprocess": [
+        "signature-like artifact removed with ImageGen edit"
+      ]
+    },
+    {
+      "id": "crown-throne-forecourt-fixed-v1",
+      "realm": "crown",
+      "kind": "fixed-map-source",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/crown/fixed-map.png",
+      "prompt": "True top-down 4:3 Throne Forecourt with axial road, concentric plaza, abandoned market, battle scar, memorial garden, sealed palace and pale-stone/bronze star gate; no text, people, watermark or gore.",
+      "review": {
+        "trueTopDown": true,
+        "readableTraversal": true,
+        "localesVisible": [
+          "fringe",
+          "threshold",
+          "wound",
+          "heart",
+          "echo"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Accepted."
+      },
+      "postprocess": [
+        "crop/resample to 2304x1728",
+        "deterministic collision and region overlay"
+      ]
+    },
+    {
+      "id": "arcane-grand-magic-circle-fixed-v1",
+      "realm": "arcane",
+      "kind": "fixed-map-source",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/arcane/fixed-map.png",
+      "prompt": "True top-down 4:3 Grand Magic Circle with library fringe, rune transit, crystal wound, golem court, cyan ritual heart and brass observatory gate; no readable text, people, watermark or gore.",
+      "review": {
+        "trueTopDown": true,
+        "readableTraversal": true,
+        "localesVisible": [
+          "fringe",
+          "threshold",
+          "wound",
+          "heart",
+          "echo"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Stopped golems read as environmental machinery; accepted."
+      },
+      "postprocess": [
+        "crop/resample to 2304x1728",
+        "deterministic collision and region overlay"
+      ]
+    },
+    {
+      "id": "celestial-gate-of-dawn-fixed-v1",
+      "realm": "celestial",
+      "kind": "fixed-map-source",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/celestial/fixed-map.png",
+      "prompt": "True top-down 4:3 Gate of Dawn with pilgrimage bridges, cloud terraces, ruin quarter, moon basin, light garden and immense alabaster/gold gate; no text, people, angels, watermark or gore.",
+      "review": {
+        "trueTopDown": true,
+        "readableTraversal": true,
+        "localesVisible": [
+          "fringe",
+          "threshold",
+          "wound",
+          "heart",
+          "echo"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Gate elevation occupies blocking right edge; traversable network remains top-down and readable. Accepted."
+      },
+      "postprocess": [
+        "crop/resample to 2304x1728",
+        "deterministic collision and region overlay"
+      ]
+    },
+    {
+      "id": "sunlands-style-anchor-v1",
+      "realm": "sunlands",
+      "kind": "style-anchor",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/sunlands/style-anchor.png",
+      "prompt": "Golden desert realm with caravan lost roads, oasis terraces, buried palace ruins and a turquoise-gold star gate; no text, people, watermark or gore.",
+      "review": {
+        "readableTraversal": true,
+        "realmLawVisible": true,
+        "sharedMotifsVisible": [
+          "star-gate",
+          "rings",
+          "caravan-road"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Distinct heat, oasis relief and monumental ruin zones; accepted."
+      },
+      "postprocess": [
+        "none yet"
+      ]
+    },
+    {
+      "id": "jade-style-anchor-v1",
+      "realm": "jade",
+      "kind": "style-anchor",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/jade/style-anchor.png",
+      "prompt": "Jade bamboo realm with mist valleys, river paths, pavilions, spirit lights and a circular jade dragon gate; no text, people, watermark or gore.",
+      "review": {
+        "readableTraversal": true,
+        "realmLawVisible": true,
+        "sharedMotifsVisible": [
+          "star-gate",
+          "rings",
+          "river-road"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Bamboo rhythm, curved paths, water and spirit-light accents create a calm-to-mystic gradient; accepted."
+      },
+      "postprocess": [
+        "none yet"
+      ]
+    },
+    {
+      "id": "frost-style-anchor-v1",
+      "realm": "frost",
+      "kind": "style-anchor",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/frost/style-anchor.png",
+      "prompt": "Frozen giant realm with tundra tracks, survival shelters, aurora fields, ancient giant tools and a blue-ice star gate; no text, people, watermark or gore.",
+      "review": {
+        "readableTraversal": true,
+        "realmLawVisible": true,
+        "sharedMotifsVisible": [
+          "star-gate",
+          "rings",
+          "snow-road"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Scale contrast and warm shelter lights preserve legibility in the cold palette; accepted."
+      },
+      "postprocess": [
+        "none yet"
+      ]
+    },
+    {
+      "id": "deepforge-style-anchor-v1",
+      "realm": "deepforge",
+      "kind": "style-anchor",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/deepforge/style-anchor.png",
+      "prompt": "Deep forge realm with layered mines, furnace halls, crystal caverns, fungal tunnels and an iron-brass star gate; no text, people, watermark or gore.",
+      "review": {
+        "readableTraversal": true,
+        "realmLawVisible": true,
+        "sharedMotifsVisible": [
+          "star-gate",
+          "rings",
+          "mine-road"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Strong depth layering, material hierarchy and hot/cool landmark contrast; accepted."
+      },
+      "postprocess": [
+        "none yet"
+      ]
+    },
+    {
+      "id": "sunlands-golden-palace-fixed-v1",
+      "realm": "sunlands",
+      "kind": "fixed-map-source",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/sunlands/fixed-map.png",
+      "prompt": "True top-down 4:3 Golden Palace of the Noon Sun with caravan fringe, ruined bazaar threshold, glass-sand wound, turquoise star-gate heart and oasis echo district; no text, people, watermark or gore.",
+      "review": {
+        "trueTopDown": true,
+        "readableTraversal": true,
+        "localesVisible": [
+          "fringe",
+          "threshold",
+          "wound",
+          "heart",
+          "echo"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Exceptional path continuity and five-zone color separation; accepted."
+      },
+      "postprocess": [
+        "crop/resample to 2304x1728",
+        "deterministic collision and region overlay"
+      ]
+    },
+    {
+      "id": "jade-dragon-gate-courtyard-fixed-v1",
+      "realm": "jade",
+      "kind": "fixed-map-source",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/jade/fixed-map.png",
+      "prompt": "True top-down 4:3 Dragon Gate Courtyard with bamboo fringe, pavilion threshold, violet storm wound, carved-jade gate heart and river-pool echo district; no calligraphy, text, people, watermark or gore.",
+      "review": {
+        "trueTopDown": true,
+        "readableTraversal": true,
+        "localesVisible": [
+          "fringe",
+          "threshold",
+          "wound",
+          "heart",
+          "echo"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Curved route network and water/cliff boundaries are visually clear; accepted."
+      },
+      "postprocess": [
+        "crop/resample to 2304x1728",
+        "deterministic collision and region overlay"
+      ]
+    },
+    {
+      "id": "frost-giant-kings-throne-fixed-v1",
+      "realm": "frost",
+      "kind": "fixed-map-source",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/frost/fixed-map.png",
+      "prompt": "True top-down 4:3 Giant King's Throne with warm shelter fringe, giant-tool threshold, aurora glacier wound, empty throne and blue-ice gate heart, and memorial hot-spring echo district; no runes, text, giants, people, watermark or gore.",
+      "review": {
+        "trueTopDown": true,
+        "readableTraversal": true,
+        "localesVisible": [
+          "fringe",
+          "threshold",
+          "wound",
+          "heart",
+          "echo"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Strong scale cue and warm/cold navigation contrast; accepted."
+      },
+      "postprocess": [
+        "crop/resample to 2304x1728",
+        "deterministic collision and region overlay"
+      ]
+    },
+    {
+      "id": "deepforge-great-furnace-heart-fixed-v1",
+      "realm": "deepforge",
+      "kind": "fixed-map-source",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/deepforge/fixed-map.png",
+      "prompt": "True top-down 4:3 Great Furnace Heart with fungal-pool fringe, ore hall threshold, crystal cave-in wound, blazing furnace and iron star-gate heart, and reservoir smithy echo district; no runes, text, people, watermark or gore.",
+      "review": {
+        "trueTopDown": true,
+        "readableTraversal": true,
+        "localesVisible": [
+          "fringe",
+          "threshold",
+          "wound",
+          "heart",
+          "echo"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Walkways, hot furnace core, cool fringe and violet wound remain distinct; accepted."
+      },
+      "postprocess": [
+        "crop/resample to 2304x1728",
+        "deterministic collision and region overlay"
+      ]
+    },
+    {
+      "id": "tidemire-style-anchor-v1",
+      "realm": "tidemire",
+      "kind": "style-anchor",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/tidemire/style-anchor.png",
+      "prompt": "Tidal wetland ruled by water level, with reed marsh, causeways, drowned settlements, storm wound, bioluminescent brine and a pearl-copper star gate; no text, people, watermark or gore.",
+      "review": {
+        "readableTraversal": true,
+        "realmLawVisible": true,
+        "sharedMotifsVisible": [
+          "star-gate",
+          "ripple-rings",
+          "causeway-road"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Water-depth gradient and raised routes are exceptionally legible; accepted."
+      },
+      "postprocess": [
+        "none yet"
+      ]
+    },
+    {
+      "id": "ruins-style-anchor-v1",
+      "realm": "ruins",
+      "kind": "style-anchor",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/ruins/style-anchor.png",
+      "prompt": "Palimpsest landscape of stacked civilizations, lost roads, aqueducts, mosaic wound, observatory terraces and a mismatched-era star gate; no inscriptions, text, people, watermark or gore.",
+      "review": {
+        "readableTraversal": true,
+        "realmLawVisible": true,
+        "sharedMotifsVisible": [
+          "star-gate",
+          "archive-rings",
+          "excavated-road"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Civilizational layers remain readable through material and elevation changes; accepted."
+      },
+      "postprocess": [
+        "none yet"
+      ]
+    },
+    {
+      "id": "shadow-style-anchor-v1",
+      "realm": "shadow",
+      "kind": "style-anchor",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/shadow/style-anchor.png",
+      "prompt": "Umbral mirror realm where physical darkness bends roads, with mirror colonnades, void wound, other-sky pools, silver fungi and an eclipse star gate; no humanoid shadows, faces, text, people, watermark or gore.",
+      "review": {
+        "readableTraversal": true,
+        "realmLawVisible": true,
+        "sharedMotifsVisible": [
+          "eclipse-gate",
+          "reflection-rings",
+          "black-glass-road"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Ground remains navigable despite the low-key palette; accepted."
+      },
+      "postprocess": [
+        "none yet"
+      ]
+    },
+    {
+      "id": "infernal-style-anchor-v1",
+      "realm": "infernal",
+      "kind": "style-anchor",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/infernal/style-anchor.png",
+      "prompt": "Cinder Dominion shaped by heat and pressure, with basalt refuge, military roads, lava channels, siege wound, fortress rings and black-iron molten-gold star gate; no demons, skulls, pentagrams, text, people, watermark or gore.",
+      "review": {
+        "readableTraversal": true,
+        "realmLawVisible": true,
+        "sharedMotifsVisible": [
+          "star-gate",
+          "fortress-rings",
+          "military-road"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Cooled stone path hierarchy stays clear between high-luminance heat sources; accepted."
+      },
+      "postprocess": [
+        "none yet"
+      ]
+    },
+    {
+      "id": "tidemire-drowned-throne-fixed-v1",
+      "realm": "tidemire",
+      "kind": "fixed-map-source",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/tidemire/fixed-map.png",
+      "prompt": "True top-down 4:3 Drowned Throne with reed fringe, causeway threshold, storm wound, dry-ring pearl throne and tidal star gate, and drowned palace echo quarter; no text, people, watermark or gore.",
+      "review": {
+        "trueTopDown": true,
+        "readableTraversal": true,
+        "localesVisible": [
+          "fringe",
+          "threshold",
+          "wound",
+          "heart",
+          "echo"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Dry paths, wading terraces and deep-water hazards are distinct; accepted."
+      },
+      "postprocess": [
+        "crop/resample to 2304x1728",
+        "deterministic collision and region overlay"
+      ]
+    },
+    {
+      "id": "ruins-oracle-plaza-fixed-v1",
+      "realm": "ruins",
+      "kind": "fixed-map-source",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/ruins/fixed-map.png",
+      "prompt": "True top-down 4:3 Oracle Plaza with excavation fringe, aqueduct threshold, red-mosaic collapse wound, blank-centered layered star-chart heart and archive-water-garden echo; no inscriptions, text, people, watermark or gore.",
+      "review": {
+        "trueTopDown": true,
+        "readableTraversal": true,
+        "localesVisible": [
+          "fringe",
+          "threshold",
+          "wound",
+          "heart",
+          "echo"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Roads span multiple masonry eras while keeping a clear traversable spine; accepted."
+      },
+      "postprocess": [
+        "crop/resample to 2304x1728",
+        "deterministic collision and region overlay"
+      ]
+    },
+    {
+      "id": "shadow-lunar-mausoleum-fixed-v1",
+      "realm": "shadow",
+      "kind": "fixed-map-source",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/shadow/fixed-map.png",
+      "prompt": "True top-down 4:3 Lunar Mausoleum with black-rose fringe, bell threshold, violet curse wound, empty eclipse-gate heart and reflecting memorial echo pools; no ghosts, bones, runes, text, people, watermark or gore.",
+      "review": {
+        "trueTopDown": true,
+        "readableTraversal": true,
+        "localesVisible": [
+          "fringe",
+          "threshold",
+          "wound",
+          "heart",
+          "echo"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Silver-edged roads remain readable throughout the low-key image; accepted."
+      },
+      "postprocess": [
+        "crop/resample to 2304x1728",
+        "deterministic collision and region overlay"
+      ]
+    },
+    {
+      "id": "infernal-eclipse-gate-fixed-v1",
+      "realm": "infernal",
+      "kind": "fixed-map-source",
+      "status": "accepted-for-pipeline",
+      "generatedAt": "2026-08-10",
+      "tool": "OpenAI ImageGen built-in",
+      "projectPath": "art/fantasy-realms/infernal/fixed-map.png",
+      "prompt": "True top-down 4:3 Eclipse Gate with ash refuge, chained fortress threshold, violet fracture wound, collapse-stopping black-sun gate heart and vitrified ember echo halls; no demons, skulls, pentagrams, runes, text, people, watermark or gore.",
+      "review": {
+        "trueTopDown": true,
+        "readableTraversal": true,
+        "localesVisible": [
+          "fringe",
+          "threshold",
+          "wound",
+          "heart",
+          "echo"
+        ],
+        "textOrWatermark": false,
+        "unintendedPeople": false,
+        "existingIpSpecificDesign": false,
+        "notes": "Cooled obsidian road network is unambiguous against orange, violet and sulfur hazards; accepted."
+      },
+      "postprocess": [
+        "crop/resample to 2304x1728",
+        "deterministic collision and region overlay"
+      ]
+    }
+  ]
+}

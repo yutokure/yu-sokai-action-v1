@@ -1,0 +1,49 @@
+[package]
+name = "yu-sokai-action"
+version = "1.0.0"
+description = "Yuソーカイアクション - 見下ろし型2Dアクション（Tauri 2 デスクトップ/Android 版）"
+authors = ["yutokure"]
+license = "MIT"
+repository = "https://github.com/yutokure/yu-sokai-action-v1"
+edition = "2021"
+rust-version = "1.77.2"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "yu_sokai_action_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+lta-review = []
+
+[build-dependencies]
+tauri-build = { version = "2.6.3", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+sha2 = "0.10"
+base64 = "0.22"
+uuid = { version = "1.24", features = ["v4"] }
+log = "0.4"
+tauri = { version = "2.11.3", features = ["protocol-asset"] }
+tauri-plugin-log = "2"
+tauri-plugin-fs = "=2.5.1"
+tauri-plugin-dialog = "2"
+tauri-plugin-persisted-scope = { version = "2", features = ["protocol-asset"] }
+tokio = { version = "1.53.1", features = ["io-util", "net", "rt", "sync", "time"] }
+
+[target.'cfg(windows)'.dependencies]
+webview2-com = "=0.38.2"
+windows = "=0.61.3"
+windows-sys = { version = "0.60", features = ["Win32_Foundation", "Win32_Networking_WinSock", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Pipes", "Win32_System_Threading"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# Gate ANDROID-ASSET-FD-ROOTFIX: crates.io tauri-plugin-fs 2.5.1 has an APK
+# AssetFileDescriptor bug (getFileDescriptor drops startOffset/length, so Rust
+# reads the whole APK from position 0). Use the locally fixed vendored copy.
+[patch.crates-io]
+tauri-plugin-fs = { path = "vendor/tauri-plugin-fs" }

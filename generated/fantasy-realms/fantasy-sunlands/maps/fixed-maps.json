@@ -1,0 +1,64 @@
+[
+  {
+    "id": "golden-palace",
+    "name": "黄金宮殿",
+    "description": "枯れた中庭、王座より星門へ向く水路、夕映えの門を96×72で描く。水源、風向、交易路が文明の位置を定め、都市は砂へ埋没して再び姿を現す。",
+    "tags": [
+      "sunlands",
+      "fantasy",
+      "fixed-tableau"
+    ],
+    "semanticRoles": [
+      "scene.visual"
+    ],
+    "traits": [
+      "fantasy",
+      "dry",
+      "sand"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "sunlands",
+    "kind": "fixed-image",
+    "space": {
+      "mode": "fixed",
+      "width": 96,
+      "height": 72
+    },
+    "imageMap": {
+      "base": "assets/maps/sunlands-golden-palace-base.png",
+      "foreground": "assets/maps/sunlands-golden-palace-foreground.png",
+      "collision": "maps/sunlands-golden-palace-collision.bin",
+      "regionMap": "maps/sunlands-golden-palace-regions.png",
+      "pixelsPerTile": 24
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-golden-palace",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 172,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  }
+]

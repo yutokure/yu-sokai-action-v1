@@ -1,0 +1,91 @@
+{
+  "api": "3.0",
+  "kind": "map-visual",
+  "id": "fixed-map-200-fm24",
+  "name": "Fixed Map 200 FM24 — Water & Ice",
+  "version": "0.9.0",
+  "author": "Yu Sokai Action Project",
+  "description": "FM-24 Water & Ice: 氷河・氷の洞窟・凍った湖・雪原の廃村・氷の宮殿・海底神殿・サンゴ礁遺跡・沈没船内部・海上都市・巨大な滝の裏側。Standard Tiles / Fantasy Realms (frost, tidemire) の既存素材と Core Visual だけで作る10個の固定タイルマップ。",
+  "mediaProfile": "normal",
+  "features": [
+    "core-procedural-assets-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    },
+    {
+      "pack": "fantasy-frost",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:materials",
+        "audioScene:audio-glacial-rifts",
+        "audioScene:audio-crystal-ice-caves",
+        "audioScene:audio-frozen-fjords",
+        "audioScene:audio-tundra-road",
+        "audioScene:audio-giant-palace"
+      ]
+    },
+    {
+      "pack": "fantasy-tidemire",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:materials",
+        "audioScene:audio-coral-islands",
+        "audioScene:audio-tidal-caves",
+        "audioScene:audio-lagoon-canals",
+        "audioScene:audio-abyssal-rift",
+        "audioScene:audio-moonlit-coast"
+      ]
+    }
+  ],
+  "content": {
+    "fixedMaps": [
+      "maps/fm24-01.json",
+      "maps/fm24-02.json",
+      "maps/fm24-03.json",
+      "maps/fm24-04.json",
+      "maps/fm24-05.json",
+      "maps/fm24-06.json",
+      "maps/fm24-07.json",
+      "maps/fm24-08.json",
+      "maps/fm24-09.json",
+      "maps/fm24-10.json"
+    ],
+    "visualScenes": "visuals/scenes.json"
+  },
+  "exports": {
+    "fixedMap": [
+      "fm24-01",
+      "fm24-02",
+      "fm24-03",
+      "fm24-04",
+      "fm24-05",
+      "fm24-06",
+      "fm24-07",
+      "fm24-08",
+      "fm24-09",
+      "fm24-10"
+    ],
+    "visualScene": [
+      "fm24-01-glacier-day",
+      "fm24-02-crystal-gloom",
+      "fm24-03-polar-dusk",
+      "fm24-04-blizzard",
+      "fm24-05-aurora-court",
+      "fm24-06-deep-sea",
+      "fm24-07-lagoon-noon",
+      "fm24-08-drowned-galleon",
+      "fm24-09-bright-harbour",
+      "fm24-10-misty-sun"
+    ]
+  }
+}

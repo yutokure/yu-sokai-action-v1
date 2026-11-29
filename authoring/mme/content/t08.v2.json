@@ -1,0 +1,3315 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T08",
+  "categoryNameJa": "現代都市",
+  "packageId": "mega-mega-expansion-t08",
+  "version": "0.7.0",
+  "activeGates": [
+    "G08A",
+    "G08B"
+  ],
+  "visualBundleCategory": "T08",
+  "audioSceneId": "as-t08",
+  "atmosphereProfileId": "AP-T08",
+  "biomes": [
+    {
+      "id": "t08-residential-parcel",
+      "name": "住戸の敷地",
+      "description": "T08 land use: residential-parcel",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t08:t08-residential-day",
+      "tags": [
+        "mme",
+        "t08",
+        "residential-parcel"
+      ]
+    },
+    {
+      "id": "t08-public-pavement",
+      "name": "公共の舗道",
+      "description": "T08 land use: public-pavement",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t08:t08-residential-day",
+      "tags": [
+        "mme",
+        "t08",
+        "public-pavement"
+      ]
+    },
+    {
+      "id": "t08-garden-green",
+      "name": "庭と小公園",
+      "description": "T08 land use: garden-green",
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t08:t08-residential-day",
+      "tags": [
+        "mme",
+        "t08",
+        "garden-green"
+      ]
+    },
+    {
+      "id": "t08-civic-plaza",
+      "name": "都市の広場",
+      "description": "T08 land use: civic-plaza",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t08:t08-residential-day",
+      "tags": [
+        "mme",
+        "t08",
+        "civic-plaza"
+      ]
+    },
+    {
+      "id": "t08-service-court",
+      "name": "作業と裏方の庭",
+      "description": "T08 land use: service-court",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t08:t08-residential-day",
+      "tags": [
+        "mme",
+        "t08",
+        "service-court"
+      ]
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "neighborhood-common",
+      "class": "primary",
+      "nameJa": "地区の共有空間",
+      "intent": "A physical reachable outdoor common, not an abstract marker."
+    },
+    {
+      "id": "access-threshold",
+      "class": "secondary",
+      "nameJa": "生活道の接続",
+      "intent": "A legible junction between public access and the local land-use network."
+    },
+    {
+      "id": "garden-edge",
+      "class": "minor",
+      "nameJa": "用途と余白の縁",
+      "intent": "A reachable edge between built ground and planted or service space."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL13",
+      "resourceId": "pl13-residential-parcels",
+      "gate": "G08A",
+      "reason": "Actual room-packing rooms and room-corridor map define detached solid house parcels, open setbacks and exterior narrow alleys.",
+      "outputs": {
+        "rooms": {
+          "node": "packing",
+          "port": "rooms",
+          "type": "room-set"
+        }
+      }
+    },
+    {
+      "plId": "PL18",
+      "resourceId": "pl18-station-skeleton",
+      "gate": "G08A",
+      "reason": "Unchanged actual BSP/centroids/Delaunay/MST paths and mask determine commercial frontage lots and public backstreet alignment.",
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "points": {
+          "node": "centroids",
+          "port": "points",
+          "type": "point-set"
+        },
+        "delaunay": {
+          "node": "delaunay",
+          "port": "graph",
+          "type": "graph"
+        },
+        "tree": {
+          "node": "mst",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL11",
+      "resourceId": "pl11-office-wards",
+      "gate": "G08B",
+      "reason": "Actual weighted BSP partitions, inset rooms and exact-width-2 Raw corridors generate office courtyard wards and rear service links beside the formal G13 river.",
+      "budget": {
+        "cells": 65536,
+        "iterations": 128,
+        "steps": 65536,
+        "nodes": 2
+      },
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        }
+      }
+    },
+    {
+      "plId": "PL19",
+      "resourceId": "pl19-logistics-links",
+      "gate": "G08B",
+      "reason": "Actual weighted-BSP parcels, centroids, full Gabriel graph and four-connected path mask govern landward freight links, underpass spine and warehouse access.",
+      "outputs": {
+        "rooms": {
+          "node": "wbsp",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "points": {
+          "node": "centroids",
+          "port": "points",
+          "type": "point-set"
+        },
+        "graph": {
+          "node": "gabriel",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL17",
+      "resourceId": "pl17-greenway-mesh",
+      "gate": "G08B",
+      "reason": "Actual Poisson sites, two discrete Voronoi Lloyd relaxations and complete Delaunay triangles/paths/raster define branching greenways and their planted interstices.",
+      "outputs": {
+        "sites": {
+          "node": "poisson",
+          "port": "points",
+          "type": "point-set"
+        },
+        "points": {
+          "node": "lloyd",
+          "port": "points",
+          "type": "point-set"
+        },
+        "graph": {
+          "node": "delaunay",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Formal G34, explicit mme-generation-v2. No predecessor migration, R1 implementation, acceptance or human PASS.",
+    "Three physical required land-use contexts replace arbitrary decorative counts; optional vegetation and houses vary by actual source/ownership/conditions.",
+    "G08B W04–W06 implementation candidates; no formal acceptance. Shared runtime receipts are parent-owned."
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-08-01",
+      "slug": "modern-w01",
+      "gate": "G08A",
+      "name": {
+        "ja": "路地と小公園の住宅街",
+        "en": "Residential Lanes and Pocket Parks"
+      },
+      "geography": {
+        "preset": "G34",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL13",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "voronoi-ecology",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "residential-parcel",
+            "biome": "t08-residential-parcel",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "public-pavement",
+            "biome": "t08-public-pavement",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "garden-green",
+            "biome": "t08-garden-green",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "pocket-park",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "lane-corner",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "garden-gate",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t08-w01-exploration",
+        "archetypeId": "settlement-network",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t08-w01-depth",
+        "modelId": "d4-entrance-to-interior",
+        "progressionKey": "t08-w01-residential-outdoor",
+        "floors": [
+          {
+            "milestone": "frontage-setbacks",
+            "requiredLandmarkIds": [
+              "pocket-park",
+              "lane-corner",
+              "garden-gate"
+            ]
+          },
+          {
+            "milestone": "compact-rear-lanes",
+            "requiredLandmarkIds": [
+              "pocket-park",
+              "lane-corner",
+              "garden-gate"
+            ]
+          },
+          {
+            "milestone": "connected-garden-margins",
+            "requiredLandmarkIds": [
+              "pocket-park",
+              "lane-corner",
+              "garden-gate"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t08-residential-day",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Actual G34 Voronoi districts, valley water and public roads meet PL13 detached residential parcels. Solid house footprints and conditionally open frontage setbacks create outdoor choices between a narrow lane and garden margins. Unlike T05 W03 house interiors or T05 W05 shops, no interior itinerary or commercial front/rear hierarchy is prescribed.",
+        "nearestExistingMatch": "worldgen-biomes:empty-plaza-network"
+      },
+      "card": {
+        "summary": "Walk between detached houses, shared garden edges and a small neighborhood park.",
+        "summaryJa": "家並みの細路地から、庭の余白と小さな公園へ寄り道する。",
+        "hooks": [
+          {
+            "ja": "地区ごとに疎密が変わる住宅敷地",
+            "en": "地区ごとに疎密が変わる住宅敷地"
+          },
+          {
+            "ja": "公共道から裏庭へ続く抜け道",
+            "en": "公共道から裏庭へ続く抜け道"
+          },
+          {
+            "ja": "路地に接した小公園",
+            "en": "路地に接した小公園"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "pocket-park"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t08-w01-stage-1",
+          "geographyPreset": "G34",
+          "generatorVariant": "t08-w01-physical-1",
+          "physicalPredicate": "T08-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t08:t08-residential-day"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t08-w01-stage-2",
+          "geographyPreset": "G34",
+          "generatorVariant": "t08-w01-physical-2",
+          "physicalPredicate": "T08-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t08:t08-residential-day"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t08-w01-stage-3",
+          "geographyPreset": "G34",
+          "generatorVariant": "t08-w01-physical-3",
+          "physicalPredicate": "T08-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t08:t08-residential-day"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "urbanContent"
+      ],
+      "sourceContracts": [
+        {
+          "bindingId": "w01-residential-parcels",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "urbanContent": {
+        "schemaVersion": "t08-urban-content-v1",
+        "world": "W01",
+        "chapters": [
+          "通りへ開く前庭",
+          "住宅に挟まれる裏庭の路地",
+          "緑の余白がつながる地区端"
+        ],
+        "destinationLandmarkId": "pocket-park",
+        "landmarkAsset": "core:obstacle-park-bench",
+        "places": [
+          {
+            "id": "pocket-park",
+            "nameJa": "路地の小公園",
+            "asset": "core:obstacle-park-bench"
+          },
+          {
+            "id": "lane-corner",
+            "nameJa": "家並みの路地角",
+            "asset": "core:obstacle-street-kiosk"
+          },
+          {
+            "id": "garden-gate",
+            "nameJa": "裏庭の抜け口",
+            "asset": "core:obstacle-hydroponic-planter"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL13",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w01-residential-parcels",
+          "resourceRef": "mega-mega-expansion-t08:pl13-residential-parcels",
+          "projectionRevision": "pl13-residential-setbacks-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-08-02",
+      "slug": "modern-w02",
+      "gate": "G08A",
+      "name": {
+        "ja": "団地と歩車分離帯",
+        "en": "Housing Estates and Separated Walkways"
+      },
+      "geography": {
+        "preset": "G33",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL27",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "residential-parcel",
+            "biome": "t08-residential-parcel",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "public-pavement",
+            "biome": "t08-public-pavement",
+            "share": 0.33,
+            "weight": 0.33
+          },
+          {
+            "id": "garden-green",
+            "biome": "t08-garden-green",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "shared-court",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "pedestrian-gate",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "service-edge",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t08-w02-exploration",
+        "archetypeId": "settlement-network",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t08-w02-depth",
+        "modelId": "d4-entrance-to-interior",
+        "progressionKey": "t08-w02-estate-outdoor",
+        "floors": [
+          {
+            "milestone": "parallel-slabs-and-common-lawns",
+            "requiredLandmarkIds": [
+              "shared-court",
+              "pedestrian-gate",
+              "service-edge"
+            ]
+          },
+          {
+            "milestone": "elbow-courts-and-service-aprons",
+            "requiredLandmarkIds": [
+              "shared-court",
+              "pedestrian-gate",
+              "service-edge"
+            ]
+          },
+          {
+            "milestone": "groves-and-filtered-crossings",
+            "requiredLandmarkIds": [
+              "shared-court",
+              "pedestrian-gate",
+              "service-edge"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t08-estate-day",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "worldgen-biomes:empty-plaza-network",
+        "rationale": "Formal G33 grid city/coast/arterial carriers receive genuine build-time PL27 rectangular feature leaves as housing estate parcels. Long solid slabs, common gardens, side walks, filtered green buffers and service aprons create an outdoor superblock experience distinct from W01 detached-house setbacks and exterior alleys. No vertical walkways or vehicle AI."
+      },
+      "card": {
+        "summary": "Walk around long housing slabs into shared courts behind green road buffers.",
+        "summaryJa": "長い住棟の端を回り、車道から隔てた歩行帯と棟間の共有庭へ入る。",
+        "hooks": [
+          {
+            "ja": "長い住棟を回り込む共有庭",
+            "en": "長い住棟を回り込む共有庭"
+          },
+          {
+            "ja": "植栽帯で隔てられた歩行路",
+            "en": "植栽帯で隔てられた歩行路"
+          },
+          {
+            "ja": "車道側と庭側で異なる棟の顔",
+            "en": "車道側と庭側で異なる棟の顔"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "shared-court"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t08-w02-stage-1",
+          "geographyPreset": "G33",
+          "generatorVariant": "t08-w02-physical-1",
+          "physicalPredicate": "T08-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t08:t08-estate-day"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t08-w02-stage-2",
+          "geographyPreset": "G33",
+          "generatorVariant": "t08-w02-physical-2",
+          "physicalPredicate": "T08-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t08:t08-estate-day"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t08-w02-stage-3",
+          "geographyPreset": "G33",
+          "generatorVariant": "t08-w02-physical-3",
+          "physicalPredicate": "T08-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t08:t08-estate-day"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "urbanContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "urbanContent": {
+        "schemaVersion": "t08-urban-content-v1",
+        "world": "W02",
+        "chapters": [
+          "並行住棟と開かれた共有芝庭",
+          "折れた住棟と裏側のサービス前庭",
+          "木立の共有庭と植栽の歩車境界"
+        ],
+        "destinationLandmarkId": "shared-court",
+        "landmarkAsset": "core:obstacle-park-bench",
+        "places": [
+          {
+            "id": "shared-court",
+            "nameJa": "棟間の共有庭",
+            "asset": "core:obstacle-park-bench"
+          },
+          {
+            "id": "pedestrian-gate",
+            "nameJa": "歩行帯の入口",
+            "asset": "core:obstacle-hydroponic-planter"
+          },
+          {
+            "id": "service-edge",
+            "nameJa": "棟裏の搬入口",
+            "asset": "core:obstacle-street-kiosk"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL27",
+          "file": "authoring/mme/pipelines/stamps/pl27.stamps.json",
+          "fileSha256": "a91f731936397443a599f9e2a52f0e414a8d309ebf3b350fc6e47c163dc29b02",
+          "librarySha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "projectionRevision": "pl27-estate-outdoor-v1",
+          "converter": {
+            "file": "tools/mega-mega-expansion/grammar-converter.mjs",
+            "version": "mme-e2-authoring-converter-v2",
+            "sha256": "b79305f9189d08edb554da019d19dd6a9f6a0c4aa998388207c4c047041f713c",
+            "interpretation": {
+              "converter": "feature-rect-v1",
+              "spec": {
+                "outside": 0,
+                "floor": 1,
+                "wall": 2,
+                "door": 3,
+                "maxFeatures": 64
+              }
+            }
+          },
+          "stamps": [
+            {
+              "id": "a",
+              "bounds": {
+                "x": -96,
+                "y": -64,
+                "width": 64,
+                "height": 48
+              },
+              "sourceSeed": 240725,
+              "raw": {
+                "outputHash": "a2926d5eac61cbe7cd0b876ece96ae96846e68bc5171b34629ec2eb471f5ee59",
+                "metrics": {
+                  "featureCount": 16,
+                  "meanFeatureArea": 165,
+                  "coveredShare": 0.8594,
+                  "minFeatureSide": 7
+                },
+                "hostMetadata": {
+                  "algorithm": "shape-grammar",
+                  "rewriteCounts": [
+                    1,
+                    2,
+                    4,
+                    8
+                  ],
+                  "steps": 4,
+                  "count": 16,
+                  "memoryEstimateBytes": 4960
+                },
+                "encoding": "feature-items-v1",
+                "data": [
+                  {
+                    "id": "lot/0/0/0/0",
+                    "bounds": {
+                      "height": 7,
+                      "width": 10,
+                      "x": -94,
+                      "y": -62
+                    },
+                    "grammarParent": "lot/0/0/0"
+                  },
+                  {
+                    "id": "lot/0/0/0/1",
+                    "bounds": {
+                      "height": 11,
+                      "width": 10,
+                      "x": -94,
+                      "y": -55
+                    },
+                    "grammarParent": "lot/0/0/0"
+                  },
+                  {
+                    "id": "lot/0/0/1/0",
+                    "bounds": {
+                      "height": 7,
+                      "width": 14,
+                      "x": -84,
+                      "y": -62
+                    },
+                    "grammarParent": "lot/0/0/1"
+                  },
+                  {
+                    "id": "lot/0/0/1/1",
+                    "bounds": {
+                      "height": 11,
+                      "width": 14,
+                      "x": -84,
+                      "y": -55
+                    },
+                    "grammarParent": "lot/0/0/1"
+                  },
+                  {
+                    "id": "lot/0/1/0/0",
+                    "bounds": {
+                      "height": 10,
+                      "width": 10,
+                      "x": -94,
+                      "y": -44
+                    },
+                    "grammarParent": "lot/0/1/0"
+                  },
+                  {
+                    "id": "lot/0/1/0/1",
+                    "bounds": {
+                      "height": 10,
+                      "width": 14,
+                      "x": -84,
+                      "y": -44
+                    },
+                    "grammarParent": "lot/0/1/0"
+                  },
+                  {
+                    "id": "lot/0/1/1/0",
+                    "bounds": {
+                      "height": 16,
+                      "width": 10,
+                      "x": -94,
+                      "y": -34
+                    },
+                    "grammarParent": "lot/0/1/1"
+                  },
+                  {
+                    "id": "lot/0/1/1/1",
+                    "bounds": {
+                      "height": 16,
+                      "width": 14,
+                      "x": -84,
+                      "y": -34
+                    },
+                    "grammarParent": "lot/0/1/1"
+                  },
+                  {
+                    "id": "lot/1/0/0/0",
+                    "bounds": {
+                      "height": 7,
+                      "width": 14,
+                      "x": -70,
+                      "y": -62
+                    },
+                    "grammarParent": "lot/1/0/0"
+                  },
+                  {
+                    "id": "lot/1/0/0/1",
+                    "bounds": {
+                      "height": 11,
+                      "width": 14,
+                      "x": -70,
+                      "y": -55
+                    },
+                    "grammarParent": "lot/1/0/0"
+                  },
+                  {
+                    "id": "lot/1/0/1/0",
+                    "bounds": {
+                      "height": 18,
+                      "width": 9,
+                      "x": -56,
+                      "y": -62
+                    },
+                    "grammarParent": "lot/1/0/1"
+                  },
+                  {
+                    "id": "lot/1/0/1/1",
+                    "bounds": {
+                      "height": 18,
+                      "width": 13,
+                      "x": -47,
+                      "y": -62
+                    },
+                    "grammarParent": "lot/1/0/1"
+                  },
+                  {
+                    "id": "lot/1/1/0/0",
+                    "bounds": {
+                      "height": 10,
+                      "width": 14,
+                      "x": -70,
+                      "y": -44
+                    },
+                    "grammarParent": "lot/1/1/0"
+                  },
+                  {
+                    "id": "lot/1/1/0/1",
+                    "bounds": {
+                      "height": 16,
+                      "width": 14,
+                      "x": -70,
+                      "y": -34
+                    },
+                    "grammarParent": "lot/1/1/0"
+                  },
+                  {
+                    "id": "lot/1/1/1/0",
+                    "bounds": {
+                      "height": 10,
+                      "width": 22,
+                      "x": -56,
+                      "y": -44
+                    },
+                    "grammarParent": "lot/1/1/1"
+                  },
+                  {
+                    "id": "lot/1/1/1/1",
+                    "bounds": {
+                      "height": 16,
+                      "width": 22,
+                      "x": -56,
+                      "y": -34
+                    },
+                    "grammarParent": "lot/1/1/1"
+                  }
+                ]
+              },
+              "budgetUsage": {
+                "steps": 4,
+                "nodes": 1,
+                "cells": 16
+              },
+              "nodeOrder": [
+                "grammar"
+              ],
+              "interpretation": {
+                "converter": "feature-rect-v1",
+                "version": "mme-e2-authoring-converter-v2",
+                "counts": {
+                  "features": 16,
+                  "rooms": 16,
+                  "solidFeatures": 0,
+                  "doors": 51,
+                  "entranceDoors": 1
+                },
+                "outputHash": "f490143fd53c304a0f2afd82622f300cdda343e2d9a0641addb901d055c97857",
+                "encoding": "rows-hex-v1",
+                "data": [
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0022222222222222222222222222222222222222222222222222222222222200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111133111111111111331111111111113311111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0022223222222222223222222222222232222222211111112211111111111200",
+                  "0022223222222222223222222222222232222222211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111113311111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111133111111111111331111111111113311111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0022223222222222223222222222222232222222222232222222222322222200",
+                  "0022223222222222223222222222222232222222222232222222222322222200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111133111111111111331111111111113311111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0022223222222222223222222222222232222222222222222232222222222200",
+                  "0022223222222222223222222222222232222222222222222232222222222200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111133111111111111331111111111113311111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0022222322222222222222222222222222222222222222222222222222222200",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ]
+              }
+            },
+            {
+              "id": "b",
+              "bounds": {
+                "x": -64,
+                "y": -64,
+                "width": 40,
+                "height": 40
+              },
+              "sourceSeed": 4511,
+              "raw": {
+                "outputHash": "dbb2f83c30411f15d87140c3b25dfa9bb6cef98e49d4a6c946f4642b6013ffcb",
+                "metrics": {
+                  "featureCount": 16,
+                  "meanFeatureArea": 81,
+                  "coveredShare": 0.81,
+                  "minFeatureSide": 6
+                },
+                "hostMetadata": {
+                  "algorithm": "shape-grammar",
+                  "rewriteCounts": [
+                    1,
+                    2,
+                    4,
+                    8
+                  ],
+                  "steps": 4,
+                  "count": 16,
+                  "memoryEstimateBytes": 4960
+                },
+                "encoding": "feature-items-v1",
+                "data": [
+                  {
+                    "id": "lot/0/0/0/0",
+                    "bounds": {
+                      "height": 6,
+                      "width": 6,
+                      "x": -62,
+                      "y": -62
+                    },
+                    "grammarParent": "lot/0/0/0"
+                  },
+                  {
+                    "id": "lot/0/0/0/1",
+                    "bounds": {
+                      "height": 8,
+                      "width": 6,
+                      "x": -62,
+                      "y": -56
+                    },
+                    "grammarParent": "lot/0/0/0"
+                  },
+                  {
+                    "id": "lot/0/0/1/0",
+                    "bounds": {
+                      "height": 6,
+                      "width": 8,
+                      "x": -56,
+                      "y": -62
+                    },
+                    "grammarParent": "lot/0/0/1"
+                  },
+                  {
+                    "id": "lot/0/0/1/1",
+                    "bounds": {
+                      "height": 8,
+                      "width": 8,
+                      "x": -56,
+                      "y": -56
+                    },
+                    "grammarParent": "lot/0/0/1"
+                  },
+                  {
+                    "id": "lot/0/1/0/0",
+                    "bounds": {
+                      "height": 9,
+                      "width": 6,
+                      "x": -62,
+                      "y": -48
+                    },
+                    "grammarParent": "lot/0/1/0"
+                  },
+                  {
+                    "id": "lot/0/1/0/1",
+                    "bounds": {
+                      "height": 9,
+                      "width": 8,
+                      "x": -56,
+                      "y": -48
+                    },
+                    "grammarParent": "lot/0/1/0"
+                  },
+                  {
+                    "id": "lot/0/1/1/0",
+                    "bounds": {
+                      "height": 13,
+                      "width": 6,
+                      "x": -62,
+                      "y": -39
+                    },
+                    "grammarParent": "lot/0/1/1"
+                  },
+                  {
+                    "id": "lot/0/1/1/1",
+                    "bounds": {
+                      "height": 13,
+                      "width": 8,
+                      "x": -56,
+                      "y": -39
+                    },
+                    "grammarParent": "lot/0/1/1"
+                  },
+                  {
+                    "id": "lot/1/0/0/0",
+                    "bounds": {
+                      "height": 6,
+                      "width": 9,
+                      "x": -48,
+                      "y": -62
+                    },
+                    "grammarParent": "lot/1/0/0"
+                  },
+                  {
+                    "id": "lot/1/0/0/1",
+                    "bounds": {
+                      "height": 8,
+                      "width": 9,
+                      "x": -48,
+                      "y": -56
+                    },
+                    "grammarParent": "lot/1/0/0"
+                  },
+                  {
+                    "id": "lot/1/0/1/0",
+                    "bounds": {
+                      "height": 6,
+                      "width": 13,
+                      "x": -39,
+                      "y": -62
+                    },
+                    "grammarParent": "lot/1/0/1"
+                  },
+                  {
+                    "id": "lot/1/0/1/1",
+                    "bounds": {
+                      "height": 8,
+                      "width": 13,
+                      "x": -39,
+                      "y": -56
+                    },
+                    "grammarParent": "lot/1/0/1"
+                  },
+                  {
+                    "id": "lot/1/1/0/0",
+                    "bounds": {
+                      "height": 9,
+                      "width": 9,
+                      "x": -48,
+                      "y": -48
+                    },
+                    "grammarParent": "lot/1/1/0"
+                  },
+                  {
+                    "id": "lot/1/1/0/1",
+                    "bounds": {
+                      "height": 13,
+                      "width": 9,
+                      "x": -48,
+                      "y": -39
+                    },
+                    "grammarParent": "lot/1/1/0"
+                  },
+                  {
+                    "id": "lot/1/1/1/0",
+                    "bounds": {
+                      "height": 9,
+                      "width": 13,
+                      "x": -39,
+                      "y": -48
+                    },
+                    "grammarParent": "lot/1/1/1"
+                  },
+                  {
+                    "id": "lot/1/1/1/1",
+                    "bounds": {
+                      "height": 13,
+                      "width": 13,
+                      "x": -39,
+                      "y": -39
+                    },
+                    "grammarParent": "lot/1/1/1"
+                  }
+                ]
+              },
+              "budgetUsage": {
+                "steps": 4,
+                "nodes": 1,
+                "cells": 16
+              },
+              "nodeOrder": [
+                "grammar"
+              ],
+              "interpretation": {
+                "converter": "feature-rect-v1",
+                "version": "mme-e2-authoring-converter-v2",
+                "counts": {
+                  "features": 16,
+                  "rooms": 16,
+                  "solidFeatures": 0,
+                  "doors": 49,
+                  "entranceDoors": 1
+                },
+                "outputHash": "9d81a7abf25e357bef1a5135aeaec9fa72942bbf795935df6e4bf9867d1e088f",
+                "encoding": "rows-hex-v1",
+                "data": [
+                  "0000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000",
+                  "0022222222222222222222222222222222222200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111331111113311111113311111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0022322222232222222232222222222322222200",
+                  "0022322222232222222232222222222322222200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111331111113311111113311111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0022322222232222222232222222222322222200",
+                  "0022322222232222222232222222222322222200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111331111113311111113311111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0022322222232222222232222222222322222200",
+                  "0022322222232222222232222222222322222200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111331111113311111113311111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0022232222222222222222222222222222222200",
+                  "0000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-08-03",
+      "slug": "modern-w03",
+      "gate": "G08A",
+      "name": {
+        "ja": "駅前から裏通りへ",
+        "en": "Station Plaza to Backstreets"
+      },
+      "geography": {
+        "preset": "G31",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL18",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "watershed-mosaic",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "civic-plaza",
+            "biome": "t08-civic-plaza",
+            "share": 0.25,
+            "weight": 0.25
+          },
+          {
+            "id": "public-pavement",
+            "biome": "t08-public-pavement",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "service-court",
+            "biome": "t08-service-court",
+            "share": 0.4,
+            "weight": 0.4
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "backstreet-corner",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "station-plaza",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "service-passage",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t08-w03-exploration",
+        "archetypeId": "settlement-network",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t08-w03-depth",
+        "modelId": "d4-entrance-to-interior",
+        "progressionKey": "t08-w03-station-quarter",
+        "floors": [
+          {
+            "milestone": "station-concourse-and-shop-fronts",
+            "requiredLandmarkIds": [
+              "backstreet-corner",
+              "station-plaza",
+              "service-passage"
+            ]
+          },
+          {
+            "milestone": "deep-frontages-and-narrow-backstreets",
+            "requiredLandmarkIds": [
+              "backstreet-corner",
+              "station-plaza",
+              "service-passage"
+            ]
+          },
+          {
+            "milestone": "receding-frontages-and-service-pockets",
+            "requiredLandmarkIds": [
+              "backstreet-corner",
+              "station-plaza",
+              "service-passage"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t08-station-day",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "worldgen-biomes:empty-plaza-network",
+        "rationale": "Formal G31 watershed/river collection and protected distribution road anchor a solid station and public concourse. The actual PL18 BSP room contours and centroid/MST path mask control commercial frontages, public alleys and quiet service pockets. Unlike detached houses or estate lawns, exploration contracts from an open transport forecourt into dense backstreets. No train AI or vertical movement."
+      },
+      "card": {
+        "summary": "Leave a broad station forecourt for angular lanes and quiet service pockets.",
+        "summaryJa": "大きな駅前広場から、角を折る裏通りと静かな作業路へ抜ける。",
+        "hooks": [
+          {
+            "ja": "集約幹線と駅前の公共コンコース",
+            "en": "集約幹線と駅前の公共コンコース"
+          },
+          {
+            "ja": "BSP街区と実MST経路が折る裏通り",
+            "en": "BSP街区と実MST経路が折る裏通り"
+          },
+          {
+            "ja": "用途の裏側に残る静かな空き地",
+            "en": "用途の裏側に残る静かな空き地"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "backstreet-corner"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t08-w03-stage-1",
+          "geographyPreset": "G31",
+          "generatorVariant": "t08-w03-physical-1",
+          "physicalPredicate": "T08-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t08:t08-station-day"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t08-w03-stage-2",
+          "geographyPreset": "G31",
+          "generatorVariant": "t08-w03-physical-2",
+          "physicalPredicate": "T08-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t08:t08-station-day"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t08-w03-stage-3",
+          "geographyPreset": "G31",
+          "generatorVariant": "t08-w03-physical-3",
+          "physicalPredicate": "T08-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t08:t08-station-day"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "urbanContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "urbanContent": {
+        "schemaVersion": "t08-urban-content-v1",
+        "world": "W03",
+        "chapters": [
+          "駅前のコンコースと店先",
+          "深い街区に折れる裏通り",
+          "作業路と静かな余白"
+        ],
+        "destinationLandmarkId": "backstreet-corner",
+        "landmarkAsset": "core:obstacle-street-kiosk",
+        "places": [
+          {
+            "id": "backstreet-corner",
+            "nameJa": "裏通りの街角",
+            "asset": "core:obstacle-street-kiosk"
+          },
+          {
+            "id": "station-plaza",
+            "nameJa": "駅前の公共広場",
+            "asset": "core:obstacle-park-bench"
+          },
+          {
+            "id": "service-passage",
+            "nameJa": "建物裏の作業路",
+            "asset": "core:obstacle-hydroponic-planter"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL18",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w03-station-skeleton",
+          "resourceRef": "mega-mega-expansion-t08:pl18-station-skeleton",
+          "projectionRevision": "pl18-station-frontages-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w03-station-skeleton",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-08-04",
+      "slug": "modern-w04",
+      "gate": "G08B",
+      "name": {
+        "ja": "河岸オフィス地区",
+        "en": "Riverside Office Quarter"
+      },
+      "geography": {
+        "preset": "G13",
+        "size": 64,
+        "k2": [
+          {
+            "id": "office-access",
+            "kind": "road",
+            "constraints": {}
+          }
+        ],
+        "k1": {
+          "river": {
+            "riverSourceThreshold": 1
+          }
+        }
+      },
+      "pipeline": {
+        "primary": "PL11",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "watershed-mosaic",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "civic-plaza",
+            "biome": "t08-civic-plaza",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "public-pavement",
+            "biome": "t08-public-pavement",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "service-court",
+            "biome": "t08-service-court",
+            "share": 0.35,
+            "weight": 0.35
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "office-core",
+          "dx": 12,
+          "dy": 4,
+          "role": "civic",
+          "weight": 2
+        },
+        {
+          "id": "river-entrance",
+          "dx": -20,
+          "dy": -14,
+          "role": "entrance",
+          "weight": 1
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "office-court",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "river-terrace",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "rear-access",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t08-w04-exploration",
+        "archetypeId": "settlement-network",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t08-w04-depth",
+        "modelId": "d4-entrance-to-interior",
+        "progressionKey": "t08-w04-riverside-offices",
+        "floors": [
+          {
+            "milestone": "open-office-courts-and-river-walk",
+            "requiredLandmarkIds": [
+              "office-court",
+              "river-terrace",
+              "rear-access"
+            ]
+          },
+          {
+            "milestone": "deep-wings-and-through-lobbies",
+            "requiredLandmarkIds": [
+              "office-court",
+              "river-terrace",
+              "rear-access"
+            ]
+          },
+          {
+            "milestone": "recessed-courts-and-service-gardens",
+            "requiredLandmarkIds": [
+              "office-court",
+              "river-terrace",
+              "rear-access"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t08-office-river-day",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "worldgen-biomes:empty-plaza-network",
+        "rationale": "The formal G13 river determines a continuous public shore margin. Actual PL11 weighted partitions and corridor edges determine office wings around walkable courts, through-lobby openings and rear service access. This is a river-facing campus with front/rear choices, rather than station concourses, housing slabs, farm fields or industrial canals."
+      },
+      "card": {
+        "summary": "Follow the river or slip through office courts to the quiet rear service links.",
+        "summaryJa": "川沿いの余白を歩き、中庭とロビーの抜けから静かな業務路へ回る。",
+        "hooks": [
+          {
+            "ja": "川の曲がりに沿う公共の散歩道",
+            "en": "川の曲がりに沿う公共の散歩道"
+          },
+          {
+            "ja": "偏った区画に抱かれるオフィス中庭",
+            "en": "偏った区画に抱かれるオフィス中庭"
+          },
+          {
+            "ja": "正面と裏手を結ぶ地上のロビー",
+            "en": "正面と裏手を結ぶ地上のロビー"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "office-court"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t08-w04-stage-1",
+          "geographyPreset": "G13",
+          "generatorVariant": "t08-w04-physical-1",
+          "physicalPredicate": "T08-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t08:t08-office-river-day"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t08-w04-stage-2",
+          "geographyPreset": "G13",
+          "generatorVariant": "t08-w04-physical-2",
+          "physicalPredicate": "T08-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t08:t08-office-river-day"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t08-w04-stage-3",
+          "geographyPreset": "G13",
+          "generatorVariant": "t08-w04-physical-3",
+          "physicalPredicate": "T08-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t08:t08-office-river-day"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "urbanContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "urbanContent": {
+        "schemaVersion": "t08-urban-content-v1",
+        "world": "W04",
+        "chapters": [
+          "河岸の散歩道と開いた中庭",
+          "深い業務棟とロビーの抜け",
+          "後退する中庭と静かな裏庭"
+        ],
+        "destinationLandmarkId": "office-court",
+        "landmarkAsset": "core:obstacle-hydroponic-planter",
+        "places": [
+          {
+            "id": "office-court",
+            "nameJa": "オフィスの中庭",
+            "asset": "core:obstacle-hydroponic-planter"
+          },
+          {
+            "id": "river-terrace",
+            "nameJa": "川沿いの休憩テラス",
+            "asset": "core:obstacle-park-bench"
+          },
+          {
+            "id": "rear-access",
+            "nameJa": "裏手の業務入口",
+            "asset": "core:obstacle-street-kiosk"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL11",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w04-office-wards",
+          "resourceRef": "mega-mega-expansion-t08:pl11-office-wards",
+          "projectionRevision": "pl11-office-courtyards-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w04-office-wards",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-08-05",
+      "slug": "modern-w05",
+      "gate": "G08B",
+      "name": {
+        "ja": "湾岸倉庫と高架下",
+        "en": "Bay Warehouses and Underpass"
+      },
+      "geography": {
+        "preset": "G32",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL19",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "coast-gradient",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "civic-plaza",
+            "biome": "t08-civic-plaza",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "public-pavement",
+            "biome": "t08-public-pavement",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "service-court",
+            "biome": "t08-service-court",
+            "share": 0.35,
+            "weight": 0.35
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "warehouse-rear",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "pier-passage",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "loading-apron",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t08-w05-exploration",
+        "archetypeId": "settlement-network",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t08-w05-depth",
+        "modelId": "d4-entrance-to-interior",
+        "progressionKey": "t08-w05-bay-underpass",
+        "floors": [
+          {
+            "milestone": "open-loading-aprons-and-pier-passage",
+            "requiredLandmarkIds": [
+              "warehouse-rear",
+              "pier-passage",
+              "loading-apron"
+            ]
+          },
+          {
+            "milestone": "deep-warehouse-bodies-and-buttressed-piers",
+            "requiredLandmarkIds": [
+              "warehouse-rear",
+              "pier-passage",
+              "loading-apron"
+            ]
+          },
+          {
+            "milestone": "retracted-sheds-and-pier-side-recesses",
+            "requiredLandmarkIds": [
+              "warehouse-rear",
+              "pier-passage",
+              "loading-apron"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t08-bay-underpass-day",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "worldgen-biomes:empty-plaza-network",
+        "rationale": "Actual G32 inner sea and formal engineering roads constrain a landward logistics district. Real PL19 Gabriel geometry selects an inland through-passage with paired concrete supports; weighted parcels become solid warehouses with loading aprons and independent rear routes. Unlike T05-W06, the shore is a contextual boundary, not a required coastal tour; unlike T07-W04 there is no constructed cargo canal."
+      },
+      "card": {
+        "summary": "Cross the empty freight apron or follow the shadow between real supports to the backs of warehouses.",
+        "summaryJa": "広い荷捌きの空白を横切るか、柱間の影をたどって倉庫の裏面へ回る。",
+        "hooks": [
+          {
+            "ja": "海岸から内陸へ伸びる貨物の連絡網",
+            "en": "海岸から内陸へ伸びる貨物の連絡網"
+          },
+          {
+            "ja": "実際に通り抜けられる高架下の柱間",
+            "en": "実際に通り抜けられる高架下の柱間"
+          },
+          {
+            "ja": "倉庫の正面と裏荷受け口を結ぶ別経路",
+            "en": "倉庫の正面と裏荷受け口を結ぶ別経路"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "warehouse-rear"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t08-w05-stage-1",
+          "geographyPreset": "G32",
+          "generatorVariant": "t08-w05-physical-1",
+          "physicalPredicate": "T08-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t08:t08-bay-underpass-day"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t08-w05-stage-2",
+          "geographyPreset": "G32",
+          "generatorVariant": "t08-w05-physical-2",
+          "physicalPredicate": "T08-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t08:t08-bay-underpass-day"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t08-w05-stage-3",
+          "geographyPreset": "G32",
+          "generatorVariant": "t08-w05-physical-3",
+          "physicalPredicate": "T08-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t08:t08-bay-underpass-day"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "urbanContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "urbanContent": {
+        "schemaVersion": "t08-urban-content-v1",
+        "world": "W05",
+        "chapters": [
+          "積み降ろしの空白と高架の柱間",
+          "張り出す倉庫と狭まる荷捌き口",
+          "短い倉庫と柱脇の寄り道"
+        ],
+        "destinationLandmarkId": "warehouse-rear",
+        "landmarkAsset": "core:obstacle-street-kiosk",
+        "places": [
+          {
+            "id": "warehouse-rear",
+            "nameJa": "倉庫の裏荷受け口",
+            "asset": "core:obstacle-street-kiosk"
+          },
+          {
+            "id": "pier-passage",
+            "nameJa": "高架下の柱間",
+            "asset": "core:obstacle-park-bench"
+          },
+          {
+            "id": "loading-apron",
+            "nameJa": "貨物の荷捌き余白",
+            "asset": "core:obstacle-cargo-crate"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL19",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w05-logistics-links",
+          "resourceRef": "mega-mega-expansion-t08:pl19-logistics-links",
+          "projectionRevision": "pl19-bay-underpass-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w05-logistics-links",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-08-06",
+      "slug": "modern-w06",
+      "gate": "G08B",
+      "name": {
+        "ja": "ニュータウンの緑道網",
+        "en": "New Town Greenway Network"
+      },
+      "geography": {
+        "preset": "G34",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL17",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "voronoi-ecology",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "garden-green",
+            "biome": "t08-garden-green",
+            "share": 0.45,
+            "weight": 0.45
+          },
+          {
+            "id": "public-pavement",
+            "biome": "t08-public-pavement",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "service-court",
+            "biome": "t08-service-court",
+            "share": 0.25,
+            "weight": 0.25
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "maintenance-rear",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "greenway-junction",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "service-entry",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t08-w06-exploration",
+        "archetypeId": "settlement-network",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t08-w06-depth",
+        "modelId": "d4-entrance-to-interior",
+        "progressionKey": "t08-w06-greenway-interstices",
+        "floors": [
+          {
+            "milestone": "thin-planted-interstices",
+            "requiredLandmarkIds": [
+              "maintenance-rear",
+              "greenway-junction",
+              "service-entry"
+            ]
+          },
+          {
+            "milestone": "deep-maintenance-screens",
+            "requiredLandmarkIds": [
+              "maintenance-rear",
+              "greenway-junction",
+              "service-entry"
+            ]
+          },
+          {
+            "milestone": "opened-lawn-windows",
+            "requiredLandmarkIds": [
+              "maintenance-rear",
+              "greenway-junction",
+              "service-entry"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t08-greenway-day",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Actual G34 districts and protected valley/public roads constrain an evenly relaxed PL17 full mesh. The complete branching walking network frames quiet lawn interstices with source-triangle planted screens and separate ground maintenance routes behind them. Unlike W01 packed houses/W02 slabs or T04-W04 paper crossings there are no repeated dwelling parcels or sea bridges.",
+        "nearestExistingMatch": "worldgen-biomes:empty-plaza-network"
+      },
+      "card": {
+        "summary": "Follow a branching greenway, cross the quiet lawns or find the narrow maintenance way behind planted screens.",
+        "summaryJa": "分岐する緑道をたどり、静かな芝地と植栽の裏の管理路へ寄り道する。",
+        "hooks": [
+          {
+            "ja": "均された節点から広がる緑道の網目",
+            "en": "均された節点から広がる緑道の網目"
+          },
+          {
+            "ja": "三角形の芝地に沿う植栽の裏面",
+            "en": "三角形の芝地に沿う植栽の裏面"
+          },
+          {
+            "ja": "公園の歩行路と別の細い維持通路",
+            "en": "公園の歩行路と別の細い維持通路"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "maintenance-rear"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t08-w06-stage-1",
+          "geographyPreset": "G34",
+          "generatorVariant": "t08-w06-physical-1",
+          "physicalPredicate": "T08-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t08:t08-greenway-day"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t08-w06-stage-2",
+          "geographyPreset": "G34",
+          "generatorVariant": "t08-w06-physical-2",
+          "physicalPredicate": "T08-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t08:t08-greenway-day"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t08-w06-stage-3",
+          "geographyPreset": "G34",
+          "generatorVariant": "t08-w06-physical-3",
+          "physicalPredicate": "T08-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t08:t08-greenway-day"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "urbanContent"
+      ],
+      "sourceContracts": [
+        {
+          "bindingId": "w06-greenway-mesh",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "urbanContent": {
+        "schemaVersion": "t08-urban-content-v1",
+        "world": "W06",
+        "chapters": [
+          "分岐する遊歩道と細い植栽帯",
+          "厚い植栽の裏側の維持通路",
+          "開いた芝地とずれた植栽の窓"
+        ],
+        "destinationLandmarkId": "maintenance-rear",
+        "landmarkAsset": "core:obstacle-street-kiosk",
+        "places": [
+          {
+            "id": "maintenance-rear",
+            "nameJa": "植栽管理区画の裏口",
+            "asset": "core:obstacle-street-kiosk"
+          },
+          {
+            "id": "greenway-junction",
+            "nameJa": "緑道の合流ベンチ",
+            "asset": "core:obstacle-park-bench"
+          },
+          {
+            "id": "service-entry",
+            "nameJa": "芝地裏の管理通路口",
+            "asset": "core:obstacle-hydroponic-planter"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL17",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w06-greenway-mesh",
+          "resourceRef": "mega-mega-expansion-t08:pl17-greenway-mesh",
+          "projectionRevision": "pl17-greenway-interstices-v1"
+        }
+      }
+    }
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "id": "t08-residential-day",
+        "name": "住宅街の昼 / Residential Day",
+        "description": "Neutral daylight on detached concrete homes, dark public asphalt, pale exterior alleys and living setbacks; modern domestic outdoor scale.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-modern-metropolis",
+          "decorationDensity": 0.16,
+          "palette": {
+            "base": "#788286",
+            "secondary": "#a8b0ac",
+            "line": "#3b444a",
+            "outline": "#242e32",
+            "body": "#8b9494",
+            "accent": "#c3bf9b",
+            "organic": "#63835b",
+            "light": "#e2e8df",
+            "shadow": "#323c40"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#f1f3ef",
+          "ambientIntensity": 0.98
+        },
+        "fog": {
+          "color": "#e8edeb",
+          "mode": "low-ground",
+          "opacity": 0.025,
+          "scale": 1,
+          "speed": 0.03
+        },
+        "colorGrading": [],
+        "decorationSets": [],
+        "surfaceTreatmentSets": [
+          "t08-house-concrete",
+          "t08-alley-paving",
+          "t08-garden-grass"
+        ],
+        "particleEmitters": [],
+        "tags": [
+          "mme",
+          "t08",
+          "vs-t08-a",
+          "residential",
+          "outdoor",
+          "daylight",
+          "human-scale"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t08"
+      },
+      {
+        "id": "t08-estate-day",
+        "name": "団地の昼 / Estate Day",
+        "description": "Daylight on long concrete housing slabs, pedestrian stone walks, shared lawns and dark road-side service aprons.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-modern-metropolis",
+          "decorationDensity": 0.16,
+          "palette": {
+            "base": "#788286",
+            "secondary": "#a8b0ac",
+            "line": "#3b444a",
+            "outline": "#242e32",
+            "body": "#8b9494",
+            "accent": "#c3bf9b",
+            "organic": "#63835b",
+            "light": "#e2e8df",
+            "shadow": "#323c40"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#f1f3ef",
+          "ambientIntensity": 0.98
+        },
+        "fog": {
+          "color": "#e8edeb",
+          "mode": "low-ground",
+          "opacity": 0.025,
+          "scale": 1,
+          "speed": 0.03
+        },
+        "colorGrading": [],
+        "decorationSets": [],
+        "surfaceTreatmentSets": [
+          "t08-estate-concrete",
+          "t08-estate-asphalt",
+          "t08-alley-paving",
+          "t08-garden-grass"
+        ],
+        "particleEmitters": [],
+        "tags": [
+          "mme",
+          "t08",
+          "estate",
+          "outdoor",
+          "daylight",
+          "housing-slabs",
+          "separated-walkways"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t08"
+      },
+      {
+        "id": "t08-station-day",
+        "name": "駅前と裏通りの昼 / Station Quarter Day",
+        "description": "Pale polished public concourse at a solid station, dark service courts and narrow stone backstreets between commercial concrete frontages.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-modern-metropolis",
+          "decorationDensity": 0.16,
+          "palette": {
+            "base": "#788286",
+            "secondary": "#a8b0ac",
+            "line": "#3b444a",
+            "outline": "#242e32",
+            "body": "#8b9494",
+            "accent": "#c3bf9b",
+            "organic": "#63835b",
+            "light": "#e2e8df",
+            "shadow": "#323c40"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#f1f3ef",
+          "ambientIntensity": 0.98
+        },
+        "fog": {
+          "color": "#e8edeb",
+          "mode": "low-ground",
+          "opacity": 0.025,
+          "scale": 1,
+          "speed": 0.03
+        },
+        "colorGrading": [],
+        "decorationSets": [],
+        "surfaceTreatmentSets": [
+          "t08-station-concrete",
+          "t08-station-asphalt",
+          "t08-station-stone",
+          "t08-station-concourse"
+        ],
+        "particleEmitters": [],
+        "tags": [
+          "mme",
+          "t08",
+          "station",
+          "public-concourse",
+          "commercial-backstreet",
+          "daylight"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t08"
+      },
+      {
+        "id": "t08-office-river-day",
+        "name": "河岸業務地区の昼 / Riverside Offices",
+        "description": "Cool concrete office wings enclose pale walkable courts. A warm riverside stone walk faces dark rear service links through ground-level lobby openings.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-modern-metropolis",
+          "decorationDensity": 0.16,
+          "palette": {
+            "base": "#788286",
+            "secondary": "#a8b0ac",
+            "line": "#3b444a",
+            "outline": "#242e32",
+            "body": "#8b9494",
+            "accent": "#c3bf9b",
+            "organic": "#63835b",
+            "light": "#e2e8df",
+            "shadow": "#323c40"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#f1f3ef",
+          "ambientIntensity": 0.98
+        },
+        "fog": {
+          "color": "#e8edeb",
+          "mode": "low-ground",
+          "opacity": 0.025,
+          "scale": 1,
+          "speed": 0.03
+        },
+        "colorGrading": [],
+        "decorationSets": [],
+        "surfaceTreatmentSets": [
+          "t08-office-concrete",
+          "t08-office-service",
+          "t08-office-walk",
+          "t08-office-court"
+        ],
+        "particleEmitters": [],
+        "tags": [
+          "mme",
+          "t08",
+          "river-office",
+          "courtyard",
+          "public-service",
+          "daylight"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t08"
+      },
+      {
+        "id": "t08-bay-underpass-day",
+        "name": "湾岸高架下の昼 / Bay Underpass Day",
+        "description": "Open freight concrete, dark underpass asphalt, real concrete supports and solid metal warehouse bodies. Ground-level representation; no simulated upper deck or vehicles.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-modern-metropolis",
+          "decorationDensity": 0.16,
+          "palette": {
+            "base": "#788286",
+            "secondary": "#a8b0ac",
+            "line": "#3b444a",
+            "outline": "#242e32",
+            "body": "#8b9494",
+            "accent": "#c3bf9b",
+            "organic": "#63835b",
+            "light": "#e2e8df",
+            "shadow": "#323c40"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#f1f3ef",
+          "ambientIntensity": 0.98
+        },
+        "fog": {
+          "color": "#e8edeb",
+          "mode": "low-ground",
+          "opacity": 0.025,
+          "scale": 1,
+          "speed": 0.03
+        },
+        "colorGrading": [],
+        "decorationSets": [],
+        "surfaceTreatmentSets": [
+          "t08-bay-concrete",
+          "t08-bay-shadow",
+          "t08-bay-metal",
+          "t08-bay-pier"
+        ],
+        "particleEmitters": [],
+        "tags": [
+          "mme",
+          "t08",
+          "vs-t08-b",
+          "bay",
+          "underpass",
+          "ground-level"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t08"
+      },
+      {
+        "id": "t08-greenway-day",
+        "name": "New Town Greenway Day",
+        "description": "Daylight on pale branching greenways, quiet grass, green planted earth screens and subdued rear maintenance paving; all movement stays at ground level.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-modern-metropolis",
+          "decorationDensity": 0.16,
+          "palette": {
+            "base": "#788286",
+            "secondary": "#a8b0ac",
+            "line": "#3b444a",
+            "outline": "#242e32",
+            "body": "#8b9494",
+            "accent": "#c3bf9b",
+            "organic": "#63835b",
+            "light": "#e2e8df",
+            "shadow": "#323c40"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#f1f3ef",
+          "ambientIntensity": 0.98
+        },
+        "fog": {
+          "color": "#e8edeb",
+          "mode": "low-ground",
+          "opacity": 0.025,
+          "scale": 1,
+          "speed": 0.03
+        },
+        "colorGrading": [],
+        "decorationSets": [],
+        "surfaceTreatmentSets": [
+          "t08-greenway-walk",
+          "t08-greenway-grass",
+          "t08-greenway-service",
+          "t08-greenway-bank"
+        ],
+        "particleEmitters": [],
+        "tags": [
+          "mme",
+          "t08",
+          "greenway",
+          "outdoor"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t08"
+      }
+    ],
+    "surfaceTreatmentSets": [
+      {
+        "id": "t08-house-concrete",
+        "name": "t08-house-concrete",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-concrete"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#d3c7af",
+            "opacity": 0.25,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "residential",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-alley-paving",
+        "name": "t08-alley-paving",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-stone-floor"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#b6b9b2",
+            "opacity": 0.25,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "residential",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-garden-grass",
+        "name": "t08-garden-grass",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-grass"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#79a169",
+            "opacity": 0.25,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "residential",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-estate-concrete",
+        "name": "t08-estate-concrete",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-concrete"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#e0dfd2",
+            "opacity": 0.52,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "estate",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-estate-asphalt",
+        "name": "t08-estate-asphalt",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-paved-road"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#293940",
+            "opacity": 0.78,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "estate",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-station-concrete",
+        "name": "t08-station-concrete",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-concrete"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#cbd3d6",
+            "opacity": 0.55,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "station",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-station-asphalt",
+        "name": "t08-station-asphalt",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-paved-road"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#29343b",
+            "opacity": 0.78,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "station",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-station-stone",
+        "name": "t08-station-stone",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-stone-floor"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#b0aa94",
+            "opacity": 0.6,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "station",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-station-concourse",
+        "name": "t08-station-concourse",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-polished-stone"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#e8dcc1",
+            "opacity": 0.6,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "station",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-office-concrete",
+        "name": "t08-office-concrete",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-concrete"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#93acb8",
+            "opacity": 0.65,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "river-office",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-office-service",
+        "name": "t08-office-service",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-paved-road"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#27343a",
+            "opacity": 0.65,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "river-office",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-office-walk",
+        "name": "t08-office-walk",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-stone-floor"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#d4c7ac",
+            "opacity": 0.65,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "river-office",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-office-court",
+        "name": "t08-office-court",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-polished-stone"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#dce5e0",
+            "opacity": 0.65,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "river-office",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-bay-concrete",
+        "name": "t08-bay-concrete",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-concrete"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#bcc3be",
+            "opacity": 0.65,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "bay-underpass",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-bay-shadow",
+        "name": "t08-bay-shadow",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-asphalt"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#30383e",
+            "opacity": 0.65,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "bay-underpass",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-bay-metal",
+        "name": "t08-bay-metal",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-metal"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#82909b",
+            "opacity": 0.65,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "bay-underpass",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-bay-pier",
+        "name": "t08-bay-pier",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-concrete"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#b9c1c5",
+            "opacity": 0.65,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "bay-underpass",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-greenway-walk",
+        "name": "t08-greenway-walk",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-stone-floor"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#d9d5b8",
+            "opacity": 0.65,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "greenway",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-greenway-grass",
+        "name": "t08-greenway-grass",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-grass"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#71a16d",
+            "opacity": 0.65,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "greenway",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-greenway-service",
+        "name": "t08-greenway-service",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-paved-road"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#59645e",
+            "opacity": 0.65,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "greenway",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t08-greenway-bank",
+        "name": "t08-greenway-bank",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-earth-bank"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#37644a",
+            "opacity": 0.65,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t08",
+          "greenway",
+          "material-specific"
+        ]
+      }
+    ],
+    "decorationSets": [],
+    "particleEmitters": []
+  }
+}

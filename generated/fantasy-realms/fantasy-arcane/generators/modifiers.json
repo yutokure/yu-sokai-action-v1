@@ -1,0 +1,463 @@
+[
+  {
+    "id": "arcane-aura",
+    "name": "魔導機巧圏 aura",
+    "description": "魔導機巧圏の意味Paletteを保ったままatmosphere-overlayを適用するWorldGen 4.0 Realm Modifier。",
+    "tags": [
+      "arcane",
+      "fantasy",
+      "realm-modifier",
+      "aura"
+    ],
+    "semanticRoles": [
+      "scene.visual"
+    ],
+    "traits": [
+      "fantasy",
+      "arcane",
+      "magical"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "arcane",
+    "family": "fantasy-arcane",
+    "kind": "arcane-aura",
+    "effectKernel": "atmosphere-overlay",
+    "params": {
+      "coverage": 0.16,
+      "strength": 0.45,
+      "hint": "arcane-aura"
+    },
+    "appliesToFamilies": [
+      "openland",
+      "forest",
+      "cave",
+      "hydrology",
+      "highland",
+      "structure",
+      "archipelago",
+      "basin",
+      "coast",
+      "road-network",
+      "settlement",
+      "city",
+      "fortress",
+      "temple",
+      "ruin",
+      "organic",
+      "industrial",
+      "crystal",
+      "abstract",
+      "liminal",
+      "void",
+      "skyland",
+      "delta",
+      "megastructure",
+      "strata",
+      "fractal",
+      "infrastructure"
+    ],
+    "requiredSemantics": [],
+    "changesCollision": false,
+    "changesWalkability": false,
+    "maxCoverage": 0.5,
+    "stage": "visual",
+    "eligibleFor": [],
+    "effectMetric": {
+      "minimumScore": 0.001,
+      "maximumScore": 0.85,
+      "channels": [
+        "visual"
+      ]
+    }
+  },
+  {
+    "id": "arcane-patina",
+    "name": "魔導機巧圏 patina",
+    "description": "魔導機巧圏の意味Paletteを保ったままmaterial-overlayを適用するWorldGen 4.0 Realm Modifier。",
+    "tags": [
+      "arcane",
+      "fantasy",
+      "realm-modifier",
+      "patina"
+    ],
+    "semanticRoles": [
+      "surface.floor"
+    ],
+    "traits": [
+      "fantasy",
+      "arcane",
+      "magical"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "arcane",
+    "family": "fantasy-arcane",
+    "kind": "arcane-patina",
+    "effectKernel": "material-overlay",
+    "params": {
+      "coverage": 0.24,
+      "strength": 0.5
+    },
+    "appliesToFamilies": [
+      "openland",
+      "forest",
+      "cave",
+      "hydrology",
+      "highland",
+      "structure",
+      "archipelago",
+      "basin",
+      "coast",
+      "road-network",
+      "settlement",
+      "city",
+      "fortress",
+      "temple",
+      "ruin",
+      "organic",
+      "industrial",
+      "crystal",
+      "abstract",
+      "liminal",
+      "void",
+      "skyland",
+      "delta",
+      "megastructure",
+      "strata",
+      "fractal",
+      "infrastructure"
+    ],
+    "requiredSemantics": [],
+    "changesCollision": false,
+    "changesWalkability": false,
+    "maxCoverage": 0.5,
+    "stage": "surface",
+    "eligibleFor": [],
+    "effectMetric": {
+      "minimumScore": 0.004,
+      "maximumScore": 0.85,
+      "channels": [
+        "materials",
+        "decorations"
+      ]
+    }
+  },
+  {
+    "id": "arcane-growth",
+    "name": "魔導機巧圏 growth",
+    "description": "魔導機巧圏の意味Paletteを保ったままdecoration-overlayを適用するWorldGen 4.0 Realm Modifier。",
+    "tags": [
+      "arcane",
+      "fantasy",
+      "realm-modifier",
+      "growth"
+    ],
+    "semanticRoles": [
+      "decoration.vegetation"
+    ],
+    "traits": [
+      "fantasy",
+      "arcane",
+      "magical"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "arcane",
+    "family": "fantasy-arcane",
+    "kind": "arcane-growth",
+    "effectKernel": "decoration-overlay",
+    "params": {
+      "coverage": 0.2,
+      "strength": 0.42
+    },
+    "appliesToFamilies": [
+      "openland",
+      "forest",
+      "cave",
+      "hydrology",
+      "highland",
+      "structure",
+      "archipelago",
+      "basin",
+      "coast",
+      "road-network",
+      "settlement",
+      "city",
+      "fortress",
+      "temple",
+      "ruin",
+      "organic",
+      "industrial",
+      "crystal",
+      "abstract",
+      "liminal",
+      "void",
+      "skyland",
+      "delta",
+      "megastructure",
+      "strata",
+      "fractal",
+      "infrastructure"
+    ],
+    "requiredSemantics": [],
+    "changesCollision": false,
+    "changesWalkability": false,
+    "maxCoverage": 0.5,
+    "stage": "objects",
+    "eligibleFor": [],
+    "effectMetric": {
+      "minimumScore": 0.004,
+      "maximumScore": 0.85,
+      "channels": [
+        "decorations"
+      ]
+    }
+  },
+  {
+    "id": "arcane-path",
+    "name": "魔導機巧圏 path",
+    "description": "魔導機巧圏の意味Paletteを保ったままinfrastructure-carveを適用するWorldGen 4.0 Realm Modifier。",
+    "tags": [
+      "arcane",
+      "fantasy",
+      "realm-modifier",
+      "path"
+    ],
+    "semanticRoles": [
+      "surface.floor"
+    ],
+    "traits": [
+      "fantasy",
+      "arcane",
+      "magical"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "arcane",
+    "family": "fantasy-arcane",
+    "kind": "arcane-path",
+    "effectKernel": "infrastructure-carve",
+    "params": {
+      "coverage": 0.18,
+      "strength": 0.56,
+      "spacing": 16,
+      "width": 1
+    },
+    "appliesToFamilies": [
+      "openland",
+      "forest",
+      "cave",
+      "hydrology",
+      "highland",
+      "structure",
+      "archipelago",
+      "basin",
+      "coast",
+      "road-network",
+      "settlement",
+      "city",
+      "fortress",
+      "temple",
+      "ruin",
+      "organic",
+      "industrial",
+      "crystal",
+      "abstract",
+      "liminal",
+      "void",
+      "skyland",
+      "delta",
+      "megastructure",
+      "strata",
+      "fractal",
+      "infrastructure"
+    ],
+    "requiredSemantics": [],
+    "changesCollision": true,
+    "changesWalkability": true,
+    "maxCoverage": 0.5,
+    "stage": "topology",
+    "eligibleFor": [],
+    "effectMetric": {
+      "minimumScore": 0.004,
+      "maximumScore": 0.85,
+      "channels": [
+        "collision",
+        "walkability",
+        "materials",
+        "topology"
+      ]
+    }
+  },
+  {
+    "id": "arcane-scar",
+    "name": "魔導機巧圏 scar",
+    "description": "魔導機巧圏の意味Paletteを保ったままgeology-transformを適用するWorldGen 4.0 Realm Modifier。",
+    "tags": [
+      "arcane",
+      "fantasy",
+      "realm-modifier",
+      "scar"
+    ],
+    "semanticRoles": [
+      "surface.floor"
+    ],
+    "traits": [
+      "fantasy",
+      "arcane",
+      "magical"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "arcane",
+    "family": "fantasy-arcane",
+    "kind": "arcane-scar",
+    "effectKernel": "geology-transform",
+    "params": {
+      "coverage": 0.22,
+      "strength": 0.48
+    },
+    "appliesToFamilies": [
+      "openland",
+      "forest",
+      "cave",
+      "hydrology",
+      "highland",
+      "structure",
+      "archipelago",
+      "basin",
+      "coast",
+      "road-network",
+      "settlement",
+      "city",
+      "fortress",
+      "temple",
+      "ruin",
+      "organic",
+      "industrial",
+      "crystal",
+      "abstract",
+      "liminal",
+      "void",
+      "skyland",
+      "delta",
+      "megastructure",
+      "strata",
+      "fractal",
+      "infrastructure"
+    ],
+    "requiredSemantics": [],
+    "changesCollision": false,
+    "changesWalkability": false,
+    "maxCoverage": 0.5,
+    "stage": "surface",
+    "eligibleFor": [],
+    "effectMetric": {
+      "minimumScore": 0.004,
+      "maximumScore": 0.85,
+      "channels": [
+        "materials",
+        "decorations"
+      ]
+    }
+  },
+  {
+    "id": "arcane-current",
+    "name": "魔導機巧圏 current",
+    "description": "魔導機巧圏の意味Paletteを保ったままhydrology-carveを適用するWorldGen 4.0 Realm Modifier。",
+    "tags": [
+      "arcane",
+      "fantasy",
+      "realm-modifier",
+      "current"
+    ],
+    "semanticRoles": [
+      "surface.floor"
+    ],
+    "traits": [
+      "fantasy",
+      "arcane",
+      "magical"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "arcane",
+    "family": "fantasy-arcane",
+    "kind": "arcane-current",
+    "effectKernel": "hydrology-carve",
+    "params": {
+      "coverage": 0.14,
+      "strength": 0.52
+    },
+    "appliesToFamilies": [
+      "openland",
+      "forest",
+      "cave",
+      "hydrology",
+      "highland",
+      "structure",
+      "archipelago",
+      "basin",
+      "coast",
+      "road-network",
+      "settlement",
+      "city",
+      "fortress",
+      "temple",
+      "ruin",
+      "organic",
+      "industrial",
+      "crystal",
+      "abstract",
+      "liminal",
+      "void",
+      "skyland",
+      "delta",
+      "megastructure",
+      "strata",
+      "fractal",
+      "infrastructure"
+    ],
+    "requiredSemantics": [],
+    "changesCollision": true,
+    "changesWalkability": true,
+    "maxCoverage": 0.5,
+    "stage": "topology",
+    "eligibleFor": [],
+    "effectMetric": {
+      "minimumScore": 0.004,
+      "maximumScore": 0.85,
+      "channels": [
+        "collision",
+        "walkability",
+        "materials",
+        "topology"
+      ]
+    }
+  }
+]

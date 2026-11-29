@@ -1,0 +1,64 @@
+[
+  {
+    "id": "gate-of-dawn",
+    "name": "暁の門",
+    "description": "閉ざされた天空都市、巨大星門、都市側からだけ途切れる足跡を96×72で描く。高度、光、沈黙が神聖さの尺度となり、巡礼路が浮遊領域を一つの秩序へ結ぶ。",
+    "tags": [
+      "celestial",
+      "fantasy",
+      "fixed-tableau"
+    ],
+    "semanticRoles": [
+      "scene.visual"
+    ],
+    "traits": [
+      "fantasy",
+      "magical",
+      "crystal"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "celestial",
+    "kind": "fixed-image",
+    "space": {
+      "mode": "fixed",
+      "width": 96,
+      "height": 72
+    },
+    "imageMap": {
+      "base": "assets/maps/celestial-gate-of-dawn-base.png",
+      "foreground": "assets/maps/celestial-gate-of-dawn-foreground.png",
+      "collision": "maps/celestial-gate-of-dawn-collision.bin",
+      "regionMap": "maps/celestial-gate-of-dawn-regions.png",
+      "pixelsPerTile": 24
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-gate-of-dawn",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 179,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  }
+]

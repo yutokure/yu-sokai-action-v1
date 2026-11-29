@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "generation-graph.schema.json",
+  "title": "Yu Sokai Action MOD 3.0 safe generation graph",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["nodes", "outputs", "collision"],
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "maxItems": 256,
+      "items": { "$ref": "#/$defs/node" }
+    },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "floorMask": { "$ref": "#/$defs/outputReference" },
+        "wallMask": { "$ref": "#/$defs/outputReference" },
+        "biomeMap": { "$ref": "#/$defs/indexOutputReference" },
+        "floorMaterialMap": { "$ref": "#/$defs/boundIndexOutputReference" },
+        "wallMaterialMap": { "$ref": "#/$defs/boundIndexOutputReference" },
+        "objectMap": { "$ref": "#/$defs/boundIndexOutputReference" },
+        "decorationMap": { "$ref": "#/$defs/boundIndexOutputReference" },
+        "objectCollisionMask": { "$ref": "#/$defs/outputReference" },
+        "protectedRouteMask": { "$ref": "#/$defs/outputReference" },
+        "decorationCandidates": { "$ref": "#/$defs/outputReference" },
+        "backgroundHints": { "$ref": "#/$defs/outputReference" },
+        "visualTags": { "$ref": "#/$defs/outputReference" }
+      }
+    },
+    "collision": { "$ref": "#/$defs/collisionOwner" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "collision": { "const": "explicit" } } },
+      "then": { "properties": { "outputs": { "required": ["objectCollisionMask"] } } }
+    },
+    {
+      "if": { "properties": { "collision": { "const": "host-derived" } } },
+      "then": { "properties": { "outputs": { "not": { "required": ["objectCollisionMask"] } } } }
+    }
+  ],
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+    },
+    "inputReference": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["ref"],
+          "properties": { "ref": { "$ref": "#/$defs/slug" } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["literal"],
+          "properties": { "literal": { "$ref": "#/$defs/literal" } }
+        }
+      ]
+    },
+    "outputObject": {
+      "type": "object", "additionalProperties": false, "required": ["node", "encoding"],
+      "properties": { "node": { "$ref": "#/$defs/slug" }, "encoding": { "const": "normalized" } }
+    },
+    "indexOutputObject": {
+      "type": "object", "additionalProperties": false, "required": ["node", "encoding"],
+      "properties": {
+        "node": { "$ref": "#/$defs/slug" },
+        "encoding": { "enum": ["normalized", "index"] }
+      }
+    },
+    "boundIndexOutputObject": {
+      "type": "object", "additionalProperties": false, "required": ["node", "encoding"],
+      "properties": {
+        "node": { "$ref": "#/$defs/slug" },
+        "encoding": { "enum": ["normalized", "index"] },
+        "bindings": { "$ref": "#/$defs/bindings" }
+      }
+    },
+    "outputReference": { "$ref": "#/$defs/outputObject" },
+    "indexOutputReference": { "$ref": "#/$defs/indexOutputObject" },
+    "boundIndexOutputReference": { "$ref": "#/$defs/boundIndexOutputObject" },
+    "collisionOwner": { "type": "string", "enum": ["explicit", "host-derived"] },
+    "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?$" },
+    "appearance": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "palette": { "type": "object", "maxProperties": 16, "additionalProperties": { "$ref": "#/$defs/color" } },
+        "state": { "$ref": "#/$defs/slug" }, "variant": { "type": "integer", "minimum": 0, "maximum": 15 },
+        "orientation": { "enum": [0, 90, 180, 270] }, "tint": { "$ref": "#/$defs/color" },
+        "hsv": { "type": "object", "additionalProperties": false, "properties": {
+          "hue": { "type": "number" }, "saturation": { "type": "number", "minimum": 0, "maximum": 2 },
+          "value": { "type": "number", "minimum": 0, "maximum": 2 }, "alpha": { "type": "number", "minimum": 0, "maximum": 1 }
+        } }
+      }
+    },
+    "attachment": {
+      "type": "object", "additionalProperties": false, "required": ["slot", "asset"],
+      "properties": { "slot": { "$ref": "#/$defs/slug" }, "asset": { "type": "string", "pattern": "^core:decor-[a-z0-9-]+$" }, "appearance": { "$ref": "#/$defs/appearance" } }
+    },
+    "binding": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "asset": { "type": "string", "pattern": "^core:(?:floor|wall|obstacle|decor)-[a-z0-9-]+$" },
+        "materialSet": { "type": "string", "pattern": "^(?:[a-z0-9][a-z0-9_-]{0,63}:)?[a-z0-9][a-z0-9_-]{0,63}$" },
+        "material": { "$ref": "#/$defs/slug" }, "appearance": { "$ref": "#/$defs/appearance" },
+        "collision": { "enum": ["blocking", "passable"] }, "orientation": { "enum": [0, 90, 180, 270] },
+        "attachments": { "type": "array", "maxItems": 4, "items": { "$ref": "#/$defs/attachment" } }
+      }
+    },
+    "bindings": { "type": "object", "maxProperties": 512, "propertyNames": { "pattern": "^(0|[1-9][0-9]{0,2})$" }, "additionalProperties": { "$ref": "#/$defs/binding" } },
+    "nodeType": {
+      "enum": [
+        "value-noise", "gradient-noise", "fractal-noise", "ridged-noise", "cellular-noise", "voronoi",
+        "domain-warp", "radial-distance", "line-distance", "spline-distance", "directional-noise", "periodic-pattern",
+        "add", "subtract", "multiply", "min", "max", "clamp", "absolute", "remap", "curve", "terrace", "blend",
+        "threshold", "range", "union", "intersection", "difference", "invert", "expand", "erode", "smooth",
+        "remove-islands", "fill-holes",
+        "cave", "rooms", "maze", "cellular-cave", "cave-worm", "island-field", "continent", "river-pattern",
+        "road-pattern", "ring", "spiral", "grid-city", "voronoi-city", "corridor-network", "fantasy-exploration-v2"
+      ]
+    },
+    "literal": {
+      "oneOf": [
+        { "type": "number" },
+        { "type": "boolean" },
+        { "type": "string", "maxLength": 240, "not": { "pattern": "(?:^[A-Za-z][A-Za-z0-9+.-]*:|://|<)" } },
+        { "type": "array", "maxItems": 64, "items": { "type": ["number", "string", "boolean"] } }
+      ]
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "type": { "$ref": "#/$defs/nodeType" },
+        "inputs": {
+          "type": "object",
+          "maxProperties": 32,
+          "additionalProperties": { "$ref": "#/$defs/inputReference" }
+        },
+        "params": {
+          "type": "object",
+          "maxProperties": 64,
+          "additionalProperties": {
+            "oneOf": [
+              { "$ref": "#/$defs/literal" },
+              { "type": "array", "maxItems": 64, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } } }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

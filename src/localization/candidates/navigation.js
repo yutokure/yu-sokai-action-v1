@@ -1,0 +1,58 @@
+const languages = ["en", "ko", "zh-Hans", "fr", "es", "de", "pt-BR", "ru", "it"];
+
+const rows = [
+  ["player-menu.adventures", "Other Special Dungeons", "기타 특수 던전", "其他特殊迷宫", "Autres donjons spéciaux", "Otras mazmorras especiales", "Weitere besondere Verliese", "Outras masmorras especiais", "Другие особые подземелья", "Altri dungeon speciali"],
+  ["player-menu.controls", "Controls", "조작 방법", "操作说明", "Commandes", "Controles", "Steuerung", "Controles", "Управление", "Comandi"],
+  ["player-menu.advanced-workshop", "Advanced Creator Tools and Research", "고급 제작 및 연구", "高级创作与研究", "Création avancée et recherche", "Creación avanzada e investigación", "Erweiterte Erstellung und Forschung", "Criação avançada e pesquisa", "Продвинутое создание и исследования", "Creazione avanzata e ricerca"],
+  ["player-menu.resume-mme", "Resume MME", "MME 이어 하기", "继续 MME", "Reprendre MME", "Continuar MME", "MME fortsetzen", "Retomar MME", "Продолжить MME", "Riprendi MME"],
+  ["player-menu.play-freeplay", "Free Play · Choose a world and dungeon", "자유 플레이 · 세계와 던전 선택", "自由模式 · 选择世界和迷宫", "Jeu libre · Choisissez un monde et un donjon", "Juego libre · Elige un mundo y una mazmorra", "Freies Spiel · Welt und Verlies wählen", "Jogo livre · Escolha um mundo e uma masmorra", "Свободная игра · Выберите мир и подземелье", "Gioco libero · Scegli mondo e dungeon"],
+  ["player-menu.play-mugen", "Mugen Jigen · Travel across worlds", "무겐지겐 · 여러 세계를 찾아가는 모험", "无限次元 · 穿梭于不同世界", "Mugen Jigen · Voyagez de monde en monde", "Mugen Jigen · Viaja por distintos mundos", "Mugen Jigen · Durch verschiedene Welten reisen", "Mugen Jigen · Viaje por vários mundos", "Mugen Jigen · Путешествие по разным мирам", "Mugen Jigen · Viaggia tra i mondi"],
+  ["player-menu.play-mme", "MME · Choose a world or draw from 144", "MME · 144개 세계 중 선택 또는 추첨", "MME · 从144个世界中指定或抽选", "MME · Choisissez ou tirez au sort parmi 144 mondes", "MME · Elige o sortea entre 144 mundos", "MME · Aus 144 Welten wählen oder losen", "MME · Escolha ou sorteie entre 144 mundos", "MME · Выбор одного из 144 миров", "MME · Scegli o estrai uno dei 144 mondi"],
+  ["player-menu.play-blockdim", "BlockDim · Combine a dimension and blocks", "BlockDim · 차원과 블록 조합", "BlockDim · 组合维度和方块", "BlockDim · Combinez une dimension et des blocs", "BlockDim · Combina una dimensión y bloques", "BlockDim · Dimension und Blöcke kombinieren", "BlockDim · Combine uma dimensão e blocos", "BlockDim · Соберите измерение и блоки", "BlockDim · Combina dimensione e blocchi"],
+  ["player-menu.launch-selected-mme", "Enter {world}", "{world} 출발", "进入{world}", "Entrer dans {world}", "Entrar en {world}", "{world} betreten", "Entrar em {world}", "Отправиться в мир {world}", "Entra in {world}"],
+  ["player-menu.launch-new", "New Run (Floor 1)", "새로 출발(1층)", "开始新冒险（第1层）", "Nouvelle partie (étage 1)", "Nueva partida (piso 1)", "Neuer Lauf (Ebene 1)", "Nova partida (andar 1)", "Новая игра (этаж 1)", "Nuova partita (piano 1)"],
+  ["player-menu.select-world", "World ‹ {world} ›", "세계 ‹ {world} ›", "世界 ‹ {world} ›", "Monde ‹ {world} ›", "Mundo ‹ {world} ›", "Welt ‹ {world} ›", "Mundo ‹ {world} ›", "Мир ‹ {world} ›", "Mondo ‹ {world} ›"],
+  ["player-menu.select-dungeon", "Dungeon ‹ {dungeon} ›", "던전 ‹ {dungeon} ›", "迷宫 ‹ {dungeon} ›", "Donjon ‹ {dungeon} ›", "Mazmorra ‹ {dungeon} ›", "Verlies ‹ {dungeon} ›", "Masmorra ‹ {dungeon} ›", "Подземелье ‹ {dungeon} ›", "Dungeon ‹ {dungeon} ›"],
+  ["player-menu.select-generator", "Generator ‹ {generator} ›", "생성 방식 ‹ {generator} ›", "生成方式 ‹ {generator} ›", "Générateur ‹ {generator} ›", "Generador ‹ {generator} ›", "Generator ‹ {generator} ›", "Gerador ‹ {generator} ›", "Генератор ‹ {generator} ›", "Generatore ‹ {generator} ›"],
+  ["player-menu.exploration", "Exploration Mode {state}", "탐험 모드 {state}", "探索模式 {state}", "Mode exploration {state}", "Modo de exploración {state}", "Erkundungsmodus {state}", "Modo de exploração {state}", "Режим исследования {state}", "Modalità esplorazione {state}"],
+  ["player-menu.detailed-generation", "Advanced Generation · Options, weights, bookmarks", "상세 생성 · 후보, 가중치, 즐겨찾기", "高级生成 · 候选项、权重和书签", "Génération avancée · Options, poids et favoris", "Generación avanzada · Opciones, pesos y marcadores", "Erweiterte Generierung · Optionen, Gewichtung, Lesezeichen", "Geração avançada · Opções, pesos e favoritos", "Настройка генерации · Варианты, веса и закладки", "Generazione avanzata · Opzioni, pesi e preferiti"],
+  ["player-menu.continue", "Continue", "이어 하기", "继续游戏", "Continuer", "Continuar", "Fortsetzen", "Continuar", "Продолжить", "Continua"],
+  ["player-menu.continue-floor", "Continue ({destination}, floor {floor})", "이어 하기({destination}, {floor}층)", "继续游戏（{destination}，第{floor}层）", "Continuer ({destination}, étage {floor})", "Continuar ({destination}, piso {floor})", "Fortsetzen ({destination}, Ebene {floor})", "Continuar ({destination}, andar {floor})", "Продолжить ({destination}, этаж {floor})", "Continua ({destination}, piano {floor})"],
+  ["player-menu.world", "World {world}", "{world} 세계", "{world}世界", "Monde {world}", "Mundo {world}", "Welt {world}", "Mundo {world}", "Мир {world}", "Mondo {world}"],
+  ["settings.category.game", "Game", "게임", "游戏", "Jeu", "Juego", "Spiel", "Jogo", "Игра", "Gioco"],
+  ["settings.category.controls", "Controls", "조작", "操作", "Commandes", "Controles", "Steuerung", "Controles", "Управление", "Comandi"],
+  ["settings.category.display", "Display", "화면", "显示", "Affichage", "Pantalla", "Anzeige", "Tela", "Экран", "Schermo"],
+  ["settings.category.audio", "Audio", "소리", "音频", "Audio", "Audio", "Ton", "Áudio", "Звук", "Audio"],
+  ["settings.category.mod-and-visibility", "Mods and Visibility", "모드와 가시성", "模组与可见性", "Mods et visibilité", "Mods y visibilidad", "Mods und Sichtbarkeit", "Mods e visibilidade", "Моды и видимость", "Mod e visibilità"],
+  ["settings.category.data", "Data", "데이터", "数据", "Données", "Datos", "Daten", "Dados", "Данные", "Dati"],
+  ["settings.value.on", "ON", "켜기", "开启", "Activé", "Activado", "Ein", "Ativado", "Вкл.", "Attivo"],
+  ["settings.value.off", "OFF", "끄기", "关闭", "Désactivé", "Desactivado", "Aus", "Desativado", "Выкл.", "Disattivo"],
+  ["settings.value.always", "Always Show", "항상 표시", "始终显示", "Toujours afficher", "Mostrar siempre", "Immer anzeigen", "Sempre exibir", "Показывать всегда", "Mostra sempre"],
+  ["settings.value.hidden", "Hidden", "숨김", "隐藏", "Masqué", "Oculto", "Ausgeblendet", "Oculto", "Скрыто", "Nascosto"],
+  ["settings.value.important-only", "Important Only", "중요한 항목만", "仅重要项", "Éléments importants", "Solo importantes", "Nur wichtige", "Só os importantes", "Только важное", "Solo elementi importanti"],
+  ["settings.value.standard", "Standard", "표준", "标准", "Normal", "Normal", "Standard", "Padrão", "Обычный", "Standard"],
+  ["settings.value.large", "Large", "크게", "大", "Grand", "Grande", "Groß", "Grande", "Крупный", "Grande"],
+  ["settings.value.xlarge", "Extra Large", "매우 크게", "特大", "Très grand", "Extra grande", "Sehr groß", "Muito grande", "Очень крупный", "Molto grande"],
+  ["settings.value.move-to-point", "Move to Point", "지점으로 이동", "移动到指定位置", "Aller au point indiqué", "Ir a un punto", "Zum Zielpunkt bewegen", "Mover até o ponto", "Движение к точке", "Spostamento verso un punto"],
+  ["settings.value.attack", "Attack", "공격", "攻击", "Attaquer", "Atacar", "Angreifen", "Atacar", "Атака", "Attacco"],
+  ["settings.auto-attack.label", "Auto Attack", "자동 공격", "自动攻击", "Attaque automatique", "Ataque automático", "Automatischer Angriff", "Ataque automático", "Автоатака", "Attacco automatico"],
+  ["settings.auto-battle.label", "Auto Battle", "자동 전투", "自动战斗", "Combat automatique", "Combate automático", "Automatischer Kampf", "Combate automático", "Автобой", "Combattimento automatico"],
+  ["settings.text-size.label", "Text Size", "글자 크기", "文字大小", "Taille du texte", "Tamaño del texto", "Textgröße", "Tamanho do texto", "Размер текста", "Dimensione del testo"],
+  ["settings.ui-size.label", "Interface Size", "인터페이스 크기", "界面大小", "Taille de l’interface", "Tamaño de la interfaz", "Oberflächengröße", "Tamanho da interface", "Размер интерфейса", "Dimensione dell’interfaccia"],
+  ["settings.export-save.label", "Export Save Data", "저장 데이터 내보내기", "导出存档", "Exporter les sauvegardes", "Exportar partidas guardadas", "Spielstände exportieren", "Exportar dados de salvamento", "Экспорт сохранений", "Esporta salvataggi"],
+  ["settings.import-save.label", "Import Save Data", "저장 데이터 가져오기", "导入存档", "Importer les sauvegardes", "Importar partidas guardadas", "Spielstände importieren", "Importar dados de salvamento", "Импорт сохранений", "Importa salvataggi"],
+  ["runtime-ui.hud.weapon-sword", "Sword", "검", "剑", "Épée", "Espada", "Schwert", "Espada", "Меч", "Spada"],
+  ["runtime-ui.hud.weapon-gun", "Gun", "총", "枪", "Arme à feu", "Arma de fuego", "Schusswaffe", "Arma de fogo", "Огнестрельное оружие", "Arma da fuoco"],
+  ["runtime-ui.hud.enemies", "Enemies {count}", "적 {count}", "敌人 {count}", "Ennemis {count}", "Enemigos {count}", "Gegner {count}", "Inimigos {count}", "Враги {count}", "Nemici {count}"],
+  ["result.title", "Adventure Results", "모험 결과", "冒险结果", "Résultats de l’aventure", "Resultados de la aventura", "Ergebnis des Abenteuers", "Resultados da aventura", "Итоги приключения", "Risultati dell’avventura"],
+  ["result.exp", "EXP Earned", "이번에 얻은 경험치", "本次获得经验值", "EXP gagnée", "EXP obtenida", "Erhaltene EP", "EXP obtida", "Получено EXP", "EXP ottenuta"],
+  ["result.kills", "Enemies Defeated", "쓰러뜨린 적", "击败敌人数量", "Ennemis vaincus", "Enemigos derrotados", "Besiegte Gegner", "Inimigos derrotados", "Побеждённые враги", "Nemici sconfitti"],
+  ["result.return", "Back to Title", "타이틀로 돌아가기", "返回标题画面", "Retour à l’écran titre", "Volver al título", "Zurück zum Titelbildschirm", "Voltar à tela inicial", "Вернуться на начальный экран", "Torna alla schermata iniziale"],
+  ["dialog.manage-saves", "Manage Saves", "저장 데이터 관리", "存档管理", "Gestion des sauvegardes", "Gestionar partidas guardadas", "Spielstände verwalten", "Gerenciar salvamentos", "Управление сохранениями", "Gestione salvataggi"],
+  ["dialog.confirm", "Confirm", "확정", "确定", "Confirmer", "Confirmar", "Bestätigen", "Confirmar", "Подтвердить", "Conferma"]
+];
+
+export function ltaNavigationCandidateEntries(locale) {
+  const column = languages.indexOf(locale);
+  return column < 0 ? [] : rows.map(([key, ...translations]) => [key, translations[column]]);
+}

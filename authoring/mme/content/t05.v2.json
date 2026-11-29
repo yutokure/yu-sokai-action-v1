@@ -1,0 +1,3281 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T05",
+  "categoryNameJa": "日本の生活地理",
+  "packageId": "mega-mega-expansion-t05",
+  "version": "0.2.0",
+  "activeGates": [
+    "G05A",
+    "G05B"
+  ],
+  "visualBundleCategory": "T05",
+  "audioSceneId": "as-t05",
+  "atmosphereProfileId": "AP-T05",
+  "biomes": [
+    {
+      "id": "t05-wet-field",
+      "name": "水田の田面",
+      "description": "Irrigated low-gradient wet cultivation, bounded by real field risers.",
+      "generator": "worldgen-biomes:farmland-parcels",
+      "visualScene": "mega-mega-expansion-t05:t05-rice-terraces",
+      "tags": [
+        "mme",
+        "t05",
+        "wet-field"
+      ]
+    },
+    {
+      "id": "t05-cultivated-slope",
+      "name": "茶畑の斜面",
+      "description": "Managed rows following slope and access.",
+      "generator": "worldgen-biomes:terraced-villages",
+      "visualScene": "mega-mega-expansion-t05:t05-tea-hills",
+      "tags": [
+        "mme",
+        "t05",
+        "cultivated-slope"
+      ]
+    },
+    {
+      "id": "t05-village-yard",
+      "name": "屋敷地と共用庭",
+      "description": "Dry shared yards beside local access lanes.",
+      "generator": "worldgen-biomes:forest-hamlet",
+      "visualScene": "mega-mega-expansion-t05:t05-lived-ground",
+      "tags": [
+        "mme",
+        "t05",
+        "village-yard"
+      ]
+    },
+    {
+      "id": "t05-riparian-bank",
+      "name": "用水沿いの畦",
+      "description": "Levees, mineral banks and living water margins.",
+      "generator": "worldgen-biomes:spring-fed-channels",
+      "visualScene": "mega-mega-expansion-t05:t05-lived-ground",
+      "tags": [
+        "mme",
+        "t05",
+        "riparian-bank"
+      ]
+    },
+    {
+      "id": "t05-harbor-edge",
+      "name": "港と防潮地",
+      "description": "Firm inhabited waterfront and working quay ground.",
+      "generator": "worldgen-biomes:canal-city",
+      "visualScene": "mega-mega-expansion-t05:t05-working-waterfront",
+      "tags": [
+        "mme",
+        "t05",
+        "harbor-edge"
+      ]
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "water-source",
+      "class": "primary",
+      "nameJa": "共用の集積・分配場",
+      "intent": "A reachable everyday service node where resources and access meet: an irrigation intake, tea collection yard, quay or shared working court. The retained candidate ID water-source is historical authoring vocabulary; each World verifies its own physical context."
+    },
+    {
+      "id": "working-land",
+      "class": "secondary",
+      "nameJa": "土地利用の縁",
+      "intent": "A place where cultivated or inhabited ground changes use with terrain."
+    },
+    {
+      "id": "shared-path",
+      "class": "minor",
+      "nameJa": "生活道の辻",
+      "intent": "A shared junction or yard in the lived-in access network."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL15",
+      "resourceId": "pl15-farm-network",
+      "gate": "G05A",
+      "reason": "Executed Raw Gabriel access network; mask genuinely consumed by W01 canal/levee producer."
+    },
+    {
+      "plId": "PL48",
+      "resourceId": "pl48-tea-access",
+      "gate": "G05A",
+      "reason": "Actual Raw Sidewinder transverse runs and north crossovers become hillside working access, not metadata or a substitute route."
+    },
+    {
+      "plId": "PL13",
+      "resourceId": "pl13-cove-houses",
+      "gate": "G05A",
+      "reason": "Actual Raw packing.rooms and corridor.map produce source-footprint houses, real doorway apertures and exterior village lanes on the preserved G08 shore."
+    },
+    {
+      "plId": "PL12",
+      "resourceId": "pl12-valley-posts",
+      "gate": "G05B",
+      "reason": "Genuine room-scatter courtyards and tunneling paths organize bathing courts, inns and exterior post-road footpaths; G19 remains the valley authority.",
+      "outputs": {
+        "rooms": {
+          "node": "scatter",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "paths": {
+          "node": "tunnel",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL11",
+      "resourceId": "pl11-market-wards",
+      "gate": "G05B",
+      "reason": "Actual weighted BSP rooms and corridor raster organize street-facing shop wings, rear courtyards and side passages; projected streets distinguish real width from the known even-width Kernel defect.",
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        }
+      }
+    },
+    {
+      "plId": "PL19",
+      "resourceId": "pl19-coastal-facilities",
+      "gate": "G05B",
+      "reason": "Actual weighted BSP parcels, centroids and direct Gabriel links form a hierarchy of coastal plant facilities; no generated replacement road.",
+      "outputs": {
+        "rooms": {
+          "node": "wbsp",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "points": {
+          "node": "centroids",
+          "port": "points",
+          "type": "point-set"
+        },
+        "graph": {
+          "node": "gabriel",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    }
+  ],
+  "notes": [
+    "G05A Worlds01/02/03; G05B remains a design reference until the A submission.",
+    "Current owner policy keeps technical route, Biome, Floor and performance requirements; optional farmsteads have no guaranteed count.",
+    "2026-11-04 integration successor: W01-W04 retain their exact generation ABI; W05/W06 explicitly adopt mme-generation-v2 and common formal D2. Original candidate v1 archives and saves remain historical artifacts, not v2 evidence."
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-05-01",
+      "slug": "japan-w01",
+      "gate": "G05A",
+      "name": {
+        "ja": "水田と用水の段丘",
+        "en": "Rice Terraces and Irrigation Channels"
+      },
+      "geography": {
+        "preset": "G13",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL15",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "watershed-mosaic",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "wet-field",
+            "biome": "t05-wet-field",
+            "share": 0.48,
+            "weight": 0.48
+          },
+          {
+            "id": "village-yard",
+            "biome": "t05-village-yard",
+            "share": 0.2,
+            "weight": 0.2
+          },
+          {
+            "id": "riparian-bank",
+            "biome": "t05-riparian-bank",
+            "share": 0.32,
+            "weight": 0.32
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "field-basin",
+          "dx": 0,
+          "dy": 0,
+          "role": "cultivated-watershed",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "head-sluice",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "terrace-view",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "field-lane",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t05-w01-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t05-w01-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t05-w01-water-management",
+        "floors": [
+          {
+            "milestone": "lower-fields",
+            "requiredLandmarkIds": [
+              "head-sluice",
+              "terrace-view",
+              "field-lane"
+            ]
+          },
+          {
+            "milestone": "middle-terraces",
+            "requiredLandmarkIds": [
+              "head-sluice",
+              "terrace-view",
+              "field-lane"
+            ]
+          },
+          {
+            "milestone": "upper-intake",
+            "requiredLandmarkIds": [
+              "head-sluice",
+              "terrace-view",
+              "field-lane"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t05-rice-terraces",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "G13 drainage plus the executed PL15 Gabriel network create connected access lanes, blocked irrigation segments and contour paddy risers. Land use follows water access and height, not rectangular farmland stamps or a village recolor.",
+        "nearestExistingMatch": "worldgen-biomes:terraced-villages"
+      },
+      "card": {
+        "summary": "Discover irrigated paddies and shared farm lanes along a changing terrace basin.",
+        "summaryJa": "田面と用水を見比べ、段丘の石積みや農道の辻を寄り道しながら取水口へ歩く。",
+        "hooks": [
+          {
+            "ja": "低い田面と広い畦道",
+            "en": "低い田面と広い畦道"
+          },
+          {
+            "ja": "石積みが重なる中段の田",
+            "en": "石積みが重なる中段の田"
+          },
+          {
+            "ja": "上段の取水と乾いた屋敷地",
+            "en": "上段の取水と乾いた屋敷地"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "head-sluice"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t05-w01-stage-1",
+          "geographyPreset": "G13",
+          "generatorVariant": "t05-w01-physical-1",
+          "physicalPredicate": "T05-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t05:t05-rice-terraces"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t05-w01-stage-2",
+          "geographyPreset": "G13",
+          "generatorVariant": "t05-w01-physical-2",
+          "physicalPredicate": "T05-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t05:t05-rice-terraces"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t05-w01-stage-3",
+          "geographyPreset": "G13",
+          "generatorVariant": "t05-w01-physical-3",
+          "physicalPredicate": "T05-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t05:t05-rice-terraces"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "japaneseContent"
+      ],
+      "japaneseContent": {
+        "schemaVersion": "t05-japanese-content-v1",
+        "world": "W01",
+        "chapters": [
+          "低い田面と広い畦道",
+          "石積みが重なる中段の田",
+          "上段の取水と乾いた屋敷地"
+        ],
+        "destinationLandmarkId": "head-sluice",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "head-sluice",
+            "nameJa": "用水の取水口",
+            "asset": "core:obstacle-standing-stone"
+          },
+          {
+            "id": "terrace-view",
+            "nameJa": "田越しの段丘縁",
+            "asset": "core:obstacle-stone-lantern"
+          },
+          {
+            "id": "field-lane",
+            "nameJa": "畦と農道の辻",
+            "asset": "core:obstacle-well"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL15",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w01-farm-network",
+          "resourceRef": "mega-mega-expansion-t05:pl15-farm-network",
+          "projectionRevision": "pl15-rice-terraces-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w01-farm-network",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "t05-rice-terraces-v1"
+      }
+    },
+    {
+      "logicalWorldId": "mme-05-02",
+      "slug": "japan-w02",
+      "gate": "G05A",
+      "name": {
+        "ja": "茶畑の山間街道",
+        "en": "Mountain Road through Tea Hills"
+      },
+      "geography": {
+        "preset": "G17",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL48",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "altitude-bands",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "cultivated-slope",
+            "biome": "t05-cultivated-slope",
+            "share": 0.58,
+            "weight": 0.58
+          },
+          {
+            "id": "village-yard",
+            "biome": "t05-village-yard",
+            "share": 0.22,
+            "weight": 0.22
+          },
+          {
+            "id": "riparian-bank",
+            "biome": "t05-riparian-bank",
+            "share": 0.2,
+            "weight": 0.2
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "tea-hills",
+          "dx": 0,
+          "dy": 0,
+          "role": "working-terraces",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "tea-collection",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "pass-verge",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "resting-yard",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t05-w02-exploration",
+        "archetypeId": "parallel-routes-with-crossovers",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t05-w02-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t05-w02-cultivated-hills",
+        "floors": [
+          {
+            "milestone": "open-working-lanes",
+            "requiredLandmarkIds": [
+              "tea-collection",
+              "pass-verge",
+              "resting-yard"
+            ]
+          },
+          {
+            "milestone": "dense-tea-ribbons",
+            "requiredLandmarkIds": [
+              "tea-collection",
+              "pass-verge",
+              "resting-yard"
+            ]
+          },
+          {
+            "milestone": "upper-shelf-gaps",
+            "requiredLandmarkIds": [
+              "tea-collection",
+              "pass-verge",
+              "resting-yard"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t05-tea-hills",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Actual PL48 transverse runs and north crossovers structure hillside working lanes. G17 elevation selects tea ribbons, dry collection yards and open upper shelves; real tea hedges and scarp edges create choices without an endpoint-carved itinerary. Unlike W01, managed water is not the organizing network.",
+        "nearestExistingMatch": "worldgen-biomes:terraced-villages"
+      },
+      "card": {
+        "summary": "Follow changing transverse working lanes through tea ribbons, shared yards and quiet upper shelves.",
+        "summaryJa": "茶垣の横道を辿り、段の切れ目から庭や静かな草棚へ寄り道する。",
+        "hooks": [
+          {
+            "ja": "山裾の集荷庭と広い作業道",
+            "en": "山裾の集荷庭と広い作業道"
+          },
+          {
+            "ja": "茶垣が続く中腹の横道",
+            "en": "茶垣が続く中腹の横道"
+          },
+          {
+            "ja": "上段の草棚とまばらな抜け口",
+            "en": "上段の草棚とまばらな抜け口"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "tea-collection"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t05-w02-stage-1",
+          "geographyPreset": "G17",
+          "generatorVariant": "t05-w02-physical-1",
+          "physicalPredicate": "T05-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t05:t05-tea-hills"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t05-w02-stage-2",
+          "geographyPreset": "G17",
+          "generatorVariant": "t05-w02-physical-2",
+          "physicalPredicate": "T05-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t05:t05-tea-hills"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t05-w02-stage-3",
+          "geographyPreset": "G17",
+          "generatorVariant": "t05-w02-physical-3",
+          "physicalPredicate": "T05-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t05:t05-tea-hills"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "japaneseContent"
+      ],
+      "japaneseContent": {
+        "schemaVersion": "t05-japanese-content-v1",
+        "world": "W02",
+        "chapters": [
+          "山裾の集荷庭と広い作業道",
+          "茶垣が続く中腹の横道",
+          "上段の草棚とまばらな抜け口"
+        ],
+        "destinationLandmarkId": "tea-collection",
+        "landmarkAsset": "core:obstacle-tea-stand",
+        "places": [
+          {
+            "id": "tea-collection",
+            "nameJa": "茶葉の集荷庭",
+            "asset": "core:obstacle-tea-stand"
+          },
+          {
+            "id": "pass-verge",
+            "nameJa": "茶垣越しの峠縁",
+            "asset": "core:obstacle-stone-lantern"
+          },
+          {
+            "id": "resting-yard",
+            "nameJa": "山道の休み庭",
+            "asset": "core:obstacle-well"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL48",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w02-tea-access",
+          "resourceRef": "mega-mega-expansion-t05:pl48-tea-access",
+          "projectionRevision": "pl48-tea-road-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w02-tea-access",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "t05-tea-road-v1"
+      }
+    },
+    {
+      "logicalWorldId": "mme-05-03",
+      "slug": "japan-w03",
+      "gate": "G05A",
+      "name": {
+        "ja": "入江の漁村路地",
+        "en": "Cove Fishing Lanes"
+      },
+      "geography": {
+        "preset": "G08",
+        "size": 128
+      },
+      "pipeline": {
+        "primary": "PL13",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "settlement-gradient",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "harbor-edge",
+            "biome": "t05-harbor-edge",
+            "share": 0.38,
+            "weight": 0.38
+          },
+          {
+            "id": "village-yard",
+            "biome": "t05-village-yard",
+            "share": 0.38,
+            "weight": 0.38
+          },
+          {
+            "id": "riparian-bank",
+            "biome": "t05-riparian-bank",
+            "share": 0.24,
+            "weight": 0.24
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "cove-community",
+          "dx": 0,
+          "dy": 0,
+          "role": "working-waterfront",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "landing-court",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "house-lane",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "back-yard",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t05-w03-exploration",
+        "archetypeId": "settlement-network",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t05-w03-depth",
+        "modelId": "d4-entrance-to-interior",
+        "progressionKey": "t05-w03-cove-settlement",
+        "floors": [
+          {
+            "milestone": "open-landing-apron",
+            "requiredLandmarkIds": [
+              "landing-court",
+              "house-lane",
+              "back-yard"
+            ]
+          },
+          {
+            "milestone": "inhabited-shore-blocks",
+            "requiredLandmarkIds": [
+              "landing-court",
+              "house-lane",
+              "back-yard"
+            ]
+          },
+          {
+            "milestone": "working-stores-and-backyards",
+            "requiredLandmarkIds": [
+              "landing-court",
+              "house-lane",
+              "back-yard"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t05-fishing-cove",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Actual G08 macro shore and PL13 packed footprints form an outdoor cove village: timber houses with source-corridor doors, irregular shore aprons and shared yards. Unlike T02 sap interiors or W01/2 cultivation, the bays remain real water and streets are external to discrete houses.",
+        "nearestExistingMatch": "worldgen-biomes:coastal-settlement"
+      },
+      "card": {
+        "summary": "Follow a real bay into timber lanes, landing aprons and quiet working yards.",
+        "summaryJa": "入江の荷揚げ場から家並みの路地や静かな裏庭へ寄り道する。",
+        "hooks": [
+          {
+            "ja": "荷揚げ浜と開いた岸道",
+            "en": "荷揚げ浜と開いた岸道"
+          },
+          {
+            "ja": "家並みの間へ続く漁村路地",
+            "en": "家並みの間へ続く漁村路地"
+          },
+          {
+            "ja": "仕事小屋と静かな裏庭",
+            "en": "仕事小屋と静かな裏庭"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "landing-court"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t05-w03-stage-1",
+          "geographyPreset": "G08",
+          "generatorVariant": "t05-w03-physical-1",
+          "physicalPredicate": "T05-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t05:t05-fishing-cove"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t05-w03-stage-2",
+          "geographyPreset": "G08",
+          "generatorVariant": "t05-w03-physical-2",
+          "physicalPredicate": "T05-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t05:t05-fishing-cove"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t05-w03-stage-3",
+          "geographyPreset": "G08",
+          "generatorVariant": "t05-w03-physical-3",
+          "physicalPredicate": "T05-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t05:t05-fishing-cove"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "japaneseContent"
+      ],
+      "japaneseContent": {
+        "schemaVersion": "t05-japanese-content-v1",
+        "world": "W03",
+        "chapters": [
+          "荷揚げ浜と開いた岸道",
+          "家並みの間へ続く漁村路地",
+          "仕事小屋と静かな裏庭"
+        ],
+        "destinationLandmarkId": "landing-court",
+        "landmarkAsset": "core:obstacle-crate-stack",
+        "places": [
+          {
+            "id": "landing-court",
+            "nameJa": "入江の荷揚げ庭",
+            "asset": "core:obstacle-crate-stack"
+          },
+          {
+            "id": "house-lane",
+            "nameJa": "家並みの共同路地",
+            "asset": "core:obstacle-stone-lantern"
+          },
+          {
+            "id": "back-yard",
+            "nameJa": "井戸のある裏庭",
+            "asset": "core:obstacle-well"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL13",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w03-cove-blocks",
+          "resourceRef": "mega-mega-expansion-t05:pl13-cove-houses",
+          "projectionRevision": "pl13-cove-village-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w03-cove-blocks",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "t05-cove-village-v1"
+      }
+    },
+    {
+      "logicalWorldId": "mme-05-04",
+      "slug": "japan-w04",
+      "gate": "G05B",
+      "name": {
+        "ja": "温泉谷の宿場道",
+        "en": "Hot Spring Valley Post Road"
+      },
+      "geography": {
+        "preset": "G19",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL12",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "altitude-bands",
+        "fields": [
+          "elevation",
+          "roughness"
+        ],
+        "archetypes": [
+          {
+            "id": "riparian-bank",
+            "biome": "t05-riparian-bank",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "village-yard",
+            "biome": "t05-village-yard",
+            "share": 0.36,
+            "weight": 0.36
+          },
+          {
+            "id": "cultivated-slope",
+            "biome": "t05-cultivated-slope",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "valley-post",
+          "dx": 0,
+          "dy": 0,
+          "role": "mountain-post",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "spring-court",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "post-yard",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "valley-verge",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t05-w04-exploration",
+        "archetypeId": "settlement-network",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t05-w04-depth",
+        "modelId": "d4-entrance-to-interior",
+        "progressionKey": "t05-w04-onsen-valley",
+        "floors": [
+          {
+            "milestone": "open-valley-courts",
+            "requiredLandmarkIds": [
+              "spring-court",
+              "post-yard",
+              "valley-verge"
+            ]
+          },
+          {
+            "milestone": "valley-post-and-verandas",
+            "requiredLandmarkIds": [
+              "spring-court",
+              "post-yard",
+              "valley-verge"
+            ]
+          },
+          {
+            "milestone": "deeper-baths-and-foothills",
+            "requiredLandmarkIds": [
+              "spring-court",
+              "post-yard",
+              "valley-verge"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t05-onsen-valley",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Actual G19 canyon relief and genuine PL12 scattered courtyards/tunnel paths form a sparse outdoor post road with mineral bathing pools and open-front timber inns. The narrow valley remains geological, with no river fabricated; this differs from agricultural rows, dense harbor houses and an enclosed ruin maze.",
+        "nearestExistingMatch": "worldgen45-showcase:world-10-ridge-valley"
+      },
+      "card": {
+        "summary": "Find warm mineral courts and quiet inns along the geological canyon and sparse source footpaths.",
+        "summaryJa": "峡谷の小径から湯の庭、旅宿の縁側、静かな山裾へ寄り道する。",
+        "hooks": [
+          {
+            "ja": "谷口の小径と湯の庭",
+            "en": "谷口の小径と湯の庭"
+          },
+          {
+            "ja": "宿場の縁側と谷の脇道",
+            "en": "宿場の縁側と谷の脇道"
+          },
+          {
+            "ja": "奥の湯場と静かな山裾",
+            "en": "奥の湯場と静かな山裾"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "spring-court"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t05-w04-stage-1",
+          "geographyPreset": "G19",
+          "generatorVariant": "t05-w04-physical-1",
+          "physicalPredicate": "T05-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t05:t05-onsen-valley"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t05-w04-stage-2",
+          "geographyPreset": "G19",
+          "generatorVariant": "t05-w04-physical-2",
+          "physicalPredicate": "T05-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t05:t05-onsen-valley"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t05-w04-stage-3",
+          "geographyPreset": "G19",
+          "generatorVariant": "t05-w04-physical-3",
+          "physicalPredicate": "T05-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t05:t05-onsen-valley"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "japaneseContent"
+      ],
+      "japaneseContent": {
+        "schemaVersion": "t05-japanese-content-v1",
+        "world": "W04",
+        "chapters": [
+          "谷口の小径と湯の庭",
+          "宿場の縁側と谷の脇道",
+          "奥の湯場と静かな山裾"
+        ],
+        "destinationLandmarkId": "spring-court",
+        "landmarkAsset": "core:obstacle-well",
+        "places": [
+          {
+            "id": "spring-court",
+            "nameJa": "谷の湯溜まり",
+            "asset": "core:obstacle-well"
+          },
+          {
+            "id": "post-yard",
+            "nameJa": "旅宿の前庭",
+            "asset": "core:obstacle-bench"
+          },
+          {
+            "id": "valley-verge",
+            "nameJa": "谷筋の石灯籠",
+            "asset": "core:obstacle-stone-lantern"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL12",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w04-valley-posts",
+          "resourceRef": "mega-mega-expansion-t05:pl12-valley-posts",
+          "projectionRevision": "pl12-onsen-valley-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w04-valley-posts",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "t05-onsen-valley-v1"
+      }
+    },
+    {
+      "logicalWorldId": "mme-05-05",
+      "slug": "japan-w05",
+      "gate": "G05B",
+      "name": {
+        "ja": "商店街と裏庭の町",
+        "en": "Market Streets and Back Gardens"
+      },
+      "geography": {
+        "preset": "G34",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL11",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "voronoi-ecology",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "riparian-bank",
+            "biome": "t05-riparian-bank",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "village-yard",
+            "biome": "t05-village-yard",
+            "share": 0.36,
+            "weight": 0.36
+          },
+          {
+            "id": "cultivated-slope",
+            "biome": "t05-cultivated-slope",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "market-court",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "rear-garden",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "terrace-alley",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t05-w05-exploration",
+        "archetypeId": "settlement-network",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t05-w05-depth",
+        "modelId": "d4-entrance-to-interior",
+        "progressionKey": "t05-w05-market-backyards",
+        "floors": [
+          {
+            "milestone": "street-stalls-and-courts",
+            "requiredLandmarkIds": [
+              "market-court",
+              "rear-garden",
+              "terrace-alley"
+            ]
+          },
+          {
+            "milestone": "shop-backs-and-gardens",
+            "requiredLandmarkIds": [
+              "market-court",
+              "rear-garden",
+              "terrace-alley"
+            ]
+          },
+          {
+            "milestone": "deep-service-yards",
+            "requiredLandmarkIds": [
+              "market-court",
+              "rear-garden",
+              "terrace-alley"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t05-market-backyards",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Genuine weighted BSP wards and real corridor centerlines form street-facing shop wings and separate rear gardens on the actual organic terrace districts. Public lanes, shop fronts, back doors and quiet yard branches differ from packed shore houses and sparse bathing courts.",
+        "nearestExistingMatch": "worldgen-biomes:garden-districts"
+      },
+      "card": {
+        "summary": "Walk irregular shopping lanes and discover quiet gardens behind actual shop wings.",
+        "summaryJa": "不規則な店先の通りから勝手口を抜け、日陰の裏庭や段の小路を見つける。",
+        "hooks": [
+          {
+            "ja": "店先の通りと路地の辻",
+            "en": "店先の通りと路地の辻"
+          },
+          {
+            "ja": "勝手口と日陰の裏庭",
+            "en": "勝手口と日陰の裏庭"
+          },
+          {
+            "ja": "奥の仕事庭と段の抜け道",
+            "en": "奥の仕事庭と段の抜け道"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "market-court"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t05-w05-stage-1",
+          "geographyPreset": "G34",
+          "generatorVariant": "t05-w05-physical-1",
+          "physicalPredicate": "T05-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t05:t05-market-backyards"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t05-w05-stage-2",
+          "geographyPreset": "G34",
+          "generatorVariant": "t05-w05-physical-2",
+          "physicalPredicate": "T05-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t05:t05-market-backyards"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t05-w05-stage-3",
+          "geographyPreset": "G34",
+          "generatorVariant": "t05-w05-physical-3",
+          "physicalPredicate": "T05-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t05:t05-market-backyards"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "japaneseContent"
+      ],
+      "japaneseContent": {
+        "schemaVersion": "t05-japanese-content-v1",
+        "world": "W05",
+        "chapters": [
+          "店先の通りと路地の辻",
+          "勝手口と日陰の裏庭",
+          "奥の仕事庭と段の抜け道"
+        ],
+        "destinationLandmarkId": "market-court",
+        "landmarkAsset": "core:obstacle-crate-stack",
+        "places": [
+          {
+            "id": "market-court",
+            "nameJa": "商いの小さな辻",
+            "asset": "core:obstacle-crate-stack"
+          },
+          {
+            "id": "rear-garden",
+            "nameJa": "裏庭の共同水場",
+            "asset": "core:obstacle-well"
+          },
+          {
+            "id": "terrace-alley",
+            "nameJa": "段を縫う小路",
+            "asset": "core:obstacle-stone-lantern"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL11",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w05-market-wards",
+          "resourceRef": "mega-mega-expansion-t05:pl11-market-wards",
+          "projectionRevision": "pl11-market-backyards-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w05-market-wards",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      }
+    },
+    {
+      "logicalWorldId": "mme-05-06",
+      "slug": "japan-w06",
+      "gate": "G05B",
+      "name": {
+        "ja": "臨海工場と防潮路",
+        "en": "Coastal Factory and Seawall Walk"
+      },
+      "geography": {
+        "preset": "G32",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL19",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "coast-gradient",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "harbor-edge",
+            "biome": "t05-harbor-edge",
+            "share": 0.27,
+            "weight": 0.27
+          },
+          {
+            "id": "village-yard",
+            "biome": "t05-village-yard",
+            "share": 0.18,
+            "weight": 0.18
+          },
+          {
+            "id": "riparian-bank",
+            "biome": "t05-riparian-bank",
+            "share": 0.55,
+            "weight": 0.55
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "tide-control",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "loading-yard",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "water-service",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t05-w06-exploration",
+        "archetypeId": "settlement-network",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t05-w06-depth",
+        "modelId": "d4-entrance-to-interior",
+        "progressionKey": "t05-w06-coastal-factory",
+        "floors": [
+          {
+            "milestone": "coastal-loading",
+            "requiredLandmarkIds": [
+              "tide-control",
+              "loading-yard",
+              "water-service"
+            ]
+          },
+          {
+            "milestone": "process-halls",
+            "requiredLandmarkIds": [
+              "tide-control",
+              "loading-yard",
+              "water-service"
+            ]
+          },
+          {
+            "milestone": "maintenance-interior",
+            "requiredLandmarkIds": [
+              "tide-control",
+              "loading-yard",
+              "water-service"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t05-coastal-factory",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Actual inner-coast land, weighted BSP plant parcels and Gabriel facility links organize sea-facing public defense access and uneven industrial service yards. Physical depth adds real hall partitions while retaining shore continuity.",
+        "nearestExistingMatch": "worldgen-biomes:liminal-coast"
+      },
+      "card": {
+        "summary": "Follow a real coastal defense walk and discover factory loading yards, open halls and utility margins.",
+        "summaryJa": "海の続く防潮路から搬入庭、開いた加工棟、用水脇の整備区画を自由に歩く。",
+        "hooks": [
+          {
+            "ja": "海風の防潮路と搬入庭",
+            "en": "海風の防潮路と搬入庭"
+          },
+          {
+            "ja": "配管脇の加工棟と連絡路",
+            "en": "配管脇の加工棟と連絡路"
+          },
+          {
+            "ja": "奥の整備区画と海を望む余白",
+            "en": "奥の整備区画と海を望む余白"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "tide-control"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t05-w06-stage-1",
+          "geographyPreset": "G32",
+          "generatorVariant": "t05-w06-physical-1",
+          "physicalPredicate": "T05-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t05:t05-coastal-factory"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t05-w06-stage-2",
+          "geographyPreset": "G32",
+          "generatorVariant": "t05-w06-physical-2",
+          "physicalPredicate": "T05-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t05:t05-coastal-factory"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t05-w06-stage-3",
+          "geographyPreset": "G32",
+          "generatorVariant": "t05-w06-physical-3",
+          "physicalPredicate": "T05-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t05:t05-coastal-factory"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "japaneseContent"
+      ],
+      "japaneseContent": {
+        "schemaVersion": "t05-japanese-content-v1",
+        "world": "W06",
+        "chapters": [
+          "海風の防潮路と搬入庭",
+          "配管脇の加工棟と連絡路",
+          "奥の整備区画と海を望む余白"
+        ],
+        "destinationLandmarkId": "tide-control",
+        "landmarkAsset": "core:obstacle-navigation-console",
+        "places": [
+          {
+            "id": "tide-control",
+            "nameJa": "防潮管理の作業台",
+            "asset": "core:obstacle-navigation-console"
+          },
+          {
+            "id": "loading-yard",
+            "nameJa": "工場の搬入庭",
+            "asset": "core:obstacle-cargo-crate"
+          },
+          {
+            "id": "water-service",
+            "nameJa": "用水と配管の整備口",
+            "asset": "core:obstacle-pipe-junction"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL19",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w06-coastal-facilities",
+          "resourceRef": "mega-mega-expansion-t05:pl19-coastal-facilities",
+          "projectionRevision": "pl19-coastal-factory-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w06-coastal-facilities",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      }
+    }
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.6,
+          "palette": {
+            "accent": "#e8d070",
+            "base": "#6a8a5a",
+            "body": "#5a9a40",
+            "emissive": "#f4ffe8",
+            "leaf": "#6ab048",
+            "line": "#3a4a2a",
+            "outline": "#1e2a16",
+            "petal": "#e8f0c8",
+            "secondary": "#a8c890",
+            "stem": "#5a6a30",
+            "thorn": "#3a4a22"
+          },
+          "theme": "core:scene-waterways-coast"
+        },
+        "decorationSets": [
+          "t05-rice-crop-rows",
+          "t05-rice-bank-plants"
+        ],
+        "description": "Actual blocked blue irrigation, walkable earth farm lanes, wet cultivated beds, stone terrace risers and dry shared yards.",
+        "fog": {
+          "color": "#e8f4f0",
+          "mode": "low-ground",
+          "opacity": 0.07,
+          "scale": 1,
+          "speed": 0.05
+        },
+        "id": "t05-rice-terraces",
+        "lighting": {
+          "ambientColor": "#f0fff0",
+          "ambientIntensity": 0.97
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "水田と用水の段丘 / Rice Terraces",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [
+          "t05-rice-water",
+          "t05-rice-berm",
+          "t05-rice-house",
+          "t05-rice-paddy",
+          "t05-rice-lane",
+          "t05-rice-yard"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t05",
+          "vs-t05-a",
+          "openness-open",
+          "density-medium",
+          "register-managed-natural",
+          "mood-calm",
+          "scale-human",
+          "light-humid-morning"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t05"
+      },
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.6,
+          "palette": {
+            "accent": "#e8d070",
+            "base": "#6a8a5a",
+            "body": "#5a9a40",
+            "emissive": "#f4ffe8",
+            "leaf": "#6ab048",
+            "line": "#3a4a2a",
+            "outline": "#1e2a16",
+            "petal": "#e8f0c8",
+            "secondary": "#a8c890",
+            "stem": "#5a6a30",
+            "thorn": "#3a4a22"
+          },
+          "theme": "core:scene-waterways-coast"
+        },
+        "decorationSets": [
+          "t05-rice-crop-rows",
+          "t05-rice-bank-plants"
+        ],
+        "description": "Neutral dry yards and water margins, without tea rows or scene-wide rice objects.",
+        "fog": {
+          "color": "#e8f4f0",
+          "mode": "low-ground",
+          "opacity": 0.07,
+          "scale": 1,
+          "speed": 0.05
+        },
+        "id": "t05-lived-ground",
+        "lighting": {
+          "ambientColor": "#f0fff0",
+          "ambientIntensity": 0.97
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "生活地の庭と水際 / Lived Ground",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [
+          "t05-rice-water",
+          "t05-rice-berm",
+          "t05-rice-house",
+          "t05-rice-lane",
+          "t05-rice-yard"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t05",
+          "vs-t05-a",
+          "openness-open",
+          "density-medium",
+          "register-managed-natural",
+          "mood-calm",
+          "scale-human",
+          "light-humid-morning"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t05"
+      },
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.55,
+          "palette": {
+            "accent": "#e8d070",
+            "base": "#6a8a5a",
+            "body": "#5a9a40",
+            "emissive": "#f4ffe8",
+            "leaf": "#6ab048",
+            "line": "#3a4a2a",
+            "outline": "#1e2a16",
+            "petal": "#e8f0c8",
+            "secondary": "#a8c890",
+            "stem": "#5a6a30",
+            "thorn": "#3a4a22"
+          },
+          "theme": "core:scene-village-domestic"
+        },
+        "decorationSets": [
+          "t05-tea-bush-rows"
+        ],
+        "description": "Transverse earth work lanes, planted tea ribbons, low living hedges and dry collection yards on actual formal terraces.",
+        "fog": {
+          "color": "#e8f4f0",
+          "mode": "low-ground",
+          "opacity": 0.035,
+          "scale": 1,
+          "speed": 0.05
+        },
+        "id": "t05-tea-hills",
+        "lighting": {
+          "ambientColor": "#f0fff0",
+          "ambientIntensity": 0.97
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "茶畑の山間街道 / Tea Hills",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [
+          "t05-tea-soil",
+          "t05-tea-hedges",
+          "t05-tea-track",
+          "t05-tea-yard",
+          "t05-tea-scarp"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t05",
+          "vs-t05-a",
+          "openness-open",
+          "density-medium",
+          "register-managed-natural",
+          "mood-calm",
+          "scale-human",
+          "light-humid-morning"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t05"
+      },
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.6,
+          "palette": {
+            "accent": "#bf975f",
+            "base": "#7b9292",
+            "body": "#a18b62",
+            "emissive": "#f4ffe8",
+            "leaf": "#6ab048",
+            "line": "#39484b",
+            "outline": "#1b292f",
+            "petal": "#e8f0c8",
+            "secondary": "#b7c6bb",
+            "stem": "#5a6a30",
+            "thorn": "#3a4a22"
+          },
+          "theme": "core:scene-waterways-coast"
+        },
+        "decorationSets": [
+          "t05-shore-rope",
+          "t05-fish-store-baskets"
+        ],
+        "description": "Shared shore materials and working edges. Fish baskets are filtered to timber store floors; metal/concrete industrial shore floors do not receive them.",
+        "fog": {
+          "color": "#cadce0",
+          "mode": "low-ground",
+          "opacity": 0.08,
+          "scale": 1,
+          "speed": 0.05
+        },
+        "id": "t05-working-waterfront",
+        "lighting": {
+          "ambientColor": "#f0fff0",
+          "ambientIntensity": 0.97
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "仕事の水際 / Working Waterfront",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [
+          "t05-cove-quay",
+          "t05-cove-timber",
+          "t05-cove-house-wall"
+        ],
+        "tags": [
+          "mme",
+          "t05",
+          "working-waterfront"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t05"
+      },
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.6,
+          "palette": {
+            "accent": "#bf975f",
+            "base": "#7b9292",
+            "body": "#a18b62",
+            "emissive": "#f4ffe8",
+            "leaf": "#6ab048",
+            "line": "#39484b",
+            "outline": "#1b292f",
+            "petal": "#e8f0c8",
+            "secondary": "#b7c6bb",
+            "stem": "#5a6a30",
+            "thorn": "#3a4a22"
+          },
+          "theme": "core:scene-waterways-coast"
+        },
+        "decorationSets": [
+          "t05-shore-rope",
+          "t05-fish-store-baskets"
+        ],
+        "description": "Timber store houses, external gravel lanes and the actual G08 bay. Visual recipes cannot modify water or collision.",
+        "fog": {
+          "color": "#cadce0",
+          "mode": "low-ground",
+          "opacity": 0.08,
+          "scale": 1,
+          "speed": 0.05
+        },
+        "id": "t05-fishing-cove",
+        "lighting": {
+          "ambientColor": "#f0fff0",
+          "ambientIntensity": 0.97
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "入江の漁村路地 / Cove Fishing Lanes",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [
+          "t05-cove-quay",
+          "t05-cove-timber",
+          "t05-cove-house-wall"
+        ],
+        "tags": [
+          "mme",
+          "t05",
+          "working-waterfront"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t05"
+      },
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.35,
+          "palette": {
+            "accent": "#e8d070",
+            "base": "#6a8a5a",
+            "body": "#5a9a40",
+            "emissive": "#f4ffe8",
+            "leaf": "#6ab048",
+            "line": "#3a4a2a",
+            "outline": "#1e2a16",
+            "petal": "#e8f0c8",
+            "secondary": "#a8c890",
+            "stem": "#5a6a30",
+            "thorn": "#3a4a22"
+          },
+          "theme": "core:scene-village-domestic"
+        },
+        "decorationSets": [
+          "t05-onsen-steam"
+        ],
+        "description": "Sparse outdoor mineral bathing courts and open-front inns on actual canyon relief, with filtered steam on polished mineral rims.",
+        "fog": {
+          "color": "#e7e4d8",
+          "mode": "low-ground",
+          "opacity": 0.06,
+          "scale": 1,
+          "speed": 0.05
+        },
+        "id": "t05-onsen-valley",
+        "lighting": {
+          "ambientColor": "#f0fff0",
+          "ambientIntensity": 0.97
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "温泉谷の宿場道 / Onsen Valley",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [
+          "t05-onsen-mineral",
+          "t05-onsen-path",
+          "t05-onsen-water",
+          "t05-onsen-inn"
+        ],
+        "tags": [
+          "mme",
+          "t05",
+          "onsen-valley"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t05"
+      },
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.35,
+          "palette": {
+            "accent": "#bc9563",
+            "base": "#6a8a5a",
+            "body": "#5a9a40",
+            "emissive": "#f4ffe8",
+            "leaf": "#6ab048",
+            "line": "#3a4a2a",
+            "outline": "#1e2a16",
+            "petal": "#e8f0c8",
+            "secondary": "#a8c890",
+            "stem": "#5a6a30",
+            "thorn": "#3a4a22"
+          },
+          "theme": "core:scene-village-domestic"
+        },
+        "decorationSets": [
+          "t05-market-front-goods",
+          "t05-market-garden-pots"
+        ],
+        "description": "Actual public paving, timber shop wings, rear doors and quiet grassy gardens; shared outdoor daily life, no bathing steam or crop rows.",
+        "fog": {
+          "color": "#e7e4d8",
+          "mode": "low-ground",
+          "opacity": 0.025,
+          "scale": 1,
+          "speed": 0.05
+        },
+        "id": "t05-market-backyards",
+        "lighting": {
+          "ambientColor": "#f0fff0",
+          "ambientIntensity": 0.97
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "商店街と裏庭 / Market Streets and Back Gardens",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [
+          "t05-market-pavers",
+          "t05-market-timber",
+          "t05-market-hedges"
+        ],
+        "tags": [
+          "mme",
+          "t05",
+          "market",
+          "public-private-access"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t05"
+      },
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.2,
+          "palette": {
+            "accent": "#d5ad55",
+            "base": "#788b8f",
+            "body": "#88999d",
+            "emissive": "#f4ffe8",
+            "leaf": "#6ab048",
+            "line": "#3c4e55",
+            "outline": "#20313a",
+            "petal": "#e8f0c8",
+            "secondary": "#9baeb2",
+            "stem": "#5a6a30",
+            "thorn": "#3a4a22"
+          },
+          "theme": "core:scene-industrial-factory"
+        },
+        "decorationSets": [
+          "t05-industrial-pipe"
+        ],
+        "description": "Metal process halls, concrete sea defense access, asphalt loading links and actual sea. Industrial pipe details are filtered to metal floors.",
+        "fog": {
+          "color": "#c3d9df",
+          "mode": "low-ground",
+          "opacity": 0.025,
+          "scale": 1,
+          "speed": 0.05
+        },
+        "id": "t05-coastal-factory",
+        "lighting": {
+          "ambientColor": "#f0fff0",
+          "ambientIntensity": 0.97
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "臨海工場と防潮路 / Coastal Factory",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [
+          "t05-industrial-concrete",
+          "t05-industrial-metal",
+          "t05-industrial-asphalt"
+        ],
+        "tags": [
+          "mme",
+          "t05",
+          "coastal-factory",
+          "facility-hierarchy"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t05"
+      }
+    ],
+    "surfaceTreatmentSets": [
+      {
+        "id": "t05-rice-water",
+        "name": "t05-rice-water",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "surface-shallow-water-as-wall"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#428b9e",
+            "opacity": 0.72,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "rice",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-rice-berm",
+        "name": "t05-rice-berm",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-stone"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#7a7862",
+            "opacity": 0.72,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "rice",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-rice-house",
+        "name": "t05-rice-house",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-wood"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#76543c",
+            "opacity": 0.72,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "rice",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-rice-paddy",
+        "name": "t05-rice-paddy",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-swamp"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#7eab72",
+            "opacity": 0.72,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "rice",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-rice-lane",
+        "name": "t05-rice-lane",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-dirt"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#ad9a68",
+            "opacity": 0.72,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "rice",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-rice-yard",
+        "name": "t05-rice-yard",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-sand"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#c0b38e",
+            "opacity": 0.72,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "rice",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-tea-soil",
+        "name": "t05-tea-soil",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-forest-floor"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#557b45",
+            "opacity": 0.7,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "tea",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-tea-hedges",
+        "name": "t05-tea-hedges",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "surface-dense-forest-as-wall"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#335f35",
+            "opacity": 0.7,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "tea",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-tea-track",
+        "name": "t05-tea-track",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-dirt"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#b69c74",
+            "opacity": 0.7,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "tea",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-tea-yard",
+        "name": "t05-tea-yard",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-sand"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#c8b98c",
+            "opacity": 0.7,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "tea",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-tea-scarp",
+        "name": "t05-tea-scarp",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-earth-bank"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-color",
+            "tint": "#756650",
+            "opacity": 0.7,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "tea",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-cove-quay",
+        "name": "t05-cove-quay",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-gravel"
+          ]
+        },
+        "entries": [
+          {
+            "id": "working-material",
+            "tint": "#9baba4",
+            "opacity": 0.4,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-cove-timber",
+        "name": "t05-cove-timber",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-wood-floor"
+          ]
+        },
+        "entries": [
+          {
+            "id": "working-material",
+            "tint": "#a68a63",
+            "opacity": 0.4,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-cove-house-wall",
+        "name": "t05-cove-house-wall",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-wood"
+          ]
+        },
+        "entries": [
+          {
+            "id": "working-material",
+            "tint": "#6f5140",
+            "opacity": 0.4,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-onsen-mineral",
+        "name": "t05-onsen-mineral",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-polished-stone"
+          ]
+        },
+        "entries": [
+          {
+            "id": "mineral-material",
+            "tint": "#d1c8ae",
+            "opacity": 0.55,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "onsen",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-onsen-path",
+        "name": "t05-onsen-path",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-cobblestone"
+          ]
+        },
+        "entries": [
+          {
+            "id": "mineral-material",
+            "tint": "#a8aaa3",
+            "opacity": 0.55,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "onsen",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-onsen-water",
+        "name": "t05-onsen-water",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "surface-shallow-water-as-wall"
+          ]
+        },
+        "entries": [
+          {
+            "id": "mineral-material",
+            "tint": "#7cc5c2",
+            "opacity": 0.55,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "onsen",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-onsen-inn",
+        "name": "t05-onsen-inn",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-wood"
+          ]
+        },
+        "entries": [
+          {
+            "id": "mineral-material",
+            "tint": "#6d4c39",
+            "opacity": 0.55,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "onsen",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-market-pavers",
+        "name": "t05-market-pavers",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-cobblestone"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#aa9a82",
+            "opacity": 0.25,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "market",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-market-timber",
+        "name": "t05-market-timber",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-wood"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#825b3f",
+            "opacity": 0.25,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "market",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-market-hedges",
+        "name": "t05-market-hedges",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "surface-dense-forest-as-wall"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#456b36",
+            "opacity": 0.25,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "market",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-industrial-concrete",
+        "name": "t05-industrial-concrete",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-concrete"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#a5b7b7",
+            "opacity": 0.25,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "industrial",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-industrial-metal",
+        "name": "t05-industrial-metal",
+        "target": "wall",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-metal"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#657f8c",
+            "opacity": 0.25,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "industrial",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-industrial-asphalt",
+        "name": "t05-industrial-asphalt",
+        "target": "floor",
+        "selectionMode": "all",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-asphalt"
+          ]
+        },
+        "entries": [
+          {
+            "id": "material-tint",
+            "tint": "#54646b",
+            "opacity": 0.25,
+            "blend": "source-over",
+            "minimumQuality": "light"
+          }
+        ],
+        "criticalCellExclusion": false,
+        "tags": [
+          "mme",
+          "t05",
+          "industrial",
+          "material-specific"
+        ]
+      }
+    ],
+    "decorationSets": [
+      {
+        "id": "t05-rice-crop-rows",
+        "name": "田面の稲株列 / Wet crop rows",
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "repeated-line",
+          "axis": "y",
+          "period": 3,
+          "width": 1,
+          "density": 0.72,
+          "minSpacing": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-swamp"
+          ]
+        },
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "id": "crop-stalks",
+            "proceduralAsset": "core:decor-reed-clump",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t05",
+          "cultivated-wet-crop"
+        ]
+      },
+      {
+        "id": "t05-rice-bank-plants",
+        "name": "畦縁の草 / Bank plants",
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "floor-edge",
+          "density": 0.12,
+          "minSpacing": 2
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-grass",
+            "surface-riverbank"
+          ]
+        },
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "id": "bank-clover",
+            "proceduralAsset": "core:decor-clover-patch",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t05",
+          "bank-vegetation"
+        ]
+      },
+      {
+        "id": "t05-tea-bush-rows",
+        "name": "茶の列植 / Tea bush ribbons",
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "repeated-line",
+          "axis": "y",
+          "period": 2,
+          "width": 1,
+          "density": 0.88,
+          "minSpacing": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-forest-floor"
+          ]
+        },
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "id": "tea-bush",
+            "proceduralAsset": "core:decor-small-bush",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t05",
+          "cultivated-tea"
+        ]
+      },
+      {
+        "id": "t05-shore-rope",
+        "name": "岸仕事の綱",
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "floor-edge",
+          "density": 0.1,
+          "minSpacing": 3
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-gravel"
+          ]
+        },
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "id": "working-detail",
+            "proceduralAsset": "core:decor-rope-coil",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t05",
+          "working-waterfront",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-fish-store-baskets",
+        "name": "木床の魚籠",
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "floor-edge",
+          "density": 0.15,
+          "minSpacing": 3
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-wood-floor"
+          ]
+        },
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "id": "working-detail",
+            "proceduralAsset": "core:decor-fish-basket",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t05",
+          "working-waterfront",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-onsen-steam",
+        "name": "湯縁の湯気",
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "floor-edge",
+          "density": 0.24,
+          "minSpacing": 2
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-polished-stone"
+          ]
+        },
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "id": "mineral-steam",
+            "proceduralAsset": "core:decor-steam-puff",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t05",
+          "onsen",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-market-front-goods",
+        "name": "t05-market-front-goods",
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "floor-edge",
+          "density": 0.18,
+          "minSpacing": 3
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-wood-floor"
+          ]
+        },
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "id": "item-0",
+            "proceduralAsset": "core:decor-food-basket",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          },
+          {
+            "id": "item-1",
+            "proceduralAsset": "core:decor-hanging-lantern",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t05",
+          "market",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-market-garden-pots",
+        "name": "t05-market-garden-pots",
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "floor-edge",
+          "density": 0.11,
+          "minSpacing": 3
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-moss"
+          ]
+        },
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "id": "item-0",
+            "proceduralAsset": "core:decor-potted-herb",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          },
+          {
+            "id": "item-1",
+            "proceduralAsset": "core:decor-potted-plant",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t05",
+          "market",
+          "material-specific"
+        ]
+      },
+      {
+        "id": "t05-industrial-pipe",
+        "name": "金属床の配管",
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "floor-edge",
+          "density": 0.12,
+          "minSpacing": 3
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-metal-floor"
+          ]
+        },
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "id": "item-0",
+            "proceduralAsset": "core:decor-pipe-segment",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t05",
+          "industrial",
+          "material-specific"
+        ]
+      }
+    ]
+  }
+}

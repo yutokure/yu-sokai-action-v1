@@ -1,0 +1,1393 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM11-08",
+  "id": "fm11-08",
+  "name": "大聖堂",
+  "description": "前廊から紫の絨毯の通る身廊、翼廊の洗礼堂と王家の墓所、八つの小礼拝堂、向かい合う聖歌隊席を経て、薔薇窓の六色の光に包まれた半円の至聖所の高い祭壇に至る、縦に長い王国の大聖堂。",
+  "tags": [
+    "fixed-map-200",
+    "fm-11",
+    "jrpg-castle-authority",
+    "cathedral",
+    "church",
+    "high-altar",
+    "nave",
+    "axis",
+    "symmetry",
+    "stained-glass"
+  ],
+  "visualScene": "fm11-08-rose-window",
+  "legend": {
+    "floor": {
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#f2eee4"
+        }
+      },
+      "c": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#fbf8f0",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.5,
+            "value": 1.12
+          }
+        }
+      },
+      "d": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#c9ccd4"
+        }
+      },
+      "e": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#aab6d0"
+        }
+      },
+      "f": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#b9c8ec"
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#f0d78c"
+        }
+      },
+      "h": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#7a52c0",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.1,
+            "value": 0.92
+          }
+        }
+      },
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#ecc450",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.15,
+            "value": 1
+          }
+        }
+      },
+      "k": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#ecc9c4"
+        }
+      },
+      "l": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#b8a9d0"
+        }
+      },
+      "m": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.6,
+            "value": 0.55
+          }
+        }
+      }
+    },
+    "wall": {
+      "a": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-stone",
+        "appearance": {
+          "tint": "#d8d2c2",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.7,
+            "value": 1.02
+          }
+        }
+      }
+    },
+    "object": {
+      "a": {
+        "asset": "core:obstacle-altar",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#e8e2d4",
+            "surface": "#f8f4ea",
+            "trim": "#e0b850",
+            "fabric": "#c8d0f0"
+          }
+        },
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-candle-cluster"
+          }
+        ]
+      },
+      "b": {
+        "asset": "core:obstacle-stone-column",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d8d0b8",
+            "surface": "#ece4cc",
+            "trim": "#e0b850"
+          }
+        }
+      },
+      "c": {
+        "asset": "core:obstacle-guardian-statue",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d0b050",
+            "surface": "#ecd078",
+            "trim": "#a08030",
+            "metal": "#ecd070"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:obstacle-stone-column",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#e8e2d4",
+            "surface": "#f4f0e6",
+            "trim": "#c4bfae"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:obstacle-knight-statue",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#b0b2b8",
+            "surface": "#d0d2d6",
+            "trim": "#8a8c92",
+            "metal": "#c8cad0"
+          }
+        }
+      },
+      "f": {
+        "asset": "core:obstacle-spellbook-pedestal",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#6a4a32",
+            "surface": "#8a6244",
+            "trim": "#e0b850"
+          }
+        },
+        "attachments": [
+          {
+            "slot": "top-small",
+            "asset": "core:decor-book"
+          }
+        ]
+      },
+      "g": {
+        "asset": "core:obstacle-bench",
+        "collision": "blocking",
+        "orientation": 90,
+        "appearance": {
+          "palette": {
+            "body": "#6a4a32",
+            "surface": "#8a6244",
+            "trim": "#3a281c"
+          }
+        }
+      },
+      "h": {
+        "asset": "core:obstacle-bench",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#6a4a32",
+            "surface": "#8a6244",
+            "trim": "#3a281c"
+          }
+        }
+      },
+      "i": {
+        "asset": "core:obstacle-shrine-altar",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d4cec0",
+            "surface": "#ece6d8",
+            "trim": "#e0b850"
+          }
+        },
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-candle-cluster"
+          }
+        ]
+      },
+      "j": {
+        "asset": "core:obstacle-bench",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8c8a86",
+            "surface": "#a8a49c",
+            "trim": "#5a5854"
+          }
+        }
+      },
+      "k": {
+        "asset": "core:obstacle-stone-lantern",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#a8a49c",
+            "surface": "#c4c0b4",
+            "emissive": "#ffd9a0"
+          }
+        }
+      },
+      "l": {
+        "asset": "core:obstacle-well",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d4cec0",
+            "surface": "#eceae0",
+            "trim": "#a8a290"
+          }
+        }
+      },
+      "m": {
+        "asset": "core:obstacle-bench",
+        "collision": "blocking",
+        "orientation": 90,
+        "appearance": {
+          "palette": {
+            "body": "#8c8a86",
+            "surface": "#a8a49c",
+            "trim": "#5a5854"
+          }
+        }
+      },
+      "n": {
+        "asset": "core:obstacle-altar",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d4cec0",
+            "surface": "#ece6d8",
+            "trim": "#b0a890"
+          }
+        },
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-offering-tray"
+          }
+        ]
+      },
+      "o": {
+        "asset": "core:obstacle-guardian-statue",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#a8aab0",
+            "surface": "#c8cad0",
+            "trim": "#7a7c84",
+            "metal": "#b8bac0"
+          }
+        }
+      },
+      "q": {
+        "asset": "core:obstacle-knight-statue",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d8b850",
+            "surface": "#f0d880",
+            "trim": "#a8883a",
+            "metal": "#f0d070",
+            "fabric": "#9a2430"
+          }
+        }
+      },
+      "t": {
+        "asset": "core:obstacle-armor-stand",
+        "collision": "passable",
+        "appearance": {
+          "palette": {
+            "body": "#aab0b8",
+            "surface": "#ccd2da",
+            "metal": "#c8ced6",
+            "trim": "#7a8088",
+            "fabric": "#2c3f8c"
+          }
+        }
+      }
+    },
+    "decoration": {
+      "a": {
+        "asset": "core:decor-sun-symbol"
+      },
+      "b": {
+        "asset": "core:decor-candle-cluster"
+      },
+      "c": {
+        "asset": "core:decor-crest-plaque",
+        "appearance": {
+          "palette": {
+            "base": "#d8b04a",
+            "secondary": "#f0d070",
+            "accent": "#9a2430",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:decor-banner",
+        "appearance": {
+          "palette": {
+            "base": "#ece6d8",
+            "secondary": "#c8c2b2",
+            "accent": "#c8a850",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:decor-banner",
+        "appearance": {
+          "palette": {
+            "base": "#d8b04a",
+            "secondary": "#f0d070",
+            "accent": "#9a2430",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "f": {
+        "asset": "core:decor-incense-burner"
+      },
+      "g": {
+        "asset": "core:decor-offering-tray"
+      },
+      "h": {
+        "asset": "core:decor-ritual-bowl"
+      },
+      "i": {
+        "asset": "core:decor-candle"
+      },
+      "j": {
+        "asset": "core:decor-moon-symbol"
+      },
+      "k": {
+        "asset": "core:decor-potted-plant"
+      },
+      "l": {
+        "asset": "core:decor-book"
+      },
+      "m": {
+        "asset": "core:decor-tapestry",
+        "appearance": {
+          "palette": {
+            "base": "#2c3f8c",
+            "secondary": "#4a62b8",
+            "accent": "#e0b850",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "n": {
+        "asset": "core:decor-hanging-lantern"
+      },
+      "o": {
+        "asset": "core:decor-banner",
+        "appearance": {
+          "palette": {
+            "base": "#2c3f8c",
+            "secondary": "#4a62b8",
+            "accent": "#e0b850",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "p": {
+        "asset": "core:decor-flower"
+      },
+      "q": {
+        "asset": "core:decor-daisy"
+      },
+      "r": {
+        "asset": "core:decor-crest-plaque"
+      },
+      "s": {
+        "asset": "core:decor-rose"
+      },
+      "t": {
+        "asset": "core:decor-banner",
+        "appearance": {
+          "palette": {
+            "base": "#9a2430",
+            "secondary": "#c8424e",
+            "accent": "#e0b850",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "u": {
+        "asset": "core:decor-banner",
+        "appearance": {
+          "palette": {
+            "base": "#5a3a8a",
+            "secondary": "#7a52b0",
+            "accent": "#e0b850",
+            "line": "#f2e6c4"
+          }
+        }
+      },
+      "v": {
+        "asset": "core:decor-scroll"
+      },
+      "w": {
+        "asset": "core:decor-tulip"
+      },
+      "x": {
+        "asset": "core:decor-lotus"
+      },
+      "y": {
+        "asset": "core:decor-water-lily"
+      },
+      "z": {
+        "asset": "core:decor-grave-candle"
+      },
+      "A": {
+        "asset": "core:decor-banner",
+        "appearance": {
+          "palette": {
+            "base": "#262630",
+            "secondary": "#44444e",
+            "accent": "#c8c8d0",
+            "line": "#d8d8e0"
+          }
+        }
+      },
+      "B": {
+        "asset": "core:decor-crest-plaque",
+        "appearance": {
+          "palette": {
+            "base": "#7a7468",
+            "secondary": "#8a8478",
+            "accent": "#8a7a5a",
+            "line": "#a89a80"
+          }
+        }
+      },
+      "C": {
+        "asset": "core:decor-cobweb"
+      },
+      "D": {
+        "asset": "core:decor-signboard"
+      },
+      "E": {
+        "asset": "core:decor-fluid-stain"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm11"
+  },
+  "scene": {
+    "id": "fm11-08-rose-window",
+    "name": "大聖堂 — 薔薇窓の光",
+    "description": "Cool white marble flooded with six coloured pools from the rose window, candles in the chapels and a soft gold glow down the violet runner.",
+    "coreStyle": {
+      "theme": "core:scene-medieval-castle",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#8a90a4",
+        "secondary": "#a8aec4",
+        "line": "#f0f2fa",
+        "accent": "#c8a850",
+        "emissive": "#fff0c0",
+        "outline": "#1e2230",
+        "body": "#b0b4c4",
+        "surface": "#e0e4f0",
+        "trim": "#c8a850",
+        "metal": "#c8ccd8",
+        "fabric": "#2c3f8c",
+        "detail": "#e8ecf8",
+        "light": "#f4f6ff",
+        "leaf": "#5e9a56",
+        "stem": "#5a4a40",
+        "petal": "#f4b0c0"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#aab4e0",
+      "ambientIntensity": 0.78,
+      "lights": [
+        {
+          "x": 24.5,
+          "y": 4,
+          "radius": 4.6,
+          "color": "#ff6a6a",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 21,
+          "y": 6.5,
+          "radius": 4.6,
+          "color": "#6a8aff",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 28,
+          "y": 6.5,
+          "radius": 4.6,
+          "color": "#ffd24a",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 22.5,
+          "y": 9,
+          "radius": 4.6,
+          "color": "#5ad88a",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 26.5,
+          "y": 9,
+          "radius": 4.6,
+          "color": "#b07aff",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 24.5,
+          "y": 7,
+          "radius": 4.6,
+          "color": "#ff9a4a",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 24.5,
+          "y": 7,
+          "radius": 9,
+          "color": "#fff6e0",
+          "intensity": 0.46,
+          "falloff": "smooth"
+        },
+        {
+          "x": 24.5,
+          "y": 5.2,
+          "radius": 2.6,
+          "color": "#fff0b0",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 12,
+          "y": 31.5,
+          "radius": 3.6,
+          "color": "#ff6a6a",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 36,
+          "y": 31.5,
+          "radius": 3.6,
+          "color": "#ff6a6a",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 12,
+          "y": 37.5,
+          "radius": 3.6,
+          "color": "#6a8aff",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 36,
+          "y": 37.5,
+          "radius": 3.6,
+          "color": "#6a8aff",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 12,
+          "y": 43.5,
+          "radius": 3.6,
+          "color": "#ffd24a",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 36,
+          "y": 43.5,
+          "radius": 3.6,
+          "color": "#ffd24a",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 12,
+          "y": 49.5,
+          "radius": 3.6,
+          "color": "#b07aff",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 36,
+          "y": 49.5,
+          "radius": 3.6,
+          "color": "#b07aff",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 24.5,
+          "y": 23,
+          "radius": 10,
+          "color": "#cfe0ff",
+          "intensity": 0.28,
+          "falloff": "smooth"
+        },
+        {
+          "x": 24.5,
+          "y": 14,
+          "radius": 8,
+          "color": "#cfe0ff",
+          "intensity": 0.24,
+          "falloff": "smooth"
+        },
+        {
+          "x": 24.5,
+          "y": 30.5,
+          "radius": 8,
+          "color": "#e8eeff",
+          "intensity": 0.18,
+          "falloff": "smooth"
+        },
+        {
+          "x": 24.5,
+          "y": 38.5,
+          "radius": 8,
+          "color": "#e8eeff",
+          "intensity": 0.18,
+          "falloff": "smooth"
+        },
+        {
+          "x": 24.5,
+          "y": 46.5,
+          "radius": 8,
+          "color": "#e8eeff",
+          "intensity": 0.18,
+          "falloff": "smooth"
+        },
+        {
+          "x": 24.5,
+          "y": 54.5,
+          "radius": 8,
+          "color": "#e8eeff",
+          "intensity": 0.18,
+          "falloff": "smooth"
+        },
+        {
+          "x": 6.5,
+          "y": 30.5,
+          "radius": 3.2,
+          "color": "#ffd08a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 42.5,
+          "y": 30.5,
+          "radius": 3.2,
+          "color": "#ffd08a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 6.5,
+          "y": 36.5,
+          "radius": 3.2,
+          "color": "#ffd08a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 42.5,
+          "y": 36.5,
+          "radius": 3.2,
+          "color": "#ffd08a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 6.5,
+          "y": 42.5,
+          "radius": 3.2,
+          "color": "#ffd08a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 42.5,
+          "y": 42.5,
+          "radius": 3.2,
+          "color": "#ffd08a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 6.5,
+          "y": 48.5,
+          "radius": 3.2,
+          "color": "#ffd08a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 42.5,
+          "y": 48.5,
+          "radius": 3.2,
+          "color": "#ffd08a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 9,
+          "y": 23.5,
+          "radius": 5,
+          "color": "#6a8aff",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 38.5,
+          "y": 23.5,
+          "radius": 5,
+          "color": "#9a8aff",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 38.5,
+          "y": 23.5,
+          "radius": 2.4,
+          "color": "#ffd08a",
+          "intensity": 0.36,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 17.5,
+          "y": 56.5,
+          "radius": 3.4,
+          "color": "#bfe8ff",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 31.5,
+          "y": 56.5,
+          "radius": 3.4,
+          "color": "#bfe8ff",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 24.5,
+          "y": 59.5,
+          "radius": 6,
+          "color": "#ffd08a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 24.5,
+          "y": 36.5,
+          "radius": 4,
+          "color": "#fff0d0",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "fog": {
+      "mode": "low-ground",
+      "color": "#dfe6ff",
+      "opacity": 0.05,
+      "speed": 0.012,
+      "scale": 1.8
+    },
+    "colorGrading": [
+      {
+        "type": "color-tint",
+        "color": "#a8b8ff",
+        "strength": 0.07
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.28,
+        "blur": 1.6
+      },
+      {
+        "type": "vignette",
+        "strength": 0.26
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "L",
+    "spatialStructure": [
+      "axis",
+      "symmetry",
+      "reveal",
+      "layered"
+    ],
+    "densityClass": "medium",
+    "themeStatement": "王国の大聖堂。南の前廊（二つの聖水盤）から、紫の絨毯が通る身廊へ。列柱の間に長椅子の列、側廊に沿って八つの小礼拝堂、翼廊の西に洗礼堂、東に王家の墓所、内陣に向かい合う聖歌隊席。突き当たりの半円の至聖所が白と金の三段で高い祭壇に登り、薔薇窓の六色の光が石に落ちる。静かで、縦に長く、冷たく明るい。",
+    "primaryLandmark": {
+      "type": "high-altar",
+      "description": "半円の至聖所の頂、薔薇窓の六色の光に包まれた高い祭壇（灰・白・金の三段、燭台と金の柱、紫の絨毯の軸線が突き当たる。縦に長い身廊のどこからも見える）",
+      "cells": [
+        [
+          24,
+          5
+        ]
+      ],
+      "viewOnly": false
+    },
+    "anchors": {
+      "entry": {
+        "x": 24,
+        "y": 59,
+        "passableRequired": true,
+        "note": "前廊、大扉の内側"
+      },
+      "primaryLandmarkAccess": {
+        "x": 24,
+        "y": 9,
+        "passableRequired": true,
+        "note": "至聖所の最下段、高い祭壇の前"
+      },
+      "exit": null,
+      "secondaryLandmarks": [
+        {
+          "id": "narthexFont",
+          "x": 20,
+          "y": 57,
+          "note": "前廊の聖水盤"
+        },
+        {
+          "id": "nave",
+          "x": 24,
+          "y": 45,
+          "note": "身廊の中ほど、長椅子の列の間"
+        },
+        {
+          "id": "crossing",
+          "x": 24,
+          "y": 24,
+          "note": "翼廊の交差部、金の縁取りの床"
+        },
+        {
+          "id": "baptistry",
+          "x": 10,
+          "y": 24,
+          "note": "西の翼廊の洗礼堂"
+        },
+        {
+          "id": "royalTomb",
+          "x": 38,
+          "y": 24,
+          "note": "東の翼廊の王家の墓所"
+        },
+        {
+          "id": "choir",
+          "x": 24,
+          "y": 15,
+          "note": "内陣の聖歌隊席の間"
+        },
+        {
+          "id": "westChapel",
+          "x": 6,
+          "y": 30,
+          "note": "西の第一礼拝堂の前"
+        },
+        {
+          "id": "eastChapel",
+          "x": 40,
+          "y": 42,
+          "note": "東の第三礼拝堂の前"
+        },
+        {
+          "id": "westAisle",
+          "x": 11,
+          "y": 45,
+          "note": "西の側廊（色ガラスの光の溜まり）"
+        },
+        {
+          "id": "eastAisle",
+          "x": 37,
+          "y": 33,
+          "note": "東の側廊"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "nave",
+          "x": 24,
+          "y": 40
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "royalTombNook",
+          "x": 40,
+          "y": 24
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "entry",
+        "narthexFont"
+      ],
+      [
+        "entry",
+        "nave"
+      ],
+      [
+        "entry",
+        "crossing"
+      ],
+      [
+        "entry",
+        "baptistry"
+      ],
+      [
+        "entry",
+        "royalTomb"
+      ],
+      [
+        "entry",
+        "choir"
+      ],
+      [
+        "entry",
+        "westChapel"
+      ],
+      [
+        "entry",
+        "eastChapel"
+      ],
+      [
+        "entry",
+        "westAisle"
+      ],
+      [
+        "entry",
+        "eastAisle"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "nave-axis",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            24,
+            59
+          ],
+          [
+            24,
+            9
+          ]
+        ],
+        "minWidth": 5,
+        "purpose": "大扉から前廊、身廊の紫の絨毯、交差部、内陣、至聖所の階段を登って高い祭壇の前まで"
+      },
+      {
+        "id": "transept",
+        "from": "baptistry",
+        "to": "royalTomb",
+        "waypoints": [
+          [
+            10,
+            24
+          ],
+          [
+            38,
+            24
+          ]
+        ],
+        "minWidth": 3,
+        "purpose": "洗礼堂から交差部を通って王家の墓所までの翼廊"
+      }
+    ],
+    "evidenceShots": [
+      {
+        "name": "representative",
+        "x": 24.5,
+        "y": 7.5,
+        "zoom": 0.62,
+        "player": {
+          "x": 24.5,
+          "y": 13.5
+        },
+        "note": "Primary Landmark: the High Altar atop the three white-and-gold tiers under the rose window's six coloured lights."
+      },
+      {
+        "name": "arrival",
+        "x": 24.5,
+        "y": 56.5,
+        "zoom": 0.75,
+        "player": {
+          "x": 24.5,
+          "y": 59.5
+        },
+        "note": "Entry: the narthex with its fonts, the violet runner leading up the nave."
+      },
+      {
+        "name": "nave",
+        "x": 24.5,
+        "y": 42.5,
+        "zoom": 0.65,
+        "player": {
+          "x": 24.5,
+          "y": 44.5
+        },
+        "note": "The nave: pews between marble arcades, the violet runner and the coloured pools of light in the aisles."
+      },
+      {
+        "name": "transept",
+        "x": 24.5,
+        "y": 23.5,
+        "zoom": 0.55,
+        "player": {
+          "x": 24.5,
+          "y": 25.5
+        },
+        "note": "The crossing and transept: baptistry (west) and royal tomb (east)."
+      },
+      {
+        "name": "chapel",
+        "x": 7.5,
+        "y": 33.5,
+        "zoom": 0.9,
+        "player": {
+          "x": 10.5,
+          "y": 33.5
+        },
+        "note": "A side chapel: shrine, kneeling benches and its saint's colour."
+      },
+      {
+        "name": "tomb",
+        "x": 38.5,
+        "y": 23.5,
+        "zoom": 0.9,
+        "player": {
+          "x": 38.5,
+          "y": 25.5
+        },
+        "note": "The royal tomb: sarcophagus, four gilded knights and candles."
+      },
+      {
+        "name": "overview",
+        "x": 24.5,
+        "y": 31,
+        "zoom": 0.3,
+        "player": {
+          "x": 24.5,
+          "y": 44.5
+        },
+        "note": "Zoomed-out gameplay overview."
+      }
+    ],
+    "visualSelfQa": {
+      "V01_primaryLandmarkReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "半円の至聖所の頂の高い祭壇。灰・白・金の三段と、薔薇窓の六色の光が最も華やかな光として、縦長の身廊の突き当たりに読める。"
+      },
+      "V02_themeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "十字形の平面、身廊の長椅子、側廊の礼拝堂、洗礼堂、王家の墓所、聖歌隊席で、王国の大聖堂として読める。"
+      },
+      "V03_routeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "大扉から前廊、紫の絨毯の身廊、交差部、内陣、至聖所の階段を通って祭壇まで幅5の一本。側廊と礼拝堂へも行ける。"
+      },
+      "V04_decorationSemanticCoherence": {
+        "status": "SELF_QA_PASS",
+        "note": "長椅子は身廊、聖水盤は前廊、祭壇と燭台は礼拝堂と至聖所、石棺と騎士像は墓所に限定した。"
+      },
+      "V05_density": {
+        "status": "SELF_QA_PASS",
+        "note": "長椅子の列は中密度。絨毯の軸と至聖所の周りは空けて、静けさと呼吸を残した。"
+      },
+      "V06_collisionReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "柱、長椅子、祭壇、石棺は blocking。身廊、側廊、翼廊、礼拝堂の床は通れる。overlay と一致する。"
+      },
+      "V07_screenshotDistinctiveness": {
+        "status": "SELF_QA_PASS",
+        "note": "冷たい白と青、六色のガラスの光溜まり。暖色の他の屋内とは違い、縦に長い十字形はこのマップだけ。"
+      },
+      "V08_compositionIntent": {
+        "status": "SELF_QA_PASS",
+        "note": "axis + symmetry + reveal（前廊から身廊が開く）+ layered（前廊→身廊→翼廊→内陣→至聖所）。"
+      }
+    },
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaagdddddddgaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaagddfcccfddgaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaagddcccccccddgaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaagdfcgggggcfdgaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaagdccgggggccdgaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaacgdccgggggccdgcaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaacgdccgggggccdgcaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaccgdfcgggggcfdgccaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaccgddihhhhhiddgccaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaacccgdihhhhhidgcccaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaccccgihhhhhigccccaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaccccihhhhhiccccaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaccccihhhhhiccccaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaafcccihhhhhicccfaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaccccihhhhhiccccaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaafcfcihhhhhicfcfaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaacfcfihhhhhifcfcaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaafcfcihhhhhicfcfaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaacfcfihhhhhifcfcaaaaaaaaaaaaaaaaa",
+    "aaaaabcbcbcbcbcgggggggggggggggggggcbcbcbcbcbaaaaa",
+    "aaaaacbcbcbcbcbcbcbcbihhhhhibcbcbcbcbcbcbcbcaaaaa",
+    "aaaaabcfcfcfcfcbcbcbcihhhhhicbcbcbcmemememebaaaaa",
+    "aaaaacfcfcfcfcbcbcbcbihhhhhibcbcbcbememememcaaaaa",
+    "aaaaabcfcfcfcfcbcbcbcihhhhhicbcbcbcmemememebaaaaa",
+    "aaaaacfcfcfcfcbcbcbcbihhhhhibcbcbcbememememcaaaaa",
+    "aaaaabcbcbcbcbcbcbcbcihhhhhicbcbcbcbcbcbcbcbaaaaa",
+    "aaaaacbcbcbcbcbgggggggggggggggggggbcbcbcbcbcaaaaa",
+    "aaaaakkkkdededdbcbcbcihhhhhicbcbcbddededggggaaaaa",
+    "aaaaakkkkedededcbcbcbihhhhhibcbcbcdededeggggaaaaa",
+    "aaaaakkkkdekkkdbcbcbcihhhhhicbcbcbdkkkedggggaaaaa",
+    "aaaaakkkkedkkkdcbcbcbihhhhhibcbcbcdkkkdeggggaaaaa",
+    "aaaaakkkkdekkkdbcbcbcihhhhhicbcbcbdkkkedggggaaaaa",
+    "aaaaaaaaaedededcbcbcbihhhhhibcbcbcdededeaaaaaaaaa",
+    "aaaaaffffdededdbcbcbcihhhhhicbcbcbddededllllaaaaa",
+    "aaaaaffffedededcbcbcbihhhhhibcbcbcdededellllaaaaa",
+    "aaaaaffffdefffdbcbcbcihhhhhicbcbcbdfffedllllaaaaa",
+    "aaaaaffffedfffdcbcbcbihhhhhibcbcbcdfffdellllaaaaa",
+    "aaaaaffffdefffdbcbcbcihhhhhicbcbcbdfffedllllaaaaa",
+    "aaaaaaaaaedededcbcbcbihhhhhibcbcbcdededeaaaaaaaaa",
+    "aaaaaggggdededdbcbcbcihhhhhicbcbcbddededkkkkaaaaa",
+    "aaaaaggggedededcbcbcbihhhhhibcbcbcdededekkkkaaaaa",
+    "aaaaaggggdegggdbcbcbcihhhhhicbcbcbdgggedkkkkaaaaa",
+    "aaaaaggggedgggdcbcbcbihhhhhibcbcbcdgggdekkkkaaaaa",
+    "aaaaaggggdegggdbcbcbcihhhhhicbcbcbdgggedkkkkaaaaa",
+    "aaaaaaaaaedededcbcbcbihhhhhibcbcbcdededeaaaaaaaaa",
+    "aaaaalllldededdbcbcbcihhhhhicbcbcbddededffffaaaaa",
+    "aaaaalllledededcbcbcbihhhhhibcbcbcdededeffffaaaaa",
+    "aaaaalllldellldbcbcbcihhhhhicbcbcbdllledffffaaaaa",
+    "aaaaalllledllldcbcbcbihhhhhibcbcbcdllldeffffaaaaa",
+    "aaaaalllldellldbcbcbcihhhhhicbcbcbdllledffffaaaaa",
+    "aaaaaaaaaedededcbcbcbihhhhhibcbcbcdededeaaaaaaaaa",
+    "aaaaaaaaadededdbcbcbcihhhhhicbcbcbddededaaaaaaaaa",
+    "aaaaaaaaaedededcbcbcbihhhhhibcbcbcdededeaaaaaaaaa",
+    "aaaaaaaaaaaaadedededeihhhhhiededededaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaededededihhhhhidedededeaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaadedededeihhhhhiededededaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaagggggggggiiiiigggggggggaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaagggggggggiiiiigggggggggaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaededededihhhhhidedededeaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaadedededeihhhhhiededededaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaededededihhhhhidedededeaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ],
+  "objects": [
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    "....................d.c...c.d....................",
+    ".................................................",
+    "....................b...a...b....................",
+    ".................................................",
+    ".................................................",
+    "..................d...........d..................",
+    ".................................................",
+    ".................................................",
+    ".................e...f.....f...e.................",
+    ".................................................",
+    "..................gg.........gg..................",
+    "..................gg.........gg..................",
+    "..................gg.........gg..................",
+    "..................gg.........gg..................",
+    "..................gg.........gg..................",
+    "..................gg.........gg..................",
+    ".................................................",
+    "...............b.................b...............",
+    ".......m..d.m............................m.......",
+    "......n..............................q.q.........",
+    ".................................................",
+    ".................................................",
+    "......o..............................q.q.m.......",
+    ".................................................",
+    "...............b.................b...............",
+    ".....k........d..hhhh.......hhhh..d........k.....",
+    ".......j.................................j.......",
+    ".....i...........hhhh.......hhhh...........i.....",
+    ".......j.................................j.......",
+    "..............d..hhhh.......hhhh..d..............",
+    ".................................................",
+    ".....k...........hhhh.......hhhh...........k.....",
+    ".......j.................................j.......",
+    ".....i........d...................d........i.....",
+    ".......j.................................j.......",
+    ".................hhhh.......hhhh.................",
+    ".................................................",
+    ".....k........d..hhhh.......hhhh..d........k.....",
+    ".......j.................................j.......",
+    ".....i...........hhhh.......hhhh...........i.....",
+    ".......j.................................j.......",
+    "..............d..hhhh.......hhhh..d..............",
+    ".................................................",
+    ".....k...........hhhh.......hhhh...........k.....",
+    ".......j.................................j.......",
+    ".....i........d...................d........i.....",
+    ".......j.................................j.......",
+    ".................................................",
+    ".................................................",
+    "..............d...................d..............",
+    ".................................................",
+    ".................................................",
+    "..............jj....c.......c....jj..............",
+    ".................l.............l.................",
+    "..............t...................t..............",
+    ".................................................",
+    ".....................b.....b.....................",
+    "..............jj.f.............f.jj..............",
+    ".................................................",
+    "................................................."
+  ],
+  "decorations": [
+    ".................................................",
+    ".................................................",
+    ".................................................",
+    ".....................e..c..e.....................",
+    "......................d...d......................",
+    "..................k...b...b...k..................",
+    "...................j...bab...a...................",
+    "....................i.......i....................",
+    ".....................f.....f.....................",
+    ".......................ghg.......................",
+    ".................................................",
+    ".................................................",
+    ".................m..n.......n..m.................",
+    "....................i.......i....................",
+    ".....................l.....l.....................",
+    "....................i.......i....................",
+    ".................d...l.....l...d.................",
+    "....................i.......i....................",
+    ".................f...l.....l...f.................",
+    ".................................................",
+    ".................................................",
+    "......o......o..........r..........Af.B.f.A......",
+    "........xh..........i....................p.......",
+    ".......i..y........n..a...j..n......z...z........",
+    "............................i........b.b.p.......",
+    "..........gf.......................C......C......",
+    "........................r........................",
+    ".................................................",
+    "......t......o.n.....i.....i.....n.o......u......",
+    "......g..........l.............l..........g......",
+    "......b.n...............................n.b......",
+    "......s..........l.............l..........s......",
+    "........v....d.n.....i.....i.....n.d....l........",
+    ".................l.............l.................",
+    "......o...................................e......",
+    "......h..........l.............l..........h......",
+    "......b.n....o.n......b.r.b......n.o....n.b......",
+    "......w..............pq.r.qp..............w......",
+    "........v...............................l........",
+    ".................l.............l.................",
+    "......e......d.n.....i.....i.....n.d......o......",
+    "......f..........l.............l..........f......",
+    "......b.n...............................n.b......",
+    "......q..........l.............l..........q......",
+    "........v....o.n.....i.....i.....n.o....l........",
+    ".................l.............l.................",
+    "......u...................................t......",
+    "......v..........l.............l..........v......",
+    "......b.n....d.n.................n.d....n.b......",
+    "......p...................................p......",
+    "........v...............................l........",
+    ".................................................",
+    ".............o.n.................n.o.............",
+    ".................................................",
+    ".................................................",
+    "..................g..n.....n..g..................",
+    "...............v.................l...............",
+    ".................h.............h.................",
+    "..................E...........E..................",
+    "..............k....b..o...o..b....k..............",
+    "........................D........................",
+    ".................................................",
+    "................................................."
+  ]
+}

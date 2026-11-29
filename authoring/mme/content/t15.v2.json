@@ -1,0 +1,2817 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T15",
+  "categoryNameJa": "天候・環境現象",
+  "packageId": "mega-mega-expansion-t15",
+  "version": "0.2.2",
+  "activeGates": [
+    "G15A",
+    "G15B"
+  ],
+  "visualBundleCategory": "T15",
+  "audioSceneId": "as-t15",
+  "atmosphereProfileId": "at-t15",
+  "biomes": [
+    {
+      "id": "t15-reed-margin",
+      "name": "Reed Margin",
+      "description": "Saturated pale mud and reeds along water troughs.",
+      "tags": [
+        "mme",
+        "t15",
+        "reed-margin"
+      ],
+      "generator": "worldgen-biomes:marsh-mosaic",
+      "visualScene": "mega-mega-expansion-t15:t15-marsh-margin"
+    },
+    {
+      "id": "t15-peat-hummock",
+      "name": "Peat Hummock",
+      "description": "Open firm peat between drowned hollows, bearing narrow sparse timber ribbons.",
+      "tags": [
+        "mme",
+        "t15",
+        "peat-hummock"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t15:t15-marsh-margin"
+    },
+    {
+      "id": "t15-willow-shelter",
+      "name": "Willow Shelter",
+      "description": "Sheltered damp moss under willow fringes, expanding with Depth.",
+      "tags": [
+        "mme",
+        "t15",
+        "willow-shelter"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t15:t15-marsh-margin"
+    },
+    {
+      "id": "t15-storm-scree",
+      "name": "Storm Scree",
+      "description": "Exposed fractured mineral ground; category asset for later weather Worlds.",
+      "tags": [
+        "mme",
+        "t15",
+        "storm-scree"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t15:t15-ridge-first-rain"
+    },
+    {
+      "id": "t15-cold-shelter",
+      "name": "Cold Shelter",
+      "description": "Snow-caught sheltered land; category asset for later weather Worlds.",
+      "tags": [
+        "mme",
+        "t15",
+        "cold-shelter"
+      ],
+      "generator": "worldgen-biomes:snowfield",
+      "visualScene": "mega-mega-expansion-t15:t15-marsh-margin"
+    },
+    {
+      "id": "t15-ridge-heath",
+      "name": "Ridge Heath",
+      "description": "Open gravel heath on the mountain shoulder between runoff gutters.",
+      "tags": [
+        "mme",
+        "t15",
+        "ridge-heath"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t15:t15-ridge-first-rain"
+    },
+    {
+      "id": "t15-rainshadow-grass",
+      "name": "Rainshadow Grass",
+      "description": "Dry sheltered grass in the lee of actual mountain rock.",
+      "tags": [
+        "mme",
+        "t15",
+        "rainshadow-grass"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t15:t15-ridge-first-rain"
+    },
+    {
+      "id": "t15-ash-apron",
+      "name": "Ash Apron",
+      "description": "Wind-loaded pale ash between eroded remnants, with physical tuff banks.",
+      "tags": [
+        "mme",
+        "t15",
+        "ash-apron"
+      ],
+      "generator": "worldgen-biomes:ember-islands",
+      "visualScene": "mega-mega-expansion-t15:t15-ash-fringe"
+    },
+    {
+      "id": "t15-scoria-rib",
+      "name": "Scoria Rib",
+      "description": "Cold volcanic stone on genuine eroded source highs.",
+      "tags": [
+        "mme",
+        "t15",
+        "scoria-rib"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t15:t15-ash-fringe"
+    },
+    {
+      "id": "t15-buried-fallow",
+      "name": "Buried Fallow",
+      "description": "Sheltered soil and conditional contour cultivation left in the ash.",
+      "tags": [
+        "mme",
+        "t15",
+        "buried-fallow"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t15:t15-ash-fringe"
+    },
+    {
+      "id": "t15-wind-polished-ice",
+      "name": "Wind Polished Ice",
+      "description": "Blue ice exposed where eroded uplands meet the wind.",
+      "tags": [
+        "mme",
+        "t15",
+        "wind-polished-ice"
+      ],
+      "generator": "worldgen-biomes:ice-sheet",
+      "visualScene": "mega-mega-expansion-t15:t15-glacier-fringe"
+    },
+    {
+      "id": "t15-moraine-shelf",
+      "name": "Moraine Shelf",
+      "description": "Mineral shoulders exposed above sheltered glacier snow.",
+      "tags": [
+        "mme",
+        "t15",
+        "moraine-shelf"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t15:t15-glacier-fringe"
+    },
+    {
+      "id": "t15-petal-drift",
+      "name": "Dry Petal Drift",
+      "description": "Dry pale deposits gathered in sheltered canyon folds, independent of local tree counts.",
+      "tags": [
+        "mme",
+        "t15",
+        "petal-drift"
+      ],
+      "generator": "worldgen-biomes:meadow-patches",
+      "visualScene": "mega-mega-expansion-t15:t15-petal-rim"
+    },
+    {
+      "id": "t15-canyon-shelf",
+      "name": "Exposed Canyon Shelf",
+      "description": "Wind-scoured pale stone and gravel on real notched canyon shoulders.",
+      "tags": [
+        "mme",
+        "t15",
+        "canyon-shelf"
+      ],
+      "generator": "worldgen-biomes:sandstone-canyon",
+      "visualScene": "mega-mega-expansion-t15:t15-petal-rim"
+    },
+    {
+      "id": "t15-canyon-lee-grass",
+      "name": "Dry Canyon Lee Grass",
+      "description": "Warm dry grass in the folds of paired canyon rims; its petal-wind Scene is distinct from the original storm-ridge rainshadow habitat.",
+      "tags": [
+        "mme",
+        "t15",
+        "canyon-lee-grass"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t15:t15-petal-rim"
+    },
+    {
+      "id": "t15-midnight-strand",
+      "name": "Midnight Sun Strand",
+      "description": "Pale sandy shore below the coastal road; perpetual low warm light is independent of particle FX.",
+      "tags": [
+        "mme",
+        "t15",
+        "midnight-strand"
+      ],
+      "generator": "worldgen-biomes:bay-coast",
+      "visualScene": "mega-mega-expansion-t15:t15-white-night-strand"
+    },
+    {
+      "id": "t15-coastal-heath",
+      "name": "Coastal Heath",
+      "description": "Salt-tolerant open grass and conditional wind-pruned pines inland of the midnight-sun shore.",
+      "tags": [
+        "mme",
+        "t15",
+        "coastal-heath"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t15:t15-white-night-strand"
+    },
+    {
+      "id": "t15-sun-dune",
+      "name": "Sunlit Dune Ridges",
+      "description": "Pale stabilized dunes and shingle hummocks governed by the actual warped PL02 mask and distance from sea.",
+      "tags": [
+        "mme",
+        "t15",
+        "sun-dune"
+      ],
+      "generator": "worldgen-biomes:dune-sea",
+      "visualScene": "mega-mega-expansion-t15:t15-white-night-strand"
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "weather-signal",
+      "class": "primary",
+      "nameJa": "天候の観測足場",
+      "intent": "A real reachable marker embedded in local exposure and terrain."
+    },
+    {
+      "id": "weather-refuge",
+      "class": "secondary",
+      "nameJa": "天候からの庇",
+      "intent": "A physical sheltered place conditioned on geography; no fixed count."
+    },
+    {
+      "id": "weather-trace",
+      "class": "minor",
+      "nameJa": "環境現象の痕跡",
+      "intent": "Localized material or ecological discovery arising from weather and ground."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL16",
+      "resourceId": "pl16-marsh-web",
+      "gate": "G15A",
+      "reason": "Genuine Poisson relative-neighbour graph paths govern branching pale timber surfaces. Library-v2 authenticated 4096-cell output envelope.",
+      "contractVersion": "mme-pipeline-library-v2"
+    },
+    {
+      "plId": "PL03",
+      "resourceId": "pl03-storm-drainage",
+      "gate": "G15A",
+      "reason": "Actual ridged-threshold-invert source controls local rock ribs and downhill valley storm catchments. Authenticated Library-v2 finite raster envelope.",
+      "contractVersion": "mme-pipeline-library-v2"
+    },
+    {
+      "plId": "PL23",
+      "resourceId": "pl23-ash-build",
+      "gate": "G15A",
+      "reason": "Genuine original simplex/thermal16/threshold build-time Field and mask pool; no Runtime heavy Pipeline binding."
+    },
+    {
+      "plId": "PL39",
+      "resourceId": "pl39-snow-build",
+      "gate": "G15B",
+      "reason": "Genuine original midpoint/thermal16/threshold .50 build-time Field pool controls eroded ice uplands; no Runtime heavy binding."
+    },
+    {
+      "plId": "PL04",
+      "resourceId": "pl04-petal-patches",
+      "gate": "G15B",
+      "reason": "Actual strict simplex peaks with one dilation produce genuinely sparse flowering grove candidates; empty outputs remain empty.",
+      "contractVersion": "mme-pipeline-library-v2"
+    },
+    {
+      "plId": "PL02",
+      "resourceId": "pl02-white-night-dunes",
+      "gate": "G15B",
+      "reason": "Actual bounded Runtime multiscale fbm/domain-warp/threshold mask admits conditional coastal dune ridges and sheltered heath; formal ports and road remain authoritative.",
+      "contractVersion": "mme-pipeline-library-v2"
+    }
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-15-01",
+      "slug": "weather-w01",
+      "gate": "G15A",
+      "name": {
+        "ja": "永久霧の湿原路",
+        "en": "Paths Through the Evermist Marsh"
+      },
+      "geography": {
+        "preset": "G22",
+        "size": 64,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL16",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "altitude-bands",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "reed-margin",
+            "biome": "t15-reed-margin",
+            "share": 0.32,
+            "weight": 0.32
+          },
+          {
+            "id": "peat-hummock",
+            "biome": "t15-peat-hummock",
+            "share": 0.43,
+            "weight": 0.43
+          },
+          {
+            "id": "willow-shelter",
+            "biome": "t15-willow-shelter",
+            "share": 0.25,
+            "weight": 0.25
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "mire-heart",
+          "dx": 0,
+          "dy": 0,
+          "role": "saturated-basin",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "fog-signal",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t15-w01-exploration",
+        "archetypeId": "branching-trails",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t15-w01-depth",
+        "modelId": "d1-open-marsh-to-willow-shelter",
+        "progressionKey": "t15-w01-marsh",
+        "floors": [
+          {
+            "milestone": "reed-verge",
+            "requiredLandmarkIds": [
+              "fog-signal"
+            ]
+          },
+          {
+            "milestone": "drowned-hollows",
+            "requiredLandmarkIds": [
+              "fog-signal"
+            ]
+          },
+          {
+            "milestone": "willow-canopy",
+            "requiredLandmarkIds": [
+              "fog-signal"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t15-marsh-margin",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Canonical G22 saturated low basin with actual dense wandering rivers; PL16 relative-neighbour paths are sparse timber ribbons. Wetness, shore distance and shelter shape biomes and conditional drowned peat hollows. No valley-head watershed, tidal fjord, giant tree or fixed itinerary.",
+        "nearestExistingMatch": "worldgen-biomes:marsh-mosaic"
+      },
+      "card": {
+        "summary": "Pale timber vanishes among reeds, water mirrors and willow shade.",
+        "summaryJa": "白い踏み板が葦と水鏡と柳の影へほどける、永久霧の湿原。",
+        "hooks": [
+          {
+            "ja": "葦の際から泥炭の島へ。訪れるたび、違う分岐と水鏡に出会う。",
+            "en": "Return to find new branching paths and drowned hollows."
+          },
+          {
+            "ja": "奥へ進むほど窪地は水に沈み、頭上には柳の庇が広がる。",
+            "en": "Flooded hollows deepen beneath spreading willow shelter."
+          },
+          {
+            "ja": "遠い霧標の足場へ、自分で岸と踏み板を読みながら歩く。",
+            "en": "Read shores and timber ribbons to find a remote fog-signal deck."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "fog-signal"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t15-w01-stage-1",
+          "geographyPreset": "G22",
+          "generatorVariant": "t15-w01-physical-1",
+          "physicalPredicate": "T15-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t15:t15-marsh-margin"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t15-w01-stage-2",
+          "geographyPreset": "G22",
+          "generatorVariant": "t15-w01-physical-2",
+          "physicalPredicate": "T15-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t15:t15-marsh-mirror"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t15-w01-stage-3",
+          "geographyPreset": "G22",
+          "generatorVariant": "t15-w01-physical-3",
+          "physicalPredicate": "T15-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t15:t15-marsh-willow"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "weatherContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w01-marsh-web",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "weatherContent": {
+        "schemaVersion": "t15-weather-content-v1",
+        "world": "W01",
+        "geographyPreset": "G22",
+        "chapters": [
+          "葦の縁の白い踏み板",
+          "水鏡が踏み分ける泥炭",
+          "柳の庇と深い冠水"
+        ],
+        "destinationLandmarkId": "fog-signal",
+        "landmarkAsset": "core:obstacle-stone-lantern",
+        "places": [
+          {
+            "id": "fog-signal",
+            "nameJa": "霧標の足場",
+            "asset": "core:obstacle-stone-lantern"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL16",
+          "bindingId": "w01-marsh-web",
+          "resourceRef": "mega-mega-expansion-t15:pl16-marsh-web",
+          "projectionRevision": "pl16-marsh-web-v1",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-15-02",
+      "slug": "weather-w02",
+      "gate": "G15A",
+      "name": {
+        "ja": "雷雲下の稜線",
+        "en": "Ridges Under Thunderclouds"
+      },
+      "geography": {
+        "preset": "G16",
+        "size": 64,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL03",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "altitude-bands",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "storm-scree",
+            "biome": "t15-storm-scree",
+            "share": 0.36,
+            "weight": 0.36
+          },
+          {
+            "id": "ridge-heath",
+            "biome": "t15-ridge-heath",
+            "share": 0.36,
+            "weight": 0.36
+          },
+          {
+            "id": "rainshadow-grass",
+            "biome": "t15-rainshadow-grass",
+            "share": 0.28,
+            "weight": 0.28
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "storm-spine",
+          "dx": 0,
+          "dy": 0,
+          "role": "exposed-mountain-spine",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "storm-refuge",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t15-w02-exploration",
+        "archetypeId": "branching-trails",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t15-w02-depth",
+        "modelId": "d1-storm-concentration",
+        "progressionKey": "t15-w02-runoff",
+        "floors": [
+          {
+            "milestone": "first-rain",
+            "requiredLandmarkIds": [
+              "storm-refuge"
+            ]
+          },
+          {
+            "milestone": "gathering-runoff",
+            "requiredLandmarkIds": [
+              "storm-refuge"
+            ]
+          },
+          {
+            "milestone": "storm-catchments",
+            "requiredLandmarkIds": [
+              "storm-refuge"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t15-ridge-first-rain",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Actual G16 ridge/pass/river skeleton and genuine PL03 local crests with downhill valley catchment accumulation. Storm runoff changes collision between exposed scree, gravel heath and dry lee grass. No ancient paving, giant hollows or procession; a remote standing stone marks a terrain-selected dry refuge.",
+        "nearestExistingMatch": "worldgen-biomes:mountain-pass-road"
+      },
+      "card": {
+        "summary": "Exposed ribs and sheltered grass divide a rain-dark mountain.",
+        "summaryJa": "雨の走る岩稜と、岩陰に残る乾いた草地。風裏の標石を探す。",
+        "hooks": [
+          {
+            "ja": "谷に集まる雨水を見下ろし、岩の背から草の残る風裏を探す。",
+            "en": "Look beyond rain-filled valleys for grass in the lee of the ridge."
+          },
+          {
+            "ja": "深いFloorほど水筋が広がり、迂回と岩棚の関係が変わる。",
+            "en": "Gathering runoff changes real detours and dry shelves with Depth."
+          },
+          {
+            "ja": "雷雲の下、濡れた岩と水筋を読みながら、乾いた標石へ近づく。",
+            "en": "Read wet rock and runoff beneath thunderclouds to find a dry standing stone."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "storm-refuge"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t15-w02-stage-1",
+          "geographyPreset": "G16",
+          "generatorVariant": "t15-w02-physical-1",
+          "physicalPredicate": "T15-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t15:t15-ridge-first-rain"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t15-w02-stage-2",
+          "geographyPreset": "G16",
+          "generatorVariant": "t15-w02-physical-2",
+          "physicalPredicate": "T15-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t15:t15-ridge-runoff"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t15-w02-stage-3",
+          "geographyPreset": "G16",
+          "generatorVariant": "t15-w02-physical-3",
+          "physicalPredicate": "T15-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t15:t15-ridge-storm"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "weatherContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w02-storm-drainage",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "weatherContent": {
+        "schemaVersion": "t15-weather-content-v1",
+        "world": "W02",
+        "geographyPreset": "G16",
+        "chapters": [
+          "雨を受ける岩の肩",
+          "谷へ集まる雨筋",
+          "水筋に囲まれた風裏"
+        ],
+        "destinationLandmarkId": "storm-refuge",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "storm-refuge",
+            "nameJa": "雨待ちの風裏石",
+            "asset": "core:obstacle-standing-stone"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL03",
+          "bindingId": "w02-storm-drainage",
+          "resourceRef": "mega-mega-expansion-t15:pl03-storm-drainage",
+          "projectionRevision": "pl03-storm-drainage-v1",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-15-03",
+      "slug": "weather-w03",
+      "gate": "G15A",
+      "name": {
+        "ja": "灰雨の火山麓",
+        "en": "Ashfall at the Volcanic Foothills"
+      },
+      "geography": {
+        "preset": "G05",
+        "size": 128,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL23",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "elevation",
+          "moisture",
+          "geology"
+        ],
+        "archetypes": [
+          {
+            "id": "ash-apron",
+            "biome": "t15-ash-apron",
+            "share": 0.39,
+            "weight": 0.39
+          },
+          {
+            "id": "scoria-rib",
+            "biome": "t15-scoria-rib",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "buried-fallow",
+            "biome": "t15-buried-fallow",
+            "share": 0.31,
+            "weight": 0.31
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "ash-cultivation-edge",
+          "dx": 0,
+          "dy": 0,
+          "role": "volcanic-foothill",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "ash-well-approach",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t15-w03-exploration",
+        "archetypeId": "branching-trails",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t15-w03-depth",
+        "modelId": "d1-ash-front-to-buried-fields",
+        "progressionKey": "t15-w03-ash-burial",
+        "floors": [
+          {
+            "milestone": "ashen-cultivation-fringe",
+            "requiredLandmarkIds": [
+              "ash-well-approach"
+            ]
+          },
+          {
+            "milestone": "interrupted-contour-fields",
+            "requiredLandmarkIds": [
+              "ash-well-approach"
+            ]
+          },
+          {
+            "milestone": "buried-drawing-place",
+            "requiredLandmarkIds": [
+              "ash-well-approach"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t15-ash-fringe",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Real G05 volcanic island arc and land necks, with original build-time PL23 thermal highland Fields. Wind-loaded blocking ash banks interrupt optional contour cultivation; an actual solid well has a separate passable drawing platform. No boardwalk network, valley water catchment, fixed field count or carved itinerary.",
+        "nearestExistingMatch": "worldgen-biomes:ember-islands"
+      },
+      "card": {
+        "summary": "Ash interrupts old cultivation along a volcanic island arc.",
+        "summaryJa": "火山島の陸頸を越え、灰に途切れた畝と井戸の汲み場を見つける。",
+        "hooks": [
+          {
+            "ja": "冷えた高地と風下の灰が、島の耕作できる縁を分ける。",
+            "en": "Eroded highs and wind-loaded ash divide the cultivable island margins."
+          },
+          {
+            "ja": "畑は条件が合う場所だけに残り、深いFloorでは石畝と灰の堤が歩き方を変える。",
+            "en": "Conditional plots give way to interrupted stone lips and physical ash banks."
+          },
+          {
+            "ja": "灰に埋もれかけた井戸のそばで、かつての営みの跡を探す。",
+            "en": "Find traces of former lives beside a well nearly buried in ash."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "ash-well-approach"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t15-w03-stage-1",
+          "geographyPreset": "G05",
+          "generatorVariant": "t15-w03-physical-1",
+          "physicalPredicate": "T15-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t15:t15-ash-fringe"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t15-w03-stage-2",
+          "geographyPreset": "G05",
+          "generatorVariant": "t15-w03-physical-2",
+          "physicalPredicate": "T15-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t15:t15-ash-fields"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t15-w03-stage-3",
+          "geographyPreset": "G05",
+          "generatorVariant": "t15-w03-physical-3",
+          "physicalPredicate": "T15-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t15:t15-ash-burial"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "weatherContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "weatherContent": {
+        "schemaVersion": "t15-weather-content-v1",
+        "world": "W03",
+        "geographyPreset": "G05",
+        "chapters": [
+          "灰がかかる耕作の縁",
+          "灰堤に途切れる畝",
+          "汲み場を残す深い灰"
+        ],
+        "destinationLandmarkId": "ash-well-approach",
+        "landmarkAsset": "core:obstacle-low-table",
+        "places": [
+          {
+            "id": "ash-well-approach",
+            "nameJa": "灰井戸の汲み台",
+            "asset": "core:obstacle-low-table"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL23",
+          "file": "authoring/mme/content/sources/t15-ash-pl23.v1.json.gz",
+          "fileSha256": "16366def1bcb7085a1da8ce2974140973239edf95dd3692ab2294ca8163c0394",
+          "projectionRevision": "pl23-ash-fields-v1",
+          "poolId": "t15-w03-pl23-source-pool-v1",
+          "poolSha256": "0ac609a71190884dd4032be5c73c36eebdba1edf1c3ac0f461b1fd8d6faebc31"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-15-04",
+      "slug": "weather-w04",
+      "gate": "G15B",
+      "name": {
+        "ja": "吹雪の風陰盆地",
+        "en": "Blizzard Lee Basins"
+      },
+      "geography": {
+        "preset": "G20",
+        "size": 64,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL39",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "elevation",
+          "moisture",
+          "temperature"
+        ],
+        "archetypes": [
+          {
+            "id": "cold-shelter",
+            "biome": "t15-cold-shelter",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "wind-polished-ice",
+            "biome": "t15-wind-polished-ice",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "moraine-shelf",
+            "biome": "t15-moraine-shelf",
+            "share": 0.26,
+            "weight": 0.26
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "glacier-lee",
+          "dx": 0,
+          "dy": 0,
+          "role": "glacier-lee",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "lee-waiting-bench",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t15-w04-exploration",
+        "archetypeId": "branching-trails",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t15-w04-depth",
+        "modelId": "d1-glacier-fringe-to-lee-core",
+        "progressionKey": "t15-w04-lee-concentration",
+        "floors": [
+          {
+            "milestone": "exposed-ice-fringe",
+            "requiredLandmarkIds": [
+              "lee-waiting-bench"
+            ]
+          },
+          {
+            "milestone": "concentrated-ice-ribs",
+            "requiredLandmarkIds": [
+              "lee-waiting-bench"
+            ]
+          },
+          {
+            "milestone": "quiet-snow-core",
+            "requiredLandmarkIds": [
+              "lee-waiting-bench"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t15-glacier-fringe",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Canonical G20 Glacier and Crevasses retains major water fractures, short crevasses and snow bridges. Genuine baked PL39 midpoint/thermal uplands surround wind-shadow snow hollows and exposed moraine; conditional erratics and scallops yield silent discoveries, with an actual reachable lee waiting bench. No ash banks, cultivation or fixed route.",
+        "nearestExistingMatch": "worldgen-biomes:ice-sheet"
+      },
+      "card": {
+        "summary": "Sheltered snow pockets among eroded glacier ice and crevasses.",
+        "summaryJa": "氷河の割れ目を読み、氷稜の風裏に残る静かな雪窪地を探す。",
+        "hooks": [
+          {
+            "ja": "大きな裂け目を回り込み、氷原をつなぐ細い雪橋を探す。",
+            "en": "Circle wide fractures and seek narrow snow bridges between ice fields."
+          },
+          {
+            "ja": "風上の磨かれた氷から、風陰に雪が集まる窪地へ。",
+            "en": "Walk from polished windward ice into sheltered snow pockets."
+          },
+          {
+            "ja": "奥では氷稜が集中し、風待ちのベンチに静けさが残る。",
+            "en": "Deeper ice ribs gather around a quiet wind-waiting bench."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "lee-waiting-bench"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t15-w04-stage-1",
+          "geographyPreset": "G20",
+          "generatorVariant": "t15-w04-physical-1",
+          "physicalPredicate": "T15-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t15:t15-glacier-fringe"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t15-w04-stage-2",
+          "geographyPreset": "G20",
+          "generatorVariant": "t15-w04-physical-2",
+          "physicalPredicate": "T15-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t15:t15-glacier-lee"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t15-w04-stage-3",
+          "geographyPreset": "G20",
+          "generatorVariant": "t15-w04-physical-3",
+          "physicalPredicate": "T15-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t15:t15-glacier-heart"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "weatherContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "weatherContent": {
+        "schemaVersion": "t15-weather-content-v1",
+        "world": "W04",
+        "geographyPreset": "G20",
+        "chapters": [
+          "吹きさらしの氷の外縁",
+          "氷稜が囲む風陰",
+          "雪窪地に集まる静けさ"
+        ],
+        "destinationLandmarkId": "lee-waiting-bench",
+        "landmarkAsset": "core:obstacle-bench",
+        "places": [
+          {
+            "id": "lee-waiting-bench",
+            "nameJa": "風待ちのベンチ",
+            "asset": "core:obstacle-bench"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL39",
+          "file": "authoring/mme/content/sources/t15-snow-pl39.v1.json.gz",
+          "fileSha256": "87d278b1e6e4c17ca69a15edcc5d2251c7060e405e46e6d4c107208c29e6b7f2",
+          "projectionRevision": "pl39-snow-fields-v1",
+          "poolId": "t15-w04-pl39-source-pool-v1",
+          "poolSha256": "61cd43d9d699c046336a6a83697aab8d76cedb1b071aef9425a7c491f2c90896"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-15-05",
+      "slug": "weather-w05",
+      "gate": "G15B",
+      "name": {
+        "ja": "花びら風の渓谷",
+        "en": "Petal Winds in the Canyon"
+      },
+      "geography": {
+        "preset": "G19",
+        "size": 64,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL04",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "altitude-bands",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "petal-drift",
+            "biome": "t15-petal-drift",
+            "share": 0.36,
+            "weight": 0.36
+          },
+          {
+            "id": "canyon-shelf",
+            "biome": "t15-canyon-shelf",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "canyon-lee-grass",
+            "biome": "t15-canyon-lee-grass",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "dry-canyon-fold",
+          "dx": 0,
+          "dy": 0,
+          "role": "wind-sorted-gorge",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "petal-wind-arch",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t15-w05-exploration",
+        "archetypeId": "branching-trails",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t15-w05-depth",
+        "modelId": "d1-rim-fringe-to-petal-fold",
+        "progressionKey": "t15-w05-wind-fold",
+        "floors": [
+          {
+            "milestone": "exposed-rim-fringe",
+            "requiredLandmarkIds": [
+              "petal-wind-arch"
+            ]
+          },
+          {
+            "milestone": "interrupted-shelves",
+            "requiredLandmarkIds": [
+              "petal-wind-arch"
+            ]
+          },
+          {
+            "milestone": "petal-catching-folds",
+            "requiredLandmarkIds": [
+              "petal-wind-arch"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t15-petal-rim",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Real dry G19 paired rims and side gaps shape wind-sorted exposed shelves, sheltered grass and petal-catching folds; authentic sparse PL04 patches admit optional flowering groves. No river, storm runoff, snow relief or fixed pilgrimage itinerary.",
+        "nearestExistingMatch": "worldgen-biomes:sandstone-canyon"
+      },
+      "card": {
+        "summary": "Petal wind crosses bare shelves and gathers in the dry folds of a canyon.",
+        "summaryJa": "乾いた崖の切れ目を花風が抜ける。草と花びらの溜まる折れに、古いアーチを見つける。",
+        "hooks": [
+          {
+            "ja": "二つの崖のあいだを歩き、風に削られた岩棚から草の残る折れへ降りる。",
+            "en": "Follow the gaps between paired cliffs into folds where grass survives the wind."
+          },
+          {
+            "ja": "時に現れる花の木立と、何もない淡い岩棚が向かい合う。",
+            "en": "Occasional flowering groves face quiet, bare shelves."
+          },
+          {
+            "ja": "花びらが溜まる乾いた峡谷で、遠い風門のアーチを探す。",
+            "en": "Find a distant broken arch among the dry petal-catching folds."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "petal-wind-arch"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t15-w05-stage-1",
+          "geographyPreset": "G19",
+          "generatorVariant": "t15-w05-physical-1",
+          "physicalPredicate": "T15-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t15:t15-petal-rim"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t15-w05-stage-2",
+          "geographyPreset": "G19",
+          "generatorVariant": "t15-w05-physical-2",
+          "physicalPredicate": "T15-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t15:t15-petal-notches"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t15-w05-stage-3",
+          "geographyPreset": "G19",
+          "generatorVariant": "t15-w05-physical-3",
+          "physicalPredicate": "T15-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t15:t15-petal-fold"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "weatherContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w05-petal-patches",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "weatherContent": {
+        "schemaVersion": "t15-weather-content-v1",
+        "world": "W05",
+        "geographyPreset": "G19",
+        "chapters": [
+          "風の当たる峡谷の縁",
+          "切れ目で折り返す岩棚",
+          "花びらが溜まる谷の折れ"
+        ],
+        "destinationLandmarkId": "petal-wind-arch",
+        "landmarkAsset": "core:obstacle-broken-arch",
+        "places": [
+          {
+            "id": "petal-wind-arch",
+            "nameJa": "花風の古いアーチ",
+            "asset": "core:obstacle-broken-arch"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL04",
+          "bindingId": "w05-petal-patches",
+          "resourceRef": "mega-mega-expansion-t15:pl04-petal-patches",
+          "projectionRevision": "pl04-petal-groves-v1",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-15-06",
+      "slug": "weather-w06",
+      "gate": "G15B",
+      "name": {
+        "ja": "白夜の長い海岸",
+        "en": "The Long Midnight Sun Coast"
+      },
+      "geography": {
+        "preset": "G32",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL02",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "coast-gradient",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "midnight-strand",
+            "biome": "t15-midnight-strand",
+            "share": 0.36,
+            "weight": 0.36
+          },
+          {
+            "id": "coastal-heath",
+            "biome": "t15-coastal-heath",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "sun-dune",
+            "biome": "t15-sun-dune",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "far-harbour-signal",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "near-harbour-mooring",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t15-w06-exploration",
+        "archetypeId": "coastal-tour",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t15-w06-depth",
+        "modelId": "d1-open-strand-to-dune-interior",
+        "progressionKey": "t15-w06-white-night-coast",
+        "floors": [
+          {
+            "milestone": "open-bright-strand",
+            "requiredLandmarkIds": [
+              "far-harbour-signal",
+              "near-harbour-mooring"
+            ]
+          },
+          {
+            "milestone": "wind-raised-dune-shoulders",
+            "requiredLandmarkIds": [
+              "far-harbour-signal",
+              "near-harbour-mooring"
+            ]
+          },
+          {
+            "milestone": "deep-heath-and-dune-recesses",
+            "requiredLandmarkIds": [
+              "far-harbour-signal",
+              "near-harbour-mooring"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t15-white-night-strand",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-08-05",
+        "rationale": "Real formal G32 opposite ports and coastal road frame the inner sea. PL02 warped fields admit sunlit dune ridges and coastal heath detours; exposed strand and quiet viewpoints contrast with T08 freight parcels, warehouses and underpass supports. Low warm static daylight remains when FX is disabled."
+      },
+      "card": {
+        "summary": "Two quiet ports face the same bright inner sea. Leave the road for pale dunes and wind-pruned heath.",
+        "summaryJa": "暮れない内海を二つの港が挟む。岸沿いの街道を外れると、白い砂丘と潮風の草地が続く。",
+        "hooks": [
+          {
+            "ja": "対岸の港へ続く海岸道路と、河口を渡る石の道。",
+            "en": "Follow the real coastal road between ports and across river mouths."
+          },
+          {
+            "ja": "白い砂丘の肩を回り、明るい草地に開く小さな空白へ。",
+            "en": "Go around dune shoulders into quiet clearings in coastal heath."
+          },
+          {
+            "ja": "夜にならない海の縁で、遠い港の信号塔を探す。",
+            "en": "Find the far harbour signal beside a sea where night never arrives."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "far-harbour-signal"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t15-w06-stage-1",
+          "geographyPreset": "G32",
+          "generatorVariant": "t15-w06-physical-1",
+          "physicalPredicate": "T15-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t15:t15-white-night-strand"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t15-w06-stage-2",
+          "geographyPreset": "G32",
+          "generatorVariant": "t15-w06-physical-2",
+          "physicalPredicate": "T15-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t15:t15-white-night-dunes"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t15-w06-stage-3",
+          "geographyPreset": "G32",
+          "generatorVariant": "t15-w06-physical-3",
+          "physicalPredicate": "T15-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t15:t15-white-night-heath"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "weatherContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w06-white-night-dunes",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "weatherContent": {
+        "schemaVersion": "t15-weather-content-v1",
+        "world": "W06",
+        "geographyPreset": "G32",
+        "chapters": [
+          "暮れない海と二つの港",
+          "砂丘の肩と海岸の寄り道",
+          "深い草地に囲まれた白い入り江"
+        ],
+        "destinationLandmarkId": "far-harbour-signal",
+        "landmarkAsset": "core:obstacle-signal-tower",
+        "places": [
+          {
+            "id": "far-harbour-signal",
+            "nameJa": "対岸港の白夜信号塔",
+            "asset": "core:obstacle-signal-tower"
+          },
+          {
+            "id": "near-harbour-mooring",
+            "nameJa": "出発港の繋留場",
+            "asset": "core:obstacle-barrel-stack"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL02",
+          "bindingId": "w06-white-night-dunes",
+          "resourceRef": "mega-mega-expansion-t15:pl02-white-night-dunes",
+          "projectionRevision": "pl02-white-night-shore-v1",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c"
+        }
+      }
+    }
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "colorGrading": [
+          {
+            "strength": 0.28,
+            "type": "desaturation"
+          },
+          {
+            "color": "#d8e0dc",
+            "strength": 0.12,
+            "type": "color-tint"
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.1,
+          "palette": {
+            "accent": "#a8b070",
+            "base": "#9a9a88",
+            "body": "#6a7a4a",
+            "emissive": "#f0f0e0",
+            "leaf": "#8a9a5a",
+            "line": "#2a2a22",
+            "outline": "#121210",
+            "petal": "#d8d8c0",
+            "secondary": "#c8c8b8",
+            "stem": "#4a5032",
+            "thorn": "#2a3020"
+          },
+          "theme": "core:scene-wetland-fungal"
+        },
+        "decorationSets": [],
+        "description": "Static W01 weathered boardwalk, blended wet peat and genuine plant bindings; optional mist remains a separate atmosphere layer.",
+        "fog": {
+          "color": "#b8c8b6",
+          "mode": "vignette-fog",
+          "opacity": 0.1
+        },
+        "id": "t15-marsh-margin",
+        "lighting": {
+          "ambientColor": "#e8eeea",
+          "ambientIntensity": 0.9
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "葦の縁の白い踏み板",
+        "particleEmitters": [
+          "pe-t15-marsh-mist"
+        ],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t15",
+          "vs-t15-a",
+          "openness-veiled",
+          "density-sparse",
+          "register-atmospheric",
+          "mood-muffled",
+          "scale-unknown",
+          "light-diffuse-pale"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "strength": 0.28,
+            "type": "desaturation"
+          },
+          {
+            "color": "#d8e0dc",
+            "strength": 0.12,
+            "type": "color-tint"
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.1,
+          "palette": {
+            "accent": "#a8b070",
+            "base": "#9a9a88",
+            "body": "#6a7a4a",
+            "emissive": "#f0f0e0",
+            "leaf": "#8a9a5a",
+            "line": "#2a2a22",
+            "outline": "#121210",
+            "petal": "#d8d8c0",
+            "secondary": "#c8c8b8",
+            "stem": "#4a5032",
+            "thorn": "#2a3020"
+          },
+          "theme": "core:scene-wetland-fungal"
+        },
+        "decorationSets": [],
+        "description": "Static W01 weathered boardwalk, blended wet peat and genuine plant bindings; optional mist remains a separate atmosphere layer.",
+        "fog": {
+          "color": "#b8c8b6",
+          "mode": "vignette-fog",
+          "opacity": 0.13
+        },
+        "id": "t15-marsh-mirror",
+        "lighting": {
+          "ambientColor": "#e8eeea",
+          "ambientIntensity": 0.86
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "水鏡が踏み分ける泥炭",
+        "particleEmitters": [
+          "pe-t15-marsh-mist"
+        ],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t15",
+          "vs-t15-a",
+          "openness-veiled",
+          "density-sparse",
+          "register-atmospheric",
+          "mood-muffled",
+          "scale-unknown",
+          "light-diffuse-pale"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "strength": 0.28,
+            "type": "desaturation"
+          },
+          {
+            "color": "#d8e0dc",
+            "strength": 0.12,
+            "type": "color-tint"
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.1,
+          "palette": {
+            "accent": "#a8b070",
+            "base": "#9a9a88",
+            "body": "#6a7a4a",
+            "emissive": "#f0f0e0",
+            "leaf": "#8a9a5a",
+            "line": "#2a2a22",
+            "outline": "#121210",
+            "petal": "#d8d8c0",
+            "secondary": "#c8c8b8",
+            "stem": "#4a5032",
+            "thorn": "#2a3020"
+          },
+          "theme": "core:scene-wetland-fungal"
+        },
+        "decorationSets": [],
+        "description": "Static W01 weathered boardwalk, blended wet peat and genuine plant bindings; optional mist remains a separate atmosphere layer.",
+        "fog": {
+          "color": "#b8c8b6",
+          "mode": "vignette-fog",
+          "opacity": 0.15
+        },
+        "id": "t15-marsh-willow",
+        "lighting": {
+          "ambientColor": "#e8eeea",
+          "ambientIntensity": 0.82
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "柳の庇と深い冠水",
+        "particleEmitters": [
+          "pe-t15-marsh-mist"
+        ],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t15",
+          "vs-t15-a",
+          "openness-veiled",
+          "density-sparse",
+          "register-atmospheric",
+          "mood-muffled",
+          "scale-unknown",
+          "light-diffuse-pale"
+        ]
+      },
+      {
+        "id": "t15-ridge-first-rain",
+        "name": "雨を受ける岩の肩",
+        "description": "Rain-dark exposed rock, gravel shoulders and low sheltered grass; static geographic meaning survives all FX settings.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-arid-frontier",
+          "decorationDensity": 0.05,
+          "palette": {
+            "accent": "#a8b7a4",
+            "base": "#87928d",
+            "body": "#64756c",
+            "emissive": "#e1e3c7",
+            "leaf": "#8a9b6a",
+            "line": "#313d40",
+            "outline": "#182327",
+            "petal": "#b7c4a2",
+            "secondary": "#b8c2bd",
+            "stem": "#5a6c51",
+            "thorn": "#48524a"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#dce6e8",
+          "ambientIntensity": 0.88
+        },
+        "colorGrading": [
+          {
+            "type": "desaturation",
+            "strength": 0.12
+          },
+          {
+            "type": "color-tint",
+            "color": "#8ba3b6",
+            "strength": 0.06
+          }
+        ],
+        "fog": {
+          "mode": "vignette-fog",
+          "color": "#718394",
+          "opacity": 0.04
+        },
+        "decorationSets": [],
+        "surfaceTreatmentSets": [],
+        "particleEmitters": [],
+        "tags": [
+          "mme",
+          "t15",
+          "storm-ridge",
+          "exposure-and-lee",
+          "geography-first"
+        ]
+      },
+      {
+        "id": "t15-ridge-runoff",
+        "name": "谷へ集まる雨筋",
+        "description": "Rain-dark exposed rock, gravel shoulders and low sheltered grass; static geographic meaning survives all FX settings.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-arid-frontier",
+          "decorationDensity": 0.05,
+          "palette": {
+            "accent": "#a8b7a4",
+            "base": "#87928d",
+            "body": "#64756c",
+            "emissive": "#e1e3c7",
+            "leaf": "#8a9b6a",
+            "line": "#313d40",
+            "outline": "#182327",
+            "petal": "#b7c4a2",
+            "secondary": "#b8c2bd",
+            "stem": "#5a6c51",
+            "thorn": "#48524a"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#dce6e8",
+          "ambientIntensity": 0.84
+        },
+        "colorGrading": [
+          {
+            "type": "desaturation",
+            "strength": 0.12
+          },
+          {
+            "type": "color-tint",
+            "color": "#8ba3b6",
+            "strength": 0.06
+          }
+        ],
+        "fog": {
+          "mode": "vignette-fog",
+          "color": "#718394",
+          "opacity": 0.06
+        },
+        "decorationSets": [],
+        "surfaceTreatmentSets": [],
+        "particleEmitters": [],
+        "tags": [
+          "mme",
+          "t15",
+          "storm-ridge",
+          "exposure-and-lee",
+          "geography-first"
+        ]
+      },
+      {
+        "id": "t15-ridge-storm",
+        "name": "水筋に囲まれた風裏",
+        "description": "Rain-dark exposed rock, gravel shoulders and low sheltered grass; static geographic meaning survives all FX settings.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-arid-frontier",
+          "decorationDensity": 0.05,
+          "palette": {
+            "accent": "#a8b7a4",
+            "base": "#87928d",
+            "body": "#64756c",
+            "emissive": "#e1e3c7",
+            "leaf": "#8a9b6a",
+            "line": "#313d40",
+            "outline": "#182327",
+            "petal": "#b7c4a2",
+            "secondary": "#b8c2bd",
+            "stem": "#5a6c51",
+            "thorn": "#48524a"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#dce6e8",
+          "ambientIntensity": 0.8
+        },
+        "colorGrading": [
+          {
+            "type": "desaturation",
+            "strength": 0.12
+          },
+          {
+            "type": "color-tint",
+            "color": "#8ba3b6",
+            "strength": 0.06
+          }
+        ],
+        "fog": {
+          "mode": "vignette-fog",
+          "color": "#718394",
+          "opacity": 0.08
+        },
+        "decorationSets": [],
+        "surfaceTreatmentSets": [],
+        "particleEmitters": [],
+        "tags": [
+          "mme",
+          "t15",
+          "storm-ridge",
+          "exposure-and-lee",
+          "geography-first"
+        ]
+      },
+      {
+        "id": "t15-ash-fringe",
+        "name": "灰がかかる耕作の縁",
+        "description": "Static volcanic stone, ash banks and interrupted contour cultivation; the actual sea and solid well remain legible with FX disabled.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-volcanic-infernal",
+          "decorationDensity": 0.035,
+          "palette": {
+            "accent": "#b99174",
+            "base": "#aaa399",
+            "body": "#706b59",
+            "emissive": "#b48a6e",
+            "leaf": "#7c8263",
+            "line": "#403735",
+            "outline": "#282325",
+            "petal": "#c2b9ab",
+            "secondary": "#d2c9bb",
+            "stem": "#70614d",
+            "thorn": "#493f3c"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#e6ded2",
+          "ambientIntensity": 0.9
+        },
+        "colorGrading": [
+          {
+            "type": "desaturation",
+            "strength": 0.12
+          },
+          {
+            "type": "color-tint",
+            "color": "#b8a99b",
+            "strength": 0.06
+          }
+        ],
+        "fog": {
+          "mode": "vignette-fog",
+          "color": "#b6aaa0",
+          "opacity": 0.035
+        },
+        "decorationSets": [],
+        "surfaceTreatmentSets": [],
+        "particleEmitters": [
+          "t15-ash-fall"
+        ],
+        "tags": [
+          "mme",
+          "t15",
+          "ash-foothills",
+          "cultivation-and-burial",
+          "geography-first"
+        ]
+      },
+      {
+        "id": "t15-ash-fields",
+        "name": "灰堤に途切れる畝",
+        "description": "Static volcanic stone, ash banks and interrupted contour cultivation; the actual sea and solid well remain legible with FX disabled.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-volcanic-infernal",
+          "decorationDensity": 0.035,
+          "palette": {
+            "accent": "#b99174",
+            "base": "#aaa399",
+            "body": "#706b59",
+            "emissive": "#b48a6e",
+            "leaf": "#7c8263",
+            "line": "#403735",
+            "outline": "#282325",
+            "petal": "#c2b9ab",
+            "secondary": "#d2c9bb",
+            "stem": "#70614d",
+            "thorn": "#493f3c"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#e6ded2",
+          "ambientIntensity": 0.875
+        },
+        "colorGrading": [
+          {
+            "type": "desaturation",
+            "strength": 0.12
+          },
+          {
+            "type": "color-tint",
+            "color": "#b8a99b",
+            "strength": 0.075
+          }
+        ],
+        "fog": {
+          "mode": "vignette-fog",
+          "color": "#b6aaa0",
+          "opacity": 0.05
+        },
+        "decorationSets": [],
+        "surfaceTreatmentSets": [],
+        "particleEmitters": [
+          "t15-ash-fall"
+        ],
+        "tags": [
+          "mme",
+          "t15",
+          "ash-foothills",
+          "cultivation-and-burial",
+          "geography-first"
+        ]
+      },
+      {
+        "id": "t15-ash-burial",
+        "name": "汲み場を残す深い灰",
+        "description": "Static volcanic stone, ash banks and interrupted contour cultivation; the actual sea and solid well remain legible with FX disabled.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-volcanic-infernal",
+          "decorationDensity": 0.035,
+          "palette": {
+            "accent": "#b99174",
+            "base": "#aaa399",
+            "body": "#706b59",
+            "emissive": "#b48a6e",
+            "leaf": "#7c8263",
+            "line": "#403735",
+            "outline": "#282325",
+            "petal": "#c2b9ab",
+            "secondary": "#d2c9bb",
+            "stem": "#70614d",
+            "thorn": "#493f3c"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#e6ded2",
+          "ambientIntensity": 0.85
+        },
+        "colorGrading": [
+          {
+            "type": "desaturation",
+            "strength": 0.12
+          },
+          {
+            "type": "color-tint",
+            "color": "#b8a99b",
+            "strength": 0.09
+          }
+        ],
+        "fog": {
+          "mode": "vignette-fog",
+          "color": "#b6aaa0",
+          "opacity": 0.065
+        },
+        "decorationSets": [],
+        "surfaceTreatmentSets": [],
+        "particleEmitters": [
+          "t15-ash-fall"
+        ],
+        "tags": [
+          "mme",
+          "t15",
+          "ash-foothills",
+          "cultivation-and-burial",
+          "geography-first"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#a2cedc",
+            "strength": 0.04
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.025,
+          "palette": {
+            "accent": "#9ac9d9",
+            "base": "#dce8eb",
+            "body": "#97b7bf",
+            "emissive": "#d4e4e8",
+            "leaf": "#8ba3a5",
+            "line": "#3c6879",
+            "outline": "#1b3d52",
+            "petal": "#d8d8c0",
+            "secondary": "#edf2ee",
+            "stem": "#809596",
+            "thorn": "#42626f"
+          },
+          "theme": "core:scene-ice-snow"
+        },
+        "decorationSets": [],
+        "description": "Glacier fractures remain deep blue, eroded ice ribs cyan and lee snow pale. Static terrain and Depth survive reduced/disabled FX.",
+        "fog": {
+          "mode": "vignette-fog",
+          "color": "#bdd8e2",
+          "opacity": 0.025
+        },
+        "id": "t15-glacier-fringe",
+        "lighting": {
+          "ambientColor": "#d9eaf1",
+          "ambientIntensity": 0.91
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "吹きさらしの氷の外縁",
+        "particleEmitters": [
+          "t15-driven-snow"
+        ],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t15",
+          "glacier-lee",
+          "geography-first"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#a2cedc",
+            "strength": 0.055
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.025,
+          "palette": {
+            "accent": "#9ac9d9",
+            "base": "#dce8eb",
+            "body": "#97b7bf",
+            "emissive": "#d4e4e8",
+            "leaf": "#8ba3a5",
+            "line": "#3c6879",
+            "outline": "#1b3d52",
+            "petal": "#d8d8c0",
+            "secondary": "#edf2ee",
+            "stem": "#809596",
+            "thorn": "#42626f"
+          },
+          "theme": "core:scene-ice-snow"
+        },
+        "decorationSets": [],
+        "description": "Glacier fractures remain deep blue, eroded ice ribs cyan and lee snow pale. Static terrain and Depth survive reduced/disabled FX.",
+        "fog": {
+          "mode": "vignette-fog",
+          "color": "#bdd8e2",
+          "opacity": 0.037000000000000005
+        },
+        "id": "t15-glacier-lee",
+        "lighting": {
+          "ambientColor": "#d9eaf1",
+          "ambientIntensity": 0.895
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "氷稜が囲む風陰",
+        "particleEmitters": [
+          "t15-driven-snow"
+        ],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t15",
+          "glacier-lee",
+          "geography-first"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#a2cedc",
+            "strength": 0.07
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.025,
+          "palette": {
+            "accent": "#9ac9d9",
+            "base": "#dce8eb",
+            "body": "#97b7bf",
+            "emissive": "#d4e4e8",
+            "leaf": "#8ba3a5",
+            "line": "#3c6879",
+            "outline": "#1b3d52",
+            "petal": "#d8d8c0",
+            "secondary": "#edf2ee",
+            "stem": "#809596",
+            "thorn": "#42626f"
+          },
+          "theme": "core:scene-ice-snow"
+        },
+        "decorationSets": [],
+        "description": "Glacier fractures remain deep blue, eroded ice ribs cyan and lee snow pale. Static terrain and Depth survive reduced/disabled FX.",
+        "fog": {
+          "mode": "vignette-fog",
+          "color": "#bdd8e2",
+          "opacity": 0.049
+        },
+        "id": "t15-glacier-heart",
+        "lighting": {
+          "ambientColor": "#d9eaf1",
+          "ambientIntensity": 0.88
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "雪窪地に集まる静けさ",
+        "particleEmitters": [
+          "t15-driven-snow"
+        ],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t15",
+          "glacier-lee",
+          "geography-first"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#ecd0d6",
+            "strength": 0.025
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.025,
+          "theme": "core:scene-verdant-forest",
+          "palette": {
+            "base": "#d4c1af",
+            "secondary": "#e2d2be",
+            "body": "#c5ad9b",
+            "line": "#8d736b",
+            "outline": "#534641",
+            "accent": "#c99da8",
+            "emissive": "#ead2d6",
+            "leaf": "#d6acba",
+            "petal": "#efd7dd",
+            "stem": "#778a68",
+            "thorn": "#9b7b77"
+          }
+        },
+        "decorationSets": [],
+        "description": "Actual dry paired rims, pale stone shelves, sheltered grass and petal drift remain visible without airborne petals.",
+        "fog": {
+          "mode": "vignette-fog",
+          "color": "#cdb1b3",
+          "opacity": 0.02
+        },
+        "id": "t15-petal-rim",
+        "lighting": {
+          "ambientColor": "#f1dfe0",
+          "ambientIntensity": 0.94
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "風の当たる峡谷の縁",
+        "particleEmitters": [
+          "t15-petal-wind"
+        ],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t15",
+          "dry-canyon",
+          "petal-wind",
+          "geography-first"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#ecd0d6",
+            "strength": 0.025
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.025,
+          "theme": "core:scene-verdant-forest",
+          "palette": {
+            "base": "#d4c1af",
+            "secondary": "#e2d2be",
+            "body": "#c5ad9b",
+            "line": "#8d736b",
+            "outline": "#534641",
+            "accent": "#c99da8",
+            "emissive": "#ead2d6",
+            "leaf": "#d6acba",
+            "petal": "#efd7dd",
+            "stem": "#778a68",
+            "thorn": "#9b7b77"
+          }
+        },
+        "decorationSets": [],
+        "description": "Actual dry paired rims, pale stone shelves, sheltered grass and petal drift remain visible without airborne petals.",
+        "fog": {
+          "mode": "vignette-fog",
+          "color": "#cdb1b3",
+          "opacity": 0.03
+        },
+        "id": "t15-petal-notches",
+        "lighting": {
+          "ambientColor": "#f1dfe0",
+          "ambientIntensity": 0.94
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "切れ目で折り返す岩棚",
+        "particleEmitters": [
+          "t15-petal-wind"
+        ],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t15",
+          "dry-canyon",
+          "petal-wind",
+          "geography-first"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#ecd0d6",
+            "strength": 0.025
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.025,
+          "theme": "core:scene-verdant-forest",
+          "palette": {
+            "base": "#d4c1af",
+            "secondary": "#e2d2be",
+            "body": "#c5ad9b",
+            "line": "#8d736b",
+            "outline": "#534641",
+            "accent": "#c99da8",
+            "emissive": "#ead2d6",
+            "leaf": "#d6acba",
+            "petal": "#efd7dd",
+            "stem": "#778a68",
+            "thorn": "#9b7b77"
+          }
+        },
+        "decorationSets": [],
+        "description": "Actual dry paired rims, pale stone shelves, sheltered grass and petal drift remain visible without airborne petals.",
+        "fog": {
+          "mode": "vignette-fog",
+          "color": "#cdb1b3",
+          "opacity": 0.045
+        },
+        "id": "t15-petal-fold",
+        "lighting": {
+          "ambientColor": "#f1dfe0",
+          "ambientIntensity": 0.94
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "花びらが溜まる谷の折れ",
+        "particleEmitters": [
+          "t15-petal-wind"
+        ],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t15",
+          "dry-canyon",
+          "petal-wind",
+          "geography-first"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#ffe3ad",
+            "strength": 0.08
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.025,
+          "theme": "core:scene-waterways-coast",
+          "palette": {
+            "base": "#e4dabc",
+            "secondary": "#f3ebcf",
+            "body": "#9ca77e",
+            "line": "#786e57",
+            "outline": "#394d51",
+            "accent": "#b9d5d0",
+            "emissive": "#f8ebbf",
+            "leaf": "#93a16b",
+            "petal": "#efd7dd",
+            "stem": "#778a68",
+            "thorn": "#9b7b77"
+          }
+        },
+        "decorationSets": [],
+        "description": "Steady low warm daylight over pale dunes, sea grass and actual ports. Static shore and long ground highlights survive all FX settings.",
+        "fog": {
+          "mode": "vignette-fog",
+          "color": "#f4e8ca",
+          "opacity": 0.015
+        },
+        "id": "t15-white-night-strand",
+        "lighting": {
+          "ambientColor": "#fff0ce",
+          "ambientIntensity": 0.98
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "暮れない内海の砂浜",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t15",
+          "white-night",
+          "coastal-distance",
+          "geography-first"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#ffe3ad",
+            "strength": 0.08
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.025,
+          "theme": "core:scene-waterways-coast",
+          "palette": {
+            "base": "#e4dabc",
+            "secondary": "#f3ebcf",
+            "body": "#9ca77e",
+            "line": "#786e57",
+            "outline": "#394d51",
+            "accent": "#b9d5d0",
+            "emissive": "#f8ebbf",
+            "leaf": "#93a16b",
+            "petal": "#efd7dd",
+            "stem": "#778a68",
+            "thorn": "#9b7b77"
+          }
+        },
+        "decorationSets": [],
+        "description": "Steady low warm daylight over pale dunes, sea grass and actual ports. Static shore and long ground highlights survive all FX settings.",
+        "fog": {
+          "mode": "vignette-fog",
+          "color": "#f4e8ca",
+          "opacity": 0.015
+        },
+        "id": "t15-white-night-dunes",
+        "lighting": {
+          "ambientColor": "#fff0ce",
+          "ambientIntensity": 0.98
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "白夜を受ける砂丘の肩",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t15",
+          "white-night",
+          "coastal-distance",
+          "geography-first"
+        ]
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#ffe3ad",
+            "strength": 0.08
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.025,
+          "theme": "core:scene-waterways-coast",
+          "palette": {
+            "base": "#e4dabc",
+            "secondary": "#f3ebcf",
+            "body": "#9ca77e",
+            "line": "#786e57",
+            "outline": "#394d51",
+            "accent": "#b9d5d0",
+            "emissive": "#f8ebbf",
+            "leaf": "#93a16b",
+            "petal": "#efd7dd",
+            "stem": "#778a68",
+            "thorn": "#9b7b77"
+          }
+        },
+        "decorationSets": [],
+        "description": "Steady low warm daylight over pale dunes, sea grass and actual ports. Static shore and long ground highlights survive all FX settings.",
+        "fog": {
+          "mode": "vignette-fog",
+          "color": "#f4e8ca",
+          "opacity": 0.015
+        },
+        "id": "t15-white-night-heath",
+        "lighting": {
+          "ambientColor": "#fff0ce",
+          "ambientIntensity": 0.98
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "対岸港と明るい潮風草地",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t15",
+          "white-night",
+          "coastal-distance",
+          "geography-first"
+        ]
+      }
+    ],
+    "particleEmitters": [
+      {
+        "id": "t15-ash-fall",
+        "name": "Slow ash settling over the volcanic foothills",
+        "description": "Sparse downward pale ash, optional display only; actual ash banks and source land remain physical.",
+        "space": "screen",
+        "rate": 3,
+        "maxAlive": 18,
+        "lifetime": [
+          4,
+          7
+        ],
+        "size": [
+          1,
+          1.8
+        ],
+        "velocity": {
+          "x": [
+            -0.01,
+            0.01
+          ],
+          "y": [
+            0.08,
+            0.16
+          ]
+        },
+        "opacity": {
+          "start": 0,
+          "middle": 0.28,
+          "end": 0
+        },
+        "blendMode": "source-over",
+        "tags": [
+          "mme",
+          "t15",
+          "ash-fall"
+        ]
+      },
+      {
+        "id": "t15-driven-snow",
+        "name": "Snow crossing the exposed glacier",
+        "description": "Optional sparse snow; physical ice relief and sheltered ground persist without FX.",
+        "space": "screen",
+        "rate": 5,
+        "maxAlive": 24,
+        "lifetime": [
+          4,
+          7
+        ],
+        "size": [
+          1,
+          2
+        ],
+        "velocity": {
+          "x": [
+            0.1,
+            0.18
+          ],
+          "y": [
+            0.015,
+            0.04
+          ]
+        },
+        "opacity": {
+          "start": 0,
+          "middle": 0.28,
+          "end": 0
+        },
+        "blendMode": "source-over",
+        "tags": [
+          "mme",
+          "t15",
+          "glacier-snow"
+        ]
+      },
+      {
+        "id": "t15-petal-wind",
+        "name": "Petals carried through the gorge",
+        "description": "Optional airborne petals; terrain, grove candidates and Depth remain static under reduced/off FX.",
+        "space": "screen",
+        "rate": 7,
+        "maxAlive": 36,
+        "lifetime": [
+          5,
+          8
+        ],
+        "size": [
+          2,
+          4
+        ],
+        "velocity": {
+          "x": [
+            0.35,
+            0.65
+          ],
+          "y": [
+            0.04,
+            0.12
+          ]
+        },
+        "opacity": {
+          "start": 0,
+          "middle": 0.48,
+          "end": 0
+        },
+        "blendMode": "source-over",
+        "tags": [
+          "mme",
+          "t15",
+          "petal-wind"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "G15A W01 and W02 only. Later Worlds remain design context, without registrations.",
+    "G22 is canonical D1, not an invented D2 formal mode. Inputs and semantic river ownership remain authoritative.",
+    "Explicit generation-v2/noise-v2 and PL16 Library-v2; predecessor World profiles are untouched."
+  ]
+}

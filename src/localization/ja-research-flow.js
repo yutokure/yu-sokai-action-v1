@@ -1,0 +1,26 @@
+import { defineMessages } from "./runtime.js";
+
+defineMessages("research-flow", [
+  ["load-on-open","Algorithm Labを開くと専用runtimeをロードします"],
+  ["inventory-loaded","Gate F / Gate N resource inventoryをロードしました"],
+  ["load-failed","Research Lab resourceのロードに失敗しました"],
+  ["operation-error","Research Lab operationでエラーが発生しました"],
+  ["running-algorithm-twice","Algorithmを同一contextで2回実行中…"],
+  ["running-comparison","Same Seed Comparisonを実行中…"],
+  ["inspecting-pipeline","Pipeline定義を検査中…"],
+  ["running-pipeline-twice","Pipelineを同一contextで2回実行中…"],
+  ["materializing-geography","Geography stagesをmaterialize中…"],
+  ["checking-backend-parity","Fixed / Chunked parityを検証中…"],
+  ["geography-seed","地理のシード"],
+  ["coordinate-x","X座標"],
+  ["coordinate-y","Y座標"],
+  ["search-algorithms","Algorithmを検索"],
+  ["loading-inventory","Gate F / Gate N resourceをロード中…"],
+  ["showing-runtime-result","実ランタイム結果を表示しています"],
+  ["no-session", "Sandbox内のResearch Lab stateがありません"],
+  ["run-algorithm", "Algorithmを同一contextで2回実行中…"],
+  ["run-comparison", "Same Seed Comparisonを実行中…"],
+  ["run-pipeline", "Pipelineを同一contextで2回実行中…"],
+  ["run-geography", "Geography stagesをmaterialize中…"],
+  ["run-geography-pair", "Fixed / Chunked parityを検証中…"],
+]);

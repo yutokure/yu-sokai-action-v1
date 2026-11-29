@@ -1,0 +1,64 @@
+[
+  {
+    "id": "grand-magic-circle",
+    "name": "大魔法陣",
+    "description": "破損星図、修復線、失われた第六学派、星門を96×72の床画へ重ねる。地形は魔法陣、学術区画、機巧交通路、失敗した実験の痕跡として構成される。",
+    "tags": [
+      "arcane",
+      "fantasy",
+      "fixed-tableau"
+    ],
+    "semanticRoles": [
+      "scene.visual"
+    ],
+    "traits": [
+      "fantasy",
+      "arcane",
+      "magical"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "arcane",
+    "kind": "fixed-image",
+    "space": {
+      "mode": "fixed",
+      "width": 96,
+      "height": 72
+    },
+    "imageMap": {
+      "base": "assets/maps/arcane-grand-magic-circle-base.png",
+      "foreground": "assets/maps/arcane-grand-magic-circle-foreground.png",
+      "collision": "maps/arcane-grand-magic-circle-collision.bin",
+      "regionMap": "maps/arcane-grand-magic-circle-regions.png",
+      "pixelsPerTile": 24
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-grand-magic-circle",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 158,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  }
+]

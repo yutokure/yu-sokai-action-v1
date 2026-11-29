@@ -1,0 +1,64 @@
+[
+  {
+    "id": "drowned-throne",
+    "name": "水没玉座",
+    "description": "水面下の王宮、潮位に従わない空気溜まり、潮汐星門を96×72で描く。潮位、河口、湿地、珊瑚成長が道と廃墟の見え方を周期的に変える。",
+    "tags": [
+      "tidemire",
+      "fantasy",
+      "fixed-tableau"
+    ],
+    "semanticRoles": [
+      "scene.visual"
+    ],
+    "traits": [
+      "fantasy",
+      "muddy",
+      "water"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "tidemire",
+    "kind": "fixed-image",
+    "space": {
+      "mode": "fixed",
+      "width": 96,
+      "height": 72
+    },
+    "imageMap": {
+      "base": "assets/maps/tidemire-drowned-throne-base.png",
+      "foreground": "assets/maps/tidemire-drowned-throne-foreground.png",
+      "collision": "maps/tidemire-drowned-throne-collision.bin",
+      "regionMap": "maps/tidemire-drowned-throne-regions.png",
+      "pixelsPerTile": 24
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-drowned-throne",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 172,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  }
+]

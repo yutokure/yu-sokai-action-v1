@@ -1,0 +1,64 @@
+[
+  {
+    "id": "dragon-gate-court",
+    "name": "龍門中庭",
+    "description": "雨上がりの庭、星門、龍脈紋、水溜まりに映る失われた楼閣を96×72で描く。道、川、山、建築は龍脈へ沿い、直線より調和した曲線と余白を優先する。",
+    "tags": [
+      "jade",
+      "fantasy",
+      "fixed-tableau"
+    ],
+    "semanticRoles": [
+      "scene.visual"
+    ],
+    "traits": [
+      "fantasy",
+      "jade",
+      "water"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "jade",
+    "kind": "fixed-image",
+    "space": {
+      "mode": "fixed",
+      "width": 96,
+      "height": 72
+    },
+    "imageMap": {
+      "base": "assets/maps/jade-dragon-gate-court-base.png",
+      "foreground": "assets/maps/jade-dragon-gate-court-foreground.png",
+      "collision": "maps/jade-dragon-gate-court-collision.bin",
+      "regionMap": "maps/jade-dragon-gate-court-regions.png",
+      "pixelsPerTile": 24
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-dragon-gate-court",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 144,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  }
+]

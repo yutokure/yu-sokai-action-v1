@@ -1,0 +1,89 @@
+{
+  "api": "3.0",
+  "kind": "map-visual",
+  "id": "fixed-map-200-fm25",
+  "name": "Fixed Map 200 FM25 — Ancient Civilization & Ruins",
+  "version": "1.0.0",
+  "author": "Yu Sokai Action Project",
+  "description": "FM-25 Ancient Civilization & Ruins theme pack: ten authored fixed-tile maps — the spiral corridors of a pyramid, a hill-top temple of white columns, a jungle-swallowed stone city, a collapsed arena, a plaza of colossal gods, a royal tomb, a forgotten library, a night-time observatory, a broken aqueduct and a city that sank into the earth.",
+  "mediaProfile": "normal",
+  "features": [
+    "core-procedural-assets-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    },
+    {
+      "pack": "fantasy-ruins",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-broken-aqueduct",
+        "audioScene:audio-field-of-pillars",
+        "audioScene:audio-jungle-temple",
+        "audioScene:audio-lost-labyrinth",
+        "audioScene:audio-megalith-city",
+        "audioScene:audio-oracle-plaza",
+        "audioScene:audio-ruins-convergence",
+        "audioScene:audio-sunken-stair-temple"
+      ]
+    },
+    {
+      "pack": "fantasy-sunlands",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-buried-necropolis",
+        "audioScene:audio-sun-pyramid-maze"
+      ]
+    }
+  ],
+  "content": {
+    "fixedMaps": [
+      "maps/fm25-01.json",
+      "maps/fm25-02.json",
+      "maps/fm25-03.json",
+      "maps/fm25-04.json",
+      "maps/fm25-05.json",
+      "maps/fm25-06.json",
+      "maps/fm25-07.json",
+      "maps/fm25-08.json",
+      "maps/fm25-09.json",
+      "maps/fm25-10.json"
+    ],
+    "visualScenes": "visuals/scenes.json"
+  },
+  "exports": {
+    "fixedMap": [
+      "fm25-01",
+      "fm25-02",
+      "fm25-03",
+      "fm25-04",
+      "fm25-05",
+      "fm25-06",
+      "fm25-07",
+      "fm25-08",
+      "fm25-09",
+      "fm25-10"
+    ],
+    "visualScene": [
+      "fm25-01-pyramid-torchlight",
+      "fm25-02-temple-noon",
+      "fm25-03-jungle-shafts",
+      "fm25-04-arena-afternoon",
+      "fm25-05-colossus-dawn",
+      "fm25-06-tomb-cold-gold",
+      "fm25-07-library-dust",
+      "fm25-08-observatory-night",
+      "fm25-09-aqueduct-morning",
+      "fm25-10-sunken-glow"
+    ]
+  }
+}

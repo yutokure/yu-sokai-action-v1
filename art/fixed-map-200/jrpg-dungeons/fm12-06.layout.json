@@ -1,0 +1,392 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM12-06",
+  "id": "fm12-06",
+  "name": "溶岩洞窟",
+  "description": "橙色の溶岩裂谷に三本の石橋。橋間の広い退避島と北の噴気口が、緊張と戦闘余地を交互に作る。",
+  "tags": [
+    "fixed-map-200",
+    "fm12",
+    "jrpg-dungeons"
+  ],
+  "visualScene": "fm12-06-scene",
+  "audioScene": "fantasy-shadow:audio-locale-wound",
+  "legend": {
+    "floor": {
+      "p": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-cobblestone"
+      },
+      "h": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-ash"
+      }
+    },
+    "wall": {
+      "#": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-stone"
+      },
+      "V": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-volcanic"
+      },
+      "~": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-lava-as-wall"
+      }
+    },
+    "object": {
+      "v": {
+        "asset": "core:obstacle-lava-vent",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#45383e",
+            "surface": "#85604c",
+            "trim": "#383442",
+            "fabric": "#8b3d57",
+            "emissive": "#ffad48",
+            "outline": "#23202e"
+          }
+        }
+      }
+    },
+    "decoration": {
+      "f": {
+        "asset": "core:decor-brazier-flame"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm12",
+    "name": "Fixed Map 200 — JRPG Dungeons",
+    "version": "1.0.0",
+    "author": "Yu Sokai Action",
+    "description": "FM-12 authored dungeon content; certification pending.",
+    "imports": [
+      {
+        "pack": "yu-standard-tiles",
+        "version": "^1.1.0",
+        "required": true,
+        "allow": [
+          "materialSet:standard-materials"
+        ]
+      },
+      {
+        "pack": "fantasy-shadow",
+        "version": "^1.1.0",
+        "required": true,
+        "allow": [
+          "audioScene:audio-deep-catacombs",
+          "audioScene:audio-haunted-manor",
+          "audioScene:audio-lunar-mausoleum",
+          "audioScene:audio-locale-wound",
+          "audioScene:audio-locale-echo"
+        ]
+      }
+    ]
+  },
+  "scene": {
+    "id": "fm12-06-scene",
+    "name": "溶岩洞窟 — authored lighting",
+    "coreStyle": {
+      "theme": "core:scene-volcanic-infernal",
+      "decorationDensity": 0
+    },
+    "lighting": {
+      "ambientColor": "#687083",
+      "ambientIntensity": 0.85,
+      "lights": [
+        {
+          "x": 14.5,
+          "y": 26.5,
+          "radius": 5,
+          "color": "#ff9a44",
+          "intensity": 0.65,
+          "falloff": "smooth"
+        },
+        {
+          "x": 31.5,
+          "y": 15.5,
+          "radius": 5,
+          "color": "#ff9a44",
+          "intensity": 0.65,
+          "falloff": "smooth"
+        },
+        {
+          "x": 31.5,
+          "y": 9.5,
+          "radius": 5,
+          "color": "#ff9a44",
+          "intensity": 0.65,
+          "falloff": "smooth"
+        },
+        {
+          "x": 45.5,
+          "y": 8.5,
+          "radius": 5,
+          "color": "#ff9a44",
+          "intensity": 0.65,
+          "falloff": "smooth"
+        }
+      ]
+    }
+  },
+  "review": {
+    "sizeTier": "L",
+    "spatialStructure": "Fragmented / Landmark Chain",
+    "densityClass": "medium",
+    "primaryLandmark": "三橋の溶岩裂谷",
+    "themeStatement": "橙色の溶岩裂谷に三本の石橋。橋間の広い退避島と北の噴気口が、緊張と戦闘余地を交互に作る。",
+    "design": {
+      "fantasy": "橙色の溶岩裂谷に三本の石橋。橋間の広い退避島と北の噴気口が、緊張と戦闘余地を交互に作る。",
+      "firstView": "実spawnは中心に最も近い床。中心部を中継の戦闘空間として確保し、近い記念物から探索方向を読む。",
+      "entrance": [
+        6,
+        31
+      ],
+      "mainRoute": "入口→主景接近点→内部の出口注釈。出口は外周を開けない。",
+      "sightline": "三橋の溶岩裂谷",
+      "decorationLanguage": "機能と地形に沿う固定配置。儀礼具は祭壇、晶片は晶脈、菌類は沼縁、蝋燭は埋葬列。",
+      "materialLanguage": "volcanic-infernal",
+      "lightingIntent": "主景と道の節だけを局所光で示し、足元の明度を保つ。",
+      "gameplayMovementSpace": "主要経路は幅2以上。広い退避・戦闘面を主景の手前に確保。",
+      "dangerSemantics": "溶岩と毒沼は明示的な壁地形による進入不能領域。新しいダメージ効果は追加しない。",
+      "distinctiveHook": "三橋の溶岩裂谷"
+    },
+    "anchors": {
+      "entry": {
+        "x": 6,
+        "y": 31
+      },
+      "primaryLandmarkAccess": {
+        "x": 43,
+        "y": 9
+      },
+      "exit": {
+        "x": 48,
+        "y": 5
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "secondary",
+          "x": 23,
+          "y": 6
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "quiet",
+          "x": 22,
+          "y": 26
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "battle",
+          "x": 42,
+          "y": 18
+        }
+      ]
+    },
+    "protectedRoutes": [
+      {
+        "id": "entry-primaryLandmarkAccess",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "minWidth": 2,
+        "waypoints": [
+          [
+            6,
+            31
+          ],
+          [
+            27,
+            31
+          ],
+          [
+            27,
+            20
+          ],
+          [
+            43,
+            20
+          ],
+          [
+            43,
+            9
+          ]
+        ]
+      },
+      {
+        "id": "primaryLandmarkAccess-exit",
+        "from": "primaryLandmarkAccess",
+        "to": "exit",
+        "minWidth": 2,
+        "waypoints": [
+          [
+            43,
+            9
+          ],
+          [
+            48,
+            9
+          ],
+          [
+            48,
+            5
+          ]
+        ]
+      }
+    ],
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "exit"
+      ],
+      [
+        "entry",
+        "quiet"
+      ],
+      [
+        "entry",
+        "battle"
+      ],
+      [
+        "entry",
+        "secondary"
+      ]
+    ],
+    "intendedEnclosures": [],
+    "capture": {
+      "x": 30.5,
+      "y": 18.5,
+      "zoom": 0.8
+    }
+  },
+  "terrain": [
+    "######################################################",
+    "#VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#",
+    "#VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#",
+    "#VV~~~~~~~~~~~~~~~~hhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~VV#",
+    "#VV~~~~~~~~~~~~~~~~hhhhhhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhppppppppppppppppppppppppppppppphhhhhhhhhhhVV#",
+    "#VVhhhhhhppppppppppppppppppppppppppppppphhhhhhhhhhhVV#",
+    "#VVhhhhhhppppppppppppppppppppppppppppppphhhhhhhhhhhVV#",
+    "#VVhhhhhhppppppppppppppppppppppppppppppphhhhhhhhhhhVV#",
+    "#VVhhhhhhppppppppppppppppppppppppppppppphhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhppppppppppppppphhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhppppppppppppppphhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhppppppppppppppphhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhppppppppppppppphhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhppppppppppppppphhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhpppppppppppppphhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhpppppppppppppphhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhpppppppppppppphhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhpppppppppppppphhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhpppppppppppppphhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhhhh~~~~~~~~hhhhhhhhhhhhhhhVV#",
+    "#VVhhhhhhhhh~~~~~~~hhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~VV#",
+    "#VV~~~~~~~~~~~~~~~~hhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~VV#",
+    "#VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#",
+    "#VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV#",
+    "######################################################"
+  ],
+  "objects": [
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    ".......................v..............................",
+    ".......v..............................................",
+    "......................................................",
+    ".............................................v........",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    ".............................................v........",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................"
+  ],
+  "decorations": [
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "............................f.........................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "..........................f...........f...............",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    ".........f..........f.................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................"
+  ]
+}

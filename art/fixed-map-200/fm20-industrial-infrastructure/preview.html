@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>FM-20 Core asset preview — not gameplay</title>
+<style>html,body{margin:0;background:#0e1820;color:#e3e8e9;font:16px sans-serif}canvas{display:block}</style>
+<canvas id="preview"></canvas>
+<script type="module">
+import { CORE_VISUAL_LIBRARY as library } from '/src/core-visuals/catalog.js';
+const canvas=document.querySelector('canvas'), context=canvas.getContext('2d');
+window.previewReady=true;
+window.drawFm20=async function(source,resource,view='overview') {
+  const {width,height}=resource.space,cell=view==='overview'?18:36;
+  const full=view==='overview',w=full?width*cell:1080,h=full?height*cell:648;
+  const anchor=view==='entry'?source.review.anchors.entry:source.review.anchors.primaryLandmarkAccess;
+  const ox=full?0:Math.max(0,Math.min(width*cell-w,(anchor.x+.5)*cell-w/2));
+  const oy=full?0:Math.max(0,Math.min(height*cell-h,(anchor.y+.5)*cell-h/2));
+  canvas.width=Math.max(800,w);canvas.height=h+96;
+  context.fillStyle='#0e1820';context.fillRect(0,0,canvas.width,canvas.height);
+  context.fillStyle='#f3df9b';context.font='bold 21px sans-serif';context.fillText(`${source.canonicalId}  ${source.name}  |  ${view}`,18,29);
+  context.fillStyle='#e4a58b';context.font='13px sans-serif';context.fillText('CORE ASSET PREVIEW — NOT GAMEPLAY. No gameplay renderer, lighting, collision overlay or performance certification.',18,53);
+  context.fillStyle='#a4bac6';context.fillText(`${width}×${height}  ${source.review.sizeTier}  ${source.review.spatialStructure.join(' / ')}  ${source.review.densityClass}  •  white marker = 1-tile review scale`,18,76);
+  context.save();context.translate((canvas.width-w)/2-ox,96-oy);
+  context.beginPath();context.rect(ox,oy,w,h);context.clip();
+  const tm=resource.tileMap;
+  function draw(binding,x,y,sx=1,sy=1) {
+    const asset=library.asset(binding.asset);
+    context.save();context.translate(x*cell,y*cell);context.scale(sx,sy);
+    library.canvas(context,asset.id,{size:cell,appearance:binding.appearance||{},scene:source.scene,theme:source.scene.coreStyle.theme,worldSeed:20,tileX:x,tileY:y,timeMs:0});context.restore();
+  }
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++) {
+    if((x+1)*cell<ox||x*cell>ox+w||(y+1)*cell<oy||y*cell>oy+h)continue;
+    const i=y*width+x, kind=tm.terrain[i]===2?'wall':'floor';
+    draw(tm.bindings[kind][tm[kind][i]],x,y);
+  }
+  for(const kind of ['decoration','object'])for(let y=0;y<height;y++)for(let x=0;x<width;x++) {
+    const binding=tm.bindings[kind][tm[kind][y*width+x]];if(!binding)continue;
+    const footprint=kind==='object'?library.asset(binding.asset).footprint:[[0,0]];
+    const sx=1+Math.max(...footprint.map(([dx])=>dx)),sy=1+Math.max(...footprint.map(([,dy])=>dy));
+    draw(binding,x,y,sx,sy);
+  }
+  const entry=source.review.anchors.entry;
+  context.strokeStyle='#ffffff';context.lineWidth=2;context.strokeRect(entry.x*cell+cell*.2,entry.y*cell+cell*.2,cell*.6,cell*.6);
+  context.restore();
+  return {width:canvas.width,height:canvas.height,library:library.sha256,lightingApplied:false,renderer:'CoreVisualLibrary.canvas asset contact preview',gameplay:false};
+};
+</script>

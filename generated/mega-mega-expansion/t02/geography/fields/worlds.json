@@ -1,0 +1,1487 @@
+[
+  {
+    "id": "tree-w01-elevation",
+    "name": "Pilgrimage Plain of Giant Roots elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0.2,
+        "outMax": 0.58
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w01-x-trunk-rise"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w01-temperature",
+    "name": "Pilgrimage Plain of Giant Roots temperature",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w01-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w01-moisture",
+    "name": "Pilgrimage Plain of Giant Roots moisture",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w01-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w01-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w01-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "tree-w01-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w01-continentality",
+    "name": "Pilgrimage Plain of Giant Roots continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "tree-w01-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w01-roughness",
+    "name": "Pilgrimage Plain of Giant Roots roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w01-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w01-x-trunk-rise",
+    "name": "Pilgrimage Plain of Giant Roots geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.1,
+        "inMax": 1,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w01-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w02-elevation",
+    "name": "Realm of Underground Roots and Aquifers elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0.1,
+        "outMax": 0.95
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-x-cavern"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w02-temperature",
+    "name": "Realm of Underground Roots and Aquifers temperature",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w02-moisture",
+    "name": "Realm of Underground Roots and Aquifers moisture",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.024,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "tree-w02-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w02-continentality",
+    "name": "Realm of Underground Roots and Aquifers continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "tree-w02-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w02-roughness",
+    "name": "Realm of Underground Roots and Aquifers roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w02-x-cave-base",
+    "name": "Realm of Underground Roots and Aquifers geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.1,
+        "inMax": 1,
+        "outMin": 0.2,
+        "outMax": 0.4
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w02-x-wall-a-n",
+    "name": "Realm of Underground Roots and Aquifers geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.1,
+        "octaves": 1,
+        "salt": "cave-a"
+      }
+    }
+  },
+  {
+    "id": "tree-w02-x-wall-b-n",
+    "name": "Realm of Underground Roots and Aquifers geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.1,
+        "octaves": 1,
+        "salt": "cave-b"
+      }
+    }
+  },
+  {
+    "id": "tree-w02-x-wall-a-lo",
+    "name": "Realm of Underground Roots and Aquifers geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.44,
+        "inMax": 0.5,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-x-wall-a-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w02-x-wall-a-hr",
+    "name": "Realm of Underground Roots and Aquifers geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.5,
+        "inMax": 0.56,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-x-wall-a-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w02-x-wall-a-hi",
+    "name": "Realm of Underground Roots and Aquifers geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-x-wall-a-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w02-x-wall-a",
+    "name": "Realm of Underground Roots and Aquifers geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-x-wall-a-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-x-wall-a-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w02-x-wall-b-lo",
+    "name": "Realm of Underground Roots and Aquifers geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.44,
+        "inMax": 0.5,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-x-wall-b-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w02-x-wall-b-hr",
+    "name": "Realm of Underground Roots and Aquifers geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.5,
+        "inMax": 0.56,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-x-wall-b-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w02-x-wall-b-hi",
+    "name": "Realm of Underground Roots and Aquifers geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-x-wall-b-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w02-x-wall-b",
+    "name": "Realm of Underground Roots and Aquifers geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-x-wall-b-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-x-wall-b-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w02-x-walls",
+    "name": "Realm of Underground Roots and Aquifers geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-x-wall-a"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-x-wall-b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w02-x-gap-n",
+    "name": "Realm of Underground Roots and Aquifers roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.11,
+        "octaves": 1,
+        "salt": "gap"
+      }
+    }
+  },
+  {
+    "id": "tree-w02-x-gap",
+    "name": "Realm of Underground Roots and Aquifers roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.15,
+        "inMax": 0.3,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-x-gap-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w02-x-walls-gapped",
+    "name": "Realm of Underground Roots and Aquifers geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-x-walls"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-x-gap"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w02-x-cavern",
+    "name": "Realm of Underground Roots and Aquifers geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-x-cave-base"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w02-x-walls-gapped"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-elevation",
+    "name": "Sap Caves and the Hollow City elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0,
+        "inMax": 1,
+        "outMin": 0.1,
+        "outMax": 0.9
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-x-facility"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-temperature",
+    "name": "Sap Caves and the Hollow City temperature",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-moisture",
+    "name": "Sap Caves and the Hollow City moisture",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.009,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "tree-w03-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-continentality",
+    "name": "Sap Caves and the Hollow City continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "tree-w03-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-roughness",
+    "name": "Sap Caves and the Hollow City roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-x-shell-outer-lo",
+    "name": "Sap Caves and the Hollow City geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.42,
+        "inMax": 0.5,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-x-shell-outer-hr",
+    "name": "Sap Caves and the Hollow City geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.5,
+        "inMax": 0.58,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-x-shell-outer-hi",
+    "name": "Sap Caves and the Hollow City geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-x-shell-outer-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-x-shell-outer",
+    "name": "Sap Caves and the Hollow City geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-x-shell-outer-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-x-shell-outer-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-x-shell-inner-lo",
+    "name": "Sap Caves and the Hollow City geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.74,
+        "inMax": 0.82,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-x-shell-inner-hr",
+    "name": "Sap Caves and the Hollow City geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.82,
+        "inMax": 0.8999999999999999,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-x-shell-inner-hi",
+    "name": "Sap Caves and the Hollow City geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-x-shell-inner-hr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-x-shell-inner",
+    "name": "Sap Caves and the Hollow City geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "min",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-x-shell-inner-lo"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-x-shell-inner-hi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-x-shells",
+    "name": "Sap Caves and the Hollow City geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-x-shell-outer"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-x-shell-inner"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-x-gate-n",
+    "name": "Sap Caves and the Hollow City roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "noise",
+      "params": {
+        "frequency": 0.09,
+        "octaves": 1,
+        "salt": "shell-gate"
+      }
+    }
+  },
+  {
+    "id": "tree-w03-x-door-open",
+    "name": "Sap Caves and the Hollow City roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.6,
+        "inMax": 0.68,
+        "outMin": 0,
+        "outMax": 1
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-x-gate-n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-x-gate",
+    "name": "Sap Caves and the Hollow City roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "invert",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-x-door-open"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-x-shells-gated",
+    "name": "Sap Caves and the Hollow City geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "multiply",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-x-shells"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-x-gate"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-x-floor",
+    "name": "Sap Caves and the Hollow City geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "remap",
+      "params": {
+        "inMin": 0.1,
+        "inMax": 1,
+        "outMin": 0.25,
+        "outMax": 0.45
+      },
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-continentality"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w03-x-facility",
+    "name": "Sap Caves and the Hollow City geology",
+    "kind": "geology",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "max",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-x-floor"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w03-x-shells-gated"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w04-elevation",
+    "name": "Watershed Corridors of the Boughs elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "tree-w04-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w04-temperature",
+    "name": "Watershed Corridors of the Boughs temperature",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w04-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w04-moisture",
+    "name": "Watershed Corridors of the Boughs moisture",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w04-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w04-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w04-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "tree-w04-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w04-continentality",
+    "name": "Watershed Corridors of the Boughs continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "tree-w04-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w04-roughness",
+    "name": "Watershed Corridors of the Boughs roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w04-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w05-elevation",
+    "name": "Flower Crown and the Cloud Lake elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "tree-w05-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w05-temperature",
+    "name": "Flower Crown and the Cloud Lake temperature",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w05-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w05-moisture",
+    "name": "Flower Crown and the Cloud Lake moisture",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w05-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w05-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w05-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "tree-w05-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w05-continentality",
+    "name": "Flower Crown and the Cloud Lake continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "tree-w05-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w06-elevation",
+    "name": "The Dead Husk and Seed Heart elevation",
+    "kind": "elevation",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "tree-w06-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w06-temperature",
+    "name": "The Dead Husk and Seed Heart temperature",
+    "kind": "temperature",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.002,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w06-elevation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w06-moisture",
+    "name": "The Dead Husk and Seed Heart moisture",
+    "kind": "moisture",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w06-elevation"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w06-temperature"
+        },
+        {
+          "type": "environmentalField",
+          "resource": "tree-w06-continentality"
+        },
+        {
+          "type": "macroLandmass",
+          "resource": "tree-w06-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w06-continentality",
+    "name": "The Dead Husk and Seed Heart continentality",
+    "kind": "continentality",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "macroLandmass",
+          "resource": "tree-w06-landmass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-w06-roughness",
+    "name": "The Dead Husk and Seed Heart roughness",
+    "kind": "roughness",
+    "bounds": {
+      "x": -32,
+      "y": -32,
+      "width": 64,
+      "height": 64
+    },
+    "scale": 0.018,
+    "sampler": {
+      "kind": "builtin",
+      "inputs": [
+        {
+          "type": "environmentalField",
+          "resource": "tree-w06-elevation"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,3194 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T09",
+  "categoryNameJa": "現代施設内部",
+  "packageId": "mega-mega-expansion-t09",
+  "version": "0.7.0",
+  "activeGates": [
+    "G09A",
+    "G09B"
+  ],
+  "visualBundleCategory": "T09",
+  "audioSceneId": "as-t09",
+  "atmosphereProfileId": "AP-T09",
+  "biomes": [
+    {
+      "id": "t09-teaching-room",
+      "name": "教室と書庫",
+      "description": "教室と書庫; facility-use allocation on physical generated space.",
+      "generator": "worldgen-biomes:stone-dungeon-rooms",
+      "visualScene": "mega-mega-expansion-t09:t09-courtyard-school",
+      "tags": [
+        "mme",
+        "t09",
+        "teaching-room"
+      ]
+    },
+    {
+      "id": "t09-public-concourse",
+      "name": "共有廊下と受付",
+      "description": "共有廊下と受付; facility-use allocation on physical generated space.",
+      "generator": "worldgen-biomes:liminal-offices",
+      "visualScene": "mega-mega-expansion-t09:t09-courtyard-school",
+      "tags": [
+        "mme",
+        "t09",
+        "public-concourse"
+      ]
+    },
+    {
+      "id": "t09-courtyard",
+      "name": "中庭と外気",
+      "description": "中庭と外気; facility-use allocation on physical generated space.",
+      "generator": "worldgen-biomes:courtyard-ruins",
+      "visualScene": "mega-mega-expansion-t09:t09-courtyard-school",
+      "tags": [
+        "mme",
+        "t09",
+        "courtyard"
+      ]
+    },
+    {
+      "id": "t09-service-room",
+      "name": "裏方と設備室",
+      "description": "裏方と設備室; facility-use allocation on physical generated space.",
+      "generator": "worldgen-biomes:service-tunnel-grid",
+      "visualScene": "mega-mega-expansion-t09:t09-courtyard-school",
+      "tags": [
+        "mme",
+        "t09",
+        "service-room"
+      ]
+    },
+    {
+      "id": "t09-specialty-room",
+      "name": "実習と診療の区画",
+      "description": "実習と診療の区画; facility-use allocation on physical generated space.",
+      "generator": "worldgen-biomes:stone-dungeon-rooms",
+      "visualScene": "mega-mega-expansion-t09:t09-courtyard-school",
+      "tags": [
+        "mme",
+        "t09",
+        "specialty-room"
+      ]
+    },
+    {
+      "id": "t09-guest-room",
+      "name": "客室と滞在の帯",
+      "description": "Guest-room interiors and quiet timber landing bays.",
+      "generator": "worldgen-biomes:stone-dungeon-rooms",
+      "visualScene": "mega-mega-expansion-t09:t09-hotel-ring",
+      "tags": [
+        "mme",
+        "t09",
+        "guest-room"
+      ]
+    },
+    {
+      "id": "t09-baggage-handling",
+      "name": "手荷物搬送と荷捌き",
+      "description": "Conveyor floors, machines and cargo handling behind actual terminal thresholds.",
+      "generator": "worldgen-biomes:service-tunnel-grid",
+      "visualScene": "mega-mega-expansion-t09:t09-airport-terminal",
+      "tags": [
+        "mme",
+        "t09",
+        "baggage-handling"
+      ]
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "use-center",
+      "class": "primary",
+      "nameJa": "用途の中心",
+      "intent": "A reachable real purpose-built gathering or working place."
+    },
+    {
+      "id": "shared-court",
+      "class": "secondary",
+      "nameJa": "共有の空白",
+      "intent": "A real courtyard or shared transfer space."
+    },
+    {
+      "id": "service-threshold",
+      "class": "minor",
+      "nameJa": "裏方の閾",
+      "intent": "A real transition between public and service use."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL10",
+      "resourceId": "pl10-school-rooms",
+      "gate": "G09A",
+      "reason": "Genuine bounded Raw BSP leaves and room-corridor map; both consumed by the school producer.",
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        }
+      }
+    },
+    {
+      "plId": "PL31",
+      "resourceId": "pl31-hospital-units",
+      "gate": "G09A",
+      "reason": "Genuine build-time bounded Boundary WFC whole PSC ward units; final map independently verifies original walls, floor and directional doors."
+    },
+    {
+      "plId": "PL29",
+      "resourceId": "pl29-hotel-interiors",
+      "gate": "G09A",
+      "reason": "Actual whole Simple Tiled WFC small interiors; dedicated hotel shells and ring circulation are separate physical production."
+    },
+    {
+      "plId": "PL11",
+      "resourceId": "pl11-terminal-wings",
+      "gate": "G09B",
+      "reason": "Actual weighted BSP elongated room bounds and exact width-two corridor union consumed in the terminal.",
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        }
+      }
+    },
+    {
+      "plId": "PL33",
+      "resourceId": "pl33-campus-zoning",
+      "gate": "G09B",
+      "reason": "Actual build-time Model Synthesis whole zoning rasters; campus-owned architectural projection preserves every original source cell."
+    },
+    {
+      "plId": "PL18",
+      "resourceId": "pl18-logistics-skeleton",
+      "gate": "G09B",
+      "reason": "Genuine Runtime BSP centroids Delaunay MST paths and full binary mask retained; cold architecture independently projects lawful envelopes.",
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "points": {
+          "node": "centroids",
+          "port": "points",
+          "type": "point-set"
+        },
+        "delaunay": {
+          "node": "delaunay",
+          "port": "graph",
+          "type": "graph"
+        },
+        "tree": {
+          "node": "mst",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    }
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-09-01",
+      "slug": "facility-w01",
+      "gate": "G09A",
+      "name": {
+        "ja": "中庭を持つ学校",
+        "en": "School Around a Courtyard"
+      },
+      "geography": {
+        "preset": "G29",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL10",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "settlement-gradient",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "teaching-room",
+            "biome": "t09-teaching-room",
+            "share": 0.42,
+            "weight": 0.42
+          },
+          {
+            "id": "public-concourse",
+            "biome": "t09-public-concourse",
+            "share": 0.36,
+            "weight": 0.36
+          },
+          {
+            "id": "courtyard",
+            "biome": "t09-courtyard",
+            "share": 0.22,
+            "weight": 0.22
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "library-table",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "courtyard-bench",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "service-lockers",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t09-w01-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t09-w01-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t09-school-use",
+        "floors": [
+          {
+            "milestone": "public-school",
+            "requiredLandmarkIds": [
+              "library-table",
+              "courtyard-bench",
+              "service-lockers"
+            ]
+          },
+          {
+            "milestone": "working-classrooms",
+            "requiredLandmarkIds": [
+              "library-table",
+              "courtyard-bench",
+              "service-lockers"
+            ]
+          },
+          {
+            "milestone": "quiet-study",
+            "requiredLandmarkIds": [
+              "library-table",
+              "courtyard-bench",
+              "service-lockers"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t09-courtyard-school",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Actual BSP leaves and corridor raster divide teaching wings around a physically preserved G29 nested campus. The central open-air court, everyday desks and public/service gaps distinguish a school from a generic dungeon. Seed changes room sizes and relationships; Floor changes use and furniture density.",
+        "nearestExistingMatch": "worldgen-biomes:courtyard-ruins"
+      },
+      "card": {
+        "summary": "A lived-in school with unequal teaching wings around a quiet courtyard.",
+        "summaryJa": "幅の違う教室棟を抜けると、静かな中庭がひらける。",
+        "hooks": [
+          {
+            "ja": "中庭を囲う校舎",
+            "en": "Wings around open air"
+          },
+          {
+            "ja": "教室と裏動線",
+            "en": "Classrooms and service passages"
+          },
+          {
+            "ja": "静かな書庫の階",
+            "en": "A quiet study floor"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "library-table"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t09-w01-stage-1",
+          "geographyPreset": "G29",
+          "generatorVariant": "t09-w01-physical-1",
+          "physicalPredicate": "T09-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t09:t09-courtyard-school"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t09-w01-stage-2",
+          "geographyPreset": "G29",
+          "generatorVariant": "t09-w01-physical-2",
+          "physicalPredicate": "T09-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t09:t09-courtyard-school"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t09-w01-stage-3",
+          "geographyPreset": "G29",
+          "generatorVariant": "t09-w01-physical-3",
+          "physicalPredicate": "T09-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t09:t09-courtyard-school"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "facilityContent"
+      ],
+      "sourceContracts": [
+        {
+          "bindingId": "w01-school-rooms",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "facilityContent": {
+        "schemaVersion": "t09-facility-content-v1",
+        "world": "W01",
+        "chapters": [
+          "開かれた学校",
+          "教室と実習の階",
+          "静かな書庫の階"
+        ],
+        "destinationLandmarkId": "library-table",
+        "landmarkAsset": "core:obstacle-office-desk",
+        "places": [
+          {
+            "id": "library-table",
+            "nameJa": "図書の机",
+            "asset": "core:obstacle-office-desk"
+          },
+          {
+            "id": "courtyard-bench",
+            "nameJa": "中庭のベンチ",
+            "asset": "core:obstacle-park-bench"
+          },
+          {
+            "id": "service-lockers",
+            "nameJa": "裏口のロッカー",
+            "asset": "core:obstacle-locker-bank"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL10",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w01-school-rooms",
+          "resourceRef": "mega-mega-expansion-t09:pl10-school-rooms",
+          "projectionRevision": "pl10-courtyard-school-v2"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-09-02",
+      "slug": "facility-w02",
+      "gate": "G09A",
+      "name": {
+        "ja": "病棟と連絡廊下",
+        "en": "Wards and Connecting Corridors"
+      },
+      "geography": {
+        "preset": "G31",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL31",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "watershed-mosaic",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "public-concourse",
+            "biome": "t09-public-concourse",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "specialty-room",
+            "biome": "t09-specialty-room",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "service-room",
+            "biome": "t09-service-room",
+            "share": 0.2,
+            "weight": 0.2
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "ward-bed",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "nurse-station",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "supply-locker",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t09-w02-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t09-w02-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t09-hospital-use",
+        "floors": [
+          {
+            "milestone": "outpatient-reception",
+            "requiredLandmarkIds": [
+              "ward-bed",
+              "nurse-station",
+              "supply-locker"
+            ]
+          },
+          {
+            "milestone": "working-wards",
+            "requiredLandmarkIds": [
+              "ward-bed",
+              "nurse-station",
+              "supply-locker"
+            ]
+          },
+          {
+            "milestone": "quiet-care-supply",
+            "requiredLandmarkIds": [
+              "ward-bed",
+              "nurse-station",
+              "supply-locker"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t09-hospital-wards",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Whole genuine Boundary WFC ward units converge through a G31 reception hub. Public polished corridors distribute to medical beds and distinct metal supply rooms. Seed-conditioned unit packing changes the network; Floor changes corridor shoulders, room use and medical furniture.",
+        "nearestExistingMatch": "mme-04-02"
+      },
+      "card": {
+        "summary": "A central nurse station distributes quiet corridors to wards and supply rooms.",
+        "summaryJa": "受付から分かれる白い連絡廊下。病室と物資室の間で静かな場所を探す。",
+        "hooks": [
+          {
+            "ja": "集まる受付、分かれる病棟",
+            "en": "One reception, branching wards"
+          },
+          {
+            "ja": "白い病床と物資の裏口",
+            "en": "Beds and supply thresholds"
+          },
+          {
+            "ja": "用途で変わる三つの階",
+            "en": "Three floors of changing use"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "ward-bed"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t09-w02-stage-1",
+          "geographyPreset": "G31",
+          "generatorVariant": "t09-w02-physical-1",
+          "physicalPredicate": "T09-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t09:t09-hospital-wards"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t09-w02-stage-2",
+          "geographyPreset": "G31",
+          "generatorVariant": "t09-w02-physical-2",
+          "physicalPredicate": "T09-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t09:t09-hospital-wards"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t09-w02-stage-3",
+          "geographyPreset": "G31",
+          "generatorVariant": "t09-w02-physical-3",
+          "physicalPredicate": "T09-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t09:t09-hospital-wards"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "facilityContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "facilityContent": {
+        "schemaVersion": "t09-facility-content-v1",
+        "world": "W02",
+        "chapters": [
+          "外来と受付の階",
+          "働く病棟の階",
+          "静養と物資の階"
+        ],
+        "destinationLandmarkId": "ward-bed",
+        "landmarkAsset": "core:obstacle-medical-bed",
+        "places": [
+          {
+            "id": "ward-bed",
+            "nameJa": "静養の病床",
+            "asset": "core:obstacle-medical-bed"
+          },
+          {
+            "id": "nurse-station",
+            "nameJa": "中央ナースステーション",
+            "asset": "core:obstacle-office-desk"
+          },
+          {
+            "id": "supply-locker",
+            "nameJa": "物資室のロッカー",
+            "asset": "core:obstacle-cleanroom-locker"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL31",
+          "file": "authoring/mme/content/sources/t09-ward-pl31.v1.json",
+          "fileSha256": "e20a95dd620032cc205ab505e4ea4a8b326c1854b24269ee8ba60aba9a2781dc",
+          "projectionRevision": "pl31-hospital-distribution-v1",
+          "templates": [
+            {
+              "id": "t09-ward-1",
+              "width": 6,
+              "height": 6,
+              "rows": [
+                "020000",
+                "011015",
+                "011110",
+                "011110",
+                "411110",
+                "030000"
+              ],
+              "rawOutputHash": "aeb3e7588299c06d93e596743fa8cde5c91c6b0bcd24063bdf80e7e83a9075d8",
+              "artifactContentHash": "68043e019303479a299832f96681f60895b60ba7cb59e68f354ed03e501bcf1b",
+              "doorSidecarSha256": "c60b1110f18dc0042619f7124e4421519ea8ee0e071b62e8e2e4e5cf62ca1e72",
+              "buildReceiptSha256": "7cf6f15ffa96520ff0895d5a8dc5b7c3fa498747423e32874d2853cecf2ebec3",
+              "buildSeed": 202611,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 61,
+                "nodes": 1,
+                "evaluations": 1190,
+                "cells": 36
+              }
+            },
+            {
+              "id": "t09-ward-2",
+              "width": 6,
+              "height": 8,
+              "rows": [
+                "002000",
+                "011115",
+                "011110",
+                "011110",
+                "011030",
+                "411100",
+                "010115",
+                "030000"
+              ],
+              "rawOutputHash": "d65c5003c55805c0c25c60a1ddf3d9b89c6b0f77e382075c1f9ebe6870609c4c",
+              "artifactContentHash": "95ab9c3b85c81ac39210e6bf9cb1f48e04e8e12da92a4602635e56f99bf7cd95",
+              "doorSidecarSha256": "2b63947b193e1a35d1b4b663530d9196e48a1863205e41f721e00a44f623daab",
+              "buildReceiptSha256": "dbcfdf0266eb706cf8162b38a23e27305d72d2a48458d15ff947883d4a6dfa5d",
+              "buildSeed": 202612,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 85,
+                "nodes": 1,
+                "evaluations": 1697,
+                "cells": 48
+              }
+            },
+            {
+              "id": "t09-ward-3",
+              "width": 8,
+              "height": 6,
+              "rows": [
+                "02000000",
+                "01115010",
+                "01110110",
+                "41111100",
+                "01111110",
+                "00030000"
+              ],
+              "rawOutputHash": "99cfa2de57fb53bbc1016ccaa0e3f1960fe2050f2cd78c2f049eeb58c43ad460",
+              "artifactContentHash": "48e3e7266eb2a462fa13c7a92ec32ad38575409ec65aec4d884073a9a4c4592c",
+              "doorSidecarSha256": "3fb0f4a1a21a18c6b1ddd2fc6a3d081a00cbf7ceffec9fad322473e80d882fd1",
+              "buildReceiptSha256": "67904f90b090c7b632edd4688972372da642cfeb936ecdf6566afdc276b5bdf6",
+              "buildSeed": 202613,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 84,
+                "nodes": 1,
+                "evaluations": 1675,
+                "cells": 48
+              }
+            },
+            {
+              "id": "t09-ward-4",
+              "width": 8,
+              "height": 8,
+              "rows": [
+                "02000000",
+                "41150415",
+                "03000000",
+                "00111110",
+                "01111115",
+                "41101110",
+                "01111110",
+                "00300300"
+              ],
+              "rawOutputHash": "295816e50ad48c27e92db15bc04c07ab72f6b40936ecc45c8bd32a86a7646163",
+              "artifactContentHash": "8f44ca516abea2051d05eaf62b61c67e541347127f0cc7d0526b710413b2bc58",
+              "doorSidecarSha256": "f51dce6754d979a747ba3f8d7217a09e77600f58f7f641644cf24922c6558dc3",
+              "buildReceiptSha256": "9d6a6446ccaa72e2461d8d6527dd092304ca282e385959a2638fe786e7877b3b",
+              "buildSeed": 202614,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 123,
+                "nodes": 1,
+                "evaluations": 2503,
+                "cells": 64
+              }
+            },
+            {
+              "id": "t09-ward-5",
+              "width": 8,
+              "height": 10,
+              "rows": [
+                "02002000",
+                "41111115",
+                "03011110",
+                "00111115",
+                "01111010",
+                "01011115",
+                "03011110",
+                "00101010",
+                "01111030",
+                "03030000"
+              ],
+              "rawOutputHash": "4d283e8cf80200a1dad051bfca85b5aa023db0bdb15ffc2debaa87b90a0b5cef",
+              "artifactContentHash": "994545c08ae7771647fd9a2776fa1cc905a0eec5048cbdf1dd94813dd02b1036",
+              "doorSidecarSha256": "1eb20c1452b3c1376f97fffdd351fe45d808c322325ec2d4c1aec30428cc4984",
+              "buildReceiptSha256": "fa327ea1894a5afc60b96203ccf32ead973c574a03f5e15b58430563b7d0ad61",
+              "buildSeed": 202615,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 152,
+                "nodes": 1,
+                "evaluations": 3124,
+                "cells": 80
+              }
+            },
+            {
+              "id": "t09-ward-6",
+              "width": 10,
+              "height": 8,
+              "rows": [
+                "0002000000",
+                "4111011000",
+                "0111111100",
+                "0111110115",
+                "0111101110",
+                "0111111110",
+                "4111111115",
+                "0303000300"
+              ],
+              "rawOutputHash": "87b410c47c05fc4c4da2e02462c57bbae990537c762059c2f6ed873a092a9797",
+              "artifactContentHash": "e8eb98c704a6733f13aab6ae695aedb541965a3821cdfbcd8544afccab5701fb",
+              "doorSidecarSha256": "d2585af512bfada67f7c5ae65aedc6fa3a4aa9d45e81783b2872de31de58f621",
+              "buildReceiptSha256": "5d4c8f8256e3f6d7a7aac83a297dd371093c8ea577097e96d5ac10468394ac27",
+              "buildSeed": 202616,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 164,
+                "nodes": 1,
+                "evaluations": 3372,
+                "cells": 80
+              }
+            },
+            {
+              "id": "t09-ward-7",
+              "width": 10,
+              "height": 10,
+              "rows": [
+                "0202000200",
+                "0111111110",
+                "4110301115",
+                "0011011010",
+                "4111111115",
+                "0110111110",
+                "0115001110",
+                "4110103030",
+                "0111110100",
+                "0003000000"
+              ],
+              "rawOutputHash": "cf1bc5e5b8a9482d15edff09071d9bd4c6a93e3e0930a51d36656b0e09c84bec",
+              "artifactContentHash": "2142368bc07031c956c931a102f5a393b7f4e69d91e69cc55dad23d45a74d932",
+              "doorSidecarSha256": "f9ade5121ba43d4c2e92037552ffe592335dace4bd9281fa3e8a269d3ae20831",
+              "buildReceiptSha256": "32dbc55274a6ab1ab08bbc49847cea42e78a54c4497601e79e03d36d591a921c",
+              "buildSeed": 202617,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 196,
+                "nodes": 1,
+                "evaluations": 4092,
+                "cells": 100
+              }
+            },
+            {
+              "id": "t09-ward-8",
+              "width": 12,
+              "height": 10,
+              "rows": [
+                "020002020000",
+                "011101111500",
+                "410301111010",
+                "011011111115",
+                "011503001110",
+                "411010010110",
+                "010101111110",
+                "011111110300",
+                "011110115010",
+                "030300300000"
+              ],
+              "rawOutputHash": "327b780d3b231b9276aa66903cfc0d80f380929a8cf60ece18a9ff57ba27c6c8",
+              "artifactContentHash": "862adae55b47693cd8fb9894b57779452a0e12a0a0da6caa9168b5ad2e40650a",
+              "doorSidecarSha256": "33cfd73e371e482984ab08291758ef75cdea281d1ba49f72d7f637980e7bfcef",
+              "buildReceiptSha256": "7ef398f90edab005c62b258952233a93729f97225e5ec685921d3943d8278a51",
+              "buildSeed": 202618,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 245,
+                "nodes": 1,
+                "evaluations": 5222,
+                "cells": 120
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-09-03",
+      "slug": "facility-w03",
+      "gate": "G09A",
+      "name": {
+        "ja": "ホテルの客室環",
+        "en": "Hotel Guest-Room Ring"
+      },
+      "geography": {
+        "preset": "G28",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL29",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "coast-gradient",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "public-concourse",
+            "biome": "t09-public-concourse",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "guest-room",
+            "biome": "t09-guest-room",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "service-room",
+            "biome": "t09-service-room",
+            "share": 0.2,
+            "weight": 0.2
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "guest-bed",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "ring-lounge",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "linen-wardrobe",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t09-w03-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t09-w03-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t09-hotel-occupation",
+        "floors": [
+          {
+            "milestone": "arrival-lounges",
+            "requiredLandmarkIds": [
+              "guest-bed",
+              "ring-lounge",
+              "linen-wardrobe"
+            ]
+          },
+          {
+            "milestone": "guest-repetition",
+            "requiredLandmarkIds": [
+              "guest-bed",
+              "ring-lounge",
+              "linen-wardrobe"
+            ]
+          },
+          {
+            "milestone": "empty-service-ring",
+            "requiredLandmarkIds": [
+              "guest-bed",
+              "ring-lounge",
+              "linen-wardrobe"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t09-hotel-ring",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "A real winding ring divides public concourse, private whole PL29 guest interiors and an inward service band. Seed-conditioned whole-room packing and missing bays vary repetition, doors and empty stretches. Floor changes room packing, service width and furniture.",
+        "nearestExistingMatch": "mme-03-03"
+      },
+      "card": {
+        "summary": "Guest doors repeat around a quiet ring; the inward band leads behind the rooms.",
+        "summaryJa": "客室の扉が巡る環。内側の保守帯と静かな部屋を探す。",
+        "hooks": [
+          {
+            "ja": "二つの回り方",
+            "en": "Two ways around"
+          },
+          {
+            "ja": "扉の向こうの敷物と柱",
+            "en": "Rugs and pillars beyond doors"
+          },
+          {
+            "ja": "空室と保守の帯",
+            "en": "Vacancies and service space"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "guest-bed"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t09-w03-stage-1",
+          "geographyPreset": "G28",
+          "generatorVariant": "t09-w03-physical-1",
+          "physicalPredicate": "T09-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t09:t09-hotel-ring"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t09-w03-stage-2",
+          "geographyPreset": "G28",
+          "generatorVariant": "t09-w03-physical-2",
+          "physicalPredicate": "T09-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t09:t09-hotel-ring"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t09-w03-stage-3",
+          "geographyPreset": "G28",
+          "generatorVariant": "t09-w03-physical-3",
+          "physicalPredicate": "T09-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t09:t09-hotel-ring"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "facilityContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "facilityContent": {
+        "schemaVersion": "t09-facility-content-v1",
+        "world": "W03",
+        "chapters": [
+          "到着とラウンジの階",
+          "繰り返す滞在の階",
+          "空室と保守の階"
+        ],
+        "destinationLandmarkId": "guest-bed",
+        "landmarkAsset": "core:obstacle-bed",
+        "places": [
+          {
+            "id": "guest-bed",
+            "nameJa": "環の奥の客室",
+            "asset": "core:obstacle-bed"
+          },
+          {
+            "id": "ring-lounge",
+            "nameJa": "環に面したラウンジ",
+            "asset": "core:obstacle-sofa"
+          },
+          {
+            "id": "linen-wardrobe",
+            "nameJa": "備品と保守の閾",
+            "asset": "core:obstacle-wardrobe"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL29",
+          "file": "authoring/mme/content/sources/t09-hotel-pl29.v1.json",
+          "fileSha256": "82cc4fbe997ef923747e2c0f7ffeac278a7cf3bdd2814c1db0ff79a70826cb0c",
+          "projectionRevision": "pl29-hotel-ring-v1",
+          "templates": [
+            {
+              "id": "t09-hotel-1",
+              "width": 3,
+              "height": 3,
+              "rows": [
+                "210",
+                "211",
+                "121"
+              ],
+              "rawOutputHash": "aaf8cc9b3d1328934d52e09d7e6771128ed4b4f6b99a460de4b3d4b18134d5e4",
+              "buildSeed": 20262901,
+              "definitionHash": "af333525d06582a61018b6e18c94669f6bdefd3384e69c45f2b87ce8b61d005e",
+              "work": {
+                "steps": 15,
+                "nodes": 1,
+                "evaluations": 277,
+                "cells": 9
+              },
+              "fidelity": {
+                "pairs": 12,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "wfc"
+              ]
+            },
+            {
+              "id": "t09-hotel-2",
+              "width": 4,
+              "height": 3,
+              "rows": [
+                "1101",
+                "1001",
+                "0001"
+              ],
+              "rawOutputHash": "a6db59b940635404bd25e678b06414b788d2f37de28cb50bb5ceacfc3b9fc0fe",
+              "buildSeed": 20262902,
+              "definitionHash": "af333525d06582a61018b6e18c94669f6bdefd3384e69c45f2b87ce8b61d005e",
+              "work": {
+                "steps": 21,
+                "nodes": 1,
+                "evaluations": 378,
+                "cells": 12
+              },
+              "fidelity": {
+                "pairs": 17,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "wfc"
+              ]
+            },
+            {
+              "id": "t09-hotel-3",
+              "width": 3,
+              "height": 4,
+              "rows": [
+                "012",
+                "111",
+                "011",
+                "101"
+              ],
+              "rawOutputHash": "2832fa157e607846081c121b8a3066f3ff2093eeb75b0bb6e23b3aa031ed0a98",
+              "buildSeed": 20262903,
+              "definitionHash": "af333525d06582a61018b6e18c94669f6bdefd3384e69c45f2b87ce8b61d005e",
+              "work": {
+                "steps": 18,
+                "nodes": 1,
+                "evaluations": 373,
+                "cells": 12
+              },
+              "fidelity": {
+                "pairs": 17,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "wfc"
+              ]
+            },
+            {
+              "id": "t09-hotel-4",
+              "width": 4,
+              "height": 4,
+              "rows": [
+                "0112",
+                "0121",
+                "0013",
+                "1011"
+              ],
+              "rawOutputHash": "039d22b7e41afb5b9ef55faabfce11a5b7611c1dc33f5cc80645e34dba5d1803",
+              "buildSeed": 20262904,
+              "definitionHash": "af333525d06582a61018b6e18c94669f6bdefd3384e69c45f2b87ce8b61d005e",
+              "work": {
+                "steps": 26,
+                "nodes": 1,
+                "evaluations": 505,
+                "cells": 16
+              },
+              "fidelity": {
+                "pairs": 24,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "wfc"
+              ]
+            },
+            {
+              "id": "t09-hotel-5",
+              "width": 2,
+              "height": 3,
+              "rows": [
+                "11",
+                "01",
+                "01"
+              ],
+              "rawOutputHash": "17cca2ab9f8da2a4826f0f6d810a117cf1fad42ca10b0918a4770668b92be6ba",
+              "buildSeed": 20262905,
+              "definitionHash": "af333525d06582a61018b6e18c94669f6bdefd3384e69c45f2b87ce8b61d005e",
+              "work": {
+                "steps": 9,
+                "nodes": 1,
+                "evaluations": 177,
+                "cells": 6
+              },
+              "fidelity": {
+                "pairs": 7,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "wfc"
+              ]
+            },
+            {
+              "id": "t09-hotel-6",
+              "width": 3,
+              "height": 2,
+              "rows": [
+                "211",
+                "221"
+              ],
+              "rawOutputHash": "77b4a50d5624f71deef7b2d49bba4c61aa90e5243d02b227728806042df349ef",
+              "buildSeed": 20262906,
+              "definitionHash": "af333525d06582a61018b6e18c94669f6bdefd3384e69c45f2b87ce8b61d005e",
+              "work": {
+                "steps": 10,
+                "nodes": 1,
+                "evaluations": 179,
+                "cells": 6
+              },
+              "fidelity": {
+                "pairs": 7,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "wfc"
+              ]
+            },
+            {
+              "id": "t09-hotel-7",
+              "width": 2,
+              "height": 4,
+              "rows": [
+                "12",
+                "12",
+                "11",
+                "31"
+              ],
+              "rawOutputHash": "509ec823491b998ab69e34a99cf479a012536ca0a1828c00530181be3bf454bd",
+              "buildSeed": 20262907,
+              "definitionHash": "af333525d06582a61018b6e18c94669f6bdefd3384e69c45f2b87ce8b61d005e",
+              "work": {
+                "steps": 11,
+                "nodes": 1,
+                "evaluations": 231,
+                "cells": 8
+              },
+              "fidelity": {
+                "pairs": 10,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "wfc"
+              ]
+            },
+            {
+              "id": "t09-hotel-8",
+              "width": 4,
+              "height": 2,
+              "rows": [
+                "2112",
+                "2211"
+              ],
+              "rawOutputHash": "9859f2b9cada862306c87639a6c8f73472e7e4b936ba2cc54d55cce75aeff924",
+              "buildSeed": 20262908,
+              "definitionHash": "af333525d06582a61018b6e18c94669f6bdefd3384e69c45f2b87ce8b61d005e",
+              "work": {
+                "steps": 13,
+                "nodes": 1,
+                "evaluations": 244,
+                "cells": 8
+              },
+              "fidelity": {
+                "pairs": 10,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "wfc"
+              ]
+            },
+            {
+              "id": "t09-hotel-9",
+              "width": 3,
+              "height": 3,
+              "rows": [
+                "011",
+                "121",
+                "222"
+              ],
+              "rawOutputHash": "293413289abea52d4a89c88a7e558a66ed830f42a980318a6ed605887b986cdc",
+              "buildSeed": 20262909,
+              "definitionHash": "af333525d06582a61018b6e18c94669f6bdefd3384e69c45f2b87ce8b61d005e",
+              "work": {
+                "steps": 15,
+                "nodes": 1,
+                "evaluations": 276,
+                "cells": 9
+              },
+              "fidelity": {
+                "pairs": 12,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "wfc"
+              ]
+            },
+            {
+              "id": "t09-hotel-10",
+              "width": 3,
+              "height": 4,
+              "rows": [
+                "010",
+                "001",
+                "111",
+                "001"
+              ],
+              "rawOutputHash": "2a6e854113b462765d4d6c313258a7623f1138e5a907fc11f95d7651d606a961",
+              "buildSeed": 20262910,
+              "definitionHash": "af333525d06582a61018b6e18c94669f6bdefd3384e69c45f2b87ce8b61d005e",
+              "work": {
+                "steps": 20,
+                "nodes": 1,
+                "evaluations": 380,
+                "cells": 12
+              },
+              "fidelity": {
+                "pairs": 17,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "wfc"
+              ]
+            },
+            {
+              "id": "t09-hotel-11",
+              "width": 4,
+              "height": 3,
+              "rows": [
+                "2111",
+                "1011",
+                "1010"
+              ],
+              "rawOutputHash": "2df895e9663a89fb67dd0604d088845a4d4d13feab154f306116b43f16fa759c",
+              "buildSeed": 20262911,
+              "definitionHash": "af333525d06582a61018b6e18c94669f6bdefd3384e69c45f2b87ce8b61d005e",
+              "work": {
+                "steps": 18,
+                "nodes": 1,
+                "evaluations": 375,
+                "cells": 12
+              },
+              "fidelity": {
+                "pairs": 17,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "wfc"
+              ]
+            },
+            {
+              "id": "t09-hotel-12",
+              "width": 4,
+              "height": 4,
+              "rows": [
+                "1100",
+                "2111",
+                "2211",
+                "2121"
+              ],
+              "rawOutputHash": "a93450cb04d4f00df3eb8145ed5872bbfd7553129784426fc42de8b18dd17e51",
+              "buildSeed": 20262912,
+              "definitionHash": "af333525d06582a61018b6e18c94669f6bdefd3384e69c45f2b87ce8b61d005e",
+              "work": {
+                "steps": 26,
+                "nodes": 1,
+                "evaluations": 512,
+                "cells": 16
+              },
+              "fidelity": {
+                "pairs": 24,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "wfc"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-09-04",
+      "slug": "facility-w04",
+      "gate": "G09B",
+      "name": {
+        "ja": "空港の旅客・保守動線",
+        "en": "Airport Public and Maintenance Routes"
+      },
+      "geography": {
+        "preset": "G26",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL11",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "linear-succession",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "public-concourse",
+            "biome": "t09-public-concourse",
+            "share": 0.5,
+            "weight": 0.5
+          },
+          {
+            "id": "service-room",
+            "biome": "t09-service-room",
+            "share": 0.2,
+            "weight": 0.2
+          },
+          {
+            "id": "baggage-handling",
+            "biome": "t09-baggage-handling",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "departure-lounge",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "maintenance-desk",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "baggage-transfer",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t09-w04-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t09-w04-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t09-airport-use",
+        "floors": [
+          {
+            "milestone": "public-arrival",
+            "requiredLandmarkIds": [
+              "departure-lounge",
+              "maintenance-desk",
+              "baggage-transfer"
+            ]
+          },
+          {
+            "milestone": "departure-distribution",
+            "requiredLandmarkIds": [
+              "departure-lounge",
+              "maintenance-desk",
+              "baggage-transfer"
+            ]
+          },
+          {
+            "milestone": "quiet-baggage-maintenance",
+            "requiredLandmarkIds": [
+              "departure-lounge",
+              "maintenance-desk",
+              "baggage-transfer"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t09-airport-terminal",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Unequal actual weighted-BSP terminal wings and width-two public corridors meet the long formal G26 journey. Waiting seats, maintenance workspaces and conveyor halls have real walls and reachable thresholds rather than a fixed itinerary. Seed changes wing geometry and connections; Floor changes waiting density and support use.",
+        "nearestExistingMatch": "mme-07-03"
+      },
+      "card": {
+        "summary": "A long quiet terminal conceals maintenance and baggage passages beyond its public concourse.",
+        "summaryJa": "広い待合の裏側へ。保守と荷物の経路が長い旅客動線に交わる。",
+        "hooks": [
+          {
+            "ja": "旅客と裏方の閾",
+            "en": "Public and service thresholds"
+          },
+          {
+            "ja": "荷物が通る長い翼",
+            "en": "Long baggage wings"
+          },
+          {
+            "ja": "静かな搭乗待合",
+            "en": "Quiet departure lounges"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "departure-lounge"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t09-w04-stage-1",
+          "geographyPreset": "G26",
+          "generatorVariant": "t09-w04-physical-1",
+          "physicalPredicate": "T09-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t09:t09-airport-terminal"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t09-w04-stage-2",
+          "geographyPreset": "G26",
+          "generatorVariant": "t09-w04-physical-2",
+          "physicalPredicate": "T09-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t09:t09-airport-terminal"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t09-w04-stage-3",
+          "geographyPreset": "G26",
+          "generatorVariant": "t09-w04-physical-3",
+          "physicalPredicate": "T09-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t09:t09-airport-terminal"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "facilityContent"
+      ],
+      "sourceContracts": [
+        {
+          "bindingId": "w04-terminal-wings",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "facilityContent": {
+        "schemaVersion": "t09-facility-content-v1",
+        "world": "W04",
+        "chapters": [
+          "旅客と到着の階",
+          "出発と分配の階",
+          "荷物と保守の階"
+        ],
+        "destinationLandmarkId": "departure-lounge",
+        "landmarkAsset": "core:obstacle-bench",
+        "places": [
+          {
+            "id": "departure-lounge",
+            "nameJa": "搭乗待合",
+            "asset": "core:obstacle-bench"
+          },
+          {
+            "id": "maintenance-desk",
+            "nameJa": "保守の作業台",
+            "asset": "core:obstacle-improvised-workbench"
+          },
+          {
+            "id": "baggage-transfer",
+            "nameJa": "手荷物受渡し",
+            "asset": "core:obstacle-conveyor-machine"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL11",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w04-terminal-wings",
+          "resourceRef": "mega-mega-expansion-t09:pl11-terminal-wings",
+          "projectionRevision": "pl11-airport-terminal-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-09-05",
+      "slug": "facility-w05",
+      "gate": "G09B",
+      "name": {
+        "ja": "大学の研究棟群",
+        "en": "University Research Building Clusters"
+      },
+      "geography": {
+        "preset": "G34",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL33",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "voronoi-ecology",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "public-concourse",
+            "biome": "t09-public-concourse",
+            "share": 0.36,
+            "weight": 0.36
+          },
+          {
+            "id": "specialty-room",
+            "biome": "t09-specialty-room",
+            "share": 0.25,
+            "weight": 0.25
+          },
+          {
+            "id": "service-room",
+            "biome": "t09-service-room",
+            "share": 0.14,
+            "weight": 0.14
+          },
+          {
+            "id": "courtyard",
+            "biome": "t09-courtyard",
+            "share": 0.25,
+            "weight": 0.25
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "research-bench",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "campus-commons",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "instrument-transfer",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t09-w05-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t09-w05-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t09-research-use",
+        "floors": [
+          {
+            "milestone": "open-campus-commons",
+            "requiredLandmarkIds": [
+              "research-bench",
+              "campus-commons",
+              "instrument-transfer"
+            ]
+          },
+          {
+            "milestone": "specialist-laboratories",
+            "requiredLandmarkIds": [
+              "research-bench",
+              "campus-commons",
+              "instrument-transfer"
+            ]
+          },
+          {
+            "milestone": "quiet-instrument-support",
+            "requiredLandmarkIds": [
+              "research-bench",
+              "campus-commons",
+              "instrument-transfer"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t09-research-campus",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Whole actual PL33 Model Synthesis zoning rasters become irregular research buildings, lanes, yards, plazas and gardens within formal G34 districts. Physical public frontages, equipment-service landings and transfer mouths connect the buildings across open grounds; seed changes complete footprints and Floor changes support thresholds and laboratory use.",
+        "nearestExistingMatch": "mme-05-05"
+      },
+      "card": {
+        "summary": "Research wings and quiet gardens gather across irregular campus districts.",
+        "summaryJa": "棟の表口から庭へ、裏口から機材の受渡しへ。不規則な研究棟の間を歩く。",
+        "hooks": [
+          {
+            "ja": "研究棟と庭の集まり",
+            "en": "Research buildings and gardens"
+          },
+          {
+            "ja": "表口と機材の裏口",
+            "en": "Public and instrument thresholds"
+          },
+          {
+            "ja": "静かな専門領域",
+            "en": "Quiet specialist interiors"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "research-bench"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t09-w05-stage-1",
+          "geographyPreset": "G34",
+          "generatorVariant": "t09-w05-physical-1",
+          "physicalPredicate": "T09-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t09:t09-research-campus"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t09-w05-stage-2",
+          "geographyPreset": "G34",
+          "generatorVariant": "t09-w05-physical-2",
+          "physicalPredicate": "T09-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t09:t09-research-campus"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t09-w05-stage-3",
+          "geographyPreset": "G34",
+          "generatorVariant": "t09-w05-physical-3",
+          "physicalPredicate": "T09-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t09:t09-research-campus"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "facilityContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "facilityContent": {
+        "schemaVersion": "t09-facility-content-v1",
+        "world": "W05",
+        "chapters": [
+          "公共広場と庭の階",
+          "専門研究と区切りの階",
+          "機材受渡しと静かな裏庭の階"
+        ],
+        "destinationLandmarkId": "research-bench",
+        "landmarkAsset": "core:obstacle-lab-bench",
+        "places": [
+          {
+            "id": "research-bench",
+            "nameJa": "研究作業台",
+            "asset": "core:obstacle-lab-bench"
+          },
+          {
+            "id": "campus-commons",
+            "nameJa": "棟の間の公共広場",
+            "asset": "core:obstacle-bench"
+          },
+          {
+            "id": "instrument-transfer",
+            "nameJa": "研究機材の受渡し",
+            "asset": "core:obstacle-cargo-crate"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL33",
+          "file": "authoring/mme/content/sources/t09-campus-pl33.v1.json",
+          "fileSha256": "6c1c88c16c92db1ceb5f303d42a53d17201036676f98c7667a1b8af734d27602",
+          "projectionRevision": "pl33-research-campus-v1",
+          "templates": [
+            {
+              "id": "t09-campus-1",
+              "width": 4,
+              "height": 3,
+              "rows": [
+                "0013",
+                "1011",
+                "4133"
+              ],
+              "rawOutputHash": "2c5b330630ed4394b1402d9cf427b8eff0738389c31214e535f97f35283b57d1",
+              "buildSeed": 20263301,
+              "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+              "work": {
+                "nodes": 1,
+                "backtracks": 16,
+                "cells": 12
+              },
+              "fidelity": {
+                "pairs": 17,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "synth"
+              ]
+            },
+            {
+              "id": "t09-campus-2",
+              "width": 4,
+              "height": 4,
+              "rows": [
+                "2412",
+                "4131",
+                "4410",
+                "4441"
+              ],
+              "rawOutputHash": "46e22b318dcacfc136eed6f4d394a6545a4b3bb9e08e9f0f86a49bfd2afdbc7a",
+              "buildSeed": 20263302,
+              "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+              "work": {
+                "nodes": 1,
+                "backtracks": 28,
+                "cells": 16
+              },
+              "fidelity": {
+                "pairs": 24,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "synth"
+              ]
+            },
+            {
+              "id": "t09-campus-3",
+              "width": 5,
+              "height": 3,
+              "rows": [
+                "11414",
+                "31444",
+                "14124"
+              ],
+              "rawOutputHash": "7c710cdc7f7ce58e0f22272c0c65ca11ecf888b9c99ded4e62039aadbae40c14",
+              "buildSeed": 20263303,
+              "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+              "work": {
+                "nodes": 1,
+                "backtracks": 19,
+                "cells": 15
+              },
+              "fidelity": {
+                "pairs": 22,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "synth"
+              ]
+            },
+            {
+              "id": "t09-campus-4",
+              "width": 5,
+              "height": 4,
+              "rows": [
+                "41000",
+                "24110",
+                "24410",
+                "44221"
+              ],
+              "rawOutputHash": "8c29bbf61a9641515070418189676c4072b6000753d874eb365a9d9c119cc8f2",
+              "buildSeed": 20263304,
+              "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+              "work": {
+                "nodes": 1,
+                "backtracks": 38,
+                "cells": 20
+              },
+              "fidelity": {
+                "pairs": 31,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "synth"
+              ]
+            },
+            {
+              "id": "t09-campus-5",
+              "width": 4,
+              "height": 5,
+              "rows": [
+                "4121",
+                "1142",
+                "2144",
+                "4114",
+                "2224"
+              ],
+              "rawOutputHash": "34e7438725e6f64c64e56dcb184739002c471dad778bd179dd2dea2540ea22aa",
+              "buildSeed": 20263305,
+              "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+              "work": {
+                "nodes": 1,
+                "backtracks": 28,
+                "cells": 20
+              },
+              "fidelity": {
+                "pairs": 31,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "synth"
+              ]
+            },
+            {
+              "id": "t09-campus-6",
+              "width": 6,
+              "height": 3,
+              "rows": [
+                "012444",
+                "014111",
+                "001210"
+              ],
+              "rawOutputHash": "8e413010c2b40818a69fa23fd7231b72075e7d6b161ab322d55e5f9bdc99794c",
+              "buildSeed": 20263306,
+              "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+              "work": {
+                "nodes": 1,
+                "backtracks": 28,
+                "cells": 18
+              },
+              "fidelity": {
+                "pairs": 27,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "synth"
+              ]
+            },
+            {
+              "id": "t09-campus-7",
+              "width": 6,
+              "height": 4,
+              "rows": [
+                "221442",
+                "110144",
+                "000011",
+                "000000"
+              ],
+              "rawOutputHash": "b93eb8e20c922db7983e58f37d2ee1109fd579c96d0ac375caf375f80247e5a3",
+              "buildSeed": 20263307,
+              "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+              "work": {
+                "nodes": 1,
+                "backtracks": 46,
+                "cells": 24
+              },
+              "fidelity": {
+                "pairs": 38,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "synth"
+              ]
+            },
+            {
+              "id": "t09-campus-8",
+              "width": 5,
+              "height": 5,
+              "rows": [
+                "33131",
+                "11131",
+                "33311",
+                "13100",
+                "31410"
+              ],
+              "rawOutputHash": "3277d8a2c462345810dc8faabf5e36b4e0ddaface86fa1a1c61dc4bd897aab21",
+              "buildSeed": 20263308,
+              "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+              "work": {
+                "nodes": 1,
+                "backtracks": 38,
+                "cells": 25
+              },
+              "fidelity": {
+                "pairs": 40,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "synth"
+              ]
+            },
+            {
+              "id": "t09-campus-9",
+              "width": 4,
+              "height": 4,
+              "rows": [
+                "4133",
+                "2111",
+                "2412",
+                "1101"
+              ],
+              "rawOutputHash": "1b7d0915fc8fd75b1707df6c9cc956b2cd1c2a51dbebac9eb921705ca4600a09",
+              "buildSeed": 20263309,
+              "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+              "work": {
+                "nodes": 1,
+                "backtracks": 22,
+                "cells": 16
+              },
+              "fidelity": {
+                "pairs": 24,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "synth"
+              ]
+            },
+            {
+              "id": "t09-campus-10",
+              "width": 5,
+              "height": 4,
+              "rows": [
+                "14100",
+                "01110",
+                "00000",
+                "00010"
+              ],
+              "rawOutputHash": "5396521c8efd224c65eb4fad4106a3ded4495a9688f8cb53d9340fa7d48b0945",
+              "buildSeed": 20263310,
+              "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+              "work": {
+                "nodes": 1,
+                "backtracks": 38,
+                "cells": 20
+              },
+              "fidelity": {
+                "pairs": 31,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "synth"
+              ]
+            },
+            {
+              "id": "t09-campus-11",
+              "width": 4,
+              "height": 3,
+              "rows": [
+                "2141",
+                "1113",
+                "2113"
+              ],
+              "rawOutputHash": "8a4581ad3d268d812b146e46039748fa9486e88482656a2bee7c1f63ed12e490",
+              "buildSeed": 20263311,
+              "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+              "work": {
+                "nodes": 1,
+                "backtracks": 14,
+                "cells": 12
+              },
+              "fidelity": {
+                "pairs": 17,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "synth"
+              ]
+            },
+            {
+              "id": "t09-campus-12",
+              "width": 6,
+              "height": 5,
+              "rows": [
+                "144241",
+                "012242",
+                "001124",
+                "000014",
+                "010001"
+              ],
+              "rawOutputHash": "0f1c83c50c57badd4c6dd70d267983a22ae9292a5921fef019fc4982d49685a3",
+              "buildSeed": 20263312,
+              "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+              "work": {
+                "nodes": 1,
+                "backtracks": 50,
+                "cells": 30
+              },
+              "fidelity": {
+                "pairs": 49,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "synth"
+              ]
+            },
+            {
+              "id": "t09-campus-13",
+              "width": 3,
+              "height": 4,
+              "rows": [
+                "310",
+                "310",
+                "100",
+                "110"
+              ],
+              "rawOutputHash": "b957031c0f3124375a252be78879ca8b4b3d71f72d2e8b07c393287d0aa794d7",
+              "buildSeed": 20263313,
+              "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+              "work": {
+                "nodes": 1,
+                "backtracks": 19,
+                "cells": 12
+              },
+              "fidelity": {
+                "pairs": 17,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "synth"
+              ]
+            },
+            {
+              "id": "t09-campus-14",
+              "width": 3,
+              "height": 5,
+              "rows": [
+                "001",
+                "000",
+                "000",
+                "000",
+                "010"
+              ],
+              "rawOutputHash": "a8e8bfc6a65f9949cebe1b0532b38a7949960932ad230d64ec391a6a8812624a",
+              "buildSeed": 20263314,
+              "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+              "work": {
+                "nodes": 1,
+                "backtracks": 25,
+                "cells": 15
+              },
+              "fidelity": {
+                "pairs": 22,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "synth"
+              ]
+            },
+            {
+              "id": "t09-campus-15",
+              "width": 4,
+              "height": 5,
+              "rows": [
+                "4444",
+                "4112",
+                "1411",
+                "4211",
+                "4142"
+              ],
+              "rawOutputHash": "45e8be763ce94c77a66696d3d1e559b230e7ff2d09edfe21064803b5a1db65b8",
+              "buildSeed": 20263315,
+              "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+              "work": {
+                "nodes": 1,
+                "backtracks": 25,
+                "cells": 20
+              },
+              "fidelity": {
+                "pairs": 31,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "synth"
+              ]
+            },
+            {
+              "id": "t09-campus-16",
+              "width": 5,
+              "height": 3,
+              "rows": [
+                "42414",
+                "42131",
+                "22111"
+              ],
+              "rawOutputHash": "86d0e542ed6e11d424e0fe10c3361533f7a94b10fdb726f9120ee404f77b3798",
+              "buildSeed": 20263316,
+              "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+              "work": {
+                "nodes": 1,
+                "backtracks": 25,
+                "cells": 15
+              },
+              "fidelity": {
+                "pairs": 22,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "synth"
+              ]
+            },
+            {
+              "id": "t09-campus-17",
+              "width": 5,
+              "height": 4,
+              "rows": [
+                "10000",
+                "10000",
+                "00000",
+                "00000"
+              ],
+              "rawOutputHash": "ce0f0533dcab8da0e7de750e778f58141e0606f00606966295b9245130c3f43b",
+              "buildSeed": 20263317,
+              "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+              "work": {
+                "nodes": 1,
+                "backtracks": 48,
+                "cells": 20
+              },
+              "fidelity": {
+                "pairs": 31,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "synth"
+              ]
+            },
+            {
+              "id": "t09-campus-18",
+              "width": 4,
+              "height": 4,
+              "rows": [
+                "2244",
+                "4241",
+                "4121",
+                "2411"
+              ],
+              "rawOutputHash": "774ca6f0627c7c97d37765ff71fe189bb3ad19e4e1f539c8a1fad481bf11d197",
+              "buildSeed": 20263318,
+              "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+              "work": {
+                "nodes": 1,
+                "backtracks": 21,
+                "cells": 16
+              },
+              "fidelity": {
+                "pairs": 24,
+                "adjacencyViolations": 0,
+                "boundaryCells": 0,
+                "boundaryViolations": 0,
+                "faithful": true
+              },
+              "nodeOrder": [
+                "synth"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-09-06",
+      "slug": "facility-w06",
+      "gate": "G09B",
+      "name": {
+        "ja": "冷えた物流センター",
+        "en": "Cold Logistics Center"
+      },
+      "geography": {
+        "preset": "G33",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL18",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "public-concourse",
+            "biome": "t09-public-concourse",
+            "share": 0.5,
+            "weight": 0.5
+          },
+          {
+            "id": "service-room",
+            "biome": "t09-service-room",
+            "share": 0.2,
+            "weight": 0.2
+          },
+          {
+            "id": "baggage-handling",
+            "biome": "t09-baggage-handling",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "cold-storage",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "dispatch-reception",
+          "class": "secondary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "cooling-service",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t09-w06-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t09-w06-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t09-logistics-use",
+        "floors": [
+          {
+            "milestone": "receiving-short-rows",
+            "requiredLandmarkIds": [
+              "cold-storage",
+              "dispatch-reception",
+              "cooling-service"
+            ]
+          },
+          {
+            "milestone": "loaded-long-rows",
+            "requiredLandmarkIds": [
+              "cold-storage",
+              "dispatch-reception",
+              "cooling-service"
+            ]
+          },
+          {
+            "milestone": "dispatch-turning-space",
+            "requiredLandmarkIds": [
+              "cold-storage",
+              "dispatch-reception",
+              "cooling-service"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t09-cold-logistics",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-07-05",
+        "rationale": "G33 protected city roads and genuine Runtime BSP/MST skeleton meet enclosed cold chambers. One-cell insulated maintenance galleries and three-cell pallet approaches differ physically from public doors; loaded rack rows and turning spaces change the interior by Floor."
+      },
+      "card": {
+        "summary": "Insulated storage chambers and narrow cooling galleries meet a spanning-tree pallet skeleton across city blocks.",
+        "summaryJa": "断熱壁の向こうに保管列。細い点検通路から、荷物が曲がる広い口へ。",
+        "hooks": [
+          {
+            "ja": "冷蔵庫と点検回廊",
+            "en": "Cold stores and inspection galleries"
+          },
+          {
+            "ja": "三幅の荷捌き口",
+            "en": "Broad pallet thresholds"
+          },
+          {
+            "ja": "保管列の先の余白",
+            "en": "Cross aisles beyond storage rows"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "cold-storage"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t09-w06-stage-1",
+          "geographyPreset": "G33",
+          "generatorVariant": "t09-w06-physical-1",
+          "physicalPredicate": "T09-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t09:t09-cold-logistics"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t09-w06-stage-2",
+          "geographyPreset": "G33",
+          "generatorVariant": "t09-w06-physical-2",
+          "physicalPredicate": "T09-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t09:t09-cold-logistics"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t09-w06-stage-3",
+          "geographyPreset": "G33",
+          "generatorVariant": "t09-w06-physical-3",
+          "physicalPredicate": "T09-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t09:t09-cold-logistics"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "facilityContent"
+      ],
+      "sourceContracts": [
+        {
+          "bindingId": "w06-logistics-skeleton",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "facilityContent": {
+        "schemaVersion": "t09-facility-content-v1",
+        "world": "W06",
+        "chapters": [
+          "入庫と短い保管列の階",
+          "長い冷蔵ラック列の階",
+          "旋回空間と出庫の階"
+        ],
+        "destinationLandmarkId": "cold-storage",
+        "landmarkAsset": "core:obstacle-cargo-container",
+        "places": [
+          {
+            "id": "cold-storage",
+            "nameJa": "冷蔵保管庫",
+            "asset": "core:obstacle-cargo-container"
+          },
+          {
+            "id": "dispatch-reception",
+            "nameJa": "出荷受付",
+            "asset": "core:obstacle-office-desk"
+          },
+          {
+            "id": "cooling-service",
+            "nameJa": "冷却設備の点検通路",
+            "asset": "core:obstacle-improvised-workbench"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL18",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w06-logistics-skeleton",
+          "resourceRef": "mega-mega-expansion-t09:pl18-logistics-skeleton",
+          "projectionRevision": "pl18-cold-logistics-v1"
+        }
+      }
+    }
+  ],
+  "notes": [
+    "World01–05 candidate content. World06 is not implemented.",
+    "Original four World generation semantics retained. World05 consumes genuine build-time PL33 whole zoning in formal G34."
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#ffe3ba",
+            "strength": 0.08
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.25,
+          "palette": {
+            "accent": "#c8963a",
+            "base": "#a85a44",
+            "emissive": "#fff0c8",
+            "light": "#fff4dc",
+            "line": "#3a2418",
+            "metal": "#8a8a84",
+            "outline": "#1e120c",
+            "panel": "#e0d4bc",
+            "secondary": "#e8d4b0",
+            "warning": "#c8963a"
+          },
+          "theme": "core:scene-village-domestic"
+        },
+        "decorationSets": [
+          "t09-school-books"
+        ],
+        "description": "Actual timber classroom partitions, pale shared corridors and a grass courtyard. Door apertures are physical map gaps; no decorative false-door surface is applied.",
+        "id": "t09-courtyard-school",
+        "lighting": {
+          "ambientColor": "#fff6e8",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "中庭を持つ学校 / Courtyard School",
+        "particleEmitters": [
+          "pe-t09-sun-motes"
+        ],
+        "surfaceTreatmentSets": [
+          "t09-school-floor",
+          "st-t09-wainscot"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t09",
+          "vs-t09-b",
+          "openness-rooms",
+          "density-medium",
+          "register-domestic-institutional",
+          "mood-calm",
+          "scale-human",
+          "light-warm-window"
+        ]
+      },
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.25,
+          "palette": {
+            "accent": "#3e9c98",
+            "base": "#edf5f1",
+            "emissive": "#fff0c8",
+            "light": "#fff4dc",
+            "line": "#526c68",
+            "metal": "#8a8a84",
+            "outline": "#233a37",
+            "panel": "#f2faf7",
+            "secondary": "#c0d8d0",
+            "warning": "#c8963a"
+          },
+          "theme": "core:scene-laboratory-facility"
+        },
+        "decorationSets": [],
+        "description": "A convergent reception hub, pale concrete ward boundaries, medical beds, checker floors and metal supply rooms. Every door is a real directional boundary aperture.",
+        "id": "t09-hospital-wards",
+        "lighting": {
+          "ambientColor": "#eaf8f5",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "病棟と連絡廊下 / Wards and Connecting Corridors",
+        "particleEmitters": [
+          "pe-t09-sun-motes"
+        ],
+        "surfaceTreatmentSets": [
+          "st-t09-wainscot"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t09",
+          "vs-t09-b",
+          "openness-rooms",
+          "density-medium",
+          "register-domestic-institutional",
+          "mood-calm",
+          "scale-human",
+          "light-warm-window"
+        ]
+      },
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.25,
+          "palette": {
+            "accent": "#702b45",
+            "base": "#9e825f",
+            "emissive": "#fff0c8",
+            "light": "#fff4dc",
+            "line": "#5d4a40",
+            "metal": "#8a8a84",
+            "outline": "#2d2424",
+            "panel": "#d4c7ac",
+            "secondary": "#c2a481",
+            "warning": "#c8963a"
+          },
+          "theme": "core:scene-village-domestic"
+        },
+        "decorationSets": [],
+        "description": "Quiet timber guest interiors, whole WFC rugs and pillars, pale public ring and inward metal service space.",
+        "id": "t09-hotel-ring",
+        "lighting": {
+          "ambientColor": "#fff6e8",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "ホテルの客室環 / Hotel Guest-Room Ring",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [
+          "st-t09-wainscot"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t09",
+          "vs-t09-b",
+          "openness-rooms",
+          "density-medium",
+          "register-domestic-institutional",
+          "mood-calm",
+          "scale-human",
+          "light-warm-window"
+        ]
+      },
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.25,
+          "palette": {
+            "accent": "#e6b84d",
+            "base": "#d6e4e8",
+            "emissive": "#fff0c8",
+            "light": "#fff4dc",
+            "line": "#345362",
+            "metal": "#8a8a84",
+            "outline": "#233944",
+            "panel": "#edf5f7",
+            "secondary": "#73939f",
+            "warning": "#c8963a"
+          },
+          "theme": "core:scene-laboratory-facility"
+        },
+        "decorationSets": [],
+        "description": "Actual long weighted BSP terminal wings, public seating and check-in counters, equipment workspaces and conveyor baggage floors. Walls and thresholds distinguish circulation.",
+        "id": "t09-airport-terminal",
+        "lighting": {
+          "ambientColor": "#eff8ff",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "空港の旅客・保守動線 / Airport Terminal",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t09",
+          "vs-t09-b",
+          "openness-rooms",
+          "density-medium",
+          "register-domestic-institutional",
+          "mood-calm",
+          "scale-human",
+          "light-warm-window"
+        ]
+      },
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.25,
+          "palette": {
+            "accent": "#b99f60",
+            "base": "#d9e1d8",
+            "emissive": "#fff0c8",
+            "light": "#fff4dc",
+            "line": "#42584c",
+            "metal": "#8a8a84",
+            "outline": "#25382d",
+            "panel": "#edf3ea",
+            "secondary": "#99b19e",
+            "warning": "#c8963a"
+          },
+          "theme": "core:scene-laboratory-facility"
+        },
+        "decorationSets": [],
+        "description": "Whole Model Synthesis building clusters, public lanes, yards, plazas and gardens. Real laboratory shells, public fronts and equipment-service thresholds within irregular G34 districts.",
+        "id": "t09-research-campus",
+        "lighting": {
+          "ambientColor": "#eff8ff",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "大学の研究棟群 / University Research Campus",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t09",
+          "vs-t09-b",
+          "openness-rooms",
+          "density-medium",
+          "register-domestic-institutional",
+          "mood-calm",
+          "scale-human",
+          "light-warm-window"
+        ]
+      },
+      {
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.25,
+          "palette": {
+            "accent": "#dbb15e",
+            "base": "#c1d5dc",
+            "emissive": "#fff0c8",
+            "light": "#fff4dc",
+            "line": "#4f6872",
+            "metal": "#8a8a84",
+            "outline": "#354a53",
+            "panel": "#e3f1f2",
+            "secondary": "#829da6",
+            "warning": "#c8963a"
+          },
+          "theme": "core:scene-laboratory-facility"
+        },
+        "decorationSets": [],
+        "description": "Insulated cold stores, blocking pallet rows, narrow enclosed inspection galleries and wide cargo approaches; genuine PL18 skeleton across G33 city districts.",
+        "id": "t09-cold-logistics",
+        "lighting": {
+          "ambientColor": "#e8f5fa",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "冷えた物流センター / Cold Logistics Center",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t09",
+          "vs-t09-b",
+          "openness-rooms",
+          "density-medium",
+          "register-domestic-institutional",
+          "mood-calm",
+          "scale-human",
+          "light-warm-window"
+        ]
+      }
+    ],
+    "surfaceTreatmentSets": [
+      {
+        "id": "t09-school-floor",
+        "name": "School floor window reflections",
+        "placement": {
+          "mode": "grid",
+          "minSpacing": 4,
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-wood-floor",
+            "surface-polished-stone"
+          ]
+        },
+        "entries": [
+          {
+            "tint": "#ffffff",
+            "opacity": 0.12,
+            "blend": "screen",
+            "id": "reflection"
+          }
+        ],
+        "target": "floor",
+        "selectionMode": "one-of",
+        "criticalCellExclusion": true,
+        "tags": [
+          "mme",
+          "t09",
+          "role-floor"
+        ]
+      }
+    ],
+    "decorationSets": [
+      {
+        "id": "t09-school-books",
+        "name": "Books in actual teaching rooms",
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 0.025
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-wood-floor"
+          ]
+        },
+        "criticalCellExclusion": true,
+        "entries": [
+          {
+            "id": "book",
+            "proceduralAsset": "core:decor-book",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "selectionWeight": 1,
+            "allowedLayers": [
+              "floor"
+            ],
+            "randomAmbientEligible": false
+          }
+        ],
+        "tags": [
+          "mme",
+          "t09",
+          "w01",
+          "teaching-use"
+        ]
+      }
+    ]
+  }
+}

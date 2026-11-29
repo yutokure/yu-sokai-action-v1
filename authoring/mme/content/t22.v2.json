@@ -1,0 +1,2002 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T22",
+  "categoryNameJa": "微小・内部世界",
+  "packageId": "mega-mega-expansion-t22",
+  "version": "0.3.2",
+  "activeGates": [
+    "G22A"
+  ],
+  "visualBundleCategory": "T22",
+  "audioSceneId": "as-t22",
+  "atmosphereProfileId": "at-t22",
+  "biomes": [
+    {
+      "id": "t22-cytoplasm",
+      "name": "細胞質の房",
+      "description": "T22 candidate habitat cytoplasm; biological spatial analogy, not simulation.",
+      "tags": [
+        "mme",
+        "t22",
+        "cytoplasm"
+      ],
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t22:vs-t22-a"
+    },
+    {
+      "id": "t22-membrane",
+      "name": "膜の境界",
+      "description": "T22 candidate habitat membrane; biological spatial analogy, not simulation.",
+      "tags": [
+        "mme",
+        "t22",
+        "membrane"
+      ],
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t22:vs-t22-a"
+    },
+    {
+      "id": "t22-nucleoplasm",
+      "name": "核質の内房",
+      "description": "T22 candidate habitat nucleoplasm; biological spatial analogy, not simulation.",
+      "tags": [
+        "mme",
+        "t22",
+        "nucleoplasm"
+      ],
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t22:vs-t22-a"
+    },
+    {
+      "id": "t22-spore-interstice",
+      "name": "胞子の間隙",
+      "description": "T22 candidate habitat spore-interstice; biological spatial analogy, not simulation.",
+      "tags": [
+        "mme",
+        "t22",
+        "spore-interstice"
+      ],
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t22:vs-t22-a"
+    },
+    {
+      "id": "t22-fibre-lumen",
+      "name": "繊維の内腔",
+      "description": "T22 candidate habitat fibre-lumen; biological spatial analogy, not simulation.",
+      "tags": [
+        "mme",
+        "t22",
+        "fibre-lumen"
+      ],
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t22:vs-t22-a"
+    },
+    {
+      "id": "t22-hyphal-sheath",
+      "name": "菌糸の鞘",
+      "description": "World02 source-conditioned hyphal-sheath; finite spatial analogy.",
+      "tags": [
+        "mme",
+        "t22",
+        "hyphal-sheath"
+      ],
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t22:t22-w02-hyphal-web"
+    },
+    {
+      "id": "t22-dormant-substrate",
+      "name": "静かな基質",
+      "description": "World02 source-conditioned dormant-substrate; finite spatial analogy.",
+      "tags": [
+        "mme",
+        "t22",
+        "dormant-substrate"
+      ],
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t22:t22-w02-hyphal-web"
+    },
+    {
+      "id": "t22-fibre-sleeve",
+      "name": "繊維の鞘",
+      "description": "World03 fibre-sleeve habitat; actual source-distance and correlated moisture. Finite spatial analogy.",
+      "tags": [
+        "mme",
+        "t22",
+        "w03",
+        "fibre-sleeve"
+      ],
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t22:t22-w03-fibre-bundles-v2"
+    },
+    {
+      "id": "t22-hydrated-cleft",
+      "name": "湿潤の裂隙",
+      "description": "World03 hydrated-cleft habitat; actual source-distance and correlated moisture. Finite spatial analogy.",
+      "tags": [
+        "mme",
+        "t22",
+        "w03",
+        "hydrated-cleft"
+      ],
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t22:t22-w03-fibre-bundles-v2"
+    },
+    {
+      "id": "t22-quiet-serum",
+      "name": "静かな漿液",
+      "description": "World03 quiet-serum habitat; actual source-distance and correlated moisture. Finite spatial analogy.",
+      "tags": [
+        "mme",
+        "t22",
+        "w03",
+        "quiet-serum"
+      ],
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t22:t22-w03-fibre-bundles-v2"
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "internal-focus",
+      "class": "primary",
+      "nameJa": "内部の中核",
+      "intent": "Required physical internal structure and reachable approach."
+    },
+    {
+      "id": "membrane-threshold",
+      "class": "secondary",
+      "nameJa": "境界の切れ目",
+      "intent": "Conditional membrane or bundle threshold, no fixed real-map count."
+    },
+    {
+      "id": "micro-trace",
+      "class": "minor",
+      "nameJa": "微小な痕跡",
+      "intent": "Optional granules, empty pockets or shed membranes."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL41",
+      "resourceId": "pl41-cell-matrix",
+      "gate": "G22A",
+      "contractVersion": "mme-pipeline-library-v2",
+      "reason": "Authentic raw Worley/threshold/dilation drives chamber seed sites, membrane permeability and actual organelle collision, bounded to the formal 64×64 window.",
+      "outputs": {
+        "field": {
+          "node": "worley",
+          "port": "field",
+          "type": "scalar-field"
+        },
+        "seeds": {
+          "node": "threshold",
+          "port": "mask",
+          "type": "binary-mask"
+        }
+      }
+    }
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-22-01",
+      "slug": "micro-w01",
+      "gate": "G22A",
+      "name": {
+        "ja": "細胞膜の房と通路",
+        "en": "Membrane Chambers and Passages"
+      },
+      "geography": {
+        "preset": "G34",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL41",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "voronoi-ecology",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "cytoplasm",
+            "biome": "t22-cytoplasm",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "membrane",
+            "biome": "t22-membrane",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "nucleoplasm",
+            "biome": "t22-nucleoplasm",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "nuclear-vestibule",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t22-w01-exploration",
+        "archetypeId": "braided-routes",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t22-w01-depth",
+        "modelId": "d4-entrance-to-interior",
+        "progressionKey": "t22-w01-membrane-permeability",
+        "floors": [
+          {
+            "milestone": "porous-membranes",
+            "requiredLandmarkIds": [
+              "nuclear-vestibule"
+            ]
+          },
+          {
+            "milestone": "folded-dense-membranes",
+            "requiredLandmarkIds": [
+              "nuclear-vestibule"
+            ]
+          },
+          {
+            "milestone": "quiet-vacuolated-chambers",
+            "requiredLandmarkIds": [
+              "nuclear-vestibule"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t22-a",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "G34 irregular districts and authentic PL41 nuclei condition perforated membranes around walkable cell chambers. The cell interiors, source-conditioned organelles and pores create repeated inside/outside choices, rather than T11 mineral bodies with interstitial outdoor floor or T08 detached house setbacks. No biological simulation or fixed itinerary.",
+        "nearestExistingMatch": "mme-11-04"
+      },
+      "card": {
+        "summary": "Walk through tissue chambers, following the gaps in irregular membranes to discover quieter internal rooms.",
+        "summaryJa": "薄い膜の切れ目から次の房をのぞき、入り組む膜と静かな内房を歩く。",
+        "hooks": [
+          {
+            "ja": "不規則な房と膜の切れ目",
+            "en": "Irregular chambers and membrane pores"
+          },
+          {
+            "ja": "本物のPL41から生じる湾入と胞体",
+            "en": "Invaginations and organelles from actual PL41"
+          },
+          {
+            "ja": "膜の透過性と空胞によるDepth",
+            "en": "Depth through membrane permeability and vacuoles"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "nuclear-vestibule"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t22-w01-stage-1",
+          "geographyPreset": "G34",
+          "generatorVariant": "t22-w01-physical-1",
+          "physicalPredicate": "T22-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t22:vs-t22-a"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t22-w01-stage-2",
+          "geographyPreset": "G34",
+          "generatorVariant": "t22-w01-physical-2",
+          "physicalPredicate": "T22-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t22:vs-t22-a"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t22-w01-stage-3",
+          "geographyPreset": "G34",
+          "generatorVariant": "t22-w01-physical-3",
+          "physicalPredicate": "T22-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t22:vs-t22-a"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "microscopicContent"
+      ],
+      "sourceContracts": [
+        {
+          "bindingId": "w01-cell-matrix",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "microscopicContent": {
+        "schemaVersion": "t22-microscopic-content-v1",
+        "world": "W01",
+        "geographyPreset": "G34",
+        "chapters": [
+          "薄膜の透ける房",
+          "膜が折り込まれる房",
+          "空胞を抱く静かな内房"
+        ],
+        "destinationLandmarkId": "nuclear-vestibule",
+        "landmarkAsset": "core:obstacle-biotech-pod",
+        "places": [
+          {
+            "id": "nuclear-vestibule",
+            "nameJa": "核膜の前室",
+            "asset": "core:obstacle-biotech-pod"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL41",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w01-cell-matrix",
+          "resourceRef": "mega-mega-expansion-t22:pl41-cell-matrix",
+          "projectionRevision": "pl41-permeable-cell-chambers-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-22-02",
+      "slug": "micro-w02",
+      "gate": "G22A",
+      "name": {
+        "ja": "菌糸と胞子の網",
+        "en": "Hyphal Web and Spore Interstices"
+      },
+      "geography": {
+        "preset": "G25",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL20",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "settlement-gradient",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "hyphal-sheath",
+            "biome": "t22-hyphal-sheath",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "spore-interstice",
+            "biome": "t22-spore-interstice",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "dormant-substrate",
+            "biome": "t22-dormant-substrate",
+            "share": 0.35,
+            "weight": 0.35
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "spore-confluence",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t22-w02-exploration",
+        "archetypeId": "braided-routes",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t22-w02-depth",
+        "modelId": "d4-entrance-to-interior",
+        "progressionKey": "t22-w02-hyphal-thickness",
+        "floors": [
+          {
+            "milestone": "fine-dendritic-ridges",
+            "requiredLandmarkIds": [
+              "spore-confluence"
+            ]
+          },
+          {
+            "milestone": "thick-hyphal-sleeves",
+            "requiredLandmarkIds": [
+              "spore-confluence"
+            ]
+          },
+          {
+            "milestone": "spore-fan-interstices",
+            "requiredLandmarkIds": [
+              "spore-confluence"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t22-w02-hyphal-web-v3",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Actual build-time PL20 DLA trees form branching collision ridges and walkable sleeves on G25 radial geography. Tip-side spore fans and environmental satellites vary with seed. This is an exposed branching net and open interstice, unlike World01 enclosing membrane chambers, T01 floodplain nuclei or T02 giant root pilgrimage routes.",
+        "nearestExistingMatch": "mme-02-01"
+      },
+      "card": {
+        "summary": "Follow pale branching ridges and discover tip-side spore drifts across the dark interstices.",
+        "summaryJa": "淡い菌糸の分岐をたどり、枝先の胞子と暗い間隙を歩く。",
+        "hooks": [
+          {
+            "ja": "真正DLAの分岐稜",
+            "en": "Actual DLA branching ridges"
+          },
+          {
+            "ja": "歩ける鞘と胞子の間隙",
+            "en": "Traversable sleeves and spore interstices"
+          },
+          {
+            "ja": "枝の肥厚と胞子扇のDepth",
+            "en": "Depth through thickening and spore fans"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "spore-confluence"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t22-w02-stage-1",
+          "geographyPreset": "G25",
+          "generatorVariant": "t22-w02-physical-1",
+          "physicalPredicate": "T22-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t22:t22-w02-hyphal-web-v3"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t22-w02-stage-2",
+          "geographyPreset": "G25",
+          "generatorVariant": "t22-w02-physical-2",
+          "physicalPredicate": "T22-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t22:t22-w02-hyphal-web-v3"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t22-w02-stage-3",
+          "geographyPreset": "G25",
+          "generatorVariant": "t22-w02-physical-3",
+          "physicalPredicate": "T22-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t22:t22-w02-hyphal-web-v3"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "microscopicContent"
+      ],
+      "sourceContracts": [],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "microscopicContent": {
+        "schemaVersion": "t22-microscopic-content-v1",
+        "world": "W02",
+        "geographyPreset": "G25",
+        "chapters": [
+          "細い菌糸の分岐",
+          "肥厚した鞘の間",
+          "胞子扇と静かな間隙"
+        ],
+        "destinationLandmarkId": "spore-confluence",
+        "landmarkAsset": "core:obstacle-spore-tower",
+        "places": [
+          {
+            "id": "spore-confluence",
+            "nameJa": "胞子の合流点",
+            "asset": "core:obstacle-spore-tower"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL20",
+          "file": "authoring/mme/content/sources/t22-hypha-pl20.v1.json",
+          "fileSha256": "e7c331a77e571fd4d6645e1874de613b6f91a8d5871323fbb637bc849034f3c9",
+          "projectionRevision": "pl20-radial-hyphal-web-v1",
+          "poolId": "t22-hypha-pl20-sixteen-v1",
+          "poolSha256": "18d8fb884b6d9d8fe9c5f3efe8ab5303aa7b4b9999a988b9d0255ae5b9e1b52f"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-22-03",
+      "slug": "micro-w03",
+      "gate": "G22A",
+      "name": {
+        "ja": "繊維束の流路",
+        "en": "Flow Between Fibre Bundles"
+      },
+      "geography": {
+        "preset": "G26",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL28",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "linear-succession",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "fibre-sleeve",
+            "biome": "t22-fibre-sleeve",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "hydrated-cleft",
+            "biome": "t22-hydrated-cleft",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "quiet-serum",
+            "biome": "t22-quiet-serum",
+            "share": 0.35,
+            "weight": 0.35
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "fibre-cleft",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t22-w03-exploration",
+        "archetypeId": "braided-routes",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t22-w03-depth",
+        "modelId": "d4-entrance-to-interior",
+        "progressionKey": "t22-w03-fibre-compression",
+        "floors": [
+          {
+            "milestone": "loose-fibre-flows",
+            "requiredLandmarkIds": [
+              "fibre-cleft"
+            ]
+          },
+          {
+            "milestone": "compressed-bundles",
+            "requiredLandmarkIds": [
+              "fibre-cleft"
+            ]
+          },
+          {
+            "milestone": "hydrated-frayed-clefts",
+            "requiredLandmarkIds": [
+              "fibre-cleft"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t22-w03-fibre-bundles-v3",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Actual original PL28 grammar/turtle forms aligned blocking fibre bodies and walkable interbundle flows on formal G26 nested geography. Unlike T02W04 positive boughs/lakes, T22W01 enclosures or W02 radial DLA webs, longitudinal sleeves meet transverse source-clefts, pressure changes and quiet serum voids. Seeded source, span, reflection, offset and conditional tufts change physical collision.",
+        "nearestExistingMatch": "mme-02-04"
+      },
+      "card": {
+        "summary": "Slip between aligned fibre bundles and discover where the strands loosen.",
+        "summaryJa": "揃った繊維束の隙間を歩き、ほどける先端を見つける。",
+        "hooks": [
+          {
+            "ja": "真正PL28の繊維束",
+            "en": "Actual PL28 fibre bundles"
+          },
+          {
+            "ja": "束間の流路と横断裂隙",
+            "en": "Interbundle flows and cross-clefts"
+          },
+          {
+            "ja": "圧密と湿潤端のDepth",
+            "en": "Depth through compression and swelling"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "fibre-cleft"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t22-w03-stage-1",
+          "geographyPreset": "G26",
+          "generatorVariant": "t22-w03-physical-1",
+          "physicalPredicate": "T22-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t22:t22-w03-fibre-bundles-v3"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t22-w03-stage-2",
+          "geographyPreset": "G26",
+          "generatorVariant": "t22-w03-physical-2",
+          "physicalPredicate": "T22-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t22:t22-w03-fibre-bundles-v3"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t22-w03-stage-3",
+          "geographyPreset": "G26",
+          "generatorVariant": "t22-w03-physical-3",
+          "physicalPredicate": "T22-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t22:t22-w03-fibre-bundles-v3"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "microscopicContent"
+      ],
+      "sourceContracts": [],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "microscopicContent": {
+        "schemaVersion": "t22-microscopic-content-v1",
+        "world": "W03",
+        "geographyPreset": "G26",
+        "chapters": [
+          "ほどけた繊維束と広い間隙",
+          "圧密した束の横断流路",
+          "細い主束と膨らむ湿潤端"
+        ],
+        "destinationLandmarkId": "fibre-cleft",
+        "landmarkAsset": "core:obstacle-biotech-pod",
+        "places": [
+          {
+            "id": "fibre-cleft",
+            "nameJa": "束の裂け目",
+            "asset": "core:obstacle-biotech-pod"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL28",
+          "file": "authoring/mme/content/sources/t22-fibre-pl28.v1.json",
+          "fileSha256": "33bcc23b053ae70375fc60d0373c8e24156c6be66afdbfa1352345fbf9975a5d",
+          "projectionRevision": "pl28-aligned-fibre-bundles-v2",
+          "poolId": "t22-fibre-pl28-sixteen-v1",
+          "poolSha256": "34f29826711759f09814039a477ffc049087f7d796a6b9ec279b586405d06143"
+        }
+      }
+    }
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "id": "t22-w02-hyphal-web",
+        "name": "菌糸と胞子の網 / Hyphal Web",
+        "description": "Pale microscopic branch ridges over dark teal substrate. Amber tip-side spore fans, open sleeves and quiet gaps; no chamber-wall matrix or living simulation.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-alien-biotech",
+          "decorationDensity": 0.12,
+          "palette": {
+            "base": "#54717a",
+            "secondary": "#c4dcc4",
+            "line": "#3b5962",
+            "outline": "#172e3c",
+            "accent": "#d6ac60",
+            "emissive": "#e1eed0",
+            "tissue": "#ccd9ad",
+            "vein": "#8ca29b",
+            "bioluminescent": "#f1cf7a"
+          }
+        },
+        "decorationSets": [],
+        "surfaceTreatmentSets": [],
+        "lighting": {
+          "ambientColor": "#dcece6",
+          "ambientIntensity": 0.94
+        },
+        "colorGrading": [
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "microscopic",
+          "hyphal-net",
+          "dendritic",
+          "interstices"
+        ]
+      },
+      {
+        "id": "t22-w02-hyphal-web-v2",
+        "name": "菌糸の白い稜と胞子の間隙 / Pale Hyphal Ridges",
+        "description": "World02 display-only successor: pale source-ridge walls, smooth teal interstices, traversable mycelial sleeves and amber tip-side spores. Original Scene remains available for actual0.2.0 saves.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-alien-biotech",
+          "decorationDensity": 0.12,
+          "palette": {
+            "base": "#305a64",
+            "secondary": "#c4dcc4",
+            "line": "#4d7e7d",
+            "outline": "#183d4c",
+            "accent": "#d6ac60",
+            "emissive": "#e1eed0",
+            "tissue": "#cbdcc1",
+            "vein": "#648b80",
+            "bioluminescent": "#edcf7d",
+            "membrane": "#e1eccb",
+            "fluid": "#386c7b",
+            "eye": "#1b4654"
+          }
+        },
+        "decorationSets": [],
+        "surfaceTreatmentSets": [
+          "t22-w02-ridge-pale",
+          "t22-w02-ridge-mycelial",
+          "t22-w02-sheath-smooth",
+          "t22-w02-sheath-web",
+          "t22-w02-substrate-smooth",
+          "t22-w02-spore-apron"
+        ],
+        "lighting": {
+          "ambientColor": "#dcece6",
+          "ambientIntensity": 0.94
+        },
+        "colorGrading": [
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "microscopic",
+          "hyphal-net",
+          "dendritic",
+          "interstices"
+        ]
+      },
+      {
+        "id": "t22-w02-hyphal-web-v3",
+        "name": "菌糸の稜と胞子 / Organic Hyphal Ridges",
+        "description": "Original World02 atlas: curved unframed tubular filaments with septa, fine traversable sheath fibres and amber spore margins. All earlier Scenes remain for genuine old saves.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-alien-biotech",
+          "decorationDensity": 0.12,
+          "palette": {
+            "base": "#305a64",
+            "secondary": "#c4dcc4",
+            "line": "#4d7e7d",
+            "outline": "#183d4c",
+            "accent": "#d6ac60",
+            "emissive": "#e1eed0",
+            "tissue": "#cbdcc1",
+            "vein": "#648b80",
+            "bioluminescent": "#edcf7d",
+            "membrane": "#e1eccb",
+            "fluid": "#386c7b",
+            "eye": "#1b4654"
+          }
+        },
+        "decorationSets": [],
+        "surfaceTreatmentSets": [
+          "t22-w02-ridge-pale-v3",
+          "t22-w02-ridge-mycelial-v3",
+          "t22-w02-sheath-smooth-v3",
+          "t22-w02-sheath-web-v3",
+          "t22-w02-substrate-smooth-v3",
+          "t22-w02-spore-apron-v3",
+          "t22-w02-spore-margin-v3"
+        ],
+        "lighting": {
+          "ambientColor": "#dcece6",
+          "ambientIntensity": 0.94
+        },
+        "colorGrading": [
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "microscopic",
+          "hyphal-net",
+          "dendritic",
+          "interstices"
+        ]
+      },
+      {
+        "id": "t22-w03-fibre-bundles-v2",
+        "name": "Fibre Bundles",
+        "description": "World03 aligned blocking fibre bodies with longitudinal grooves, smooth hydrated clefts and source-adjacent sleeves; no biological simulation.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-alien-biotech",
+          "decorationDensity": 0.12,
+          "palette": {
+            "base": "#305a64",
+            "secondary": "#c4dcc4",
+            "line": "#4d7e7d",
+            "outline": "#183d4c",
+            "accent": "#d6ac60",
+            "emissive": "#e1eed0",
+            "tissue": "#cbdcc1",
+            "vein": "#648b80",
+            "bioluminescent": "#edcf7d",
+            "membrane": "#e1eccb",
+            "fluid": "#386c7b",
+            "eye": "#1b4654"
+          }
+        },
+        "decorationSets": [],
+        "surfaceTreatmentSets": [
+          "t22-w03-fibre-body",
+          "t22-w03-fluid",
+          "t22-w03-serum",
+          "t22-w03-sleeve",
+          "t22-w03-body-threads",
+          "t22-w03-sleeve-threads"
+        ],
+        "lighting": {
+          "ambientColor": "#dcece6",
+          "ambientIntensity": 0.94
+        },
+        "colorGrading": [
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "microscopic",
+          "aligned-bundles",
+          "interbundle-flows"
+        ]
+      },
+      {
+        "id": "t22-w03-fibre-bundles-v3",
+        "name": "Fibre Bundles",
+        "description": "World03 continuous longitudinal fibre body/sleeve coverage at standard and light quality; original v2 resources retained for authentic saves.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-alien-biotech",
+          "decorationDensity": 0.12,
+          "palette": {
+            "base": "#305a64",
+            "secondary": "#c4dcc4",
+            "line": "#4d7e7d",
+            "outline": "#183d4c",
+            "accent": "#d6ac60",
+            "emissive": "#e1eed0",
+            "tissue": "#cbdcc1",
+            "vein": "#648b80",
+            "bioluminescent": "#edcf7d",
+            "membrane": "#e1eccb",
+            "fluid": "#386c7b",
+            "eye": "#1b4654"
+          }
+        },
+        "decorationSets": [],
+        "surfaceTreatmentSets": [
+          "t22-w03-fibre-body-coverage-v3",
+          "t22-w03-fluid-coverage-v3",
+          "t22-w03-serum-coverage-v3",
+          "t22-w03-sleeve-coverage-v3",
+          "t22-w03-body-threads-coverage-v3",
+          "t22-w03-sleeve-threads-coverage-v3"
+        ],
+        "lighting": {
+          "ambientColor": "#dcece6",
+          "ambientIntensity": 0.94
+        },
+        "colorGrading": [
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "microscopic",
+          "aligned-bundles",
+          "interbundle-flows"
+        ]
+      }
+    ],
+    "decorationSets": [],
+    "surfaceTreatmentSets": [
+      {
+        "id": "t22-w02-ridge-pale",
+        "name": "t22-w02-ridge-pale",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-root"
+          ]
+        },
+        "entries": [
+          {
+            "id": "pale-body",
+            "tint": "#d5e2c3",
+            "opacity": 0.9,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w02",
+          "hyphal-presentation-v2"
+        ]
+      },
+      {
+        "id": "t22-w02-ridge-mycelial",
+        "name": "t22-w02-ridge-mycelial",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-root"
+          ]
+        },
+        "entries": [
+          {
+            "id": "mycelial-threads",
+            "proceduralAsset": "core:wall-mycelial-wall",
+            "opacity": 0.76,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w02",
+          "hyphal-presentation-v2"
+        ]
+      },
+      {
+        "id": "t22-w02-sheath-smooth",
+        "name": "t22-w02-sheath-smooth",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-gravel"
+          ]
+        },
+        "entries": [
+          {
+            "id": "smooth-teal",
+            "tint": "#729c96",
+            "opacity": 0.82,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w02",
+          "hyphal-presentation-v2"
+        ]
+      },
+      {
+        "id": "t22-w02-sheath-web",
+        "name": "t22-w02-sheath-web",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-gravel"
+          ]
+        },
+        "entries": [
+          {
+            "id": "mycelial-web",
+            "proceduralAsset": "core:floor-mycelial-web",
+            "opacity": 0.36,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w02",
+          "hyphal-presentation-v2"
+        ]
+      },
+      {
+        "id": "t22-w02-substrate-smooth",
+        "name": "t22-w02-substrate-smooth",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-polished-stone"
+          ]
+        },
+        "entries": [
+          {
+            "id": "dark-fluid-substrate",
+            "tint": "#244f60",
+            "opacity": 0.82,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w02",
+          "hyphal-presentation-v2"
+        ]
+      },
+      {
+        "id": "t22-w02-spore-apron",
+        "name": "t22-w02-spore-apron",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-sand"
+          ]
+        },
+        "entries": [
+          {
+            "id": "amber-apron",
+            "tint": "#c8a268",
+            "opacity": 0.65,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w02",
+          "hyphal-presentation-v2"
+        ]
+      },
+      {
+        "id": "t22-w02-ridge-pale-v3",
+        "name": "t22-w02-ridge-pale-v3",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-root"
+          ]
+        },
+        "entries": [
+          {
+            "id": "pale-body",
+            "tint": "#d5e2c3",
+            "opacity": 0.9,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w02",
+          "hyphal-presentation-v2"
+        ]
+      },
+      {
+        "id": "t22-w02-ridge-mycelial-v3",
+        "name": "t22-w02-ridge-mycelial-v3",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-root"
+          ]
+        },
+        "entries": [
+          {
+            "id": "curved-fibre-0",
+            "sprite": {
+              "asset": "assets/mme/t22/hyphal-surfaces-v1.png",
+              "frameWidth": 64,
+              "frameHeight": 64,
+              "frame": 0
+            },
+            "opacity": 0.96,
+            "minimumQuality": "light"
+          },
+          {
+            "id": "curved-fibre-1",
+            "sprite": {
+              "asset": "assets/mme/t22/hyphal-surfaces-v1.png",
+              "frameWidth": 64,
+              "frameHeight": 64,
+              "frame": 1
+            },
+            "opacity": 0.96,
+            "minimumQuality": "light"
+          },
+          {
+            "id": "curved-fibre-2",
+            "sprite": {
+              "asset": "assets/mme/t22/hyphal-surfaces-v1.png",
+              "frameWidth": 64,
+              "frameHeight": 64,
+              "frame": 2
+            },
+            "opacity": 0.96,
+            "minimumQuality": "light"
+          },
+          {
+            "id": "curved-fibre-3",
+            "sprite": {
+              "asset": "assets/mme/t22/hyphal-surfaces-v1.png",
+              "frameWidth": 64,
+              "frameHeight": 64,
+              "frame": 3
+            },
+            "opacity": 0.96,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w02",
+          "hyphal-presentation-v2"
+        ]
+      },
+      {
+        "id": "t22-w02-sheath-smooth-v3",
+        "name": "t22-w02-sheath-smooth-v3",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-gravel"
+          ]
+        },
+        "entries": [
+          {
+            "id": "smooth-teal",
+            "tint": "#729c96",
+            "opacity": 0.92,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w02",
+          "hyphal-presentation-v2"
+        ]
+      },
+      {
+        "id": "t22-w02-sheath-web-v3",
+        "name": "t22-w02-sheath-web-v3",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-gravel"
+          ]
+        },
+        "entries": [
+          {
+            "id": "fine-sheath-4",
+            "sprite": {
+              "asset": "assets/mme/t22/hyphal-surfaces-v1.png",
+              "frameWidth": 64,
+              "frameHeight": 64,
+              "frame": 4
+            },
+            "opacity": 0.65,
+            "minimumQuality": "light"
+          },
+          {
+            "id": "fine-sheath-5",
+            "sprite": {
+              "asset": "assets/mme/t22/hyphal-surfaces-v1.png",
+              "frameWidth": 64,
+              "frameHeight": 64,
+              "frame": 5
+            },
+            "opacity": 0.65,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w02",
+          "hyphal-presentation-v2"
+        ]
+      },
+      {
+        "id": "t22-w02-substrate-smooth-v3",
+        "name": "t22-w02-substrate-smooth-v3",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-polished-stone"
+          ]
+        },
+        "entries": [
+          {
+            "id": "dark-fluid-substrate",
+            "tint": "#244f60",
+            "opacity": 0.82,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w02",
+          "hyphal-presentation-v2"
+        ]
+      },
+      {
+        "id": "t22-w02-spore-apron-v3",
+        "name": "t22-w02-spore-apron-v3",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-sand"
+          ]
+        },
+        "entries": [
+          {
+            "id": "amber-apron",
+            "tint": "#c8a268",
+            "opacity": 0.72,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w02",
+          "hyphal-presentation-v2"
+        ]
+      },
+      {
+        "id": "t22-w02-spore-margin-v3",
+        "name": "t22-w02-spore-margin-v3",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-sand"
+          ]
+        },
+        "entries": [
+          {
+            "id": "spore-margin-6",
+            "sprite": {
+              "asset": "assets/mme/t22/hyphal-surfaces-v1.png",
+              "frameWidth": 64,
+              "frameHeight": 64,
+              "frame": 6
+            },
+            "opacity": 0.7,
+            "minimumQuality": "light"
+          },
+          {
+            "id": "spore-margin-7",
+            "sprite": {
+              "asset": "assets/mme/t22/hyphal-surfaces-v1.png",
+              "frameWidth": 64,
+              "frameHeight": 64,
+              "frame": 7
+            },
+            "opacity": 0.7,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w02",
+          "hyphal-presentation-v2"
+        ]
+      },
+      {
+        "id": "t22-w03-fibre-body",
+        "name": "t22-w03-body",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-root"
+          ]
+        },
+        "entries": [
+          {
+            "id": "fibre-body",
+            "tint": "#cdbb9c",
+            "opacity": 0.94,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w03"
+        ]
+      },
+      {
+        "id": "t22-w03-fluid",
+        "name": "t22-w03-fluid",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-polished-stone"
+          ]
+        },
+        "entries": [
+          {
+            "id": "fibre-fluid",
+            "tint": "#294e61",
+            "opacity": 0.94,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w03"
+        ]
+      },
+      {
+        "id": "t22-w03-serum",
+        "name": "t22-w03-serum",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-sand"
+          ]
+        },
+        "entries": [
+          {
+            "id": "fibre-serum",
+            "tint": "#76637b",
+            "opacity": 0.94,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w03"
+        ]
+      },
+      {
+        "id": "t22-w03-sleeve",
+        "name": "t22-w03-sleeve",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-wood-floor"
+          ]
+        },
+        "entries": [
+          {
+            "id": "fibre-sleeve",
+            "tint": "#9ba5aa",
+            "opacity": 0.94,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w03"
+        ]
+      },
+      {
+        "id": "t22-w03-body-threads",
+        "name": "t22-w03-body-threads",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-root"
+          ]
+        },
+        "entries": [
+          {
+            "id": "longitudinal-0",
+            "sprite": {
+              "asset": "assets/mme/t22/fibre-surfaces-v2.png",
+              "frameWidth": 64,
+              "frameHeight": 64,
+              "frame": 0
+            },
+            "opacity": 0.94,
+            "minimumQuality": "light"
+          },
+          {
+            "id": "longitudinal-1",
+            "sprite": {
+              "asset": "assets/mme/t22/fibre-surfaces-v2.png",
+              "frameWidth": 64,
+              "frameHeight": 64,
+              "frame": 1
+            },
+            "opacity": 0.94,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w03"
+        ]
+      },
+      {
+        "id": "t22-w03-sleeve-threads",
+        "name": "t22-w03-sleeve-threads",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-wood-floor"
+          ]
+        },
+        "entries": [
+          {
+            "id": "longitudinal-2",
+            "sprite": {
+              "asset": "assets/mme/t22/fibre-surfaces-v2.png",
+              "frameWidth": 64,
+              "frameHeight": 64,
+              "frame": 2
+            },
+            "opacity": 0.95,
+            "minimumQuality": "light"
+          },
+          {
+            "id": "longitudinal-3",
+            "sprite": {
+              "asset": "assets/mme/t22/fibre-surfaces-v2.png",
+              "frameWidth": 64,
+              "frameHeight": 64,
+              "frame": 3
+            },
+            "opacity": 0.95,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w03"
+        ]
+      },
+      {
+        "id": "t22-w03-fibre-body-coverage-v3",
+        "name": "t22-w03-fibre-body-coverage-v3",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-root"
+          ]
+        },
+        "entries": [
+          {
+            "id": "fibre-body",
+            "tint": "#cdbb9c",
+            "opacity": 0.94,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w03"
+        ],
+        "decorationDensity": 4
+      },
+      {
+        "id": "t22-w03-fluid-coverage-v3",
+        "name": "t22-w03-fluid-coverage-v3",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-polished-stone"
+          ]
+        },
+        "entries": [
+          {
+            "id": "fibre-fluid",
+            "tint": "#294e61",
+            "opacity": 0.94,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w03"
+        ],
+        "decorationDensity": 4
+      },
+      {
+        "id": "t22-w03-serum-coverage-v3",
+        "name": "t22-w03-serum-coverage-v3",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-sand"
+          ]
+        },
+        "entries": [
+          {
+            "id": "fibre-serum",
+            "tint": "#76637b",
+            "opacity": 0.94,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w03"
+        ],
+        "decorationDensity": 4
+      },
+      {
+        "id": "t22-w03-sleeve-coverage-v3",
+        "name": "t22-w03-sleeve-coverage-v3",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-wood-floor"
+          ]
+        },
+        "entries": [
+          {
+            "id": "fibre-sleeve",
+            "tint": "#9ba5aa",
+            "opacity": 0.94,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w03"
+        ],
+        "decorationDensity": 4
+      },
+      {
+        "id": "t22-w03-body-threads-coverage-v3",
+        "name": "t22-w03-body-threads-coverage-v3",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "wallMaterials": [
+            "wall-root"
+          ]
+        },
+        "entries": [
+          {
+            "id": "longitudinal-0",
+            "sprite": {
+              "asset": "assets/mme/t22/fibre-surfaces-v2.png",
+              "frameWidth": 64,
+              "frameHeight": 64,
+              "frame": 0
+            },
+            "opacity": 0.94,
+            "minimumQuality": "light"
+          },
+          {
+            "id": "longitudinal-1",
+            "sprite": {
+              "asset": "assets/mme/t22/fibre-surfaces-v2.png",
+              "frameWidth": 64,
+              "frameHeight": 64,
+              "frame": 1
+            },
+            "opacity": 0.94,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w03"
+        ],
+        "decorationDensity": 4
+      },
+      {
+        "id": "t22-w03-sleeve-threads-coverage-v3",
+        "name": "t22-w03-sleeve-threads-coverage-v3",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "selectionMode": "one-of",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "filters": {
+          "floorMaterials": [
+            "surface-wood-floor"
+          ]
+        },
+        "entries": [
+          {
+            "id": "longitudinal-2",
+            "sprite": {
+              "asset": "assets/mme/t22/fibre-surfaces-v2.png",
+              "frameWidth": 64,
+              "frameHeight": 64,
+              "frame": 2
+            },
+            "opacity": 0.95,
+            "minimumQuality": "light"
+          },
+          {
+            "id": "longitudinal-3",
+            "sprite": {
+              "asset": "assets/mme/t22/fibre-surfaces-v2.png",
+              "frameWidth": 64,
+              "frameHeight": 64,
+              "frame": 3
+            },
+            "opacity": 0.95,
+            "minimumQuality": "light"
+          }
+        ],
+        "tags": [
+          "mme",
+          "t22",
+          "w03"
+        ],
+        "decorationDensity": 4
+      }
+    ],
+    "particleEmitters": []
+  }
+}

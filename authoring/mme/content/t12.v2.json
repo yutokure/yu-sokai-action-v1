@@ -1,0 +1,2037 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T12",
+  "categoryNameJa": "地下",
+  "packageId": "mega-mega-expansion-t12",
+  "version": "0.2.0",
+  "activeGates": [
+    "G12A",
+    "G12B"
+  ],
+  "visualBundleCategory": "T12",
+  "audioSceneId": "as-t12",
+  "atmosphereProfileId": "at-t12",
+  "biomes": [
+    {
+      "id": "t12-calcite-hall",
+      "name": "Calcite Halls",
+      "description": "Calcite Halls underground substrate and moisture habitat",
+      "tags": [
+        "mme",
+        "t12",
+        "calcite-hall"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t12:t12-dripstone-cavern"
+    },
+    {
+      "id": "t12-dripstone-garden",
+      "name": "Dripstone Gardens",
+      "description": "Dripstone Gardens underground substrate and moisture habitat",
+      "tags": [
+        "mme",
+        "t12",
+        "dripstone-garden"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t12:t12-dripstone-cavern"
+    },
+    {
+      "id": "t12-clay-pocket",
+      "name": "Clay Pockets",
+      "description": "Clay Pockets underground substrate and moisture habitat",
+      "tags": [
+        "mme",
+        "t12",
+        "clay-pocket"
+      ],
+      "generator": "worldgen-biomes:spring-fed-channels",
+      "visualScene": "mega-mega-expansion-t12:t12-dripstone-cavern"
+    },
+    {
+      "id": "t12-shore-silt",
+      "name": "Subterranean Shore Silt",
+      "description": "Subterranean Shore Silt underground substrate and moisture habitat",
+      "tags": [
+        "mme",
+        "t12",
+        "shore-silt"
+      ],
+      "generator": "worldgen-biomes:spring-fed-channels",
+      "visualScene": "mega-mega-expansion-t12:vs-t12-c"
+    },
+    {
+      "id": "t12-mineral-seam",
+      "name": "Mineral Seams",
+      "description": "Mineral Seams underground substrate and moisture habitat",
+      "tags": [
+        "mme",
+        "t12",
+        "mineral-seam"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t12:vs-t12-b"
+    },
+    {
+      "id": "t12-basalt-crust",
+      "name": "Cooled Basalt Crust",
+      "description": "Cooled Basalt Crust; explicit World05 ecology only; earlier World Biome basis unchanged",
+      "tags": [
+        "mme",
+        "t12",
+        "w05",
+        "basalt-crust"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t12:t12-cooling-rind"
+    },
+    {
+      "id": "t12-clinker-trace",
+      "name": "Eroded Clinker Trace",
+      "description": "Eroded Clinker Trace; explicit World05 ecology only; earlier World Biome basis unchanged",
+      "tags": [
+        "mme",
+        "t12",
+        "w05",
+        "clinker-trace"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t12:t12-cooling-rind"
+    },
+    {
+      "id": "t12-oxidized-scree",
+      "name": "Oxidized Volcanic Scree",
+      "description": "Oxidized Volcanic Scree; explicit World05 ecology only; earlier World Biome basis unchanged",
+      "tags": [
+        "mme",
+        "t12",
+        "w05",
+        "oxidized-scree"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t12:t12-cooling-rind"
+    },
+    {
+      "id": "t12-exposed-paving",
+      "name": "Exposed Buried Paving",
+      "description": "Exposed Buried Paving; explicit World06 ecology only; earlier World Biome bases unchanged",
+      "tags": [
+        "mme",
+        "t12",
+        "w06",
+        "exposed-paving"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t12:t12-buried-boundary"
+    },
+    {
+      "id": "t12-silt-apron",
+      "name": "Burial Silt Apron",
+      "description": "Burial Silt Apron; explicit World06 ecology only; earlier World Biome bases unchanged",
+      "tags": [
+        "mme",
+        "t12",
+        "w06",
+        "silt-apron"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t12:t12-buried-boundary"
+    },
+    {
+      "id": "t12-cavern-cut",
+      "name": "Cavern Cut",
+      "description": "Cavern Cut; explicit World06 ecology only; earlier World Biome bases unchanged",
+      "tags": [
+        "mme",
+        "t12",
+        "w06",
+        "cavern-cut"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t12:t12-buried-boundary"
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "deep-focus",
+      "class": "primary",
+      "nameJa": "深部の中心",
+      "intent": "A genuine reachable geological or built focus"
+    },
+    {
+      "id": "water-threshold",
+      "class": "secondary",
+      "nameJa": "水と岸の境",
+      "intent": "A physical shore or water-cut relation when a World requires it"
+    },
+    {
+      "id": "mineral-trace",
+      "class": "minor",
+      "nameJa": "鉱物の痕跡",
+      "intent": "An optional local material discovery, with no count quota"
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL05",
+      "resourceId": "pl05-dripstone-chambers",
+      "gate": "G12A",
+      "reason": "Actual CA cave mask followed by erosion controls physical chamber rock. Raw output and G18 ownership are retained."
+    },
+    {
+      "plId": "PL07",
+      "resourceId": "pl07-shore-crosscuts",
+      "gate": "G12A",
+      "reason": "Genuine CA regions and Delaunay v2 connections cut backshore rock. Explicit bounded 64-region v2 work contract, no shared Library changes.",
+      "budget": {
+        "cells": 36960,
+        "evaluations": 20608,
+        "iterations": 68,
+        "nodes": 7
+      },
+      "outputs": {
+        "cave": {
+          "node": "cave",
+          "port": "mask",
+          "type": "binary-mask"
+        },
+        "regions": {
+          "node": "regions",
+          "port": "regions",
+          "type": "region-set"
+        },
+        "centroids": {
+          "node": "centroids",
+          "port": "points",
+          "type": "point-set"
+        },
+        "graph": {
+          "node": "delaunay",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL09",
+      "resourceId": "pl09-aquifer-branches",
+      "gate": "G12B",
+      "reason": "Actual multi-walker minus thresholded exclusion controls dry branch galleries. Extra original readout ports retain both operands; category-specific64-cell work ceiling admits the unchanged finite walker algorithm.",
+      "budget": {
+        "cells": 30720,
+        "nodes": 4,
+        "steps": 40960
+      },
+      "outputs": {
+        "walkers": {
+          "node": "walkers",
+          "port": "mask",
+          "type": "binary-mask"
+        },
+        "exclusion": {
+          "node": "exclusion",
+          "port": "mask",
+          "type": "binary-mask"
+        },
+        "band": {
+          "node": "band",
+          "port": "field",
+          "type": "scalar-field"
+        }
+      }
+    },
+    {
+      "plId": "PL08",
+      "resourceId": "pl08-cooling-trail",
+      "gate": "G12B",
+      "reason": "Unchanged single drunkards-walk fill0.18 and one Moore dilation. Additional original walk readout distinguishes eroded core and cooled rind. World64-cell maxSteps is finite49152; no shared Library mutation.",
+      "budget": {
+        "steps": 49152,
+        "cells": 18432,
+        "iterations": 16,
+        "nodes": 2
+      },
+      "outputs": {
+        "walk": {
+          "node": "walk",
+          "port": "mask",
+          "type": "binary-mask"
+        }
+      }
+    },
+    {
+      "plId": "PL13",
+      "resourceId": "pl13-buried-streets",
+      "gate": "G12B",
+      "reason": "Unchanged genuine96 small-room packing and width1 corridors. Additional original rooms readout distinguishes paved courts from former links; burial cuts across the actual graph. Original work ceiling is retained and measured.",
+      "outputs": {
+        "rooms": {
+          "node": "packing",
+          "port": "rooms",
+          "type": "room-set"
+        }
+      }
+    }
+  ],
+  "notes": [
+    "W01, W02 and W03 have explicit independent content producers. World03 is under author technical verification; no formal acceptance is implied.",
+    "Candidate category biome/archetype inventory is not a quota of generated decorations. The actual primary calcite organ, G18 and PL05, three meaningful W01 biomes and finite Depth remain required.",
+    "W05 adds three explicit volcanic Biomes, referenced solely by its ecology; the original five definitions and four prior World authoring objects are retained. No category-wide basis/default expansion.",
+    "W06 adds only explicit buried-city Biomes. All prior8 definitions and5 World authoring objects are preserved; no default ecology expansion."
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-12-01",
+      "slug": "t12-w01",
+      "gate": "G12A",
+      "name": {
+        "ja": "鍾乳大空洞",
+        "en": "The Great Dripstone Cavern"
+      },
+      "geography": {
+        "preset": "G18",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL05",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "moisture-gradient",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "calcite-hall",
+            "biome": "t12-calcite-hall",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "dripstone-garden",
+            "biome": "t12-dripstone-garden",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "clay-pocket",
+            "biome": "t12-clay-pocket",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "doline-infiltration",
+          "dx": 0,
+          "dy": 0,
+          "role": "entrance",
+          "weight": 1
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "calcite-organ",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t12-w01-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t12-w01-depth",
+        "modelId": "d5-surface-to-underground",
+        "progressionKey": "t12-w01-calcite-depth",
+        "floors": [
+          {
+            "milestone": "dry-chambers",
+            "requiredLandmarkIds": [
+              "calcite-organ"
+            ]
+          },
+          {
+            "milestone": "dripping-margins",
+            "requiredLandmarkIds": [
+              "calcite-organ"
+            ]
+          },
+          {
+            "milestone": "clay-and-columns",
+            "requiredLandmarkIds": [
+              "calcite-organ"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t12-dripstone-cavern",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Genuine PL05 cellular cave chambers and erosion determine rock necks. G18 closed doline water remains physical. Conditional wet-margin calcite columns and quiet broad chambers replace the fixed karst route and aquifer graph.",
+        "nearestExistingMatch": "worldgen-biomes:karst-highlands"
+      },
+      "card": {
+        "summary": "Find pale limestone halls, dripping gravel gardens and quiet clay pockets in a cellular cavern.",
+        "summaryJa": "白い石灰の広間、滴の庭、粘土の静けさ。地形が開く枝洞をたどる。",
+        "hooks": [
+          {
+            "ja": "白い石灰床と広い乾燥洞室",
+            "en": "白い石灰床と広い乾燥洞室"
+          },
+          {
+            "ja": "滴の庭と礫の入り江",
+            "en": "滴の庭と礫の入り江"
+          },
+          {
+            "ja": "粘土の静けさと厚い石柱",
+            "en": "粘土の静けさと厚い石柱"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "calcite-organ"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t12-w01-stage-1",
+          "geographyPreset": "G18",
+          "generatorVariant": "t12-w01-physical-1",
+          "physicalPredicate": "T12-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t12:t12-dripstone-cavern"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t12-w01-stage-2",
+          "geographyPreset": "G18",
+          "generatorVariant": "t12-w01-physical-2",
+          "physicalPredicate": "T12-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t12:t12-dripstone-cavern"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t12-w01-stage-3",
+          "geographyPreset": "G18",
+          "generatorVariant": "t12-w01-physical-3",
+          "physicalPredicate": "T12-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t12:t12-dripstone-cavern"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "undergroundContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w01-cave-chambers",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "undergroundContent": {
+        "schemaVersion": "t12-underground-content-v1",
+        "world": "W01",
+        "geographyPreset": "G18",
+        "chapters": [
+          "白い石灰床と広い乾燥洞室",
+          "滴の庭と礫の入り江",
+          "粘土の静けさと厚い石柱"
+        ],
+        "destinationLandmarkId": "calcite-organ",
+        "landmarkAsset": "core:obstacle-crystal-cluster",
+        "places": [
+          {
+            "id": "calcite-organ",
+            "nameJa": "鍾乳石の大オルガン",
+            "asset": "core:obstacle-crystal-cluster"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL05",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w01-cave-chambers",
+          "resourceRef": "mega-mega-expansion-t12:pl05-dripstone-chambers",
+          "projectionRevision": "pl05-dripstone-cavern-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-12-02",
+      "slug": "t12-w02",
+      "gate": "G12A",
+      "name": {
+        "ja": "地下海の洞岸",
+        "en": "Cavern Shores of the Underground Sea"
+      },
+      "geography": {
+        "preset": "G24",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL07",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "moisture-gradient",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "shore-silt",
+            "biome": "t12-shore-silt",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "clay-pocket",
+            "biome": "t12-clay-pocket",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "calcite-hall",
+            "biome": "t12-calcite-hall",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "shore-cave-mouth",
+          "dx": 0,
+          "dy": 0,
+          "role": "entrance",
+          "weight": 1
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "shore-monolith",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t12-w02-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t12-w02-depth",
+        "modelId": "d5-surface-to-underground",
+        "progressionKey": "t12-w02-shore-depth",
+        "floors": [
+          {
+            "milestone": "quiet-sand-shelves",
+            "requiredLandmarkIds": [
+              "shore-monolith"
+            ]
+          },
+          {
+            "milestone": "wet-coves-and-crosscuts",
+            "requiredLandmarkIds": [
+              "shore-monolith"
+            ]
+          },
+          {
+            "milestone": "highwater-scars",
+            "requiredLandmarkIds": [
+              "shore-monolith"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t12-underground-sea",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "A genuine G24 inland sea is the silent spatial centre. Shores and dry backshore are classified by physical water distance. Actual PL07 Delaunay connections cut rock ribs into bays and optional sheltered chambers; a free inner shore and branching backshore passages replace T02 root/mycelium fissures and W01 cellular chamber interiors.",
+        "nearestExistingMatch": "mega-mega-expansion-t02:mme-02-02"
+      },
+      "card": {
+        "summary": "Follow dark water past sand shelves and wet coves; leave the shore through rock crosscuts and find an unmarked waterside monolith.",
+        "summaryJa": "黒い水面、砂棚、湿った入り江。岸を離れると岩陰の裏洞が続く。",
+        "hooks": [
+          {
+            "ja": "静かな砂棚と黒い水面",
+            "en": "静かな砂棚と黒い水面"
+          },
+          {
+            "ja": "湿った入り江と背岸の抜け道",
+            "en": "湿った入り江と背岸の抜け道"
+          },
+          {
+            "ja": "古い水位線と厚い岩陰",
+            "en": "古い水位線と厚い岩陰"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "shore-monolith"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t12-w02-stage-1",
+          "geographyPreset": "G24",
+          "generatorVariant": "t12-w02-physical-1",
+          "physicalPredicate": "T12-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t12:t12-underground-sea"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t12-w02-stage-2",
+          "geographyPreset": "G24",
+          "generatorVariant": "t12-w02-physical-2",
+          "physicalPredicate": "T12-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t12:t12-underground-sea"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t12-w02-stage-3",
+          "geographyPreset": "G24",
+          "generatorVariant": "t12-w02-physical-3",
+          "physicalPredicate": "T12-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t12:t12-underground-sea"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "undergroundContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w02-shore-crosscuts",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          },
+          "workContract": {
+            "schemaVersion": "pipeline-work-contract-v1",
+            "maxWidth": 64,
+            "maxHeight": 64,
+            "maxRegions": 64
+          }
+        }
+      ],
+      "undergroundContent": {
+        "schemaVersion": "t12-underground-content-v1",
+        "world": "W02",
+        "geographyPreset": "G24",
+        "chapters": [
+          "静かな砂棚と黒い水面",
+          "湿った入り江と背岸の抜け道",
+          "古い水位線と厚い岩陰"
+        ],
+        "destinationLandmarkId": "shore-monolith",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "shore-monolith",
+            "nameJa": "波音のない岸の石",
+            "asset": "core:obstacle-standing-stone"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL07",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w02-shore-crosscuts",
+          "resourceRef": "mega-mega-expansion-t12:pl07-shore-crosscuts",
+          "projectionRevision": "pl07-sea-shore-v2"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-12-03",
+      "slug": "t12-w03",
+      "gate": "G12A",
+      "name": {
+        "ja": "鉱脈と採掘跡",
+        "en": "Ore Veins and Abandoned Workings"
+      },
+      "geography": {
+        "preset": "G09",
+        "size": 128
+      },
+      "pipeline": {
+        "primary": "PL20",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "moisture-gradient",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "mineral-seam",
+            "biome": "t12-mineral-seam",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "calcite-hall",
+            "biome": "t12-calcite-hall",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "clay-pocket",
+            "biome": "t12-clay-pocket",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "old-mine-adit",
+          "dx": 0,
+          "dy": 0,
+          "role": "entrance",
+          "weight": 1
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "ore-face",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        },
+        {
+          "id": "abandoned-heading",
+          "class": "minor",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t12-w03-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t12-w03-depth",
+        "modelId": "d5-surface-to-underground",
+        "progressionKey": "t12-w03-mineral-depth",
+        "floors": [
+          {
+            "milestone": "old-rift-adits",
+            "requiredLandmarkIds": [
+              "ore-face",
+              "abandoned-heading"
+            ]
+          },
+          {
+            "milestone": "mineral-branch-workings",
+            "requiredLandmarkIds": [
+              "ore-face",
+              "abandoned-heading"
+            ]
+          },
+          {
+            "milestone": "abandoned-mineral-faces",
+            "requiredLandmarkIds": [
+              "ore-face",
+              "abandoned-heading"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t12-ore-workings",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "The formal G09 rift divides a mineral-bearing rock mass. A genuine sealed build-time DLA aggregate is preserved as an ore body, while its dilated envelope conditions partially worked drives. Intact crystal walls, rough stripped branch tracks and abandoned headings coexist; the geology and excavation are not the same raster. This differs from T02 radial roots, T01 fungal settlement, cellular caverns, open sea shelves and repeated rectangular mine rooms.",
+        "nearestExistingMatch": "fantasy-deepforge:abandoned-mines"
+      },
+      "card": {
+        "summary": "Follow rough extraction tracks through mineral-bearing branches; intact crystal and abandoned headings reveal where the workings stopped.",
+        "summaryJa": "鉱脈の枝に残る掘り跡をたどる。荒れた作業道と結晶帯が、採掘の止まった場所を伝える。",
+        "hooks": [
+          {
+            "ja": "裂谷沿いの古い坑道",
+            "en": "裂谷沿いの古い坑道"
+          },
+          {
+            "ja": "厚い鉱脈と枝坑の奥",
+            "en": "厚い鉱脈と枝坑の奥"
+          },
+          {
+            "ja": "掘り止まりと残された結晶",
+            "en": "掘り止まりと残された結晶"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "ore-face"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t12-w03-stage-1",
+          "geographyPreset": "G09",
+          "generatorVariant": "t12-w03-physical-1",
+          "physicalPredicate": "T12-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t12:t12-ore-workings"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t12-w03-stage-2",
+          "geographyPreset": "G09",
+          "generatorVariant": "t12-w03-physical-2",
+          "physicalPredicate": "T12-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t12:t12-ore-workings"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t12-w03-stage-3",
+          "geographyPreset": "G09",
+          "generatorVariant": "t12-w03-physical-3",
+          "physicalPredicate": "T12-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t12:t12-ore-workings"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "undergroundContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [],
+      "undergroundContent": {
+        "schemaVersion": "t12-underground-content-v1",
+        "world": "W03",
+        "geographyPreset": "G09",
+        "chapters": [
+          "裂谷沿いの古い坑道",
+          "厚い鉱脈と枝坑の奥",
+          "掘り止まりと残された結晶"
+        ],
+        "destinationLandmarkId": "ore-face",
+        "landmarkAsset": "core:obstacle-crystal-cluster",
+        "places": [
+          {
+            "id": "ore-face",
+            "nameJa": "掘り残された結晶面",
+            "asset": "core:obstacle-crystal-cluster"
+          },
+          {
+            "id": "abandoned-heading",
+            "nameJa": "荷車の止まった枝坑",
+            "asset": "core:obstacle-handcart"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL20",
+          "file": "authoring/mme/content/sources/t12-ore-pl20.v1.json",
+          "fileSha256": "a1e5a30331b043fa2685af7fc544191a6a8987e84577e10b8e016d18914a795f",
+          "projectionRevision": "pl20-excavated-veins-v2",
+          "poolId": "t12-w03-pl20-source-pool-v1",
+          "poolSha256": "36db616983c2d977e48b659e391ecab139503d229e7e3e7f4d15a987756dd466"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-12-04",
+      "slug": "t12-w04",
+      "gate": "G12B",
+      "name": {
+        "ja": "地下水脈の分岐洞",
+        "en": "Branching Aquifer Caverns"
+      },
+      "geography": {
+        "preset": "G13",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL09",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "moisture-gradient",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "shore-silt",
+            "biome": "t12-shore-silt",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "clay-pocket",
+            "biome": "t12-clay-pocket",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "calcite-hall",
+            "biome": "t12-calcite-hall",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "aquifer-bank-entry",
+          "dx": 0,
+          "dy": 0,
+          "role": "entrance",
+          "weight": 1
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "seepage-well",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t12-w04-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t12-w04-depth",
+        "modelId": "d5-surface-to-underground",
+        "progressionKey": "t12-w04-seepage-depth",
+        "floors": [
+          {
+            "milestone": "dry-shelves-and-seepage",
+            "requiredLandmarkIds": [
+              "seepage-well"
+            ]
+          },
+          {
+            "milestone": "braided-shallow-branches",
+            "requiredLandmarkIds": [
+              "seepage-well"
+            ]
+          },
+          {
+            "milestone": "narrow-seepage-banks",
+            "requiredLandmarkIds": [
+              "seepage-well"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t12-aquifer-branches",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "G13 formal drainage remains real. Genuine PL09 multi-walker galleries are cut by dry threshold exclusions. Shallow source-indexed water saturates broad gallery interiors before rising into narrower branches, while dry shelves retreat physically with Depth. A well is selected beside actual seepage and rock in completed terrain, without a fixed visit sequence. This differs from the G24 sea, CA dripstone chambers, DLA extraction, rooted shore and Standard underground river corridor.",
+        "nearestExistingMatch": "worldgen-biomes:underground-river-cave"
+      },
+      "card": {
+        "summary": "Explore shallow branching seepage, dry exclusion plugs and pale banks; the water gathers around an old seepage well.",
+        "summaryJa": "浅い水脈の枝と乾いた岩栓。細い水音をたどると、浸出の古井戸が現れる。",
+        "hooks": [
+          {
+            "ja": "乾いた棚と細い浸出",
+            "en": "乾いた棚と細い浸出"
+          },
+          {
+            "ja": "支洞へ広がる浅い水脈",
+            "en": "支洞へ広がる浅い水脈"
+          },
+          {
+            "ja": "水音の集まる狭い岸",
+            "en": "水音の集まる狭い岸"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "seepage-well"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t12-w04-stage-1",
+          "geographyPreset": "G13",
+          "generatorVariant": "t12-w04-physical-1",
+          "physicalPredicate": "T12-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t12:t12-aquifer-branches"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t12-w04-stage-2",
+          "geographyPreset": "G13",
+          "generatorVariant": "t12-w04-physical-2",
+          "physicalPredicate": "T12-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t12:t12-aquifer-branches"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t12-w04-stage-3",
+          "geographyPreset": "G13",
+          "generatorVariant": "t12-w04-physical-3",
+          "physicalPredicate": "T12-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t12:t12-aquifer-branches"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "undergroundContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w04-aquifer-branches",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "undergroundContent": {
+        "schemaVersion": "t12-underground-content-v1",
+        "world": "W04",
+        "geographyPreset": "G13",
+        "chapters": [
+          "乾いた棚と細い浸出",
+          "支洞へ広がる浅い水脈",
+          "水音の集まる狭い岸"
+        ],
+        "destinationLandmarkId": "seepage-well",
+        "landmarkAsset": "core:obstacle-well",
+        "places": [
+          {
+            "id": "seepage-well",
+            "nameJa": "浸出の古井戸",
+            "asset": "core:obstacle-well"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL09",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w04-aquifer-branches",
+          "resourceRef": "mega-mega-expansion-t12:pl09-aquifer-branches",
+          "projectionRevision": "pl09-seeping-branches-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-12-05",
+      "slug": "t12-w05",
+      "gate": "G12B",
+      "name": {
+        "ja": "溶岩洞の冷却路",
+        "en": "Cooling Paths of the Lava Cave"
+      },
+      "geography": {
+        "preset": "G19",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL08",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "moisture-gradient",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "clinker-trace",
+            "biome": "t12-clinker-trace",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "basalt-crust",
+            "biome": "t12-basalt-crust",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "oxidized-scree",
+            "biome": "t12-oxidized-scree",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "cooling-shelf-entry",
+          "dx": 0,
+          "dy": 0,
+          "role": "entrance",
+          "weight": 1
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "cooling-monolith",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t12-w05-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t12-w05-depth",
+        "modelId": "d5-surface-to-underground",
+        "progressionKey": "t12-w05-cooling-depth",
+        "floors": [
+          {
+            "milestone": "wide-cooling-shelves",
+            "requiredLandmarkIds": [
+              "cooling-monolith"
+            ]
+          },
+          {
+            "milestone": "retreating-cooling-shells",
+            "requiredLandmarkIds": [
+              "cooling-monolith"
+            ]
+          },
+          {
+            "milestone": "thin-rind-heat-contact",
+            "requiredLandmarkIds": [
+              "cooling-monolith"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t12-cooling-rind",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "G19 real canyon/rim/notch ownership is retained. The genuine PL08 walker core and dilation-only rind become different passable geological bands, while exterior shells close physically as cooling shelves retreat with Depth. Blocked residual-heat rock interrupts broad quiet basalt shelves. A geological monolith is selected at an actual source/core/rind/volcanic-wall contact after terrain exists, without imposed visit order. This is neither DLA extraction, CA chambers, water branches, artificial cooling facilities nor a lava-recolored conduit.",
+        "nearestExistingMatch": "fantasy-deepforge:lava-conduits"
+      },
+      "card": {
+        "summary": "Find grey eroded cores inside cooled stone rinds, quiet volcanic shelves and residual-heat walls.",
+        "summaryJa": "灰の侵食芯と滑らかな冷却殻。赤い岩端の向こうに、静かな石路が曲がる。",
+        "hooks": [
+          {
+            "ja": "広い冷却殻と灰の侵食芯",
+            "en": "広い冷却殻と灰の侵食芯"
+          },
+          {
+            "ja": "狭まる殻と赤い岩端",
+            "en": "狭まる殻と赤い岩端"
+          },
+          {
+            "ja": "熱の名残を囲む静かな石路",
+            "en": "熱の名残を囲む静かな石路"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "cooling-monolith"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t12-w05-stage-1",
+          "geographyPreset": "G19",
+          "generatorVariant": "t12-w05-physical-1",
+          "physicalPredicate": "T12-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t12:t12-cooling-rind"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t12-w05-stage-2",
+          "geographyPreset": "G19",
+          "generatorVariant": "t12-w05-physical-2",
+          "physicalPredicate": "T12-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t12:t12-cooling-rind"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t12-w05-stage-3",
+          "geographyPreset": "G19",
+          "generatorVariant": "t12-w05-physical-3",
+          "physicalPredicate": "T12-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t12:t12-cooling-rind"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "undergroundContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w05-cooling-trail",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "undergroundContent": {
+        "schemaVersion": "t12-underground-content-v1",
+        "world": "W05",
+        "geographyPreset": "G19",
+        "chapters": [
+          "広い冷却殻と灰の侵食芯",
+          "狭まる殻と赤い岩端",
+          "熱の名残を囲む静かな石路"
+        ],
+        "destinationLandmarkId": "cooling-monolith",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "cooling-monolith",
+            "nameJa": "冷却殻の立石",
+            "asset": "core:obstacle-standing-stone"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL08",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w05-cooling-trail",
+          "resourceRef": "mega-mega-expansion-t12:pl08-cooling-trail",
+          "projectionRevision": "pl08-cooling-rind-v2"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-12-06",
+      "slug": "t12-w06",
+      "gate": "G12B",
+      "name": {
+        "ja": "埋没都市の層境",
+        "en": "Stratal Boundary of the Buried City"
+      },
+      "geography": {
+        "preset": "G29",
+        "size": 64,
+        "structuralMode": "formal"
+      },
+      "pipeline": {
+        "primary": "PL13",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "settlement-gradient",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "exposed-paving",
+            "biome": "t12-exposed-paving",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "silt-apron",
+            "biome": "t12-silt-apron",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "cavern-cut",
+            "biome": "t12-cavern-cut",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "strata-column",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t12-w06-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t12-w06-depth",
+        "modelId": "d5-surface-to-underground",
+        "progressionKey": "t12-w06-burial-depth",
+        "floors": [
+          {
+            "milestone": "exposed-street-blocks",
+            "requiredLandmarkIds": [
+              "strata-column"
+            ]
+          },
+          {
+            "milestone": "cut-masonry-fronts",
+            "requiredLandmarkIds": [
+              "strata-column"
+            ]
+          },
+          {
+            "milestone": "cavern-swallowed-district",
+            "requiredLandmarkIds": [
+              "strata-column"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t12-buried-boundary",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Real G29 nested continentality shells, gates, ridge ownership and settlement access remain upstream. Actual PL13 packed rooms and one-cell connections form surviving paving; a coherent burial front cuts across that graph and replaces its separating masonry with broad cavern floor. Straight remnants die in natural silt, while Depth physically removes more exposed masonry. Quiet former interiors have no furniture quota. The landmark is selected at a completed actual street/cavern/masonry contact; no prescribed itinerary or source retry.",
+        "nearestExistingMatch": "worldgen-biomes:underground-city"
+      },
+      "card": {
+        "summary": "Follow exposed paving into a cavern that has swallowed the district.",
+        "summaryJa": "直角の石畳が、洞の広がりへ唐突にほどける。崩れた柱が地層の境に残る。",
+        "hooks": [
+          {
+            "ja": "露出した街区と石畳",
+            "en": "露出した街区と石畳"
+          },
+          {
+            "ja": "街角を切る埋没断面",
+            "en": "街角を切る埋没断面"
+          },
+          {
+            "ja": "用途を失った洞の広場",
+            "en": "用途を失った洞の広場"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "strata-column"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t12-w06-stage-1",
+          "geographyPreset": "G29",
+          "generatorVariant": "t12-w06-physical-1",
+          "physicalPredicate": "T12-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t12:t12-buried-boundary"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t12-w06-stage-2",
+          "geographyPreset": "G29",
+          "generatorVariant": "t12-w06-physical-2",
+          "physicalPredicate": "T12-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t12:t12-buried-boundary"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t12-w06-stage-3",
+          "geographyPreset": "G29",
+          "generatorVariant": "t12-w06-physical-3",
+          "physicalPredicate": "T12-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t12:t12-buried-boundary"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "undergroundContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w06-buried-streets",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "undergroundContent": {
+        "schemaVersion": "t12-underground-content-v1",
+        "world": "W06",
+        "geographyPreset": "G29",
+        "chapters": [
+          "露出した街区と石畳",
+          "街角を切る埋没断面",
+          "用途を失った洞の広場"
+        ],
+        "destinationLandmarkId": "strata-column",
+        "landmarkAsset": "core:obstacle-ruined-column",
+        "places": [
+          {
+            "id": "strata-column",
+            "nameJa": "層境の崩れ柱",
+            "asset": "core:obstacle-ruined-column"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL13",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w06-buried-streets",
+          "resourceRef": "mega-mega-expansion-t12:pl13-buried-streets",
+          "projectionRevision": "pl13-buried-boundary-v1"
+        }
+      }
+    }
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "id": "t12-dripstone-cavern",
+        "name": "鍾乳大空洞 / Dripstone Cavern",
+        "description": "Pale calcite halls, warm clay and dark stone walls remain readable under restrained cave light.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "coreStyle": {
+          "theme": "core:scene-geometry-neutral",
+          "decorationDensity": 0.14,
+          "palette": {
+            "base": "#c3c0a3",
+            "secondary": "#8d9489",
+            "line": "#48514b",
+            "accent": "#d8d7b9",
+            "emissive": "#8bafa7",
+            "outline": "#242d2d",
+            "leaf": "#778c74",
+            "stem": "#706c52"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#d6e0db",
+          "ambientIntensity": 0.78
+        },
+        "fog": {
+          "color": "#253a3b",
+          "mode": "vignette-fog",
+          "opacity": 0.14
+        },
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#acc5bf",
+            "strength": 0.035
+          },
+          {
+            "type": "vignette",
+            "strength": 0.13
+          }
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t12",
+        "tags": [
+          "mme",
+          "t12",
+          "w01",
+          "cavern"
+        ]
+      },
+      {
+        "id": "t12-underground-sea",
+        "name": "地下海の洞岸 / Underground Sea Shores",
+        "description": "Dark still water, warm sand shelves, wet clay coves and cool dry limestone. Quiet broad shores contrast with shadowed backshore rock crosscuts.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "coreStyle": {
+          "theme": "core:scene-geometry-neutral",
+          "decorationDensity": 0.06,
+          "palette": {
+            "base": "#818d8c",
+            "secondary": "#626f72",
+            "line": "#34494e",
+            "accent": "#d0c49a",
+            "emissive": "#749a9d",
+            "outline": "#15282f",
+            "leaf": "#607d76",
+            "stem": "#777963"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#b8d2d2",
+          "ambientIntensity": 0.76
+        },
+        "fog": {
+          "color": "#122f3b",
+          "mode": "vignette-fog",
+          "opacity": 0.17
+        },
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#86b2bf",
+            "strength": 0.045
+          },
+          {
+            "type": "vignette",
+            "strength": 0.16
+          }
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t12",
+        "tags": [
+          "mme",
+          "t12",
+          "w02",
+          "underground-sea"
+        ]
+      },
+      {
+        "id": "t12-ore-workings",
+        "name": "鉱脈と採掘跡 / Ore Workings",
+        "description": "Intact mineral faces, rough stripped tracks and sparse abandoned timber distinguish excavation from the unworked rock envelope.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "coreStyle": {
+          "theme": "core:scene-geometry-neutral",
+          "decorationDensity": 0.14,
+          "palette": {
+            "base": "#a3a28f",
+            "secondary": "#737965",
+            "line": "#3b444b",
+            "accent": "#d7b56a",
+            "emissive": "#7aafb9",
+            "outline": "#22282b",
+            "leaf": "#778c74",
+            "stem": "#706c52"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#d8d5c4",
+          "ambientIntensity": 0.76
+        },
+        "fog": {
+          "color": "#273034",
+          "mode": "vignette-fog",
+          "opacity": 0.13
+        },
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#acc5bf",
+            "strength": 0.035
+          },
+          {
+            "type": "vignette",
+            "strength": 0.13
+          }
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t12",
+        "tags": [
+          "mme",
+          "t12",
+          "w01",
+          "cavern"
+        ]
+      },
+      {
+        "id": "t12-aquifer-branches",
+        "name": "地下水脈の分岐洞 / Branching Aquifer",
+        "description": "Shallow blue seepage branches through pale dry banks and darker exclusion plugs; actual formal drainage remains visible.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "coreStyle": {
+          "theme": "core:scene-geometry-neutral",
+          "decorationDensity": 0.1,
+          "palette": {
+            "base": "#929d91",
+            "secondary": "#667d76",
+            "line": "#354b4b",
+            "accent": "#c8d2ad",
+            "emissive": "#68a2b1",
+            "outline": "#15282f",
+            "leaf": "#607d76",
+            "stem": "#777963"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#d0ddd5",
+          "ambientIntensity": 0.78
+        },
+        "fog": {
+          "color": "#122f3b",
+          "mode": "vignette-fog",
+          "opacity": 0.12
+        },
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#86b2bf",
+            "strength": 0.045
+          },
+          {
+            "type": "vignette",
+            "strength": 0.16
+          }
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t12",
+        "tags": [
+          "mme",
+          "t12",
+          "w04",
+          "aquifer"
+        ]
+      },
+      {
+        "id": "t12-cooling-rind",
+        "name": "溶岩洞の冷却路 / Cooling Rind",
+        "description": "Grey eroded clinker cores, pale smooth cooling rinds and dark exterior basalt shells. Blocked warm volcanic rock contrasts with quiet cool shelves.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "coreStyle": {
+          "theme": "core:scene-geometry-neutral",
+          "decorationDensity": 0.06,
+          "palette": {
+            "base": "#8e8d88",
+            "secondary": "#5b5a5b",
+            "line": "#3e3c40",
+            "accent": "#c8906f",
+            "emissive": "#b46d4d",
+            "outline": "#232227",
+            "leaf": "#666357",
+            "stem": "#706052"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#ded4cb",
+          "ambientIntensity": 0.8
+        },
+        "fog": {
+          "color": "#302a2e",
+          "mode": "vignette-fog",
+          "opacity": 0.11
+        },
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#c3aba2",
+            "strength": 0.025
+          },
+          {
+            "type": "vignette",
+            "strength": 0.12
+          }
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t12",
+        "tags": [
+          "mme",
+          "t12",
+          "w05",
+          "cooling-rind"
+        ]
+      },
+      {
+        "id": "t12-buried-boundary",
+        "name": "埋没都市の層境 / Buried City Strata",
+        "description": "Warm orthogonal paving and brick remnants end against muted silt and rough cavern stone. Empty former courts and broad cut ground remain quiet.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "coreStyle": {
+          "theme": "core:scene-geometry-neutral",
+          "decorationDensity": 0.05,
+          "palette": {
+            "base": "#b5aa91",
+            "secondary": "#817d73",
+            "line": "#4c4b47",
+            "accent": "#d0ba83",
+            "emissive": "#a4afaa",
+            "outline": "#282c2e",
+            "leaf": "#666357",
+            "stem": "#706052"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#d7d1c2",
+          "ambientIntensity": 0.82
+        },
+        "fog": {
+          "color": "#343b3c",
+          "mode": "vignette-fog",
+          "opacity": 0.1
+        },
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#c3aba2",
+            "strength": 0.025
+          },
+          {
+            "type": "vignette",
+            "strength": 0.12
+          }
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t12",
+        "tags": [
+          "mme",
+          "t12",
+          "w06",
+          "buried-city"
+        ]
+      }
+    ],
+    "decorationSets": [],
+    "surfaceTreatmentSets": [],
+    "particleEmitters": []
+  }
+}

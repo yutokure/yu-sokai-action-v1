@@ -1,0 +1,1816 @@
+{
+  "schemaVersion": 1,
+  "atlas": {
+    "id": "fantasy-arcane:atlas-main",
+    "realm": "arcane",
+    "output": "generated/fantasy-realms/fantasy-arcane/assets/tiles/atlas.png",
+    "width": 2048,
+    "height": 2048,
+    "tileWidth": 48,
+    "tileHeight": 48,
+    "stride": 50,
+    "columns": 40
+  },
+  "families": [
+    {
+      "id": "arcane-floor-library-slate",
+      "runtimeId": "floor-00",
+      "kind": "floor",
+      "slot": 0,
+      "name": "書庫の青灰石床",
+      "description": "無限書庫の基礎面。青灰石と控えめな真鍮継手で、歩行可能な床として即読できる。",
+      "material": "blue-gray slate",
+      "localeRoles": [
+        "library",
+        "foundation"
+      ],
+      "connectGroup": "arcane-floor-library",
+      "source": {
+        "id": "arcane-floor-library-slate-source-v1",
+        "path": "sources/floor-library-slate-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-10",
+        "sha256": "e1460b05f7137073e6532ad4baad1325d1f8703162cc500c2a92b5732a31820a",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 書庫の青灰石床: 無限書庫の基礎面。青灰石と控えめな真鍮継手で、歩行可能な床として即読できる。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-10",
+        "sourceSha256": "e1460b05f7137073e6532ad4baad1325d1f8703162cc500c2a92b5732a31820a",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-reading-aisle",
+      "runtimeId": "floor-01",
+      "kind": "floor",
+      "slot": 1,
+      "name": "摩耗した閲覧通路",
+      "description": "書架間の閲覧通路。長年の往来で摩耗した石面を、強い方向線なしで表現する。",
+      "material": "worn archive stone",
+      "localeRoles": [
+        "library",
+        "passage"
+      ],
+      "connectGroup": "arcane-floor-library",
+      "source": {
+        "id": "arcane-floor-reading-aisle-source-v1",
+        "path": "sources/floor-reading-aisle-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-10",
+        "sha256": "8ab2cd21a858a4e315c0e228f1c23695c5273884d5724f06d36e78dffb866e68",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 摩耗した閲覧通路: 書架間の閲覧通路。長年の往来で摩耗した石面を、強い方向線なしで表現する。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1672,
+          "height": 941
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-10",
+        "sourceSha256": "8ab2cd21a858a4e315c0e228f1c23695c5273884d5724f06d36e78dffb866e68",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-brass-index-inlay",
+      "runtimeId": "floor-02",
+      "kind": "floor",
+      "slot": 2,
+      "name": "青銅索引象嵌床",
+      "description": "書庫の索引機構を示す、読める文字を持たない短い青銅象嵌の床。",
+      "material": "slate with brass index inlay",
+      "localeRoles": [
+        "library",
+        "feature"
+      ],
+      "connectGroup": "arcane-floor-library",
+      "source": {
+        "id": "arcane-floor-brass-index-inlay-source-v1",
+        "path": "sources/floor-brass-index-inlay-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-10",
+        "sha256": "9f1bb2162c1d5bb597911a7e714f34f2461cbad59138924eff5556081f17e86a",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 青銅索引象嵌床: 書庫の索引機構を示す、読める文字を持たない短い青銅象嵌の床。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1672,
+          "height": 941
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-10",
+        "sourceSha256": "9f1bb2162c1d5bb597911a7e714f34f2461cbad59138924eff5556081f17e86a",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-dusty-archive-stone",
+      "runtimeId": "floor-03",
+      "kind": "floor",
+      "slot": 3,
+      "name": "埃積る旧書庫床",
+      "description": "使われなくなった書庫区画の石床。薄い埃と補修痕だけを持つ経年面。",
+      "material": "dusty archive stone",
+      "localeRoles": [
+        "library",
+        "aged"
+      ],
+      "connectGroup": "arcane-floor-library",
+      "source": {
+        "id": "arcane-floor-dusty-archive-stone-source-v1",
+        "path": "sources/floor-dusty-archive-stone-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-10",
+        "sha256": "158fbb2bb5e549aed640503884df3d0c38f8f476b4fa29c96bfb7be4a05f42fb",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 埃積る旧書庫床: 使われなくなった書庫区画の石床。薄い埃と補修痕だけを持つ経年面。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-10",
+        "sourceSha256": "158fbb2bb5e549aed640503884df3d0c38f8f476b4fa29c96bfb7be4a05f42fb",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-rune-transit-slate",
+      "runtimeId": "floor-04",
+      "kind": "floor",
+      "slot": 4,
+      "name": "ルーン交通敷石",
+      "description": "転送路localeの基礎面。読める文字を避けた短い発光刻線を含む暗い敷石。",
+      "material": "dark transit slate",
+      "localeRoles": [
+        "transit",
+        "foundation"
+      ],
+      "connectGroup": "arcane-floor-transit",
+      "source": {
+        "id": "arcane-floor-rune-transit-slate-source-v1",
+        "path": "sources/floor-rune-transit-slate-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-10",
+        "sha256": "a962c6198a8861ce0441a630d20c36422f7a3058292f2575cc987320122851e3",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create ルーン交通敷石: 転送路localeの基礎面。読める文字を避けた短い発光刻線を含む暗い敷石。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-10",
+        "sourceSha256": "a962c6198a8861ce0441a630d20c36422f7a3058292f2575cc987320122851e3",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-brass-guide-rail",
+      "runtimeId": "floor-05",
+      "kind": "floor",
+      "slot": 5,
+      "name": "青銅導線路",
+      "description": "転送設備へ向かう通路面。床に埋め込まれた断続的な青銅導線を持つ。",
+      "material": "slate with brass guide rails",
+      "localeRoles": [
+        "transit",
+        "passage"
+      ],
+      "connectGroup": "arcane-floor-transit",
+      "source": {
+        "id": "arcane-floor-brass-guide-rail-source-v1",
+        "path": "sources/floor-brass-guide-rail-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-10",
+        "sha256": "f36dc6764ebbee67e8be0049c46cdac32b5eb73482123a174f3dda36a07f8893",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 青銅導線路: 転送設備へ向かう通路面。床に埋め込まれた断続的な青銅導線を持つ。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-10",
+        "sourceSha256": "f36dc6764ebbee67e8be0049c46cdac32b5eb73482123a174f3dda36a07f8893",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-mana-waypoint",
+      "runtimeId": "floor-06",
+      "kind": "floor",
+      "slot": 6,
+      "name": "魔力節点床",
+      "description": "小さな青い節点金具が分散した転送路の特徴面。中心紋章は持たない。",
+      "material": "mana waypoint stone",
+      "localeRoles": [
+        "transit",
+        "feature"
+      ],
+      "connectGroup": "arcane-floor-transit",
+      "source": {
+        "id": "arcane-floor-mana-waypoint-source-v1",
+        "path": "sources/floor-mana-waypoint-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-10",
+        "sha256": "8f0db4190bb5c9db5f596f511e55ddc94e1531ed2f03e6834735f5dc1d20483f",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 魔力節点床: 小さな青い節点金具が分散した転送路の特徴面。中心紋章は持たない。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-10",
+        "sourceSha256": "8f0db4190bb5c9db5f596f511e55ddc94e1531ed2f03e6834735f5dc1d20483f",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-worn-transit-stone",
+      "runtimeId": "floor-07",
+      "kind": "floor",
+      "slot": 7,
+      "name": "摩耗した転送路",
+      "description": "停止した転送路の経年面。摩耗、鈍い導線、弱い残光で履歴を示す。",
+      "material": "worn transit stone",
+      "localeRoles": [
+        "transit",
+        "aged"
+      ],
+      "connectGroup": "arcane-floor-transit",
+      "source": {
+        "id": "arcane-floor-worn-transit-stone-source-v1",
+        "path": "sources/floor-worn-transit-stone-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-10",
+        "sha256": "3e52f9871c1f1758224455ee96c5dc30d2a215d371537b2e6d0a623ab5b8a439",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 摩耗した転送路: 停止した転送路の経年面。摩耗、鈍い導線、弱い残光で履歴を示す。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-10",
+        "sourceSha256": "3e52f9871c1f1758224455ee96c5dc30d2a215d371537b2e6d0a623ab5b8a439",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-crystal-scar-stone",
+      "runtimeId": "floor-08",
+      "kind": "floor",
+      "slot": 8,
+      "name": "紫晶亀裂床",
+      "description": "紫晶亀裂localeの基礎面。細い紫の亀裂を含むが歩行床の明度を維持する。",
+      "material": "crystal-scarred stone",
+      "localeRoles": [
+        "crystal-scar",
+        "foundation"
+      ],
+      "connectGroup": "arcane-floor-crystal-scar",
+      "source": {
+        "id": "arcane-floor-crystal-scar-stone-source-v1",
+        "path": "sources/floor-crystal-scar-stone-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-10",
+        "sha256": "2da1d9c70987b662ee30f2bc5887ba177998feb93be726733b6981830a485e7d",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 紫晶亀裂床: 紫晶亀裂localeの基礎面。細い紫の亀裂を含むが歩行床の明度を維持する。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-10",
+        "sourceSha256": "2da1d9c70987b662ee30f2bc5887ba177998feb93be726733b6981830a485e7d",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-leakage-channel",
+      "runtimeId": "floor-09",
+      "kind": "floor",
+      "slot": 9,
+      "name": "魔力漏出導路",
+      "description": "魔力漏出域の通路面。細い流路と分散した漏出痕で方向を示しすぎない。",
+      "material": "mana leakage channel stone",
+      "localeRoles": [
+        "crystal-scar",
+        "passage"
+      ],
+      "connectGroup": "arcane-floor-crystal-scar",
+      "source": {
+        "id": "arcane-floor-leakage-channel-source-v1",
+        "path": "sources/floor-leakage-channel-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-10",
+        "sha256": "67eef9e7ef39583727e6a6a3dddab43263b583f7409e1f3ea21ae3c34abf9790",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 魔力漏出導路: 魔力漏出域の通路面。細い流路と分散した漏出痕で方向を示しすぎない。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-10",
+        "sourceSha256": "67eef9e7ef39583727e6a6a3dddab43263b583f7409e1f3ea21ae3c34abf9790",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-violet-residue",
+      "runtimeId": "floor-10",
+      "kind": "floor",
+      "slot": 10,
+      "name": "紫光残滓床",
+      "description": "紫色の魔力残滓が局所的に染みた特徴面。危険床ではなく通常床として読む。",
+      "material": "violet residue stone",
+      "localeRoles": [
+        "crystal-scar",
+        "feature"
+      ],
+      "connectGroup": "arcane-floor-crystal-scar",
+      "source": {
+        "id": "arcane-floor-violet-residue-source-v1",
+        "path": "sources/floor-violet-residue-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-10",
+        "sha256": "a135c0bf17f0a9350d2eb880f30b59448aa6b8e46f37cf6d0af7e1ee1d9374c6",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 紫光残滓床: 紫色の魔力残滓が局所的に染みた特徴面。危険床ではなく通常床として読む。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-10",
+        "sourceSha256": "a135c0bf17f0a9350d2eb880f30b59448aa6b8e46f37cf6d0af7e1ee1d9374c6",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-quenched-crack",
+      "runtimeId": "floor-11",
+      "kind": "floor",
+      "slot": 11,
+      "name": "封止済み亀裂床",
+      "description": "封止材で冷却された古い亀裂の経年面。発光は弱く、開口部を作らない。",
+      "material": "quenched cracked stone",
+      "localeRoles": [
+        "crystal-scar",
+        "aged"
+      ],
+      "connectGroup": "arcane-floor-crystal-scar",
+      "source": {
+        "id": "arcane-floor-quenched-crack-source-v1",
+        "path": "sources/floor-quenched-crack-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-10",
+        "sha256": "5ab678b3de79340238da8ea901c71764fbcf47d998577044e9b3d63c2c2bc004",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 封止済み亀裂床: 封止材で冷却された古い亀裂の経年面。発光は弱く、開口部を作らない。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-10",
+        "sourceSha256": "5ab678b3de79340238da8ea901c71764fbcf47d998577044e9b3d63c2c2bc004",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-ritual-porcelain",
+      "runtimeId": "floor-12",
+      "kind": "floor",
+      "slot": 12,
+      "name": "白磁儀式床",
+      "description": "儀式室localeの基礎面。白磁質の石と青灰色の継ぎで清浄な床を示す。",
+      "material": "ritual porcelain stone",
+      "localeRoles": [
+        "ritual-chamber",
+        "foundation"
+      ],
+      "connectGroup": "arcane-floor-ritual-chamber",
+      "source": {
+        "id": "arcane-floor-ritual-porcelain-source-v1",
+        "path": "sources/floor-ritual-porcelain-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-10",
+        "sha256": "0cd8403bd03e67fee0bbc1d8f6748eedcc50f791ec81ef0235dfe817741fb05f",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 白磁儀式床: 儀式室localeの基礎面。白磁質の石と青灰色の継ぎで清浄な床を示す。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-10",
+        "sourceSha256": "0cd8403bd03e67fee0bbc1d8f6748eedcc50f791ec81ef0235dfe817741fb05f",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-concentric-conduit",
+      "runtimeId": "floor-13",
+      "kind": "floor",
+      "slot": 13,
+      "name": "環状導線床",
+      "description": "儀式室の通路面。完全な円を作らない短い環状導線片を分散配置する。",
+      "material": "porcelain with fragmented conduits",
+      "localeRoles": [
+        "ritual-chamber",
+        "passage"
+      ],
+      "connectGroup": "arcane-floor-ritual-chamber",
+      "source": {
+        "id": "arcane-floor-concentric-conduit-source-v1",
+        "path": "sources/floor-concentric-conduit-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-10",
+        "sha256": "a3464ef4659a9fdcda5c7a805e99827aef474097373be95284e7f8b2e095545c",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 環状導線床: 儀式室の通路面。完全な円を作らない短い環状導線片を分散配置する。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1672,
+          "height": 941
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-10",
+        "sourceSha256": "a3464ef4659a9fdcda5c7a805e99827aef474097373be95284e7f8b2e095545c",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-cyan-focus-stone",
+      "runtimeId": "floor-14",
+      "kind": "floor",
+      "slot": 14,
+      "name": "青晶焦点床",
+      "description": "小さな青晶焦点が分散した儀式室の特徴面。巨大な中心物は持たない。",
+      "material": "cyan focus stone",
+      "localeRoles": [
+        "ritual-chamber",
+        "feature"
+      ],
+      "connectGroup": "arcane-floor-ritual-chamber",
+      "source": {
+        "id": "arcane-floor-cyan-focus-stone-source-v1",
+        "path": "sources/floor-cyan-focus-stone-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-10",
+        "sha256": "23fd893241a356e09c68d7065461ca5a6b2b08c0990282ce361ebbf2c1e11fc5",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 青晶焦点床: 小さな青晶焦点が分散した儀式室の特徴面。巨大な中心物は持たない。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-10",
+        "sourceSha256": "23fd893241a356e09c68d7065461ca5a6b2b08c0990282ce361ebbf2c1e11fc5",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-repaired-circle",
+      "runtimeId": "floor-15",
+      "kind": "floor",
+      "slot": 15,
+      "name": "修復された儀式環床",
+      "description": "破損した儀式環を短い非連続の真鍮弧で修復した経年面。完全円はない。",
+      "material": "repaired ritual stone",
+      "localeRoles": [
+        "ritual-chamber",
+        "aged"
+      ],
+      "connectGroup": "arcane-floor-ritual-chamber",
+      "source": {
+        "id": "arcane-floor-repaired-circle-source-v1",
+        "path": "sources/floor-repaired-circle-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "d402e972f34ac756e4b9b383af089e35f46035b9d2e03261110c8b1caedb4632",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 修復された儀式環床: 破損した儀式環を短い非連続の真鍮弧で修復した経年面。完全円はない。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "d402e972f34ac756e4b9b383af089e35f46035b9d2e03261110c8b1caedb4632",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回の同心円が強すぎたため、完全円を短い非連続弧へ崩す単一論点の再生成後に採用。"
+      }
+    },
+    {
+      "id": "arcane-floor-observatory-slate",
+      "runtimeId": "floor-16",
+      "kind": "floor",
+      "slot": 16,
+      "name": "星見台石床",
+      "description": "星見台localeの基礎面。小さな星点と薄い非言語の測線だけを持つ。",
+      "material": "midnight observatory slate",
+      "localeRoles": [
+        "observatory",
+        "foundation"
+      ],
+      "connectGroup": "arcane-floor-observatory",
+      "source": {
+        "id": "arcane-floor-observatory-slate-source-v1",
+        "path": "sources/floor-observatory-slate-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "7f1601be42eb90ef4900661e748ff69c601198d43d72735728d09ee300cadd8b",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 星見台石床: 星見台localeの基礎面。小さな星点と薄い非言語の測線だけを持つ。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "7f1601be42eb90ef4900661e748ff69c601198d43d72735728d09ee300cadd8b",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-gear-track-floor",
+      "runtimeId": "floor-17",
+      "kind": "floor",
+      "slot": 17,
+      "name": "機巧歯車軌道床",
+      "description": "工房へ続く通路面。埋込み式の短い歯付き軌道が多方向へ分散する。",
+      "material": "stone with flush gear tracks",
+      "localeRoles": [
+        "observatory",
+        "passage"
+      ],
+      "connectGroup": "arcane-floor-observatory",
+      "source": {
+        "id": "arcane-floor-gear-track-floor-source-v1",
+        "path": "sources/floor-gear-track-floor-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "b1a5a4233808566338eb07f6a047e6d386bf36a64352cc8301fd00d969cd83ab",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 機巧歯車軌道床: 工房へ続く通路面。埋込み式の短い歯付き軌道が多方向へ分散する。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "b1a5a4233808566338eb07f6a047e6d386bf36a64352cc8301fd00d969cd83ab",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-star-chart-brass",
+      "runtimeId": "floor-18",
+      "kind": "floor",
+      "slot": 18,
+      "name": "星図青銅象嵌床",
+      "description": "文字のない抽象的な星点と短い結線を持つ星見台の特徴面。",
+      "material": "slate with abstract star-chart brass",
+      "localeRoles": [
+        "observatory",
+        "feature"
+      ],
+      "connectGroup": "arcane-floor-observatory",
+      "source": {
+        "id": "arcane-floor-star-chart-brass-source-v1",
+        "path": "sources/floor-star-chart-brass-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "22dddd36c512c9272f9947e9321834d3730fe0f1a02a5fb06e6a5631f6898b5c",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 星図青銅象嵌床: 文字のない抽象的な星点と短い結線を持つ星見台の特徴面。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "22dddd36c512c9272f9947e9321834d3730fe0f1a02a5fb06e6a5631f6898b5c",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-cooled-workshop-floor",
+      "runtimeId": "floor-19",
+      "kind": "floor",
+      "slot": 19,
+      "name": "冷えた工房床",
+      "description": "停止した機巧工房の経年面。煤、冷却痕、床面と同高の補修板を持つ。",
+      "material": "cooled workshop stone and metal",
+      "localeRoles": [
+        "observatory",
+        "aged"
+      ],
+      "connectGroup": "arcane-floor-observatory",
+      "source": {
+        "id": "arcane-floor-cooled-workshop-floor-source-v1",
+        "path": "sources/floor-cooled-workshop-floor-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "85d4810ece5c6050f5db159dd044a09cec03465fabe3400ac90e10c5ad940380",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 冷えた工房床: 停止した機巧工房の経年面。煤、冷却痕、床面と同高の補修板を持つ。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "85d4810ece5c6050f5db159dd044a09cec03465fabe3400ac90e10c5ad940380",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-lost-academy-road",
+      "runtimeId": "floor-20",
+      "kind": "floor",
+      "slot": 20,
+      "name": "失われた学院古道",
+      "description": "学院区画を横断する共有古道。摩耗した石と少数の案内鋲を持つ。",
+      "material": "weathered academy road stone",
+      "localeRoles": [
+        "shared",
+        "old-road"
+      ],
+      "connectGroup": "arcane-floor-lost-academy-road",
+      "source": {
+        "id": "arcane-floor-lost-academy-road-source-v1",
+        "path": "sources/floor-lost-academy-road-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "bcb3e89c4bc00a1a1de54c6b18be11e9bba0f59fd0affc2794fcc1f6a069ba74",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 失われた学院古道: 学院区画を横断する共有古道。摩耗した石と少数の案内鋲を持つ。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "bcb3e89c4bc00a1a1de54c6b18be11e9bba0f59fd0affc2794fcc1f6a069ba74",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-neutral-transition-stone",
+      "runtimeId": "floor-21",
+      "kind": "floor",
+      "slot": 21,
+      "name": "中性遷移石床",
+      "description": "各localeを自然につなぐ低彩度の共有遷移床。局所紋章を持たない。",
+      "material": "neutral transition stone",
+      "localeRoles": [
+        "shared",
+        "transition"
+      ],
+      "connectGroup": "arcane-floor-neutral-transition-stone",
+      "source": {
+        "id": "arcane-floor-neutral-transition-stone-source-v1",
+        "path": "sources/floor-neutral-transition-stone-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "19fdc742d61de59b970402c675d042e6a2cd320f48cdc5c5d9a04ccd1cc34f5c",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 中性遷移石床: 各localeを自然につなぐ低彩度の共有遷移床。局所紋章を持たない。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "19fdc742d61de59b970402c675d042e6a2cd320f48cdc5c5d9a04ccd1cc34f5c",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-ancient-ring-paving",
+      "runtimeId": "floor-22",
+      "kind": "floor",
+      "slot": 22,
+      "name": "古代環状舗装",
+      "description": "古代円堂の痕跡を示す共有床。中心を持たない断続的な曲線舗装だけを残す。",
+      "material": "fragmented ancient ring paving",
+      "localeRoles": [
+        "shared",
+        "origin-ring"
+      ],
+      "connectGroup": "arcane-floor-ancient-ring-paving",
+      "source": {
+        "id": "arcane-floor-ancient-ring-paving-source-v1",
+        "path": "sources/floor-ancient-ring-paving-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "8cda48fa8024dd87bde4f693988b64fb1912005a7bceaf259096e14da12ca8e2",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 古代環状舗装: 古代円堂の痕跡を示す共有床。中心を持たない断続的な曲線舗装だけを残す。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "8cda48fa8024dd87bde4f693988b64fb1912005a7bceaf259096e14da12ca8e2",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-floor-afterglow-laboratory-floor",
+      "runtimeId": "floor-23",
+      "kind": "floor",
+      "slot": 23,
+      "name": "残光実験室床",
+      "description": "実験後の弱い残光を亀裂沿いに残した共有床。危険床ほど明るくない。",
+      "material": "afterglow laboratory stone",
+      "localeRoles": [
+        "shared",
+        "afterglow"
+      ],
+      "connectGroup": "arcane-floor-afterglow-laboratory-floor",
+      "source": {
+        "id": "arcane-floor-afterglow-laboratory-floor-source-v1",
+        "path": "sources/floor-afterglow-laboratory-floor-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "671e6599f9a5cc02c07ac6c682de7666b757c5f7f6ddc386c5267d0fcd88f1f9",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game floor material-family source texture. Create 残光実験室床: 実験後の弱い残光を亀裂沿いに残した共有床。危険床ほど明るくない。 Match the Arcane style anchor palette only. Keep one continuous walkable material at uniform scale, readable at 48px, suitable for non-mirrored offset crops and periodic repetition. No large centerpiece, complete circle, radial symmetry, mirrored or kaleidoscopic pattern, perspective, raised wall, props, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "671e6599f9a5cc02c07ac6c682de7666b757c5f7f6ddc386c5267d0fcd88f1f9",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、床判読性、視点、反復適性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-wall-library-masonry-wall",
+      "runtimeId": "wall-00",
+      "kind": "wall",
+      "slot": 0,
+      "name": "書庫組積壁",
+      "description": "書庫を区切る厚い青黒色組積壁。幅広い面取りと深い目地を持つ。",
+      "material": "dark library masonry",
+      "localeRoles": [
+        "library",
+        "foundation"
+      ],
+      "connectGroup": "arcane-walls",
+      "source": {
+        "id": "arcane-wall-library-masonry-wall-source-v1",
+        "path": "sources/wall-library-masonry-wall-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "274221e6dd8feaa5e58c97ff59a62b5ba21087e5857b0c6a5ea0d8010d8c953a",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game wall-cap material-family source texture. Create 書庫組積壁: 書庫を区切る厚い青黒色組積壁。幅広い面取りと深い目地を持つ。 Match the Arcane style anchor palette only. Keep one dense, coarse, heavy structural material at uniform scale, readable at 48px and reusable for all 47 directional wall masks. No floor-like paving, centerpiece, radial symmetry, mirrored pattern, perspective, separate objects, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "274221e6dd8feaa5e58c97ff59a62b5ba21087e5857b0c6a5ea0d8010d8c953a",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、壁判読性、視点、単一材質性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-wall-bookcase-bulkhead",
+      "runtimeId": "wall-01",
+      "kind": "wall",
+      "slot": 1,
+      "name": "書架隔壁",
+      "description": "木梁、青石、真鍮締結具を一体化した不規則な書庫隔壁。",
+      "material": "indigo timber stone bulkhead",
+      "localeRoles": [
+        "library",
+        "feature"
+      ],
+      "connectGroup": "arcane-walls",
+      "source": {
+        "id": "arcane-wall-bookcase-bulkhead-source-v1",
+        "path": "sources/wall-bookcase-bulkhead-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "a42bd7fb72f993ab6c5a342843fc8c7bdbc49a1f54da53addfe861d2f4eaa57a",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game wall-cap material-family source texture. Create 書架隔壁: 木梁、青石、真鍮締結具を一体化した不規則な書庫隔壁。 Match the Arcane style anchor palette only. Keep one dense, coarse, heavy structural material at uniform scale, readable at 48px and reusable for all 47 directional wall masks. No floor-like paving, centerpiece, radial symmetry, mirrored pattern, perspective, separate objects, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "a42bd7fb72f993ab6c5a342843fc8c7bdbc49a1f54da53addfe861d2f4eaa57a",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初回の中央対称格子を不採用とし、材質を保ったまま梁配置の対称性だけを崩す再生成後に採用。"
+      }
+    },
+    {
+      "id": "arcane-wall-archive-pillar-wall",
+      "runtimeId": "wall-02",
+      "kind": "wall",
+      "slot": 2,
+      "name": "書庫柱壁",
+      "description": "柱頭と控壁の重量感を持つ、深い継ぎ目の書庫構造壁。",
+      "material": "reinforced archive pillar masonry",
+      "localeRoles": [
+        "library",
+        "aged"
+      ],
+      "connectGroup": "arcane-walls",
+      "source": {
+        "id": "arcane-wall-archive-pillar-wall-source-v1",
+        "path": "sources/wall-archive-pillar-wall-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "5f8bd1e3293e5dbd8cf666350e2c82366a15cc50d20cb586c2998cf81d749c26",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game wall-cap material-family source texture. Create 書庫柱壁: 柱頭と控壁の重量感を持つ、深い継ぎ目の書庫構造壁。 Match the Arcane style anchor palette only. Keep one dense, coarse, heavy structural material at uniform scale, readable at 48px and reusable for all 47 directional wall masks. No floor-like paving, centerpiece, radial symmetry, mirrored pattern, perspective, separate objects, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "5f8bd1e3293e5dbd8cf666350e2c82366a15cc50d20cb586c2998cf81d749c26",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、壁判読性、視点、単一材質性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-wall-rune-rail-barrier",
+      "runtimeId": "wall-03",
+      "kind": "wall",
+      "slot": 3,
+      "name": "導線防壁",
+      "description": "短い青晶導線を真鍮金具で固定した転送路の防壁。読めるルーンはない。",
+      "material": "cyan rail barrier masonry",
+      "localeRoles": [
+        "transit",
+        "foundation"
+      ],
+      "connectGroup": "arcane-walls",
+      "source": {
+        "id": "arcane-wall-rune-rail-barrier-source-v1",
+        "path": "sources/wall-rune-rail-barrier-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "a6582813ead17c137d5f85421d6e60e5132b2bc9be265294f5a14b005dab6226",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game wall-cap material-family source texture. Create 導線防壁: 短い青晶導線を真鍮金具で固定した転送路の防壁。読めるルーンはない。 Match the Arcane style anchor palette only. Keep one dense, coarse, heavy structural material at uniform scale, readable at 48px and reusable for all 47 directional wall masks. No floor-like paving, centerpiece, radial symmetry, mirrored pattern, perspective, separate objects, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "a6582813ead17c137d5f85421d6e60e5132b2bc9be265294f5a14b005dab6226",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、壁判読性、視点、単一材質性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-wall-brass-transit-wall",
+      "runtimeId": "wall-04",
+      "kind": "wall",
+      "slot": 4,
+      "name": "青銅転送壁",
+      "description": "幅広いリベット留め青銅板を載せた機械的な転送路壁。",
+      "material": "brass transit bulkhead",
+      "localeRoles": [
+        "transit",
+        "feature"
+      ],
+      "connectGroup": "arcane-walls",
+      "source": {
+        "id": "arcane-wall-brass-transit-wall-source-v1",
+        "path": "sources/wall-brass-transit-wall-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "0cb7caa21d8d1490a4625a272b626bec2494a26d97b5fe2b266d06a04be45447",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game wall-cap material-family source texture. Create 青銅転送壁: 幅広いリベット留め青銅板を載せた機械的な転送路壁。 Match the Arcane style anchor palette only. Keep one dense, coarse, heavy structural material at uniform scale, readable at 48px and reusable for all 47 directional wall masks. No floor-like paving, centerpiece, radial symmetry, mirrored pattern, perspective, separate objects, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "0cb7caa21d8d1490a4625a272b626bec2494a26d97b5fe2b266d06a04be45447",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、壁判読性、視点、単一材質性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-wall-warded-stone-wall",
+      "runtimeId": "wall-05",
+      "kind": "wall",
+      "slot": 5,
+      "name": "封印石壁",
+      "description": "小型青晶封印具と白い縁封止を持つ、侵入を拒む濃紺石壁。",
+      "material": "warded indigo masonry",
+      "localeRoles": [
+        "transit",
+        "aged"
+      ],
+      "connectGroup": "arcane-walls",
+      "source": {
+        "id": "arcane-wall-warded-stone-wall-source-v1",
+        "path": "sources/wall-warded-stone-wall-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "c2bf517e1c2607466db6f922906f21347783c69fdfa648234997cfd1784e53dc",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game wall-cap material-family source texture. Create 封印石壁: 小型青晶封印具と白い縁封止を持つ、侵入を拒む濃紺石壁。 Match the Arcane style anchor palette only. Keep one dense, coarse, heavy structural material at uniform scale, readable at 48px and reusable for all 47 directional wall masks. No floor-like paving, centerpiece, radial symmetry, mirrored pattern, perspective, separate objects, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "c2bf517e1c2607466db6f922906f21347783c69fdfa648234997cfd1784e53dc",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、壁判読性、視点、単一材質性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-wall-crystal-growth-wall",
+      "runtimeId": "wall-06",
+      "kind": "wall",
+      "slot": 6,
+      "name": "紫晶成長壁",
+      "description": "紫晶の低い稜が岩壁へ融合した、明確に歩行不能な成長壁。",
+      "material": "violet crystal fused rock",
+      "localeRoles": [
+        "crystal-scar",
+        "foundation"
+      ],
+      "connectGroup": "arcane-walls",
+      "source": {
+        "id": "arcane-wall-crystal-growth-wall-source-v1",
+        "path": "sources/wall-crystal-growth-wall-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "7977a5d61a0aa8cbc9d2d47552442f0ecbdb2026f388cbc42eb3f4353aed12df",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game wall-cap material-family source texture. Create 紫晶成長壁: 紫晶の低い稜が岩壁へ融合した、明確に歩行不能な成長壁。 Match the Arcane style anchor palette only. Keep one dense, coarse, heavy structural material at uniform scale, readable at 48px and reusable for all 47 directional wall masks. No floor-like paving, centerpiece, radial symmetry, mirrored pattern, perspective, separate objects, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "7977a5d61a0aa8cbc9d2d47552442f0ecbdb2026f388cbc42eb3f4353aed12df",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、壁判読性、視点、単一材質性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-wall-fractured-mana-bulkhead",
+      "runtimeId": "wall-07",
+      "kind": "wall",
+      "slot": 7,
+      "name": "破砕魔力隔壁",
+      "description": "裂けた装甲石を多数の真鍮締結帯で拘束した損傷隔壁。",
+      "material": "fractured armored stone",
+      "localeRoles": [
+        "crystal-scar",
+        "feature"
+      ],
+      "connectGroup": "arcane-walls",
+      "source": {
+        "id": "arcane-wall-fractured-mana-bulkhead-source-v1",
+        "path": "sources/wall-fractured-mana-bulkhead-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "38b331b7c3593710f0a80366c5f2dd88af5238e420598dec3e72a9a40137034d",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game wall-cap material-family source texture. Create 破砕魔力隔壁: 裂けた装甲石を多数の真鍮締結帯で拘束した損傷隔壁。 Match the Arcane style anchor palette only. Keep one dense, coarse, heavy structural material at uniform scale, readable at 48px and reusable for all 47 directional wall masks. No floor-like paving, centerpiece, radial symmetry, mirrored pattern, perspective, separate objects, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "38b331b7c3593710f0a80366c5f2dd88af5238e420598dec3e72a9a40137034d",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、壁判読性、視点、単一材質性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-wall-sealed-leak-wall",
+      "runtimeId": "wall-08",
+      "kind": "wall",
+      "slot": 8,
+      "name": "漏出封止壁",
+      "description": "青白い充填材と暗い補修板で魔力漏出を封じた重量壁。",
+      "material": "sealed leak masonry",
+      "localeRoles": [
+        "crystal-scar",
+        "aged"
+      ],
+      "connectGroup": "arcane-walls",
+      "source": {
+        "id": "arcane-wall-sealed-leak-wall-source-v1",
+        "path": "sources/wall-sealed-leak-wall-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "21b0eab8929cae280146e8bbfed5b23fd4a9d1b738ff90dc4990b7f840a6e51d",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game wall-cap material-family source texture. Create 漏出封止壁: 青白い充填材と暗い補修板で魔力漏出を封じた重量壁。 Match the Arcane style anchor palette only. Keep one dense, coarse, heavy structural material at uniform scale, readable at 48px and reusable for all 47 directional wall masks. No floor-like paving, centerpiece, radial symmetry, mirrored pattern, perspective, separate objects, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "21b0eab8929cae280146e8bbfed5b23fd4a9d1b738ff90dc4990b7f840a6e51d",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、壁判読性、視点、単一材質性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-wall-ritual-chamber-wall",
+      "runtimeId": "wall-09",
+      "kind": "wall",
+      "slot": 9,
+      "name": "儀式室壁",
+      "description": "白い笠石と断片的な儀礼溝を持つ、濃紺の儀式室構造壁。",
+      "material": "ritual chamber masonry",
+      "localeRoles": [
+        "ritual-chamber",
+        "foundation"
+      ],
+      "connectGroup": "arcane-walls",
+      "source": {
+        "id": "arcane-wall-ritual-chamber-wall-source-v1",
+        "path": "sources/wall-ritual-chamber-wall-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "54c54783e7d84f6ba144398011eaae6576600cb432aba9b0587de9244bb7d384",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game wall-cap material-family source texture. Create 儀式室壁: 白い笠石と断片的な儀礼溝を持つ、濃紺の儀式室構造壁。 Match the Arcane style anchor palette only. Keep one dense, coarse, heavy structural material at uniform scale, readable at 48px and reusable for all 47 directional wall masks. No floor-like paving, centerpiece, radial symmetry, mirrored pattern, perspective, separate objects, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "54c54783e7d84f6ba144398011eaae6576600cb432aba9b0587de9244bb7d384",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、壁判読性、視点、単一材質性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-wall-porcelain-brass-partition",
+      "runtimeId": "wall-10",
+      "kind": "wall",
+      "slot": 10,
+      "name": "白磁青銅隔壁",
+      "description": "厚い白磁質キャップと幅広い青銅肋を組み合わせた儀式室隔壁。",
+      "material": "porcelain brass partition",
+      "localeRoles": [
+        "ritual-chamber",
+        "feature"
+      ],
+      "connectGroup": "arcane-walls",
+      "source": {
+        "id": "arcane-wall-porcelain-brass-partition-source-v1",
+        "path": "sources/wall-porcelain-brass-partition-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "ccb165ae50a83f13a2e983888c1a0662da45daddc89a0c8b2725ccc8ec947f02",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game wall-cap material-family source texture. Create 白磁青銅隔壁: 厚い白磁質キャップと幅広い青銅肋を組み合わせた儀式室隔壁。 Match the Arcane style anchor palette only. Keep one dense, coarse, heavy structural material at uniform scale, readable at 48px and reusable for all 47 directional wall masks. No floor-like paving, centerpiece, radial symmetry, mirrored pattern, perspective, separate objects, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "ccb165ae50a83f13a2e983888c1a0662da45daddc89a0c8b2725ccc8ec947f02",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、壁判読性、視点、単一材質性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-wall-focus-crystal-boundary",
+      "runtimeId": "wall-11",
+      "kind": "wall",
+      "slot": 11,
+      "name": "焦点晶境界壁",
+      "description": "真鍮籠へ収めた小型青晶レンズを分散配置した封じ込め壁。",
+      "material": "caged focus crystal masonry",
+      "localeRoles": [
+        "ritual-chamber",
+        "aged"
+      ],
+      "connectGroup": "arcane-walls",
+      "source": {
+        "id": "arcane-wall-focus-crystal-boundary-source-v1",
+        "path": "sources/wall-focus-crystal-boundary-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "375cd61e80a4f63d6324199de806bbd8c3f12dfe78f62771145789a05a3dddf1",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game wall-cap material-family source texture. Create 焦点晶境界壁: 真鍮籠へ収めた小型青晶レンズを分散配置した封じ込め壁。 Match the Arcane style anchor palette only. Keep one dense, coarse, heavy structural material at uniform scale, readable at 48px and reusable for all 47 directional wall masks. No floor-like paving, centerpiece, radial symmetry, mirrored pattern, perspective, separate objects, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "375cd61e80a4f63d6324199de806bbd8c3f12dfe78f62771145789a05a3dddf1",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、壁判読性、視点、単一材質性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-wall-observatory-wall",
+      "runtimeId": "wall-12",
+      "kind": "wall",
+      "slot": 12,
+      "name": "星見台壁",
+      "description": "小さな星点金具と断続曲線レールを持つ厚い星見台石壁。",
+      "material": "observatory cap masonry",
+      "localeRoles": [
+        "observatory",
+        "foundation"
+      ],
+      "connectGroup": "arcane-walls",
+      "source": {
+        "id": "arcane-wall-observatory-wall-source-v1",
+        "path": "sources/wall-observatory-wall-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "ccc7c653faffa54c42110e5efc92e09ab9d6d01d2c97c081726a83493c93b66e",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game wall-cap material-family source texture. Create 星見台壁: 小さな星点金具と断続曲線レールを持つ厚い星見台石壁。 Match the Arcane style anchor palette only. Keep one dense, coarse, heavy structural material at uniform scale, readable at 48px and reusable for all 47 directional wall masks. No floor-like paving, centerpiece, radial symmetry, mirrored pattern, perspective, separate objects, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "ccc7c653faffa54c42110e5efc92e09ab9d6d01d2c97c081726a83493c93b66e",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、壁判読性、視点、単一材質性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-wall-clockwork-archive-wall",
+      "runtimeId": "wall-13",
+      "kind": "wall",
+      "slot": 13,
+      "name": "機巧書庫壁",
+      "description": "部分歯列と真鍮機構覆いを石壁へ組み込んだ機巧書庫壁。",
+      "material": "clockwork archive armor",
+      "localeRoles": [
+        "observatory",
+        "feature"
+      ],
+      "connectGroup": "arcane-walls",
+      "source": {
+        "id": "arcane-wall-clockwork-archive-wall-source-v1",
+        "path": "sources/wall-clockwork-archive-wall-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "be5607c25d93f42f018e5e2f5f59565412d32ad4d0269350668faa0e012883cd",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game wall-cap material-family source texture. Create 機巧書庫壁: 部分歯列と真鍮機構覆いを石壁へ組み込んだ機巧書庫壁。 Match the Arcane style anchor palette only. Keep one dense, coarse, heavy structural material at uniform scale, readable at 48px and reusable for all 47 directional wall masks. No floor-like paving, centerpiece, radial symmetry, mirrored pattern, perspective, separate objects, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "be5607c25d93f42f018e5e2f5f59565412d32ad4d0269350668faa0e012883cd",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、壁判読性、視点、単一材質性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-wall-cooled-lab-wall",
+      "runtimeId": "wall-14",
+      "kind": "wall",
+      "slot": 14,
+      "name": "冷却実験室壁",
+      "description": "煤けた金属板、停止ベント、冷却析出物を持つ休止中の実験室壁。",
+      "material": "cooled laboratory bulkhead",
+      "localeRoles": [
+        "observatory",
+        "aged"
+      ],
+      "connectGroup": "arcane-walls",
+      "source": {
+        "id": "arcane-wall-cooled-lab-wall-source-v1",
+        "path": "sources/wall-cooled-lab-wall-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "1b0d110bc9c1902a55c9011cd5403b2ff901a30d30f879619c267563e7ebc701",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game wall-cap material-family source texture. Create 冷却実験室壁: 煤けた金属板、停止ベント、冷却析出物を持つ休止中の実験室壁。 Match the Arcane style anchor palette only. Keep one dense, coarse, heavy structural material at uniform scale, readable at 48px and reusable for all 47 directional wall masks. No floor-like paving, centerpiece, radial symmetry, mirrored pattern, perspective, separate objects, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "1b0d110bc9c1902a55c9011cd5403b2ff901a30d30f879619c267563e7ebc701",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、壁判読性、視点、単一材質性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    },
+    {
+      "id": "arcane-wall-ancient-academy-boundary",
+      "runtimeId": "wall-15",
+      "kind": "wall",
+      "slot": 15,
+      "name": "古学院境界壁",
+      "description": "巨大な青灰色笠石と深い目地で原点境界を示す共有基礎壁。",
+      "material": "ancient academy foundation",
+      "localeRoles": [
+        "shared",
+        "origin-boundary"
+      ],
+      "connectGroup": "arcane-walls",
+      "source": {
+        "id": "arcane-wall-ancient-academy-boundary-source-v1",
+        "path": "sources/wall-ancient-academy-boundary-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-11",
+        "sha256": "cbcbcc802d9f3d184a73d50c2dc80ef9ed0c92c50273953d434194418c5a9cd0",
+        "prompt": "Use case: stylized-concept. Asset type: strict 90-degree orthographic top-down game wall-cap material-family source texture. Create 古学院境界壁: 巨大な青灰色笠石と深い目地で原点境界を示す共有基礎壁。 Match the Arcane style anchor palette only. Keep one dense, coarse, heavy structural material at uniform scale, readable at 48px and reusable for all 47 directional wall masks. No floor-like paving, centerpiece, radial symmetry, mirrored pattern, perspective, separate objects, characters, readable text, signature, watermark, or existing IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-11",
+        "sourceSha256": "cbcbcc802d9f3d184a73d50c2dc80ef9ed0c92c50273953d434194418c5a9cd0",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "意味一致、壁判読性、視点、単一材質性、文字・透かし・人物・既存IPなしを目視確認。"
+      }
+    }
+  ]
+}

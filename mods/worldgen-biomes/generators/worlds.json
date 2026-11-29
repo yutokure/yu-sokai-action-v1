@@ -1,0 +1,2807 @@
+[
+  {
+    "id": "open-grassland",
+    "name": "Open Grassland",
+    "description": "Broad grassland with long sight lines and sparse natural obstacles.",
+    "tags": [
+      "openland",
+      "grassland",
+      "implement-first"
+    ],
+    "role": "independent",
+    "family": "openland",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "openland-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-dirt",
+      "wall": "wall-earth-bank",
+      "obstacleCoverage": 0.06,
+      "patchScale": 38,
+      "decoration": "core:decor-grass-tuft",
+      "decorationDensity": 0.09
+    },
+    "profile": {
+      "topologyTags": [
+        "open-field"
+      ],
+      "playStyle": [
+        "open"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.grass",
+        "surface.dirt",
+        "wall.earth-bank"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "openland",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "trail-plains",
+    "name": "Trail Plains",
+    "tags": [
+      "openland",
+      "route"
+    ],
+    "role": "independent",
+    "family": "openland",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "openland-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-trail",
+      "routeFloor": true,
+      "routeSpacing": 40,
+      "obstacleCoverage": 0.08,
+      "object": "core:obstacle-broadleaf-tree",
+      "objectDensity": 0.008,
+      "decoration": "core:decor-wildflower-cluster"
+    },
+    "profile": {
+      "topologyTags": [
+        "open-field",
+        "route-network"
+      ],
+      "playStyle": [
+        "open",
+        "linear"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.grass",
+        "surface.trail"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "openland",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "meadow-patches",
+    "name": "Meadow Patches",
+    "tags": [
+      "openland",
+      "meadow"
+    ],
+    "role": "preset",
+    "family": "openland",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "openland-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-moss",
+      "wall": "surface-dense-forest-as-wall",
+      "obstacleCoverage": 0.1,
+      "patchScale": 18,
+      "decoration": "core:decor-flower",
+      "decorationDensity": 0.18
+    },
+    "profile": {
+      "topologyTags": [
+        "open-field",
+        "patches"
+      ],
+      "playStyle": [
+        "open"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.grass",
+        "surface.moss"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "openland",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "farmland-parcels",
+    "name": "Farmland Parcels",
+    "tags": [
+      "openland",
+      "farmland"
+    ],
+    "role": "independent",
+    "family": "openland",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "openland-family",
+    "params": {
+      "floor": "surface-trail",
+      "secondaryFloor": "surface-farmland",
+      "wall": "wall-wood",
+      "parcelSize": 18,
+      "obstacleCoverage": 0.02,
+      "decoration": "core:decor-sunflower",
+      "decorationDensity": 0.08
+    },
+    "profile": {
+      "topologyTags": [
+        "parcels",
+        "open-field"
+      ],
+      "playStyle": [
+        "room-heavy",
+        "open"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.farmland",
+        "surface.trail"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "identity-open-farmland",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "barren-steppe",
+    "name": "Barren Steppe",
+    "tags": [
+      "openland",
+      "barren"
+    ],
+    "role": "preset",
+    "family": "openland",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "openland-family",
+    "params": {
+      "floor": "surface-barren-ground",
+      "secondaryFloor": "surface-rough-rock",
+      "wall": "wall-cliff-rock",
+      "obstacleCoverage": 0.1,
+      "patchScale": 46,
+      "decoration": "core:decor-pebble-cluster",
+      "decorationDensity": 0.05
+    },
+    "profile": {
+      "topologyTags": [
+        "open-field",
+        "barren"
+      ],
+      "playStyle": [
+        "open"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.barren-ground",
+        "surface.rough-rock"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "identity-open-steppe",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "forest-glades",
+    "name": "Forest Glades",
+    "tags": [
+      "forest",
+      "glades",
+      "implement-first"
+    ],
+    "role": "independent",
+    "family": "forest",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "forest-family",
+    "params": {
+      "floor": "surface-forest-floor",
+      "secondaryFloor": "surface-grass",
+      "wall": "surface-dense-forest-as-wall",
+      "secondaryWall": "wall-root",
+      "canopyCoverage": 0.42,
+      "gladeSpacing": 40,
+      "gladeRadius": 9,
+      "object": "core:obstacle-broadleaf-tree",
+      "objectDensity": 0.018,
+      "decoration": "core:decor-moss-patch",
+      "decorationDensity": 0.13
+    },
+    "profile": {
+      "topologyTags": [
+        "glades",
+        "route-network"
+      ],
+      "playStyle": [
+        "hub",
+        "branching"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.forest-floor",
+        "surface.dense-forest.as-wall",
+        "wall.root"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "forest",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "sparse-woodland",
+    "name": "Sparse Woodland",
+    "tags": [
+      "forest",
+      "sparse"
+    ],
+    "role": "preset",
+    "family": "forest",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "forest-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-forest-floor",
+      "wall": "surface-dense-forest-as-wall",
+      "canopyCoverage": 0.25,
+      "gladeSpacing": 36,
+      "gladeRadius": 11,
+      "object": "core:obstacle-broadleaf-tree",
+      "objectDensity": 0.014,
+      "decoration": "core:decor-grass-tuft"
+    },
+    "profile": {
+      "topologyTags": [
+        "woodland",
+        "open-field"
+      ],
+      "playStyle": [
+        "open"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.grass",
+        "surface.forest-floor"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "forest",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "wet-forest",
+    "name": "Wet Forest",
+    "tags": [
+      "forest",
+      "wetland"
+    ],
+    "role": "preset",
+    "family": "forest",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "forest-family",
+    "params": {
+      "floor": "surface-mud",
+      "secondaryFloor": "surface-swamp",
+      "wall": "wall-root",
+      "canopyCoverage": 0.48,
+      "gladeRadius": 7,
+      "object": "core:obstacle-willow-tree",
+      "objectDensity": 0.018,
+      "decoration": "core:decor-reed-clump",
+      "decorationDensity": 0.16
+    },
+    "profile": {
+      "topologyTags": [
+        "woodland",
+        "wetland"
+      ],
+      "playStyle": [
+        "dense",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.mud",
+        "surface.swamp",
+        "wall.root"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-forest-wet",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "dense-forest-labyrinth",
+    "name": "Dense Forest Labyrinth",
+    "tags": [
+      "forest",
+      "dense",
+      "implement-first"
+    ],
+    "role": "independent",
+    "family": "forest",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "forest-family",
+    "params": {
+      "floor": "surface-forest-floor",
+      "secondaryFloor": "surface-moss",
+      "wall": "surface-dense-forest-as-wall",
+      "secondaryWall": "wall-root",
+      "canopyCoverage": 0.66,
+      "gladeSpacing": 52,
+      "gladeRadius": 5,
+      "routeSpacing": 48,
+      "protectedRouteWidth": 1,
+      "object": "core:obstacle-root-cluster",
+      "objectDensity": 0.012,
+      "decoration": "core:decor-tall-grass"
+    },
+    "profile": {
+      "topologyTags": [
+        "forest-maze",
+        "route-network"
+      ],
+      "playStyle": [
+        "dense",
+        "maze-like",
+        "corridor-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.forest-floor",
+        "surface.dense-forest.as-wall",
+        "wall.root"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-forest-thicket",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "rootbound-thicket",
+    "name": "Rootbound Thicket",
+    "tags": [
+      "forest",
+      "rootbound"
+    ],
+    "role": "preset",
+    "family": "forest",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "forest-family",
+    "params": {
+      "floor": "surface-moss",
+      "secondaryFloor": "surface-forest-floor",
+      "wall": "wall-root",
+      "canopyCoverage": 0.61,
+      "gladeRadius": 4,
+      "object": "core:obstacle-root-cluster",
+      "objectDensity": 0.02,
+      "decoration": "core:decor-moss-patch"
+    },
+    "profile": {
+      "topologyTags": [
+        "thicket",
+        "roots"
+      ],
+      "playStyle": [
+        "dense",
+        "corridor-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.moss",
+        "wall.root"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-forest-thicket",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "large-chamber-cave",
+    "name": "Large Chamber Cave",
+    "tags": [
+      "cave",
+      "chambers",
+      "implement-first"
+    ],
+    "role": "independent",
+    "family": "cave",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "cave-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-gravel",
+      "wall": "wall-cave-rock",
+      "topology": "organic",
+      "chamberSpacing": 48,
+      "chamberRadiusScale": 1.55,
+      "tunnelWidth": 3.2,
+      "roughness": 0.08,
+      "decoration": "core:decor-pebble-cluster"
+    },
+    "profile": {
+      "topologyTags": [
+        "cave",
+        "large-chambers"
+      ],
+      "playStyle": [
+        "room-heavy",
+        "open"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.rough-rock",
+        "wall.cave-rock"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "chambers"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-cave-deep",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "branching-cave",
+    "name": "Branching Cave",
+    "tags": [
+      "cave",
+      "branching",
+      "implement-first"
+    ],
+    "role": "independent",
+    "family": "cave",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "cave-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-gravel",
+      "wall": "wall-cave-rock",
+      "topology": "branching",
+      "chamberSpacing": 32,
+      "chamberRadiusScale": 0.82,
+      "tunnelWidth": 1.7,
+      "roughness": 0.13,
+      "decoration": "core:decor-pebble-cluster"
+    },
+    "profile": {
+      "topologyTags": [
+        "cave",
+        "branching"
+      ],
+      "playStyle": [
+        "branching",
+        "corridor-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.rough-rock",
+        "wall.cave-rock"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "chambers"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-cave-deep",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "narrow-tunnel-cave",
+    "name": "Narrow Tunnel Cave",
+    "tags": [
+      "cave",
+      "tunnels"
+    ],
+    "role": "independent",
+    "family": "cave",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "cave-family",
+    "params": {
+      "floor": "surface-gravel",
+      "secondaryFloor": "surface-rough-rock",
+      "wall": "wall-cave-rock",
+      "topology": "branching",
+      "chamberSpacing": 28,
+      "chamberRadiusScale": 0.58,
+      "tunnelWidth": 1.05,
+      "roughness": 0.18
+    },
+    "profile": {
+      "topologyTags": [
+        "cave",
+        "narrow-tunnels"
+      ],
+      "playStyle": [
+        "linear",
+        "corridor-heavy",
+        "dense"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.gravel",
+        "wall.cave-rock"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-cave-deep",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "looping-cave",
+    "name": "Looping Cave",
+    "tags": [
+      "cave",
+      "loops"
+    ],
+    "role": "independent",
+    "family": "cave",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "cave-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-moss",
+      "wall": "wall-cave-rock",
+      "topology": "looping",
+      "chamberSpacing": 34,
+      "chamberRadiusScale": 0.9,
+      "tunnelWidth": 2.1,
+      "roughness": 0.1
+    },
+    "profile": {
+      "topologyTags": [
+        "cave",
+        "loops"
+      ],
+      "playStyle": [
+        "loop-heavy",
+        "branching"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.rough-rock",
+        "wall.cave-rock"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "chambers"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-cave-deep",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "organic-cave",
+    "name": "Organic Cave",
+    "tags": [
+      "cave",
+      "organic"
+    ],
+    "role": "preset",
+    "family": "cave",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "cave-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-moss",
+      "wall": "wall-cave-rock",
+      "topology": "organic",
+      "chamberSpacing": 36,
+      "chamberRadiusScale": 1,
+      "tunnelWidth": 2.2,
+      "roughness": 0.24
+    },
+    "profile": {
+      "topologyTags": [
+        "cave",
+        "organic"
+      ],
+      "playStyle": [
+        "hybrid"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.rough-rock",
+        "wall.cave-rock"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-cave-fungal",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "maze-cave",
+    "name": "Maze Cave",
+    "tags": [
+      "cave",
+      "maze"
+    ],
+    "role": "preset",
+    "family": "cave",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "cave-family",
+    "params": {
+      "floor": "surface-gravel",
+      "secondaryFloor": "surface-rough-rock",
+      "wall": "wall-cave-rock",
+      "topology": "maze",
+      "chamberSpacing": 24,
+      "chamberRadiusScale": 0.62,
+      "tunnelWidth": 1.4,
+      "roughness": 0.08
+    },
+    "profile": {
+      "topologyTags": [
+        "cave",
+        "maze"
+      ],
+      "playStyle": [
+        "maze-like",
+        "corridor-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.gravel",
+        "wall.cave-rock"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-cave-deep",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "underground-river-cave",
+    "name": "Underground River Cave",
+    "tags": [
+      "cave",
+      "river",
+      "composition"
+    ],
+    "role": "composition",
+    "family": "cave",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "cave-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-riverbank",
+      "wall": "wall-cave-rock",
+      "waterWall": "surface-river-as-wall",
+      "topology": "looping",
+      "waterMode": "river",
+      "waterWidth": 2.5,
+      "meander": 11,
+      "chamberRadiusScale": 1.05,
+      "tunnelWidth": 2.5
+    },
+    "profile": {
+      "topologyTags": [
+        "cave",
+        "hydrology"
+      ],
+      "playStyle": [
+        "river-dominated",
+        "branching"
+      ],
+      "eligibleFor": [
+        "chaos-biome"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.river.as-wall",
+        "wall.cave-rock"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "water"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-cave-pools",
+    "roleBasis": "multi-system-composition"
+  },
+  {
+    "id": "underground-lake-cave",
+    "name": "Underground Lake Cave",
+    "tags": [
+      "cave",
+      "lake",
+      "composition"
+    ],
+    "role": "composition",
+    "family": "cave",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "cave-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-riverbank",
+      "wall": "wall-cave-rock",
+      "waterWall": "surface-deep-water-as-wall",
+      "topology": "organic",
+      "waterMode": "lake",
+      "waterWidth": 8,
+      "lakeSpacing": 58,
+      "chamberSpacing": 44,
+      "chamberRadiusScale": 1.4
+    },
+    "profile": {
+      "topologyTags": [
+        "cave",
+        "lakes"
+      ],
+      "playStyle": [
+        "island-like",
+        "room-heavy"
+      ],
+      "eligibleFor": [
+        "chaos-biome"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.deep-water.as-wall",
+        "wall.cave-rock"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "water"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-cave-pools",
+    "roleBasis": "multi-system-composition"
+  },
+  {
+    "id": "ruin-cave",
+    "name": "Ruin Cave",
+    "tags": [
+      "cave",
+      "ruins",
+      "composition"
+    ],
+    "role": "composition",
+    "family": "cave",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "cave-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-ruin",
+      "topology": "looping",
+      "chamberSpacing": 36,
+      "chamberRadiusScale": 1.1,
+      "tunnelWidth": 2.2,
+      "decoration": "core:decor-rubble",
+      "decorationDensity": 0.1
+    },
+    "profile": {
+      "topologyTags": [
+        "cave",
+        "ruins"
+      ],
+      "playStyle": [
+        "hybrid",
+        "room-heavy"
+      ],
+      "eligibleFor": [
+        "chaos-biome"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.cobblestone",
+        "wall.ruin"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-cave-ruin",
+    "roleBasis": "multi-system-composition"
+  },
+  {
+    "id": "snowfield",
+    "name": "Snowfield",
+    "tags": [
+      "cold",
+      "snow"
+    ],
+    "role": "preset",
+    "family": "cold",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "openland-family",
+    "params": {
+      "floor": "surface-snow",
+      "secondaryFloor": "surface-ice",
+      "wall": "wall-ice",
+      "obstacleCoverage": 0.08,
+      "patchScale": 42,
+      "object": "core:obstacle-glacier-boulder",
+      "objectDensity": 0.006,
+      "decoration": "core:decor-snow-drift"
+    },
+    "profile": {
+      "topologyTags": [
+        "snowfield",
+        "open-field"
+      ],
+      "playStyle": [
+        "open"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.snow",
+        "surface.ice",
+        "wall.ice"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "identity-cold-snow",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "ice-sheet",
+    "name": "Ice Sheet",
+    "tags": [
+      "cold",
+      "ice"
+    ],
+    "role": "preset",
+    "family": "cold",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "openland-family",
+    "params": {
+      "floor": "surface-ice",
+      "secondaryFloor": "surface-snow",
+      "wall": "wall-ice",
+      "obstacleCoverage": 0.16,
+      "patchScale": 24,
+      "object": "core:obstacle-ice-spire",
+      "objectDensity": 0.008,
+      "decoration": "core:decor-ice-crystals"
+    },
+    "profile": {
+      "topologyTags": [
+        "ice-field",
+        "rifts"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.ice",
+        "wall.ice"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "identity-cold-ice",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "glacial-rifts",
+    "name": "Glacial Rifts",
+    "tags": [
+      "cold",
+      "rifts"
+    ],
+    "role": "independent",
+    "family": "cold",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "highland-family",
+    "params": {
+      "floor": "surface-snow",
+      "secondaryFloor": "surface-ice",
+      "wall": "wall-ice",
+      "topology": "canyon",
+      "canyonWidth": 5,
+      "meander": 20,
+      "passWidth": 1.6,
+      "decoration": "core:decor-ice-crystals"
+    },
+    "profile": {
+      "topologyTags": [
+        "glacial-rifts",
+        "canyon"
+      ],
+      "playStyle": [
+        "linear",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.snow",
+        "wall.ice"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-cold-rift",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "frozen-fjords",
+    "name": "Frozen Fjords",
+    "tags": [
+      "cold",
+      "water",
+      "composition"
+    ],
+    "role": "composition",
+    "family": "cold",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "hydrology-family",
+    "params": {
+      "floor": "surface-snow",
+      "secondaryFloor": "surface-ice",
+      "wall": "wall-ice",
+      "waterWall": "surface-deep-water-as-wall",
+      "topology": "channels",
+      "waterWidth": 5,
+      "meander": 17,
+      "decoration": "core:decor-snow-drift"
+    },
+    "profile": {
+      "topologyTags": [
+        "fjords",
+        "hydrology"
+      ],
+      "playStyle": [
+        "river-dominated",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "chaos-biome"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.snow",
+        "surface.deep-water.as-wall",
+        "wall.ice"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "water"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-fjord-water",
+    "roleBasis": "multi-system-composition"
+  },
+  {
+    "id": "dune-sea",
+    "name": "Dune Sea",
+    "tags": [
+      "dryland",
+      "desert"
+    ],
+    "role": "preset",
+    "family": "dryland",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "openland-family",
+    "params": {
+      "floor": "surface-sand",
+      "secondaryFloor": "surface-barren-ground",
+      "wall": "wall-sandstone",
+      "obstacleCoverage": 0.07,
+      "patchScale": 52,
+      "object": "core:obstacle-round-cactus",
+      "objectDensity": 0.006,
+      "decoration": "core:decor-desert-grass"
+    },
+    "profile": {
+      "topologyTags": [
+        "desert",
+        "open-field"
+      ],
+      "playStyle": [
+        "open"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.sand",
+        "wall.sandstone"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "identity-dry-dunes",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "oasis-basin",
+    "name": "Oasis Basin",
+    "tags": [
+      "dryland",
+      "oasis",
+      "composition"
+    ],
+    "role": "composition",
+    "family": "dryland",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "hydrology-family",
+    "params": {
+      "floor": "surface-sand",
+      "secondaryFloor": "surface-riverbank",
+      "wall": "wall-sandstone",
+      "waterWall": "surface-shallow-water-as-wall",
+      "topology": "lakes",
+      "lakeSpacing": 78,
+      "waterWidth": 3,
+      "bankWidth": 4,
+      "object": "core:obstacle-palm-tree",
+      "decoration": "core:decor-desert-grass"
+    },
+    "profile": {
+      "topologyTags": [
+        "oasis",
+        "basin"
+      ],
+      "playStyle": [
+        "hub",
+        "island-like"
+      ],
+      "eligibleFor": [
+        "chaos-biome"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.sand",
+        "surface.shallow-water.as-wall"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "water"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "dryland",
+    "roleBasis": "multi-system-composition"
+  },
+  {
+    "id": "sandstone-canyon",
+    "name": "Sandstone Canyon",
+    "tags": [
+      "dryland",
+      "canyon",
+      "implement-first"
+    ],
+    "role": "independent",
+    "family": "dryland",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "highland-family",
+    "params": {
+      "floor": "surface-sand",
+      "secondaryFloor": "surface-gravel",
+      "wall": "wall-sandstone",
+      "secondaryWall": "wall-cliff-rock",
+      "topology": "canyon",
+      "canyonWidth": 7,
+      "meander": 19,
+      "passWidth": 2.2,
+      "object": "core:obstacle-sandstone-pillar",
+      "decoration": "core:decor-pebble-cluster"
+    },
+    "profile": {
+      "topologyTags": [
+        "canyon",
+        "dryland"
+      ],
+      "playStyle": [
+        "linear",
+        "branching",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.sand",
+        "wall.sandstone"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-dry-canyon",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "rocky-badlands",
+    "name": "Rocky Badlands",
+    "tags": [
+      "dryland",
+      "badlands"
+    ],
+    "role": "preset",
+    "family": "dryland",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "highland-family",
+    "params": {
+      "floor": "surface-barren-ground",
+      "secondaryFloor": "surface-rough-rock",
+      "wall": "wall-cliff-rock",
+      "topology": "ridges",
+      "ridgeThreshold": 0.5,
+      "ridgeScale": 31,
+      "object": "core:obstacle-desert-rock-spire",
+      "decoration": "core:decor-pebble-cluster"
+    },
+    "profile": {
+      "topologyTags": [
+        "badlands",
+        "ridges"
+      ],
+      "playStyle": [
+        "chokepoint",
+        "branching"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.barren-ground",
+        "wall.cliff-rock"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-dry-canyon",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "marsh-mosaic",
+    "name": "Marsh Mosaic",
+    "tags": [
+      "wetland",
+      "marsh"
+    ],
+    "role": "independent",
+    "family": "hydrology",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "hydrology-family",
+    "params": {
+      "floor": "surface-mud",
+      "secondaryFloor": "surface-swamp",
+      "wall": "wall-earth-bank",
+      "waterWall": "surface-swamp-as-wall",
+      "topology": "lakes",
+      "lakeSpacing": 34,
+      "waterWidth": 4,
+      "bankWidth": 3,
+      "decoration": "core:decor-reed-clump",
+      "decorationDensity": 0.16
+    },
+    "profile": {
+      "topologyTags": [
+        "wetland",
+        "mosaic"
+      ],
+      "playStyle": [
+        "island-like",
+        "dense"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.mud",
+        "surface.swamp.as-wall"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "water"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-wet-marsh",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "reed-channels",
+    "name": "Reed Channels",
+    "tags": [
+      "wetland",
+      "channels"
+    ],
+    "role": "independent",
+    "family": "hydrology",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "hydrology-family",
+    "params": {
+      "floor": "surface-mud",
+      "secondaryFloor": "surface-riverbank",
+      "wall": "wall-earth-bank",
+      "waterWall": "surface-shallow-water-as-wall",
+      "topology": "channels",
+      "waterWidth": 2.2,
+      "meander": 15,
+      "decoration": "core:decor-reed-clump",
+      "decorationDensity": 0.2
+    },
+    "profile": {
+      "topologyTags": [
+        "wetland",
+        "channels"
+      ],
+      "playStyle": [
+        "linear",
+        "corridor-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.mud",
+        "surface.shallow-water.as-wall"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "water"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "wetland",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "mudflat-expanse",
+    "name": "Mudflat Expanse",
+    "tags": [
+      "wetland",
+      "mudflat"
+    ],
+    "role": "preset",
+    "family": "hydrology",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "hydrology-family",
+    "params": {
+      "floor": "surface-mud",
+      "secondaryFloor": "surface-sand",
+      "wall": "wall-earth-bank",
+      "waterWall": "surface-shallow-water-as-wall",
+      "topology": "lakes",
+      "lakeSpacing": 72,
+      "waterWidth": 2,
+      "bankWidth": 5,
+      "decoration": "core:decor-beachgrass"
+    },
+    "profile": {
+      "topologyTags": [
+        "wetland",
+        "open-field"
+      ],
+      "playStyle": [
+        "open",
+        "island-like"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.mud",
+        "surface.shallow-water.as-wall"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "water"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "identity-wet-mudflat",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "river-valley",
+    "name": "River Valley",
+    "tags": [
+      "river",
+      "valley",
+      "implement-first"
+    ],
+    "role": "independent",
+    "family": "hydrology",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "hydrology-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-riverbank",
+      "wall": "wall-earth-bank",
+      "waterWall": "surface-river-as-wall",
+      "topology": "river",
+      "waterWidth": 4,
+      "bankWidth": 3,
+      "meander": 14,
+      "meanderPeriod": 92,
+      "decoration": "core:decor-reed-clump",
+      "decorationDensity": 0.09
+    },
+    "profile": {
+      "topologyTags": [
+        "river",
+        "valley"
+      ],
+      "playStyle": [
+        "river-dominated",
+        "linear"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.grass",
+        "surface.river.as-wall",
+        "surface.riverbank"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "water"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-shore-river",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "braided-riverplain",
+    "name": "Braided Riverplain",
+    "tags": [
+      "river",
+      "braided"
+    ],
+    "role": "preset",
+    "family": "hydrology",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "hydrology-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-riverbank",
+      "wall": "wall-earth-bank",
+      "waterWall": "surface-river-as-wall",
+      "topology": "braided",
+      "waterWidth": 2.6,
+      "bankWidth": 2,
+      "meander": 16,
+      "decoration": "core:decor-reed-clump"
+    },
+    "profile": {
+      "topologyTags": [
+        "river",
+        "braided"
+      ],
+      "playStyle": [
+        "river-dominated",
+        "island-like",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.river.as-wall",
+        "surface.riverbank"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "water"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-shore-braided",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "lake-district",
+    "name": "Lake District",
+    "tags": [
+      "lake",
+      "wetland"
+    ],
+    "role": "independent",
+    "family": "hydrology",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "hydrology-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-riverbank",
+      "wall": "wall-earth-bank",
+      "waterWall": "surface-deep-water-as-wall",
+      "topology": "lakes",
+      "lakeSpacing": 48,
+      "waterWidth": 5,
+      "bankWidth": 3,
+      "decoration": "core:decor-reed-clump"
+    },
+    "profile": {
+      "topologyTags": [
+        "lakes",
+        "basins"
+      ],
+      "playStyle": [
+        "island-like",
+        "open"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.deep-water.as-wall",
+        "surface.riverbank"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "water"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-shore-river",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "delta-islands",
+    "name": "Delta Islands",
+    "tags": [
+      "delta",
+      "islands",
+      "composition"
+    ],
+    "role": "composition",
+    "family": "hydrology",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "hydrology-family",
+    "params": {
+      "floor": "surface-mud",
+      "secondaryFloor": "surface-riverbank",
+      "wall": "wall-earth-bank",
+      "waterWall": "surface-river-as-wall",
+      "topology": "braided",
+      "waterWidth": 4.2,
+      "bankWidth": 1.5,
+      "meander": 20,
+      "decoration": "core:decor-reed-clump",
+      "decorationDensity": 0.18
+    },
+    "profile": {
+      "topologyTags": [
+        "delta",
+        "islands"
+      ],
+      "playStyle": [
+        "river-dominated",
+        "island-like"
+      ],
+      "eligibleFor": [
+        "chaos-biome"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.river.as-wall",
+        "surface.mud"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "water"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-delta-silt",
+    "roleBasis": "multi-system-composition"
+  },
+  {
+    "id": "ridge-passes",
+    "name": "Ridge Passes",
+    "tags": [
+      "highland",
+      "ridges"
+    ],
+    "role": "independent",
+    "family": "highland",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "highland-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-gravel",
+      "wall": "wall-cliff-rock",
+      "topology": "ridges",
+      "ridgeThreshold": 0.46,
+      "ridgeScale": 40,
+      "passWidth": 2,
+      "object": "core:obstacle-stone-column",
+      "decoration": "core:decor-pebble-cluster"
+    },
+    "profile": {
+      "topologyTags": [
+        "ridges",
+        "passes"
+      ],
+      "playStyle": [
+        "chokepoint",
+        "branching"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.rough-rock",
+        "wall.cliff-rock"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-high-contours",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "cliff-plateaus",
+    "name": "Cliff Plateaus",
+    "tags": [
+      "highland",
+      "plateaus"
+    ],
+    "role": "preset",
+    "family": "highland",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "highland-family",
+    "params": {
+      "floor": "surface-cliff",
+      "secondaryFloor": "surface-rough-rock",
+      "wall": "wall-cliff-rock",
+      "topology": "ridges",
+      "ridgeThreshold": 0.38,
+      "ridgeScale": 58,
+      "passWidth": 1.6,
+      "decoration": "core:decor-pebble-cluster"
+    },
+    "profile": {
+      "topologyTags": [
+        "plateaus",
+        "cliffs"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.cliff",
+        "wall.cliff-rock"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-high-mesa",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "lava-rift-field",
+    "name": "Lava Rift Field",
+    "tags": [
+      "volcanic",
+      "rifts"
+    ],
+    "role": "independent",
+    "family": "volcanic",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "highland-family",
+    "params": {
+      "floor": "surface-ash",
+      "secondaryFloor": "surface-rough-rock",
+      "wall": "wall-volcanic",
+      "waterWall": "surface-lava-as-wall",
+      "topology": "ridges",
+      "ridgeThreshold": 0.52,
+      "ridgeScale": 34,
+      "lava": true,
+      "decoration": "core:decor-ash-pile"
+    },
+    "profile": {
+      "topologyTags": [
+        "volcanic",
+        "lava-rifts"
+      ],
+      "playStyle": [
+        "chokepoint",
+        "branching"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.ash",
+        "surface.lava.as-wall",
+        "wall.volcanic"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "water"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "volcanic",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "basalt-caldera",
+    "name": "Basalt Caldera",
+    "tags": [
+      "volcanic",
+      "caldera"
+    ],
+    "role": "independent",
+    "family": "volcanic",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "highland-family",
+    "params": {
+      "floor": "surface-ash",
+      "secondaryFloor": "surface-rough-rock",
+      "wall": "wall-volcanic",
+      "waterWall": "surface-lava-as-wall",
+      "topology": "caldera",
+      "ringRadius": 23,
+      "ringWidth": 5,
+      "passWidth": 2.2,
+      "lava": true,
+      "decoration": "core:decor-ash-pile"
+    },
+    "profile": {
+      "topologyTags": [
+        "volcanic",
+        "ring"
+      ],
+      "playStyle": [
+        "loop-heavy",
+        "hub"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.ash",
+        "surface.lava.as-wall",
+        "wall.volcanic"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "volcanic",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "stone-dungeon-rooms",
+    "name": "Stone Dungeon Rooms",
+    "tags": [
+      "dungeon",
+      "rooms",
+      "implement-first"
+    ],
+    "role": "independent",
+    "family": "structure",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "structure-family",
+    "params": {
+      "floor": "surface-polished-stone",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-stone",
+      "topology": "rooms",
+      "blockSize": 22,
+      "roomMargin": 4,
+      "corridorWidth": 2,
+      "decoration": "core:decor-rubble"
+    },
+    "profile": {
+      "topologyTags": [
+        "rooms",
+        "corridors"
+      ],
+      "playStyle": [
+        "room-heavy",
+        "corridor-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.polished-stone",
+        "wall.stone"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "rooms"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "identity-dungeon-halls",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "looping-dungeon",
+    "name": "Looping Dungeon",
+    "tags": [
+      "dungeon",
+      "loops"
+    ],
+    "role": "preset",
+    "family": "structure",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "structure-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-polished-stone",
+      "wall": "wall-stone",
+      "topology": "rooms",
+      "blockSize": 18,
+      "roomMargin": 4,
+      "corridorWidth": 2.8
+    },
+    "profile": {
+      "topologyTags": [
+        "rooms",
+        "loops"
+      ],
+      "playStyle": [
+        "room-heavy",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.cobblestone",
+        "wall.stone"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "rooms"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "identity-dungeon-halls",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "mine-corridors",
+    "name": "Mine Corridors",
+    "tags": [
+      "dungeon",
+      "mine"
+    ],
+    "role": "preset",
+    "family": "structure",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "structure-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-wood-floor",
+      "wall": "wall-mine",
+      "secondaryWall": "wall-ore",
+      "topology": "mine",
+      "blockSize": 26,
+      "roomMargin": 8,
+      "corridorWidth": 1.5,
+      "decoration": "core:decor-rubble"
+    },
+    "profile": {
+      "topologyTags": [
+        "mine",
+        "corridors"
+      ],
+      "playStyle": [
+        "branching",
+        "corridor-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.rough-rock",
+        "wall.mine"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "identity-dungeon-mine",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "ring-fortress",
+    "name": "Ring Fortress",
+    "tags": [
+      "dungeon",
+      "fortress",
+      "ring"
+    ],
+    "role": "preset",
+    "family": "structure",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "structure-family",
+    "params": {
+      "floor": "surface-polished-stone",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-stone",
+      "topology": "ring",
+      "blockSize": 40,
+      "roomMargin": 7,
+      "corridorWidth": 2.2
+    },
+    "profile": {
+      "topologyTags": [
+        "fortress",
+        "ring"
+      ],
+      "playStyle": [
+        "loop-heavy",
+        "hub"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.polished-stone",
+        "wall.stone"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "identity-fort-stone",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "canal-dungeon",
+    "name": "Canal Dungeon",
+    "tags": [
+      "dungeon",
+      "canal",
+      "composition"
+    ],
+    "role": "composition",
+    "family": "structure",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "structure-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-shallow-water",
+      "wall": "wall-canal",
+      "topology": "rooms",
+      "blockSize": 24,
+      "roomMargin": 6,
+      "corridorWidth": 2
+    },
+    "profile": {
+      "topologyTags": [
+        "dungeon",
+        "canal"
+      ],
+      "playStyle": [
+        "room-heavy",
+        "river-dominated"
+      ],
+      "eligibleFor": [
+        "chaos-biome"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.cobblestone",
+        "wall.canal"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "rooms"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-dungeon-canal",
+    "roleBasis": "multi-system-composition"
+  },
+  {
+    "id": "courtyard-ruins",
+    "name": "Courtyard Ruins",
+    "tags": [
+      "ruins",
+      "courtyard"
+    ],
+    "role": "independent",
+    "family": "structure",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "structure-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-grass",
+      "wall": "wall-ruin",
+      "topology": "rooms",
+      "blockSize": 30,
+      "roomMargin": 5,
+      "corridorWidth": 2.8,
+      "ruined": true,
+      "ruinRatio": 0.18,
+      "decoration": "core:decor-rubble",
+      "decorationDensity": 0.12
+    },
+    "profile": {
+      "topologyTags": [
+        "ruins",
+        "courtyards"
+      ],
+      "playStyle": [
+        "room-heavy",
+        "open"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.cobblestone",
+        "wall.ruin"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "rooms"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "identity-ruin-collapsed",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "ruined-grid-city",
+    "name": "Ruined Grid City",
+    "tags": [
+      "ruins",
+      "city"
+    ],
+    "role": "independent",
+    "family": "structure",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "structure-family",
+    "params": {
+      "floor": "surface-paved-road",
+      "secondaryFloor": "surface-brick",
+      "wall": "wall-ruin",
+      "secondaryWall": "wall-brick",
+      "topology": "rooms",
+      "blockSize": 18,
+      "roomMargin": 3,
+      "corridorWidth": 2.4,
+      "ruined": true,
+      "ruinRatio": 0.22,
+      "decoration": "core:decor-rubble"
+    },
+    "profile": {
+      "topologyTags": [
+        "ruins",
+        "grid-city"
+      ],
+      "playStyle": [
+        "loop-heavy",
+        "room-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.paved-road",
+        "wall.ruin"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "rooms"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "identity-ruin-collapsed",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "broken-aqueduct",
+    "name": "Broken Aqueduct",
+    "tags": [
+      "ruins",
+      "aqueduct"
+    ],
+    "role": "independent",
+    "family": "structure",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "structure-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-riverbank",
+      "wall": "wall-ruin",
+      "secondaryWall": "wall-canal",
+      "topology": "mine",
+      "blockSize": 34,
+      "roomMargin": 10,
+      "corridorWidth": 2.3,
+      "ruined": true,
+      "ruinRatio": 0.12,
+      "decoration": "core:decor-rubble"
+    },
+    "profile": {
+      "topologyTags": [
+        "ruins",
+        "linear-monument"
+      ],
+      "playStyle": [
+        "linear",
+        "corridor-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.cobblestone",
+        "wall.ruin"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "identity-ruin-collapsed",
+    "roleBasis": "novel-kernel"
+  },
+  {
+    "id": "crystal-labyrinth",
+    "name": "Crystal Labyrinth",
+    "tags": [
+      "special",
+      "crystal",
+      "maze"
+    ],
+    "role": "preset",
+    "family": "special",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "structure-family",
+    "params": {
+      "floor": "surface-polished-stone",
+      "secondaryFloor": "surface-rough-rock",
+      "wall": "wall-crystal",
+      "topology": "rooms",
+      "blockSize": 14,
+      "roomMargin": 4,
+      "corridorWidth": 1.2,
+      "decoration": "core:decor-small-crystal",
+      "decorationDensity": 0.14
+    },
+    "profile": {
+      "topologyTags": [
+        "crystal",
+        "maze"
+      ],
+      "playStyle": [
+        "maze-like",
+        "corridor-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.polished-stone",
+        "wall.crystal"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "special",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "bio-organic-hive",
+    "name": "Bio-Organic Hive",
+    "tags": [
+      "special",
+      "organic",
+      "hive"
+    ],
+    "role": "preset",
+    "family": "special",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "cave-family",
+    "params": {
+      "floor": "surface-moss",
+      "secondaryFloor": "surface-forest-floor",
+      "wall": "wall-root",
+      "topology": "organic",
+      "chamberSpacing": 30,
+      "chamberRadiusScale": 1.05,
+      "tunnelWidth": 1.7,
+      "roughness": 0.22,
+      "decoration": "core:decor-slime-patch",
+      "decorationDensity": 0.13
+    },
+    "profile": {
+      "topologyTags": [
+        "organic",
+        "hive"
+      ],
+      "playStyle": [
+        "dense",
+        "branching"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.moss",
+        "wall.root"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-organic-flesh",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "void-islands",
+    "name": "Void Islands",
+    "tags": [
+      "special",
+      "void",
+      "islands"
+    ],
+    "role": "preset",
+    "family": "special",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "openland-family",
+    "params": {
+      "floor": "surface-polished-stone",
+      "secondaryFloor": "surface-metal-floor",
+      "wall": "surface-cliff-as-wall",
+      "obstacleCoverage": 0.38,
+      "patchScale": 46,
+      "decoration": "core:decor-stardust",
+      "decorationDensity": 0.09
+    },
+    "profile": {
+      "topologyTags": [
+        "void",
+        "islands"
+      ],
+      "playStyle": [
+        "island-like",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.polished-stone",
+        "surface.cliff.as-wall"
+      ],
+      "providedMasks": [
+        "protected-route"
+      ],
+      "costClass": "light"
+    },
+    "visualScene": "identity-void-expanse",
+    "roleBasis": "parameter-specialization"
+  },
+  {
+    "id": "alpine-watershed",
+    "name": "Alpine Watershed",
+    "tags": [
+      "composition",
+      "alpine",
+      "river"
+    ],
+    "role": "composition",
+    "family": "highland",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "hydrology-family",
+    "params": {
+      "floor": "surface-snow",
+      "secondaryFloor": "surface-rough-rock",
+      "wall": "wall-cliff-rock",
+      "waterWall": "surface-river-as-wall",
+      "topology": "river",
+      "waterWidth": 3,
+      "bankWidth": 2,
+      "meander": 17,
+      "decoration": "core:decor-ice-crystals"
+    },
+    "profile": {
+      "topologyTags": [
+        "alpine",
+        "watershed"
+      ],
+      "playStyle": [
+        "river-dominated",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "chaos-biome"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [
+        "surface.snow",
+        "surface.river.as-wall"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "water"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "cold",
+    "roleBasis": "multi-system-composition"
+  },
+  {
+    "id": "biome-frontier",
+    "name": "Biome Frontier",
+    "tags": [
+      "composition",
+      "biome-composer"
+    ],
+    "role": "meta",
+    "family": "meta",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "meta-random",
+    "params": {
+      "candidateIds": [
+        "worldgen-biomes:open-grassland",
+        "worldgen-biomes:forest-glades",
+        "worldgen-biomes:river-valley"
+      ],
+      "regionCount": 3,
+      "regionSize": 48,
+      "modifierChance": 0
+    },
+    "profile": {
+      "topologyTags": [
+        "biome-composition"
+      ],
+      "playStyle": [
+        "hybrid"
+      ],
+      "eligibleFor": [],
+      "regionSafe": true,
+      "modifierSafe": false,
+      "requiredSemantics": [
+        "surface.grass"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "region-ownership"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "openland",
+    "roleBasis": "catalog-orchestration"
+  },
+  {
+    "id": "random-biome",
+    "name": "Random Biome",
+    "tags": [
+      "composition",
+      "random-biome"
+    ],
+    "role": "meta",
+    "family": "meta",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "meta-random",
+    "params": {
+      "regionCount": 3,
+      "regionSize": 52,
+      "modifierChance": 45
+    },
+    "profile": {
+      "topologyTags": [
+        "random-biome"
+      ],
+      "playStyle": [
+        "hybrid"
+      ],
+      "eligibleFor": [],
+      "regionSafe": true,
+      "modifierSafe": false,
+      "requiredSemantics": [
+        "surface.trail"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "region-ownership"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "openland",
+    "roleBasis": "catalog-orchestration"
+  },
+  {
+    "id": "chaos-biome",
+    "name": "Chaos Biome",
+    "tags": [
+      "composition",
+      "chaos-biome"
+    ],
+    "role": "meta",
+    "family": "meta",
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "meta-chaos",
+    "params": {
+      "regionCount": 4,
+      "regionSize": 40,
+      "modifierChance": 55
+    },
+    "profile": {
+      "topologyTags": [
+        "chaos-biome"
+      ],
+      "playStyle": [
+        "hybrid"
+      ],
+      "eligibleFor": [],
+      "regionSafe": true,
+      "modifierSafe": false,
+      "requiredSemantics": [
+        "surface.trail"
+      ],
+      "providedMasks": [
+        "protected-route",
+        "region-ownership"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "special",
+    "roleBasis": "catalog-orchestration"
+  }
+]

@@ -1,0 +1,6522 @@
+[
+  {
+    "id": "island-chain",
+    "name": "Island Chain",
+    "description": "Island Chain uses the archipelago-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "archipelago",
+      "islands",
+      "implement-first",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "archipelago",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "archipelago-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-riverbank",
+      "wall": "wall-coral",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "islandSpacing": 25,
+      "islandRadius": 8,
+      "islandStretch": 1.8,
+      "signature": "island-chain"
+    },
+    "profile": {
+      "topologyTags": [
+        "archipelago",
+        "islands"
+      ],
+      "playStyle": [
+        "island-like",
+        "branching"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "archipelago"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-isle-tropic"
+  },
+  {
+    "id": "stepping-stone-isles",
+    "name": "Stepping-Stone Isles",
+    "description": "Stepping-Stone Isles uses the archipelago-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "archipelago",
+      "small-islands",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "archipelago",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "archipelago-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-riverbank",
+      "wall": "wall-coral",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "islandSpacing": 18,
+      "islandRadius": 4.5,
+      "fragmentation": 0.05,
+      "signature": "stepping-stone-isles"
+    },
+    "profile": {
+      "topologyTags": [
+        "archipelago",
+        "small-islands"
+      ],
+      "playStyle": [
+        "island-like",
+        "branching"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "archipelago"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-isle-tropic"
+  },
+  {
+    "id": "forest-archipelago",
+    "name": "Forest Archipelago",
+    "description": "Forest Archipelago uses the archipelago-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "archipelago",
+      "forest",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "archipelago",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "archipelago-family",
+    "params": {
+      "floor": "surface-forest-floor",
+      "secondaryFloor": "surface-riverbank",
+      "wall": "surface-dense-forest-as-wall",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "islandSpacing": 28,
+      "islandRadius": 9,
+      "decoration": "core:decor-moss-patch",
+      "decorationDensity": 0.12,
+      "signature": "forest-archipelago"
+    },
+    "profile": {
+      "topologyTags": [
+        "archipelago",
+        "forest"
+      ],
+      "playStyle": [
+        "island-like",
+        "branching"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "archipelago"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-isle-forest"
+  },
+  {
+    "id": "cave-archipelago",
+    "name": "Cave Archipelago",
+    "description": "Cave Archipelago uses the archipelago-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "archipelago",
+      "cave",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "archipelago",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "archipelago-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-gravel",
+      "wall": "wall-cave-rock",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "islandSpacing": 28,
+      "islandRadius": 10,
+      "fragmentation": 0.24,
+      "signature": "cave-archipelago"
+    },
+    "profile": {
+      "topologyTags": [
+        "archipelago",
+        "cave"
+      ],
+      "playStyle": [
+        "island-like",
+        "branching"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "archipelago"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "signature-cave-islands"
+  },
+  {
+    "id": "glacier-archipelago",
+    "name": "Glacier Archipelago",
+    "description": "Glacier Archipelago uses the archipelago-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "archipelago",
+      "cold",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "archipelago",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "archipelago-family",
+    "params": {
+      "floor": "surface-snow",
+      "secondaryFloor": "surface-ice",
+      "wall": "wall-ice",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "islandSpacing": 28,
+      "islandRadius": 9,
+      "fragmentation": 0.18,
+      "signature": "glacier-archipelago"
+    },
+    "profile": {
+      "topologyTags": [
+        "archipelago",
+        "cold"
+      ],
+      "playStyle": [
+        "island-like",
+        "branching"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "archipelago"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "signature-glacier-islands"
+  },
+  {
+    "id": "mangrove-archipelago",
+    "name": "Mangrove Archipelago",
+    "description": "Mangrove Archipelago uses the archipelago-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "archipelago",
+      "wetland",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "archipelago",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "archipelago-family",
+    "params": {
+      "floor": "surface-mud",
+      "secondaryFloor": "surface-swamp",
+      "wall": "wall-root",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "islandSpacing": 28,
+      "islandRadius": 8,
+      "islandStretch": 0.7,
+      "decoration": "core:decor-reed-clump",
+      "decorationDensity": 0.16,
+      "signature": "mangrove-archipelago"
+    },
+    "profile": {
+      "topologyTags": [
+        "archipelago",
+        "wetland"
+      ],
+      "playStyle": [
+        "island-like",
+        "branching"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "archipelago"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-isle-mangrove"
+  },
+  {
+    "id": "void-archipelago",
+    "name": "Void Archipelago",
+    "description": "Void Archipelago uses the archipelago-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "archipelago",
+      "void",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "archipelago",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "archipelago-family",
+    "params": {
+      "floor": "surface-polished-stone",
+      "secondaryFloor": "surface-metal-floor",
+      "wall": "wall-crystal",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "islandSpacing": 35,
+      "islandRadius": 7,
+      "fragmentation": 0.32,
+      "signature": "void-archipelago"
+    },
+    "profile": {
+      "topologyTags": [
+        "archipelago",
+        "void"
+      ],
+      "playStyle": [
+        "island-like",
+        "branching"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "archipelago"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "signature-void-islands"
+  },
+  {
+    "id": "skyland-clusters",
+    "name": "Skyland Clusters",
+    "description": "Skyland Clusters uses the archipelago-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "archipelago",
+      "skyland",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "archipelago",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "archipelago-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-rough-rock",
+      "wall": "wall-cliff-rock",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "islandSpacing": 42,
+      "islandRadius": 11,
+      "islandStretch": 1.25,
+      "signature": "skyland-clusters"
+    },
+    "profile": {
+      "topologyTags": [
+        "archipelago",
+        "skyland"
+      ],
+      "playStyle": [
+        "island-like",
+        "branching"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "archipelago"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-sky-islands"
+  },
+  {
+    "id": "coral-islands",
+    "name": "Coral Islands",
+    "description": "Coral Islands uses the archipelago-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "archipelago",
+      "coral",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "archipelago",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "archipelago-family",
+    "params": {
+      "floor": "surface-sand",
+      "secondaryFloor": "surface-shallow-water",
+      "wall": "wall-coral",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "islandSpacing": 23,
+      "islandRadius": 7,
+      "decoration": "core:decor-pebble-cluster",
+      "signature": "coral-islands"
+    },
+    "profile": {
+      "topologyTags": [
+        "archipelago",
+        "coral"
+      ],
+      "playStyle": [
+        "island-like",
+        "branching"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "archipelago"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-reef-coral"
+  },
+  {
+    "id": "river-islands",
+    "name": "River Islands",
+    "description": "River Islands uses the archipelago-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "archipelago",
+      "river",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "archipelago",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "archipelago-family",
+    "params": {
+      "floor": "surface-riverbank",
+      "secondaryFloor": "surface-grass",
+      "wall": "surface-river-as-wall",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "islandSpacing": 30,
+      "islandRadius": 8,
+      "islandStretch": 2.2,
+      "signature": "river-islands"
+    },
+    "profile": {
+      "topologyTags": [
+        "archipelago",
+        "river"
+      ],
+      "playStyle": [
+        "island-like",
+        "branching"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "archipelago"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-shore-river"
+  },
+  {
+    "id": "ember-islands",
+    "name": "Ember Islands",
+    "description": "Ember Islands uses the archipelago-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "archipelago",
+      "volcanic",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "archipelago",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "archipelago-family",
+    "params": {
+      "floor": "surface-ash",
+      "secondaryFloor": "surface-barren-ground",
+      "wall": "surface-lava-as-wall",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "islandSpacing": 28,
+      "islandRadius": 7,
+      "fragmentation": 0.2,
+      "decoration": "core:decor-ash-pile",
+      "signature": "ember-islands"
+    },
+    "profile": {
+      "topologyTags": [
+        "archipelago",
+        "volcanic"
+      ],
+      "playStyle": [
+        "island-like",
+        "branching"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "archipelago"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-isle-ember"
+  },
+  {
+    "id": "fragmented-isles",
+    "name": "Fragmented Isles",
+    "description": "Fragmented Isles uses the archipelago-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "archipelago",
+      "fragmented",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "archipelago",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "archipelago-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-riverbank",
+      "wall": "wall-coral",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "islandSpacing": 31,
+      "islandRadius": 8,
+      "fragmentation": 0.5,
+      "islandStretch": 0.85,
+      "signature": "fragmented-isles"
+    },
+    "profile": {
+      "topologyTags": [
+        "archipelago",
+        "fragmented"
+      ],
+      "playStyle": [
+        "island-like",
+        "branching"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "archipelago"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-isle-fragments"
+  },
+  {
+    "id": "wildflower-basin",
+    "name": "Wildflower Basin",
+    "description": "Wildflower Basin uses the basin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "basin",
+      "flowers",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "basin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "basin-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-dirt",
+      "wall": "wall-earth-bank",
+      "routeSpacing": 48,
+      "basinSpacing": 58,
+      "basinRadius": 21,
+      "rimWidth": 3,
+      "decoration": "core:decor-wildflower-cluster",
+      "decorationDensity": 0.19,
+      "signature": "wildflower-basin"
+    },
+    "profile": {
+      "topologyTags": [
+        "basin",
+        "flowers"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "basin"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "openland"
+  },
+  {
+    "id": "giant-tree-basin",
+    "name": "Giant Tree Basin",
+    "description": "Giant Tree Basin uses the basin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "basin",
+      "forest",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "basin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "basin-family",
+    "params": {
+      "floor": "surface-forest-floor",
+      "secondaryFloor": "surface-moss",
+      "wall": "wall-root",
+      "routeSpacing": 48,
+      "basinSpacing": 58,
+      "basinRadius": 18,
+      "rimWidth": 3,
+      "centerWall": true,
+      "centerRadius": 5,
+      "decoration": "core:decor-moss-patch",
+      "signature": "giant-tree-basin"
+    },
+    "profile": {
+      "topologyTags": [
+        "basin",
+        "forest"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "basin"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "forest",
+    "semanticFeatures": {
+      "layout": {
+        "spacing": 58,
+        "offsetX": 29,
+        "offsetY": 29
+      },
+      "radius": 20,
+      "layers": [
+        {
+          "shape": "ellipse",
+          "x": 0,
+          "y": 2,
+          "rx": 17,
+          "ry": 14,
+          "color": "#11251a",
+          "opacity": 0.48,
+          "terrain": "any"
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              0,
+              4
+            ],
+            [
+              8.16,
+              6
+            ],
+            [
+              17,
+              6
+            ]
+          ],
+          "width": 1.8,
+          "color": "#422c20",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              0,
+              4
+            ],
+            [
+              8.16,
+              6
+            ],
+            [
+              17,
+              6
+            ]
+          ],
+          "width": 0.6,
+          "color": "#b88c55",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              0,
+              4
+            ],
+            [
+              5.7696,
+              10.075199999999999
+            ],
+            [
+              12.02,
+              14.49
+            ]
+          ],
+          "width": 1.8,
+          "color": "#422c20",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              0,
+              4
+            ],
+            [
+              5.7696,
+              10.075199999999999
+            ],
+            [
+              12.02,
+              14.49
+            ]
+          ],
+          "width": 0.6,
+          "color": "#b88c55",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              11.76
+            ],
+            [
+              0,
+              18
+            ]
+          ],
+          "width": 1.8,
+          "color": "#422c20",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              11.76
+            ],
+            [
+              0,
+              18
+            ]
+          ],
+          "width": 0.6,
+          "color": "#b88c55",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              0,
+              4
+            ],
+            [
+              -5.7696,
+              10.075199999999999
+            ],
+            [
+              -12.02,
+              14.49
+            ]
+          ],
+          "width": 1.8,
+          "color": "#422c20",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              0,
+              4
+            ],
+            [
+              -5.7696,
+              10.075199999999999
+            ],
+            [
+              -12.02,
+              14.49
+            ]
+          ],
+          "width": 0.6,
+          "color": "#b88c55",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              0,
+              4
+            ],
+            [
+              -8.16,
+              6
+            ],
+            [
+              -17,
+              6
+            ]
+          ],
+          "width": 1.8,
+          "color": "#422c20",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              0,
+              4
+            ],
+            [
+              -8.16,
+              6
+            ],
+            [
+              -17,
+              6
+            ]
+          ],
+          "width": 0.6,
+          "color": "#b88c55",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              0,
+              4
+            ],
+            [
+              -5.7696,
+              1.9248000000000003
+            ],
+            [
+              -12.02,
+              -2.49
+            ]
+          ],
+          "width": 1.8,
+          "color": "#422c20",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              0,
+              4
+            ],
+            [
+              -5.7696,
+              1.9248000000000003
+            ],
+            [
+              -12.02,
+              -2.49
+            ]
+          ],
+          "width": 0.6,
+          "color": "#b88c55",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              0.2400000000000002
+            ],
+            [
+              0,
+              -6
+            ]
+          ],
+          "width": 1.8,
+          "color": "#422c20",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              0.2400000000000002
+            ],
+            [
+              0,
+              -6
+            ]
+          ],
+          "width": 0.6,
+          "color": "#b88c55",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              0,
+              4
+            ],
+            [
+              5.7696,
+              1.9248000000000003
+            ],
+            [
+              12.02,
+              -2.49
+            ]
+          ],
+          "width": 1.8,
+          "color": "#422c20",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              0,
+              4
+            ],
+            [
+              5.7696,
+              1.9248000000000003
+            ],
+            [
+              12.02,
+              -2.49
+            ]
+          ],
+          "width": 0.6,
+          "color": "#b88c55",
+          "opacity": 1
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [
+              -3,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              1.6,
+              -8
+            ],
+            [
+              -1.6,
+              -8
+            ]
+          ],
+          "color": "#6a4026"
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              -1,
+              5
+            ],
+            [
+              -0.6,
+              -7
+            ]
+          ],
+          "width": 0.5,
+          "color": "#b98245",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              1.5,
+              4
+            ],
+            [
+              0.6,
+              -6
+            ]
+          ],
+          "width": 0.4,
+          "color": "#351f16",
+          "opacity": 1
+        },
+        {
+          "shape": "ellipse",
+          "x": 0,
+          "y": -7,
+          "rx": 9,
+          "ry": 7,
+          "color": "#173e25",
+          "opacity": 1,
+          "terrain": "any"
+        },
+        {
+          "shape": "ellipse",
+          "x": -0.4,
+          "y": -7.8,
+          "rx": 7.74,
+          "ry": 5.88,
+          "color": "#244e2d",
+          "opacity": 1,
+          "terrain": "any"
+        },
+        {
+          "shape": "ellipse",
+          "x": -7,
+          "y": -6,
+          "rx": 7,
+          "ry": 6,
+          "color": "#173e25",
+          "opacity": 1,
+          "terrain": "any"
+        },
+        {
+          "shape": "ellipse",
+          "x": -7.4,
+          "y": -6.8,
+          "rx": 6.02,
+          "ry": 5.04,
+          "color": "#34693a",
+          "opacity": 1,
+          "terrain": "any"
+        },
+        {
+          "shape": "ellipse",
+          "x": 7,
+          "y": -6,
+          "rx": 7,
+          "ry": 6,
+          "color": "#173e25",
+          "opacity": 1,
+          "terrain": "any"
+        },
+        {
+          "shape": "ellipse",
+          "x": 6.6,
+          "y": -6.8,
+          "rx": 6.02,
+          "ry": 5.04,
+          "color": "#376d38",
+          "opacity": 1,
+          "terrain": "any"
+        },
+        {
+          "shape": "ellipse",
+          "x": -3,
+          "y": -12,
+          "rx": 7,
+          "ry": 5,
+          "color": "#173e25",
+          "opacity": 1,
+          "terrain": "any"
+        },
+        {
+          "shape": "ellipse",
+          "x": -3.4,
+          "y": -12.8,
+          "rx": 6.02,
+          "ry": 4.2,
+          "color": "#427b40",
+          "opacity": 1,
+          "terrain": "any"
+        },
+        {
+          "shape": "ellipse",
+          "x": 4,
+          "y": -11,
+          "rx": 7,
+          "ry": 5,
+          "color": "#173e25",
+          "opacity": 1,
+          "terrain": "any"
+        },
+        {
+          "shape": "ellipse",
+          "x": 3.6,
+          "y": -11.8,
+          "rx": 6.02,
+          "ry": 4.2,
+          "color": "#4d8542",
+          "opacity": 1,
+          "terrain": "any"
+        },
+        {
+          "shape": "ellipse",
+          "x": 0,
+          "y": 6,
+          "rx": 3,
+          "ry": 2,
+          "color": "#5a3522",
+          "opacity": 1,
+          "terrain": "any"
+        },
+        {
+          "shape": "ellipse",
+          "x": -0.5,
+          "y": 5.5,
+          "rx": 1.9,
+          "ry": 1,
+          "color": "#a06d3d",
+          "opacity": 1,
+          "terrain": "any"
+        }
+      ]
+    }
+  },
+  {
+    "id": "snow-basin",
+    "name": "Snow Basin",
+    "description": "Snow Basin uses the basin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "basin",
+      "cold",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "basin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "basin-family",
+    "params": {
+      "floor": "surface-snow",
+      "secondaryFloor": "surface-ice",
+      "wall": "wall-ice",
+      "routeSpacing": 48,
+      "basinSpacing": 66,
+      "basinRadius": 18,
+      "rimWidth": 3,
+      "signature": "snow-basin"
+    },
+    "profile": {
+      "topologyTags": [
+        "basin",
+        "cold"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "basin"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "cold"
+  },
+  {
+    "id": "salt-basin",
+    "name": "Salt Basin",
+    "description": "Salt Basin uses the basin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "basin",
+      "dryland",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "basin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "basin-family",
+    "params": {
+      "floor": "surface-barren-ground",
+      "secondaryFloor": "surface-sand",
+      "wall": "wall-sandstone",
+      "routeSpacing": 48,
+      "basinSpacing": 58,
+      "basinRadius": 18,
+      "rimWidth": 3,
+      "rimRoughness": 3,
+      "signature": "salt-basin"
+    },
+    "profile": {
+      "topologyTags": [
+        "basin",
+        "dryland"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "basin"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-dry-salt"
+  },
+  {
+    "id": "networked-oasis-basin",
+    "name": "Networked Oasis Basin",
+    "description": "Networked Oasis Basin uses the basin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "basin",
+      "oasis",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "basin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "basin-family",
+    "params": {
+      "floor": "surface-sand",
+      "secondaryFloor": "surface-riverbank",
+      "wall": "surface-shallow-water-as-wall",
+      "routeSpacing": 48,
+      "basinSpacing": 49,
+      "basinRadius": 14,
+      "rimWidth": 3,
+      "centerWall": true,
+      "centerRadius": 3,
+      "signature": "networked-oasis-basin"
+    },
+    "profile": {
+      "topologyTags": [
+        "basin",
+        "oasis"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "basin"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "openland",
+    "semanticFeatures": {
+      "layout": {
+        "spacing": 49,
+        "offsetX": 24.5,
+        "offsetY": 24.5
+      },
+      "radius": 10,
+      "relations": {
+        "kind": "grid-neighbors",
+        "color": "#6f9b62",
+        "width": 1.6,
+        "opacity": 0.75
+      },
+      "layers": [
+        {
+          "shape": "ellipse",
+          "x": 0,
+          "y": 0,
+          "rx": 8,
+          "ry": 8,
+          "color": "#5f8b53",
+          "opacity": 0.6,
+          "terrain": "floor"
+        },
+        {
+          "shape": "ellipse",
+          "x": 0,
+          "y": 0,
+          "rx": 6,
+          "ry": 6,
+          "color": "#568e52",
+          "opacity": 0.55,
+          "terrain": "floor"
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              -4.3,
+              -3
+            ],
+            [
+              -5,
+              -5.5
+            ]
+          ],
+          "width": 0.5,
+          "color": "#8d6236",
+          "opacity": 1
+        },
+        {
+          "shape": "ellipse",
+          "x": -5,
+          "y": -6,
+          "rx": 2.3,
+          "ry": 1.5,
+          "color": "#295e35",
+          "opacity": 1,
+          "terrain": "any"
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              -7,
+              -6
+            ],
+            [
+              -5,
+              -7
+            ],
+            [
+              -3,
+              -6
+            ]
+          ],
+          "width": 0.5,
+          "color": "#68a856",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              -5,
+              -8
+            ],
+            [
+              -5,
+              -6
+            ],
+            [
+              -6,
+              -4
+            ]
+          ],
+          "width": 0.4,
+          "color": "#7bb15e",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              5.7,
+              -3
+            ],
+            [
+              5,
+              -5.5
+            ]
+          ],
+          "width": 0.5,
+          "color": "#8d6236",
+          "opacity": 1
+        },
+        {
+          "shape": "ellipse",
+          "x": 5,
+          "y": -6,
+          "rx": 2.3,
+          "ry": 1.5,
+          "color": "#295e35",
+          "opacity": 1,
+          "terrain": "any"
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              3,
+              -6
+            ],
+            [
+              5,
+              -7
+            ],
+            [
+              7,
+              -6
+            ]
+          ],
+          "width": 0.5,
+          "color": "#68a856",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              5,
+              -8
+            ],
+            [
+              5,
+              -6
+            ],
+            [
+              4,
+              -4
+            ]
+          ],
+          "width": 0.4,
+          "color": "#7bb15e",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              -4.3,
+              5
+            ],
+            [
+              -5,
+              2.5
+            ]
+          ],
+          "width": 0.5,
+          "color": "#8d6236",
+          "opacity": 1
+        },
+        {
+          "shape": "ellipse",
+          "x": -5,
+          "y": 2,
+          "rx": 2.3,
+          "ry": 1.5,
+          "color": "#295e35",
+          "opacity": 1,
+          "terrain": "any"
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              -7,
+              2
+            ],
+            [
+              -5,
+              1
+            ],
+            [
+              -3,
+              2
+            ]
+          ],
+          "width": 0.5,
+          "color": "#68a856",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              -5,
+              0
+            ],
+            [
+              -5,
+              2
+            ],
+            [
+              -6,
+              4
+            ]
+          ],
+          "width": 0.4,
+          "color": "#7bb15e",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              5.7,
+              5
+            ],
+            [
+              5,
+              2.5
+            ]
+          ],
+          "width": 0.5,
+          "color": "#8d6236",
+          "opacity": 1
+        },
+        {
+          "shape": "ellipse",
+          "x": 5,
+          "y": 2,
+          "rx": 2.3,
+          "ry": 1.5,
+          "color": "#295e35",
+          "opacity": 1,
+          "terrain": "any"
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              7,
+              2
+            ]
+          ],
+          "width": 0.5,
+          "color": "#68a856",
+          "opacity": 1
+        },
+        {
+          "shape": "path",
+          "points": [
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "width": 0.4,
+          "color": "#7bb15e",
+          "opacity": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "crater-basin",
+    "name": "Crater Basin",
+    "description": "Crater Basin uses the basin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "basin",
+      "crater",
+      "implement-first",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "basin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "basin-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-ash",
+      "wall": "wall-volcanic",
+      "routeSpacing": 48,
+      "basinSpacing": 58,
+      "basinRadius": 22,
+      "rimWidth": 5,
+      "rimRoughness": 12,
+      "signature": "crater-basin"
+    },
+    "profile": {
+      "topologyTags": [
+        "basin",
+        "crater"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "basin"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-basin-crater"
+  },
+  {
+    "id": "mud-basin",
+    "name": "Mud Basin",
+    "description": "Mud Basin uses the basin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "basin",
+      "wetland",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "basin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "basin-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-mud",
+      "wall": "wall-earth-bank",
+      "routeSpacing": 48,
+      "basinSpacing": 43,
+      "basinRadius": 18,
+      "rimWidth": 3,
+      "decoration": "core:decor-reed-clump",
+      "signature": "mud-basin"
+    },
+    "profile": {
+      "topologyTags": [
+        "basin",
+        "wetland"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "basin"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-wet-marsh"
+  },
+  {
+    "id": "lake-basin",
+    "name": "Lake Basin",
+    "description": "Lake Basin uses the basin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "basin",
+      "lake",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "basin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "basin-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-riverbank",
+      "wall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "basinSpacing": 58,
+      "basinRadius": 24,
+      "rimWidth": 3,
+      "centerWall": true,
+      "centerRadius": 7,
+      "signature": "lake-basin"
+    },
+    "profile": {
+      "topologyTags": [
+        "basin",
+        "lake"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "basin"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "openland",
+    "semanticFeatures": {
+      "layout": {
+        "spacing": 48,
+        "offsetX": 8,
+        "offsetY": 6
+      },
+      "radius": 22,
+      "layers": [],
+      "terrain": {
+        "morphology": "lake",
+        "innerRadius": 16,
+        "outerRadius": 19,
+        "shorelineWidth": 2,
+        "breakWidth": 0.24,
+        "routeCrossingPolicy": "grid-bridge",
+        "waterMaterial": "surface-deep-water-as-wall",
+        "shallowMaterial": "surface-shallow-water-as-wall",
+        "landMaterial": "surface-grass",
+        "shoreMaterial": "surface-riverbank",
+        "bridgeMaterial": "surface-wood-floor"
+      },
+      "application": "root"
+    }
+  },
+  {
+    "id": "caldera-basin",
+    "name": "Caldera Basin",
+    "description": "Caldera Basin uses the basin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "basin",
+      "volcanic",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "basin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "basin-family",
+    "params": {
+      "floor": "surface-ash",
+      "secondaryFloor": "surface-rough-rock",
+      "wall": "surface-lava-as-wall",
+      "routeSpacing": 48,
+      "basinSpacing": 58,
+      "basinRadius": 23,
+      "rimWidth": 4,
+      "centerWall": true,
+      "centerRadius": 8,
+      "signature": "caldera-basin"
+    },
+    "profile": {
+      "topologyTags": [
+        "basin",
+        "volcanic"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "basin"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-basin-caldera"
+  },
+  {
+    "id": "concentric-basin",
+    "name": "Concentric Basin",
+    "description": "Concentric Basin uses the basin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "basin",
+      "concentric",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "basin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "basin-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-dirt",
+      "wall": "wall-earth-bank",
+      "routeSpacing": 48,
+      "basinSpacing": 76,
+      "basinRadius": 27,
+      "rimWidth": 2,
+      "centerWall": true,
+      "centerRadius": 11,
+      "rimRoughness": 1,
+      "signature": "concentric-basin"
+    },
+    "profile": {
+      "topologyTags": [
+        "basin",
+        "concentric"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "basin"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "openland"
+  },
+  {
+    "id": "bay-coast",
+    "name": "Bay Coast",
+    "description": "Bay Coast uses the coast-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "coast",
+      "bay",
+      "implement-first",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "coast",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "coast-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-riverbank",
+      "wall": "wall-earth-bank",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "shoreWidth": 4,
+      "meander": 8,
+      "inletStrength": 12,
+      "inletPeriod": 42,
+      "signature": "bay-coast"
+    },
+    "profile": {
+      "topologyTags": [
+        "coast",
+        "bay"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "coast"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-coast-surf"
+  },
+  {
+    "id": "cape-coast",
+    "name": "Cape Coast",
+    "description": "Cape Coast uses the coast-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "coast",
+      "cape",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "coast",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "coast-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-riverbank",
+      "wall": "wall-earth-bank",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "shoreWidth": 4,
+      "meander": 13,
+      "reverse": true,
+      "inletStrength": 9,
+      "inletPeriod": 35,
+      "coastOffset": -4,
+      "signature": "cape-coast"
+    },
+    "profile": {
+      "topologyTags": [
+        "coast",
+        "cape"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "coast"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-coast-surf"
+  },
+  {
+    "id": "inlet-coast",
+    "name": "Inlet Coast",
+    "description": "Inlet Coast uses the coast-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "coast",
+      "inlet",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "coast",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "coast-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-riverbank",
+      "wall": "wall-earth-bank",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "shoreWidth": 4,
+      "meander": 19,
+      "orientation": "vertical",
+      "inletStrength": 17,
+      "inletPeriod": 26,
+      "signature": "inlet-coast"
+    },
+    "profile": {
+      "topologyTags": [
+        "coast",
+        "inlet"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "coast"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-coast-surf"
+  },
+  {
+    "id": "tidal-flat",
+    "name": "Tidal Flat",
+    "description": "Tidal Flat uses the coast-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "coast",
+      "tidal",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "coast",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "coast-family",
+    "params": {
+      "floor": "surface-mud",
+      "secondaryFloor": "surface-shallow-water",
+      "wall": "surface-deep-water-as-wall",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "shoreWidth": 11,
+      "meander": 7,
+      "signature": "tidal-flat"
+    },
+    "profile": {
+      "topologyTags": [
+        "coast",
+        "tidal"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "coast"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-wet-mudflat"
+  },
+  {
+    "id": "rocky-shore",
+    "name": "Rocky Shore",
+    "description": "Rocky Shore uses the coast-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "coast",
+      "rocky",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "coast",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "coast-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-gravel",
+      "wall": "wall-cliff-rock",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "shoreWidth": 3,
+      "meander": 21,
+      "signature": "rocky-shore"
+    },
+    "profile": {
+      "topologyTags": [
+        "coast",
+        "rocky"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "coast"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-coast-rocky"
+  },
+  {
+    "id": "sandy-shore",
+    "name": "Sandy Shore",
+    "description": "Sandy Shore uses the coast-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "coast",
+      "sand",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "coast",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "coast-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-sand",
+      "wall": "surface-deep-water-as-wall",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "shoreWidth": 8,
+      "meander": 13,
+      "signature": "sandy-shore"
+    },
+    "profile": {
+      "topologyTags": [
+        "coast",
+        "sand"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "coast"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-coast-surf"
+  },
+  {
+    "id": "cliff-coast",
+    "name": "Cliff Coast",
+    "description": "Cliff Coast uses the coast-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "coast",
+      "cliff",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "coast",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "coast-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-cliff",
+      "wall": "wall-cliff-rock",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "shoreWidth": 2,
+      "meander": 24,
+      "signature": "cliff-coast"
+    },
+    "profile": {
+      "topologyTags": [
+        "coast",
+        "cliff"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "coast"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-coast-rocky"
+  },
+  {
+    "id": "kelp-coast",
+    "name": "Kelp Coast",
+    "description": "Kelp Coast uses the coast-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "coast",
+      "kelp",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "coast",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "coast-family",
+    "params": {
+      "floor": "surface-mud",
+      "secondaryFloor": "surface-shallow-water",
+      "wall": "surface-deep-water-as-wall",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "shoreWidth": 4,
+      "meander": 13,
+      "orientation": "vertical",
+      "decoration": "core:decor-reed-clump",
+      "decorationDensity": 0.18,
+      "signature": "kelp-coast"
+    },
+    "profile": {
+      "topologyTags": [
+        "coast",
+        "kelp"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "coast"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-coast-kelp"
+  },
+  {
+    "id": "coral-coast",
+    "name": "Coral Coast",
+    "description": "Coral Coast uses the coast-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "coast",
+      "coral",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "coast",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "coast-family",
+    "params": {
+      "floor": "surface-sand",
+      "secondaryFloor": "surface-shallow-water",
+      "wall": "wall-coral",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "shoreWidth": 4,
+      "meander": 13,
+      "reverse": true,
+      "decoration": "core:decor-pebble-cluster",
+      "signature": "coral-coast"
+    },
+    "profile": {
+      "topologyTags": [
+        "coast",
+        "coral"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "coast"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-reef-coral"
+  },
+  {
+    "id": "liminal-coast",
+    "name": "Liminal Coast",
+    "description": "Liminal Coast uses the coast-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "coast",
+      "liminal",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "coast",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "coast-family",
+    "params": {
+      "floor": "surface-concrete",
+      "secondaryFloor": "surface-asphalt",
+      "wall": "wall-concrete",
+      "waterWall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "shoreWidth": 1,
+      "meander": 0,
+      "orientation": "vertical",
+      "coastOffset": 7,
+      "signature": "liminal-coast"
+    },
+    "profile": {
+      "topologyTags": [
+        "coast",
+        "liminal"
+      ],
+      "playStyle": [
+        "open",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "coast"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-liminal-pool"
+  },
+  {
+    "id": "ancient-road-network",
+    "name": "Ancient Road Network",
+    "description": "Ancient Road Network uses the road-network-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "road-network",
+      "ancient",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "road-network",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "road-network-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-earth-bank",
+      "routeSpacing": 48,
+      "roadSpacing": 34,
+      "roadWidth": 2,
+      "obstacleCoverage": 0.18,
+      "topology": "branching",
+      "decoration": "core:decor-rubble",
+      "signature": "ancient-road-network"
+    },
+    "profile": {
+      "topologyTags": [
+        "road-network",
+        "ancient"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "road-network"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-road-ancient"
+  },
+  {
+    "id": "crossroads-region",
+    "name": "Crossroads Region",
+    "description": "Crossroads Region uses the road-network-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "road-network",
+      "crossroads",
+      "implement-first",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "road-network",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "road-network-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-trail",
+      "wall": "wall-earth-bank",
+      "routeSpacing": 48,
+      "roadSpacing": 30,
+      "roadWidth": 3,
+      "obstacleCoverage": 0.1,
+      "topology": "grid",
+      "signature": "crossroads-region"
+    },
+    "profile": {
+      "topologyTags": [
+        "road-network",
+        "crossroads"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "road-network"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-road-ancient"
+  },
+  {
+    "id": "abandoned-highway",
+    "name": "Abandoned Highway",
+    "description": "Abandoned Highway uses the road-network-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "road-network",
+      "abandoned",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "road-network",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "road-network-family",
+    "params": {
+      "floor": "surface-barren-ground",
+      "secondaryFloor": "surface-asphalt",
+      "wall": "wall-earth-bank",
+      "routeSpacing": 48,
+      "roadSpacing": 45,
+      "roadWidth": 4,
+      "obstacleCoverage": 0.28,
+      "topology": "branching",
+      "signature": "abandoned-highway"
+    },
+    "profile": {
+      "topologyTags": [
+        "road-network",
+        "abandoned"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "road-network"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-road-highway"
+  },
+  {
+    "id": "stone-causeway",
+    "name": "Stone Causeway",
+    "description": "Stone Causeway uses the road-network-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "road-network",
+      "causeway",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "road-network",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "road-network-family",
+    "params": {
+      "floor": "surface-mud",
+      "secondaryFloor": "surface-polished-stone",
+      "wall": "surface-deep-water-as-wall",
+      "routeSpacing": 48,
+      "roadSpacing": 52,
+      "roadWidth": 2,
+      "obstacleCoverage": 0.18,
+      "topology": "grid",
+      "signature": "stone-causeway"
+    },
+    "profile": {
+      "topologyTags": [
+        "road-network",
+        "causeway"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "road-network"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-road-causeway"
+  },
+  {
+    "id": "caravan-route",
+    "name": "Caravan Route",
+    "description": "Caravan Route uses the road-network-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "road-network",
+      "caravan",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "road-network",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "road-network-family",
+    "params": {
+      "floor": "surface-sand",
+      "secondaryFloor": "surface-trail",
+      "wall": "wall-sandstone",
+      "routeSpacing": 48,
+      "roadSpacing": 40,
+      "roadWidth": 2,
+      "obstacleCoverage": 0.18,
+      "topology": "branching",
+      "signature": "caravan-route"
+    },
+    "profile": {
+      "topologyTags": [
+        "road-network",
+        "caravan"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "road-network"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-road-caravan"
+  },
+  {
+    "id": "pilgrimage-route",
+    "name": "Pilgrimage Route",
+    "description": "Pilgrimage Route uses the road-network-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "road-network",
+      "pilgrimage",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "road-network",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "road-network-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-polished-stone",
+      "wall": "wall-earth-bank",
+      "routeSpacing": 48,
+      "roadSpacing": 34,
+      "roadWidth": 2,
+      "obstacleCoverage": 0.18,
+      "topology": "radial",
+      "spokes": 5,
+      "decoration": "core:decor-flower",
+      "signature": "pilgrimage-route"
+    },
+    "profile": {
+      "topologyTags": [
+        "road-network",
+        "pilgrimage"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "road-network"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-road-pilgrim"
+  },
+  {
+    "id": "haunted-road-network",
+    "name": "Haunted Road Network",
+    "description": "Haunted Road Network uses the road-network-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "road-network",
+      "haunted",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "road-network",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "road-network-family",
+    "params": {
+      "floor": "surface-forest-floor",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-root",
+      "routeSpacing": 48,
+      "roadSpacing": 34,
+      "roadWidth": 2,
+      "obstacleCoverage": 0.34,
+      "topology": "branching",
+      "signature": "haunted-road-network"
+    },
+    "profile": {
+      "topologyTags": [
+        "road-network",
+        "haunted"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "road-network"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-road-haunted"
+  },
+  {
+    "id": "scorched-road-network",
+    "name": "Scorched Road Network",
+    "description": "Scorched Road Network uses the road-network-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "road-network",
+      "scorched",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "road-network",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "road-network-family",
+    "params": {
+      "floor": "surface-ash",
+      "secondaryFloor": "surface-paved-road",
+      "wall": "wall-volcanic",
+      "routeSpacing": 48,
+      "roadSpacing": 34,
+      "roadWidth": 2,
+      "obstacleCoverage": 0.24,
+      "topology": "grid",
+      "signature": "scorched-road-network"
+    },
+    "profile": {
+      "topologyTags": [
+        "road-network",
+        "scorched"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "road-network"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-road-scorched"
+  },
+  {
+    "id": "inverted-roads",
+    "name": "Inverted Roads",
+    "description": "Inverted Roads uses the road-network-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "road-network",
+      "inverted",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "road-network",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "road-network-family",
+    "params": {
+      "floor": "surface-polished-stone",
+      "secondaryFloor": "surface-metal-floor",
+      "wall": "wall-metal",
+      "routeSpacing": 48,
+      "roadSpacing": 28,
+      "roadWidth": 2,
+      "obstacleCoverage": 0.18,
+      "topology": "inverted",
+      "signature": "inverted-roads"
+    },
+    "profile": {
+      "topologyTags": [
+        "road-network",
+        "inverted"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "road-network"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-abstract-blocks"
+  },
+  {
+    "id": "braided-trails",
+    "name": "Braided Trails",
+    "description": "Braided Trails uses the road-network-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "road-network",
+      "braided",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "road-network",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "road-network-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-trail",
+      "wall": "wall-earth-bank",
+      "routeSpacing": 48,
+      "roadSpacing": 37,
+      "roadWidth": 2,
+      "obstacleCoverage": 0.18,
+      "topology": "braided",
+      "meander": 16,
+      "signature": "braided-trails"
+    },
+    "profile": {
+      "topologyTags": [
+        "road-network",
+        "braided"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "road-network"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-road-ancient"
+  },
+  {
+    "id": "radial-road-network",
+    "name": "Radial Road Network",
+    "description": "Radial Road Network uses the road-network-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "road-network",
+      "radial",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "road-network",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "road-network-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-trail",
+      "wall": "wall-earth-bank",
+      "routeSpacing": 48,
+      "roadSpacing": 27,
+      "roadWidth": 1.5,
+      "obstacleCoverage": 0.18,
+      "topology": "radial",
+      "spokes": 8,
+      "signature": "radial-road-network"
+    },
+    "profile": {
+      "topologyTags": [
+        "road-network",
+        "radial"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "road-network"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-road-ancient"
+  },
+  {
+    "id": "mountain-pass-road",
+    "name": "Mountain Pass Road",
+    "description": "Mountain Pass Road uses the road-network-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "road-network",
+      "mountain",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "road-network",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "road-network-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-trail",
+      "wall": "wall-cliff-rock",
+      "routeSpacing": 48,
+      "roadSpacing": 56,
+      "roadWidth": 2,
+      "obstacleCoverage": 0.48,
+      "topology": "branching",
+      "signature": "mountain-pass-road"
+    },
+    "profile": {
+      "topologyTags": [
+        "road-network",
+        "mountain"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "road-network"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-road-pass"
+  },
+  {
+    "id": "rural-settlement",
+    "name": "Rural Settlement",
+    "description": "Rural Settlement uses the settlement-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "settlement",
+      "rural",
+      "implement-first",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "settlement",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "settlement-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-wood-floor",
+      "wall": "wall-wood",
+      "routeSpacing": 48,
+      "blockSize": 27,
+      "buildingRate": 0.48,
+      "buildingMargin": 5,
+      "squareRadius": 3,
+      "signature": "rural-settlement"
+    },
+    "profile": {
+      "topologyTags": [
+        "settlement",
+        "rural"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "settlement"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-settle-village"
+  },
+  {
+    "id": "river-village",
+    "name": "River Village",
+    "description": "River Village uses the settlement-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "settlement",
+      "river",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "settlement",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "settlement-family",
+    "params": {
+      "floor": "surface-riverbank",
+      "secondaryFloor": "surface-wood-floor",
+      "wall": "wall-wood",
+      "routeSpacing": 48,
+      "blockSize": 22,
+      "buildingRate": 0.55,
+      "buildingMargin": 5,
+      "signature": "river-village"
+    },
+    "profile": {
+      "topologyTags": [
+        "settlement",
+        "river"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "settlement"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-settle-waterside"
+  },
+  {
+    "id": "forest-hamlet",
+    "name": "Forest Hamlet",
+    "description": "Forest Hamlet uses the settlement-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "settlement",
+      "forest",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "settlement",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "settlement-family",
+    "params": {
+      "floor": "surface-forest-floor",
+      "secondaryFloor": "surface-wood-floor",
+      "wall": "wall-root",
+      "routeSpacing": 48,
+      "blockSize": 30,
+      "buildingRate": 0.42,
+      "buildingMargin": 5,
+      "decoration": "core:decor-moss-patch",
+      "signature": "forest-hamlet"
+    },
+    "profile": {
+      "topologyTags": [
+        "settlement",
+        "forest"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "settlement"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-settle-hamlet"
+  },
+  {
+    "id": "walled-village",
+    "name": "Walled Village",
+    "description": "Walled Village uses the settlement-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "settlement",
+      "walled",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "settlement",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "settlement-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-stone",
+      "routeSpacing": 48,
+      "blockSize": 24,
+      "buildingRate": 0.74,
+      "buildingMargin": 4,
+      "signature": "walled-village"
+    },
+    "profile": {
+      "topologyTags": [
+        "settlement",
+        "walled"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "settlement"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-settle-walled"
+  },
+  {
+    "id": "market-town",
+    "name": "Market Town",
+    "description": "Market Town uses the settlement-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "settlement",
+      "market",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "settlement",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "settlement-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-wood-floor",
+      "wall": "wall-brick",
+      "routeSpacing": 48,
+      "blockSize": 20,
+      "buildingRate": 0.7,
+      "buildingMargin": 5,
+      "squareRadius": 6,
+      "signature": "market-town"
+    },
+    "profile": {
+      "topologyTags": [
+        "settlement",
+        "market"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "settlement"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-settle-market"
+  },
+  {
+    "id": "mountain-settlement",
+    "name": "Mountain Settlement",
+    "description": "Mountain Settlement uses the settlement-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "settlement",
+      "mountain",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "settlement",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "settlement-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-cliff-rock",
+      "routeSpacing": 48,
+      "blockSize": 26,
+      "buildingRate": 0.52,
+      "buildingMargin": 5,
+      "signature": "mountain-settlement"
+    },
+    "profile": {
+      "topologyTags": [
+        "settlement",
+        "mountain"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "settlement"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-settle-hamlet"
+  },
+  {
+    "id": "oasis-settlement",
+    "name": "Oasis Settlement",
+    "description": "Oasis Settlement uses the settlement-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "settlement",
+      "oasis",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "settlement",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "settlement-family",
+    "params": {
+      "floor": "surface-sand",
+      "secondaryFloor": "surface-polished-stone",
+      "wall": "wall-sandstone",
+      "routeSpacing": 48,
+      "blockSize": 23,
+      "buildingRate": 0.62,
+      "buildingMargin": 5,
+      "squareRadius": 5,
+      "signature": "oasis-settlement"
+    },
+    "profile": {
+      "topologyTags": [
+        "settlement",
+        "oasis"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "settlement"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-settle-oasis"
+  },
+  {
+    "id": "coastal-settlement",
+    "name": "Coastal Settlement",
+    "description": "Coastal Settlement uses the settlement-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "settlement",
+      "coastal",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "settlement",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "settlement-family",
+    "params": {
+      "floor": "surface-sand",
+      "secondaryFloor": "surface-wood-floor",
+      "wall": "wall-wood",
+      "routeSpacing": 48,
+      "blockSize": 19,
+      "buildingRate": 0.66,
+      "buildingMargin": 5,
+      "signature": "coastal-settlement"
+    },
+    "profile": {
+      "topologyTags": [
+        "settlement",
+        "coastal"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "settlement"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-settle-waterside"
+  },
+  {
+    "id": "swamp-settlement",
+    "name": "Swamp Settlement",
+    "description": "Swamp Settlement uses the settlement-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "settlement",
+      "swamp",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "settlement",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "settlement-family",
+    "params": {
+      "floor": "surface-mud",
+      "secondaryFloor": "surface-wood-floor",
+      "wall": "wall-root",
+      "routeSpacing": 48,
+      "blockSize": 21,
+      "buildingRate": 0.5,
+      "buildingMargin": 5,
+      "signature": "swamp-settlement"
+    },
+    "profile": {
+      "topologyTags": [
+        "settlement",
+        "swamp"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "settlement"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-settle-waterside"
+  },
+  {
+    "id": "ruined-settlement",
+    "name": "Ruined Settlement",
+    "description": "Ruined Settlement uses the settlement-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "settlement",
+      "ruined",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "settlement",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "settlement-family",
+    "params": {
+      "floor": "surface-gravel",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-ruin",
+      "routeSpacing": 48,
+      "blockSize": 24,
+      "buildingRate": 0.38,
+      "buildingMargin": 5,
+      "decoration": "core:decor-rubble",
+      "decorationDensity": 0.16,
+      "signature": "ruined-settlement"
+    },
+    "profile": {
+      "topologyTags": [
+        "settlement",
+        "ruined"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "settlement"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-ruin-collapsed"
+  },
+  {
+    "id": "underground-settlement",
+    "name": "Underground Settlement",
+    "description": "Underground Settlement uses the settlement-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "settlement",
+      "underground",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "settlement",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "settlement-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-wood-floor",
+      "wall": "wall-cave-rock",
+      "routeSpacing": 48,
+      "blockSize": 18,
+      "buildingRate": 0.75,
+      "buildingMargin": 5,
+      "signature": "underground-settlement"
+    },
+    "profile": {
+      "topologyTags": [
+        "settlement",
+        "underground"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "settlement"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-settle-hamlet"
+  },
+  {
+    "id": "ring-settlement",
+    "name": "Ring Settlement",
+    "description": "Ring Settlement uses the settlement-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "settlement",
+      "ring",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "settlement",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "settlement-family",
+    "params": {
+      "floor": "surface-grass",
+      "secondaryFloor": "surface-wood-floor",
+      "wall": "wall-wood",
+      "routeSpacing": 48,
+      "blockSize": 32,
+      "buildingRate": 0.8,
+      "buildingMargin": 7,
+      "squareRadius": 7,
+      "signature": "ring-settlement"
+    },
+    "profile": {
+      "topologyTags": [
+        "settlement",
+        "ring"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "settlement"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-settle-village"
+  },
+  {
+    "id": "organic-medieval-city",
+    "name": "Organic Medieval City",
+    "description": "Organic Medieval City uses the city-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "city",
+      "medieval",
+      "implement-first",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "city",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "city-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-paved-road",
+      "wall": "wall-brick",
+      "routeSpacing": 48,
+      "blockSize": 19,
+      "roadWidth": 2.5,
+      "buildingInset": 4,
+      "courtyardSize": 1,
+      "topology": "broken-grid",
+      "signature": "organic-medieval-city"
+    },
+    "profile": {
+      "topologyTags": [
+        "city",
+        "medieval"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "city"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-city-medieval"
+  },
+  {
+    "id": "radial-city",
+    "name": "Radial City",
+    "description": "Radial City uses the city-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "city",
+      "radial",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "city",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "city-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-paved-road",
+      "wall": "wall-brick",
+      "routeSpacing": 48,
+      "blockSize": 21,
+      "roadWidth": 2,
+      "buildingInset": 4,
+      "courtyardSize": 2,
+      "topology": "radial",
+      "spokes": 7,
+      "signature": "radial-city"
+    },
+    "profile": {
+      "topologyTags": [
+        "city",
+        "radial"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "city"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-city-medieval"
+  },
+  {
+    "id": "ring-city-v2",
+    "name": "Ring City",
+    "description": "Ring City uses the city-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "city",
+      "ring",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "city",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "city-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-paved-road",
+      "wall": "wall-brick",
+      "routeSpacing": 48,
+      "blockSize": 17,
+      "roadWidth": 2.5,
+      "buildingInset": 4,
+      "courtyardSize": 2,
+      "topology": "ring",
+      "signature": "ring-city-v2"
+    },
+    "profile": {
+      "topologyTags": [
+        "city",
+        "ring"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "city"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-city-medieval"
+  },
+  {
+    "id": "canal-city",
+    "name": "Canal City",
+    "description": "Canal City uses the city-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "city",
+      "canal",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "city",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "city-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-polished-stone",
+      "wall": "wall-canal",
+      "routeSpacing": 48,
+      "blockSize": 22,
+      "roadWidth": 2,
+      "buildingInset": 4,
+      "courtyardSize": 2,
+      "topology": "canal",
+      "meander": 9,
+      "signature": "canal-city"
+    },
+    "profile": {
+      "topologyTags": [
+        "city",
+        "canal"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "city"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "signature-canals"
+  },
+  {
+    "id": "layered-city",
+    "name": "Layered City",
+    "description": "Layered City uses the city-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "city",
+      "layered",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "city",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "city-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-paved-road",
+      "wall": "wall-brick",
+      "routeSpacing": 48,
+      "blockSize": 12,
+      "roadWidth": 1,
+      "buildingInset": 4,
+      "courtyardSize": 3,
+      "topology": "ring",
+      "signature": "layered-city"
+    },
+    "profile": {
+      "topologyTags": [
+        "city",
+        "layered"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "city"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-city-medieval"
+  },
+  {
+    "id": "broken-grid-city-v2",
+    "name": "Broken Grid City",
+    "description": "Broken Grid City uses the city-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "city",
+      "broken-grid",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "city",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "city-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-paved-road",
+      "wall": "wall-brick",
+      "routeSpacing": 48,
+      "blockSize": 16,
+      "roadWidth": 3,
+      "buildingInset": 4,
+      "courtyardSize": 2,
+      "topology": "broken-grid",
+      "signature": "broken-grid-city-v2"
+    },
+    "profile": {
+      "topologyTags": [
+        "city",
+        "broken-grid"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "city"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-city-broken"
+  },
+  {
+    "id": "fortress-city",
+    "name": "Fortress City",
+    "description": "Fortress City uses the city-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "city",
+      "fortress",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "city",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "city-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-paved-road",
+      "wall": "wall-stone",
+      "routeSpacing": 48,
+      "blockSize": 24,
+      "roadWidth": 2,
+      "buildingInset": 3,
+      "courtyardSize": 2,
+      "topology": "radial",
+      "spokes": 6,
+      "signature": "fortress-city"
+    },
+    "profile": {
+      "topologyTags": [
+        "city",
+        "fortress"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "city"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-fort-stone"
+  },
+  {
+    "id": "underground-city",
+    "name": "Underground City",
+    "description": "Underground City uses the city-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "city",
+      "underground",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "city",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "city-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-cave-rock",
+      "routeSpacing": 48,
+      "blockSize": 20,
+      "roadWidth": 2,
+      "buildingInset": 4,
+      "courtyardSize": 2,
+      "topology": "grid",
+      "signature": "underground-city"
+    },
+    "profile": {
+      "topologyTags": [
+        "city",
+        "underground"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "city"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-city-underground"
+  },
+  {
+    "id": "buried-city",
+    "name": "Buried City",
+    "description": "Buried City uses the city-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "city",
+      "buried",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "city",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "city-family",
+    "params": {
+      "floor": "surface-sand",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-ruin",
+      "routeSpacing": 48,
+      "blockSize": 17,
+      "roadWidth": 2,
+      "buildingInset": 4,
+      "courtyardSize": 2,
+      "topology": "broken-grid",
+      "signature": "buried-city"
+    },
+    "profile": {
+      "topologyTags": [
+        "city",
+        "buried"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "city"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-city-buried"
+  },
+  {
+    "id": "empty-plaza-network",
+    "name": "Empty Plaza Network",
+    "description": "Empty Plaza Network uses the city-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "city",
+      "plaza",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "city",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "city-family",
+    "params": {
+      "floor": "surface-concrete",
+      "secondaryFloor": "surface-polished-stone",
+      "wall": "wall-concrete",
+      "routeSpacing": 48,
+      "blockSize": 25,
+      "roadWidth": 2,
+      "buildingInset": 4,
+      "courtyardSize": 5,
+      "topology": "grid",
+      "signature": "empty-plaza-network"
+    },
+    "profile": {
+      "topologyTags": [
+        "city",
+        "plaza"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "city"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "structure"
+  },
+  {
+    "id": "liminal-offices",
+    "name": "Liminal Offices",
+    "description": "Liminal Offices uses the city-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "city",
+      "liminal",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "city",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "city-family",
+    "params": {
+      "floor": "surface-concrete",
+      "secondaryFloor": "surface-asphalt",
+      "wall": "wall-concrete",
+      "routeSpacing": 48,
+      "blockSize": 11,
+      "roadWidth": 1,
+      "buildingInset": 4,
+      "courtyardSize": 0,
+      "topology": "grid",
+      "signature": "liminal-offices"
+    },
+    "profile": {
+      "topologyTags": [
+        "city",
+        "liminal"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "city"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-liminal-offices"
+  },
+  {
+    "id": "mega-corridor-city",
+    "name": "Mega Corridor City",
+    "description": "Mega Corridor City uses the city-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "city",
+      "mega-corridor",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "city",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "city-family",
+    "params": {
+      "floor": "surface-metal-floor",
+      "secondaryFloor": "surface-concrete",
+      "wall": "wall-metal",
+      "routeSpacing": 48,
+      "blockSize": 36,
+      "roadWidth": 5,
+      "buildingInset": 8,
+      "courtyardSize": 2,
+      "topology": "broken-grid",
+      "signature": "mega-corridor-city"
+    },
+    "profile": {
+      "topologyTags": [
+        "city",
+        "mega-corridor"
+      ],
+      "playStyle": [
+        "branching",
+        "loop-heavy"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "city"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-mega-hull"
+  },
+  {
+    "id": "citadel",
+    "name": "Citadel",
+    "description": "Citadel uses the fortress-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "fortress",
+      "citadel",
+      "implement-first",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "fortress",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "fortress-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-polished-stone",
+      "wall": "wall-stone",
+      "routeSpacing": 48,
+      "fortressSpacing": 64,
+      "radius": 21,
+      "rings": 1,
+      "wallWidth": 3,
+      "signature": "citadel"
+    },
+    "profile": {
+      "topologyTags": [
+        "fortress",
+        "citadel"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "fortress"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-fort-stone"
+  },
+  {
+    "id": "double-ring-fortress",
+    "name": "Double-Ring Fortress",
+    "description": "Double-Ring Fortress uses the fortress-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "fortress",
+      "double-ring",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "fortress",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "fortress-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-polished-stone",
+      "wall": "wall-stone",
+      "routeSpacing": 48,
+      "fortressSpacing": 64,
+      "radius": 26,
+      "rings": 2,
+      "wallWidth": 2,
+      "signature": "double-ring-fortress"
+    },
+    "profile": {
+      "topologyTags": [
+        "fortress",
+        "double-ring"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "fortress"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-fort-stone"
+  },
+  {
+    "id": "star-fortress",
+    "name": "Star Fortress",
+    "description": "Star Fortress uses the fortress-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "fortress",
+      "star",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "fortress",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "fortress-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-polished-stone",
+      "wall": "wall-stone",
+      "routeSpacing": 48,
+      "fortressSpacing": 64,
+      "radius": 24,
+      "rings": 1,
+      "wallWidth": 1.5,
+      "starPoints": 5,
+      "signature": "star-fortress"
+    },
+    "profile": {
+      "topologyTags": [
+        "fortress",
+        "star"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "fortress"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-fort-stone"
+  },
+  {
+    "id": "hill-fortress",
+    "name": "Hill Fortress",
+    "description": "Hill Fortress uses the fortress-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "fortress",
+      "hill",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "fortress",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "fortress-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-stone",
+      "routeSpacing": 48,
+      "fortressSpacing": 58,
+      "radius": 20,
+      "rings": 2,
+      "wallWidth": 2,
+      "signature": "hill-fortress"
+    },
+    "profile": {
+      "topologyTags": [
+        "fortress",
+        "hill"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "fortress"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-fort-stone"
+  },
+  {
+    "id": "river-fortress",
+    "name": "River Fortress",
+    "description": "River Fortress uses the fortress-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "fortress",
+      "river",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "fortress",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "fortress-family",
+    "params": {
+      "floor": "surface-riverbank",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-canal",
+      "routeSpacing": 48,
+      "fortressSpacing": 64,
+      "radius": 22,
+      "rings": 2,
+      "wallWidth": 2,
+      "shape": "square",
+      "signature": "river-fortress"
+    },
+    "profile": {
+      "topologyTags": [
+        "fortress",
+        "river"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "fortress"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-fort-moat"
+  },
+  {
+    "id": "border-fortress-network",
+    "name": "Border Fortress Network",
+    "description": "Border Fortress Network uses the fortress-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "fortress",
+      "border",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "fortress",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "fortress-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-polished-stone",
+      "wall": "wall-stone",
+      "routeSpacing": 48,
+      "fortressSpacing": 72,
+      "radius": 28,
+      "rings": 1,
+      "wallWidth": 2,
+      "shape": "square",
+      "signature": "border-fortress-network"
+    },
+    "profile": {
+      "topologyTags": [
+        "fortress",
+        "border"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "fortress"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-fort-stone"
+  },
+  {
+    "id": "ice-fortress",
+    "name": "Ice Fortress",
+    "description": "Ice Fortress uses the fortress-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "fortress",
+      "cold",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "fortress",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "fortress-family",
+    "params": {
+      "floor": "surface-snow",
+      "secondaryFloor": "surface-ice",
+      "wall": "wall-ice",
+      "routeSpacing": 48,
+      "fortressSpacing": 64,
+      "radius": 25,
+      "rings": 3,
+      "wallWidth": 2,
+      "signature": "ice-fortress"
+    },
+    "profile": {
+      "topologyTags": [
+        "fortress",
+        "cold"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "fortress"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-fort-ice"
+  },
+  {
+    "id": "shadow-citadel",
+    "name": "Shadow Citadel",
+    "description": "Shadow Citadel uses the fortress-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "fortress",
+      "shadow",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "fortress",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "fortress-family",
+    "params": {
+      "floor": "surface-rough-rock",
+      "secondaryFloor": "surface-polished-stone",
+      "wall": "wall-ruin",
+      "routeSpacing": 48,
+      "fortressSpacing": 64,
+      "radius": 23,
+      "rings": 2,
+      "wallWidth": 3,
+      "signature": "shadow-citadel"
+    },
+    "profile": {
+      "topologyTags": [
+        "fortress",
+        "shadow"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "fortress"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-fort-shadow"
+  },
+  {
+    "id": "infernal-fortress",
+    "name": "Infernal Fortress",
+    "description": "Infernal Fortress uses the fortress-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "fortress",
+      "infernal",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "fortress",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "fortress-family",
+    "params": {
+      "floor": "surface-ash",
+      "secondaryFloor": "surface-rough-rock",
+      "wall": "wall-volcanic",
+      "routeSpacing": 48,
+      "fortressSpacing": 64,
+      "radius": 27,
+      "rings": 3,
+      "wallWidth": 2,
+      "signature": "infernal-fortress"
+    },
+    "profile": {
+      "topologyTags": [
+        "fortress",
+        "infernal"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "fortress"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-fort-infernal"
+  },
+  {
+    "id": "sky-citadel",
+    "name": "Sky Citadel",
+    "description": "Sky Citadel uses the fortress-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "fortress",
+      "skyland",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "fortress",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "fortress-family",
+    "params": {
+      "floor": "surface-polished-stone",
+      "secondaryFloor": "surface-grass",
+      "wall": "wall-cliff-rock",
+      "routeSpacing": 48,
+      "fortressSpacing": 80,
+      "radius": 29,
+      "rings": 2,
+      "wallWidth": 2,
+      "shape": "square",
+      "signature": "sky-citadel"
+    },
+    "profile": {
+      "topologyTags": [
+        "fortress",
+        "skyland"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "fortress"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-fort-sky"
+  },
+  {
+    "id": "temple-axis",
+    "name": "Temple Axis",
+    "description": "Temple Axis uses the temple-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "temple",
+      "axis",
+      "implement-first",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "temple",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "temple-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-polished-stone",
+      "wall": "wall-stone",
+      "routeSpacing": 48,
+      "templeSpacing": 54,
+      "axisWidth": 3,
+      "courtyardRadius": 15,
+      "rings": 1,
+      "wallWidth": 1.5,
+      "crossAxis": false,
+      "signature": "temple-axis"
+    },
+    "profile": {
+      "topologyTags": [
+        "temple",
+        "axis"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "temple"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-temple-shrine"
+  },
+  {
+    "id": "temple-complex",
+    "name": "Temple Complex",
+    "description": "Temple Complex uses the temple-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "temple",
+      "complex",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "temple",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "temple-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-polished-stone",
+      "wall": "wall-stone",
+      "routeSpacing": 48,
+      "templeSpacing": 68,
+      "axisWidth": 2,
+      "courtyardRadius": 17,
+      "rings": 3,
+      "wallWidth": 1.5,
+      "crossAxis": true,
+      "signature": "temple-complex"
+    },
+    "profile": {
+      "topologyTags": [
+        "temple",
+        "complex"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "temple"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-temple-shrine"
+  },
+  {
+    "id": "courtyard-temple",
+    "name": "Courtyard Temple",
+    "description": "Courtyard Temple uses the temple-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "temple",
+      "courtyard",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "temple",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "temple-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-polished-stone",
+      "wall": "wall-stone",
+      "routeSpacing": 48,
+      "templeSpacing": 54,
+      "axisWidth": 2,
+      "courtyardRadius": 14,
+      "rings": 1,
+      "wallWidth": 1.5,
+      "shape": "courtyard",
+      "signature": "courtyard-temple"
+    },
+    "profile": {
+      "topologyTags": [
+        "temple",
+        "courtyard"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "temple"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-temple-shrine"
+  },
+  {
+    "id": "solar-ring-temple",
+    "name": "Solar Ring Temple",
+    "description": "Solar Ring Temple uses the temple-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "temple",
+      "solar",
+      "ring",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "temple",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "temple-family",
+    "params": {
+      "floor": "surface-cobblestone",
+      "secondaryFloor": "surface-polished-stone",
+      "wall": "wall-stone",
+      "routeSpacing": 48,
+      "templeSpacing": 76,
+      "axisWidth": 1,
+      "courtyardRadius": 20,
+      "rings": 4,
+      "wallWidth": 1.5,
+      "signature": "solar-ring-temple"
+    },
+    "profile": {
+      "topologyTags": [
+        "temple",
+        "solar",
+        "ring"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "temple"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-temple-solar"
+  },
+  {
+    "id": "buried-temple",
+    "name": "Buried Temple",
+    "description": "Buried Temple uses the temple-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "temple",
+      "buried",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "temple",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "temple-family",
+    "params": {
+      "floor": "surface-sand",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-ruin",
+      "routeSpacing": 48,
+      "templeSpacing": 54,
+      "axisWidth": 2,
+      "courtyardRadius": 13,
+      "rings": 2,
+      "wallWidth": 1.5,
+      "signature": "buried-temple"
+    },
+    "profile": {
+      "topologyTags": [
+        "temple",
+        "buried"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "temple"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-temple-buried"
+  },
+  {
+    "id": "frozen-temple",
+    "name": "Frozen Temple",
+    "description": "Frozen Temple uses the temple-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "temple",
+      "frozen",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "temple",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "temple-family",
+    "params": {
+      "floor": "surface-snow",
+      "secondaryFloor": "surface-ice",
+      "wall": "wall-ice",
+      "routeSpacing": 48,
+      "templeSpacing": 54,
+      "axisWidth": 2,
+      "courtyardRadius": 16,
+      "rings": 2,
+      "wallWidth": 1.5,
+      "shape": "courtyard",
+      "signature": "frozen-temple"
+    },
+    "profile": {
+      "topologyTags": [
+        "temple",
+        "frozen"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "temple"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-temple-frozen"
+  },
+  {
+    "id": "sunken-temple",
+    "name": "Sunken Temple",
+    "description": "Sunken Temple uses the temple-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "temple",
+      "sunken",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "temple",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "temple-family",
+    "params": {
+      "floor": "surface-mud",
+      "secondaryFloor": "surface-shallow-water",
+      "wall": "wall-canal",
+      "routeSpacing": 48,
+      "templeSpacing": 54,
+      "axisWidth": 2,
+      "courtyardRadius": 15,
+      "rings": 3,
+      "wallWidth": 1.5,
+      "signature": "sunken-temple"
+    },
+    "profile": {
+      "topologyTags": [
+        "temple",
+        "sunken"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "temple"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-temple-sunken"
+  },
+  {
+    "id": "overgrown-temple",
+    "name": "Overgrown Temple",
+    "description": "Overgrown Temple uses the temple-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "temple",
+      "overgrown",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "temple",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "temple-family",
+    "params": {
+      "floor": "surface-forest-floor",
+      "secondaryFloor": "surface-moss",
+      "wall": "wall-root",
+      "routeSpacing": 48,
+      "templeSpacing": 54,
+      "axisWidth": 2,
+      "courtyardRadius": 12,
+      "rings": 2,
+      "wallWidth": 1.5,
+      "shape": "courtyard",
+      "decoration": "core:decor-moss-patch",
+      "decorationDensity": 0.14,
+      "signature": "overgrown-temple"
+    },
+    "profile": {
+      "topologyTags": [
+        "temple",
+        "overgrown"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "temple"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-temple-overgrown"
+  },
+  {
+    "id": "infernal-temple",
+    "name": "Infernal Temple",
+    "description": "Infernal Temple uses the temple-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "temple",
+      "infernal",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "temple",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "temple-family",
+    "params": {
+      "floor": "surface-ash",
+      "secondaryFloor": "surface-rough-rock",
+      "wall": "wall-volcanic",
+      "routeSpacing": 48,
+      "templeSpacing": 54,
+      "axisWidth": 2,
+      "courtyardRadius": 18,
+      "rings": 3,
+      "wallWidth": 1.5,
+      "signature": "infernal-temple"
+    },
+    "profile": {
+      "topologyTags": [
+        "temple",
+        "infernal"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "temple"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-temple-infernal"
+  },
+  {
+    "id": "crystal-cathedral",
+    "name": "Crystal Cathedral",
+    "description": "Crystal Cathedral uses the temple-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "temple",
+      "crystal",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "temple",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "temple-family",
+    "params": {
+      "floor": "surface-polished-stone",
+      "secondaryFloor": "surface-rough-rock",
+      "wall": "wall-crystal",
+      "routeSpacing": 48,
+      "templeSpacing": 72,
+      "axisWidth": 2,
+      "courtyardRadius": 22,
+      "rings": 2,
+      "wallWidth": 1.5,
+      "shape": "courtyard",
+      "signature": "crystal-cathedral"
+    },
+    "profile": {
+      "topologyTags": [
+        "temple",
+        "crystal"
+      ],
+      "playStyle": [
+        "hub",
+        "chokepoint"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "temple"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-crystal-lattice"
+  },
+  {
+    "id": "multi-era-ruin",
+    "name": "Multi-Era Ruin",
+    "description": "Multi-Era Ruin uses the ruin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "ruin",
+      "multi-era",
+      "implement-first",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "ruin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "ruin-family",
+    "params": {
+      "floor": "surface-gravel",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-ruin",
+      "routeSpacing": 48,
+      "blockSize": 23,
+      "wallDensity": 0.7,
+      "erosion": 0.42,
+      "inset": 4,
+      "decoration": "core:decor-rubble",
+      "decorationDensity": 0.12,
+      "strataScale": 41,
+      "monuments": true,
+      "signature": "multi-era-ruin"
+    },
+    "profile": {
+      "topologyTags": [
+        "ruin",
+        "multi-era"
+      ],
+      "playStyle": [
+        "hybrid",
+        "branching"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "ruin"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-ruin-collapsed"
+  },
+  {
+    "id": "broken-palace",
+    "name": "Broken Palace",
+    "description": "Broken Palace uses the ruin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "ruin",
+      "palace",
+      "preset"
+    ],
+    "role": "preset",
+    "roleBasis": "parameter-specialization",
+    "family": "ruin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "ruin-family",
+    "params": {
+      "floor": "surface-polished-stone",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-ruin",
+      "routeSpacing": 48,
+      "blockSize": 28,
+      "wallDensity": 0.48,
+      "erosion": 0.35,
+      "inset": 6,
+      "decoration": "core:decor-rubble",
+      "decorationDensity": 0.12,
+      "monuments": true,
+      "monumentRadius": 5,
+      "signature": "broken-palace"
+    },
+    "profile": {
+      "topologyTags": [
+        "ruin",
+        "palace"
+      ],
+      "playStyle": [
+        "hybrid",
+        "branching"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "ruin"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-ruin-collapsed"
+  },
+  {
+    "id": "buried-ruin-city",
+    "name": "Buried Ruin City",
+    "description": "Buried Ruin City uses the ruin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "ruin",
+      "buried",
+      "city",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "ruin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "ruin-family",
+    "params": {
+      "floor": "surface-sand",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-ruin",
+      "routeSpacing": 48,
+      "blockSize": 16,
+      "wallDensity": 0.55,
+      "erosion": 0.58,
+      "inset": 4,
+      "decoration": "core:decor-rubble",
+      "decorationDensity": 0.12,
+      "signature": "buried-ruin-city"
+    },
+    "profile": {
+      "topologyTags": [
+        "ruin",
+        "buried",
+        "city"
+      ],
+      "playStyle": [
+        "hybrid",
+        "branching"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "ruin"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-ruin-buried"
+  },
+  {
+    "id": "forest-swallowed-city",
+    "name": "Forest-Swallowed City",
+    "description": "Forest-Swallowed City uses the ruin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "ruin",
+      "forest",
+      "city",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "ruin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "ruin-family",
+    "params": {
+      "floor": "surface-forest-floor",
+      "secondaryFloor": "surface-moss",
+      "wall": "wall-root",
+      "routeSpacing": 48,
+      "blockSize": 18,
+      "wallDensity": 0.48,
+      "erosion": 0.63,
+      "inset": 4,
+      "decoration": "core:decor-moss-patch",
+      "decorationDensity": 0.2,
+      "signature": "forest-swallowed-city"
+    },
+    "profile": {
+      "topologyTags": [
+        "ruin",
+        "forest",
+        "city"
+      ],
+      "playStyle": [
+        "hybrid",
+        "branching"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "ruin"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-ruin-overgrown"
+  },
+  {
+    "id": "flooded-ruin-network",
+    "name": "Flooded Ruin Network",
+    "description": "Flooded Ruin Network uses the ruin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "ruin",
+      "flooded",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "ruin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "ruin-family",
+    "params": {
+      "floor": "surface-mud",
+      "secondaryFloor": "surface-shallow-water",
+      "wall": "wall-canal",
+      "routeSpacing": 48,
+      "blockSize": 21,
+      "wallDensity": 0.38,
+      "erosion": 0.46,
+      "inset": 4,
+      "decoration": "core:decor-rubble",
+      "decorationDensity": 0.12,
+      "signature": "flooded-ruin-network"
+    },
+    "profile": {
+      "topologyTags": [
+        "ruin",
+        "flooded"
+      ],
+      "playStyle": [
+        "hybrid",
+        "branching"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "ruin"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-ruin-flooded"
+  },
+  {
+    "id": "crater-ruins",
+    "name": "Crater Ruins",
+    "description": "Crater Ruins uses the ruin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "ruin",
+      "crater",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "ruin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "ruin-family",
+    "params": {
+      "floor": "surface-ash",
+      "secondaryFloor": "surface-rough-rock",
+      "wall": "wall-volcanic",
+      "routeSpacing": 48,
+      "blockSize": 25,
+      "wallDensity": 0.48,
+      "erosion": 0.31,
+      "inset": 4,
+      "decoration": "core:decor-rubble",
+      "decorationDensity": 0.12,
+      "monuments": true,
+      "signature": "crater-ruins"
+    },
+    "profile": {
+      "topologyTags": [
+        "ruin",
+        "crater"
+      ],
+      "playStyle": [
+        "hybrid",
+        "branching"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "ruin"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-ruin-crater"
+  },
+  {
+    "id": "ruin-archipelago",
+    "name": "Ruin Archipelago",
+    "description": "Ruin Archipelago uses the ruin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "ruin",
+      "archipelago",
+      "composition"
+    ],
+    "role": "composition",
+    "roleBasis": "multi-system-composition",
+    "family": "ruin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "ruin-family",
+    "params": {
+      "floor": "surface-riverbank",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-canal",
+      "routeSpacing": 48,
+      "blockSize": 14,
+      "wallDensity": 0.3,
+      "erosion": 0.7,
+      "inset": 4,
+      "decoration": "core:decor-rubble",
+      "decorationDensity": 0.12,
+      "signature": "ruin-archipelago"
+    },
+    "profile": {
+      "topologyTags": [
+        "ruin",
+        "archipelago"
+      ],
+      "playStyle": [
+        "hybrid",
+        "branching"
+      ],
+      "eligibleFor": [
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "ruin"
+      ],
+      "costClass": "heavy"
+    },
+    "visualScene": "identity-ruin-flooded"
+  },
+  {
+    "id": "fragmented-monument-field",
+    "name": "Fragmented Monument Field",
+    "description": "Fragmented Monument Field uses the ruin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "ruin",
+      "monuments",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "ruin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "ruin-family",
+    "params": {
+      "floor": "surface-gravel",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-ruin",
+      "routeSpacing": 48,
+      "blockSize": 31,
+      "wallDensity": 0.2,
+      "erosion": 0.72,
+      "inset": 4,
+      "decoration": "core:decor-rubble",
+      "decorationDensity": 0.12,
+      "monuments": true,
+      "monumentRadius": 4,
+      "signature": "fragmented-monument-field"
+    },
+    "profile": {
+      "topologyTags": [
+        "ruin",
+        "monuments"
+      ],
+      "playStyle": [
+        "hybrid",
+        "branching"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "ruin"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-ruin-collapsed"
+  },
+  {
+    "id": "archaeological-strata",
+    "name": "Archaeological Strata",
+    "description": "Archaeological Strata uses the ruin-family topology kernel; role is assigned from its semantic design, never catalog position.",
+    "tags": [
+      "ruin",
+      "strata",
+      "primitive"
+    ],
+    "role": "independent",
+    "roleBasis": "novel-kernel",
+    "family": "ruin",
+    "class": "region",
+    "capabilities": [
+      "chunked",
+      "region"
+    ],
+    "space": {
+      "mode": "chunked",
+      "chunkSize": 32
+    },
+    "kind": "ruin-family",
+    "params": {
+      "floor": "surface-gravel",
+      "secondaryFloor": "surface-cobblestone",
+      "wall": "wall-ruin",
+      "routeSpacing": 48,
+      "blockSize": 12,
+      "wallDensity": 0.64,
+      "erosion": 0.49,
+      "inset": 3,
+      "decoration": "core:decor-rubble",
+      "decorationDensity": 0.12,
+      "strataScale": 11,
+      "signature": "archaeological-strata"
+    },
+    "profile": {
+      "topologyTags": [
+        "ruin",
+        "strata"
+      ],
+      "playStyle": [
+        "hybrid",
+        "branching"
+      ],
+      "eligibleFor": [
+        "random-biome",
+        "chaos-biome",
+        "biome-composer"
+      ],
+      "regionSafe": true,
+      "modifierSafe": true,
+      "requiredSemantics": [],
+      "providedMasks": [
+        "protected-route",
+        "ruin"
+      ],
+      "costClass": "medium"
+    },
+    "visualScene": "identity-ruin-dig"
+  }
+]

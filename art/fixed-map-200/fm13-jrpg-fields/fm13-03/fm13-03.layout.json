@@ -1,0 +1,997 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM13-03",
+  "id": "fm13-03",
+  "name": "森の一本道",
+  "description": "濃い森が回廊となる一本の曲がりくねった道。根の締める細い道、苔の横道、木漏れ日の降り注ぐ空き地の巨大な切り株、池の畔、そして金色の光の出口へ。",
+  "tags": [
+    "fixed-map-200",
+    "fm-13",
+    "jrpg-field",
+    "forest",
+    "corridor",
+    "clearing",
+    "path"
+  ],
+  "visualScene": "fm13-03-green-dusk",
+  "legend": {
+    "floor": {
+      "a": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-forest-floor"
+      },
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-forest-floor",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.05,
+            "value": 0.7
+          }
+        }
+      },
+      "c": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-moss",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.05,
+            "value": 0.7
+          }
+        }
+      },
+      "d": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-dense-forest",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.05,
+            "value": 0.72
+          }
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-grass",
+        "appearance": {
+          "hsv": {
+            "hue": 18,
+            "saturation": 0.85,
+            "value": 1.16
+          }
+        }
+      },
+      "h": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-grass",
+        "appearance": {
+          "hsv": {
+            "hue": -6,
+            "saturation": 1,
+            "value": 1.18
+          }
+        }
+      },
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-dirt"
+      },
+      "j": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-trail"
+      },
+      "k": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-dirt",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.8,
+            "value": 1.15
+          }
+        }
+      },
+      "l": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-moss",
+        "appearance": {
+          "hsv": {
+            "hue": 14,
+            "saturation": 0.9,
+            "value": 1.1
+          }
+        }
+      },
+      "m": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-mud"
+      },
+      "n": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-shallow-water",
+        "appearance": {
+          "tint": "#7ad0c8"
+        }
+      }
+    },
+    "wall": {
+      "e": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-dense-forest-as-wall",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.1,
+            "value": 0.62
+          }
+        }
+      },
+      "f": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-root",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.1,
+            "value": 0.6
+          }
+        }
+      },
+      "o": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-river-as-wall",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1,
+            "value": 0.8
+          }
+        }
+      }
+    },
+    "object": {
+      "a": {
+        "asset": "core:obstacle-giant-stump",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#7a6a48",
+            "leaf": "#5f9a4a",
+            "stem": "#5a4a30"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:obstacle-standing-stone",
+        "collision": "passable",
+        "appearance": {
+          "state": "overgrown"
+        }
+      },
+      "c": {
+        "asset": "core:obstacle-bench",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8a6a48",
+            "surface": "#a88458",
+            "trim": "#4a3828"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:obstacle-fallen-log",
+        "collision": "blocking"
+      },
+      "f": {
+        "asset": "core:obstacle-root-cluster",
+        "collision": "blocking"
+      },
+      "j": {
+        "asset": "core:obstacle-stone-lantern",
+        "collision": "blocking"
+      },
+      "l": {
+        "asset": "core:obstacle-driftwood-pile",
+        "collision": "passable"
+      },
+      "m": {
+        "asset": "core:obstacle-tide-pool-rock",
+        "collision": "blocking"
+      },
+      "n": {
+        "asset": "core:obstacle-cypress-cluster",
+        "collision": "blocking"
+      },
+      "p": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#2f6a34",
+            "leaf": "#2f6a3a",
+            "stem": "#4a3a28"
+          }
+        }
+      },
+      "q": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#4f8a40",
+            "leaf": "#4a8a3a",
+            "stem": "#5a4030"
+          }
+        }
+      },
+      "r": {
+        "asset": "core:obstacle-conifer-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#2f6a46",
+            "leaf": "#2f6a46",
+            "stem": "#4a3428"
+          }
+        }
+      },
+      "s": {
+        "asset": "core:obstacle-conifer-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#1f4a38",
+            "leaf": "#1f4e3c",
+            "stem": "#3a2a20"
+          }
+        }
+      },
+      "t": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#7ab04a",
+            "leaf": "#78b048",
+            "stem": "#6a4a30"
+          }
+        }
+      },
+      "u": {
+        "asset": "core:obstacle-baobab-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#2f6a3a",
+            "leaf": "#357a42",
+            "stem": "#5a4a30"
+          }
+        }
+      }
+    },
+    "decoration": {
+      "a": {
+        "asset": "core:decor-fern"
+      },
+      "b": {
+        "asset": "core:decor-moss-patch"
+      },
+      "c": {
+        "asset": "core:decor-leaf-litter"
+      },
+      "d": {
+        "asset": "core:decor-small-mushroom"
+      },
+      "e": {
+        "asset": "core:decor-root-sprout"
+      },
+      "f": {
+        "asset": "core:decor-lichen-patch"
+      },
+      "g": {
+        "asset": "core:decor-grass-tuft"
+      },
+      "h": {
+        "asset": "core:decor-wildflower-cluster"
+      },
+      "i": {
+        "asset": "core:decor-flower"
+      },
+      "j": {
+        "asset": "core:decor-daisy"
+      },
+      "k": {
+        "asset": "core:decor-clover-patch"
+      },
+      "l": {
+        "asset": "core:decor-tulip"
+      },
+      "m": {
+        "asset": "core:decor-tall-grass"
+      },
+      "n": {
+        "asset": "core:decor-berry-cluster"
+      },
+      "o": {
+        "asset": "core:decor-herb-clump"
+      },
+      "p": {
+        "asset": "core:decor-bramble-sprig"
+      },
+      "q": {
+        "asset": "core:decor-reed-clump"
+      },
+      "r": {
+        "asset": "core:decor-cattail"
+      },
+      "s": {
+        "asset": "core:decor-lily-pad"
+      },
+      "t": {
+        "asset": "core:decor-pebble-cluster"
+      },
+      "u": {
+        "asset": "core:decor-signboard"
+      },
+      "x": {
+        "asset": "core:decor-incense-burner"
+      },
+      "y": {
+        "asset": "core:decor-prayer-paper"
+      },
+      "z": {
+        "asset": "core:decor-knot-charm"
+      },
+      "A": {
+        "asset": "core:decor-candle"
+      },
+      "B": {
+        "asset": "core:decor-offering-tray"
+      },
+      "C": {
+        "asset": "core:decor-bone-fragments"
+      },
+      "D": {
+        "asset": "core:decor-ivy-sprig"
+      },
+      "E": {
+        "asset": "core:decor-vine-runner"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm13"
+  },
+  "scene": {
+    "id": "fm13-03-green-dusk",
+    "name": "森の一本道 — 緑の木漏れ日",
+    "description": "Dim green under a thick canopy, pooled gold where light reaches the ground: bright clearing, pale pond, warm opening at the end.",
+    "coreStyle": {
+      "theme": "core:scene-verdant-forest",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#3f6a34",
+        "secondary": "#6e9a48",
+        "line": "#e6e8b8",
+        "accent": "#c8b04a",
+        "emissive": "#fff0b0",
+        "outline": "#16241a",
+        "body": "#6a5a3a",
+        "surface": "#a8a070",
+        "trim": "#3a2e20",
+        "leaf": "#3f7a3a",
+        "stem": "#4a3624",
+        "petal": "#e8b0c0"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#9db894",
+      "ambientIntensity": 0.74,
+      "lights": [
+        {
+          "x": 27,
+          "y": 13,
+          "radius": 10,
+          "color": "#fff0b0",
+          "intensity": 0.62,
+          "falloff": "smooth",
+          "flicker": 0.03
+        },
+        {
+          "x": 26,
+          "y": 11,
+          "radius": 4,
+          "color": "#ffffff",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 8,
+          "y": 20.539324491988292,
+          "radius": 2.8,
+          "color": "#f4e6a0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 15,
+          "y": 19.098757927258156,
+          "radius": 2.8,
+          "color": "#f4e6a0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 43,
+          "y": 6.18017228510619,
+          "radius": 2.8,
+          "color": "#f4e6a0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 50,
+          "y": 8.90764304803826,
+          "radius": 2.8,
+          "color": "#f4e6a0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 57,
+          "y": 15.823976850792933,
+          "radius": 2.8,
+          "color": "#f4e6a0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 64,
+          "y": 16.517825907688607,
+          "radius": 2.8,
+          "color": "#f4e6a0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 71,
+          "y": 18.650089912374302,
+          "radius": 2.8,
+          "color": "#f4e6a0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 63,
+          "y": 9,
+          "radius": 7,
+          "color": "#bfe6d8",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 58,
+          "y": 13,
+          "radius": 3,
+          "color": "#f4e6a0",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 12,
+          "y": 5,
+          "radius": 4,
+          "color": "#d8f0b0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 52,
+          "y": 23,
+          "radius": 4,
+          "color": "#d8f0b0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 75,
+          "y": 4,
+          "radius": 4,
+          "color": "#d8f0b0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 75,
+          "y": 4,
+          "radius": 3.5,
+          "color": "#ffd9a0",
+          "intensity": 0.45,
+          "falloff": "smooth",
+          "flicker": 0.06
+        },
+        {
+          "x": 82,
+          "y": 16.27594001447956,
+          "radius": 9,
+          "color": "#ffe6a0",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 86,
+          "y": 12.37046703719092,
+          "radius": 6,
+          "color": "#fff2c0",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "fog": {
+      "mode": "flat",
+      "color": "#b4d4a0",
+      "opacity": 0.07
+    },
+    "colorGrading": [
+      {
+        "type": "color-tint",
+        "color": "#8fc07a",
+        "strength": 0.07
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.2,
+        "blur": 1.4
+      },
+      {
+        "type": "vignette",
+        "strength": 0.3
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "M",
+    "spatialStructure": [
+      "corridor",
+      "landmark chain",
+      "reveal"
+    ],
+    "densityClass": "dense",
+    "themeStatement": "森の一本道。濃い森が両側から迫り、それ自体が回廊の壁になる。根が道を締める細い箇所、苔むした横道の窪み、最初の三分の一で木漏れ日が降り注ぐ空き地と苔の巨大な切り株、池の畔をなぞる静かな区間、そして最後に樹冠が開いて金色の光が差し込む出口。",
+    "primaryLandmark": {
+      "type": "sunlit-giant-stump",
+      "description": "空き地の中央に立つ苔むした巨大な切り株（六つの道標石の輪、最も明るい光の柱、花の輪に囲まれ、暗い森の中で唯一の明るい面として読める）",
+      "cells": [
+        [
+          27,
+          11
+        ]
+      ],
+      "viewOnly": false
+    },
+    "anchors": {
+      "entry": {
+        "x": 4,
+        "y": 17,
+        "passableRequired": true,
+        "note": "西の森の入口。案内板"
+      },
+      "primaryLandmarkAccess": {
+        "x": 27,
+        "y": 16,
+        "passableRequired": true,
+        "note": "空き地の苔の広場。切り株の南"
+      },
+      "exit": {
+        "x": 84,
+        "y": 14,
+        "passableRequired": true,
+        "note": "東の出口。金色の草原の光"
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "stoneHollow",
+          "x": 12,
+          "y": 5,
+          "note": "北の横道の窪み（倒木と苔石）"
+        },
+        {
+          "id": "rootSqueeze",
+          "x": 45,
+          "y": 8,
+          "note": "根に締められた細い道"
+        },
+        {
+          "id": "mushroomHollow",
+          "x": 52,
+          "y": 23,
+          "note": "南の横道の巨大キノコの窪み"
+        },
+        {
+          "id": "pond",
+          "x": 60,
+          "y": 13,
+          "note": "池の畔の泥の岸"
+        },
+        {
+          "id": "shrineHollow",
+          "x": 75,
+          "y": 4,
+          "note": "北の横道の苔むした祠"
+        },
+        {
+          "id": "opening",
+          "x": 78,
+          "y": 18,
+          "note": "樹冠が開く出口の手前"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "clearing",
+          "x": 29,
+          "y": 16
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "pondShore",
+          "x": 60,
+          "y": 13
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "exit"
+      ],
+      [
+        "entry",
+        "stoneHollow"
+      ],
+      [
+        "entry",
+        "rootSqueeze"
+      ],
+      [
+        "entry",
+        "mushroomHollow"
+      ],
+      [
+        "entry",
+        "pond"
+      ],
+      [
+        "entry",
+        "shrineHollow"
+      ],
+      [
+        "entry",
+        "opening"
+      ],
+      [
+        "entry",
+        "clearing"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "mouth-to-clearing",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            4,
+            17
+          ],
+          [
+            11,
+            17
+          ],
+          [
+            11,
+            16
+          ],
+          [
+            27,
+            16
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "森の入口から根の締まる道を抜けて空き地の中央へ"
+      },
+      {
+        "id": "clearing-to-opening",
+        "from": "primaryLandmarkAccess",
+        "to": "exit",
+        "waypoints": [
+          [
+            27,
+            16
+          ],
+          [
+            27,
+            14
+          ],
+          [
+            35,
+            14
+          ],
+          [
+            35,
+            10
+          ],
+          [
+            36,
+            10
+          ],
+          [
+            36,
+            9
+          ],
+          [
+            51,
+            9
+          ],
+          [
+            51,
+            10
+          ],
+          [
+            53,
+            10
+          ],
+          [
+            53,
+            11
+          ],
+          [
+            54,
+            11
+          ],
+          [
+            54,
+            12
+          ],
+          [
+            57,
+            12
+          ],
+          [
+            57,
+            13
+          ],
+          [
+            65,
+            13
+          ],
+          [
+            65,
+            14
+          ],
+          [
+            68,
+            14
+          ],
+          [
+            68,
+            15
+          ],
+          [
+            71,
+            15
+          ],
+          [
+            71,
+            16
+          ],
+          [
+            79,
+            16
+          ],
+          [
+            79,
+            15
+          ],
+          [
+            81,
+            15
+          ],
+          [
+            81,
+            14
+          ],
+          [
+            84,
+            14
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "空き地から池の畔を通って出口の光へ"
+      }
+    ],
+    "evidenceShots": [
+      {
+        "name": "representative",
+        "x": 27,
+        "y": 14,
+        "zoom": 0.6,
+        "player": {
+          "x": 27.5,
+          "y": 16.5
+        },
+        "note": "Primary Landmark: the sunlit clearing with the giant moss stump and waystone ring, set against the dark forest corridor."
+      },
+      {
+        "name": "mouth",
+        "x": 8,
+        "y": 18.93932449198829,
+        "zoom": 0.8,
+        "note": "Entry: the dark western mouth, signboard and the first root squeeze."
+      },
+      {
+        "name": "hollows",
+        "x": 52,
+        "y": 20,
+        "zoom": 0.8,
+        "note": "Side hollow with giant mushrooms off the path."
+      },
+      {
+        "name": "pond",
+        "x": 63,
+        "y": 12,
+        "zoom": 0.8,
+        "note": "The pond the trail hugs, mud shore, fallen log."
+      },
+      {
+        "name": "exit",
+        "x": 80,
+        "y": 17.572735901641817,
+        "zoom": 0.8,
+        "note": "Reveal: the canopy lifts into warm meadow light at the exit."
+      },
+      {
+        "name": "overview",
+        "x": 44,
+        "y": 14,
+        "zoom": 0.3,
+        "note": "Zoomed-out gameplay overview."
+      }
+    ],
+    "visualSelfQa": {
+      "V01_primaryLandmarkReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "暗い森の回廊の中で、空き地だけが明るい苔の面になり、中央の苔むした巨大な切り株と六つの道標石が最大の明部として読める。"
+      },
+      "V02_themeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "濃い森、根の締まる道、苔の窪み、池の畔、出口の明るい草原。『森の一本道』として矛盾しない。"
+      },
+      "V03_routeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "淡い土の道が暗い森床の中で一本の連続帯として読め、分岐の窪みは短い支道で終わる。protected route 2本は blocking なし。"
+      },
+      "V04_decorationSemanticCoherence": {
+        "status": "SELF_QA_PASS",
+        "note": "キノコ・羊歯・落ち葉は森床、花は空き地の輪、葦と睡蓮は池の泥岸、香炉と祈り札は祠の窪み、案内板は入口と出口と切り株。"
+      },
+      "V05_density": {
+        "status": "SELF_QA_PASS",
+        "note": "密。2×2の樹をレンガ状に敷いた林分と、道・空き地・窪みの呼吸域のコントラストで、情報量と進路を分離。"
+      },
+      "V06_collisionReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "樹・根・茨・切り株は blocking、道標石は通行可。樹が切り離した床は下生えとして壁化し、通れる見た目で塞がる場所はない（mismatches 0）。"
+      },
+      "V07_screenshotDistinctiveness": {
+        "status": "SELF_QA_PASS",
+        "note": "横長の回廊・暗緑＋金の光の柱。巨木の森（環状）や花畑（開放）とは構図も光も異なる。"
+      },
+      "V08_compositionIntent": {
+        "status": "SELF_QA_PASS",
+        "note": "corridor（一本道）＋ landmark chain（根の締め→空き地→池→出口）＋ reveal（樹冠が開く出口）。"
+      }
+    },
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "eeeeeffffffffffeeffffeffffffeeffffffffffeeeeffffffffffeefffffffeeeeeeffffllllfffffffeffe",
+    "efeeffffffllllfffffeeffffffffffffffffffffeeeffffffffeffffeffffffffffffffllllllfffefffffe",
+    "effffffffllllllfffeeeeffffffabfffffebffffabcffffffffffffffffffffffffffflllllllleeefffffe",
+    "effffffflllllllaaabbbeffffffabffffebbbbaaabbcbbbbbbccccbbbccccbaaabbbbbllllllllbbebaabge",
+    "effffbbblllllllaaabbbbbaabbaabaaaaabbbaaaabbbbbbbbbcccccbcmmmmnnmmmmcbbbllllllbbbbbbbbge",
+    "effffbbblllllllbbaaaabbbbbbbbbbaaaaaaaaaiiiiiiibbbbbbccccmnnnnnnnnnnmmbccllllabbbbbbbhhe",
+    "efffffbbblllllabbfaaabffbbcbbbbbbbaaaaiijjjjjjjiibbbbbccmnfooooooooenmcccciibbbbbbbbghhe",
+    "efffffbbbbbiiaaaafabbbffabcbbbbbbbbbaijjjjjjjjjjjiaaabcmnnoooooooooonnmccciibcbbbbbhhhhe",
+    "effffbbbbbiiiiaaaaabbbbacfffecbbbbbbijjjjiiiiijjjjiibccmnnoooooooooonnmccciibbbbbahgggge",
+    "eeeefcbaaaiiiiabbabbbccccfhhhcccbbiijjjiibbaaaiijjjiiiccmnnoooooooonnmbbbbiibbbaagggggge",
+    "effeccbaaaiiiiabbbbbccllhhhhhhllccijjjiaaaabbabbiijiiiiccmmnnnnnnnnmmbbbbbiicbbahhggggge",
+    "efeeccbbbbiiiiabbbbccllhhhhhhhhllccjiiaaaaaabbbbbbiiijjiiicmmmmmmmmbbbbbbbiicchhhhhgggge",
+    "efeeccbbbbiiiiabbbbclllhhhhhhhhllcciibaaaaabbbbbbbbiijjjjjiiiiiiiibbbbbbbiiiihgghhkkggge",
+    "effebbbbbbiiiiaaabbcllllhhhhhhlllccicbbaaaabbabbbciiiiijjjjjjjjjjjjiibbbbiiiiggggkkkkgge",
+    "efiiibbbbbiiiiaaiiiclllllhhhhllllccccbbaaaabbbbbcciiiiaiiijjjjjjjjjjjjiiciiiiggjjjkkkgge",
+    "eijjjiibbbaiiiijjjjclllllllllllllccddbaaaaaabcccccbiiaaaaaaiiiiiiiijjjjjiiiiikkjjjjkkhge",
+    "eiijjjjiiiiiijjjjjjccllllllllllllcccceeaaaabbbccccbiiaaaaaabbbbbbcbiijjjjiiiikkjjjkkhhhe",
+    "eefijjjjjjjiijjiiiibcclllllllllccccbbeebbaabbbbcdcciiaaaaabbbbcbbbbbbbiijiiiikkkjkghhhhe",
+    "eeffiijjjjjiiiiccccbbcccccccccccbbbbaabbbbbbebbcdciiiiaaaabbccccccbaaabbiiiikkkjgghhhhhe",
+    "eefbcciiiiibccccccccccccccccccaaabbbbaabbbbbeeefccllllaaabbcccccccbaaaabbghhhgggghhhhhhe",
+    "eeecccbbbbbccccbbcccccccccbaaabaabbbbbbbbbbbbbbccllllllaabbcccccccbaaaabbhhhgggghhhhhhhe",
+    "eeeccbbbbbbcccbbbbcccccbbbbaabbbbbbbbbbaabaaabbbllllllllabbbbbcbccbaaaaaahhhhggghhhhhaae",
+    "eeeeeefffeecccbaabeccccbbbbaaabbbeeeeeffbaaaaabbllllllllbbbbbbbbbcfaaaaaabhhhhgghhhhfeae",
+    "efeeffffeeeeffffffeefeefffffffffffeeeefffffffffffllllllfeeeefffeeeeeffffeeeehhgghheffeee",
+    "effffffffeeeeefffffffeeeefffffffffeeeeeeeeeeffffffllllfffeeeeeeeeeeeefffeeeeeeeeeeeefeee",
+    "effffffffeeeeefffffffeeeefffffffffeeeeeeeeeeeffffffffffffeeeeeeeeeeeefffffeeeeeeeeeeeeee",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  ],
+  "objects": [
+    "........................................................................................",
+    "........................................................................................",
+    "........................................................................................",
+    "............................q.............p.............................................",
+    ".............................................................................j..........",
+    ".....q.r......bs.p.t.s.s.p.s.q.p.u...............p.p.p.t.q.q.p.p.p.r.q..................",
+    "........................................................................................",
+    "......r..f....u...p.s...t.p.s.......................p.p..m..........s.n.................",
+    "...............................b........................................................",
+    ".....r.s.........p.r.t.p.....p.q.......................q.............q..................",
+    "..........................a......................................................t......",
+    "....p.s.q.....r.p.p.p.b.q.......b.........p.f.............f...........t.................",
+    "........................................................l............d..................",
+    ".....t.p...............................p.p.p.q.p........................................",
+    "........................................................................................",
+    ".....................b...........b..p.p.q.q.t.p.t.......................................",
+    "........................................................................................",
+    ".................................p.q...t.p.r.u.........q.f..............................",
+    "..............................c.........................................................",
+    "..................u...r.r.p.p.t.p.q.p.p.p.p.....q.....t.p.t.t.r.p.p.....................",
+    "........................................................................................",
+    "...p.p.....p.p.q.....t.p.s.q.r.p.p.q.p.r.t.p.t.q.........r.p.p.t.q.r.p.p.p..............",
+    ".......f...............................................d.....................t..........",
+    "........................................................................................",
+    "........................................................................................",
+    "........................................................................................",
+    "........................................................................................",
+    "........................................................................................"
+  ],
+  "decorations": [
+    "........................................................................................",
+    "..........................................................................m.j...........",
+    "............a...........................................................a...............",
+    ".........e....a..........................g..............................................",
+    "...........D.C..e...f..............od.a.....f.b.c..d..e.g.a.g.eoc.e.oa..c.gxB.....h..g..",
+    ".........c...a...........................g................................yAz..j........",
+    ".............E.......................ana...f.e.........................f.g..m....l......",
+    "...........c...................cn..............a.fnf....q......................j....l...",
+    "........c....f......................d.................................q....i..........h.",
+    "..........a.......................e.....................................fg...h....h.....",
+    "............f.g.a......................d....d..b.........r.........s.......j...i.....i..",
+    ".......................f.....g.g..d......n.......g......f..t.....r......b...............",
+    "...........e.a........................d.b...f..a.............r......a.......j.l.h.h..j..",
+    "....c...................a.c.u.d...p..............d.a..............g....f.i.........u....",
+    ".........c.d.b..d....b...............c...............a..........................j.......",
+    "..f.b..g...........eh..kph...hdh...................g.......................h.........j..",
+    "............................f.j.i.b..................f.a.d...e....p.....................",
+    ".d.................eh.j...k..hfin...............a..g............c.b.....................",
+    "...e.......d....b....e.b.kfka...c.....................d..b..g.a......b...i.i......h..g..",
+    ".....c.......a.......j............................b.b...................b.......m.......",
+    ".....u....g....a.b...d..............................................a.............j.m...",
+    "........f..........................................p.a..a...................i..m........",
+    "..................g...............................b..................................h..",
+    "...........g.f..f...d.f.b.a.og..c........c.d.g..f...d.f.e..pc.f..b.b.a..cj........m.....",
+    "............................................................................h..i........",
+    "..................................................dog...................................",
+    "........................................................................................",
+    "........................................................................................"
+  ]
+}

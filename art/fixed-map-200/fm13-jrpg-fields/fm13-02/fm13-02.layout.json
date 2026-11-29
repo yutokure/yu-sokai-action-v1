@@ -1,0 +1,1019 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM13-02",
+  "id": "fm13-02",
+  "name": "山岳峠",
+  "description": "針葉樹の谷から三度折り返す九十九折を登り、雪の鞍部に立つ古い石の輪門へ至る。岩壁、祠、野営、見晴らしが折り返しごとに現れる。",
+  "tags": [
+    "fixed-map-200",
+    "fm-13",
+    "jrpg-field",
+    "mountain",
+    "switchback",
+    "snow",
+    "pass"
+  ],
+  "visualScene": "fm13-02-pass-dawn",
+  "legend": {
+    "floor": {
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-grass",
+        "appearance": {
+          "hsv": {
+            "hue": -14,
+            "saturation": 0.9,
+            "value": 0.95
+          }
+        }
+      },
+      "h": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-grass",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.05,
+            "value": 0.78
+          }
+        }
+      },
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-moss"
+      },
+      "j": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-forest-floor"
+      },
+      "k": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-gravel"
+      },
+      "l": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-rough-rock"
+      },
+      "m": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-rough-rock",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.8,
+            "value": 0.62
+          }
+        }
+      },
+      "n": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-gravel",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.66
+          }
+        }
+      },
+      "o": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-trail"
+      },
+      "p": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-dirt",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.8,
+            "value": 1.15
+          }
+        }
+      },
+      "q": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-snow"
+      },
+      "r": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-ice"
+      },
+      "s": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-gravel",
+        "appearance": {
+          "tint": "#d6b896"
+        }
+      },
+      "t": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#dcc49a"
+        }
+      }
+    },
+    "wall": {
+      "a": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-cliff-rock"
+      },
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-cliff-rock",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.8,
+            "value": 0.62
+          }
+        }
+      },
+      "c": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-cliff-rock",
+        "appearance": {
+          "tint": "#c9ad8a"
+        }
+      },
+      "d": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-rough-rock-as-wall"
+      },
+      "e": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-ice"
+      },
+      "f": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-cliff-rock",
+        "appearance": {
+          "tint": "#d4dee8"
+        }
+      }
+    },
+    "object": {
+      "a": {
+        "asset": "core:obstacle-moon-gate",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#5e5a50",
+            "surface": "#a89f88",
+            "trim": "#2a2620",
+            "emissive": "#f6ecc0"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:obstacle-guardian-statue",
+        "collision": "blocking"
+      },
+      "c": {
+        "asset": "core:obstacle-stone-lantern",
+        "collision": "blocking"
+      },
+      "d": {
+        "asset": "core:obstacle-stone-column",
+        "collision": "blocking",
+        "appearance": {
+          "state": "overgrown"
+        }
+      },
+      "e": {
+        "asset": "core:obstacle-ruined-column",
+        "collision": "blocking",
+        "appearance": {
+          "state": "overgrown"
+        }
+      },
+      "i": {
+        "asset": "core:obstacle-crate-stack",
+        "collision": "blocking"
+      },
+      "l": {
+        "asset": "core:obstacle-standing-stone",
+        "collision": "passable"
+      },
+      "m": {
+        "asset": "core:obstacle-conifer-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#1f4a38",
+            "leaf": "#1f4e3c",
+            "stem": "#3a2a20"
+          }
+        }
+      },
+      "n": {
+        "asset": "core:obstacle-conifer-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#2f6a46",
+            "leaf": "#2f6a46",
+            "stem": "#4a3428"
+          }
+        }
+      },
+      "o": {
+        "asset": "core:obstacle-conifer-tree",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#3a6a7a",
+            "leaf": "#3a6a7a",
+            "stem": "#4a3428"
+          }
+        }
+      },
+      "q": {
+        "asset": "core:obstacle-glacier-boulder",
+        "collision": "blocking"
+      },
+      "r": {
+        "asset": "core:obstacle-desert-rock-spire",
+        "collision": "blocking"
+      }
+    },
+    "decoration": {
+      "a": {
+        "asset": "core:decor-pebble-cluster"
+      },
+      "b": {
+        "asset": "core:decor-rune-glyph"
+      },
+      "c": {
+        "asset": "core:decor-banner"
+      },
+      "d": {
+        "asset": "core:decor-prayer-paper"
+      },
+      "e": {
+        "asset": "core:decor-knot-charm"
+      },
+      "g": {
+        "asset": "core:decor-incense-burner"
+      },
+      "h": {
+        "asset": "core:decor-offering-tray"
+      },
+      "i": {
+        "asset": "core:decor-candle"
+      },
+      "j": {
+        "asset": "core:decor-signboard"
+      },
+      "k": {
+        "asset": "core:decor-bucket"
+      },
+      "l": {
+        "asset": "core:decor-rope-coil"
+      },
+      "m": {
+        "asset": "core:decor-firewood"
+      },
+      "n": {
+        "asset": "core:decor-sack"
+      },
+      "o": {
+        "asset": "core:decor-brazier-flame"
+      },
+      "p": {
+        "asset": "core:decor-snow-drift"
+      },
+      "q": {
+        "asset": "core:decor-ice-crystals"
+      },
+      "r": {
+        "asset": "core:decor-frost-rime"
+      },
+      "s": {
+        "asset": "core:decor-lichen-patch"
+      },
+      "t": {
+        "asset": "core:decor-moss-patch"
+      },
+      "u": {
+        "asset": "core:decor-fern"
+      },
+      "v": {
+        "asset": "core:decor-tall-grass"
+      },
+      "w": {
+        "asset": "core:decor-leaf-litter"
+      },
+      "x": {
+        "asset": "core:decor-grass-tuft"
+      },
+      "y": {
+        "asset": "core:decor-wildflower-cluster"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm13"
+  },
+  "scene": {
+    "id": "fm13-02-pass-dawn",
+    "name": "山岳峠 — 峠の朝",
+    "description": "Thin cold dawn over the pass: blue shade on the rock, the snowfield glowing at the saddle, small warm lantern pools at each rest.",
+    "coreStyle": {
+      "theme": "core:scene-ice-snow",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#7a8696",
+        "secondary": "#aab4c4",
+        "line": "#eef3fa",
+        "accent": "#d8574a",
+        "emissive": "#ffe9b0",
+        "outline": "#1e2430",
+        "body": "#8a8478",
+        "surface": "#d4ccb6",
+        "trim": "#4a463e",
+        "leaf": "#3a6a58",
+        "stem": "#4a3428"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#dfe9f6",
+      "ambientIntensity": 0.9,
+      "lights": [
+        {
+          "x": 20.5,
+          "y": 5.5,
+          "radius": 8,
+          "color": "#fff4d0",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 15.5,
+          "y": 7.5,
+          "radius": 3,
+          "color": "#ffcf80",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 25.5,
+          "y": 7.5,
+          "radius": 3,
+          "color": "#ffcf80",
+          "intensity": 0.42,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 4,
+          "y": 22,
+          "radius": 4.5,
+          "color": "#ffc27a",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 36,
+          "y": 13,
+          "radius": 4.5,
+          "color": "#ffb867",
+          "intensity": 0.45,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 37,
+          "y": 33,
+          "radius": 4,
+          "color": "#ffd9a0",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 12.5,
+          "y": 43,
+          "radius": 4,
+          "color": "#ffd9a0",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 20,
+          "y": 12,
+          "radius": 9,
+          "color": "#dfeeff",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 26,
+          "y": 20,
+          "radius": 9,
+          "color": "#dfeeff",
+          "intensity": 0.18,
+          "falloff": "smooth"
+        },
+        {
+          "x": 20,
+          "y": 30,
+          "radius": 10,
+          "color": "#cfe0f4",
+          "intensity": 0.16,
+          "falloff": "smooth"
+        },
+        {
+          "x": 20,
+          "y": 42,
+          "radius": 9,
+          "color": "#e8f0e0",
+          "intensity": 0.18,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "fog": {
+      "mode": "vignette-fog",
+      "color": "#e8f0fa",
+      "opacity": 0.12,
+      "speed": 0.01,
+      "scale": 1.4
+    },
+    "colorGrading": [
+      {
+        "type": "color-tint",
+        "color": "#bcd4f4",
+        "strength": 0.07
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.14,
+        "blur": 1.2
+      },
+      {
+        "type": "vignette",
+        "strength": 0.22
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "S",
+    "spatialStructure": [
+      "layered",
+      "reveal",
+      "switchback"
+    ],
+    "densityClass": "medium",
+    "themeStatement": "山岳峠。針葉樹の谷から三度折り返す九十九折の山道を登り、折り返しごとに祠、荷運びの野営、見晴らしの休み処が現れ、岩壁は上へ向かうほど雪に覆われる。道の果ての鞍部には古い石の輪門が立ち、白い空を枠取る。",
+    "primaryLandmark": {
+      "type": "ring-gate-monument",
+      "description": "鞍部の中央に立つ古い石の輪門（二体の守護像、石灯籠、苔むした柱、祈りの旗に囲まれ、雪原の白を背に最も明るく読める）",
+      "cells": [
+        [
+          20,
+          5
+        ]
+      ],
+      "viewOnly": false
+    },
+    "anchors": {
+      "entry": {
+        "x": 13,
+        "y": 44,
+        "passableRequired": true,
+        "note": "谷の入口。案内石と休み処"
+      },
+      "primaryLandmarkAccess": {
+        "x": 20,
+        "y": 10,
+        "passableRequired": true,
+        "note": "鞍部の石畳。輪門の真南"
+      },
+      "exit": {
+        "x": 20,
+        "y": 2,
+        "passableRequired": true,
+        "note": "輪門の向こう側。峠の北の雪原"
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "shrine",
+          "x": 4,
+          "y": 22,
+          "note": "西の折り返しの祠"
+        },
+        {
+          "id": "camp",
+          "x": 36,
+          "y": 13,
+          "note": "上の東の折り返しの野営"
+        },
+        {
+          "id": "lookout",
+          "x": 36,
+          "y": 32,
+          "note": "下の東の折り返しの見晴らし"
+        },
+        {
+          "id": "middleLeg",
+          "x": 20,
+          "y": 29,
+          "note": "二段目の道の中ほど"
+        },
+        {
+          "id": "upperLeg",
+          "x": 22,
+          "y": 19,
+          "note": "三段目の道の中ほど"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "saddle",
+          "x": 20,
+          "y": 10
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "valley",
+          "x": 25,
+          "y": 44
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "exit"
+      ],
+      [
+        "entry",
+        "shrine"
+      ],
+      [
+        "entry",
+        "camp"
+      ],
+      [
+        "entry",
+        "lookout"
+      ],
+      [
+        "entry",
+        "middleLeg"
+      ],
+      [
+        "entry",
+        "upperLeg"
+      ],
+      [
+        "entry",
+        "saddle"
+      ],
+      [
+        "entry",
+        "valley"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "climb",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            13,
+            44
+          ],
+          [
+            13,
+            39
+          ],
+          [
+            15,
+            39
+          ],
+          [
+            15,
+            38
+          ],
+          [
+            21,
+            38
+          ],
+          [
+            21,
+            37
+          ],
+          [
+            26,
+            37
+          ],
+          [
+            26,
+            36
+          ],
+          [
+            30,
+            36
+          ],
+          [
+            30,
+            35
+          ],
+          [
+            33,
+            35
+          ],
+          [
+            33,
+            29
+          ],
+          [
+            30,
+            29
+          ],
+          [
+            30,
+            28
+          ],
+          [
+            20,
+            28
+          ],
+          [
+            20,
+            27
+          ],
+          [
+            12,
+            27
+          ],
+          [
+            12,
+            26
+          ],
+          [
+            8,
+            26
+          ],
+          [
+            8,
+            25
+          ],
+          [
+            7,
+            25
+          ],
+          [
+            7,
+            24
+          ],
+          [
+            6,
+            24
+          ],
+          [
+            6,
+            19
+          ],
+          [
+            9,
+            19
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            20,
+            18
+          ],
+          [
+            20,
+            17
+          ],
+          [
+            26,
+            17
+          ],
+          [
+            26,
+            16
+          ],
+          [
+            30,
+            16
+          ],
+          [
+            30,
+            12
+          ],
+          [
+            22,
+            12
+          ],
+          [
+            22,
+            11
+          ],
+          [
+            21,
+            11
+          ],
+          [
+            21,
+            10
+          ],
+          [
+            20,
+            10
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "谷の入口から三度の折り返しを登って鞍部の輪門前へ"
+      },
+      {
+        "id": "past-the-gate",
+        "from": "primaryLandmarkAccess",
+        "to": "exit",
+        "waypoints": [
+          [
+            20,
+            10
+          ],
+          [
+            20,
+            8
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            7
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            2
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "輪門の脇の道を抜けて門の向こうの雪原へ"
+      }
+    ],
+    "evidenceShots": [
+      {
+        "name": "representative",
+        "x": 22,
+        "y": 11.5,
+        "zoom": 0.55,
+        "player": {
+          "x": 24.5,
+          "y": 11.5
+        },
+        "note": "Primary Landmark: the ring gate on the snowy saddle at the top of the switchback, rock walls and the trail legs below."
+      },
+      {
+        "name": "valley",
+        "x": 15,
+        "y": 42,
+        "zoom": 0.75,
+        "note": "Entry: the conifer valley mouth, signpost rest and the first leg of the climb."
+      },
+      {
+        "name": "hairpins",
+        "x": 20,
+        "y": 27,
+        "zoom": 0.5,
+        "note": "Switchbacks: trail legs separated by rock bands, the wayside shrine and lookouts."
+      },
+      {
+        "name": "summit",
+        "x": 20,
+        "y": 7,
+        "zoom": 0.8,
+        "note": "The saddle: ring gate, guardian statues, lanterns, prayer flags."
+      },
+      {
+        "name": "camp",
+        "x": 35,
+        "y": 13,
+        "zoom": 0.85,
+        "note": "Drover's camp on the upper east hairpin."
+      },
+      {
+        "name": "overview",
+        "x": 20,
+        "y": 24,
+        "zoom": 0.3,
+        "note": "Zoomed-out gameplay overview."
+      }
+    ],
+    "visualSelfQa": {
+      "V01_primaryLandmarkReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "鞍部の古い石の輪門が、雪原の白と守護像・石灯籠・祈りの旗に囲まれて representative / summit で最も目立つ形。岩壁が暗いので輪の白灰が際立つ。"
+      },
+      "V02_themeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "針葉樹の谷、九十九折の岩の道、雪を被る岩壁と青い氷の筋、頂の鞍部。山岳の峠として素材と構図が一致。"
+      },
+      "V03_routeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "暖色の踏み跡が灰色の肩と暗い岩壁の中で唯一の連続した帯として読め、三度の折り返しの方向が一目で分かる。protected route は blocking なし。"
+      },
+      "V04_decorationSemanticCoherence": {
+        "status": "SELF_QA_PASS",
+        "note": "祠の香炉と祈り札は西の折り返し、荷車と薪は野営、旗と祈り札は輪門、霜・氷・雪の吹き溜まりは雪線より上の岩場に限定（habitat テスト通過）。"
+      },
+      "V05_density": {
+        "status": "SELF_QA_PASS",
+        "note": "中程度。道と岩壁の対比が主で、物は折り返しの休み処と頂に集中。広い岩場の肩は空けて戦闘余地にした。"
+      },
+      "V06_collisionReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "岩壁・氷・樹は壁地形または footprint 通りの衝突。道の肩は全て通行可。collision overlay と一致（mismatches 0）。"
+      },
+      "V07_screenshotDistinctiveness": {
+        "status": "SELF_QA_PASS",
+        "note": "縦長・白と灰と暖色・折り返し。他の9マップに雪景色と縦の九十九折はなく、構図が重ならない。"
+      },
+      "V08_compositionIntent": {
+        "status": "SELF_QA_PASS",
+        "note": "layered（段々の岩帯）＋ reveal（折り返すごとに視界が開く）＋ switchback。"
+      }
+    },
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "bfffffffffffrrqqqqqqqrrqqqqqfffffffffffb",
+    "bfffffffffrrqrrrrqqqqqqrrrrrrrfffffffffb",
+    "bfffffffqkqqqrrrrrrqqqqrqrrrrqqffffffffb",
+    "bffffffqqqrqqrrrrrrqqqqrqrrrrrrrfffffffb",
+    "bffffffqqrrrqrrqrrqooqqrrrrrrrrrfffffffb",
+    "bffffffqqrqrrrqqrrooooqrrqqqrrqqfffffffb",
+    "bffffffqqqrrrrqqrroooorrrrqqqqqqfffffffb",
+    "bfffffffqqrqssssssoooossssssqqqqfffffffb",
+    "bffffffffqrqqsssstttttttsssqrqqrqqqqqffb",
+    "bffffffffffqqqqsssoooosssqqqqqooqqqqqqfb",
+    "bafffffffffffqqqqqooooqqqqqqqpqqqqqoqqqb",
+    "baaafffffffffffffqqqqqoooooooooqqppqqqqb",
+    "baaafffffffffffffffffqqqqqqqqqkkkopqqqqb",
+    "baafffaaffafffffffaaffaaaaaffqqmooppoqqb",
+    "bfffffaaaeeffffaaaaaafaaaakkqqoopppoqkfb",
+    "bfffffccaafffaaaaaaaqkkkkkooooppppokfffb",
+    "bffffccccqqkkmmkkllkooooooppppppookafaab",
+    "bfcafkkkqooooopppppppppppppppoookkaaeaab",
+    "bfcckkoooppppppppppppppppooookkkkeeeeeeb",
+    "bcclloppppppoooooooooookkkkkkaaaaaaaaaeb",
+    "bclkopppoookkllklllllllkaaaaaaaaaaaacccb",
+    "balkoppomkkcddccccaaaaccccccccaaaaaaaacb",
+    "bkkkppomkacccccccccccccccccccccccaaaaaab",
+    "bbmmoppokaaccccccccccccccceeeeccccaaaaab",
+    "bammopppoommkmcccccccccccccccccccaaaaaab",
+    "bcckkoppppoookkkkkkkkkmkkcccccccccccaaab",
+    "bcccckooppppppooooooommkllkkkkkcccccaaab",
+    "baaaccmnooppppppppppppppppooooollkkaaabb",
+    "bbaaaaaakkloooopppppppppppppppppoookabbb",
+    "bbaaaaaaaaallkkkoooooooooooopppppppombbb",
+    "baaaaaaaaaaaaammmmmkkkllllkllooopppoklab",
+    "baaaaaabbbbbbbbbbbbbbbbbbbbalkkkmoppollb",
+    "baaaaaaabbbbbbbbbbbbbbbbbbaaaaaakoppokkb",
+    "baaaaaaaaaaaaaaaaaaaaaaaabbbbkkmkoppokmb",
+    "baaaaaaaccccccccccccccaaaammmmoopppokkab",
+    "baaaaaaaacccccccccccckkkkmooooppppookaab",
+    "baaaaaaaaaaaakkkkmkkkoooopppppppookkaaab",
+    "baaaaaaaccccmmmooooopppppppppooomklbbbbb",
+    "baaaaahhhhilloppppppppppoooolllllbbbbbbb",
+    "bchhjkkkhhhlopppppooooolllllllkgjjkkbaab",
+    "bhhhjhhhhhloppooolllllljjjgggjjjjjhhhhhb",
+    "bhhhhhhhhhloppollljhhjjjjjjjjjjjjhhhjjhb",
+    "bhhhihhhhhloppoljjjhhjjjjjjjjhhhhhhhjjjb",
+    "bhhhiihhhhloppoljjjhhjjjjjjjhhhhhhjjjjjb",
+    "bhhiiiihhhhloolgjjjhhjjjjjjjhhhhhhjjjjjb",
+    "bhhhiiihhhhhllggjjjhhjjjggjjjhhhhjjjjjjb",
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  ],
+  "objects": [
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    ".............q.....a....................",
+    "..............d...........e.............",
+    "........................................",
+    "........r......c.........c.r...r........",
+    ".............r...b.....b................",
+    "..................l................r....",
+    "........................................",
+    "........................l...............",
+    "..................r...................r.",
+    "........................................",
+    "......................................i.",
+    "...............................l........",
+    "........................................",
+    "........................................",
+    "........................................",
+    "....................l...................",
+    "........................................",
+    "..r.....................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "..q.....................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "........................................",
+    "..............r.........................",
+    "........................................",
+    "......................................q.",
+    "........................................",
+    ".................................l......",
+    "........................................",
+    ".............l..........................",
+    "............l...........................",
+    "........n...............................",
+    ".....m..................................",
+    ".n......................n.......m.......",
+    "......o....................n......m.....",
+    "......................m........m........",
+    ".m...........................m......m...",
+    ".....................n..................",
+    "........................................",
+    "........................................"
+  ],
+  "decorations": [
+    "........................................",
+    "........................................",
+    "........................................",
+    "........p........c.....c.....r..........",
+    "...........a..........p.................",
+    "........................................",
+    "........a.....r.c.......c.a.............",
+    ".............................q..........",
+    "........p......pd.......dq..............",
+    "................e.......e.......a.......",
+    "...........r...a..c...c....a.a..........",
+    ".................r.....r.q.......a.o....",
+    "....................q..............pm...",
+    "........................a.p....p.....p..",
+    ".............................p......l...",
+    "..........................r.........n...",
+    ".....................q.............a....",
+    "..................q.....................",
+    ".....p..r...............................",
+    "........................................",
+    "....e......a...............r............",
+    "....h...........p.......................",
+    "...dg....a..............................",
+    ".s.ti...................................",
+    "........s...............................",
+    "........................................",
+    "....s........a.t....s...t...............",
+    ".........b..................t...........",
+    ".......a........................t.s.....",
+    "..........s.............................",
+    "............s..s.........a..............",
+    "....................a.a...s.s...........",
+    ".....................................a..",
+    "................................a.......",
+    "..............................s.........",
+    "....................................s...",
+    ".....................s.s...........a....",
+    "..............a.a..a....................",
+    "..........................t.w..y..s.....",
+    "........................w...............",
+    "..t.w..u...........x.......x....y..w....",
+    "...........u..t..w.....w..............x.",
+    "....t...t.................t...x.....x...",
+    ".t............j.k.w..............u......",
+    ".....t.....x.........x...w..t......t..w.",
+    "........y......t..v....v........x.......",
+    "..x..w..............v....y..t.w....t.v..",
+    "........................................"
+  ]
+}

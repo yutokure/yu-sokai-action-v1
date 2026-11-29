@@ -1,0 +1,89 @@
+{
+  "api": "3.0",
+  "kind": "map-visual",
+  "id": "fixed-map-200-fm17",
+  "name": "Fixed Map 200 FM17 — Middle East / Desert",
+  "version": "1.0.0",
+  "author": "Yu Sokai Action Project",
+  "description": "FM-17 Middle East / Desert theme pack: ten authored fixed-tile maps — an oasis city around its lake, a caravanserai, a covered bazaar, a sandstone palace, a great prayer plaza, a cliff village, a ruined sun temple, an underground water channel, a single road over giant dunes and a royal tomb buried in the sand.",
+  "mediaProfile": "normal",
+  "features": [
+    "core-procedural-assets-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    },
+    {
+      "pack": "fantasy-ruins",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-broken-aqueduct"
+      ]
+    },
+    {
+      "pack": "fantasy-sunlands",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-buried-necropolis",
+        "audioScene:audio-caravan-routes",
+        "audioScene:audio-dunes-and-springs",
+        "audioScene:audio-glass-desert",
+        "audioScene:audio-golden-palace",
+        "audioScene:audio-palace-gardens",
+        "audioScene:audio-ring-oasis-city",
+        "audioScene:audio-sandstone-canyon",
+        "audioScene:audio-sun-pyramid-maze"
+      ]
+    }
+  ],
+  "content": {
+    "fixedMaps": [
+      "maps/fm17-01.json",
+      "maps/fm17-02.json",
+      "maps/fm17-03.json",
+      "maps/fm17-04.json",
+      "maps/fm17-05.json",
+      "maps/fm17-06.json",
+      "maps/fm17-07.json",
+      "maps/fm17-08.json",
+      "maps/fm17-09.json",
+      "maps/fm17-10.json"
+    ],
+    "visualScenes": "visuals/scenes.json"
+  },
+  "exports": {
+    "fixedMap": [
+      "fm17-01",
+      "fm17-02",
+      "fm17-03",
+      "fm17-04",
+      "fm17-05",
+      "fm17-06",
+      "fm17-07",
+      "fm17-08",
+      "fm17-09",
+      "fm17-10"
+    ],
+    "visualScene": [
+      "fm17-01-oasis-noon",
+      "fm17-02-caravan-dusk",
+      "fm17-03-bazaar-awnings",
+      "fm17-04-palace-afternoon",
+      "fm17-05-blue-hour-plaza",
+      "fm17-06-golden-mesa",
+      "fm17-07-white-noon-ruins",
+      "fm17-08-cistern-daylight",
+      "fm17-09-sunrise-ridges",
+      "fm17-10-tomb-gold"
+    ]
+  }
+}

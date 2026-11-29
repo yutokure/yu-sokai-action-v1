@@ -1,0 +1,2202 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T17",
+  "categoryNameJa": "惑星・宇宙",
+  "packageId": "mega-mega-expansion-t17",
+  "version": "0.14.0",
+  "activeGates": [
+    "G17A",
+    "G17B"
+  ],
+  "visualBundleCategory": "T17",
+  "audioSceneId": "as-t17",
+  "atmosphereProfileId": "at-t17",
+  "biomes": [
+    {
+      "id": "t17-regolith-flat",
+      "name": "レゴリス平原",
+      "description": "レゴリス平原",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t17:vs-t17-a",
+      "tags": [
+        "mme",
+        "t17",
+        "regolith-flat"
+      ]
+    },
+    {
+      "id": "t17-exposed-bedrock",
+      "name": "露出した異星基岩",
+      "description": "露出した異星基岩",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t17:vs-t17-a",
+      "tags": [
+        "mme",
+        "t17",
+        "exposed-bedrock"
+      ]
+    },
+    {
+      "id": "t17-sheltered-deposit",
+      "name": "風陰と窪地の堆積",
+      "description": "風陰と窪地の堆積",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t17:vs-t17-a",
+      "tags": [
+        "mme",
+        "t17",
+        "sheltered-deposit"
+      ]
+    },
+    {
+      "id": "t17-artificial-surface",
+      "name": "有限拠点の人工床",
+      "description": "有限拠点の人工床",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t17:vs-t17-a",
+      "tags": [
+        "mme",
+        "t17",
+        "artificial-surface"
+      ]
+    },
+    {
+      "id": "t17-alien-growth",
+      "name": "異星生態の局所域",
+      "description": "異星生態の局所域",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t17:vs-t17-a",
+      "tags": [
+        "mme",
+        "t17",
+        "alien-growth"
+      ]
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "finite-outpost",
+      "class": "primary",
+      "nameJa": "有限の観測拠点",
+      "intent": "A genuine reachable purpose-bearing outpost fitted to real geology."
+    },
+    {
+      "id": "geological-contact",
+      "class": "secondary",
+      "nameJa": "地質の接点",
+      "intent": "Optional contacts between terrain regimes, no per-seed scenic quota."
+    },
+    {
+      "id": "quiet-survey-trace",
+      "class": "minor",
+      "nameJa": "静かな観測痕",
+      "intent": "Conditional equipment or deposits governed by local terrain/use."
+    }
+  ],
+  "pipelines": [],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-17-01",
+      "slug": "t17-w01",
+      "gate": "G17A",
+      "name": {
+        "ja": "月面クレーター基地",
+        "en": "Lunar Crater Base"
+      },
+      "geography": {
+        "preset": "G11",
+        "size": 128,
+        "noiseABI": "mme-noise-v2",
+        "coastMaterialPolicy": {
+          "schemaVersion": "mme-coast-material-v2",
+          "environment": "inland"
+        }
+      },
+      "pipeline": {
+        "primary": "PL31",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "climate-grid",
+        "fields": [
+          "elevation",
+          "moisture",
+          "temperature"
+        ],
+        "archetypes": [
+          {
+            "id": "regolith-flat",
+            "biome": "t17-regolith-flat",
+            "share": 0.25,
+            "weight": 0.25
+          },
+          {
+            "id": "exposed-bedrock",
+            "biome": "t17-exposed-bedrock",
+            "share": 0.25,
+            "weight": 0.25
+          },
+          {
+            "id": "sheltered-deposit",
+            "biome": "t17-sheltered-deposit",
+            "share": 0.25,
+            "weight": 0.25
+          },
+          {
+            "id": "artificial-surface",
+            "biome": "t17-artificial-surface",
+            "share": 0.25,
+            "weight": 0.25
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "impact-shelf-survey",
+          "dx": 0,
+          "dy": 0,
+          "role": "crater-shoulder-and-pressure-habitat",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "crater-survey-console",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t17-w01-exploration",
+        "archetypeId": "crater-shelf-outpost",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t17-w01-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t17-w01-impact-exposure",
+        "floors": [
+          {
+            "milestone": "sunlit-regolith",
+            "requiredLandmarkIds": [
+              "crater-survey-console"
+            ]
+          },
+          {
+            "milestone": "exposed-shoulders",
+            "requiredLandmarkIds": [
+              "crater-survey-console"
+            ]
+          },
+          {
+            "milestone": "quiet-debris-shelves",
+            "requiredLandmarkIds": [
+              "crater-survey-console"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t17-w01-lunar-base",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-11-05",
+        "rationale": "G11 true impact relief regulates low-slope pressure-module shelves and blocking rock shoulders. Whole build-time PL31 modules remain bounded miniature architecture within an airless open crater, rather than T09 whole-map wards or T11 trench survey fingers; source-stamped mineral bodies and PL40 fault lines of T11W04/T14W05 are absent. Variable secondary impact bowls, optional support modules and open dust provide different detours and scales across seeds."
+      },
+      "card": {
+        "summary": "Walk the silent regolith between impact shoulders and small pressure habitats.",
+        "summaryJa": "静かな月の塵を歩き、岩の肩を回って小さな気密基地へたどり着く。",
+        "hooks": [
+          {
+            "ja": "緩い斜面の基地と広い月の塵",
+            "en": "Pressure habitats shelter on gentle crater shoulders."
+          },
+          {
+            "ja": "露頭と支援区画のあいだを歩く",
+            "en": "Exposed impact shoulders interrupt exterior approaches."
+          },
+          {
+            "ja": "岩屑の小さな窪地と静かな観測室",
+            "en": "Quiet survey rooms overlook weathered debris bowls."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "crater-survey-console"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t17-w01-stage-1",
+          "geographyPreset": "G11",
+          "generatorVariant": "t17-w01-physical-1",
+          "physicalPredicate": "T17-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t17:t17-w01-lunar-base"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t17-w01-stage-2",
+          "geographyPreset": "G11",
+          "generatorVariant": "t17-w01-physical-2",
+          "physicalPredicate": "T17-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t17:t17-w01-lunar-base"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t17-w01-stage-3",
+          "geographyPreset": "G11",
+          "generatorVariant": "t17-w01-physical-3",
+          "physicalPredicate": "T17-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t17:t17-w01-lunar-base"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "planetContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "planetContent": {
+        "schemaVersion": "t17-planet-content-v1",
+        "world": "W01",
+        "geographyPreset": "G11",
+        "chapters": [
+          "日向のレゴリスと気密基地",
+          "露出した衝突縁と支援区画",
+          "岩屑の窪地と静かな観測室"
+        ],
+        "destinationLandmarkId": "crater-survey-console",
+        "landmarkAsset": "core:obstacle-navigation-console",
+        "places": [
+          {
+            "id": "crater-survey-console",
+            "nameJa": "クレーター観測室のコンソール",
+            "asset": "core:obstacle-navigation-console"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL31",
+          "file": "authoring/mme/content/sources/t17-lunar-pl31.v1.json",
+          "fileSha256": "334d123b01514a0cd19c540de4177408091a4487465beacccfd91dd380412731",
+          "projectionRevision": "pl31-lunar-shelves-v1",
+          "templates": [
+            {
+              "id": "t17-lunar-1",
+              "width": 8,
+              "height": 8,
+              "rows": [
+                "02002000",
+                "01111110",
+                "41011115",
+                "01011100",
+                "41110110",
+                "00111115",
+                "41111110",
+                "03030030"
+              ],
+              "rawOutputHash": "fc3dfb7ac72d1cbec49fe0e6fb56f2690453cda1737d1068a0400c59449266c7",
+              "artifactContentHash": "82ff39d03ec4d93bf313e70fbc710ae232b6b9e3f8e1050c435375714b40d510",
+              "doorSidecarSha256": "966d06c5f8c82453eafd4ddf4a43e8be64848e0dc2f38280f96efd2cbcdc2d25",
+              "buildReceiptSha256": "dadf464a956a5a97363bbd9be06b9fa3f123525115556b5e0b4799aa42e73f0b",
+              "buildSeed": 170101,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 121,
+                "nodes": 1,
+                "evaluations": 2477,
+                "cells": 64
+              }
+            },
+            {
+              "id": "t17-lunar-2",
+              "width": 10,
+              "height": 6,
+              "rows": [
+                "0020002020",
+                "0111501115",
+                "4111011110",
+                "0111101115",
+                "0111111110",
+                "0300030000"
+              ],
+              "rawOutputHash": "f96516c579eceabb49a250fcc713e4437b19b42de31b5c021fcd24dcf2055bb3",
+              "artifactContentHash": "7eb852b86c277666677cdb60e3107f31d705ba6f573c784aca2bc18aff2390f8",
+              "doorSidecarSha256": "7f3b5d870a55a1074393ddace7db5f654690f14a42fb0168767f054e6170f493",
+              "buildReceiptSha256": "99e83b7cf4eaddf992a674d225fea7fed8462b887deb7708c0a46ca93b88601e",
+              "buildSeed": 170102,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 111,
+                "nodes": 1,
+                "evaluations": 2231,
+                "cells": 60
+              }
+            },
+            {
+              "id": "t17-lunar-3",
+              "width": 6,
+              "height": 10,
+              "rows": [
+                "002020",
+                "011110",
+                "030115",
+                "001100",
+                "011110",
+                "411115",
+                "011100",
+                "011115",
+                "411110",
+                "000000"
+              ],
+              "rawOutputHash": "805bdf068fab9e6683fd9afef04a6f7d735fc6d54f665b1a4610c67973562cbd",
+              "artifactContentHash": "3808e8c5eafc26b3e7c69ccc5d6db739375b81fd24d201c000a7dd32bb8ac5a9",
+              "doorSidecarSha256": "9fca6ac2f1aafe77a15b93890e9c5557d4e4f07fd09c4e1454096345d8174e4e",
+              "buildReceiptSha256": "0aabfcbe56d8c8ec2e1dcfab20da2f3df8d420a1f0163d6435464e5e1835b8cd",
+              "buildSeed": 170103,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 111,
+                "nodes": 1,
+                "evaluations": 2235,
+                "cells": 60
+              }
+            },
+            {
+              "id": "t17-lunar-4",
+              "width": 12,
+              "height": 6,
+              "rows": [
+                "020000202000",
+                "411150111150",
+                "011101011100",
+                "030011111115",
+                "004111111100",
+                "000030030000"
+              ],
+              "rawOutputHash": "86001316e50edb5730263152951fd423a36f1e5352a7498f4bac91b5d81091c0",
+              "artifactContentHash": "f89f7490e09464232191ee4a83812aed760ee3b081b568c61202cf0648823565",
+              "doorSidecarSha256": "ecc4de3f2c105d58e871c8756475cfb3eb0f6ff61345599b64bf04a74cf2c8fd",
+              "buildReceiptSha256": "af6376cc58378c09d365b8c84b7dc98f11fad68f4966f9d8ea6ca7ac628531fd",
+              "buildSeed": 170104,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 131,
+                "nodes": 1,
+                "evaluations": 2612,
+                "cells": 72
+              }
+            },
+            {
+              "id": "t17-lunar-5",
+              "width": 6,
+              "height": 12,
+              "rows": [
+                "002020",
+                "011110",
+                "011110",
+                "411110",
+                "011115",
+                "001110",
+                "411115",
+                "011110",
+                "011115",
+                "411110",
+                "011115",
+                "030000"
+              ],
+              "rawOutputHash": "164403cc0622795bb9d5b39cbc7b225ef373ac482a93d77aed598bca1f283cf4",
+              "artifactContentHash": "93fd94434f686d799c8a6a0f08a89e0e9cd4667615ca67c5e26122ddc3e99f06",
+              "doorSidecarSha256": "83b264caa4d95805797fa4440b924ae087e5cbec71f9332078cf689e66c50447",
+              "buildReceiptSha256": "dea099506af979f7a8c1c89d060d634d1e1ae8602bcd959be1ccb991b2e73a48",
+              "buildSeed": 170105,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 139,
+                "nodes": 1,
+                "evaluations": 2733,
+                "cells": 72
+              }
+            },
+            {
+              "id": "t17-lunar-6",
+              "width": 10,
+              "height": 10,
+              "rows": [
+                "0200202020",
+                "4110111115",
+                "0110111110",
+                "0111111115",
+                "0111111110",
+                "4110301100",
+                "0111010300",
+                "0111111015",
+                "4111111010",
+                "0303030030"
+              ],
+              "rawOutputHash": "bd61dc1c7c06ff67048f69c533e5e8090cc36007fcfb1685a991c14a23b5c7e9",
+              "artifactContentHash": "9e46b7392a90224670c3ead7f1afa7d556a5659e3e5af3fdf0d0160c8bd87fba",
+              "doorSidecarSha256": "9b4ee685d8740b240789c90903f4692f3fee48b13b1c91a2e67c1e178eaa34e6",
+              "buildReceiptSha256": "2a62b76125572aa49e2f203c7aa8ffeeec7b37e4ed41a439990f82382ef1f0dc",
+              "buildSeed": 170106,
+              "definitionHash": "abc8dbcc2fa878ac1c2a3b4dab0493d9166b39a12c7adf01f82b3b86b260b688",
+              "work": {
+                "steps": 207,
+                "nodes": 1,
+                "evaluations": 4259,
+                "cells": 100
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-17-02",
+      "slug": "t17-w02",
+      "gate": "G17A",
+      "name": {
+        "ja": "火星風の断層平原",
+        "en": "Martian Fault Plain"
+      },
+      "geography": {
+        "preset": "G09",
+        "size": 128,
+        "noiseABI": "mme-noise-v2",
+        "coastMaterialPolicy": {
+          "schemaVersion": "mme-coast-material-v2",
+          "environment": "inland"
+        }
+      },
+      "pipeline": {
+        "primary": "PL40",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "climate-grid",
+        "fields": [
+          "elevation",
+          "moisture",
+          "temperature"
+        ],
+        "archetypes": [
+          {
+            "id": "regolith-flat",
+            "biome": "t17-regolith-flat",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "exposed-bedrock",
+            "biome": "t17-exposed-bedrock",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "sheltered-deposit",
+            "biome": "t17-sheltered-deposit",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "rift-fault-survey",
+          "dx": 0,
+          "dy": 0,
+          "role": "rift-bank-fault-contact",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "fault-survey-dish",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t17-w02-exploration",
+        "archetypeId": "rift-bank-gullies",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t17-w02-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t17-w02-eroded-bank-shoulders",
+        "floors": [
+          {
+            "milestone": "red-rift-plains",
+            "requiredLandmarkIds": [
+              "fault-survey-dish"
+            ]
+          },
+          {
+            "milestone": "eroded-bank-shoulders",
+            "requiredLandmarkIds": [
+              "fault-survey-dish"
+            ]
+          },
+          {
+            "milestone": "sheltered-survey-contact",
+            "requiredLandmarkIds": [
+              "fault-survey-dish"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t17-w02-martian-plain",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-14-05",
+        "rationale": "G09 is a genuine long two-bank rift: distance to its real exclusion regulates the PL40 high-side fault shoulders and erosion breaks. Players explore parallel and intersecting rift-bank benches, rather than the caldera ring and sparse glass-fault fields of T14W05 or small pressure-shell habitats of T17W01. Seed changes source tectonics, bank geometry, gaps and available survey contact; dust/rock/deposit habitats respond to geology."
+      },
+      "card": {
+        "summary": "Find breaks in eroded fault shoulders beside a dry planetary rift.",
+        "summaryJa": "乾いた大裂隙の岸を歩き、赤土の断層肩の切れ目から観測地点を探す。",
+        "hooks": [
+          {
+            "ja": "裂隙の岸と平原を分ける断層肩",
+            "en": "A real rift governs the reach of broken fault benches."
+          },
+          {
+            "ja": "侵食の切れ目と風陰の堆積",
+            "en": "Eroded gaps interrupt the raised rock edges."
+          },
+          {
+            "ja": "静かな観測機器が見つかる接点",
+            "en": "Survey instruments occupy genuine geological contacts."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "fault-survey-dish"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t17-w02-stage-1",
+          "geographyPreset": "G09",
+          "generatorVariant": "t17-w02-physical-1",
+          "physicalPredicate": "T17-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t17:t17-w02-martian-plain"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t17-w02-stage-2",
+          "geographyPreset": "G09",
+          "generatorVariant": "t17-w02-physical-2",
+          "physicalPredicate": "T17-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t17:t17-w02-martian-plain"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t17-w02-stage-3",
+          "geographyPreset": "G09",
+          "generatorVariant": "t17-w02-physical-3",
+          "physicalPredicate": "T17-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t17:t17-w02-martian-plain"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "planetContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "planetContent": {
+        "schemaVersion": "t17-planet-content-v1",
+        "world": "W02",
+        "geographyPreset": "G09",
+        "chapters": [
+          "赤土の裂け目",
+          "侵食した断層肩",
+          "風陰の観測点"
+        ],
+        "destinationLandmarkId": "fault-survey-dish",
+        "landmarkAsset": "core:obstacle-satellite-dish",
+        "places": [
+          {
+            "id": "fault-survey-dish",
+            "nameJa": "断層接点の観測アンテナ",
+            "asset": "core:obstacle-satellite-dish"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL40",
+          "file": "authoring/mme/content/sources/t17-martian-pl40.v1.json",
+          "fileSha256": "1f4844a2440f4594e3bacf3f9d330742bb4ba5536450934c9646b38222f29a97",
+          "projectionRevision": "pl40-rift-bench-erosion-v2",
+          "poolId": "t17-w02-pl40-source-pool-v1",
+          "poolSha256": "24903f6dcd0facb1b2a85eef35402cd17c9a77fe94a8afa066bbcc99e969a2d9"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-17-03",
+      "slug": "t17-w03",
+      "gate": "G17A",
+      "name": {
+        "ja": "異星菌類の盆地",
+        "en": "Alien Fungal Basin"
+      },
+      "geography": {
+        "preset": "G10",
+        "size": 128,
+        "noiseABI": "mme-noise-v2",
+        "coastMaterialPolicy": {
+          "schemaVersion": "mme-coast-material-v2",
+          "environment": "inland"
+        }
+      },
+      "pipeline": {
+        "primary": "PL37",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "climate-grid",
+        "fields": [
+          "elevation",
+          "moisture",
+          "temperature"
+        ],
+        "archetypes": [
+          {
+            "id": "regolith-flat",
+            "biome": "t17-regolith-flat",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "sheltered-deposit",
+            "biome": "t17-sheltered-deposit",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "alien-growth",
+            "biome": "t17-alien-growth",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "fruiting-front",
+          "dx": 0,
+          "dy": 0,
+          "role": "basin-biological-fringe",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "basin-fruiting-tower",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t17-w03-exploration",
+        "archetypeId": "biotic-fronts-and-bare-inlets",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t17-w03-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t17-w03-basin-colonization",
+        "floors": [
+          {
+            "milestone": "spores-across-bare-ground",
+            "requiredLandmarkIds": [
+              "basin-fruiting-tower"
+            ]
+          },
+          {
+            "milestone": "lowland-mycelial-fronts",
+            "requiredLandmarkIds": [
+              "basin-fruiting-tower"
+            ]
+          },
+          {
+            "milestone": "quiet-fruiting-inlets",
+            "requiredLandmarkIds": [
+              "basin-fruiting-tower"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t17-w03-fungal-basin-v2",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-01-05",
+        "rationale": "G10 moisture/elevation regulate which true PL37 categorical core/fringe forms settle across a broad basin. Bare mineral inlets and walkable fringes supply unprescribed detours between dense biological fronts. This is neither T01W05’s bounded organism with arms/nucleus/cycle nor Fantasy mushroom-cavern’s cellular rooms and inherited roads. The fruiting body is a genuine source-fringe phenomenon beside a blocking core, not another survey device."
+      },
+      "card": {
+        "summary": "Cross bare inlets and living fringes where alien colonies settle into the basin.",
+        "summaryJa": "裸地の入り江と歩ける菌床を抜け、盆地に定着した異星の果実体を見つける。",
+        "hooks": [
+          {
+            "ja": "湿った盆地へ広がる胞状の前線",
+            "en": "Moist lowlands admit labyrinthine colonies."
+          },
+          {
+            "ja": "裸地と菌床がつくる自然な抜け道",
+            "en": "Bare mineral inlets interrupt the biological fronts."
+          },
+          {
+            "ja": "模様そのものから育った果実体",
+            "en": "A real source-grown fruiting body beside a core."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "basin-fruiting-tower"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t17-w03-stage-1",
+          "geographyPreset": "G10",
+          "generatorVariant": "t17-w03-physical-1",
+          "physicalPredicate": "T17-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t17:t17-w03-fungal-basin-v2"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t17-w03-stage-2",
+          "geographyPreset": "G10",
+          "generatorVariant": "t17-w03-physical-2",
+          "physicalPredicate": "T17-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t17:t17-w03-fungal-basin-v2"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t17-w03-stage-3",
+          "geographyPreset": "G10",
+          "generatorVariant": "t17-w03-physical-3",
+          "physicalPredicate": "T17-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t17:t17-w03-fungal-basin-v2"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "planetContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "planetContent": {
+        "schemaVersion": "t17-planet-content-v1",
+        "world": "W03",
+        "geographyPreset": "G10",
+        "chapters": [
+          "裸地へ届く胞子",
+          "低地を結ぶ菌床",
+          "果実体の静かな入り江"
+        ],
+        "destinationLandmarkId": "basin-fruiting-tower",
+        "landmarkAsset": "core:obstacle-spore-tower",
+        "places": [
+          {
+            "id": "basin-fruiting-tower",
+            "nameJa": "盆地の胞子果実体",
+            "asset": "core:obstacle-spore-tower"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL37",
+          "file": "authoring/mme/content/sources/t17-fungal-pl37.v1.json",
+          "fileSha256": "f97c27d09e52a7b6d513d0015d3538a2b4e687e0be0f96e849382cd55eac6ca9",
+          "projectionRevision": "pl37-basin-ecological-fronts-v2",
+          "poolId": "t17-w03-pl37-source-pool-v1",
+          "poolSha256": "6c93364cf3b0b9cd810ad356ebd3361c32bb89d183ebb6a1fd6a4f8dc72f1a1e"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-17-04",
+      "slug": "t17-w04",
+      "gate": "G17B",
+      "name": {
+        "ja": "氷衛星の亀裂拠点",
+        "en": "Ice Moon Fissure Outpost"
+      },
+      "geography": {
+        "preset": "G20",
+        "size": 64,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL39",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "altitude-bands",
+        "fields": [
+          "elevation",
+          "moisture",
+          "temperature"
+        ],
+        "archetypes": [
+          {
+            "id": "regolith-flat",
+            "biome": "t17-regolith-flat",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "exposed-bedrock",
+            "biome": "t17-exposed-bedrock",
+            "share": 0.32,
+            "weight": 0.32
+          },
+          {
+            "id": "sheltered-deposit",
+            "biome": "t17-sheltered-deposit",
+            "share": 0.32,
+            "weight": 0.32
+          },
+          {
+            "id": "artificial-surface",
+            "biome": "t17-artificial-surface",
+            "share": 0.06,
+            "weight": 0.06
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "cryogenic-service-terrace",
+          "dx": 0,
+          "dy": 0,
+          "role": "fissure-intake-outpost",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "fissure-life-support",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t17-w04-exploration",
+        "archetypeId": "pressure-plates-and-fissure-service-islands",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t17-w04-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t17-w04-ice-pressure-terraces",
+        "floors": [
+          {
+            "milestone": "outer-ice-plates",
+            "requiredLandmarkIds": [
+              "fissure-life-support"
+            ]
+          },
+          {
+            "milestone": "pressure-rib-detours",
+            "requiredLandmarkIds": [
+              "fissure-life-support"
+            ]
+          },
+          {
+            "milestone": "deep-scoured-service-terraces",
+            "requiredLandmarkIds": [
+              "fissure-life-support"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t17-w04-ice-moon-v2",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-14-04",
+        "rationale": "G20 native thin fissures and genuine PL39 midpoint/thermal relief jointly govern substantial pressure-ice bodies and connected low-land detours. A source-flat terrace supports a finite cryogenic service pad with a real intake reaching a native fracture. This is neither exposed glacier-margin cairn nor lee snow shelters/blizzard, and neither lunar WFC shell nor dry Martian rift bench. Increasing pressure exposure and contour-grown construction vary without a scenic count or fixed player itinerary."
+      },
+      "card": {
+        "summary": "Follow fractured ice plates to an erosion-supported cryogenic service island.",
+        "summaryJa": "圧力氷の板状塊を回り込み、亀裂へ取水する低い作業パッドを見つける。",
+        "hooks": [
+          {
+            "ja": "暗い割れ目に分断された圧力氷",
+            "en": "Pressure ice leaves unprescribed low detours."
+          },
+          {
+            "ja": "侵食の平坦部に載る作業拠点",
+            "en": "A real eroded terrace supports an irregular service pad."
+          },
+          {
+            "ja": "亀裂へ続く実配管",
+            "en": "A traversable intake ends beside a native fissure."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "fissure-life-support"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t17-w04-stage-1",
+          "geographyPreset": "G20",
+          "generatorVariant": "t17-w04-physical-1",
+          "physicalPredicate": "T17-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t17:t17-w04-ice-moon-v2"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t17-w04-stage-2",
+          "geographyPreset": "G20",
+          "generatorVariant": "t17-w04-physical-2",
+          "physicalPredicate": "T17-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t17:t17-w04-ice-moon-v2"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t17-w04-stage-3",
+          "geographyPreset": "G20",
+          "generatorVariant": "t17-w04-physical-3",
+          "physicalPredicate": "T17-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t17:t17-w04-ice-moon-v2"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "planetContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "planetContent": {
+        "schemaVersion": "t17-planet-content-v1",
+        "world": "W04",
+        "geographyPreset": "G20",
+        "chapters": [
+          "外縁の静かな氷板",
+          "圧力氷を縫う低地",
+          "亀裂に載る取水拠点"
+        ],
+        "destinationLandmarkId": "fissure-life-support",
+        "landmarkAsset": "core:obstacle-life-support-unit",
+        "places": [
+          {
+            "id": "fissure-life-support",
+            "nameJa": "亀裂取水の生命維持装置",
+            "asset": "core:obstacle-life-support-unit"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL39",
+          "file": "authoring/mme/content/sources/t17-ice-moon-pl39.v1.json",
+          "fileSha256": "b368302a3b723739a83b46dc140c6106c1f8a9f4bd6e28ce0fd632dee10619f5",
+          "projectionRevision": "pl39-fissure-service-terraces-v4",
+          "poolId": "t17-w04-pl39-source-pool-v1",
+          "poolSha256": "5a1a860700fb8947605e803c3f3bf170c30248e010938722830f5b081fde0aa4"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-17-05",
+      "slug": "t17-w05",
+      "gate": "G17B",
+      "name": {
+        "ja": "小惑星の採掘路",
+        "en": "Asteroid Extraction Trails"
+      },
+      "geography": {
+        "preset": "G12",
+        "size": 128,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL09",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "altitude-bands",
+        "fields": [
+          "elevation",
+          "moisture",
+          "temperature"
+        ],
+        "archetypes": [
+          {
+            "id": "regolith-flat",
+            "biome": "t17-regolith-flat",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "exposed-bedrock",
+            "biome": "t17-exposed-bedrock",
+            "share": 0.32,
+            "weight": 0.32
+          },
+          {
+            "id": "sheltered-deposit",
+            "biome": "t17-sheltered-deposit",
+            "share": 0.32,
+            "weight": 0.32
+          },
+          {
+            "id": "artificial-surface",
+            "biome": "t17-artificial-surface",
+            "share": 0.06,
+            "weight": 0.06
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "ore-transfer-front",
+          "dx": 0,
+          "dy": 0,
+          "role": "finite-extraction-terminal",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "ore-transfer-machine",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t17-w05-exploration",
+        "archetypeId": "finite-islet-extraction-fronts",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t17-w05-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t17-w05-extraction-strata",
+        "floors": [
+          {
+            "milestone": "weathered-rim-haul",
+            "requiredLandmarkIds": [
+              "ore-transfer-machine"
+            ]
+          },
+          {
+            "milestone": "uncut-ore-fronts",
+            "requiredLandmarkIds": [
+              "ore-transfer-machine"
+            ]
+          },
+          {
+            "milestone": "deep-excluded-seams",
+            "requiredLandmarkIds": [
+              "ore-transfer-machine"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t17-w05-asteroid-mine-v2",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-12-04",
+        "rationale": "True scattered G12 islets remain finite separated carriers. Original PL09 exposes multi-source haul fields interrupted by uncut/excluded ore bodies, not wet subterranean galleries. Cargo rails and transfer beds adhere to actual extraction fronts with no compulsory facility itinerary or void bridges. Depth shifts the sampled seam and retained ore share; disconnected small fragments remain distant context."
+      },
+      "card": {
+        "summary": "Walk exposed multi-source cuts on a finite asteroid fragment.",
+        "summaryJa": "採掘面と残存鉱体を回り、虚空に浮かぶ小岩片を見ながら搬出機を探す。",
+        "hooks": [
+          {
+            "ja": "細い島縁と届かない岩片",
+            "en": "Finite rims and inaccessible fragments"
+          },
+          {
+            "ja": "多源の採掘面と除外鉱体",
+            "en": "Source-governed exposed cuts and uncut seams"
+          },
+          {
+            "ja": "鉱体に接する搬出機",
+            "en": "Transfer equipment sits at real extraction fronts"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "ore-transfer-machine"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t17-w05-stage-1",
+          "geographyPreset": "G12",
+          "generatorVariant": "t17-w05-physical-1",
+          "physicalPredicate": "T17-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t17:t17-w05-asteroid-mine-v2"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t17-w05-stage-2",
+          "geographyPreset": "G12",
+          "generatorVariant": "t17-w05-physical-2",
+          "physicalPredicate": "T17-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t17:t17-w05-asteroid-mine-v2"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t17-w05-stage-3",
+          "geographyPreset": "G12",
+          "generatorVariant": "t17-w05-physical-3",
+          "physicalPredicate": "T17-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t17:t17-w05-asteroid-mine-v2"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "planetContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "planetContent": {
+        "schemaVersion": "t17-planet-content-v1",
+        "world": "W05",
+        "geographyPreset": "G12",
+        "chapters": [
+          "風化した岩片の搬出路",
+          "未採掘鉱体を回る切羽",
+          "除外鉱帯に残る深い採掘面"
+        ],
+        "destinationLandmarkId": "ore-transfer-machine",
+        "landmarkAsset": "core:obstacle-conveyor-machine",
+        "places": [
+          {
+            "id": "ore-transfer-machine",
+            "nameJa": "切羽の鉱石搬出機",
+            "asset": "core:obstacle-conveyor-machine"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL09",
+          "file": "authoring/mme/content/sources/t17-asteroid-pl09.v1.json",
+          "fileSha256": "d31ef1aec7e9fb7ae21ad4833a0b7bdcb301d0af9e9e75baf5db991bd17d27a5",
+          "projectionRevision": "pl09-islet-extraction-fronts-v1",
+          "poolId": "t17-w05-pl09-source-pool-v1",
+          "poolSha256": "80c4e14a84f38494a8909c9f5da3ffb02ba0c549c95521fa4608067d68f23283"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-17-06",
+      "slug": "t17-w06",
+      "gate": "G17B",
+      "name": {
+        "ja": "テラフォーミング境界",
+        "en": "Terraforming Trial Frontiers"
+      },
+      "geography": {
+        "preset": "G01",
+        "size": 128,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL42",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "climate-grid",
+        "fields": [
+          "elevation",
+          "moisture",
+          "temperature"
+        ],
+        "archetypes": [
+          {
+            "id": "regolith-flat",
+            "biome": "t17-regolith-flat",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "sheltered-deposit",
+            "biome": "t17-sheltered-deposit",
+            "share": 0.25,
+            "weight": 0.25
+          },
+          {
+            "id": "alien-growth",
+            "biome": "t17-alien-growth",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "artificial-surface",
+            "biome": "t17-artificial-surface",
+            "share": 0.15,
+            "weight": 0.15
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "climate-trial-frontier",
+          "dx": 0,
+          "dy": 0,
+          "role": "finite-ecological-trial-boundary",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "frontier-atmosphere-reactor",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t17-w06-exploration",
+        "archetypeId": "climate-selected-voronoi-trial-beds",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t17-w06-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t17-w06-treatment-fronts",
+        "floors": [
+          {
+            "milestone": "first-inoculated-plots",
+            "requiredLandmarkIds": [
+              "frontier-atmosphere-reactor"
+            ]
+          },
+          {
+            "milestone": "conditioning-frontier",
+            "requiredLandmarkIds": [
+              "frontier-atmosphere-reactor"
+            ]
+          },
+          {
+            "milestone": "living-trial-mosaic",
+            "requiredLandmarkIds": [
+              "frontier-atmosphere-reactor"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t17-w06-terraform-frontier",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-01-01",
+        "rationale": "Original continental climate supports a patchwork of untreated ground and live trial beds. Genuine PL42 opaque-label equality creates porous seam trails and whole adopted interiors; climate gives district use, never label magnitude. No airport skeleton, room itinerary, mine spans or fungus reaction patterns. Source phases and treatment cuts change collision and frontier distribution across Floors."
+      },
+      "card": {
+        "summary": "Walk a finite continental trial frontier between untreated soil and living enclosures.",
+        "summaryJa": "裸地と育成床の境界を辿り、異星の試験区画に環境調整炉を探す。",
+        "hooks": [
+          {
+            "ja": "気候に沿う改造のモザイク",
+            "en": "A climate-governed treatment mosaic"
+          },
+          {
+            "ja": "等値境界に残る試験区画の道",
+            "en": "Trails follow true partition equality seams"
+          },
+          {
+            "ja": "静かな裸地と封止された育成床",
+            "en": "Quiet bare ground beside sealed living beds"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "frontier-atmosphere-reactor"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t17-w06-stage-1",
+          "geographyPreset": "G01",
+          "generatorVariant": "t17-w06-physical-1",
+          "physicalPredicate": "T17-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t17:t17-w06-terraform-frontier"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t17-w06-stage-2",
+          "geographyPreset": "G01",
+          "generatorVariant": "t17-w06-physical-2",
+          "physicalPredicate": "T17-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t17:t17-w06-terraform-frontier"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t17-w06-stage-3",
+          "geographyPreset": "G01",
+          "generatorVariant": "t17-w06-physical-3",
+          "physicalPredicate": "T17-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t17:t17-w06-terraform-frontier"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "planetContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "planetContent": {
+        "schemaVersion": "t17-planet-content-v1",
+        "world": "W06",
+        "geographyPreset": "G01",
+        "chapters": [
+          "初期育成床と裸地の道",
+          "環境調整の境界区画",
+          "生態試験の深いモザイク"
+        ],
+        "destinationLandmarkId": "frontier-atmosphere-reactor",
+        "landmarkAsset": "core:obstacle-experiment-reactor",
+        "places": [
+          {
+            "id": "frontier-atmosphere-reactor",
+            "nameJa": "境界の環境調整炉",
+            "asset": "core:obstacle-experiment-reactor"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL42",
+          "file": "authoring/mme/content/sources/t17-terraform-pl42.v1.json",
+          "fileSha256": "3d54f4f1870ff98e57b5c8b954f9551a6824e1e6c4e38a4b19a35dcf785672af",
+          "projectionRevision": "pl42-climate-trial-districts-v2",
+          "poolId": "t17-w06-pl42-source-pool-v1",
+          "poolSha256": "0181161552cfe19094b799a3b0a8a04da9ef69264564328a166cec3af765f1f9"
+        }
+      }
+    }
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "backgrounds": [
+          {
+            "color": "#020204",
+            "opacity": 1,
+            "type": "solid"
+          },
+          {
+            "color": "#e8ecff",
+            "opacity": 0.9,
+            "type": "procedural-stars"
+          }
+        ],
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#c3c8db",
+            "strength": 0.12
+          },
+          {
+            "type": "vignette",
+            "strength": 0.16
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.15,
+          "palette": {
+            "base": "#9d9fa8",
+            "secondary": "#dbdee6",
+            "line": "#2d3445",
+            "outline": "#121725",
+            "accent": "#ddac54",
+            "emissive": "#ecf3ff"
+          },
+          "theme": "core:scene-space-hologram"
+        },
+        "decorationSets": [],
+        "description": "Airless regolith and broken impact shoulders around small pressure habitats. No landing-pad lattice, extraterrestrial foliage or fixed radial itinerary.",
+        "id": "t17-w01-lunar-base",
+        "lighting": {
+          "ambientColor": "#f2f4ff",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "月面の静かな観測基地 / Lunar Survey Habitat",
+        "surfaceTreatmentSets": [
+          "st-t17-regolith",
+          "st-t17-regolith-lip",
+          "st-t17-basalt-rock"
+        ],
+        "tags": [
+          "mme",
+          "t17",
+          "lunar-impact",
+          "airless",
+          "shelf-habitat"
+        ]
+      },
+      {
+        "backgrounds": [
+          {
+            "color": "#020204",
+            "opacity": 1,
+            "type": "solid"
+          },
+          {
+            "color": "#e8ecff",
+            "opacity": 0.9,
+            "type": "procedural-stars"
+          }
+        ],
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#d78a62",
+            "strength": 0.1
+          },
+          {
+            "type": "vignette",
+            "strength": 0.12
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.15,
+          "palette": {
+            "base": "#ad6546",
+            "secondary": "#e3b48a",
+            "line": "#6c352b",
+            "outline": "#281923",
+            "accent": "#64c7d5",
+            "emissive": "#c6eaff"
+          },
+          "theme": "core:scene-space-hologram"
+        },
+        "decorationSets": [],
+        "description": "Dry planetary rift banks, eroded tectonic benches and wind-shadow deposits. Genuine macro rift topology and complete baked PL40 provenance remain.",
+        "id": "t17-w02-martian-plain",
+        "lighting": {
+          "ambientColor": "#ffe6d3",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "火星風の断層平原 / Martian Fault Plain",
+        "surfaceTreatmentSets": [
+          "st-t17-regolith",
+          "st-t17-regolith-lip",
+          "st-t17-basalt-rock"
+        ],
+        "tags": [
+          "mme",
+          "t17",
+          "martian",
+          "rift-banks",
+          "fault-erosion"
+        ]
+      },
+      {
+        "backgrounds": [
+          {
+            "color": "#020204",
+            "opacity": 1,
+            "type": "solid"
+          },
+          {
+            "color": "#e8ecff",
+            "opacity": 0.9,
+            "type": "procedural-stars"
+          }
+        ],
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#94b8c7",
+            "strength": 0.08
+          },
+          {
+            "type": "vignette",
+            "strength": 0.12
+          }
+        ],
+        "coreStyle": {
+          "theme": "core:scene-alien-biotech",
+          "decorationDensity": 0.28,
+          "palette": {
+            "base": "#556975",
+            "secondary": "#9ca9b7",
+            "line": "#2c4659",
+            "outline": "#172c3b",
+            "accent": "#b8a1d0",
+            "emissive": "#b2e8d4"
+          }
+        },
+        "decorationSets": [],
+        "description": "Real moisture and elevation condition source-grown blocking cores, walkable fringes and quiet mineral inlets. No room itinerary or runtime biology.",
+        "id": "t17-w03-fungal-basin",
+        "lighting": {
+          "ambientColor": "#d2e6e1",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "異星菌類の盆地 / Alien Fungal Basin",
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t17",
+          "alien-biology",
+          "basin",
+          "categorical-fronts"
+        ]
+      },
+      {
+        "backgrounds": [
+          {
+            "color": "#020204",
+            "opacity": 1,
+            "type": "solid"
+          },
+          {
+            "color": "#e8ecff",
+            "opacity": 0.9,
+            "type": "procedural-stars"
+          }
+        ],
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#94b8c7",
+            "strength": 0.08
+          },
+          {
+            "type": "vignette",
+            "strength": 0.12
+          }
+        ],
+        "coreStyle": {
+          "theme": "core:scene-alien-biotech",
+          "decorationDensity": 0.28,
+          "palette": {
+            "base": "#556975",
+            "secondary": "#9ca9b7",
+            "line": "#2c4659",
+            "outline": "#172c3b",
+            "accent": "#b8a1d0",
+            "emissive": "#b2e8d4"
+          }
+        },
+        "decorationSets": [],
+        "description": "Real moisture and elevation condition source-grown blocking cores, walkable fringes and quiet mineral inlets. No room itinerary or runtime biology.",
+        "id": "t17-w03-fungal-basin-v2",
+        "lighting": {
+          "ambientColor": "#d2e6e1",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "異星菌類の盆地 / Alien Fungal Basin",
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t17",
+          "alien-biology",
+          "basin",
+          "categorical-fronts"
+        ]
+      },
+      {
+        "backgrounds": [
+          {
+            "color": "#020204",
+            "opacity": 1,
+            "type": "solid"
+          },
+          {
+            "color": "#e8ecff",
+            "opacity": 0.9,
+            "type": "procedural-stars"
+          }
+        ],
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#8eafc8",
+            "strength": 0.06
+          },
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "coreStyle": {
+          "theme": "core:scene-ice-snow",
+          "decorationDensity": 0.12,
+          "palette": {
+            "base": "#8aa6b7",
+            "secondary": "#d8e7ed",
+            "line": "#345469",
+            "outline": "#0c2233",
+            "accent": "#dfad61",
+            "emissive": "#99e0f0"
+          }
+        },
+        "decorationSets": [],
+        "description": "Airless fractured ice plates and source-eroded service terraces. A finite cryogenic pad and physical intake conform to real G20 fissures, with no blizzard or spaceflight.",
+        "id": "t17-w04-ice-moon",
+        "lighting": {
+          "ambientColor": "#dbeaf2",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "氷衛星の亀裂拠点 / Ice Moon Fissure Outpost",
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t17",
+          "ice-moon",
+          "native-fissure",
+          "cryogenic-service"
+        ]
+      },
+      {
+        "backgrounds": [
+          {
+            "color": "#020204",
+            "opacity": 1,
+            "type": "solid"
+          },
+          {
+            "color": "#e8ecff",
+            "opacity": 0.9,
+            "type": "procedural-stars"
+          }
+        ],
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#8eafc8",
+            "strength": 0.06
+          },
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "coreStyle": {
+          "theme": "core:scene-ice-snow",
+          "decorationDensity": 0.12,
+          "palette": {
+            "base": "#8aa6b7",
+            "secondary": "#d8e7ed",
+            "line": "#345469",
+            "outline": "#0c2233",
+            "accent": "#dfad61",
+            "emissive": "#99e0f0"
+          }
+        },
+        "decorationSets": [],
+        "description": "Opaque raised pressure-ice faces read only actual PL39-supported owned walls. Walkable ice, retained native fractures, cryogenic pads and connected utility lines remain distinct. Original Scene-v1 and all geometry are retained.",
+        "id": "t17-w04-ice-moon-v2",
+        "lighting": {
+          "ambientColor": "#dbeaf2",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "氷衛星の圧力氷と取水拠点 / Ice Moon Pressure Terraces",
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t17",
+          "ice-moon",
+          "native-fissure",
+          "cryogenic-service",
+          "owned-pressure-relief-v2"
+        ]
+      },
+      {
+        "backgrounds": [
+          {
+            "color": "#020204",
+            "opacity": 1,
+            "type": "solid"
+          },
+          {
+            "color": "#e8ecff",
+            "opacity": 0.9,
+            "type": "procedural-stars"
+          }
+        ],
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.08,
+          "palette": {
+            "base": "#7f8587",
+            "secondary": "#b8b0a0",
+            "line": "#455461",
+            "outline": "#101b2c",
+            "accent": "#d6a359",
+            "emissive": "#81d3db"
+          },
+          "theme": "core:scene-industrial-factory"
+        },
+        "decorationSets": [],
+        "description": "Finite separated islets, exposed blue-grey cuts and ochre edge tailings. Cargo rail fields and transfer beds lie only on genuine PL09 extraction masks.",
+        "id": "t17-w05-asteroid-mine",
+        "lighting": {
+          "ambientColor": "#f2f4ff",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "小惑星の露天採掘面 / Asteroid Extraction Fronts",
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t17",
+          "asteroid",
+          "finite-islets",
+          "source-extraction"
+        ]
+      },
+      {
+        "backgrounds": [
+          {
+            "color": "#020204",
+            "opacity": 1,
+            "type": "solid"
+          },
+          {
+            "color": "#e8ecff",
+            "opacity": 0.9,
+            "type": "procedural-stars"
+          }
+        ],
+        "colorGrading": [],
+        "coreStyle": {
+          "decorationDensity": 0.08,
+          "palette": {
+            "base": "#7f8587",
+            "secondary": "#b8b0a0",
+            "line": "#455461",
+            "outline": "#101b2c",
+            "accent": "#d6a359",
+            "emissive": "#81d3db"
+          },
+          "theme": "core:scene-industrial-factory"
+        },
+        "decorationSets": [],
+        "description": "Original finite G12 open-land moss carrier is presented as airless regolith only in Scene-v2. Genuine ore walls and supported cargo spans retain original geometry, GEN and their original drawing.",
+        "id": "t17-w05-asteroid-mine-v2",
+        "lighting": {
+          "ambientColor": "#f2f4ff",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "小惑星の露天採掘面 / Asteroid Extraction Fronts",
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t17",
+          "asteroid",
+          "finite-islets",
+          "source-extraction",
+          "airless-native-carrier-v2"
+        ]
+      },
+      {
+        "backgrounds": [
+          {
+            "color": "#111a1f",
+            "opacity": 1,
+            "type": "solid"
+          },
+          {
+            "color": "#e8ecff",
+            "opacity": 0.35,
+            "type": "procedural-stars"
+          }
+        ],
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#94b8c7",
+            "strength": 0.08
+          },
+          {
+            "type": "vignette",
+            "strength": 0.12
+          }
+        ],
+        "coreStyle": {
+          "theme": "core:scene-alien-biotech",
+          "decorationDensity": 0.16,
+          "palette": {
+            "base": "#6c746a",
+            "secondary": "#b1c3ac",
+            "line": "#334236",
+            "outline": "#16231a",
+            "accent": "#a3d5bb",
+            "emissive": "#bbefd3"
+          }
+        },
+        "decorationSets": [],
+        "description": "Real G01 climatic trial mosaics. Original PL42 seam trails separate adopted blocking living beds from untreated and conditioning ground. Finite static Floor stages, no live climate simulation.",
+        "id": "t17-w06-terraform-frontier",
+        "lighting": {
+          "ambientColor": "#e3e9d1",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "テラフォーミング境界 / Terraforming Trial Frontier",
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t17",
+          "terraforming",
+          "climate-trials",
+          "opaque-equality-frontier"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "W01–W05 implemented candidates; W06 remains design reference only.",
+    "G11 macro topology is retained. Versioned T17 airless appearance presents nontraversable macro exclusions as impact shadow rather than lunar liquid; no new movement/spaceflight capability.",
+    "Primary survey habitat is mandatory; optional support structures, secondary bowls and exterior equipment have no fixed count.",
+    "Human C10/C22 and independent acceptance remain pending.",
+    "W02 retains actual G09 rift exclusion and existing connectors; genuine PL40 high blocks form erosion-interrupted bank shoulders. Dry-rift appearance is a World-owned successor, not a shared G09 or movement change.",
+    "W02 projection v2 prefers a real north-backed PL40 fault-foot so the existing cardinal stair approaches from the side. Original v1 source payloads keep original placement and GEN; common portal rendering remains unchanged/#215 OPEN.",
+    "W03 uses actual G10 basin ecology and complete build-time PL37 three-level fields. Biological fronts, walkable fringes and mineral inlets vary without a scenic quota; no dynamic growth or T01 fungal nucleus/cycle is asserted.",
+    "W04 consumes complete PL39 midpoint/thermal16 fields on true G20 fractures. Pressure ice, contour-grown cryogenic pads and physically traversable intake lines precede natural player route selection. Native fracture exclusion remains unchanged; no thermal-flow simulation or spaceflight.",
+    "W04 presentation v2 adds opaque raised pressure ice only for the new Scene profile; original Scene-v1 and source projection remain. Geometry/GEN preservation is verified against actual4-v1 rather than assumed.",
+    "W05 Scene-v2 presents only actual retained native open-land moss carrier as airless regolith. Original Scene-v1, all physical channels/GEN, true original saves and complete Node Goals remain separately retained."
+  ]
+}

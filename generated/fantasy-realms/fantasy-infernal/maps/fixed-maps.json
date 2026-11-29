@@ -1,0 +1,64 @@
+[
+  {
+    "id": "eclipse-gate",
+    "name": "蝕の門",
+    "description": "黒い太陽、浮いた瓦礫、崩壊を止める星門を96×72で描く。世界が壊れても、星門と古道の幾何学だけが崩壊へ抵抗して秩序を保つ。",
+    "tags": [
+      "infernal",
+      "fantasy",
+      "fixed-tableau"
+    ],
+    "semanticRoles": [
+      "scene.visual"
+    ],
+    "traits": [
+      "fantasy",
+      "infernal",
+      "ashen"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "infernal",
+    "kind": "fixed-image",
+    "space": {
+      "mode": "fixed",
+      "width": 96,
+      "height": 72
+    },
+    "imageMap": {
+      "base": "assets/maps/infernal-eclipse-gate-base.png",
+      "foreground": "assets/maps/infernal-eclipse-gate-foreground.png",
+      "collision": "maps/infernal-eclipse-gate-collision.bin",
+      "regionMap": "maps/infernal-eclipse-gate-regions.png",
+      "pixelsPerTile": 24
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-eclipse-gate",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 172,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  }
+]

@@ -1,0 +1,5799 @@
+[
+  {
+    "id": "hybrid-field-warp-value",
+    "name": "hybrid field warp value",
+    "description": "value-noise creates a deterministic scalar field and domain-warp refines it with a bounded erosion or warp pass.",
+    "outputs": {
+      "field": {
+        "node": "refine",
+        "port": "field",
+        "type": "scalar-field"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "value-noise-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "refine",
+        "kernel": "domain-warp-kernel",
+        "params": {
+          "amplitude": 1.5,
+          "frequency": 0.1,
+          "iterations": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "field"
+        },
+        "to": {
+          "node": "refine",
+          "port": "field"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-field-warp-worley",
+    "name": "hybrid field warp worley",
+    "description": "worley-noise creates a deterministic scalar field and domain-warp refines it with a bounded erosion or warp pass.",
+    "outputs": {
+      "field": {
+        "node": "refine",
+        "port": "field",
+        "type": "scalar-field"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "worley-noise-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "refine",
+        "kernel": "domain-warp-kernel",
+        "params": {
+          "amplitude": 1,
+          "frequency": 0.12,
+          "iterations": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "field"
+        },
+        "to": {
+          "node": "refine",
+          "port": "field"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-field-thermal-gradient",
+    "name": "hybrid field thermal gradient",
+    "description": "gradient-noise creates a deterministic scalar field and thermal-erosion refines it with a bounded erosion or warp pass.",
+    "outputs": {
+      "field": {
+        "node": "refine",
+        "port": "field",
+        "type": "scalar-field"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "gradient-noise-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "refine",
+        "kernel": "thermal-erosion-kernel",
+        "params": {
+          "iterations": 1,
+          "talus": 0.02,
+          "rate": 0.35
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "field"
+        },
+        "to": {
+          "node": "refine",
+          "port": "field"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-field-thermal-fbm",
+    "name": "hybrid field thermal fbm",
+    "description": "fractal-brownian-motion creates a deterministic scalar field and thermal-erosion refines it with a bounded erosion or warp pass.",
+    "outputs": {
+      "field": {
+        "node": "refine",
+        "port": "field",
+        "type": "scalar-field"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "fractal-brownian-motion-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "refine",
+        "kernel": "thermal-erosion-kernel",
+        "params": {
+          "iterations": 1,
+          "talus": 0.03,
+          "rate": 0.4
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "field"
+        },
+        "to": {
+          "node": "refine",
+          "port": "field"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-field-hydraulic-simplex",
+    "name": "hybrid field hydraulic simplex",
+    "description": "simplex-noise creates a deterministic scalar field and hydraulic-erosion refines it with a bounded erosion or warp pass.",
+    "outputs": {
+      "field": {
+        "node": "refine",
+        "port": "field",
+        "type": "scalar-field"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "simplex-noise-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "refine",
+        "kernel": "hydraulic-erosion-kernel",
+        "params": {
+          "steps": 1,
+          "rain": 0.05,
+          "evaporation": 0.05
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "field"
+        },
+        "to": {
+          "node": "refine",
+          "port": "field"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-field-hydraulic-diamond",
+    "name": "hybrid field hydraulic diamond",
+    "description": "diamond-square creates a deterministic scalar field and hydraulic-erosion refines it with a bounded erosion or warp pass.",
+    "outputs": {
+      "field": {
+        "node": "refine",
+        "port": "field",
+        "type": "scalar-field"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "diamond-square-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "refine",
+        "kernel": "hydraulic-erosion-kernel",
+        "params": {
+          "steps": 1,
+          "rain": 0.04,
+          "evaporation": 0.05
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "field"
+        },
+        "to": {
+          "node": "refine",
+          "port": "field"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-field-thermal-midpoint",
+    "name": "hybrid field thermal midpoint",
+    "description": "midpoint-displacement creates a deterministic scalar field and thermal-erosion refines it with a bounded erosion or warp pass.",
+    "outputs": {
+      "field": {
+        "node": "refine",
+        "port": "field",
+        "type": "scalar-field"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "midpoint-displacement-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "refine",
+        "kernel": "thermal-erosion-kernel",
+        "params": {
+          "iterations": 1,
+          "talus": 0.02,
+          "rate": 0.3
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "field"
+        },
+        "to": {
+          "node": "refine",
+          "port": "field"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-field-hydraulic-fault",
+    "name": "hybrid field hydraulic fault",
+    "description": "fault-formation creates a deterministic scalar field and hydraulic-erosion refines it with a bounded erosion or warp pass.",
+    "outputs": {
+      "field": {
+        "node": "refine",
+        "port": "field",
+        "type": "scalar-field"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "fault-formation-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "refine",
+        "kernel": "hydraulic-erosion-kernel",
+        "params": {
+          "steps": 1,
+          "rain": 0.03,
+          "evaporation": 0.06
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "field"
+        },
+        "to": {
+          "node": "refine",
+          "port": "field"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-geometry-poisson-delaunay",
+    "name": "hybrid geometry poisson delaunay",
+    "description": "poisson-disk supplies typed geometry to delaunay; the pipeline preserves the explicit geometry ABI.",
+    "outputs": {
+      "result": {
+        "node": "transform",
+        "port": "graph",
+        "type": "graph"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "poisson-disk-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "transform",
+        "kernel": "delaunay-kernel"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "points"
+        },
+        "to": {
+          "node": "transform",
+          "port": "points"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-geometry-poisson-gabriel",
+    "name": "hybrid geometry poisson gabriel",
+    "description": "poisson-disk supplies typed geometry to gabriel-graph; the pipeline preserves the explicit geometry ABI.",
+    "outputs": {
+      "result": {
+        "node": "transform",
+        "port": "graph",
+        "type": "graph"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "poisson-disk-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "transform",
+        "kernel": "gabriel-graph-kernel"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "points"
+        },
+        "to": {
+          "node": "transform",
+          "port": "points"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-geometry-poisson-relative",
+    "name": "hybrid geometry poisson relative",
+    "description": "poisson-disk supplies typed geometry to relative-neighborhood-graph; the pipeline preserves the explicit geometry ABI.",
+    "outputs": {
+      "result": {
+        "node": "transform",
+        "port": "graph",
+        "type": "graph"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "poisson-disk-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "transform",
+        "kernel": "relative-neighborhood-graph-kernel"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "points"
+        },
+        "to": {
+          "node": "transform",
+          "port": "points"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-geometry-poisson-lloyd",
+    "name": "hybrid geometry poisson lloyd",
+    "description": "poisson-disk supplies typed geometry to lloyd-relaxation; the pipeline preserves the explicit geometry ABI.",
+    "outputs": {
+      "result": {
+        "node": "transform",
+        "port": "points",
+        "type": "point-set"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "poisson-disk-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "transform",
+        "kernel": "lloyd-relaxation-kernel",
+        "params": {
+          "iterations": 1,
+          "relaxation": 0.75
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "points"
+        },
+        "to": {
+          "node": "transform",
+          "port": "points"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-geometry-delaunay-mst",
+    "name": "hybrid geometry delaunay mst",
+    "description": "delaunay supplies typed geometry to minimum-spanning-tree; the pipeline preserves the explicit geometry ABI.",
+    "outputs": {
+      "result": {
+        "node": "transform",
+        "port": "graph",
+        "type": "graph"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "delaunay-kernel",
+        "inputs": {
+          "points": {
+            "type": "point-set",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "items": [
+                {
+                  "id": "north-west",
+                  "x": 1,
+                  "y": 1
+                },
+                {
+                  "id": "north-east",
+                  "x": 6,
+                  "y": 1
+                },
+                {
+                  "id": "south-west",
+                  "x": 1,
+                  "y": 6
+                },
+                {
+                  "id": "south-east",
+                  "x": 6,
+                  "y": 6
+                },
+                {
+                  "id": "center",
+                  "x": 4,
+                  "y": 4
+                }
+              ],
+              "count": 5
+            }
+          }
+        }
+      },
+      {
+        "id": "transform",
+        "kernel": "minimum-spanning-tree-kernel"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "graph"
+        },
+        "to": {
+          "node": "transform",
+          "port": "graph"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-geometry-lloyd-delaunay",
+    "name": "hybrid geometry lloyd delaunay",
+    "description": "lloyd-relaxation supplies typed geometry to delaunay; the pipeline preserves the explicit geometry ABI.",
+    "outputs": {
+      "result": {
+        "node": "transform",
+        "port": "graph",
+        "type": "graph"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "lloyd-relaxation-kernel",
+        "inputs": {
+          "points": {
+            "type": "point-set",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "items": [
+                {
+                  "id": "north-west",
+                  "x": 1,
+                  "y": 1
+                },
+                {
+                  "id": "north-east",
+                  "x": 6,
+                  "y": 1
+                },
+                {
+                  "id": "south-west",
+                  "x": 1,
+                  "y": 6
+                },
+                {
+                  "id": "south-east",
+                  "x": 6,
+                  "y": 6
+                },
+                {
+                  "id": "center",
+                  "x": 4,
+                  "y": 4
+                }
+              ],
+              "count": 5
+            }
+          }
+        }
+      },
+      {
+        "id": "transform",
+        "kernel": "delaunay-kernel"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "points"
+        },
+        "to": {
+          "node": "transform",
+          "port": "points"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-geometry-bsp-centroid-delaunay",
+    "name": "hybrid geometry bsp centroid delaunay",
+    "description": "BSP rooms become explicit centroids before Delaunay network construction.",
+    "outputs": {
+      "graph": {
+        "node": "network",
+        "port": "graph",
+        "type": "graph"
+      }
+    },
+    "nodes": [
+      {
+        "id": "rooms",
+        "kernel": "bsp-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "centroids",
+        "adapter": "rooms-to-centroids"
+      },
+      {
+        "id": "network",
+        "kernel": "delaunay-kernel"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "rooms",
+          "port": "rooms"
+        },
+        "to": {
+          "node": "centroids",
+          "port": "rooms"
+        }
+      },
+      {
+        "from": {
+          "node": "centroids",
+          "port": "points"
+        },
+        "to": {
+          "node": "network",
+          "port": "points"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-geometry-scatter-centroid-gabriel",
+    "name": "hybrid geometry scatter centroid gabriel",
+    "description": "Scattered rooms are reduced to centroids and filtered into a Gabriel graph.",
+    "outputs": {
+      "graph": {
+        "node": "network",
+        "port": "graph",
+        "type": "graph"
+      }
+    },
+    "nodes": [
+      {
+        "id": "rooms",
+        "kernel": "room-scatter-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        },
+        "params": {
+          "roomCount": 4,
+          "maxCandidates": 256
+        }
+      },
+      {
+        "id": "centroids",
+        "adapter": "rooms-to-centroids"
+      },
+      {
+        "id": "network",
+        "kernel": "gabriel-graph-kernel"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "rooms",
+          "port": "rooms"
+        },
+        "to": {
+          "node": "centroids",
+          "port": "rooms"
+        }
+      },
+      {
+        "from": {
+          "node": "centroids",
+          "port": "points"
+        },
+        "to": {
+          "node": "network",
+          "port": "points"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-geometry-packing-centroid-relative",
+    "name": "hybrid geometry packing centroid relative",
+    "description": "Packed rooms become centroids and then a relative-neighborhood network.",
+    "outputs": {
+      "graph": {
+        "node": "network",
+        "port": "graph",
+        "type": "graph"
+      }
+    },
+    "nodes": [
+      {
+        "id": "rooms",
+        "kernel": "room-packing-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        },
+        "params": {
+          "roomCount": 4,
+          "maxCandidates": 1024
+        }
+      },
+      {
+        "id": "centroids",
+        "adapter": "rooms-to-centroids"
+      },
+      {
+        "id": "network",
+        "kernel": "relative-neighborhood-graph-kernel"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "rooms",
+          "port": "rooms"
+        },
+        "to": {
+          "node": "centroids",
+          "port": "rooms"
+        }
+      },
+      {
+        "from": {
+          "node": "centroids",
+          "port": "points"
+        },
+        "to": {
+          "node": "network",
+          "port": "points"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-geometry-delaunay-paths",
+    "name": "hybrid geometry delaunay paths",
+    "description": "Delaunay edges are reduced by a minimum spanning tree before explicit path conversion.",
+    "outputs": {
+      "paths": {
+        "node": "paths",
+        "port": "paths",
+        "type": "path-set"
+      }
+    },
+    "nodes": [
+      {
+        "id": "network",
+        "kernel": "delaunay-kernel",
+        "inputs": {
+          "points": {
+            "type": "point-set",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "items": [
+                {
+                  "id": "north-west",
+                  "x": 1,
+                  "y": 1
+                },
+                {
+                  "id": "north-east",
+                  "x": 6,
+                  "y": 1
+                },
+                {
+                  "id": "south-west",
+                  "x": 1,
+                  "y": 6
+                },
+                {
+                  "id": "south-east",
+                  "x": 6,
+                  "y": 6
+                },
+                {
+                  "id": "center",
+                  "x": 4,
+                  "y": 4
+                }
+              ],
+              "count": 5
+            }
+          }
+        }
+      },
+      {
+        "id": "tree",
+        "kernel": "minimum-spanning-tree-kernel"
+      },
+      {
+        "id": "paths",
+        "adapter": "graph-to-paths"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "network",
+          "port": "graph"
+        },
+        "to": {
+          "node": "tree",
+          "port": "graph"
+        }
+      },
+      {
+        "from": {
+          "node": "tree",
+          "port": "graph"
+        },
+        "to": {
+          "node": "paths",
+          "port": "graph"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-geometry-bsp-network-paths",
+    "name": "hybrid geometry bsp network paths",
+    "description": "Room layout, centroid network, minimum spanning tree, and path conversion form a bounded route candidate.",
+    "outputs": {
+      "paths": {
+        "node": "paths",
+        "port": "paths",
+        "type": "path-set"
+      }
+    },
+    "nodes": [
+      {
+        "id": "rooms",
+        "kernel": "bsp-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "centroids",
+        "adapter": "rooms-to-centroids"
+      },
+      {
+        "id": "network",
+        "kernel": "delaunay-kernel"
+      },
+      {
+        "id": "tree",
+        "kernel": "minimum-spanning-tree-kernel"
+      },
+      {
+        "id": "paths",
+        "adapter": "graph-to-paths"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "rooms",
+          "port": "rooms"
+        },
+        "to": {
+          "node": "centroids",
+          "port": "rooms"
+        }
+      },
+      {
+        "from": {
+          "node": "centroids",
+          "port": "points"
+        },
+        "to": {
+          "node": "network",
+          "port": "points"
+        }
+      },
+      {
+        "from": {
+          "node": "network",
+          "port": "graph"
+        },
+        "to": {
+          "node": "tree",
+          "port": "graph"
+        }
+      },
+      {
+        "from": {
+          "node": "tree",
+          "port": "graph"
+        },
+        "to": {
+          "node": "paths",
+          "port": "graph"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-constructive-scatter-tunneling",
+    "name": "hybrid constructive scatter tunneling",
+    "description": "room-scatter produces room-set input for the tunneling layout pass without converting room geometry implicitly.",
+    "outputs": {
+      "result": {
+        "node": "layout",
+        "port": "paths",
+        "type": "path-set"
+      }
+    },
+    "nodes": [
+      {
+        "id": "rooms",
+        "kernel": "room-scatter-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        },
+        "params": {
+          "roomCount": 4,
+          "maxCandidates": 512
+        }
+      },
+      {
+        "id": "layout",
+        "kernel": "tunneling-kernel",
+        "params": {
+          "maxPaths": 16
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "rooms",
+          "port": "rooms"
+        },
+        "to": {
+          "node": "layout",
+          "port": "rooms"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-constructive-packing-tunneling",
+    "name": "hybrid constructive packing tunneling",
+    "description": "room-packing produces room-set input for the tunneling layout pass without converting room geometry implicitly.",
+    "outputs": {
+      "result": {
+        "node": "layout",
+        "port": "paths",
+        "type": "path-set"
+      }
+    },
+    "nodes": [
+      {
+        "id": "rooms",
+        "kernel": "room-packing-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        },
+        "params": {
+          "roomCount": 4,
+          "maxCandidates": 512
+        }
+      },
+      {
+        "id": "layout",
+        "kernel": "tunneling-kernel",
+        "params": {
+          "maxPaths": 16
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "rooms",
+          "port": "rooms"
+        },
+        "to": {
+          "node": "layout",
+          "port": "rooms"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-constructive-scatter-corridor",
+    "name": "hybrid constructive scatter corridor",
+    "description": "room-scatter produces room-set input for the room-corridor layout pass without converting room geometry implicitly.",
+    "outputs": {
+      "result": {
+        "node": "layout",
+        "port": "map",
+        "type": "tile-map"
+      }
+    },
+    "nodes": [
+      {
+        "id": "rooms",
+        "kernel": "room-scatter-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        },
+        "params": {
+          "roomCount": 4,
+          "maxCandidates": 512
+        }
+      },
+      {
+        "id": "layout",
+        "kernel": "room-corridor-kernel",
+        "params": {
+          "corridorWidth": 1,
+          "extraEdges": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "rooms",
+          "port": "rooms"
+        },
+        "to": {
+          "node": "layout",
+          "port": "rooms"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-constructive-bsp-corridor",
+    "name": "hybrid constructive bsp corridor",
+    "description": "bsp produces room-set input for the room-corridor layout pass without converting room geometry implicitly.",
+    "outputs": {
+      "result": {
+        "node": "layout",
+        "port": "map",
+        "type": "tile-map"
+      }
+    },
+    "nodes": [
+      {
+        "id": "rooms",
+        "kernel": "bsp-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "layout",
+        "kernel": "room-corridor-kernel",
+        "params": {
+          "corridorWidth": 1,
+          "extraEdges": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "rooms",
+          "port": "rooms"
+        },
+        "to": {
+          "node": "layout",
+          "port": "rooms"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-cellular-drunkard-morphology",
+    "name": "hybrid cellular drunkard morphology",
+    "description": "drunkards-walk creates a binary mask which is then refined by the morphology kernel.",
+    "outputs": {
+      "mask": {
+        "node": "refine",
+        "port": "mask",
+        "type": "binary-mask"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "drunkards-walk-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "refine",
+        "kernel": "morphological-growth-kernel",
+        "params": {
+          "operation": "dilate",
+          "iterations": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "mask"
+        },
+        "to": {
+          "node": "refine",
+          "port": "mask"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-cellular-multi-morphology",
+    "name": "hybrid cellular multi morphology",
+    "description": "multi-walker creates a binary mask which is then refined by the morphology kernel.",
+    "outputs": {
+      "mask": {
+        "node": "refine",
+        "port": "mask",
+        "type": "binary-mask"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "multi-walker-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "refine",
+        "kernel": "morphological-growth-kernel",
+        "params": {
+          "operation": "dilate",
+          "iterations": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "mask"
+        },
+        "to": {
+          "node": "refine",
+          "port": "mask"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-cellular-dla-morphology",
+    "name": "hybrid cellular dla morphology",
+    "description": "diffusion-limited-aggregation creates a binary mask which is then refined by the morphology kernel.",
+    "outputs": {
+      "mask": {
+        "node": "refine",
+        "port": "mask",
+        "type": "binary-mask"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "diffusion-limited-aggregation-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "refine",
+        "kernel": "morphological-growth-kernel",
+        "params": {
+          "operation": "dilate",
+          "iterations": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "mask"
+        },
+        "to": {
+          "node": "refine",
+          "port": "mask"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-cellular-cave-morphology",
+    "name": "hybrid cellular cave morphology",
+    "description": "cave-cellular-automata creates a binary mask which is then refined by the morphology kernel.",
+    "outputs": {
+      "mask": {
+        "node": "refine",
+        "port": "mask",
+        "type": "binary-mask"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "cave-cellular-automata-kernel",
+        "inputs": {
+          "domain": {
+            "type": "tile-domain",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "tiles": [
+                0,
+                1
+              ],
+              "data": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "adjacency": {
+                "north": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "east": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "south": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "west": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "refine",
+        "kernel": "morphological-growth-kernel",
+        "params": {
+          "operation": "dilate",
+          "iterations": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "mask"
+        },
+        "to": {
+          "node": "refine",
+          "port": "mask"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-cellular-majority-morphology",
+    "name": "hybrid cellular majority morphology",
+    "description": "majority-cellular-automata creates a binary mask which is then refined by the morphology kernel.",
+    "outputs": {
+      "mask": {
+        "node": "refine",
+        "port": "mask",
+        "type": "binary-mask"
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "kernel": "majority-cellular-automata-kernel",
+        "inputs": {
+          "domain": {
+            "type": "tile-domain",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "tiles": [
+                0,
+                1
+              ],
+              "data": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "adjacency": {
+                "north": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "east": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "south": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "west": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "refine",
+        "kernel": "morphological-growth-kernel",
+        "params": {
+          "operation": "dilate",
+          "iterations": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "source",
+          "port": "mask"
+        },
+        "to": {
+          "node": "refine",
+          "port": "mask"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-cellular-noise-mask-morphology",
+    "name": "hybrid cellular noise mask morphology",
+    "description": "A scalar noise field is explicitly thresholded before cellular morphology.",
+    "outputs": {
+      "mask": {
+        "node": "morphology",
+        "port": "mask",
+        "type": "binary-mask"
+      }
+    },
+    "nodes": [
+      {
+        "id": "noise",
+        "kernel": "value-noise-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "threshold",
+        "adapter": "field-threshold",
+        "params": {
+          "threshold": 0.55
+        }
+      },
+      {
+        "id": "morphology",
+        "kernel": "morphological-growth-kernel",
+        "params": {
+          "operation": "erode",
+          "iterations": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "noise",
+          "port": "field"
+        },
+        "to": {
+          "node": "threshold",
+          "port": "field"
+        }
+      },
+      {
+        "from": {
+          "node": "threshold",
+          "port": "mask"
+        },
+        "to": {
+          "node": "morphology",
+          "port": "mask"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-cellular-reaction-markov",
+    "name": "hybrid cellular reaction markov",
+    "description": "Reaction-diffusion and Markov PCG provide separate categorical-field research views in one deterministic ensemble.",
+    "outputs": {
+      "reaction": {
+        "node": "reaction",
+        "port": "field",
+        "type": "categorical-field"
+      },
+      "map": {
+        "node": "learned",
+        "port": "map",
+        "type": "tile-map"
+      }
+    },
+    "nodes": [
+      {
+        "id": "reaction",
+        "kernel": "reaction-diffusion-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "learned",
+        "kernel": "markov-chain-pcg-kernel",
+        "inputs": {
+          "field": {
+            "type": "categorical-field",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "states": [
+                0,
+                1
+              ],
+              "data": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-cellular-voronoi-markov",
+    "name": "hybrid cellular voronoi markov",
+    "description": "Voronoi partitioning and Markov PCG provide separate deterministic categorical research views.",
+    "outputs": {
+      "regions": {
+        "node": "regions",
+        "port": "field",
+        "type": "categorical-field"
+      },
+      "map": {
+        "node": "learned",
+        "port": "map",
+        "type": "tile-map"
+      }
+    },
+    "nodes": [
+      {
+        "id": "regions",
+        "kernel": "voronoi-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "learned",
+        "kernel": "markov-chain-pcg-kernel",
+        "inputs": {
+          "field": {
+            "type": "categorical-field",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "states": [
+                0,
+                1
+              ],
+              "data": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-cellular-states-ngram",
+    "name": "hybrid cellular states ngram",
+    "description": "Multi-state cellular output and n-gram PCG remain separate typed views for reproducible comparison.",
+    "outputs": {
+      "states": {
+        "node": "states",
+        "port": "field",
+        "type": "categorical-field"
+      },
+      "map": {
+        "node": "learned",
+        "port": "map",
+        "type": "tile-map"
+      }
+    },
+    "nodes": [
+      {
+        "id": "states",
+        "kernel": "multi-state-cellular-automata-kernel",
+        "inputs": {
+          "domain": {
+            "type": "tile-domain",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "tiles": [
+                0,
+                1
+              ],
+              "data": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "adjacency": {
+                "north": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "east": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "south": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "west": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "learned",
+        "kernel": "n-gram-pcg-kernel",
+        "inputs": {
+          "field": {
+            "type": "categorical-field",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "states": [
+                0,
+                1
+              ],
+              "data": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-grammar-graph-mst",
+    "name": "hybrid grammar graph mst",
+    "description": "Graph grammar rewrites are followed by an explicit minimum spanning tree reduction.",
+    "outputs": {
+      "graph": {
+        "node": "tree",
+        "port": "graph",
+        "type": "graph"
+      }
+    },
+    "nodes": [
+      {
+        "id": "grammar",
+        "kernel": "graph-grammar-kernel",
+        "inputs": {
+          "graph": {
+            "type": "graph",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "points": [
+                {
+                  "id": "north-west",
+                  "x": 1,
+                  "y": 1
+                },
+                {
+                  "id": "north-east",
+                  "x": 6,
+                  "y": 1
+                },
+                {
+                  "id": "south-west",
+                  "x": 1,
+                  "y": 6
+                },
+                {
+                  "id": "south-east",
+                  "x": 6,
+                  "y": 6
+                },
+                {
+                  "id": "center",
+                  "x": 4,
+                  "y": 4
+                }
+              ],
+              "edges": [
+                {
+                  "id": "edge-0-1",
+                  "from": 0,
+                  "to": 1,
+                  "weight": 5
+                },
+                {
+                  "id": "edge-0-2",
+                  "from": 0,
+                  "to": 2,
+                  "weight": 5
+                },
+                {
+                  "id": "edge-0-3",
+                  "from": 0,
+                  "to": 3,
+                  "weight": 7.0710678118654755
+                },
+                {
+                  "id": "edge-0-4",
+                  "from": 0,
+                  "to": 4,
+                  "weight": 4.242640687119286
+                },
+                {
+                  "id": "edge-1-2",
+                  "from": 1,
+                  "to": 2,
+                  "weight": 7.0710678118654755
+                },
+                {
+                  "id": "edge-1-3",
+                  "from": 1,
+                  "to": 3,
+                  "weight": 5
+                },
+                {
+                  "id": "edge-1-4",
+                  "from": 1,
+                  "to": 4,
+                  "weight": 3.6055512754639896
+                },
+                {
+                  "id": "edge-2-3",
+                  "from": 2,
+                  "to": 3,
+                  "weight": 5
+                },
+                {
+                  "id": "edge-2-4",
+                  "from": 2,
+                  "to": 4,
+                  "weight": 3.6055512754639896
+                },
+                {
+                  "id": "edge-3-4",
+                  "from": 3,
+                  "to": 4,
+                  "weight": 2.8284271247461903
+                }
+              ],
+              "triangles": []
+            }
+          }
+        }
+      },
+      {
+        "id": "tree",
+        "kernel": "minimum-spanning-tree-kernel"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "grammar",
+          "port": "graph"
+        },
+        "to": {
+          "node": "tree",
+          "port": "graph"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-grammar-shape-hill",
+    "name": "hybrid grammar shape hill",
+    "description": "Shape grammar features are passed into hill climbing as the shared feature-set ABI.",
+    "outputs": {
+      "candidates": {
+        "node": "search",
+        "port": "candidates",
+        "type": "feature-set"
+      }
+    },
+    "nodes": [
+      {
+        "id": "grammar",
+        "kernel": "shape-grammar-kernel",
+        "inputs": {
+          "features": {
+            "type": "feature-set",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "items": [
+                {
+                  "id": "feature-a",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 1,
+                    "y": 1,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    -2,
+                    1,
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "id": "feature-b",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 4,
+                    "y": 3,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    2,
+                    -1,
+                    0,
+                    5
+                  ]
+                },
+                {
+                  "id": "feature-c",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 6,
+                    "y": 1,
+                    "width": 1,
+                    "height": 2
+                  },
+                  "values": [
+                    1,
+                    1,
+                    -2,
+                    2
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "params": {
+          "steps": 1
+        }
+      },
+      {
+        "id": "search",
+        "kernel": "hill-climbing-kernel",
+        "params": {
+          "iterations": 4,
+          "neighbors": 2
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "grammar",
+          "port": "features"
+        },
+        "to": {
+          "node": "search",
+          "port": "candidates"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-grammar-lsystem-stochastic",
+    "name": "hybrid grammar lsystem stochastic",
+    "description": "A deterministic L-system pass feeds a weighted stochastic L-system pass with no implicit cast.",
+    "outputs": {
+      "sequence": {
+        "node": "stochastic",
+        "port": "sequence",
+        "type": "symbol-sequence"
+      }
+    },
+    "nodes": [
+      {
+        "id": "deterministic",
+        "kernel": "l-system-kernel",
+        "inputs": {
+          "sequence": {
+            "type": "symbol-sequence",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "symbols": [
+                "A"
+              ],
+              "count": 1,
+              "rules": {
+                "A": "AB",
+                "B": "A"
+              }
+            }
+          }
+        },
+        "params": {
+          "iterations": 1,
+          "maxSymbols": 128
+        }
+      },
+      {
+        "id": "stochastic",
+        "kernel": "stochastic-l-system-kernel",
+        "params": {
+          "iterations": 1,
+          "maxSymbols": 128
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "deterministic",
+          "port": "sequence"
+        },
+        "to": {
+          "node": "stochastic",
+          "port": "sequence"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-grammar-csp-iteration",
+    "name": "hybrid grammar csp iteration",
+    "description": "Constraint satisfaction is applied twice to the same finite constraint-domain ABI.",
+    "outputs": {
+      "domain": {
+        "node": "second",
+        "port": "domain",
+        "type": "constraint-domain"
+      }
+    },
+    "nodes": [
+      {
+        "id": "first",
+        "kernel": "constraint-satisfaction-kernel",
+        "inputs": {
+          "domain": {
+            "type": "constraint-domain",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "variables": [
+                {
+                  "id": "x",
+                  "domain": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "id": "y",
+                  "domain": [
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "constraints": [
+                {
+                  "id": "different",
+                  "type": "not-equal",
+                  "variables": [
+                    "x",
+                    "y"
+                  ]
+                },
+                {
+                  "id": "sum",
+                  "type": "sum-equals",
+                  "variables": [
+                    "x",
+                    "y"
+                  ],
+                  "target": 3
+                }
+              ]
+            }
+          }
+        },
+        "params": {
+          "maxVariables": 8
+        }
+      },
+      {
+        "id": "second",
+        "kernel": "constraint-satisfaction-kernel",
+        "params": {
+          "maxVariables": 8
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "first",
+          "port": "domain"
+        },
+        "to": {
+          "node": "second",
+          "port": "domain"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-grammar-sat-asp",
+    "name": "hybrid grammar sat asp",
+    "description": "SAT-style and ASP-style constraint solvers provide separate deterministic assignment views.",
+    "outputs": {
+      "sat": {
+        "node": "sat",
+        "port": "domain",
+        "type": "constraint-domain"
+      },
+      "asp": {
+        "node": "asp",
+        "port": "domain",
+        "type": "constraint-domain"
+      }
+    },
+    "nodes": [
+      {
+        "id": "sat",
+        "kernel": "sat-style-constraint-kernel",
+        "inputs": {
+          "domain": {
+            "type": "constraint-domain",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "variables": [
+                {
+                  "id": "a",
+                  "domain": [
+                    true,
+                    false
+                  ]
+                },
+                {
+                  "id": "b",
+                  "domain": [
+                    true,
+                    false
+                  ]
+                }
+              ],
+              "clauses": [
+                [
+                  {
+                    "variable": "a",
+                    "value": true
+                  },
+                  {
+                    "variable": "b",
+                    "value": true
+                  }
+                ],
+                [
+                  {
+                    "variable": "a",
+                    "value": false
+                  },
+                  {
+                    "variable": "b",
+                    "value": true
+                  }
+                ]
+              ]
+            }
+          }
+        },
+        "params": {
+          "maxVariables": 8
+        }
+      },
+      {
+        "id": "asp",
+        "kernel": "asp-style-constraint-kernel",
+        "inputs": {
+          "domain": {
+            "type": "constraint-domain",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "variables": [
+                {
+                  "id": "p",
+                  "domain": [
+                    true,
+                    false
+                  ]
+                },
+                {
+                  "id": "q",
+                  "domain": [
+                    true,
+                    false
+                  ]
+                }
+              ],
+              "facts": [
+                {
+                  "variable": "p",
+                  "value": true
+                }
+              ],
+              "rules": [
+                {
+                  "id": "derive-q",
+                  "head": {
+                    "variable": "q",
+                    "value": true
+                  },
+                  "body": [
+                    {
+                      "variable": "p",
+                      "value": true
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "params": {
+          "maxVariables": 8
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-grammar-model-wfc",
+    "name": "hybrid grammar model wfc",
+    "description": "Model synthesis and simple tiled WFC form a two-solver tile-domain ensemble with separate typed outputs.",
+    "outputs": {
+      "synthesis": {
+        "node": "synthesis",
+        "port": "map",
+        "type": "tile-map"
+      },
+      "wfc": {
+        "node": "wfc",
+        "port": "map",
+        "type": "tile-map"
+      }
+    },
+    "nodes": [
+      {
+        "id": "synthesis",
+        "kernel": "model-synthesis-kernel",
+        "inputs": {
+          "domain": {
+            "type": "tile-domain",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "tiles": [
+                0,
+                1
+              ],
+              "data": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "adjacency": {
+                "north": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "east": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "south": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "west": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "params": {
+          "backtrackLimit": 128
+        }
+      },
+      {
+        "id": "wfc",
+        "kernel": "wfc-simple-tiled-kernel",
+        "inputs": {
+          "domain": {
+            "type": "tile-domain",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "tiles": [
+                0,
+                1
+              ],
+              "data": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ],
+              "adjacency": {
+                "north": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "east": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "south": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "west": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-grammar-repair-model",
+    "name": "hybrid grammar repair model",
+    "description": "Integer repair and model synthesis expose independent bounded outputs for a constraint-to-layout research comparison.",
+    "outputs": {
+      "repaired": {
+        "node": "repair",
+        "port": "map",
+        "type": "tile-map"
+      },
+      "synthesized": {
+        "node": "synthesis",
+        "port": "map",
+        "type": "tile-map"
+      }
+    },
+    "nodes": [
+      {
+        "id": "repair",
+        "kernel": "mixed-integer-repair-kernel",
+        "inputs": {
+          "domain": {
+            "type": "constraint-domain",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "variables": [
+                {
+                  "id": "cell-0",
+                  "domain": [
+                    0,
+                    1
+                  ],
+                  "index": 0
+                },
+                {
+                  "id": "cell-1",
+                  "domain": [
+                    0,
+                    1
+                  ],
+                  "index": 1
+                },
+                {
+                  "id": "cell-2",
+                  "domain": [
+                    0,
+                    1
+                  ],
+                  "index": 2
+                },
+                {
+                  "id": "cell-3",
+                  "domain": [
+                    0,
+                    1
+                  ],
+                  "index": 3
+                }
+              ],
+              "target": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "params": {
+          "maxCandidates": 128
+        }
+      },
+      {
+        "id": "synthesis",
+        "kernel": "model-synthesis-kernel",
+        "inputs": {
+          "domain": {
+            "type": "tile-domain",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "tiles": [
+                0,
+                1
+              ],
+              "data": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ],
+              "adjacency": {
+                "north": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "east": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "south": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "west": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "params": {
+          "backtrackLimit": 128
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-wfc-overlap-nested",
+    "name": "hybrid wfc overlap nested",
+    "description": "Overlapping and nested WFC solvers consume separate copies of the same typed tile domain.",
+    "outputs": {
+      "overlap": {
+        "node": "overlap",
+        "port": "map",
+        "type": "tile-map"
+      },
+      "nested": {
+        "node": "nested",
+        "port": "map",
+        "type": "tile-map"
+      }
+    },
+    "nodes": [
+      {
+        "id": "overlap",
+        "kernel": "wfc-overlapping-kernel",
+        "inputs": {
+          "domain": {
+            "type": "tile-domain",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "tiles": [
+                0,
+                1
+              ],
+              "data": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "adjacency": {
+                "north": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "east": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "south": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "west": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "params": {
+          "patternSize": 2,
+          "symmetry": 1
+        }
+      },
+      {
+        "id": "nested",
+        "kernel": "wfc-nested-kernel",
+        "inputs": {
+          "domain": {
+            "type": "tile-domain",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "tiles": [
+                0,
+                1
+              ],
+              "data": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ],
+              "adjacency": {
+                "north": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "east": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "south": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "west": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "params": {
+          "nestSize": 2,
+          "nestingDepth": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-wfc-boundary-evolution",
+    "name": "hybrid wfc boundary evolution",
+    "description": "Boundary-conditioned WFC and evolutionary WFC run as typed tile-map alternatives.",
+    "outputs": {
+      "boundary": {
+        "node": "boundary",
+        "port": "map",
+        "type": "tile-map"
+      },
+      "evolution": {
+        "node": "evolution",
+        "port": "map",
+        "type": "tile-map"
+      }
+    },
+    "nodes": [
+      {
+        "id": "boundary",
+        "kernel": "wfc-boundary-conditioned-kernel",
+        "inputs": {
+          "domain": {
+            "type": "tile-domain",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "tiles": [
+                0,
+                1
+              ],
+              "data": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "adjacency": {
+                "north": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "east": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "south": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "west": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "params": {
+          "boundaryMode": "allowed"
+        }
+      },
+      {
+        "id": "evolution",
+        "kernel": "evolutionary-wfc-kernel",
+        "inputs": {
+          "domain": {
+            "type": "tile-domain",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "tiles": [
+                0,
+                1
+              ],
+              "data": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ],
+              "adjacency": {
+                "north": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "east": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "south": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "west": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "params": {
+          "populationSize": 3,
+          "generations": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-wfc-learned-domain",
+    "name": "hybrid wfc learned domain",
+    "description": "Simple tiled WFC and PCGRL narrow both operate on explicit tile-domain data.",
+    "outputs": {
+      "wfc": {
+        "node": "wfc",
+        "port": "map",
+        "type": "tile-map"
+      },
+      "pcgrl": {
+        "node": "pcgrl",
+        "port": "map",
+        "type": "tile-map"
+      }
+    },
+    "nodes": [
+      {
+        "id": "wfc",
+        "kernel": "wfc-simple-tiled-kernel",
+        "inputs": {
+          "domain": {
+            "type": "tile-domain",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "tiles": [
+                0,
+                1
+              ],
+              "data": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "adjacency": {
+                "north": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "east": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "south": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "west": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "pcgrl",
+        "kernel": "pcgrl-narrow-kernel",
+        "inputs": {
+          "domain": {
+            "type": "tile-domain",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "tiles": [
+                0,
+                1
+              ],
+              "data": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ],
+              "adjacency": {
+                "north": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "east": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "south": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "west": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "params": {
+          "steps": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-search-hill-anneal",
+    "name": "hybrid search hill anneal",
+    "description": "Hill climbing produces candidates for a bounded simulated annealing refinement.",
+    "outputs": {
+      "candidates": {
+        "node": "anneal",
+        "port": "candidates",
+        "type": "feature-set"
+      }
+    },
+    "nodes": [
+      {
+        "id": "hill",
+        "kernel": "hill-climbing-kernel",
+        "inputs": {
+          "candidates": {
+            "type": "feature-set",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "items": [
+                {
+                  "id": "feature-a",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 1,
+                    "y": 1,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    -2,
+                    1,
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "id": "feature-b",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 4,
+                    "y": 3,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    2,
+                    -1,
+                    0,
+                    5
+                  ]
+                },
+                {
+                  "id": "feature-c",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 6,
+                    "y": 1,
+                    "width": 1,
+                    "height": 2
+                  },
+                  "values": [
+                    1,
+                    1,
+                    -2,
+                    2
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "params": {
+          "iterations": 4,
+          "neighbors": 2
+        }
+      },
+      {
+        "id": "anneal",
+        "kernel": "simulated-annealing-kernel",
+        "params": {
+          "iterations": 4
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "hill",
+          "port": "candidates"
+        },
+        "to": {
+          "node": "anneal",
+          "port": "candidates"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-search-genetic-cma",
+    "name": "hybrid search genetic cma",
+    "description": "Genetic search feeds CMA-ES using the shared feature-set candidate contract.",
+    "outputs": {
+      "candidates": {
+        "node": "cma",
+        "port": "candidates",
+        "type": "feature-set"
+      }
+    },
+    "nodes": [
+      {
+        "id": "genetic",
+        "kernel": "genetic-algorithm-kernel",
+        "inputs": {
+          "candidates": {
+            "type": "feature-set",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "items": [
+                {
+                  "id": "feature-a",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 1,
+                    "y": 1,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    -2,
+                    1,
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "id": "feature-b",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 4,
+                    "y": 3,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    2,
+                    -1,
+                    0,
+                    5
+                  ]
+                },
+                {
+                  "id": "feature-c",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 6,
+                    "y": 1,
+                    "width": 1,
+                    "height": 2
+                  },
+                  "values": [
+                    1,
+                    1,
+                    -2,
+                    2
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "params": {
+          "populationSize": 4,
+          "generations": 2
+        }
+      },
+      {
+        "id": "cma",
+        "kernel": "cma-es-kernel",
+        "params": {
+          "populationSize": 4,
+          "generations": 2
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "genetic",
+          "port": "candidates"
+        },
+        "to": {
+          "node": "cma",
+          "port": "candidates"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-search-novelty-map",
+    "name": "hybrid search novelty map",
+    "description": "Novelty search and MAP-Elites provide separate deterministic diversity-preserving candidate views.",
+    "outputs": {
+      "novelty": {
+        "node": "novelty",
+        "port": "candidates",
+        "type": "feature-set"
+      },
+      "candidates": {
+        "node": "map",
+        "port": "candidates",
+        "type": "feature-set"
+      }
+    },
+    "nodes": [
+      {
+        "id": "novelty",
+        "kernel": "novelty-search-kernel",
+        "inputs": {
+          "candidates": {
+            "type": "feature-set",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "items": [
+                {
+                  "id": "feature-a",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 1,
+                    "y": 1,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    -2,
+                    1,
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "id": "feature-b",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 4,
+                    "y": 3,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    2,
+                    -1,
+                    0,
+                    5
+                  ]
+                },
+                {
+                  "id": "feature-c",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 6,
+                    "y": 1,
+                    "width": 1,
+                    "height": 2
+                  },
+                  "values": [
+                    1,
+                    1,
+                    -2,
+                    2
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "params": {
+          "iterations": 4,
+          "archiveCapacity": 16
+        }
+      },
+      {
+        "id": "map",
+        "kernel": "map-elites-kernel",
+        "inputs": {
+          "candidates": {
+            "type": "feature-set",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "items": [
+                {
+                  "id": "feature-a",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 1,
+                    "y": 1,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    -2,
+                    1,
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "id": "feature-b",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 4,
+                    "y": 3,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    2,
+                    -1,
+                    0,
+                    5
+                  ]
+                },
+                {
+                  "id": "feature-c",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 6,
+                    "y": 1,
+                    "width": 1,
+                    "height": 2
+                  },
+                  "values": [
+                    1,
+                    1,
+                    -2,
+                    2
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "params": {
+          "iterations": 4,
+          "batchSize": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-search-cma-hill",
+    "name": "hybrid search cma hill",
+    "description": "CMA-ES output is locally refined by hill climbing.",
+    "outputs": {
+      "candidates": {
+        "node": "hill",
+        "port": "candidates",
+        "type": "feature-set"
+      }
+    },
+    "nodes": [
+      {
+        "id": "cma",
+        "kernel": "cma-es-kernel",
+        "inputs": {
+          "candidates": {
+            "type": "feature-set",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "items": [
+                {
+                  "id": "feature-a",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 1,
+                    "y": 1,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    -2,
+                    1,
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "id": "feature-b",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 4,
+                    "y": 3,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    2,
+                    -1,
+                    0,
+                    5
+                  ]
+                },
+                {
+                  "id": "feature-c",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 6,
+                    "y": 1,
+                    "width": 1,
+                    "height": 2
+                  },
+                  "values": [
+                    1,
+                    1,
+                    -2,
+                    2
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "params": {
+          "populationSize": 4,
+          "generations": 2
+        }
+      },
+      {
+        "id": "hill",
+        "kernel": "hill-climbing-kernel",
+        "params": {
+          "iterations": 4,
+          "neighbors": 2
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "cma",
+          "port": "candidates"
+        },
+        "to": {
+          "node": "hill",
+          "port": "candidates"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-qd-map-constrained",
+    "name": "hybrid qd map constrained",
+    "description": "MAP-Elites and constrained MAP-Elites provide separate deterministic archive views.",
+    "outputs": {
+      "map": {
+        "node": "map",
+        "port": "candidates",
+        "type": "feature-set"
+      },
+      "constrained": {
+        "node": "constrained",
+        "port": "candidates",
+        "type": "feature-set"
+      }
+    },
+    "nodes": [
+      {
+        "id": "map",
+        "kernel": "map-elites-kernel",
+        "inputs": {
+          "candidates": {
+            "type": "feature-set",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "items": [
+                {
+                  "id": "feature-a",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 1,
+                    "y": 1,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    -2,
+                    1,
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "id": "feature-b",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 4,
+                    "y": 3,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    2,
+                    -1,
+                    0,
+                    5
+                  ]
+                },
+                {
+                  "id": "feature-c",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 6,
+                    "y": 1,
+                    "width": 1,
+                    "height": 2
+                  },
+                  "values": [
+                    1,
+                    1,
+                    -2,
+                    2
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "params": {
+          "iterations": 4,
+          "batchSize": 2
+        }
+      },
+      {
+        "id": "constrained",
+        "kernel": "constrained-map-elites-kernel",
+        "inputs": {
+          "candidates": {
+            "type": "feature-set",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "items": [
+                {
+                  "id": "feature-a",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 1,
+                    "y": 1,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    -2,
+                    1,
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "id": "feature-b",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 4,
+                    "y": 3,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    2,
+                    -1,
+                    0,
+                    5
+                  ]
+                },
+                {
+                  "id": "feature-c",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 6,
+                    "y": 1,
+                    "width": 1,
+                    "height": 2
+                  },
+                  "values": [
+                    1,
+                    1,
+                    -2,
+                    2
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "params": {
+          "iterations": 4,
+          "batchSize": 2,
+          "maxGeneSum": 12
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-qd-novelty-cma",
+    "name": "hybrid qd novelty cma",
+    "description": "Novelty search and CMA-ME provide separate deterministic archive-aware optimization views.",
+    "outputs": {
+      "novelty": {
+        "node": "novelty",
+        "port": "candidates",
+        "type": "feature-set"
+      },
+      "candidates": {
+        "node": "cma",
+        "port": "candidates",
+        "type": "feature-set"
+      }
+    },
+    "nodes": [
+      {
+        "id": "novelty",
+        "kernel": "novelty-search-kernel",
+        "inputs": {
+          "candidates": {
+            "type": "feature-set",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "items": [
+                {
+                  "id": "feature-a",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 1,
+                    "y": 1,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    -2,
+                    1,
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "id": "feature-b",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 4,
+                    "y": 3,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    2,
+                    -1,
+                    0,
+                    5
+                  ]
+                },
+                {
+                  "id": "feature-c",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 6,
+                    "y": 1,
+                    "width": 1,
+                    "height": 2
+                  },
+                  "values": [
+                    1,
+                    1,
+                    -2,
+                    2
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "params": {
+          "iterations": 4,
+          "archiveCapacity": 16
+        }
+      },
+      {
+        "id": "cma",
+        "kernel": "cma-me-kernel",
+        "inputs": {
+          "candidates": {
+            "type": "feature-set",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "items": [
+                {
+                  "id": "feature-a",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 1,
+                    "y": 1,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    -2,
+                    1,
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "id": "feature-b",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 4,
+                    "y": 3,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    2,
+                    -1,
+                    0,
+                    5
+                  ]
+                },
+                {
+                  "id": "feature-c",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 6,
+                    "y": 1,
+                    "width": 1,
+                    "height": 2
+                  },
+                  "values": [
+                    1,
+                    1,
+                    -2,
+                    2
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "params": {
+          "generations": 2,
+          "populationSize": 4
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-grammar-shape-map",
+    "name": "hybrid grammar shape map",
+    "description": "Shape grammar feature generation feeds a MAP-Elites archive.",
+    "outputs": {
+      "candidates": {
+        "node": "map",
+        "port": "candidates",
+        "type": "feature-set"
+      }
+    },
+    "nodes": [
+      {
+        "id": "shape",
+        "kernel": "shape-grammar-kernel",
+        "inputs": {
+          "features": {
+            "type": "feature-set",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "items": [
+                {
+                  "id": "feature-a",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 1,
+                    "y": 1,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    -2,
+                    1,
+                    3,
+                    4
+                  ]
+                },
+                {
+                  "id": "feature-b",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 4,
+                    "y": 3,
+                    "width": 2,
+                    "height": 2
+                  },
+                  "values": [
+                    2,
+                    -1,
+                    0,
+                    5
+                  ]
+                },
+                {
+                  "id": "feature-c",
+                  "shape": "rectangle",
+                  "bounds": {
+                    "x": 6,
+                    "y": 1,
+                    "width": 1,
+                    "height": 2
+                  },
+                  "values": [
+                    1,
+                    1,
+                    -2,
+                    2
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "params": {
+          "steps": 1
+        }
+      },
+      {
+        "id": "map",
+        "kernel": "map-elites-kernel",
+        "params": {
+          "iterations": 4,
+          "batchSize": 2
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "shape",
+          "port": "features"
+        },
+        "to": {
+          "node": "map",
+          "port": "candidates"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-maze-field-ensemble",
+    "name": "hybrid maze field ensemble",
+    "description": "Maze layout and scalar terrain refinement remain separate typed outputs in one deterministic research pipeline.",
+    "outputs": {
+      "maze": {
+        "node": "maze",
+        "port": "map",
+        "type": "tile-map"
+      },
+      "terrain": {
+        "node": "warp",
+        "port": "field",
+        "type": "scalar-field"
+      }
+    },
+    "nodes": [
+      {
+        "id": "maze",
+        "kernel": "growing-tree-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        },
+        "params": {
+          "selection": "oldest"
+        }
+      },
+      {
+        "id": "field",
+        "kernel": "value-noise-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "warp",
+        "kernel": "domain-warp-kernel",
+        "params": {
+          "amplitude": 1,
+          "frequency": 0.1,
+          "iterations": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "field",
+          "port": "field"
+        },
+        "to": {
+          "node": "warp",
+          "port": "field"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-maze-geometry-ensemble",
+    "name": "hybrid maze geometry ensemble",
+    "description": "Maze layout and a point network provide separate typed layout evidence for later geography gates.",
+    "outputs": {
+      "maze": {
+        "node": "maze",
+        "port": "map",
+        "type": "tile-map"
+      },
+      "graph": {
+        "node": "network",
+        "port": "graph",
+        "type": "graph"
+      }
+    },
+    "nodes": [
+      {
+        "id": "maze",
+        "kernel": "randomized-prim-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "points",
+        "kernel": "poisson-disk-kernel",
+        "inputs": {
+          "bounds": {
+            "type": "region-bounds",
+            "value": {
+              "x": 0,
+              "y": 0,
+              "width": 8,
+              "height": 8
+            }
+          }
+        }
+      },
+      {
+        "id": "network",
+        "kernel": "delaunay-kernel"
+      }
+    ],
+    "edges": [
+      {
+        "from": {
+          "node": "points",
+          "port": "points"
+        },
+        "to": {
+          "node": "network",
+          "port": "points"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-learned-field-ensemble",
+    "name": "hybrid learned field ensemble",
+    "description": "Markov-chain and n-gram learned experiments consume independent categorical-field views.",
+    "outputs": {
+      "markov": {
+        "node": "markov",
+        "port": "map",
+        "type": "tile-map"
+      },
+      "ngram": {
+        "node": "ngram",
+        "port": "map",
+        "type": "tile-map"
+      }
+    },
+    "nodes": [
+      {
+        "id": "markov",
+        "kernel": "markov-chain-pcg-kernel",
+        "inputs": {
+          "field": {
+            "type": "categorical-field",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "states": [
+                0,
+                1
+              ],
+              "data": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "ngram",
+        "kernel": "n-gram-pcg-kernel",
+        "inputs": {
+          "field": {
+            "type": "categorical-field",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "states": [
+                0,
+                1
+              ],
+              "data": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hybrid-learned-domain-ensemble",
+    "name": "hybrid learned domain ensemble",
+    "description": "PCGRL narrow and discrete diffusion consume separate tile-domain inputs for bounded learned-algorithm comparison.",
+    "outputs": {
+      "pcgrl": {
+        "node": "pcgrl",
+        "port": "map",
+        "type": "tile-map"
+      },
+      "diffusion": {
+        "node": "diffusion",
+        "port": "map",
+        "type": "tile-map"
+      }
+    },
+    "nodes": [
+      {
+        "id": "pcgrl",
+        "kernel": "pcgrl-narrow-kernel",
+        "inputs": {
+          "domain": {
+            "type": "tile-domain",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "tiles": [
+                0,
+                1
+              ],
+              "data": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "adjacency": {
+                "north": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "east": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "south": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "west": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "params": {
+          "steps": 1
+        }
+      },
+      {
+        "id": "diffusion",
+        "kernel": "discrete-diffusion-pcg-kernel",
+        "inputs": {
+          "domain": {
+            "type": "tile-domain",
+            "value": {
+              "bounds": {
+                "x": 0,
+                "y": 0,
+                "width": 8,
+                "height": 8
+              },
+              "width": 8,
+              "height": 8,
+              "tiles": [
+                0,
+                1
+              ],
+              "data": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ],
+              "adjacency": {
+                "north": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "east": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "south": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                },
+                "west": {
+                  "0": [
+                    0,
+                    1
+                  ],
+                  "1": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "params": {
+          "steps": 4
+        }
+      }
+    ]
+  }
+]

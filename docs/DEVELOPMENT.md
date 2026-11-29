@@ -1,0 +1,57 @@
+# 開発者向け案内
+
+## ソースからブラウザーで起動する
+
+Node.js を用意し、このリポジトリを Git でクローンしてから、ルートで実行します。
+
+```sh
+npm start
+```
+
+起動ログのアドレスをブラウザーで開きます。既定は `http://127.0.0.1:4173` です。`npm start` と `node server.mjs` は同じ入口を使い、管理済み原本から同梱パックと配布用Runtimeを準備します。起動せずに配布とRuntimeを準備する場合は `npm run mme:prepare` を使います。 [管理済みRuntimeの復元手順](mme/distribution/MANAGED-RUNTIME-LIFECYCLE-v2.md)
+
+ブラウザー版で Fantasy Realms などの同梱MODを使う場合は、`npm ci` の後に `npm run tauri:prepare -- --target=windows` で配布用パッケージを生成します。
+
+ブラウザーの保存はプロファイルとアドレスに紐づきます。以前と別のアドレスを使う場合は、移行前にバックアップを取り、JSONで読み込めます。 [保存データを移す](player/SAVE_DATA.md)
+
+## 実装の入口
+
+| 調べたいこと | 入口 |
+| --- | --- |
+| ブラウザーの起動・画面遷移・冒険の進行 | [画面の入口](../index.html) · [ゲーム本体](../src/main.js) |
+| 設定と保存・再開 | [設定](../src/settings.js) · [保存処理](../src/database.js) · [保存データの移行形式](../src/save-transfer.js) · [モードごとの保存契約](ADVENTURE_SAVE_OWNERS.md) |
+| MOD・WorldGen・MME | [MOD 3.0仕様](MOD_3_0_SPEC.md) · [WorldGen 4.5の実装構成](WORLDGEN_4_5_IMPLEMENTATION.md) · [配布Runtime契約](mme/distribution/MANAGED-RUNTIME-LIFECYCLE-v2.md) |
+| ガイド・実践・翻訳 | [ガイド原稿](../src/guide/articles/) · [実践チュートリアル](../src/tutorial/) · [言語レジストリ](../src/localization/locales.js) |
+| デスクトップ・Android | [Tauri設定](../src-tauri/tauri.conf.json) · [Android向け設定](../src-tauri/tauri.android.conf.json) · [ネイティブ実装](../src-tauri/src/) |
+
+## デスクトップ／Android アプリ（Tauri 2）
+
+Windows のビルド機に Node.js、Rustのstable MSVCツールチェーン、Visual Studio Build ToolsのC++デスクトップ開発ツール、WebView2 Runtimeを用意します。Android ビルドには JDK、Android SDK・NDK、対応するRustターゲットも必要です。環境に合わせて `JAVA_HOME`、`ANDROID_HOME`、`NDK_HOME` を設定します。Windows 上で Android のネイティブライブラリを配置するには、開発者モードでシンボリックリンクを使えるようにします。
+
+依存関係はリポジトリのルートで `npm ci` を実行して導入します。セットアップ済みの環境では、`npm run tauri dev` で開発用ウィンドウを起動できます。Android の Gradle プロジェクトは `src-tauri/gen/android/` に同梱しています。
+
+Windows と Android のビルドは、共有の生成先を使うため直列に実行します。
+
+```powershell
+.\build-all.ps1 -WindowsOnly
+.\build-all.ps1 -AndroidOnly
+```
+
+Windows は実行ファイルと NSIS インストーラー、Android は直接配布用の APK とストア向けに保管する AAB を作ります。Tauri の前処理が各ターゲットの実行用ファイルと同梱MODを用意します。正式配布では、承認済みコミットを `-CandidateSha` で指定し、成果物の版・署名・ハッシュと既存出力との分離をリリース手順で確認します。 [ビルドスクリプト](../build-all.ps1)
+
+Android の正式ビルドでは、ビルドを実行するプロセス環境に署名設定を4項目まとめて渡します。
+
+- `YU_ANDROID_RELEASE_STORE_FILE` は、リポジトリ外に保管したキーストアの絶対パスです。
+- `YU_ANDROID_RELEASE_STORE_PASSWORD` は、キーストアのパスワードです。
+- `YU_ANDROID_RELEASE_KEY_ALIAS` は、署名鍵のエイリアスです。
+- `YU_ANDROID_RELEASE_KEY_PASSWORD` は、署名鍵のパスワードです。
+
+アプリ ID は `com.yutokure.yusokaiaction` のままです。正式ビルドのスクリプトは Gradle の構成キャッシュを無効にします。Gradle を直接実行して署名する場合は、`--no-configuration-cache` を付けるか、`GRADLE_OPTS` に `-Dorg.gradle.configuration-cache=false` を設定します。署名設定は実行環境で管理し、ログとリポジトリに残さないでください。
+
+正式ビルドの前に、Windows と Android でそれぞれ `-Preflight -CandidateSha <承認済みコミットのSHA>` を追加して前提条件を確認します。Windows から順に `-Preflight` を外して実行し、各成果物の版、署名、SHA-256 を確認します。電子説明書 ZIP は `node tools/render-player-manual.mjs --html --release` で生成します。
+
+## 変更に応じて検証する
+
+- 特定の挙動は `node --test tests/対象.test.mjs` で確認します。既存の対象テストや関連する検証器は `package.json` と検証方針を参照してください。
+- 配布Runtimeの整合は `npm run runtime:check`、MOD Schemaは `npm run schema:check` を使います。横断的な診断の入口は `npm test` です。
+- GitHub CI は廃止済みです。提出する証拠には、ソースのSHA、元入力、コマンドと実際の結果を記録します。 [ローカル検証方針](LOCAL_VALIDATION_POLICY.md)

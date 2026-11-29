@@ -1,0 +1,402 @@
+[
+  {
+    "id": "continental",
+    "name": "Continental",
+    "description": "Continental is a noise-weighted Region Archetype partitioner for WorldGen 4.0 Macro Worlds. It assigns regions only and generates no continent or land/sea terrain.",
+    "semanticRoles": [
+      "world.architecture"
+    ],
+    "traits": [
+      "universal",
+      "abstract"
+    ],
+    "usage": {
+      "generator": false,
+      "modifier": false,
+      "composer": true
+    },
+    "reuseScope": "universal",
+    "kind": "continental",
+    "minimumArchetypes": 2,
+    "maximumArchetypes": 8,
+    "costClass": "constant",
+    "params": {
+      "scale": 5
+    }
+  },
+  {
+    "id": "archipelago",
+    "name": "Archipelago",
+    "description": "Archipelago is a Voronoi-cell Region Archetype partitioner for WorldGen 4.0 Macro Worlds. It assigns regions only and generates no island, water, or shoreline terrain.",
+    "semanticRoles": [
+      "world.architecture"
+    ],
+    "traits": [
+      "universal",
+      "geometric"
+    ],
+    "usage": {
+      "generator": false,
+      "modifier": false,
+      "composer": true
+    },
+    "reuseScope": "universal",
+    "kind": "archipelago",
+    "minimumArchetypes": 2,
+    "maximumArchetypes": 8,
+    "costClass": "constant",
+    "params": {
+      "scale": 7
+    }
+  },
+  {
+    "id": "ring",
+    "name": "Ring",
+    "description": "Ring is a concentric distance-band Region Archetype partitioner for WorldGen 4.0 Macro Worlds. Bands assign regions only.",
+    "semanticRoles": [
+      "world.architecture"
+    ],
+    "traits": [
+      "universal",
+      "layered"
+    ],
+    "usage": {
+      "generator": false,
+      "modifier": false,
+      "composer": true
+    },
+    "reuseScope": "universal",
+    "kind": "ring",
+    "minimumArchetypes": 2,
+    "maximumArchetypes": 8,
+    "costClass": "constant",
+    "params": {
+      "scale": 9
+    }
+  },
+  {
+    "id": "radial",
+    "name": "Radial",
+    "description": "Radial is an angular-sector Region Archetype partitioner for WorldGen 4.0 Macro Worlds. Sectors assign regions only.",
+    "semanticRoles": [
+      "world.architecture"
+    ],
+    "traits": [
+      "universal",
+      "natural"
+    ],
+    "usage": {
+      "generator": false,
+      "modifier": false,
+      "composer": true
+    },
+    "reuseScope": "universal",
+    "kind": "radial",
+    "minimumArchetypes": 2,
+    "maximumArchetypes": 8,
+    "costClass": "constant",
+    "params": {
+      "scale": 11
+    }
+  },
+  {
+    "id": "watershed",
+    "name": "Watershed",
+    "description": "Watershed is a noise-perturbed band Region Archetype partitioner for WorldGen 4.0 Macro Worlds. It performs no flow-accumulation analysis and generates no hydrology terrain.",
+    "semanticRoles": [
+      "world.architecture"
+    ],
+    "traits": [
+      "universal",
+      "abstract"
+    ],
+    "usage": {
+      "generator": false,
+      "modifier": false,
+      "composer": true
+    },
+    "reuseScope": "universal",
+    "kind": "watershed",
+    "minimumArchetypes": 2,
+    "maximumArchetypes": 8,
+    "costClass": "constant",
+    "params": {
+      "scale": 13
+    }
+  },
+  {
+    "id": "linear-journey",
+    "name": "Linear Journey",
+    "description": "Linear Journey is a diagonal-gradient Region Archetype partitioner for WorldGen 4.0 Macro Worlds. It lays out region order only.",
+    "semanticRoles": [
+      "world.architecture"
+    ],
+    "traits": [
+      "universal",
+      "geometric"
+    ],
+    "usage": {
+      "generator": false,
+      "modifier": false,
+      "composer": true
+    },
+    "reuseScope": "universal",
+    "kind": "linear-journey",
+    "minimumArchetypes": 2,
+    "maximumArchetypes": 8,
+    "costClass": "constant",
+    "params": {
+      "scale": 15
+    }
+  },
+  {
+    "id": "hub-and-spoke",
+    "name": "Hub And Spoke",
+    "description": "Hub And Spoke is a center-disc plus angular-sector Region Archetype partitioner for WorldGen 4.0 Macro Worlds. The first region owns the center; spokes are wide sectors, not corridors.",
+    "semanticRoles": [
+      "world.architecture"
+    ],
+    "traits": [
+      "universal",
+      "layered"
+    ],
+    "usage": {
+      "generator": false,
+      "modifier": false,
+      "composer": true
+    },
+    "reuseScope": "universal",
+    "kind": "hub-and-spoke",
+    "minimumArchetypes": 2,
+    "maximumArchetypes": 8,
+    "costClass": "constant",
+    "params": {
+      "scale": 5
+    }
+  },
+  {
+    "id": "nested",
+    "name": "Nested",
+    "description": "Nested is a nested-band Region Archetype partitioner for WorldGen 4.0 Macro Worlds. Bands assign regions only.",
+    "semanticRoles": [
+      "world.architecture"
+    ],
+    "traits": [
+      "universal",
+      "natural"
+    ],
+    "usage": {
+      "generator": false,
+      "modifier": false,
+      "composer": true
+    },
+    "reuseScope": "universal",
+    "kind": "nested",
+    "minimumArchetypes": 2,
+    "maximumArchetypes": 8,
+    "costClass": "constant",
+    "params": {
+      "scale": 7
+    }
+  },
+  {
+    "id": "fractured",
+    "name": "Fractured",
+    "description": "Fractured is a noise-weighted Region Archetype partitioner for WorldGen 4.0 Macro Worlds. It assigns regions only and fractures no terrain.",
+    "semanticRoles": [
+      "world.architecture"
+    ],
+    "traits": [
+      "universal",
+      "abstract"
+    ],
+    "usage": {
+      "generator": false,
+      "modifier": false,
+      "composer": true
+    },
+    "reuseScope": "universal",
+    "kind": "fractured",
+    "minimumArchetypes": 2,
+    "maximumArchetypes": 8,
+    "costClass": "bounded",
+    "params": {
+      "scale": 9
+    }
+  },
+  {
+    "id": "twin",
+    "name": "Twin",
+    "description": "Twin is a dual-half Region Archetype partitioner for WorldGen 4.0 Macro Worlds. It requires exactly two regions and assigns one half to each.",
+    "semanticRoles": [
+      "world.architecture"
+    ],
+    "traits": [
+      "universal",
+      "geometric"
+    ],
+    "usage": {
+      "generator": false,
+      "modifier": false,
+      "composer": true
+    },
+    "reuseScope": "universal",
+    "kind": "twin",
+    "minimumArchetypes": 2,
+    "maximumArchetypes": 2,
+    "costClass": "constant",
+    "params": {
+      "scale": 11
+    }
+  },
+  {
+    "id": "spiral",
+    "name": "Spiral",
+    "description": "Spiral is a spiral-band Region Archetype partitioner for WorldGen 4.0 Macro Worlds. Bands assign regions only.",
+    "semanticRoles": [
+      "world.architecture"
+    ],
+    "traits": [
+      "universal",
+      "layered"
+    ],
+    "usage": {
+      "generator": false,
+      "modifier": false,
+      "composer": true
+    },
+    "reuseScope": "universal",
+    "kind": "spiral",
+    "minimumArchetypes": 2,
+    "maximumArchetypes": 8,
+    "costClass": "constant",
+    "params": {
+      "scale": 13
+    }
+  },
+  {
+    "id": "grid-provinces",
+    "name": "Grid Provinces",
+    "description": "Grid Provinces is a periodic-grid Region Archetype partitioner for WorldGen 4.0 Macro Worlds. Cells cycle through archetypes and are not distinct province instances.",
+    "semanticRoles": [
+      "world.architecture"
+    ],
+    "traits": [
+      "universal",
+      "natural"
+    ],
+    "usage": {
+      "generator": false,
+      "modifier": false,
+      "composer": true
+    },
+    "reuseScope": "universal",
+    "kind": "grid-provinces",
+    "minimumArchetypes": 2,
+    "maximumArchetypes": 8,
+    "costClass": "constant",
+    "params": {
+      "scale": 15
+    }
+  },
+  {
+    "id": "voronoi-provinces",
+    "name": "Voronoi Provinces",
+    "description": "Voronoi Provinces is a large Voronoi-cell Region Archetype partitioner for WorldGen 4.0 Macro Worlds. Cells assign regions only.",
+    "semanticRoles": [
+      "world.architecture"
+    ],
+    "traits": [
+      "universal",
+      "abstract"
+    ],
+    "usage": {
+      "generator": false,
+      "modifier": false,
+      "composer": true
+    },
+    "reuseScope": "universal",
+    "kind": "voronoi-provinces",
+    "minimumArchetypes": 2,
+    "maximumArchetypes": 8,
+    "costClass": "bounded",
+    "params": {
+      "scale": 5
+    }
+  },
+  {
+    "id": "mountain-spine",
+    "name": "Mountain Spine",
+    "description": "Mountain Spine is a distance-band Region Archetype partitioner around a wavy axis for WorldGen 4.0 Macro Worlds. It generates no mountain or elevation terrain.",
+    "semanticRoles": [
+      "world.architecture"
+    ],
+    "traits": [
+      "universal",
+      "geometric"
+    ],
+    "usage": {
+      "generator": false,
+      "modifier": false,
+      "composer": true
+    },
+    "reuseScope": "universal",
+    "kind": "mountain-spine",
+    "minimumArchetypes": 2,
+    "maximumArchetypes": 8,
+    "costClass": "constant",
+    "params": {
+      "scale": 7
+    }
+  },
+  {
+    "id": "coastline",
+    "name": "Coastline",
+    "description": "Coastline is a band Region Archetype partitioner split by a wavy boundary for WorldGen 4.0 Macro Worlds. It performs no land/sea classification and generates no coast terrain.",
+    "semanticRoles": [
+      "world.architecture"
+    ],
+    "traits": [
+      "universal",
+      "layered"
+    ],
+    "usage": {
+      "generator": false,
+      "modifier": false,
+      "composer": true
+    },
+    "reuseScope": "universal",
+    "kind": "coastline",
+    "minimumArchetypes": 2,
+    "maximumArchetypes": 8,
+    "costClass": "constant",
+    "params": {
+      "scale": 9
+    }
+  },
+  {
+    "id": "crater-world",
+    "name": "Crater World",
+    "description": "Crater World is a periodic concentric-motif Region Archetype partitioner for WorldGen 4.0 Macro Worlds. It tiles a repeating motif and generates no crater terrain.",
+    "semanticRoles": [
+      "world.architecture"
+    ],
+    "traits": [
+      "universal",
+      "natural"
+    ],
+    "usage": {
+      "generator": false,
+      "modifier": false,
+      "composer": true
+    },
+    "reuseScope": "universal",
+    "kind": "crater-world",
+    "minimumArchetypes": 2,
+    "maximumArchetypes": 8,
+    "costClass": "constant",
+    "params": {
+      "scale": 11
+    }
+  }
+]

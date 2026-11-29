@@ -1,0 +1,397 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:yu-sokai-action:mme:composite-recipes:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "coreCatalogSha256",
+    "recipes"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "mme-composite-recipes-v1"
+    },
+    "coreCatalogSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "recipes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "recipeId",
+          "version",
+          "kind",
+          "landmarkId",
+          "anchorId",
+          "bounds",
+          "direction",
+          "terrain",
+          "ownership",
+          "approach",
+          "terrainEdits",
+          "objects",
+          "decorations",
+          "accessCells",
+          "dependencies",
+          "budget",
+          "fx"
+        ],
+        "properties": {
+          "recipeId": {
+            "enum": [
+              "mycelium-heart",
+              "facility-gate"
+            ]
+          },
+          "version": {
+            "const": 1
+          },
+          "kind": {
+            "enum": [
+              "mycelium-heart",
+              "facility-gate"
+            ]
+          },
+          "landmarkId": {
+            "type": "string"
+          },
+          "anchorId": {
+            "type": "string"
+          },
+          "bounds": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ],
+            "properties": {
+              "x": {
+                "type": "integer",
+                "minimum": -8,
+                "maximum": 8
+              },
+              "y": {
+                "type": "integer",
+                "minimum": -8,
+                "maximum": 8
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 9
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 9
+              }
+            }
+          },
+          "direction": {
+            "const": "south"
+          },
+          "terrain": {
+            "const": "formal-land-v1"
+          },
+          "ownership": {
+            "const": "exclusive-four-channel-v1"
+          },
+          "approach": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "x",
+              "y"
+            ],
+            "properties": {
+              "x": {
+                "type": "integer",
+                "minimum": -8,
+                "maximum": 8
+              },
+              "y": {
+                "type": "integer",
+                "minimum": -8,
+                "maximum": 8
+              }
+            }
+          },
+          "terrainEdits": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 81,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "x",
+                "y",
+                "terrain",
+                "role",
+                "binding"
+              ],
+              "properties": {
+                "x": {
+                  "type": "integer",
+                  "minimum": -8,
+                  "maximum": 8
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": -8,
+                  "maximum": 8
+                },
+                "terrain": {
+                  "enum": [
+                    "floor",
+                    "wall"
+                  ]
+                },
+                "role": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "minor"
+                  ]
+                },
+                "binding": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "asset"
+                      ],
+                      "properties": {
+                        "asset": {
+                          "type": "string",
+                          "pattern": "^core:"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "materialSet",
+                        "material"
+                      ],
+                      "properties": {
+                        "materialSet": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9-]+:[a-z0-9-]+$"
+                        },
+                        "material": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "objects": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "x",
+                "y",
+                "role",
+                "binding"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "x": {
+                  "type": "integer",
+                  "minimum": -8,
+                  "maximum": 8
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": -8,
+                  "maximum": 8
+                },
+                "role": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "minor"
+                  ]
+                },
+                "binding": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "asset",
+                    "collision"
+                  ],
+                  "properties": {
+                    "asset": {
+                      "type": "string",
+                      "pattern": "^core:obstacle-"
+                    },
+                    "collision": {
+                      "enum": [
+                        "blocking",
+                        "passable"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "decorations": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "x",
+                "y",
+                "role",
+                "binding"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "x": {
+                  "type": "integer",
+                  "minimum": -8,
+                  "maximum": 8
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": -8,
+                  "maximum": 8
+                },
+                "role": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "minor"
+                  ]
+                },
+                "binding": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "asset"
+                  ],
+                  "properties": {
+                    "asset": {
+                      "type": "string",
+                      "pattern": "^core:decor-"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "accessCells": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 81,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "x",
+                "y"
+              ],
+              "properties": {
+                "x": {
+                  "type": "integer",
+                  "minimum": -8,
+                  "maximum": 8
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": -8,
+                  "maximum": 8
+                }
+              }
+            }
+          },
+          "dependencies": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "resourceType",
+                "resourceId"
+              ],
+              "properties": {
+                "resourceType": {
+                  "const": "materialSet"
+                },
+                "resourceId": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "budget": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "maxCells",
+              "maxObjects",
+              "maxDecorations"
+            ],
+            "properties": {
+              "maxCells": {
+                "type": "integer",
+                "minimum": 9,
+                "maximum": 81
+              },
+              "maxObjects": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "maxDecorations": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              }
+            }
+          },
+          "fx": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  }
+}

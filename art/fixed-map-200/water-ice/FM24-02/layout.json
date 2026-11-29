@@ -1,0 +1,892 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM24-02",
+  "id": "fm24-02",
+  "name": "氷の洞窟",
+  "description": "昼光の洞口から暗く狭い氷のトンネルを登ると、凍った泉を抱く巨大な空洞が開き、中島の心臓の結晶が洞窟をシアンに照らす。",
+  "tags": [
+    "fixed-map-200",
+    "fm-24",
+    "water-ice",
+    "ice-cave",
+    "crystal",
+    "cavern"
+  ],
+  "visualScene": "fm24-02-crystal-gloom",
+  "audioScene": "fantasy-frost:audio-crystal-ice-caves",
+  "spawn": {
+    "x": 6,
+    "y": 40
+  },
+  "legend": {
+    "floor": {
+      "e": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-rough-rock",
+        "appearance": {
+          "tint": "#b8c8e0",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.92
+          }
+        }
+      },
+      "f": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-gravel",
+        "appearance": {
+          "tint": "#c4d0e0"
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-snow",
+        "appearance": {
+          "tint": "#b8cdee",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1,
+            "value": 0.94
+          }
+        }
+      },
+      "h": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-ice",
+        "appearance": {
+          "tint": "#6aa6e6",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.3,
+            "value": 0.92
+          }
+        }
+      },
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-ice",
+        "appearance": {
+          "tint": "#9fd2ff",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.25,
+            "value": 0.98
+          }
+        }
+      },
+      "j": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-ice"
+      },
+      "k": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-ice",
+        "appearance": {
+          "tint": "#eef6ff"
+        }
+      },
+      "m": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-rough-rock",
+        "appearance": {
+          "tint": "#9fb4c8",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.78
+          }
+        }
+      },
+      "n": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-snow",
+        "appearance": {
+          "tint": "#c4d8f5",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.05,
+            "value": 0.98
+          }
+        }
+      },
+      "o": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-snow"
+      },
+      "p": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-shallow-water",
+        "appearance": {
+          "tint": "#d4fff4",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.85,
+            "value": 1.05
+          }
+        }
+      },
+      "q": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-shallow-water"
+      }
+    },
+    "wall": {
+      "a": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-cave-rock",
+        "appearance": {
+          "tint": "#a8c0e0",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.9
+          }
+        }
+      },
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-ice",
+        "appearance": {
+          "tint": "#4f86c4",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.2,
+            "value": 0.8
+          }
+        }
+      },
+      "c": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-ice"
+      },
+      "d": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-crystal",
+        "appearance": {
+          "tint": "#a6d6ff",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1.4,
+            "value": 1.5
+          }
+        }
+      },
+      "l": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-deep-water-as-wall",
+        "appearance": {
+          "tint": "#8fe0e0",
+          "hsv": {
+            "hue": 0,
+            "saturation": 1,
+            "value": 1.1
+          }
+        }
+      }
+    },
+    "object": {
+      "a": {
+        "asset": "core:obstacle-crystal-cluster",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#c8a8ff",
+            "surface": "#f4eaff",
+            "trim": "#8a5ae0",
+            "metal": "#e0d0ff",
+            "emissive": "#fff0ff"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:obstacle-prism-pillar",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#a8f0f0",
+            "surface": "#dcfffa",
+            "trim": "#5cc8d0",
+            "metal": "#b4d8f0",
+            "emissive": "#e8ffff"
+          }
+        }
+      },
+      "c": {
+        "asset": "core:obstacle-crystal-cluster",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#a8f0f0",
+            "surface": "#dcfffa",
+            "trim": "#5cc8d0",
+            "metal": "#b4d8f0",
+            "emissive": "#e8ffff"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:obstacle-ice-spire",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#a8f0f0",
+            "surface": "#dcfffa",
+            "trim": "#5cc8d0",
+            "metal": "#b4d8f0",
+            "emissive": "#e8ffff"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:obstacle-ice-spire",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8ec4f0",
+            "surface": "#bfe2ff",
+            "trim": "#4f88c8",
+            "metal": "#b4d8f0",
+            "emissive": "#e8f8ff"
+          }
+        }
+      },
+      "f": {
+        "asset": "core:obstacle-knight-statue",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#bfe4ff",
+            "surface": "#e4f6ff",
+            "trim": "#6fb2e6",
+            "metal": "#b4d8f0",
+            "emissive": "#e8f8ff"
+          }
+        }
+      },
+      "g": {
+        "asset": "core:obstacle-sarcophagus",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#bfe4ff",
+            "surface": "#e4f6ff",
+            "trim": "#6fb2e6",
+            "metal": "#b4d8f0",
+            "emissive": "#e8f8ff"
+          }
+        }
+      },
+      "h": {
+        "asset": "core:obstacle-crystal-cluster",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#bfe4ff",
+            "surface": "#e4f6ff",
+            "trim": "#6fb2e6",
+            "metal": "#b4d8f0",
+            "emissive": "#e8f8ff"
+          }
+        }
+      },
+      "i": {
+        "asset": "core:obstacle-stone-lantern",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#a8f0f0",
+            "surface": "#dcfffa",
+            "trim": "#5cc8d0",
+            "metal": "#b4d8f0",
+            "emissive": "#e8ffff"
+          }
+        }
+      },
+      "j": {
+        "asset": "core:obstacle-ice-spire",
+        "collision": "blocking"
+      },
+      "k": {
+        "asset": "core:obstacle-glacier-boulder",
+        "collision": "blocking"
+      },
+      "l": {
+        "asset": "core:obstacle-prism-pillar",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#bfe4ff",
+            "surface": "#e4f6ff",
+            "trim": "#6fb2e6",
+            "metal": "#b4d8f0",
+            "emissive": "#e8f8ff"
+          }
+        }
+      },
+      "m": {
+        "asset": "core:obstacle-glacier-boulder",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8ec4f0",
+            "surface": "#bfe2ff",
+            "trim": "#4f88c8",
+            "metal": "#b4d8f0",
+            "emissive": "#e8f8ff"
+          }
+        }
+      }
+    },
+    "decoration": {
+      "a": {
+        "asset": "core:decor-ice-crystals"
+      },
+      "b": {
+        "asset": "core:decor-small-crystal"
+      },
+      "c": {
+        "asset": "core:decor-prism-shard"
+      },
+      "d": {
+        "asset": "core:decor-frost-rime"
+      },
+      "e": {
+        "asset": "core:decor-pebble-cluster"
+      },
+      "f": {
+        "asset": "core:decor-snow-drift"
+      },
+      "g": {
+        "asset": "core:decor-stardust"
+      },
+      "h": {
+        "asset": "core:decor-bone-fragments"
+      },
+      "i": {
+        "asset": "core:decor-skull"
+      },
+      "k": {
+        "asset": "core:decor-tide-foam"
+      },
+      "l": {
+        "asset": "core:decor-mud-bubbles"
+      },
+      "m": {
+        "asset": "core:decor-lily-pad"
+      }
+    }
+  },
+  "scene": {
+    "id": "fm24-02-crystal-gloom",
+    "name": "氷の洞窟 — 結晶の暗がり",
+    "description": "A black ice cave. White daylight at the mouth fades up the tunnel; cyan and violet crystal seams glow in the walls; the Heart Crystal lights the whole cavern.",
+    "coreStyle": {
+      "theme": "core:scene-ice-snow",
+      "decorationDensity": 0,
+      "palette": {
+        "outline": "#101c2a",
+        "metal": "#a8c4d8",
+        "leaf": "#4f8a7a",
+        "stem": "#3a6a5c",
+        "petal": "#f0a0b8",
+        "light": "#e8f6ff",
+        "base": "#0f1c34",
+        "secondary": "#2a4670",
+        "line": "#9fe6ff",
+        "accent": "#6ae8ff",
+        "emissive": "#e8ffff",
+        "body": "#7fb4e8",
+        "surface": "#d0f0ff",
+        "trim": "#3a6aa8",
+        "fabric": "#6a7ec8",
+        "detail": "#8fd4ff"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#101f3c",
+      "ambientIntensity": 0.36,
+      "lights": [
+        {
+          "x": 5,
+          "y": 41,
+          "radius": 4.8,
+          "color": "#ffffff",
+          "intensity": 0.85,
+          "falloff": "smooth"
+        },
+        {
+          "x": 42,
+          "y": 21,
+          "radius": 8,
+          "color": "#6ae8ff",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 42,
+          "y": 21,
+          "radius": 2.8,
+          "color": "#d8c0ff",
+          "intensity": 0.55,
+          "falloff": "smooth"
+        },
+        {
+          "x": 36,
+          "y": 21,
+          "radius": 4,
+          "color": "#7fd8ff",
+          "intensity": 0.45,
+          "falloff": "smooth"
+        },
+        {
+          "x": 41,
+          "y": 19,
+          "radius": 2.2,
+          "color": "#9ff0ff",
+          "intensity": 0.28,
+          "falloff": "smooth"
+        },
+        {
+          "x": 43,
+          "y": 19,
+          "radius": 2.2,
+          "color": "#9ff0ff",
+          "intensity": 0.28,
+          "falloff": "smooth"
+        },
+        {
+          "x": 41,
+          "y": 23,
+          "radius": 2.2,
+          "color": "#9ff0ff",
+          "intensity": 0.28,
+          "falloff": "smooth"
+        },
+        {
+          "x": 43,
+          "y": 23,
+          "radius": 2.2,
+          "color": "#9ff0ff",
+          "intensity": 0.28,
+          "falloff": "smooth"
+        },
+        {
+          "x": 48.5,
+          "y": 43.5,
+          "radius": 2.6,
+          "color": "#68dcff",
+          "intensity": 0.42,
+          "falloff": "smooth"
+        },
+        {
+          "x": 8,
+          "y": 34,
+          "radius": 3,
+          "color": "#68dcff",
+          "intensity": 0.32,
+          "falloff": "smooth"
+        },
+        {
+          "x": 16,
+          "y": 30,
+          "radius": 3,
+          "color": "#68dcff",
+          "intensity": 0.32,
+          "falloff": "smooth"
+        },
+        {
+          "x": 26,
+          "y": 24,
+          "radius": 3,
+          "color": "#68dcff",
+          "intensity": 0.32,
+          "falloff": "smooth"
+        },
+        {
+          "x": 30,
+          "y": 21,
+          "radius": 3,
+          "color": "#68dcff",
+          "intensity": 0.32,
+          "falloff": "smooth"
+        },
+        {
+          "x": 51.5,
+          "y": 34.5,
+          "radius": 4.2,
+          "color": "#b49cff",
+          "intensity": 0.55,
+          "falloff": "smooth"
+        },
+        {
+          "x": 22.5,
+          "y": 39.5,
+          "radius": 3.4,
+          "color": "#7fe8d8",
+          "intensity": 0.45,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "fog": {
+      "mode": "low-ground",
+      "color": "#4aa8d0",
+      "opacity": 0.2,
+      "speed": 0.025,
+      "scale": 1.2
+    },
+    "colorGrading": [
+      {
+        "type": "color-tint",
+        "color": "#6aa8ff",
+        "strength": 0.16
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.36,
+        "blur": 1.6
+      },
+      {
+        "type": "vignette",
+        "strength": 0.48
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "M",
+    "spatialStructure": [
+      "organic",
+      "reveal",
+      "corridor"
+    ],
+    "densityClass": "high",
+    "themeStatement": "昼光が差す洞口から、狭く暗い氷のトンネルを登る。結晶が壁で青く光る曲がり角を三つ越えると、巨大な空洞が開け、凍った泉の中島で「心臓の結晶」が洞窟全体をシアンに照らしている。",
+    "primaryLandmark": {
+      "description": "凍った泉の中島に立つ心臓の結晶（大結晶＋プリズム柱＋尖塔の冠、シアンの強い光）",
+      "cells": [
+        [
+          42,
+          21
+        ]
+      ],
+      "viewOnly": false
+    },
+    "anchors": {
+      "entry": {
+        "x": 6,
+        "y": 40,
+        "passableRequired": true,
+        "note": "昼光の洞口"
+      },
+      "primaryLandmarkAccess": {
+        "x": 38,
+        "y": 21,
+        "passableRequired": true,
+        "note": "氷の渡り道の終点、中島の岸"
+      },
+      "exit": null,
+      "exits": [],
+      "secondaryLandmarks": [
+        {
+          "id": "spring",
+          "x": 22,
+          "y": 38,
+          "note": "入口の脇の温泉の窪み"
+        },
+        {
+          "id": "mouthOfCavern",
+          "x": 26,
+          "y": 25,
+          "note": "トンネルが空洞へ開く所"
+        },
+        {
+          "id": "shelfNorth",
+          "x": 42,
+          "y": 8,
+          "note": "泉の北の氷棚"
+        },
+        {
+          "id": "traveller",
+          "x": 50,
+          "y": 33,
+          "note": "東の袋小路の凍りついた旅人"
+        },
+        {
+          "id": "eastShelf",
+          "x": 54,
+          "y": 20,
+          "note": "空洞の東端、結晶の壁"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "causeway",
+          "x": 34,
+          "y": 21
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "tunnel",
+          "x": 10,
+          "y": 34
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "entry",
+        "spring"
+      ],
+      [
+        "entry",
+        "mouthOfCavern"
+      ],
+      [
+        "entry",
+        "shelfNorth"
+      ],
+      [
+        "entry",
+        "traveller"
+      ],
+      [
+        "entry",
+        "eastShelf"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "tunnel-and-causeway",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            6,
+            40
+          ],
+          [
+            6,
+            34
+          ],
+          [
+            16,
+            34
+          ],
+          [
+            16,
+            28
+          ],
+          [
+            26,
+            28
+          ],
+          [
+            26,
+            21
+          ],
+          [
+            33,
+            21
+          ],
+          [
+            38,
+            21
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "洞口から曲がりくねるトンネルを登り、空洞を横切って氷の渡り道から中島へ"
+      }
+    ],
+    "visualSelfQa": {
+      "V01_primaryLandmarkReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "泉の中島に唯一の巨大結晶とプリズム柱・尖塔の冠を置き、洞窟で最も強いシアンの光（半径9.5）と黒い水の輪で囲む。渡り道が一直線にそこへ向かう。"
+      },
+      "V02_themeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "氷の壁、結晶の鉱脈、氷柱、黒い泉と氷棚、凍った旅人。洞窟の氷と結晶で構成される。"
+      },
+      "V03_routeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "狭いトンネルは三マス幅で、光る結晶が曲がり角を示す。空洞に出ると渡り道が中島へ一直線。"
+      },
+      "V04_decorationSemanticCoherence": {
+        "status": "SELF_QA_PASS",
+        "note": "骨は凍った旅人の袋小路だけ、葦と泡は温泉の窪みだけ、結晶片は泉の周りだけに置く。"
+      },
+      "V05_density": {
+        "status": "SELF_QA_PASS",
+        "note": "トンネルは疎で暗く、空洞は氷柱と結晶が密。主役の周りは水の輪で呼吸域を確保する。"
+      },
+      "V06_collisionReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "遮蔽は洞窟壁、氷柱、結晶、黒い水（深い水）だけ。氷棚、渡り道、浅い温泉は歩ける。"
+      },
+      "V07_screenshotDistinctiveness": {
+        "status": "SELF_QA_PASS",
+        "note": "暗い青の閉鎖空間から結晶の光へ。明るい氷河や海上都市と対照的。"
+      },
+      "V08_compositionIntent": {
+        "status": "SELF_QA_PASS",
+        "note": "organic（洞窟）+ reveal（狭いトンネルから空洞へ）+ corridor（入口のトンネル）。"
+      }
+    },
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aabbccccbbbbbbbbcccccccccccccccddccbbccccccccbbbbbbbbbbbbbbbbbba",
+    "abbcccccbbbbbbbbcccccccbbbbccbccccbbbbbccccccbbbbbbbbbbbbbbbbbba",
+    "abbcccccbbbbbbbbbcccbbbbbbbbbbbbbbbaabbbbcbbbccbbcccbbbbbbbcbbca",
+    "abbccccccbbbbbbbbbbbbbbbbbbbbbbbbbaaabbbbbbbbbcbccccccbbbbccccca",
+    "abbbccccbbbabbbbbbbbbbbbbbbaaaaaaaaaaabbbbbbbbbccccccccccccbccca",
+    "aaabccccbbbaabbbbbbbbbbaaaaaaaaaaaaaaaaaabbbbbccccccccccccccccca",
+    "aabbccccbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaabbbbbccccccccccccccccca",
+    "abbbbccbbbbbbbbbbcbbbbbaaaaaaaaaeeeeeeefffefggccccccccccccccccca",
+    "abbbbccbbbbbbbbbbccbbbbbbbbaaaaeeeeeeeeeeeeeffeeeccccbccccccccba",
+    "abbbbbbbbbbbbbbbbccbbbbbeeeeeefeeeeeeeeiijjjieeeeeeeeeccccccccba",
+    "aabbabbbaaaaabbbbccccbbceeeeeeffeeeejjjiijjjiiiieefeeeecbbccbbba",
+    "aabaaaaaaaaaaaabbbcccccffeeeeeffeeejjjjijjkjiiiijgffeeebbbbbbbba",
+    "aabbbaaaaaaaaaabbbcccccfffeeeeffeejjjjjjjjjjiiijjjffeeeebbbbbbba",
+    "aaabbbbbbaabbbbbcccbbcgfgffeeeeeejjjjjjlllllljjjjjjfeeeebbbbbbba",
+    "aaabbbbbbbbbbbccccccbgffffffeeeejjjjjjlllllllljjjkjjeeeegbbbbbba",
+    "abbbbcbbbbbbbbcccccccfffffgfeeefjjjjjlllllllllljjjkkehheggbbbbba",
+    "abcbbbbbbbbbbbbccccccfffffffeeeejjjjllllmmmmlllljijkeeeefggbbbba",
+    "abcccbbbbbbbbbbbcccccgfffffffeejjjkllllammmmmllllijkkeefffeebbba",
+    "abccbbbbbbbcbbbbccccffffeeeeeeeijjjlllmmmmmmmmllljjjjefefeeebbca",
+    "abbbbbbbbbbcbbbbccccffffeeeeffeeeeikkikemmmmmmllljjjjefeeeeebbca",
+    "abbbbabbbbbccbbbbcccffffeeeffffeeekkikkemmmmmmllljjjjeeeeeeeecca",
+    "abbbbaaabbcccbbbbcccffeeeeeffffeeekikkiemmmmmmllljjiieeeeeeeecca",
+    "abbbaaaabbbccbbbbbbcfffeeehhffejjjjllllmmmmmmlllljjiieeeeeeeecca",
+    "abbbaaaaabbbccccbbbbfggffhhhheefjjjjllllmmmmlllljjiiehheeeeeecca",
+    "abbbaaaaabbbccccccbcffffehhhheefiijiilllllllllljjjjjhhheeeeeecca",
+    "abbbbaaabbbcbbbcccccfeeeeehhhhheiiiiijlllllllljjkkjjhhhheeeeccba",
+    "abbbbbabbbbbbbbeeeffeeeeeeeehhheeiiiijjllllllkkkkkkehhhheeeecbba",
+    "abbbbbbbbbbbbabeeffffeeeeeeehhheeeijjjjjjjijkkkkkjeehhhheeeebbba",
+    "abbbcbccbbbbaabefffffeeeeeeehheeeefkkkjjjjiijkkjjfeehhhheeeebaba",
+    "abbbccccbbbbbbbfffffbbeeeeeeeeeeeeeekkkjjjiijkkjeeeeehheceeebaaa",
+    "abbbbcccbbbbbbbffffbbbbbfeeeeeeeeeeefffjjjijjfeeeehhhhheceeeaaaa",
+    "abbbbcbbbbbbbbbeffcbbbbbbffehheeeeeeffffffefffeeehhhhhhbceeeaaaa",
+    "abbbbeeeeeeeefffffffffffbbcehheeeeeeffffffffffeehhkkkhheeeeeaaaa",
+    "abbbbeeeeeeeffffffffffffbbbbbhheeeeeffefffffffeehhkkkhheeeeeaaaa",
+    "acbbbehheeeefffffffffmmmbbbbbbbbaaaaaabbbggffffehhkkkhheeeeeaaaa",
+    "accbbggghbbbbffbcccccmmmbaabbbbbaaaaaaaaabbbbcbebhhhhhaabbaaaaaa",
+    "accbbggghbbbbaabccccpppppaabbbbbaaaaaaaabbbbbbbbbbhhhaaaabbaaaba",
+    "accnnnnnnbbbbbbbccccpqqqpbbbbbbbbaabaabbbbbbbbcccccbaaaaaaaaaaba",
+    "abbnnnnnnbbbbbcbbccppqqqppabbbbbbbbbbbbbbbbbbbccccccbbaaaaabaaaa",
+    "abbnnnnnobcccccbbbbbpqqqpbbbbbbbbbbbbbbbbcbbccccccccbbbaaaaaaaaa",
+    "abboonnnobcccccbbbbbpppppbbbaabbbbbbbbbbccccccdddccccbbbaaaaaaaa",
+    "abboonnnobcbbbbbbabbbbpbbbbbaaaaabbbbbbbcccccccddcbbccbbaaaaaaaa",
+    "abbooonoobbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccdcbbbbbbaaaaaaaa",
+    "abbbbbbbabbbccccbbbbbbbbbbbbbbbbbbbbbbbbccccccccccbbbbbbaaaaaaaa",
+    "acbbbbaabbbccccccbbbbbbbbbbbbbbbbbbaaabbbbbbbbbbbbbbbbbbbbbaaaba",
+    "accbbbaabbbbccccccbbbbbbbaabbbbbbbbaaabbbbbbbbbbbbbbbbbbbbbaaaba",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ],
+  "objects": [
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "........................................k..j....................",
+    "................................k..............d................",
+    ".........................kh........cj.....h...h.................",
+    "..................................................k...l.........",
+    "............................j...j.....e.....e........k..........",
+    "................................h...............................",
+    ".........................l..........h............le.............",
+    ".........................d...........................c..........",
+    "......................k.......e.................................",
+    ".....................................................k....e.....",
+    "......................h.........c.......e.d.e....j..............",
+    "..........................dl..d...e....c.....c..........l.......",
+    "....................d....................bcb........c......e....",
+    ".......................j.................cac.d........k.........",
+    ".........................................bcb...............h....",
+    "....................l.......cd.........c....c.............k.....",
+    "........................h........l......e.de....................",
+    "....................j...............................l.k.........",
+    "........................d...e...e...............h.......h..j....",
+    "..............................c.................................",
+    "...............................k...e............................",
+    ".....................................c...c..j......k.....m......",
+    "..................h....k.cj...........................dc........",
+    "................................d...j...........d.h.............",
+    "..............................c........k...e..l.................",
+    "............................k......h...h............ej...j......",
+    "..................j...m..........d..e.........j..i.f............",
+    "...........................................d......h..g..........",
+    "..............m................................c................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................"
+  ],
+  "decorations": [
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    ".................................c.a............................",
+    "........................................b.d...d.................",
+    "........................d....da.b....b...............a..........",
+    "...........................ea...............b..c...d............",
+    "........................f............a.b..............c.........",
+    ".............................d...d..............................",
+    "......................d.a.............b.......d.....a..d........",
+    "......................f...a.b..c.b................c.............",
+    "...........................e.........................c.d.a......",
+    ".......................a.a..............a..g....a...............",
+    ".........................f.c.c.d.b.......a........a......c.d....",
+    "......................b...............g...g.c........b.d........",
+    "........................db.......d.....ba....c.....d............",
+    "....................d.......c......c.b.b.........d..............",
+    "........................c.b....d............c......b....d.......",
+    ".....................d...f.......d......c.g................c....",
+    "...........................d.......b.....b...............a......",
+    ".....................d..c..b.dd.............................c...",
+    "..................................c...........d..d.b............",
+    "...............b....d.b...b.e.........b..................d.c....",
+    "..................e....b.d.b..a..a..........c...b.d.d...........",
+    "...............d..a...b.e..b....................................",
+    "................d.......b....a....c.c...b.b..b...a..............",
+    ".........................e.be.......................a..b........",
+    "................d........b.d.c........d.d...a........h..........",
+    ".....e...db.d.......a.de...e...c..b.a..........a.dh.............",
+    ".......a....b.eb.f...........e........b....d....................",
+    ".....b...b.......a.a.....................c....c....h..h.........",
+    ".................................................i..............",
+    ".....af.a.............m.........................................",
+    "....e.e.f...............m.......................................",
+    ".....................l..........................................",
+    ".......................l........................................",
+    "...f.................k..........................................",
+    "................................................................",
+    "........e.......................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................",
+    "................................................................"
+  ]
+}

@@ -1,0 +1,1832 @@
+{
+  "schemaVersion": 1,
+  "atlas": {
+    "id": "fantasy-shadow:atlas-main",
+    "realm": "shadow",
+    "output": "generated/fantasy-realms/fantasy-shadow/assets/tiles/atlas.png",
+    "width": 2048,
+    "height": 2048,
+    "tileWidth": 48,
+    "tileHeight": 48,
+    "stride": 50,
+    "columns": 40
+  },
+  "families": [
+    {
+      "id": "shadow-floor-ash-frontier-limestone",
+      "runtimeId": "floor-00",
+      "kind": "floor",
+      "slot": 0,
+      "name": "灰辺境の石灰岩床",
+      "description": "灰色辺境の基礎面。中明度の冷たい石灰岩を平坦に敷き、暗い壁と即座に区別できる歩行面。",
+      "material": "ash-gray limestone paving",
+      "localeRoles": [
+        "ash-frontier",
+        "foundation"
+      ],
+      "connectGroup": "shadow-floor-ash-frontier",
+      "source": {
+        "id": "shadow-floor-ash-frontier-limestone-source-v1",
+        "path": "sources/floor-ash-frontier-limestone-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "0637ce0213305d7584ce8302385f8c6d47b48b6fb4898cfae024c8e8fa652da8",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 灰辺境の石灰岩床: 灰色辺境の基礎面。中明度の冷たい石灰岩を平坦に敷き、暗い壁と即座に区別できる歩行面。 Material: ash-gray limestone paving. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "0637ce0213305d7584ce8302385f8c6d47b48b6fb4898cfae024c8e8fa652da8",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "灰色の基礎面、厳密な見下ろし、床の平坦さ、反復適性を確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-rain-worn-frontier-passage",
+      "runtimeId": "floor-01",
+      "kind": "floor",
+      "slot": 1,
+      "name": "雨磨きの辺境通路",
+      "description": "灰色辺境の通路面。雨と往来で角が丸くなった石面を、長い方向線なしで表す。",
+      "material": "rain-worn blue-gray passage stone",
+      "localeRoles": [
+        "ash-frontier",
+        "passage"
+      ],
+      "connectGroup": "shadow-floor-ash-frontier",
+      "source": {
+        "id": "shadow-floor-rain-worn-frontier-passage-source-v1",
+        "path": "sources/floor-rain-worn-frontier-passage-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "911929704fb23dfa45b53bcfd962af547f9248cbd9d62eae325de075c866cbb6",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 雨磨きの辺境通路: 灰色辺境の通路面。雨と往来で角が丸くなった石面を、長い方向線なしで表す。 Material: rain-worn blue-gray passage stone. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "911929704fb23dfa45b53bcfd962af547f9248cbd9d62eae325de075c866cbb6",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "雨摩耗の意味と歩行面の連続性を確認。強い方向線なし。"
+      }
+    },
+    {
+      "id": "shadow-floor-funerary-iron-stud-frontier",
+      "runtimeId": "floor-02",
+      "kind": "floor",
+      "slot": 2,
+      "name": "葬鉄鋲の辺境床",
+      "description": "灰色辺境の特徴面。埋め込まれた短い葬鉄の鋲と継手が場所の目印になるが、障害物には見えない。",
+      "material": "limestone with flush funerary iron studs",
+      "localeRoles": [
+        "ash-frontier",
+        "feature"
+      ],
+      "connectGroup": "shadow-floor-ash-frontier",
+      "source": {
+        "id": "shadow-floor-funerary-iron-stud-frontier-source-v1",
+        "path": "sources/floor-funerary-iron-stud-frontier-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "7f344cf194b6b711c14a21889cfa00fa6c5182ffb8024a95d49e6fa6909fb5a5",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 葬鉄鋲の辺境床: 灰色辺境の特徴面。埋め込まれた短い葬鉄の鋲と継手が場所の目印になるが、障害物には見えない。 Material: limestone with flush funerary iron studs. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "7f344cf194b6b711c14a21889cfa00fa6c5182ffb8024a95d49e6fa6909fb5a5",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "金具が床面に埋まり、壁やレールに見えないことを確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-lichen-aged-frontier-paving",
+      "runtimeId": "floor-03",
+      "kind": "floor",
+      "slot": 3,
+      "name": "地衣に老いた辺境舗床",
+      "description": "灰色辺境の経年面。低彩度の地衣と欠けを持つ古い舗床で、湿り気を示しつつ歩行可能性を保つ。",
+      "material": "lichen-aged frontier paving",
+      "localeRoles": [
+        "ash-frontier",
+        "aged"
+      ],
+      "connectGroup": "shadow-floor-ash-frontier",
+      "source": {
+        "id": "shadow-floor-lichen-aged-frontier-paving-source-v1",
+        "path": "sources/floor-lichen-aged-frontier-paving-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "9a9150f9b5785c4901b23f94bd01b0cfb74eab653c7b4f3d41aeab2569425c31",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 地衣に老いた辺境舗床: 灰色辺境の経年面。低彩度の地衣と欠けを持つ古い舗床で、湿り気を示しつつ歩行可能性を保つ。 Material: lichen-aged frontier paving. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "9a9150f9b5785c4901b23f94bd01b0cfb74eab653c7b4f3d41aeab2569425c31",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "地衣は低く平坦で、草むらや障害物に見えないことを確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-charcoal-funerary-road-cobbles",
+      "runtimeId": "floor-04",
+      "kind": "floor",
+      "slot": 4,
+      "name": "木炭色の葬送路石",
+      "description": "葬送路の基礎面。木炭色の小石を密に組み、行列の古道として落ち着いた連続面にする。",
+      "material": "charcoal funerary cobbles",
+      "localeRoles": [
+        "funerary-road",
+        "foundation"
+      ],
+      "connectGroup": "shadow-floor-funerary-road",
+      "source": {
+        "id": "shadow-floor-charcoal-funerary-road-cobbles-source-v1",
+        "path": "sources/floor-charcoal-funerary-road-cobbles-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "073382fe25c5aa25ec5f1b2a1390f04e82c420c29039010109d8dbb09f43374d",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 木炭色の葬送路石: 葬送路の基礎面。木炭色の小石を密に組み、行列の古道として落ち着いた連続面にする。 Material: charcoal funerary cobbles. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "073382fe25c5aa25ec5f1b2a1390f04e82c420c29039010109d8dbb09f43374d",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "葬送路の密な小石面として意味一致と反復性を確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-ash-jointed-procession-paving",
+      "runtimeId": "floor-05",
+      "kind": "floor",
+      "slot": 5,
+      "name": "灰目地の行列舗床",
+      "description": "葬送路の通路面。淡い灰の短い目地が往来の道を示すが、一本の帯や壁線を作らない。",
+      "material": "procession paving with short ash joints",
+      "localeRoles": [
+        "funerary-road",
+        "passage"
+      ],
+      "connectGroup": "shadow-floor-funerary-road",
+      "source": {
+        "id": "shadow-floor-ash-jointed-procession-paving-source-v1",
+        "path": "sources/floor-ash-jointed-procession-paving-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "dc84135fbf2a441747029d73b5df2580e8096afd7d6fad22adf2adec0969f044",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 灰目地の行列舗床: 葬送路の通路面。淡い灰の短い目地が往来の道を示すが、一本の帯や壁線を作らない。 Material: procession paving with short ash joints. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "dc84135fbf2a441747029d73b5df2580e8096afd7d6fad22adf2adec0969f044",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初稿の横長壁状構成を退け、短い混合方向目地へ修正した版を確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-broken-silver-procession-joints",
+      "runtimeId": "floor-06",
+      "kind": "floor",
+      "slot": 6,
+      "name": "断銀継手の行列床",
+      "description": "葬送路の特徴面。切れ切れの鈍い銀継手を平面に埋め、葬送の格式を示す。",
+      "material": "basalt paving with broken flush silver joints",
+      "localeRoles": [
+        "funerary-road",
+        "feature"
+      ],
+      "connectGroup": "shadow-floor-funerary-road",
+      "source": {
+        "id": "shadow-floor-broken-silver-procession-joints-source-v1",
+        "path": "sources/floor-broken-silver-procession-joints-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "ee58a47628f09fab0bc76649b25e5f1f8e652044c3b2abac63b42ae846e3d7a1",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 断銀継手の行列床: 葬送路の特徴面。切れ切れの鈍い銀継手を平面に埋め、葬送の格式を示す。 Material: basalt paving with broken flush silver joints. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "ee58a47628f09fab0bc76649b25e5f1f8e652044c3b2abac63b42ae846e3d7a1",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初稿の十字・T字記号を退け、孤立した短い銀片へ修正した版を確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-procession-polished-basalt",
+      "runtimeId": "floor-07",
+      "kind": "floor",
+      "slot": 7,
+      "name": "行列磨きの玄武岩床",
+      "description": "葬送路の経年面。長い往来で局所的に鈍く磨かれた玄武岩を、鏡面反射なしで表す。",
+      "material": "traffic-polished funerary basalt",
+      "localeRoles": [
+        "funerary-road",
+        "aged"
+      ],
+      "connectGroup": "shadow-floor-funerary-road",
+      "source": {
+        "id": "shadow-floor-procession-polished-basalt-source-v1",
+        "path": "sources/floor-procession-polished-basalt-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "fc522204fb0c14d8a32e2097b5b24f68dac5c1c84a0d3b838161ccd237f5b858",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 行列磨きの玄武岩床: 葬送路の経年面。長い往来で局所的に鈍く磨かれた玄武岩を、鏡面反射なしで表す。 Material: traffic-polished funerary basalt. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "fc522204fb0c14d8a32e2097b5b24f68dac5c1c84a0d3b838161ccd237f5b858",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "鈍い摩耗光だけで濡れ面や鏡面にならず、床として読めることを確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-violet-fractured-curse-slate",
+      "runtimeId": "floor-08",
+      "kind": "floor",
+      "slot": 8,
+      "name": "紫裂の呪傷粘板岩",
+      "description": "呪い傷の基礎面。紫灰の細い破断を持つ中明度粘板岩で、危険な区域だが歩行面として保つ。",
+      "material": "violet-fractured curse slate",
+      "localeRoles": [
+        "curse-wound",
+        "foundation"
+      ],
+      "connectGroup": "shadow-floor-curse-wound",
+      "source": {
+        "id": "shadow-floor-violet-fractured-curse-slate-source-v1",
+        "path": "sources/floor-violet-fractured-curse-slate-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "afab86ccb0cda6b481b2db3f119f7a16cf1f491465cdf3dcc2e8719751ced446",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 紫裂の呪傷粘板岩: 呪い傷の基礎面。紫灰の細い破断を持つ中明度粘板岩で、危険な区域だが歩行面として保つ。 Material: violet-fractured curse slate. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "afab86ccb0cda6b481b2db3f119f7a16cf1f491465cdf3dcc2e8719751ced446",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "細い紫裂が中央記号や発光亀裂にならず、床として連続することを確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-salt-sealed-curse-passage",
+      "runtimeId": "floor-09",
+      "kind": "floor",
+      "slot": 9,
+      "name": "塩封じの呪傷通路",
+      "description": "呪い傷の通路面。淡い塩灰の封止筋が平坦な石目に入り、通行可能な封鎖処理を示す。",
+      "material": "salt-sealed curse passage stone",
+      "localeRoles": [
+        "curse-wound",
+        "passage"
+      ],
+      "connectGroup": "shadow-floor-curse-wound",
+      "source": {
+        "id": "shadow-floor-salt-sealed-curse-passage-source-v1",
+        "path": "sources/floor-salt-sealed-curse-passage-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "e130948c855a4d31ea8a1e123d8f6607a48467cb36d0f77080e98f5fe8524ca5",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 塩封じの呪傷通路: 呪い傷の通路面。淡い塩灰の封止筋が平坦な石目に入り、通行可能な封鎖処理を示す。 Material: salt-sealed curse passage stone. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "e130948c855a4d31ea8a1e123d8f6607a48467cb36d0f77080e98f5fe8524ca5",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "塩筋が盛り上がりや壁線にならず、平坦な通路面として読めることを確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-flat-charcoal-ward-scar",
+      "runtimeId": "floor-10",
+      "kind": "floor",
+      "slot": 10,
+      "name": "平炭の護符痕床",
+      "description": "呪い傷の特徴面。炭化した護符痕が薄く面に残るが、文字や穴ではなく擦れた材質差として見える。",
+      "material": "flat charcoal ward-scar stone",
+      "localeRoles": [
+        "curse-wound",
+        "feature"
+      ],
+      "connectGroup": "shadow-floor-curse-wound",
+      "source": {
+        "id": "shadow-floor-flat-charcoal-ward-scar-source-v1",
+        "path": "sources/floor-flat-charcoal-ward-scar-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "fc8249164e41b85bd56bf62477a2b8802c49388f55bd30891c0c75c93510adc5",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 平炭の護符痕床: 呪い傷の特徴面。炭化した護符痕が薄く面に残るが、文字や穴ではなく擦れた材質差として見える。 Material: flat charcoal ward-scar stone. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "fc8249164e41b85bd56bf62477a2b8802c49388f55bd30891c0c75c93510adc5",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初稿の黒ガラス穴表現を退け、平坦な炭化痕へ修正した版を確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-cold-ash-crusted-curse",
+      "runtimeId": "floor-11",
+      "kind": "floor",
+      "slot": 11,
+      "name": "冷灰殻の呪傷床",
+      "description": "呪い傷の経年面。冷たい灰の薄殻と擦れが古い呪傷の沈静化を示す歩行床。",
+      "material": "cold ash-crusted curse paving",
+      "localeRoles": [
+        "curse-wound",
+        "aged"
+      ],
+      "connectGroup": "shadow-floor-curse-wound",
+      "source": {
+        "id": "shadow-floor-cold-ash-crusted-curse-source-v1",
+        "path": "sources/floor-cold-ash-crusted-curse-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "c9a6333ee392bfd4944100fceb1ea061f7025a074cf54aeeb05d62cc19f19d14",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 冷灰殻の呪傷床: 呪い傷の経年面。冷たい灰の薄殻と擦れが古い呪傷の沈静化を示す歩行床。 Material: cold ash-crusted curse paving. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "c9a6333ee392bfd4944100fceb1ea061f7025a074cf54aeeb05d62cc19f19d14",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "灰殻が雪や障害物にならず、低い経年層として読めることを確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-necropolis-basalt-plaza",
+      "runtimeId": "floor-12",
+      "kind": "floor",
+      "slot": 12,
+      "name": "墓都玄武岩広場",
+      "description": "死都中核の基礎面。中明度の大判玄武岩を平坦に敷いた公共広場の床。",
+      "material": "necropolis basalt plaza slabs",
+      "localeRoles": [
+        "dead-city",
+        "foundation"
+      ],
+      "connectGroup": "shadow-floor-dead-city",
+      "source": {
+        "id": "shadow-floor-necropolis-basalt-plaza-source-v1",
+        "path": "sources/floor-necropolis-basalt-plaza-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "4a48bab8bd7193941ff6fcfab7cd537cf74564a09b27ed5f271369718603f67d",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 墓都玄武岩広場: 死都中核の基礎面。中明度の大判玄武岩を平坦に敷いた公共広場の床。 Material: necropolis basalt plaza slabs. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "4a48bab8bd7193941ff6fcfab7cd537cf74564a09b27ed5f271369718603f67d",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "広場の平坦な大判床として意味一致し、壁材より軽い輪郭であることを確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-rain-polished-dead-city-street",
+      "runtimeId": "floor-13",
+      "kind": "floor",
+      "slot": 13,
+      "name": "雨磨きの死都街路",
+      "description": "死都中核の通路面。雨と長年の往来で鈍く磨かれた街路石を、方向帯なしで表現する。",
+      "material": "rain-polished dead-city street stone",
+      "localeRoles": [
+        "dead-city",
+        "passage"
+      ],
+      "connectGroup": "shadow-floor-dead-city",
+      "source": {
+        "id": "shadow-floor-rain-polished-dead-city-street-source-v1",
+        "path": "sources/floor-rain-polished-dead-city-street-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "4648ad539f4293a066333ad54168b96de3b46095f480bb38974f5032878e86d6",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 雨磨きの死都街路: 死都中核の通路面。雨と長年の往来で鈍く磨かれた街路石を、方向帯なしで表現する。 Material: rain-polished dead-city street stone. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "4648ad539f4293a066333ad54168b96de3b46095f480bb38974f5032878e86d6",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "雨摩耗、非鏡面、方向中立の街路床として確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-dull-iron-repaired-necropolis",
+      "runtimeId": "floor-14",
+      "kind": "floor",
+      "slot": 14,
+      "name": "鈍鉄補修の墓都床",
+      "description": "死都中核の特徴面。短い鈍鉄補修板を床へ埋め、崩壊後の維持痕を示す。",
+      "material": "necropolis paving with flush dull-iron repairs",
+      "localeRoles": [
+        "dead-city",
+        "feature"
+      ],
+      "connectGroup": "shadow-floor-dead-city",
+      "source": {
+        "id": "shadow-floor-dull-iron-repaired-necropolis-source-v1",
+        "path": "sources/floor-dull-iron-repaired-necropolis-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "45680371deb2c1905f96e0ccd0fc72defc3ff4b5748652b9a197d3c1a3bc9703",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 鈍鉄補修の墓都床: 死都中核の特徴面。短い鈍鉄補修板を床へ埋め、崩壊後の維持痕を示す。 Material: necropolis paving with flush dull-iron repairs. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "45680371deb2c1905f96e0ccd0fc72defc3ff4b5748652b9a197d3c1a3bc9703",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "補修板がレールや壁金具にならず、床内の局所特徴に留まることを確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-lime-bloom-aged-necropolis",
+      "runtimeId": "floor-15",
+      "kind": "floor",
+      "slot": 15,
+      "name": "石灰華の老墓都床",
+      "description": "死都中核の経年面。薄い石灰華と欠けが広がった古い墓都舗床。",
+      "material": "lime-bloom aged necropolis paving",
+      "localeRoles": [
+        "dead-city",
+        "aged"
+      ],
+      "connectGroup": "shadow-floor-dead-city",
+      "source": {
+        "id": "shadow-floor-lime-bloom-aged-necropolis-source-v1",
+        "path": "sources/floor-lime-bloom-aged-necropolis-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "7cc40d1fdca75e8eedf47f7d039f68985a3a94c4b19f30c64e6405792f2a1e31",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 石灰華の老墓都床: 死都中核の経年面。薄い石灰華と欠けが広がった古い墓都舗床。 Material: lime-bloom aged necropolis paving. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "7cc40d1fdca75e8eedf47f7d039f68985a3a94c4b19f30c64e6405792f2a1e31",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "石灰華が雪・泡・発光に見えず、平坦な経年床として確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-moon-silver-gate-granite",
+      "runtimeId": "floor-16",
+      "kind": "floor",
+      "slot": 16,
+      "name": "月銀門の花崗岩床",
+      "description": "月蝕門の基礎面。月銀灰を微かに含む中明度花崗岩で、門前の歩行面を構成する。",
+      "material": "moon-silver gate granite paving",
+      "localeRoles": [
+        "eclipse-gate",
+        "foundation"
+      ],
+      "connectGroup": "shadow-floor-eclipse-gate",
+      "source": {
+        "id": "shadow-floor-moon-silver-gate-granite-source-v1",
+        "path": "sources/floor-moon-silver-gate-granite-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "ec62ff0e9ae2ef100332000f5aed0af191cafabe0612775b96ad5e93ee8f5d96",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 月銀門の花崗岩床: 月蝕門の基礎面。月銀灰を微かに含む中明度花崗岩で、門前の歩行面を構成する。 Material: moon-silver gate granite paving. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "ec62ff0e9ae2ef100332000f5aed0af191cafabe0612775b96ad5e93ee8f5d96",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "門前基礎床として平坦さと中明度を確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-eclipse-approach-silver-setts",
+      "runtimeId": "floor-17",
+      "kind": "floor",
+      "slot": 17,
+      "name": "蝕路の銀灰小舗石",
+      "description": "月蝕門の通路面。鈍い銀灰の小舗石が門への接近路を示すが、矢印や帯は作らない。",
+      "material": "eclipse-approach silver-gray setts",
+      "localeRoles": [
+        "eclipse-gate",
+        "passage"
+      ],
+      "connectGroup": "shadow-floor-eclipse-gate",
+      "source": {
+        "id": "shadow-floor-eclipse-approach-silver-setts-source-v1",
+        "path": "sources/floor-eclipse-approach-silver-setts-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "a98f6374b243534d5422262bd8d53e08c96afb359f0bb048d9f63782c08a0ae3",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 蝕路の銀灰小舗石: 月蝕門の通路面。鈍い銀灰の小舗石が門への接近路を示すが、矢印や帯は作らない。 Material: eclipse-approach silver-gray setts. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "a98f6374b243534d5422262bd8d53e08c96afb359f0bb048d9f63782c08a0ae3",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "接近路の意味を材質差で示し、方向記号なしで反復可能なことを確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-moon-silver-veined-gate",
+      "runtimeId": "floor-18",
+      "kind": "floor",
+      "slot": 18,
+      "name": "月銀脈の門前床",
+      "description": "月蝕門の特徴面。細く途切れた月銀鉱脈を平坦な花崗岩へ含ませた目印床。",
+      "material": "granite paving with sparse moon-silver veins",
+      "localeRoles": [
+        "eclipse-gate",
+        "feature"
+      ],
+      "connectGroup": "shadow-floor-eclipse-gate",
+      "source": {
+        "id": "shadow-floor-moon-silver-veined-gate-source-v1",
+        "path": "sources/floor-moon-silver-veined-gate-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "c03f39745ef65055e0c4b0828b2a4bd51c2120679b3b62da41f60c912c09611c",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 月銀脈の門前床: 月蝕門の特徴面。細く途切れた月銀鉱脈を平坦な花崗岩へ含ませた目印床。 Material: granite paving with sparse moon-silver veins. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "c03f39745ef65055e0c4b0828b2a4bd51c2120679b3b62da41f60c912c09611c",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "銀脈は非発光・非収束で、中央紋章を作らないことを確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-tarnished-eclipse-gate-granite",
+      "runtimeId": "floor-19",
+      "kind": "floor",
+      "slot": 19,
+      "name": "曇蝕の古門花崗岩床",
+      "description": "月蝕門の経年面。鈍い曇りと角摩耗を持つ古い花崗岩の歩行床。",
+      "material": "tarnished eclipse-gate granite paving",
+      "localeRoles": [
+        "eclipse-gate",
+        "aged"
+      ],
+      "connectGroup": "shadow-floor-eclipse-gate",
+      "source": {
+        "id": "shadow-floor-tarnished-eclipse-gate-granite-source-v1",
+        "path": "sources/floor-tarnished-eclipse-gate-granite-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "15d33328458d953a5889c7450464c68d6df6ef2944fac9866916a8472b3a5ef5",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 曇蝕の古門花崗岩床: 月蝕門の経年面。鈍い曇りと角摩耗を持つ古い花崗岩の歩行床。 Material: tarnished eclipse-gate granite paving. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "15d33328458d953a5889c7450464c68d6df6ef2944fac9866916a8472b3a5ef5",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "曇り皮膜が床の経年差に留まり、壁の厚みを持たないことを確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-ancient-funerary-road-paving",
+      "runtimeId": "floor-20",
+      "kind": "floor",
+      "slot": 20,
+      "name": "古葬道の共有舗床",
+      "description": "locale間をつなぐ古道だけに使う共有床。葬送路の系譜を保ちながら局所床を置き換えない。",
+      "material": "ancient shared funerary-road paving",
+      "localeRoles": [
+        "shared",
+        "ancient-road"
+      ],
+      "connectGroup": "shadow-shared-boundaries",
+      "source": {
+        "id": "shadow-floor-ancient-funerary-road-paving-source-v1",
+        "path": "sources/floor-ancient-funerary-road-paving-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "f97d95a563ffe9395ae260ab17692c0799bca558e837a7a4a88102dc65d37f96",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 古葬道の共有舗床: locale間をつなぐ古道だけに使う共有床。葬送路の系譜を保ちながら局所床を置き換えない。 Material: ancient shared funerary-road paving. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "f97d95a563ffe9395ae260ab17692c0799bca558e837a7a4a88102dc65d37f96",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "共有古道用途に限定できる中立性と床判読性を確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-neutral-moon-gray-transition",
+      "runtimeId": "floor-21",
+      "kind": "floor",
+      "slot": 21,
+      "name": "月灰の遷移床",
+      "description": "隣接localeの境目だけに使う共有遷移面。局所材質同士を穏やかにつなぐ低主張の床。",
+      "material": "neutral moon-gray transition paving",
+      "localeRoles": [
+        "shared",
+        "transition"
+      ],
+      "connectGroup": "shadow-shared-boundaries",
+      "source": {
+        "id": "shadow-floor-neutral-moon-gray-transition-source-v1",
+        "path": "sources/floor-neutral-moon-gray-transition-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "5dcedd65d8cf28dad303bbb5794e7e81fd52fcce6a8ff5ab138cec54c2ee18a2",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 月灰の遷移床: 隣接localeの境目だけに使う共有遷移面。局所材質同士を穏やかにつなぐ低主張の床。 Material: neutral moon-gray transition paving. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "5dcedd65d8cf28dad303bbb5794e7e81fd52fcce6a8ff5ab138cec54c2ee18a2",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "低主張で局所localeの意味を奪わず、遷移用途として確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-origin-boundary-black-silver",
+      "runtimeId": "floor-22",
+      "kind": "floor",
+      "slot": 22,
+      "name": "黒銀の原点境界床",
+      "description": "世界原点と境界の足元だけに使う共有床。黒灰石へ細い非発光銀筋が入り、通行可能な境界面を示す。",
+      "material": "black-silver origin-boundary floor",
+      "localeRoles": [
+        "shared",
+        "origin-boundary"
+      ],
+      "connectGroup": "shadow-shared-boundaries",
+      "source": {
+        "id": "shadow-floor-origin-boundary-black-silver-source-v1",
+        "path": "sources/floor-origin-boundary-black-silver-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "aad7c17c9909934a253d78c3ea666f73e71b08aeaa4462044a84d3ead0c82b42",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 黒銀の原点境界床: 世界原点と境界の足元だけに使う共有床。黒灰石へ細い非発光銀筋が入り、通行可能な境界面を示す。 Material: black-silver origin-boundary floor. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "aad7c17c9909934a253d78c3ea666f73e71b08aeaa4462044a84d3ead0c82b42",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "二度の修正後、中暗度の歩行面を保ち、結晶突起・穴・中央収束がない版を確認。"
+      }
+    },
+    {
+      "id": "shadow-floor-bell-ash-afterecho",
+      "runtimeId": "floor-23",
+      "kind": "floor",
+      "slot": 23,
+      "name": "鐘灰の余韻床",
+      "description": "鐘の余韻区域だけに使う共有床。微細な同心ではない灰の擦れで、音の残響後を示す。",
+      "material": "bell-ash afterecho paving",
+      "localeRoles": [
+        "shared",
+        "afterecho"
+      ],
+      "connectGroup": "shadow-shared-boundaries",
+      "source": {
+        "id": "shadow-floor-bell-ash-afterecho-source-v1",
+        "path": "sources/floor-bell-ash-afterecho-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "a7897f8137c455c9896d3d8e53074c2be0e87cbf0d0f1e5cf9cfbdd338dd1f47",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game floor material-family source. Create 鐘灰の余韻床: 鐘の余韻区域だけに使う共有床。微細な同心ではない灰の擦れで、音の残響後を示す。 Material: bell-ash afterecho paving. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one continuous walkable material suitable for six non-mirrored offset crops and periodic edge processing, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "a7897f8137c455c9896d3d8e53074c2be0e87cbf0d0f1e5cf9cfbdd338dd1f47",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "floorReadable": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "音の意味を中央円や記号にせず、散った灰摩耗として確認。"
+      }
+    },
+    {
+      "id": "shadow-wall-rough-frontier-boundary-masonry",
+      "runtimeId": "wall-00",
+      "kind": "wall",
+      "slot": 0,
+      "name": "荒辺境の境界石壁",
+      "description": "灰色辺境の基礎壁。大きく荒い青黒石を深い目地で組み、歩行床より重く読む。",
+      "material": "rough blue-black frontier masonry",
+      "localeRoles": [
+        "ash-frontier",
+        "foundation"
+      ],
+      "connectGroup": "shadow-wall-ash-frontier",
+      "source": {
+        "id": "shadow-wall-rough-frontier-boundary-masonry-source-v1",
+        "path": "sources/wall-rough-frontier-boundary-masonry-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "d888a6c08c7faad4d32d257efa4990c3f095791113433c63856514030fe566c0",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 荒辺境の境界石壁: 灰色辺境の基礎壁。大きく荒い青黒石を深い目地で組み、歩行床より重く読む。 Material: rough blue-black frontier masonry. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one dense load-bearing material suitable for one shared surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "d888a6c08c7faad4d32d257efa4990c3f095791113433c63856514030fe566c0",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初稿の長い水平段を退け、方向中立の大石組みに修正した版を確認。"
+      }
+    },
+    {
+      "id": "shadow-wall-iron-bound-frontier-bulwark",
+      "runtimeId": "wall-01",
+      "kind": "wall",
+      "slot": 1,
+      "name": "鉄締めの辺境護壁",
+      "description": "灰色辺境の特徴壁。短い鈍鉄金具で荒石を局所補強した護壁。",
+      "material": "iron-bound frontier bulwark",
+      "localeRoles": [
+        "ash-frontier",
+        "feature"
+      ],
+      "connectGroup": "shadow-wall-ash-frontier",
+      "source": {
+        "id": "shadow-wall-iron-bound-frontier-bulwark-source-v1",
+        "path": "sources/wall-iron-bound-frontier-bulwark-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "7ca4f38346712360e32c129710911ebd79016420c078d702eff2c9c4f3800047",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 鉄締めの辺境護壁: 灰色辺境の特徴壁。短い鈍鉄金具で荒石を局所補強した護壁。 Material: iron-bound frontier bulwark. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one dense load-bearing material suitable for one shared surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "7ca4f38346712360e32c129710911ebd79016420c078d702eff2c9c4f3800047",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "短い局所金具、荷重感、方向中立性を確認。"
+      }
+    },
+    {
+      "id": "shadow-wall-lichen-blind-frontier-masonry",
+      "runtimeId": "wall-02",
+      "kind": "wall",
+      "slot": 2,
+      "name": "地衣盲いの辺境壁",
+      "description": "灰色辺境の経年壁。低彩度の地衣が古い石面を部分的に覆う重い境界。",
+      "material": "lichen-aged frontier wall masonry",
+      "localeRoles": [
+        "ash-frontier",
+        "aged"
+      ],
+      "connectGroup": "shadow-wall-ash-frontier",
+      "source": {
+        "id": "shadow-wall-lichen-blind-frontier-masonry-source-v1",
+        "path": "sources/wall-lichen-blind-frontier-masonry-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "3796f4c64c4cdf005c91274a029e37b1a1c713e91a0d1c30681621f7aa225df8",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 地衣盲いの辺境壁: 灰色辺境の経年壁。低彩度の地衣が古い石面を部分的に覆う重い境界。 Material: lichen-aged frontier wall masonry. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one dense load-bearing material suitable for one shared surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "3796f4c64c4cdf005c91274a029e37b1a1c713e91a0d1c30681621f7aa225df8",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "地衣が植生塊や床にならず、壁面の経年層として確認。"
+      }
+    },
+    {
+      "id": "shadow-wall-funerary-basalt-retaining-masonry",
+      "runtimeId": "wall-03",
+      "kind": "wall",
+      "slot": 3,
+      "name": "葬送玄武岩の擁壁",
+      "description": "葬送路の基礎壁。密な黒灰玄武岩を大きく噛み合わせた路肩の擁壁。",
+      "material": "funerary basalt retaining masonry",
+      "localeRoles": [
+        "funerary-road",
+        "foundation"
+      ],
+      "connectGroup": "shadow-wall-funerary-road",
+      "source": {
+        "id": "shadow-wall-funerary-basalt-retaining-masonry-source-v1",
+        "path": "sources/wall-funerary-basalt-retaining-masonry-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "a06e0bccbb8c41660d1f0b79d7e753535066ac44808cec92dd3bb5dba2f8a028",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 葬送玄武岩の擁壁: 葬送路の基礎壁。密な黒灰玄武岩を大きく噛み合わせた路肩の擁壁。 Material: funerary basalt retaining masonry. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one dense load-bearing material suitable for one shared surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "a06e0bccbb8c41660d1f0b79d7e753535066ac44808cec92dd3bb5dba2f8a028",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "路肩擁壁の密度と大石の厚み、方向中立性を確認。"
+      }
+    },
+    {
+      "id": "shadow-wall-silver-clamped-procession-bulkhead",
+      "runtimeId": "wall-04",
+      "kind": "wall",
+      "slot": 4,
+      "name": "銀留めの行列隔壁",
+      "description": "葬送路の特徴壁。鈍銀の短い留め具で玄武岩を締結した儀礼路の隔壁。",
+      "material": "silver-clamped procession bulkhead",
+      "localeRoles": [
+        "funerary-road",
+        "feature"
+      ],
+      "connectGroup": "shadow-wall-funerary-road",
+      "source": {
+        "id": "shadow-wall-silver-clamped-procession-bulkhead-source-v1",
+        "path": "sources/wall-silver-clamped-procession-bulkhead-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "c872cb1c559ef15b39d7c9e958177b6968de1dab8cafaabc7cfac27b64cc50cf",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 銀留めの行列隔壁: 葬送路の特徴壁。鈍銀の短い留め具で玄武岩を締結した儀礼路の隔壁。 Material: silver-clamped procession bulkhead. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one dense load-bearing material suitable for one shared surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "c872cb1c559ef15b39d7c9e958177b6968de1dab8cafaabc7cfac27b64cc50cf",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "銀留めが記号列やレールを作らず、同一壁材に留まることを確認。"
+      }
+    },
+    {
+      "id": "shadow-wall-ash-choked-funerary-masonry",
+      "runtimeId": "wall-05",
+      "kind": "wall",
+      "slot": 5,
+      "name": "灰詰まりの葬送壁",
+      "description": "葬送路の経年壁。古い灰が深い目地へ詰まった玄武岩壁。",
+      "material": "ash-choked funerary masonry",
+      "localeRoles": [
+        "funerary-road",
+        "aged"
+      ],
+      "connectGroup": "shadow-wall-funerary-road",
+      "source": {
+        "id": "shadow-wall-ash-choked-funerary-masonry-source-v1",
+        "path": "sources/wall-ash-choked-funerary-masonry-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "f48c0081dfd7e3b7f651bfbfca6460cdaa9d00ab1ecae06a72fe933cdd4756b0",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 灰詰まりの葬送壁: 葬送路の経年壁。古い灰が深い目地へ詰まった玄武岩壁。 Material: ash-choked funerary masonry. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one dense load-bearing material suitable for one shared surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "f48c0081dfd7e3b7f651bfbfca6460cdaa9d00ab1ecae06a72fe933cdd4756b0",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初稿の水平格子を退け、方向中立の灰詰まり壁へ修正した版を確認。"
+      }
+    },
+    {
+      "id": "shadow-wall-violet-veined-curse-barricade",
+      "runtimeId": "wall-06",
+      "kind": "wall",
+      "slot": 6,
+      "name": "紫脈の呪傷防壁",
+      "description": "呪い傷の基礎壁。大きな黒石へ細い紫灰鉱脈が走る非発光の防壁。",
+      "material": "violet-veined curse barricade",
+      "localeRoles": [
+        "curse-wound",
+        "foundation"
+      ],
+      "connectGroup": "shadow-wall-curse-wound",
+      "source": {
+        "id": "shadow-wall-violet-veined-curse-barricade-source-v1",
+        "path": "sources/wall-violet-veined-curse-barricade-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "aa2188b6bd162d0b46e75812968ec32d9b345429bb1cd2b6ab241e2ee5c91e1e",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 紫脈の呪傷防壁: 呪い傷の基礎壁。大きな黒石へ細い紫灰鉱脈が走る非発光の防壁。 Material: violet-veined curse barricade. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one dense load-bearing material suitable for one shared surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "aa2188b6bd162d0b46e75812968ec32d9b345429bb1cd2b6ab241e2ee5c91e1e",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "紫脈が発光・中央収束せず、厚い防壁の表面として確認。"
+      }
+    },
+    {
+      "id": "shadow-wall-salt-mortared-curse-seal",
+      "runtimeId": "wall-07",
+      "kind": "wall",
+      "slot": 7,
+      "name": "塩モルタルの呪印壁",
+      "description": "呪い傷の特徴壁。淡い冷灰の封印モルタルで厚い炭青石を結合した封鎖壁。",
+      "material": "salt-mortared curse seal masonry",
+      "localeRoles": [
+        "curse-wound",
+        "feature"
+      ],
+      "connectGroup": "shadow-wall-curse-wound",
+      "source": {
+        "id": "shadow-wall-salt-mortared-curse-seal-source-v1",
+        "path": "sources/wall-salt-mortared-curse-seal-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "c1bcafb7a626ac16ca55c9de0c873642ad0108cb6b8c7ea1ebe56b923249466c",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 塩モルタルの呪印壁: 呪い傷の特徴壁。淡い冷灰の封印モルタルで厚い炭青石を結合した封鎖壁。 Material: salt-mortared curse seal masonry. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one dense load-bearing material suitable for one shared surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "c1bcafb7a626ac16ca55c9de0c873642ad0108cb6b8c7ea1ebe56b923249466c",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "三つの不採用案後、粒・泡・渦を除き、平坦な封印モルタルと厚石だけの版を確認。"
+      }
+    },
+    {
+      "id": "shadow-wall-black-glass-ward-bulwark",
+      "runtimeId": "wall-08",
+      "kind": "wall",
+      "slot": 8,
+      "name": "黒曜質の護壁",
+      "description": "呪い傷の経年壁。艶を抑えた黒曜質石塊と鉱物目地からなる古い護壁。",
+      "material": "matte black-glass ward bulwark",
+      "localeRoles": [
+        "curse-wound",
+        "aged"
+      ],
+      "connectGroup": "shadow-wall-curse-wound",
+      "source": {
+        "id": "shadow-wall-black-glass-ward-bulwark-source-v1",
+        "path": "sources/wall-black-glass-ward-bulwark-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "e1633c2bc2ebf61644f8385bd74aa7f16dc820a2f9abac98cce500bff0d640bd",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 黒曜質の護壁: 呪い傷の経年壁。艶を抑えた黒曜質石塊と鉱物目地からなる古い護壁。 Material: matte black-glass ward bulwark. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one dense load-bearing material suitable for one shared surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "e1633c2bc2ebf61644f8385bd74aa7f16dc820a2f9abac98cce500bff0d640bd",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "黒面が空洞や穴ではなく、不透明な荷重石として読めることを確認。"
+      }
+    },
+    {
+      "id": "shadow-wall-necropolis-ashlar",
+      "runtimeId": "wall-09",
+      "kind": "wall",
+      "slot": 9,
+      "name": "墓都の切石壁",
+      "description": "死都中核の基礎壁。大小の青黒切石を深い目地で噛み合わせた公共建築壁。",
+      "material": "necropolis blue-black ashlar",
+      "localeRoles": [
+        "dead-city",
+        "foundation"
+      ],
+      "connectGroup": "shadow-wall-dead-city",
+      "source": {
+        "id": "shadow-wall-necropolis-ashlar-source-v1",
+        "path": "sources/wall-necropolis-ashlar-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "1bee79bbb113c56dd2e03547ed235b79581b463d8fe853f893d7d14ba35d96d0",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 墓都の切石壁: 死都中核の基礎壁。大小の青黒切石を深い目地で噛み合わせた公共建築壁。 Material: necropolis blue-black ashlar. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one dense load-bearing material suitable for one shared surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "1bee79bbb113c56dd2e03547ed235b79581b463d8fe853f893d7d14ba35d96d0",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "大判切石と深い充填目地により、広場床より重く読めることを確認。"
+      }
+    },
+    {
+      "id": "shadow-wall-iron-buttressed-necropolis",
+      "runtimeId": "wall-10",
+      "kind": "wall",
+      "slot": 10,
+      "name": "鉄控えの墓都壁",
+      "description": "死都中核の特徴壁。短い鉄控えと鋲板で不規則な大石を局所補強した壁。",
+      "material": "iron-buttressed necropolis masonry",
+      "localeRoles": [
+        "dead-city",
+        "feature"
+      ],
+      "connectGroup": "shadow-wall-dead-city",
+      "source": {
+        "id": "shadow-wall-iron-buttressed-necropolis-source-v1",
+        "path": "sources/wall-iron-buttressed-necropolis-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "c2e525c3a5794bbb7b0987fbdc0a347c69f1b19a2bd71763e157180b87b606ff",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 鉄控えの墓都壁: 死都中核の特徴壁。短い鉄控えと鋲板で不規則な大石を局所補強した壁。 Material: iron-buttressed necropolis masonry. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one dense load-bearing material suitable for one shared surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "c2e525c3a5794bbb7b0987fbdc0a347c69f1b19a2bd71763e157180b87b606ff",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初稿の水平段を退け、不規則石と短い金具だけに修正した版を確認。"
+      }
+    },
+    {
+      "id": "shadow-wall-lime-bloom-aged-necropolis",
+      "runtimeId": "wall-11",
+      "kind": "wall",
+      "slot": 11,
+      "name": "石灰華の老墓都壁",
+      "description": "死都中核の経年壁。薄い石灰華と灰の堆積を持つ崩れかけの重い石壁。",
+      "material": "lime-bloom aged necropolis wall",
+      "localeRoles": [
+        "dead-city",
+        "aged"
+      ],
+      "connectGroup": "shadow-wall-dead-city",
+      "source": {
+        "id": "shadow-wall-lime-bloom-aged-necropolis-source-v1",
+        "path": "sources/wall-lime-bloom-aged-necropolis-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "8949265725921e22b79d127cd8f983203b51da86c5a09630cdb3228131305bd7",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 石灰華の老墓都壁: 死都中核の経年壁。薄い石灰華と灰の堆積を持つ崩れかけの重い石壁。 Material: lime-bloom aged necropolis wall. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one dense load-bearing material suitable for one shared surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "8949265725921e22b79d127cd8f983203b51da86c5a09630cdb3228131305bd7",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "鉱物皮膜が雪・発光・泡に見えず、壁の経年層として確認。"
+      }
+    },
+    {
+      "id": "shadow-wall-moon-silver-gatekeeper-masonry",
+      "runtimeId": "wall-12",
+      "kind": "wall",
+      "slot": 12,
+      "name": "月銀の門衛石壁",
+      "description": "月蝕門の基礎壁。月銀鉱を深く噛んだ大きな暗色花崗岩の門衛壁。",
+      "material": "moon-silver gatekeeper masonry",
+      "localeRoles": [
+        "eclipse-gate",
+        "foundation"
+      ],
+      "connectGroup": "shadow-wall-eclipse-gate",
+      "source": {
+        "id": "shadow-wall-moon-silver-gatekeeper-masonry-source-v1",
+        "path": "sources/wall-moon-silver-gatekeeper-masonry-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "d65e61f3f396b869ba1d1729b74756a0525d43249ea9f2b97f314fd1ecbce0d7",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 月銀の門衛石壁: 月蝕門の基礎壁。月銀鉱を深く噛んだ大きな暗色花崗岩の門衛壁。 Material: moon-silver gatekeeper masonry. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one dense load-bearing material suitable for one shared surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "d65e61f3f396b869ba1d1729b74756a0525d43249ea9f2b97f314fd1ecbce0d7",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "鈍い鉱物銀、大石の暗い外周、床舗装との差を確認。"
+      }
+    },
+    {
+      "id": "shadow-wall-eclipse-iron-clasped-gate",
+      "runtimeId": "wall-13",
+      "kind": "wall",
+      "slot": 13,
+      "name": "蝕鉄締結の門壁",
+      "description": "月蝕門の特徴壁。短い蝕鉄と鈍銀の金具で不規則な門石を締結する。",
+      "material": "eclipse-iron clasped gate masonry",
+      "localeRoles": [
+        "eclipse-gate",
+        "feature"
+      ],
+      "connectGroup": "shadow-wall-eclipse-gate",
+      "source": {
+        "id": "shadow-wall-eclipse-iron-clasped-gate-source-v1",
+        "path": "sources/wall-eclipse-iron-clasped-gate-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "599f97c303fd368076d02536e4f3089497610377c2c8cdb176fcf360e110d4ab",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 蝕鉄締結の門壁: 月蝕門の特徴壁。短い蝕鉄と鈍銀の金具で不規則な門石を締結する。 Material: eclipse-iron clasped gate masonry. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one dense load-bearing material suitable for one shared surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "599f97c303fd368076d02536e4f3089497610377c2c8cdb176fcf360e110d4ab",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "初稿の直交格子と刻印板を退け、石塊と短い局所金具へ修正した版を確認。"
+      }
+    },
+    {
+      "id": "shadow-wall-eclipse-weathered-ancient-gate",
+      "runtimeId": "wall-14",
+      "kind": "wall",
+      "slot": 14,
+      "name": "蝕候の古門壁",
+      "description": "月蝕門の経年壁。銀黒の酸化被膜と細かな蝕みを持つ一層の古い石組み。",
+      "material": "eclipse-weathered ancient gate masonry",
+      "localeRoles": [
+        "eclipse-gate",
+        "aged"
+      ],
+      "connectGroup": "shadow-wall-eclipse-gate",
+      "source": {
+        "id": "shadow-wall-eclipse-weathered-ancient-gate-source-v1",
+        "path": "sources/wall-eclipse-weathered-ancient-gate-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "e60c29ed31aeb362c5c05432129ac20d2029d0d2b1765932220c4ac9aaa5f3d2",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 蝕候の古門壁: 月蝕門の経年壁。銀黒の酸化被膜と細かな蝕みを持つ一層の古い石組み。 Material: eclipse-weathered ancient gate masonry. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one dense load-bearing material suitable for one shared surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "e60c29ed31aeb362c5c05432129ac20d2029d0d2b1765932220c4ac9aaa5f3d2",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "格子版と重なり瓦版を退け、一層の方向中立な密組積へ修正した版を確認。"
+      }
+    },
+    {
+      "id": "shadow-wall-origin-boundary-fused-black-silver",
+      "runtimeId": "wall-15",
+      "kind": "wall",
+      "slot": 15,
+      "name": "黒銀融合の原点境界壁",
+      "description": "世界原点とrealm境界だけに使う共有壁。黒石塊を鈍い銀灰鉱物が圧着した原初の不通過境界。",
+      "material": "fused black-silver origin-boundary wall",
+      "localeRoles": [
+        "shared",
+        "origin-boundary"
+      ],
+      "connectGroup": "shadow-shared-boundaries",
+      "source": {
+        "id": "shadow-wall-origin-boundary-fused-black-silver-source-v1",
+        "path": "sources/wall-origin-boundary-fused-black-silver-v1.png",
+        "tool": "OpenAI ImageGen",
+        "mode": "built-in",
+        "generatedAt": "2026-08-12",
+        "sha256": "31cac49742d888117a86a4b148508952ef3c440ea2ce76ee15a6106566821b15",
+        "prompt": "Use case: stylized-concept. Asset type: strict orthographic top-down tileable game wall material-family source. Create 黒銀融合の原点境界壁: 世界原点とrealm境界だけに使う共有壁。黒石塊を鈍い銀灰鉱物が圧着した原初の不通過境界。 Material: fused black-silver origin-boundary wall. Use the Shadow Realm style anchor only for palette, brushwork, scale, and mood. Keep one dense load-bearing material suitable for one shared surface across all 47 BLOB connection masks, uniform scale, neutral diffuse overhead light, and clear 48px readability. No horizon, perspective, scene composition, dominant center, complete circle, radial symmetry, mirrored or kaleidoscopic motif, text, letters, runes, characters, props, watermark, logo, or recognizable IP.",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        },
+        "version": 1
+      },
+      "review": {
+        "status": "accepted",
+        "reviewer": "Codex",
+        "reviewedAt": "2026-08-12",
+        "sourceSha256": "31cac49742d888117a86a4b148508952ef3c440ea2ce76ee15a6106566821b15",
+        "checks": {
+          "semanticMatch": true,
+          "strictTopDown": true,
+          "wallReadable": true,
+          "singleMaterial": true,
+          "repeatSuitable": true,
+          "noTextOrWatermark": true,
+          "noPeopleOrIp": true
+        },
+        "notes": "銀筋は非発光・非収束で、大石塊を圧着する境界壁として確認。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,3321 @@
+{
+  "schemaVersion": "mme-category-additions-v3",
+  "records": [
+    {
+      "schemaVersion": "mme-category-addition-proof-v3",
+      "predecessor": {
+        "id": "mega-mega-expansion-t02",
+        "version": "0.1.0",
+        "integrity": "d2d0060326dee49d77182ce741d8070ae073a8dd495e5d787c31887c2848983d"
+      },
+      "successor": {
+        "id": "mega-mega-expansion-t02",
+        "version": "0.1.0",
+        "integrity": "c0272f5986d557a2429f3e7393688ed6074abfc4ebdbe6f76c12b273ed0fe7a1"
+      },
+      "permittedFeatureAdditions": [
+        "filtered-decorations-v1"
+      ],
+      "pipelineExecutionIdentities": [
+        {
+          "worldId": "mme-02-02",
+          "resourceId": "mega-mega-expansion-t02:pl07-root-aquifer",
+          "dependencyVersions": [
+            {
+              "packId": "mega-mega-expansion-core",
+              "version": "1.0.0",
+              "integrity": "008235381cd049ab93fd34326660133c132a9ce6fd0b0a4494a9b8116f155ba9"
+            },
+            {
+              "packId": "worldgen-biomes",
+              "version": "0.3.0",
+              "integrity": "0268d86aa4b30b84e52d9cd13cbee83b9de9fc6be3163a3946403e58d58464d2"
+            },
+            {
+              "packId": "worldgen-research-algorithms",
+              "version": "1.0.0",
+              "integrity": "078665d6bffa84a35b075a9f809ad55041be79f2d13a07f2f0d15d61176f9855"
+            },
+            {
+              "packId": "worldgen45-showcase",
+              "version": "1.0.0",
+              "integrity": "4992472ad7f167ecfc8b6fdee6324c45d34f989aafc2e0782f9c41e8a6f33152"
+            },
+            {
+              "packId": "yu-standard-tiles",
+              "version": "1.1.0",
+              "integrity": "aa6a5c76c6c639c593db04cbbccdc703feea556390f0f62ad9a709be0e59a899"
+            }
+          ],
+          "predecessorCanonicalDefinition": "{\"budget\":{\"cells\":36960,\"evaluations\":4096,\"iterations\":68,\"nodes\":7},\"definitionHash\":\"02201ea17fe3152b6e94ea313d3f292b348b2e32976087242d2fc4617e3f67f1\",\"description\":\"洞窟間接続: Wall-heavy cave regions are labelled, their centroids triangulated, and the Delaunay edges converted to paths and rasterised as an inter-cave connection mask.\",\"edges\":[{\"from\":{\"node\":\"domain\",\"port\":\"domain\"},\"to\":{\"node\":\"cave\",\"port\":\"domain\"}},{\"from\":{\"node\":\"cave\",\"port\":\"mask\"},\"to\":{\"node\":\"regions\",\"port\":\"mask\"}},{\"from\":{\"node\":\"regions\",\"port\":\"regions\"},\"to\":{\"node\":\"centroids\",\"port\":\"regions\"}},{\"from\":{\"node\":\"centroids\",\"port\":\"points\"},\"to\":{\"node\":\"delaunay\",\"port\":\"points\"}},{\"from\":{\"node\":\"delaunay\",\"port\":\"graph\"},\"to\":{\"node\":\"paths\",\"port\":\"graph\"}},{\"from\":{\"node\":\"paths\",\"port\":\"paths\"},\"to\":{\"node\":\"mask\",\"port\":\"paths\"}}],\"gameplayProjection\":{\"boundsAuthority\":\"execution-bounds\",\"kind\":\"binary-mask\",\"materialBinding\":\"host-semantic-projection\",\"output\":\"mask\",\"values\":{\"0\":\"wall\",\"1\":\"floor\"},\"version\":\"worldgen45-pipeline-gameplay-projection-v1\"},\"id\":\"mega-mega-expansion-t02:pl07-root-aquifer\",\"inputs\":{\"bounds\":\"region-bounds\"},\"localId\":\"pl07-root-aquifer\",\"minimumRuntime\":\"4.5.0\",\"name\":\"MME PL07 cave-CA→regions→centroids→Delaunay→paths→mask (T02)\",\"nodes\":[{\"adapter\":\"bounds-to-tile-domain\",\"id\":\"domain\"},{\"id\":\"cave\",\"kernel\":\"worldgen-research-algorithms:cave-cellular-automata-kernel\",\"params\":{\"iterations\":4,\"wallChance\":0.55}},{\"adapter\":\"mask-to-regions\",\"id\":\"regions\"},{\"adapter\":\"regions-to-centroids\",\"id\":\"centroids\"},{\"id\":\"delaunay\",\"kernel\":\"worldgen-research-algorithms:delaunay-kernel\"},{\"adapter\":\"graph-to-paths\",\"id\":\"paths\"},{\"adapter\":\"paths-to-mask-v2\",\"id\":\"mask\"}],\"outputs\":{\"mask\":{\"node\":\"mask\",\"port\":\"mask\",\"type\":\"binary-mask\"}},\"packFeatures\":[\"algorithm-kernels-v1\",\"algorithm-pipelines-v1\",\"macro-landmass-v1\",\"environmental-fields-v1\",\"macro-feature-network-v1\",\"biome-architecture-v1\",\"ecotone-v1\",\"world-geography-v1\",\"fixed-geography-v1\",\"core-procedural-assets-v1\",\"visual-recipes-v1\"],\"packId\":\"mega-mega-expansion-t02\",\"resourceType\":\"algorithmPipeline\"}",
+          "successorCanonicalDefinition": "{\"budget\":{\"cells\":36960,\"evaluations\":4096,\"iterations\":68,\"nodes\":7},\"definitionHash\":\"02201ea17fe3152b6e94ea313d3f292b348b2e32976087242d2fc4617e3f67f1\",\"description\":\"洞窟間接続: Wall-heavy cave regions are labelled, their centroids triangulated, and the Delaunay edges converted to paths and rasterised as an inter-cave connection mask.\",\"edges\":[{\"from\":{\"node\":\"domain\",\"port\":\"domain\"},\"to\":{\"node\":\"cave\",\"port\":\"domain\"}},{\"from\":{\"node\":\"cave\",\"port\":\"mask\"},\"to\":{\"node\":\"regions\",\"port\":\"mask\"}},{\"from\":{\"node\":\"regions\",\"port\":\"regions\"},\"to\":{\"node\":\"centroids\",\"port\":\"regions\"}},{\"from\":{\"node\":\"centroids\",\"port\":\"points\"},\"to\":{\"node\":\"delaunay\",\"port\":\"points\"}},{\"from\":{\"node\":\"delaunay\",\"port\":\"graph\"},\"to\":{\"node\":\"paths\",\"port\":\"graph\"}},{\"from\":{\"node\":\"paths\",\"port\":\"paths\"},\"to\":{\"node\":\"mask\",\"port\":\"paths\"}}],\"gameplayProjection\":{\"boundsAuthority\":\"execution-bounds\",\"kind\":\"binary-mask\",\"materialBinding\":\"host-semantic-projection\",\"output\":\"mask\",\"values\":{\"0\":\"wall\",\"1\":\"floor\"},\"version\":\"worldgen45-pipeline-gameplay-projection-v1\"},\"id\":\"mega-mega-expansion-t02:pl07-root-aquifer\",\"inputs\":{\"bounds\":\"region-bounds\"},\"localId\":\"pl07-root-aquifer\",\"minimumRuntime\":\"4.5.0\",\"name\":\"MME PL07 cave-CA→regions→centroids→Delaunay→paths→mask (T02)\",\"nodes\":[{\"adapter\":\"bounds-to-tile-domain\",\"id\":\"domain\"},{\"id\":\"cave\",\"kernel\":\"worldgen-research-algorithms:cave-cellular-automata-kernel\",\"params\":{\"iterations\":4,\"wallChance\":0.55}},{\"adapter\":\"mask-to-regions\",\"id\":\"regions\"},{\"adapter\":\"regions-to-centroids\",\"id\":\"centroids\"},{\"id\":\"delaunay\",\"kernel\":\"worldgen-research-algorithms:delaunay-kernel\"},{\"adapter\":\"graph-to-paths\",\"id\":\"paths\"},{\"adapter\":\"paths-to-mask-v2\",\"id\":\"mask\"}],\"outputs\":{\"mask\":{\"node\":\"mask\",\"port\":\"mask\",\"type\":\"binary-mask\"}},\"packFeatures\":[\"algorithm-kernels-v1\",\"algorithm-pipelines-v1\",\"macro-landmass-v1\",\"environmental-fields-v1\",\"macro-feature-network-v1\",\"biome-architecture-v1\",\"ecotone-v1\",\"world-geography-v1\",\"fixed-geography-v1\",\"core-procedural-assets-v1\",\"visual-recipes-v1\",\"filtered-decorations-v1\"],\"packId\":\"mega-mega-expansion-t02\",\"resourceType\":\"algorithmPipeline\"}",
+          "predecessorCanonicalSha256": "3dbf9c0c4364161a564f90ae9408c4dd1b437990ddda825e7ef2518583f55a13",
+          "successorCanonicalSha256": "757421182be66eb792629d44e51e19796e04fbe20cf2fc7cefd0e45e6bcb9f89",
+          "solePermittedMaterializedDifference": "packFeatures: exact proved additive declaration"
+        },
+        {
+          "worldId": "mme-02-03",
+          "resourceId": "mega-mega-expansion-t02:pl13-sap-city",
+          "dependencyVersions": [
+            {
+              "packId": "mega-mega-expansion-core",
+              "version": "1.0.0",
+              "integrity": "008235381cd049ab93fd34326660133c132a9ce6fd0b0a4494a9b8116f155ba9"
+            },
+            {
+              "packId": "worldgen-biomes",
+              "version": "0.3.0",
+              "integrity": "0268d86aa4b30b84e52d9cd13cbee83b9de9fc6be3163a3946403e58d58464d2"
+            },
+            {
+              "packId": "worldgen-research-algorithms",
+              "version": "1.0.0",
+              "integrity": "078665d6bffa84a35b075a9f809ad55041be79f2d13a07f2f0d15d61176f9855"
+            },
+            {
+              "packId": "worldgen45-showcase",
+              "version": "1.0.0",
+              "integrity": "4992472ad7f167ecfc8b6fdee6324c45d34f989aafc2e0782f9c41e8a6f33152"
+            },
+            {
+              "packId": "yu-standard-tiles",
+              "version": "1.1.0",
+              "integrity": "aa6a5c76c6c639c593db04cbbccdc703feea556390f0f62ad9a709be0e59a899"
+            }
+          ],
+          "predecessorCanonicalDefinition": "{\"budget\":{\"candidates\":196608,\"cells\":5248,\"nodes\":2,\"steps\":12208},\"definitionHash\":\"380ad9b1eb5a847abdfc0a31a76d775d895bef9e30dd83a9378a3d9405fccc3c\",\"description\":\"密集構造: Many small rooms are packed area-descending from the patch corner with a one-cell margin, then joined by single-width corridors: a dense block of small chambers, not a few large halls.\",\"edges\":[{\"from\":{\"node\":\"packing\",\"port\":\"rooms\"},\"to\":{\"node\":\"corridor\",\"port\":\"rooms\"}}],\"gameplayProjection\":{\"boundsAuthority\":\"execution-bounds\",\"kind\":\"tile-map\",\"materialBinding\":\"host-semantic-projection\",\"output\":\"map\",\"values\":{\"0\":\"wall\",\"1\":\"floor\"},\"version\":\"worldgen45-pipeline-gameplay-projection-v1\"},\"id\":\"mega-mega-expansion-t02:pl13-sap-city\",\"inputs\":{\"bounds\":\"region-bounds\"},\"localId\":\"pl13-sap-city\",\"minimumRuntime\":\"4.5.0\",\"name\":\"MME PL13 room-packing→room-corridor (T02)\",\"nodes\":[{\"id\":\"packing\",\"kernel\":\"worldgen-research-algorithms:room-packing-kernel\",\"params\":{\"margin\":1,\"maxCandidates\":196608,\"maxRoomHeight\":5,\"maxRoomWidth\":6,\"minRoomHeight\":3,\"minRoomWidth\":3,\"roomCount\":96}},{\"id\":\"corridor\",\"kernel\":\"worldgen-research-algorithms:room-corridor-kernel\",\"params\":{\"corridorWidth\":1}}],\"outputs\":{\"map\":{\"node\":\"corridor\",\"port\":\"map\",\"type\":\"tile-map\"},\"rooms\":{\"node\":\"packing\",\"port\":\"rooms\",\"type\":\"room-set\"}},\"packFeatures\":[\"algorithm-kernels-v1\",\"algorithm-pipelines-v1\",\"macro-landmass-v1\",\"environmental-fields-v1\",\"macro-feature-network-v1\",\"biome-architecture-v1\",\"ecotone-v1\",\"world-geography-v1\",\"fixed-geography-v1\",\"core-procedural-assets-v1\",\"visual-recipes-v1\"],\"packId\":\"mega-mega-expansion-t02\",\"resourceType\":\"algorithmPipeline\"}",
+          "successorCanonicalDefinition": "{\"budget\":{\"candidates\":196608,\"cells\":5248,\"nodes\":2,\"steps\":12208},\"definitionHash\":\"380ad9b1eb5a847abdfc0a31a76d775d895bef9e30dd83a9378a3d9405fccc3c\",\"description\":\"密集構造: Many small rooms are packed area-descending from the patch corner with a one-cell margin, then joined by single-width corridors: a dense block of small chambers, not a few large halls.\",\"edges\":[{\"from\":{\"node\":\"packing\",\"port\":\"rooms\"},\"to\":{\"node\":\"corridor\",\"port\":\"rooms\"}}],\"gameplayProjection\":{\"boundsAuthority\":\"execution-bounds\",\"kind\":\"tile-map\",\"materialBinding\":\"host-semantic-projection\",\"output\":\"map\",\"values\":{\"0\":\"wall\",\"1\":\"floor\"},\"version\":\"worldgen45-pipeline-gameplay-projection-v1\"},\"id\":\"mega-mega-expansion-t02:pl13-sap-city\",\"inputs\":{\"bounds\":\"region-bounds\"},\"localId\":\"pl13-sap-city\",\"minimumRuntime\":\"4.5.0\",\"name\":\"MME PL13 room-packing→room-corridor (T02)\",\"nodes\":[{\"id\":\"packing\",\"kernel\":\"worldgen-research-algorithms:room-packing-kernel\",\"params\":{\"margin\":1,\"maxCandidates\":196608,\"maxRoomHeight\":5,\"maxRoomWidth\":6,\"minRoomHeight\":3,\"minRoomWidth\":3,\"roomCount\":96}},{\"id\":\"corridor\",\"kernel\":\"worldgen-research-algorithms:room-corridor-kernel\",\"params\":{\"corridorWidth\":1}}],\"outputs\":{\"map\":{\"node\":\"corridor\",\"port\":\"map\",\"type\":\"tile-map\"},\"rooms\":{\"node\":\"packing\",\"port\":\"rooms\",\"type\":\"room-set\"}},\"packFeatures\":[\"algorithm-kernels-v1\",\"algorithm-pipelines-v1\",\"macro-landmass-v1\",\"environmental-fields-v1\",\"macro-feature-network-v1\",\"biome-architecture-v1\",\"ecotone-v1\",\"world-geography-v1\",\"fixed-geography-v1\",\"core-procedural-assets-v1\",\"visual-recipes-v1\",\"filtered-decorations-v1\"],\"packId\":\"mega-mega-expansion-t02\",\"resourceType\":\"algorithmPipeline\"}",
+          "predecessorCanonicalSha256": "a40ab5bf9503fe484039dc4bf50d21c2ecdcee95699690eaf80c7c61e4fa7793",
+          "successorCanonicalSha256": "0b89b73d188c85ceebee613125d8f55c350fc0b5274aeddf4e499d40d61a6172",
+          "solePermittedMaterializedDifference": "packFeatures: exact proved additive declaration"
+        }
+      ],
+      "resources": [
+        {
+          "resourceType": "biome",
+          "resourceId": "mega-mega-expansion-t02:t02-root-grass",
+          "canonicalSha256": "2fc19471785f41e741168c509f5326ae0357603e0449fb18a5d6eaacdc3817a9",
+          "runtimeCanonicalSha256": "eefaae70cf3c73487d2934b146c13b31bcac4d093b6741921c4435f5dac399d3"
+        },
+        {
+          "resourceType": "biome",
+          "resourceId": "mega-mega-expansion-t02:t02-root-bark",
+          "canonicalSha256": "29cbc8bafbf519eba6654474766b299a975507c1bbd3b7adee9bf26a79b2b170",
+          "runtimeCanonicalSha256": "85852c0004a5ff46a1e9b5ef1ea63e22f6c75b1293a0ecf14cfc2c45298f8f07"
+        },
+        {
+          "resourceType": "biome",
+          "resourceId": "mega-mega-expansion-t02:t02-root-shade",
+          "canonicalSha256": "523f6200b099fde8ca66a1bfa7549695387d08ce4bfeda630f48136c33f07e00",
+          "runtimeCanonicalSha256": "305b759265c4b2288060a5aef1a9a26e9d9ef648faf48d8235f51eacb0388d3d"
+        },
+        {
+          "resourceType": "biome",
+          "resourceId": "mega-mega-expansion-t02:t02-mycelial-soil",
+          "canonicalSha256": "1f3486fb25977e4ca3c5870f3525f178635b811f9ae8aad71fa4447e20b4b675",
+          "runtimeCanonicalSha256": "9069007ae9c6f5a25ce44f2115555a21ef153954db51291bbd5060e3b4905d54"
+        },
+        {
+          "resourceType": "biome",
+          "resourceId": "mega-mega-expansion-t02:t02-root-water",
+          "canonicalSha256": "58182f995b4b92253131c8610675ed00d4824ba7c13954d945a2585d4953b311",
+          "runtimeCanonicalSha256": "b6d66d5200cb2bcf64cbd3d8534ff7920d21c6ab341fd419803b66a48d63618d"
+        },
+        {
+          "resourceType": "biome",
+          "resourceId": "mega-mega-expansion-t02:t02-sap-gallery",
+          "canonicalSha256": "8f276b4433e9398ecdf8715ed717f042ddf9ac1292f1accbcdd544f10ec23d5d",
+          "runtimeCanonicalSha256": "886465c6e6dfa886bd3f76610e0d5a92eb2bf3ccf9563518b039952e288b1f9f"
+        },
+        {
+          "resourceType": "biome",
+          "resourceId": "mega-mega-expansion-t02:t02-hollow-town",
+          "canonicalSha256": "a81bbd8cb3e9e31b4f4f47a92b47619e9d4b5e5132898273d32d1ab4a6cf4718",
+          "runtimeCanonicalSha256": "3fc94e67fd0b568b1da463473b863fc12d1f3cd9dd8b75bec1cb523620f0fc81"
+        },
+        {
+          "resourceType": "visualScene",
+          "resourceId": "mega-mega-expansion-t02:vs-t02-a",
+          "canonicalSha256": "6d7b0a6fd2bb59de37773a5de813fc23a7cba2a4d3dd7cbef8cb1e1ec88932fe",
+          "runtimeCanonicalSha256": "6d7b0a6fd2bb59de37773a5de813fc23a7cba2a4d3dd7cbef8cb1e1ec88932fe"
+        },
+        {
+          "resourceType": "visualScene",
+          "resourceId": "mega-mega-expansion-t02:vs-t02-b",
+          "canonicalSha256": "2d96febd257d27571876f4632e3c143548ceb9013588a339de8e4ebafcb7cc9d",
+          "runtimeCanonicalSha256": "2d96febd257d27571876f4632e3c143548ceb9013588a339de8e4ebafcb7cc9d"
+        },
+        {
+          "resourceType": "visualScene",
+          "resourceId": "mega-mega-expansion-t02:vs-t02-c",
+          "canonicalSha256": "5e19f3a0200bc407e1e23d0c7a5afd1d257735bc2a2cd89cc0a8c1142f4587b9",
+          "runtimeCanonicalSha256": "5e19f3a0200bc407e1e23d0c7a5afd1d257735bc2a2cd89cc0a8c1142f4587b9"
+        },
+        {
+          "resourceType": "visualScene",
+          "resourceId": "mega-mega-expansion-t02:t02-root-aquifer",
+          "canonicalSha256": "7a0fa34d07e436c559daf1115e723de60fe343deca255cc74f6899ecf25422d6",
+          "runtimeCanonicalSha256": "7a0fa34d07e436c559daf1115e723de60fe343deca255cc74f6899ecf25422d6"
+        },
+        {
+          "resourceType": "visualScene",
+          "resourceId": "mega-mega-expansion-t02:t02-sap-city",
+          "canonicalSha256": "ab7961013e2d9ea1342eb49326acf4b1e006e936d4de4e9fcc28f7152a5b3990",
+          "runtimeCanonicalSha256": "ab7961013e2d9ea1342eb49326acf4b1e006e936d4de4e9fcc28f7152a5b3990"
+        },
+        {
+          "resourceType": "decorationSet",
+          "resourceId": "mega-mega-expansion-t02:ds-t02-root-knees",
+          "canonicalSha256": "9cdab15010833b51d441a09a20d24a460770b7f29ee5e96fd5bd881a67c3a7cc",
+          "runtimeCanonicalSha256": "9cdab15010833b51d441a09a20d24a460770b7f29ee5e96fd5bd881a67c3a7cc"
+        },
+        {
+          "resourceType": "decorationSet",
+          "resourceId": "mega-mega-expansion-t02:ds-t02-root-moss",
+          "canonicalSha256": "e062ef4a0e5027caf0fdff8abd48726e1f737e5a1eeda2db5e5a4ef6befeb1fa",
+          "runtimeCanonicalSha256": "e062ef4a0e5027caf0fdff8abd48726e1f737e5a1eeda2db5e5a4ef6befeb1fa"
+        },
+        {
+          "resourceType": "decorationSet",
+          "resourceId": "mega-mega-expansion-t02:ds-t02-sap-lights",
+          "canonicalSha256": "1bc6ea74670f89481c891e3568d97cc79198274fb0403c7cb5245f9e0dcf4785",
+          "runtimeCanonicalSha256": "1bc6ea74670f89481c891e3568d97cc79198274fb0403c7cb5245f9e0dcf4785"
+        },
+        {
+          "resourceType": "decorationSet",
+          "resourceId": "mega-mega-expansion-t02:ds-t02-hollow-fungi",
+          "canonicalSha256": "9e567df9481c5f7b29a35bbac014509e96c86219fe126788d51eb790a745ec31",
+          "runtimeCanonicalSha256": "9e567df9481c5f7b29a35bbac014509e96c86219fe126788d51eb790a745ec31"
+        },
+        {
+          "resourceType": "decorationSet",
+          "resourceId": "mega-mega-expansion-t02:ds-t02-crown-blooms",
+          "canonicalSha256": "a601e4b39f7c5e2de8928e2d2c433417892569d79aca0e6d6011417fad38cc6e",
+          "runtimeCanonicalSha256": "a601e4b39f7c5e2de8928e2d2c433417892569d79aca0e6d6011417fad38cc6e"
+        },
+        {
+          "resourceType": "decorationSet",
+          "resourceId": "mega-mega-expansion-t02:ds-t02-crown-buds",
+          "canonicalSha256": "93c491e1fc808224e8ec1bdd47f5eb4709682a5cf6aeabf8e7662712781f9bc5",
+          "runtimeCanonicalSha256": "93c491e1fc808224e8ec1bdd47f5eb4709682a5cf6aeabf8e7662712781f9bc5"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:st-t02-golden-ground",
+          "canonicalSha256": "cd323b6994b910f6f465bf3b0d3dcee50fe0015b50e7584425d26118f11ac33f",
+          "runtimeCanonicalSha256": "cd323b6994b910f6f465bf3b0d3dcee50fe0015b50e7584425d26118f11ac33f"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:st-t02-heartwood-floor",
+          "canonicalSha256": "2216372c8bc68d507919b4da82330ab9c00ff47dbba1ca775eabcda981eaa7d9",
+          "runtimeCanonicalSha256": "2216372c8bc68d507919b4da82330ab9c00ff47dbba1ca775eabcda981eaa7d9"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:st-t02-root-runs-x",
+          "canonicalSha256": "345df35ea87508762dd7198abed694d19153b45edbb85555e6d05135b53ea726",
+          "runtimeCanonicalSha256": "345df35ea87508762dd7198abed694d19153b45edbb85555e6d05135b53ea726"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:st-t02-root-runs-y",
+          "canonicalSha256": "9b911be3925dc315bed9e625a6e7f29de2f79a3c26891cd7d86ae674f03e9a4e",
+          "runtimeCanonicalSha256": "9b911be3925dc315bed9e625a6e7f29de2f79a3c26891cd7d86ae674f03e9a4e"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:st-t02-bark-mass",
+          "canonicalSha256": "7ce670dcc17426b952c85f00a087c0142e37bfe5d5f03ddf2f62b7c048b311c0",
+          "runtimeCanonicalSha256": "7ce670dcc17426b952c85f00a087c0142e37bfe5d5f03ddf2f62b7c048b311c0"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:st-t02-bark-grain",
+          "canonicalSha256": "389b005db6f2d70eb44a937577622faed43efa2a93b744272692d6c33a0783ea",
+          "runtimeCanonicalSha256": "389b005db6f2d70eb44a937577622faed43efa2a93b744272692d6c33a0783ea"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:st-t02-tree-rings",
+          "canonicalSha256": "ebad99039a0b7b85afa38245d7322455220c608e5f9d67bf33697e104e408838",
+          "runtimeCanonicalSha256": "ebad99039a0b7b85afa38245d7322455220c608e5f9d67bf33697e104e408838"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:st-t02-sap-pools",
+          "canonicalSha256": "937d5c392e236581d41fd77e046fb266a368e37f7af94c840e8970cbbbaa5074",
+          "runtimeCanonicalSha256": "937d5c392e236581d41fd77e046fb266a368e37f7af94c840e8970cbbbaa5074"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:st-t02-heartwood-grain",
+          "canonicalSha256": "30e3182414e2e10659b8e4fc29d0ceb6dae5fa3ce45eb44b6c8b1d8dc8f95738",
+          "runtimeCanonicalSha256": "30e3182414e2e10659b8e4fc29d0ceb6dae5fa3ce45eb44b6c8b1d8dc8f95738"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:st-t02-sap-veins",
+          "canonicalSha256": "9280501d0455c5324aefad10be84459f22e7bfca2d324046ce7cd5c59d6dca2c",
+          "runtimeCanonicalSha256": "9280501d0455c5324aefad10be84459f22e7bfca2d324046ce7cd5c59d6dca2c"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:st-t02-branch-walk",
+          "canonicalSha256": "de40572ef534f495c183cb3f705283d9c551192e892afb3f8b55cfdbf91be3c7",
+          "runtimeCanonicalSha256": "de40572ef534f495c183cb3f705283d9c551192e892afb3f8b55cfdbf91be3c7"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:st-t02-cloud-dust",
+          "canonicalSha256": "29c0f339095d60d4dfc8273a76705963af20e7745df737ef5ff796f97431499d",
+          "runtimeCanonicalSha256": "29c0f339095d60d4dfc8273a76705963af20e7745df737ef5ff796f97431499d"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:st-t02-petal-carpet",
+          "canonicalSha256": "f5e76a44c0af78f9108ddf80792994e81577becb5a678c46def054ebe7b369eb",
+          "runtimeCanonicalSha256": "f5e76a44c0af78f9108ddf80792994e81577becb5a678c46def054ebe7b369eb"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:st-t02-cloud-void",
+          "canonicalSha256": "8c0674d8c6a1fdf8fc512b275bf54cdf10528132c1cbcb7a74ea96cebdf9981c",
+          "runtimeCanonicalSha256": "8c0674d8c6a1fdf8fc512b275bf54cdf10528132c1cbcb7a74ea96cebdf9981c"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:st-t02-cloud-wisps",
+          "canonicalSha256": "14937e3f48c3e30d3cb2774d026c2f782b5f6336fe9f759ec06f1fdac9f06b1b",
+          "runtimeCanonicalSha256": "14937e3f48c3e30d3cb2774d026c2f782b5f6336fe9f759ec06f1fdac9f06b1b"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:t02-aquifer-water",
+          "canonicalSha256": "6140ad0f76a8692fa7da04243c66eec5004292047830d615acd58e0065beed45",
+          "runtimeCanonicalSha256": "6140ad0f76a8692fa7da04243c66eec5004292047830d615acd58e0065beed45"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:t02-aquifer-root",
+          "canonicalSha256": "db507fb9556d8fb1db0d6d8c50a27be7986e3ebf9d99306e7b2ffd14aba679eb",
+          "runtimeCanonicalSha256": "db507fb9556d8fb1db0d6d8c50a27be7986e3ebf9d99306e7b2ffd14aba679eb"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:t02-aquifer-mycelium",
+          "canonicalSha256": "6a5fb110a5641d66bef6dd337ba1895e9cc7d276ce396e6f0c77ad283f48b826",
+          "runtimeCanonicalSha256": "6a5fb110a5641d66bef6dd337ba1895e9cc7d276ce396e6f0c77ad283f48b826"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:t02-aquifer-bank",
+          "canonicalSha256": "94403697a9e3710d26df1e50c4b8e16e40d097f9f7b8e3c39a7092a31f48a311",
+          "runtimeCanonicalSha256": "94403697a9e3710d26df1e50c4b8e16e40d097f9f7b8e3c39a7092a31f48a311"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:t02-hollow-wall",
+          "canonicalSha256": "8357243c65531fab159963197f6feb42edd1eb203003cbc7c62652cde6f5a85b",
+          "runtimeCanonicalSha256": "8357243c65531fab159963197f6feb42edd1eb203003cbc7c62652cde6f5a85b"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:t02-hollow-sap",
+          "canonicalSha256": "b871dda44f2232d5074f59a7da23c1e33ed8270333878cf66c9d91aaf0076df8",
+          "runtimeCanonicalSha256": "b871dda44f2232d5074f59a7da23c1e33ed8270333878cf66c9d91aaf0076df8"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:t02-hollow-gallery",
+          "canonicalSha256": "2721546f3dbef214baf79dd42bca5dc53a5e817d08080cc08c62389df6a5693e",
+          "runtimeCanonicalSha256": "2721546f3dbef214baf79dd42bca5dc53a5e817d08080cc08c62389df6a5693e"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:t02-hollow-town",
+          "canonicalSha256": "20ba0c3ca3fb3e91cb6e1fedf478635f7c4280b4fe8af6e3ac5bbfca86028fea",
+          "runtimeCanonicalSha256": "20ba0c3ca3fb3e91cb6e1fedf478635f7c4280b4fe8af6e3ac5bbfca86028fea"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:t02-hollow-passage",
+          "canonicalSha256": "9b4148537fdded907b6cabff4cf6b902c7c99ebeec6c950375acfd8619e503b4",
+          "runtimeCanonicalSha256": "9b4148537fdded907b6cabff4cf6b902c7c99ebeec6c950375acfd8619e503b4"
+        },
+        {
+          "resourceType": "surfaceTreatmentSet",
+          "resourceId": "mega-mega-expansion-t02:t02-hollow-bark",
+          "canonicalSha256": "8b354499879fc337f5a73474c0c8b4ea356e1d7fc4d8ce36e6e7ed87272c542e",
+          "runtimeCanonicalSha256": "8b354499879fc337f5a73474c0c8b4ea356e1d7fc4d8ce36e6e7ed87272c542e"
+        },
+        {
+          "resourceType": "particleEmitter",
+          "resourceId": "mega-mega-expansion-t02:pe-t02-pollen-rise",
+          "canonicalSha256": "564d7c112dfd9d5146c8e73e55e3feefbda2b7fdeaf8655a5d8cd20e3d825888",
+          "runtimeCanonicalSha256": "564d7c112dfd9d5146c8e73e55e3feefbda2b7fdeaf8655a5d8cd20e3d825888"
+        },
+        {
+          "resourceType": "particleEmitter",
+          "resourceId": "mega-mega-expansion-t02:pe-t02-sap-motes",
+          "canonicalSha256": "d3b43c64070c9ef85f2e282fc240d25934802cfe4ca269b5f9d849ad62d23b81",
+          "runtimeCanonicalSha256": "d3b43c64070c9ef85f2e282fc240d25934802cfe4ca269b5f9d849ad62d23b81"
+        },
+        {
+          "resourceType": "particleEmitter",
+          "resourceId": "mega-mega-expansion-t02:pe-t02-petal-fall",
+          "canonicalSha256": "3aec78ef96b0f4454921dd50d9450a035b0f2ccaa18134fef96e8702d4ae9824",
+          "runtimeCanonicalSha256": "3aec78ef96b0f4454921dd50d9450a035b0f2ccaa18134fef96e8702d4ae9824"
+        },
+        {
+          "resourceType": "algorithmPipeline",
+          "resourceId": "mega-mega-expansion-t02:pl07-root-aquifer",
+          "canonicalSha256": "02201ea17fe3152b6e94ea313d3f292b348b2e32976087242d2fc4617e3f67f1",
+          "runtimeCanonicalSha256": "02201ea17fe3152b6e94ea313d3f292b348b2e32976087242d2fc4617e3f67f1"
+        },
+        {
+          "resourceType": "algorithmPipeline",
+          "resourceId": "mega-mega-expansion-t02:pl13-sap-city",
+          "canonicalSha256": "380ad9b1eb5a847abdfc0a31a76d775d895bef9e30dd83a9378a3d9405fccc3c",
+          "runtimeCanonicalSha256": "380ad9b1eb5a847abdfc0a31a76d775d895bef9e30dd83a9378a3d9405fccc3c"
+        },
+        {
+          "resourceType": "macroLandmass",
+          "resourceId": "mega-mega-expansion-t02:tree-w01-landmass",
+          "canonicalSha256": "f08c932d8015e33e38fca40b8ae082604b86ca185534137b654590ed129c9bcb",
+          "runtimeCanonicalSha256": "f08c932d8015e33e38fca40b8ae082604b86ca185534137b654590ed129c9bcb"
+        },
+        {
+          "resourceType": "macroLandmass",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-landmass",
+          "canonicalSha256": "4cd0ff4e6bc2e105df5fd344d909ac08692577461fac346b2abfb9f84f34871b",
+          "runtimeCanonicalSha256": "4cd0ff4e6bc2e105df5fd344d909ac08692577461fac346b2abfb9f84f34871b"
+        },
+        {
+          "resourceType": "macroLandmass",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-landmass",
+          "canonicalSha256": "cc29125c8e437c79a3b8a14f2089fe90cda7f2e147df42dcf9da2600193cd1cc",
+          "runtimeCanonicalSha256": "cc29125c8e437c79a3b8a14f2089fe90cda7f2e147df42dcf9da2600193cd1cc"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w01-elevation",
+          "canonicalSha256": "e51ba9dd11a9519d5897cc036fc957d7e5c77acfe6bf94a74cd523fb13c81d06",
+          "runtimeCanonicalSha256": "e51ba9dd11a9519d5897cc036fc957d7e5c77acfe6bf94a74cd523fb13c81d06"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w01-temperature",
+          "canonicalSha256": "6970b4e75e6eb210f781e51f8d0ede2041552c8a888876bc90f469f1690c894f",
+          "runtimeCanonicalSha256": "6970b4e75e6eb210f781e51f8d0ede2041552c8a888876bc90f469f1690c894f"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w01-moisture",
+          "canonicalSha256": "fefbd0ae3ca7d1929168ecd99b5bc3f97e6a4202a90d180a806801538df32d84",
+          "runtimeCanonicalSha256": "fefbd0ae3ca7d1929168ecd99b5bc3f97e6a4202a90d180a806801538df32d84"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w01-continentality",
+          "canonicalSha256": "499a903929566295a41b2fd649c8cc077601a841b40ef7f2e86eec062d2e747c",
+          "runtimeCanonicalSha256": "499a903929566295a41b2fd649c8cc077601a841b40ef7f2e86eec062d2e747c"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w01-roughness",
+          "canonicalSha256": "be694717347c53b4d28b0c57040be5ea6b48171b6603c085d0244bc8315a6d09",
+          "runtimeCanonicalSha256": "be694717347c53b4d28b0c57040be5ea6b48171b6603c085d0244bc8315a6d09"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w01-x-trunk-rise",
+          "canonicalSha256": "0b7e2c91f14dc270daa241ee34f3e00012bf1bb6dec829a3e439b93d047825b5",
+          "runtimeCanonicalSha256": "0b7e2c91f14dc270daa241ee34f3e00012bf1bb6dec829a3e439b93d047825b5"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-elevation",
+          "canonicalSha256": "f10b5c405d9a414a2ab7b6fc9efa7ba221453af3b7494407a42739949af9cb94",
+          "runtimeCanonicalSha256": "f10b5c405d9a414a2ab7b6fc9efa7ba221453af3b7494407a42739949af9cb94"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-temperature",
+          "canonicalSha256": "3fc3b2a7de13aea47f2221621a3d39865332ba10ec40d5109072ff1b21ab4af0",
+          "runtimeCanonicalSha256": "3fc3b2a7de13aea47f2221621a3d39865332ba10ec40d5109072ff1b21ab4af0"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-moisture",
+          "canonicalSha256": "3dac234c3a1aff698041bb838f6a8847c30353fb1d3419f8859a847de156550c",
+          "runtimeCanonicalSha256": "3dac234c3a1aff698041bb838f6a8847c30353fb1d3419f8859a847de156550c"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-continentality",
+          "canonicalSha256": "8f6196dff48f877e536fdd3ab47c206b02d383a0f2cc30411e0af1b82fa10679",
+          "runtimeCanonicalSha256": "8f6196dff48f877e536fdd3ab47c206b02d383a0f2cc30411e0af1b82fa10679"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-roughness",
+          "canonicalSha256": "28a723a96c2e5c938a64de04e9689112d47de545a8cd1a73b59e94d78e8831eb",
+          "runtimeCanonicalSha256": "28a723a96c2e5c938a64de04e9689112d47de545a8cd1a73b59e94d78e8831eb"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-x-cave-base",
+          "canonicalSha256": "5e03500898ebafd91067011511743191f65ee68124c85eb60f46fd07ac21a575",
+          "runtimeCanonicalSha256": "5e03500898ebafd91067011511743191f65ee68124c85eb60f46fd07ac21a575"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-x-wall-a-n",
+          "canonicalSha256": "ca51027750da946ace00de5d9087d64c4e5c7c34183a3da5726b205188ec127c",
+          "runtimeCanonicalSha256": "ca51027750da946ace00de5d9087d64c4e5c7c34183a3da5726b205188ec127c"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-x-wall-b-n",
+          "canonicalSha256": "3103e2f3c15906e4ecac8664af4a66f3c7889140d22e3b6e5ea92337fbb9e4f6",
+          "runtimeCanonicalSha256": "3103e2f3c15906e4ecac8664af4a66f3c7889140d22e3b6e5ea92337fbb9e4f6"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-x-wall-a-lo",
+          "canonicalSha256": "4d89d09b0e38866546e7b0c99fec15b0c935fe2a84acaa83810744ecf327e552",
+          "runtimeCanonicalSha256": "4d89d09b0e38866546e7b0c99fec15b0c935fe2a84acaa83810744ecf327e552"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-x-wall-a-hr",
+          "canonicalSha256": "e0498e647e9415a32a1a6b440a46bfc0115d6e45318ee579d9c24e9435d6ffee",
+          "runtimeCanonicalSha256": "e0498e647e9415a32a1a6b440a46bfc0115d6e45318ee579d9c24e9435d6ffee"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-x-wall-a-hi",
+          "canonicalSha256": "f4730da2f51151a4f357a08eaa3ae735e63a845ffb0e1c8a56f6a5b9b088ae05",
+          "runtimeCanonicalSha256": "f4730da2f51151a4f357a08eaa3ae735e63a845ffb0e1c8a56f6a5b9b088ae05"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-x-wall-a",
+          "canonicalSha256": "adf76a89de89eadfd5826d10921e4d22f588188931025fa1db03f737b685c480",
+          "runtimeCanonicalSha256": "adf76a89de89eadfd5826d10921e4d22f588188931025fa1db03f737b685c480"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-x-wall-b-lo",
+          "canonicalSha256": "9bc69514d3c3a7363a99e823c1fe07c83d9744c4413b4989fc79002a59641306",
+          "runtimeCanonicalSha256": "9bc69514d3c3a7363a99e823c1fe07c83d9744c4413b4989fc79002a59641306"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-x-wall-b-hr",
+          "canonicalSha256": "76f3cb1020535e4c07ecab5a3e86133bddce107196e0836d74be389204e8745a",
+          "runtimeCanonicalSha256": "76f3cb1020535e4c07ecab5a3e86133bddce107196e0836d74be389204e8745a"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-x-wall-b-hi",
+          "canonicalSha256": "56b2c18a27846c7ebc4102345c0f78c83c4c2af68068eba03b0ba4c614377df0",
+          "runtimeCanonicalSha256": "56b2c18a27846c7ebc4102345c0f78c83c4c2af68068eba03b0ba4c614377df0"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-x-wall-b",
+          "canonicalSha256": "d7b49f8b3ffaaa5edeacb8b63450af159e3bdb59db28bcef2bfc8a007a2a67a3",
+          "runtimeCanonicalSha256": "d7b49f8b3ffaaa5edeacb8b63450af159e3bdb59db28bcef2bfc8a007a2a67a3"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-x-walls",
+          "canonicalSha256": "8d3375185e56a06f370a3067d59c3a1b4cbe3673bf41d79bc9df8c7ae24b227d",
+          "runtimeCanonicalSha256": "8d3375185e56a06f370a3067d59c3a1b4cbe3673bf41d79bc9df8c7ae24b227d"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-x-gap-n",
+          "canonicalSha256": "af60ed174dcc5bdf8cd2ee688999b1c476e55a9e96a792ec293aa526416ebb4e",
+          "runtimeCanonicalSha256": "af60ed174dcc5bdf8cd2ee688999b1c476e55a9e96a792ec293aa526416ebb4e"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-x-gap",
+          "canonicalSha256": "4aafc9f2468a1dba4c262ddc16eb03c9858837a1c0554045c2cde9423a2bf1a5",
+          "runtimeCanonicalSha256": "4aafc9f2468a1dba4c262ddc16eb03c9858837a1c0554045c2cde9423a2bf1a5"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-x-walls-gapped",
+          "canonicalSha256": "906911d14d1c80764388ac2850ea052dea1a710703cc6cc82aa2a2ab18971303",
+          "runtimeCanonicalSha256": "906911d14d1c80764388ac2850ea052dea1a710703cc6cc82aa2a2ab18971303"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-x-cavern",
+          "canonicalSha256": "ff4700ef195dc6b449620b641bd3dd04865c6a15d0fe7c1b0679bbaf5d64ccd3",
+          "runtimeCanonicalSha256": "ff4700ef195dc6b449620b641bd3dd04865c6a15d0fe7c1b0679bbaf5d64ccd3"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-elevation",
+          "canonicalSha256": "cc9c7126703e2eef1e053cae25323456fbe289f9d370a147e0e4e7ef4c3e51b0",
+          "runtimeCanonicalSha256": "cc9c7126703e2eef1e053cae25323456fbe289f9d370a147e0e4e7ef4c3e51b0"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-temperature",
+          "canonicalSha256": "8a7753d0bbd9260ea72dc018fc1c5b48c45f91d99dad78fa9592f5e95c545fc1",
+          "runtimeCanonicalSha256": "8a7753d0bbd9260ea72dc018fc1c5b48c45f91d99dad78fa9592f5e95c545fc1"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-moisture",
+          "canonicalSha256": "2f194066d90b15d435e89d722e2418880cb04f1d2f635c617184515eb673144d",
+          "runtimeCanonicalSha256": "2f194066d90b15d435e89d722e2418880cb04f1d2f635c617184515eb673144d"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-continentality",
+          "canonicalSha256": "1e3f846b179e0cf5cc4720dda1c63336be0f11bb01cffad2fa1a766a9b0b1dd1",
+          "runtimeCanonicalSha256": "1e3f846b179e0cf5cc4720dda1c63336be0f11bb01cffad2fa1a766a9b0b1dd1"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-roughness",
+          "canonicalSha256": "1e94d62f3b72ce24c3729b909d17f321feb298662e9760fd13b7b72ec120e147",
+          "runtimeCanonicalSha256": "1e94d62f3b72ce24c3729b909d17f321feb298662e9760fd13b7b72ec120e147"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-x-shell-outer-lo",
+          "canonicalSha256": "91fd4ede30896db5610ee91b1d3aef5a986cfb36a9ca1337ae0eca26a0651733",
+          "runtimeCanonicalSha256": "91fd4ede30896db5610ee91b1d3aef5a986cfb36a9ca1337ae0eca26a0651733"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-x-shell-outer-hr",
+          "canonicalSha256": "95a63b45db5d653956ca78d8047d50f8113f4680664dc708bc497d39be8dc052",
+          "runtimeCanonicalSha256": "95a63b45db5d653956ca78d8047d50f8113f4680664dc708bc497d39be8dc052"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-x-shell-outer-hi",
+          "canonicalSha256": "c5e6d7e06b8359f2a0b955c31d3ea8e35dc2a911f8bf41f6db27970af2b6ecfc",
+          "runtimeCanonicalSha256": "c5e6d7e06b8359f2a0b955c31d3ea8e35dc2a911f8bf41f6db27970af2b6ecfc"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-x-shell-outer",
+          "canonicalSha256": "fa48aa4efd44d04ad284587a7cd97e9aa6de1c784f257c21e14315543ce5bfcd",
+          "runtimeCanonicalSha256": "fa48aa4efd44d04ad284587a7cd97e9aa6de1c784f257c21e14315543ce5bfcd"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-x-shell-inner-lo",
+          "canonicalSha256": "efecb7e1ff8ced14328e321b5a5686ceaa4dc161ae1f157e5f18dad7d0e681b4",
+          "runtimeCanonicalSha256": "efecb7e1ff8ced14328e321b5a5686ceaa4dc161ae1f157e5f18dad7d0e681b4"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-x-shell-inner-hr",
+          "canonicalSha256": "6b4b089012015e77d5557a214ee4d1acda8805040ddd9d9fcbb7e85dac7f3d14",
+          "runtimeCanonicalSha256": "6b4b089012015e77d5557a214ee4d1acda8805040ddd9d9fcbb7e85dac7f3d14"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-x-shell-inner-hi",
+          "canonicalSha256": "144212b925bab6e012ffedac2d335da4f9406538dea8dc5e4d8713077f757763",
+          "runtimeCanonicalSha256": "144212b925bab6e012ffedac2d335da4f9406538dea8dc5e4d8713077f757763"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-x-shell-inner",
+          "canonicalSha256": "918e3838116ad888dd80ade349ce56e778ca81f0aa3b0c1d476705ba639aa998",
+          "runtimeCanonicalSha256": "918e3838116ad888dd80ade349ce56e778ca81f0aa3b0c1d476705ba639aa998"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-x-shells",
+          "canonicalSha256": "e0b4de11b093a418b908baa0e0cc22c7d788c187f64ee739ee4b0da1e4798c4f",
+          "runtimeCanonicalSha256": "e0b4de11b093a418b908baa0e0cc22c7d788c187f64ee739ee4b0da1e4798c4f"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-x-gate-n",
+          "canonicalSha256": "ebaa720dad52682296a1c8ce03c8b82ecdce4e6d6443a5f524a282c17ef75a0c",
+          "runtimeCanonicalSha256": "ebaa720dad52682296a1c8ce03c8b82ecdce4e6d6443a5f524a282c17ef75a0c"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-x-door-open",
+          "canonicalSha256": "200d4eeb7e1170d03ff27719dbd6f79ad119c20f275bfe720ff0859a3a7bbe88",
+          "runtimeCanonicalSha256": "200d4eeb7e1170d03ff27719dbd6f79ad119c20f275bfe720ff0859a3a7bbe88"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-x-gate",
+          "canonicalSha256": "a46617de06e5f700299fa3131fc27698c210b9e91c42fc19eb6559590fa2daeb",
+          "runtimeCanonicalSha256": "a46617de06e5f700299fa3131fc27698c210b9e91c42fc19eb6559590fa2daeb"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-x-shells-gated",
+          "canonicalSha256": "4d77108f5419b9493f70458c4966768b25e12205514f1211dd92e2110bfbd2f3",
+          "runtimeCanonicalSha256": "4d77108f5419b9493f70458c4966768b25e12205514f1211dd92e2110bfbd2f3"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-x-floor",
+          "canonicalSha256": "bc6027af779a39909267dbfa893cb5081e9a00da9a626a6a9d55f04b267d9794",
+          "runtimeCanonicalSha256": "bc6027af779a39909267dbfa893cb5081e9a00da9a626a6a9d55f04b267d9794"
+        },
+        {
+          "resourceType": "environmentalField",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-x-facility",
+          "canonicalSha256": "db83401fb69cc3564d7c507c73e0ddfbf97bececcd2b45b7437919560e82bc42",
+          "runtimeCanonicalSha256": "db83401fb69cc3564d7c507c73e0ddfbf97bececcd2b45b7437919560e82bc42"
+        },
+        {
+          "resourceType": "macroFeatureNetwork",
+          "resourceId": "mega-mega-expansion-t02:tree-w01-k1-coast",
+          "canonicalSha256": "644ada12e4828e999c35d742f6fe008c4032272022422174ddf659afbb367700",
+          "runtimeCanonicalSha256": "644ada12e4828e999c35d742f6fe008c4032272022422174ddf659afbb367700"
+        },
+        {
+          "resourceType": "macroFeatureNetwork",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-k1-coast",
+          "canonicalSha256": "376b62ce81d2ead840ef6cf5089c14fcbc75d3f2c01bda7470b0c04a3aa3286e",
+          "runtimeCanonicalSha256": "376b62ce81d2ead840ef6cf5089c14fcbc75d3f2c01bda7470b0c04a3aa3286e"
+        },
+        {
+          "resourceType": "macroFeatureNetwork",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-k1-ridge",
+          "canonicalSha256": "3c501b7a80fc7840df4ab4f0a4fa364e1c856427172b672a9bb1031d64f05f71",
+          "runtimeCanonicalSha256": "3c501b7a80fc7840df4ab4f0a4fa364e1c856427172b672a9bb1031d64f05f71"
+        },
+        {
+          "resourceType": "macroFeatureNetwork",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-k1-ridge",
+          "canonicalSha256": "6b899fc5be1322278c949fe34f463b5b19786eade27288905e18b96b87badfc7",
+          "runtimeCanonicalSha256": "6b899fc5be1322278c949fe34f463b5b19786eade27288905e18b96b87badfc7"
+        },
+        {
+          "resourceType": "macroFeatureNetwork",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-k2-trunk-circulation",
+          "canonicalSha256": "272328526d9f0f4d20ec064eae4828dd6ce4e0de1c7080ec19ad5fe2fbd2059c",
+          "runtimeCanonicalSha256": "272328526d9f0f4d20ec064eae4828dd6ce4e0de1c7080ec19ad5fe2fbd2059c"
+        },
+        {
+          "resourceType": "biomeArchitecture",
+          "resourceId": "mega-mega-expansion-t02:tree-w01-ecology",
+          "canonicalSha256": "ab394bdf07d6ba8db7b5cc6341a69a9abc3d3edde24671a2c12ced004d9982a2",
+          "runtimeCanonicalSha256": "ab394bdf07d6ba8db7b5cc6341a69a9abc3d3edde24671a2c12ced004d9982a2"
+        },
+        {
+          "resourceType": "biomeArchitecture",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-ecology",
+          "canonicalSha256": "9e1766787b1061fe29a55b82673594a2194623d9c36543b7c06b344fc373b94a",
+          "runtimeCanonicalSha256": "9e1766787b1061fe29a55b82673594a2194623d9c36543b7c06b344fc373b94a"
+        },
+        {
+          "resourceType": "biomeArchitecture",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-ecology",
+          "canonicalSha256": "0c49e2629707f8faae0db5f4c33f27e6e9659928e71a494e48a771415fb32d4e",
+          "runtimeCanonicalSha256": "0c49e2629707f8faae0db5f4c33f27e6e9659928e71a494e48a771415fb32d4e"
+        },
+        {
+          "resourceType": "worldGeography",
+          "resourceId": "mega-mega-expansion-t02:tree-w01-world",
+          "canonicalSha256": "b67b3e003d86ddbfa6200784d58dc2a61cc65bf5a3849898516ebd757b2a4799",
+          "runtimeCanonicalSha256": "b67b3e003d86ddbfa6200784d58dc2a61cc65bf5a3849898516ebd757b2a4799"
+        },
+        {
+          "resourceType": "worldGeography",
+          "resourceId": "mega-mega-expansion-t02:tree-w02-world",
+          "canonicalSha256": "80716c1b548e1a1728d77ea9f00bbf0a2ae4d0489f5f4cd3c68fac80d470880e",
+          "runtimeCanonicalSha256": "80716c1b548e1a1728d77ea9f00bbf0a2ae4d0489f5f4cd3c68fac80d470880e"
+        },
+        {
+          "resourceType": "worldGeography",
+          "resourceId": "mega-mega-expansion-t02:tree-w03-world",
+          "canonicalSha256": "680b156e4411695c5e18759982c46b1bf26026bc4bc5100dc3135eb136b8e067",
+          "runtimeCanonicalSha256": "680b156e4411695c5e18759982c46b1bf26026bc4bc5100dc3135eb136b8e067"
+        }
+      ],
+      "permittedArtifacts": [
+        {
+          "kind": "ROOT",
+          "worldId": "mme-02-01",
+          "compiledDescriptorSha256": "bed9b3a15ce059ba4db928d1434fd95d8776fbfd8201939a56eac3603cb3fa76",
+          "authoringDefinitionSha256": "bac324c471e8b47682b13e1b3796955e75b54493cb7051b2c5c40acb8d5b2544",
+          "rootDescriptorSha256": "bed9b3a15ce059ba4db928d1434fd95d8776fbfd8201939a56eac3603cb3fa76"
+        },
+        {
+          "kind": "STAGE_LEAF",
+          "stageId": "t02-w01-stage-1",
+          "variantId": "t02-w01-physical-1",
+          "worldId": "mme-02-01",
+          "compiledDescriptorSha256": "d7e4beeedf7e189371f08877751040e4abc6886223f91ff99e43bac53be2633f",
+          "authoringDefinitionSha256": "f6afa1ce49d8164052dd1e9e50af35c494ec44cd75d35b08468423c5e136dd8d",
+          "rootDescriptorSha256": "bed9b3a15ce059ba4db928d1434fd95d8776fbfd8201939a56eac3603cb3fa76"
+        },
+        {
+          "kind": "STAGE_LEAF",
+          "stageId": "t02-w01-stage-2",
+          "variantId": "t02-w01-physical-2",
+          "worldId": "mme-02-01",
+          "compiledDescriptorSha256": "bb0544ba0a5c97f599000a723d8c589521175684686a37ba2d63add06153af30",
+          "authoringDefinitionSha256": "f179bb3e9004bed2da30db5592bd212c271ae8bf2bfa190565a40d7037218bfa",
+          "rootDescriptorSha256": "bed9b3a15ce059ba4db928d1434fd95d8776fbfd8201939a56eac3603cb3fa76"
+        },
+        {
+          "kind": "STAGE_LEAF",
+          "stageId": "t02-w01-stage-3",
+          "variantId": "t02-w01-physical-3",
+          "worldId": "mme-02-01",
+          "compiledDescriptorSha256": "75283bae7334e6a63144440f24bd9625c5705558a333bfaebcc6bd62920ea40f",
+          "authoringDefinitionSha256": "e32736d117a5c09cd2d9040c68a951f76241930fc23fe87ffcacbf13a016abc5",
+          "rootDescriptorSha256": "bed9b3a15ce059ba4db928d1434fd95d8776fbfd8201939a56eac3603cb3fa76"
+        },
+        {
+          "kind": "ROOT",
+          "worldId": "mme-02-02",
+          "compiledDescriptorSha256": "53d8823086804462f4231e20a07845f5dd006bf10c55d219e8e04529a4f1f31e",
+          "authoringDefinitionSha256": "54f4ef3b9136be614072f97b8c541d4062d54c8124c56c5b2a542fc9251dcd2d",
+          "rootDescriptorSha256": "53d8823086804462f4231e20a07845f5dd006bf10c55d219e8e04529a4f1f31e"
+        },
+        {
+          "kind": "STAGE_LEAF",
+          "stageId": "t02-w02-stage-1",
+          "variantId": "t02-w02-physical-1",
+          "worldId": "mme-02-02",
+          "compiledDescriptorSha256": "4410c0e0ae6132363bc3eed55352361f352721cf82d6d6c33193c9b57dedc17d",
+          "authoringDefinitionSha256": "8f8deb5b4c880c838057a3e7177977e5d022a0d298dc70713967db23955c1a6d",
+          "rootDescriptorSha256": "53d8823086804462f4231e20a07845f5dd006bf10c55d219e8e04529a4f1f31e"
+        },
+        {
+          "kind": "STAGE_LEAF",
+          "stageId": "t02-w02-stage-2",
+          "variantId": "t02-w02-physical-2",
+          "worldId": "mme-02-02",
+          "compiledDescriptorSha256": "47bd0fa3d4d1430cac56777f87a8ef776b5dda7f099b67f5ae91ccd2bea9700e",
+          "authoringDefinitionSha256": "2f0a37bd91a1756cb815e0a33293711792a209ebfdd35dc5fd6cd9a0309a369e",
+          "rootDescriptorSha256": "53d8823086804462f4231e20a07845f5dd006bf10c55d219e8e04529a4f1f31e"
+        },
+        {
+          "kind": "STAGE_LEAF",
+          "stageId": "t02-w02-stage-3",
+          "variantId": "t02-w02-physical-3",
+          "worldId": "mme-02-02",
+          "compiledDescriptorSha256": "3e3ef5c35cc786e0ed9d99e251c358ec278ee089e089d4ed9710f4a7233e021a",
+          "authoringDefinitionSha256": "ef4d89985faa1bcd6fa704ee99a24718610cb349146d4d4a5be34297e9bcbcca",
+          "rootDescriptorSha256": "53d8823086804462f4231e20a07845f5dd006bf10c55d219e8e04529a4f1f31e"
+        },
+        {
+          "kind": "ROOT",
+          "worldId": "mme-02-03",
+          "compiledDescriptorSha256": "e36c6f1d8d6f3844dcfac560e60a3fa6bb6cf56e2de4757ab19e45c742e3a387",
+          "authoringDefinitionSha256": "b05d3a204051b629f7783a42e2e5b1205cc76ea8113e817288100917d02ec6f9",
+          "rootDescriptorSha256": "e36c6f1d8d6f3844dcfac560e60a3fa6bb6cf56e2de4757ab19e45c742e3a387"
+        },
+        {
+          "kind": "STAGE_LEAF",
+          "stageId": "t02-w03-stage-1",
+          "variantId": "t02-w03-physical-1",
+          "worldId": "mme-02-03",
+          "compiledDescriptorSha256": "2439a928130c6106a8c8572d53bb2a4fdc00c38aeb2da2019f2a0fa5bc499b57",
+          "authoringDefinitionSha256": "1a67e2d470414bfc06188334683a3f61a4b184c4f4c4b4bed6e00d5689601523",
+          "rootDescriptorSha256": "e36c6f1d8d6f3844dcfac560e60a3fa6bb6cf56e2de4757ab19e45c742e3a387"
+        },
+        {
+          "kind": "STAGE_LEAF",
+          "stageId": "t02-w03-stage-2",
+          "variantId": "t02-w03-physical-2",
+          "worldId": "mme-02-03",
+          "compiledDescriptorSha256": "2ec2f5d62f0b51c475f1d94f7da2ebf49b7cb243925bd00ce46d8815690b8c33",
+          "authoringDefinitionSha256": "f86b97c9c42ca4618f4b2b1a9f5b4a89ec4463901c9c4a058b1daa6ce32d6ded",
+          "rootDescriptorSha256": "e36c6f1d8d6f3844dcfac560e60a3fa6bb6cf56e2de4757ab19e45c742e3a387"
+        },
+        {
+          "kind": "STAGE_LEAF",
+          "stageId": "t02-w03-stage-3",
+          "variantId": "t02-w03-physical-3",
+          "worldId": "mme-02-03",
+          "compiledDescriptorSha256": "3eb07e20a971b3850d698a32b0c17a482aca0500dd4acc4eb735d03394fa2a03",
+          "authoringDefinitionSha256": "02dd6da5f890ac37ffd7928094db2d77039cb6d5b5cea8738f968e7aca0856c8",
+          "rootDescriptorSha256": "e36c6f1d8d6f3844dcfac560e60a3fa6bb6cf56e2de4757ab19e45c742e3a387"
+        }
+      ],
+      "predecessorIdentity": {
+        "manifest": {
+          "api": "3.0",
+          "minimumRuntime": "4.5.0",
+          "kind": "map-visual",
+          "id": "mega-mega-expansion-t02",
+          "name": "Mega Mega Expansion T02",
+          "version": "0.1.0",
+          "author": "Yu Sokai Action",
+          "description": "世界樹・巨大自然 category package of the Mega Mega Expansion (G02A).",
+          "features": [
+            "algorithm-kernels-v1",
+            "algorithm-pipelines-v1",
+            "macro-landmass-v1",
+            "environmental-fields-v1",
+            "macro-feature-network-v1",
+            "biome-architecture-v1",
+            "ecotone-v1",
+            "world-geography-v1",
+            "fixed-geography-v1",
+            "core-procedural-assets-v1",
+            "visual-recipes-v1"
+          ],
+          "usePolicy": "allow-list",
+          "imports": [
+            {
+              "pack": "mega-mega-expansion-core",
+              "version": "^1.0.0",
+              "required": true,
+              "allow": [
+                "audioScene:as-t02"
+              ]
+            },
+            {
+              "pack": "worldgen-biomes",
+              "version": "^0.3.0",
+              "required": true,
+              "allow": [
+                "generator:forest-glades",
+                "generator:prairie-windbreaks",
+                "generator:spring-fed-channels",
+                "worldArchitecture:continental"
+              ]
+            },
+            {
+              "pack": "worldgen-research-algorithms",
+              "version": "^1.0.0",
+              "required": true,
+              "allow": [
+                "algorithmKernel:cave-cellular-automata-kernel",
+                "algorithmKernel:delaunay-kernel",
+                "algorithmKernel:fractal-brownian-motion-kernel",
+                "algorithmKernel:room-corridor-kernel",
+                "algorithmKernel:room-packing-kernel"
+              ]
+            },
+            {
+              "pack": "yu-standard-tiles",
+              "version": "^1.1.0",
+              "required": true,
+              "allow": [
+                "materialSet:standard-materials"
+              ]
+            }
+          ],
+          "content": {
+            "biomes": "biomes/biomes.json",
+            "macroLandmasses": "geography/landmasses/worlds.json",
+            "environmentalFields": "geography/fields/worlds.json",
+            "macroFeatureNetworks": "geography/features/worlds.json",
+            "biomeArchitectures": "geography/biomes/worlds.json",
+            "worldGeographies": "worlds/geographies/worlds.json",
+            "algorithmPipelines": "algorithms/pipelines/local-sources.json",
+            "visualScenes": "visuals/scenes.json",
+            "decorationSets": "visuals/decorations.json",
+            "surfaceTreatmentSets": "visuals/treatments.json",
+            "particleEmitters": "visuals/particles.json"
+          },
+          "exports": {
+            "biome": [
+              "t02-root-grass",
+              "t02-root-bark",
+              "t02-root-shade",
+              "t02-mycelial-soil",
+              "t02-root-water",
+              "t02-sap-gallery",
+              "t02-hollow-town"
+            ],
+            "macroLandmass": [
+              "tree-w01-landmass",
+              "tree-w02-landmass",
+              "tree-w03-landmass"
+            ],
+            "environmentalField": [
+              "tree-w01-elevation",
+              "tree-w01-temperature",
+              "tree-w01-moisture",
+              "tree-w01-continentality",
+              "tree-w01-roughness",
+              "tree-w01-x-trunk-rise",
+              "tree-w02-elevation",
+              "tree-w02-temperature",
+              "tree-w02-moisture",
+              "tree-w02-continentality",
+              "tree-w02-roughness",
+              "tree-w02-x-cave-base",
+              "tree-w02-x-wall-a-n",
+              "tree-w02-x-wall-b-n",
+              "tree-w02-x-wall-a-lo",
+              "tree-w02-x-wall-a-hr",
+              "tree-w02-x-wall-a-hi",
+              "tree-w02-x-wall-a",
+              "tree-w02-x-wall-b-lo",
+              "tree-w02-x-wall-b-hr",
+              "tree-w02-x-wall-b-hi",
+              "tree-w02-x-wall-b",
+              "tree-w02-x-walls",
+              "tree-w02-x-gap-n",
+              "tree-w02-x-gap",
+              "tree-w02-x-walls-gapped",
+              "tree-w02-x-cavern",
+              "tree-w03-elevation",
+              "tree-w03-temperature",
+              "tree-w03-moisture",
+              "tree-w03-continentality",
+              "tree-w03-roughness",
+              "tree-w03-x-shell-outer-lo",
+              "tree-w03-x-shell-outer-hr",
+              "tree-w03-x-shell-outer-hi",
+              "tree-w03-x-shell-outer",
+              "tree-w03-x-shell-inner-lo",
+              "tree-w03-x-shell-inner-hr",
+              "tree-w03-x-shell-inner-hi",
+              "tree-w03-x-shell-inner",
+              "tree-w03-x-shells",
+              "tree-w03-x-gate-n",
+              "tree-w03-x-door-open",
+              "tree-w03-x-gate",
+              "tree-w03-x-shells-gated",
+              "tree-w03-x-floor",
+              "tree-w03-x-facility"
+            ],
+            "macroFeatureNetwork": [
+              "tree-w01-k1-coast",
+              "tree-w02-k1-coast",
+              "tree-w02-k1-ridge",
+              "tree-w03-k1-ridge",
+              "tree-w03-k2-trunk-circulation"
+            ],
+            "biomeArchitecture": [
+              "tree-w01-ecology",
+              "tree-w02-ecology",
+              "tree-w03-ecology"
+            ],
+            "worldGeography": [
+              "tree-w01-world",
+              "tree-w02-world",
+              "tree-w03-world"
+            ],
+            "algorithmPipeline": [
+              "pl07-root-aquifer",
+              "pl13-sap-city"
+            ],
+            "visualScene": [
+              "vs-t02-a",
+              "vs-t02-b",
+              "vs-t02-c",
+              "t02-root-aquifer",
+              "t02-sap-city"
+            ],
+            "decorationSet": [
+              "ds-t02-root-knees",
+              "ds-t02-root-moss",
+              "ds-t02-sap-lights",
+              "ds-t02-hollow-fungi",
+              "ds-t02-crown-blooms",
+              "ds-t02-crown-buds"
+            ],
+            "surfaceTreatmentSet": [
+              "st-t02-golden-ground",
+              "st-t02-heartwood-floor",
+              "st-t02-root-runs-x",
+              "st-t02-root-runs-y",
+              "st-t02-bark-mass",
+              "st-t02-bark-grain",
+              "st-t02-tree-rings",
+              "st-t02-sap-pools",
+              "st-t02-heartwood-grain",
+              "st-t02-sap-veins",
+              "st-t02-branch-walk",
+              "st-t02-cloud-dust",
+              "st-t02-petal-carpet",
+              "st-t02-cloud-void",
+              "st-t02-cloud-wisps",
+              "t02-aquifer-water",
+              "t02-aquifer-root",
+              "t02-aquifer-mycelium",
+              "t02-aquifer-bank",
+              "t02-hollow-wall",
+              "t02-hollow-sap",
+              "t02-hollow-gallery",
+              "t02-hollow-town",
+              "t02-hollow-passage",
+              "t02-hollow-bark"
+            ],
+            "particleEmitter": [
+              "pe-t02-pollen-rise",
+              "pe-t02-sap-motes",
+              "pe-t02-petal-fall"
+            ]
+          }
+        },
+        "resourceSummary": {
+          "generator": [],
+          "modifier": [],
+          "biome": [
+            "mega-mega-expansion-t02:t02-hollow-town",
+            "mega-mega-expansion-t02:t02-mycelial-soil",
+            "mega-mega-expansion-t02:t02-root-bark",
+            "mega-mega-expansion-t02:t02-root-grass",
+            "mega-mega-expansion-t02:t02-root-shade",
+            "mega-mega-expansion-t02:t02-root-water",
+            "mega-mega-expansion-t02:t02-sap-gallery"
+          ],
+          "materialSet": [],
+          "imageAtlas": [],
+          "visualScene": [
+            "mega-mega-expansion-t02:t02-root-aquifer",
+            "mega-mega-expansion-t02:t02-sap-city",
+            "mega-mega-expansion-t02:vs-t02-a",
+            "mega-mega-expansion-t02:vs-t02-b",
+            "mega-mega-expansion-t02:vs-t02-c"
+          ],
+          "decorationSet": [
+            "mega-mega-expansion-t02:ds-t02-crown-blooms",
+            "mega-mega-expansion-t02:ds-t02-crown-buds",
+            "mega-mega-expansion-t02:ds-t02-hollow-fungi",
+            "mega-mega-expansion-t02:ds-t02-root-knees",
+            "mega-mega-expansion-t02:ds-t02-root-moss",
+            "mega-mega-expansion-t02:ds-t02-sap-lights"
+          ],
+          "surfaceTreatmentSet": [
+            "mega-mega-expansion-t02:st-t02-bark-grain",
+            "mega-mega-expansion-t02:st-t02-bark-mass",
+            "mega-mega-expansion-t02:st-t02-branch-walk",
+            "mega-mega-expansion-t02:st-t02-cloud-dust",
+            "mega-mega-expansion-t02:st-t02-cloud-void",
+            "mega-mega-expansion-t02:st-t02-cloud-wisps",
+            "mega-mega-expansion-t02:st-t02-golden-ground",
+            "mega-mega-expansion-t02:st-t02-heartwood-floor",
+            "mega-mega-expansion-t02:st-t02-heartwood-grain",
+            "mega-mega-expansion-t02:st-t02-petal-carpet",
+            "mega-mega-expansion-t02:st-t02-root-runs-x",
+            "mega-mega-expansion-t02:st-t02-root-runs-y",
+            "mega-mega-expansion-t02:st-t02-sap-pools",
+            "mega-mega-expansion-t02:st-t02-sap-veins",
+            "mega-mega-expansion-t02:st-t02-tree-rings",
+            "mega-mega-expansion-t02:t02-aquifer-bank",
+            "mega-mega-expansion-t02:t02-aquifer-mycelium",
+            "mega-mega-expansion-t02:t02-aquifer-root",
+            "mega-mega-expansion-t02:t02-aquifer-water",
+            "mega-mega-expansion-t02:t02-hollow-bark",
+            "mega-mega-expansion-t02:t02-hollow-gallery",
+            "mega-mega-expansion-t02:t02-hollow-passage",
+            "mega-mega-expansion-t02:t02-hollow-sap",
+            "mega-mega-expansion-t02:t02-hollow-town",
+            "mega-mega-expansion-t02:t02-hollow-wall"
+          ],
+          "animation": [],
+          "particleEmitter": [
+            "mega-mega-expansion-t02:pe-t02-petal-fall",
+            "mega-mega-expansion-t02:pe-t02-pollen-rise",
+            "mega-mega-expansion-t02:pe-t02-sap-motes"
+          ],
+          "audioScene": [],
+          "fixedMap": [],
+          "realmProfile": [],
+          "palette": [],
+          "assetCollection": [],
+          "generatorTemplate": [],
+          "catalogRecipe": [],
+          "objectSet": [],
+          "audioAsset": [],
+          "worldArchitecture": [],
+          "worldComposition": [],
+          "algorithmKernel": [],
+          "algorithmPipeline": [
+            "mega-mega-expansion-t02:pl07-root-aquifer",
+            "mega-mega-expansion-t02:pl13-sap-city"
+          ],
+          "macroLandmass": [
+            "mega-mega-expansion-t02:tree-w01-landmass",
+            "mega-mega-expansion-t02:tree-w02-landmass",
+            "mega-mega-expansion-t02:tree-w03-landmass"
+          ],
+          "environmentalField": [
+            "mega-mega-expansion-t02:tree-w01-continentality",
+            "mega-mega-expansion-t02:tree-w01-elevation",
+            "mega-mega-expansion-t02:tree-w01-moisture",
+            "mega-mega-expansion-t02:tree-w01-roughness",
+            "mega-mega-expansion-t02:tree-w01-temperature",
+            "mega-mega-expansion-t02:tree-w01-x-trunk-rise",
+            "mega-mega-expansion-t02:tree-w02-continentality",
+            "mega-mega-expansion-t02:tree-w02-elevation",
+            "mega-mega-expansion-t02:tree-w02-moisture",
+            "mega-mega-expansion-t02:tree-w02-roughness",
+            "mega-mega-expansion-t02:tree-w02-temperature",
+            "mega-mega-expansion-t02:tree-w02-x-cave-base",
+            "mega-mega-expansion-t02:tree-w02-x-cavern",
+            "mega-mega-expansion-t02:tree-w02-x-gap",
+            "mega-mega-expansion-t02:tree-w02-x-gap-n",
+            "mega-mega-expansion-t02:tree-w02-x-wall-a",
+            "mega-mega-expansion-t02:tree-w02-x-wall-a-hi",
+            "mega-mega-expansion-t02:tree-w02-x-wall-a-hr",
+            "mega-mega-expansion-t02:tree-w02-x-wall-a-lo",
+            "mega-mega-expansion-t02:tree-w02-x-wall-a-n",
+            "mega-mega-expansion-t02:tree-w02-x-wall-b",
+            "mega-mega-expansion-t02:tree-w02-x-wall-b-hi",
+            "mega-mega-expansion-t02:tree-w02-x-wall-b-hr",
+            "mega-mega-expansion-t02:tree-w02-x-wall-b-lo",
+            "mega-mega-expansion-t02:tree-w02-x-wall-b-n",
+            "mega-mega-expansion-t02:tree-w02-x-walls",
+            "mega-mega-expansion-t02:tree-w02-x-walls-gapped",
+            "mega-mega-expansion-t02:tree-w03-continentality",
+            "mega-mega-expansion-t02:tree-w03-elevation",
+            "mega-mega-expansion-t02:tree-w03-moisture",
+            "mega-mega-expansion-t02:tree-w03-roughness",
+            "mega-mega-expansion-t02:tree-w03-temperature",
+            "mega-mega-expansion-t02:tree-w03-x-door-open",
+            "mega-mega-expansion-t02:tree-w03-x-facility",
+            "mega-mega-expansion-t02:tree-w03-x-floor",
+            "mega-mega-expansion-t02:tree-w03-x-gate",
+            "mega-mega-expansion-t02:tree-w03-x-gate-n",
+            "mega-mega-expansion-t02:tree-w03-x-shell-inner",
+            "mega-mega-expansion-t02:tree-w03-x-shell-inner-hi",
+            "mega-mega-expansion-t02:tree-w03-x-shell-inner-hr",
+            "mega-mega-expansion-t02:tree-w03-x-shell-inner-lo",
+            "mega-mega-expansion-t02:tree-w03-x-shell-outer",
+            "mega-mega-expansion-t02:tree-w03-x-shell-outer-hi",
+            "mega-mega-expansion-t02:tree-w03-x-shell-outer-hr",
+            "mega-mega-expansion-t02:tree-w03-x-shell-outer-lo",
+            "mega-mega-expansion-t02:tree-w03-x-shells",
+            "mega-mega-expansion-t02:tree-w03-x-shells-gated"
+          ],
+          "macroFeatureNetwork": [
+            "mega-mega-expansion-t02:tree-w01-k1-coast",
+            "mega-mega-expansion-t02:tree-w02-k1-coast",
+            "mega-mega-expansion-t02:tree-w02-k1-ridge",
+            "mega-mega-expansion-t02:tree-w03-k1-ridge",
+            "mega-mega-expansion-t02:tree-w03-k2-trunk-circulation"
+          ],
+          "biomeArchitecture": [
+            "mega-mega-expansion-t02:tree-w01-ecology",
+            "mega-mega-expansion-t02:tree-w02-ecology",
+            "mega-mega-expansion-t02:tree-w03-ecology"
+          ],
+          "ecotoneProfile": [],
+          "worldGeography": [
+            "mega-mega-expansion-t02:tree-w01-world",
+            "mega-mega-expansion-t02:tree-w02-world",
+            "mega-mega-expansion-t02:tree-w03-world"
+          ]
+        },
+        "canonicalResourceDefinitions": {
+          "algorithmKernel": [],
+          "algorithmPipeline": [
+            {
+              "type": "algorithmPipeline",
+              "id": "pl07-root-aquifer",
+              "name": "MME PL07 cave-CA→regions→centroids→Delaunay→paths→mask (T02)",
+              "description": "洞窟間接続: Wall-heavy cave regions are labelled, their centroids triangulated, and the Delaunay edges converted to paths and rasterised as an inter-cave connection mask.",
+              "inputs": {
+                "bounds": "region-bounds"
+              },
+              "outputs": {
+                "mask": {
+                  "node": "mask",
+                  "port": "mask",
+                  "type": "binary-mask"
+                }
+              },
+              "nodes": [
+                {
+                  "id": "domain",
+                  "adapter": "bounds-to-tile-domain"
+                },
+                {
+                  "id": "cave",
+                  "kernel": "worldgen-research-algorithms:cave-cellular-automata-kernel",
+                  "params": {
+                    "wallChance": 0.55,
+                    "iterations": 4
+                  }
+                },
+                {
+                  "id": "regions",
+                  "adapter": "mask-to-regions"
+                },
+                {
+                  "id": "centroids",
+                  "adapter": "regions-to-centroids"
+                },
+                {
+                  "id": "delaunay",
+                  "kernel": "worldgen-research-algorithms:delaunay-kernel"
+                },
+                {
+                  "id": "paths",
+                  "adapter": "graph-to-paths"
+                },
+                {
+                  "id": "mask",
+                  "adapter": "paths-to-mask-v2"
+                }
+              ],
+              "edges": [
+                {
+                  "from": {
+                    "node": "domain",
+                    "port": "domain"
+                  },
+                  "to": {
+                    "node": "cave",
+                    "port": "domain"
+                  }
+                },
+                {
+                  "from": {
+                    "node": "cave",
+                    "port": "mask"
+                  },
+                  "to": {
+                    "node": "regions",
+                    "port": "mask"
+                  }
+                },
+                {
+                  "from": {
+                    "node": "regions",
+                    "port": "regions"
+                  },
+                  "to": {
+                    "node": "centroids",
+                    "port": "regions"
+                  }
+                },
+                {
+                  "from": {
+                    "node": "centroids",
+                    "port": "points"
+                  },
+                  "to": {
+                    "node": "delaunay",
+                    "port": "points"
+                  }
+                },
+                {
+                  "from": {
+                    "node": "delaunay",
+                    "port": "graph"
+                  },
+                  "to": {
+                    "node": "paths",
+                    "port": "graph"
+                  }
+                },
+                {
+                  "from": {
+                    "node": "paths",
+                    "port": "paths"
+                  },
+                  "to": {
+                    "node": "mask",
+                    "port": "paths"
+                  }
+                }
+              ],
+              "budget": {
+                "cells": 36960,
+                "evaluations": 4096,
+                "iterations": 68,
+                "nodes": 7
+              },
+              "gameplayProjection": {
+                "version": "worldgen45-pipeline-gameplay-projection-v1",
+                "output": "mask",
+                "kind": "binary-mask",
+                "values": {
+                  "0": "wall",
+                  "1": "floor"
+                },
+                "boundsAuthority": "execution-bounds",
+                "materialBinding": "host-semantic-projection"
+              }
+            },
+            {
+              "type": "algorithmPipeline",
+              "id": "pl13-sap-city",
+              "name": "MME PL13 room-packing→room-corridor (T02)",
+              "description": "密集構造: Many small rooms are packed area-descending from the patch corner with a one-cell margin, then joined by single-width corridors: a dense block of small chambers, not a few large halls.",
+              "inputs": {
+                "bounds": "region-bounds"
+              },
+              "outputs": {
+                "map": {
+                  "node": "corridor",
+                  "port": "map",
+                  "type": "tile-map"
+                },
+                "rooms": {
+                  "node": "packing",
+                  "port": "rooms",
+                  "type": "room-set"
+                }
+              },
+              "nodes": [
+                {
+                  "id": "packing",
+                  "kernel": "worldgen-research-algorithms:room-packing-kernel",
+                  "params": {
+                    "roomCount": 96,
+                    "minRoomWidth": 3,
+                    "minRoomHeight": 3,
+                    "maxRoomWidth": 6,
+                    "maxRoomHeight": 5,
+                    "margin": 1,
+                    "maxCandidates": 196608
+                  }
+                },
+                {
+                  "id": "corridor",
+                  "kernel": "worldgen-research-algorithms:room-corridor-kernel",
+                  "params": {
+                    "corridorWidth": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "from": {
+                    "node": "packing",
+                    "port": "rooms"
+                  },
+                  "to": {
+                    "node": "corridor",
+                    "port": "rooms"
+                  }
+                }
+              ],
+              "budget": {
+                "candidates": 196608,
+                "cells": 5248,
+                "nodes": 2,
+                "steps": 12208
+              },
+              "gameplayProjection": {
+                "version": "worldgen45-pipeline-gameplay-projection-v1",
+                "output": "map",
+                "kind": "tile-map",
+                "values": {
+                  "0": "wall",
+                  "1": "floor"
+                },
+                "boundsAuthority": "execution-bounds",
+                "materialBinding": "host-semantic-projection"
+              }
+            }
+          ],
+          "macroLandmass": [
+            {
+              "type": "macroLandmass",
+              "id": "tree-w01-landmass",
+              "name": "Pilgrimage Plain of Giant Roots landmass",
+              "kind": "peninsula-world",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "seedPolicy": "world-definition",
+              "params": {
+                "armCount": 4,
+                "armWidth": 0.11,
+                "armLength": 1.2
+              }
+            },
+            {
+              "type": "macroLandmass",
+              "id": "tree-w02-landmass",
+              "name": "Realm of Underground Roots and Aquifers landmass",
+              "kind": "inland-sea",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "seedPolicy": "world-definition",
+              "params": {
+                "lakeRadius": 0.36,
+                "lakeOffsetX": 0,
+                "lakeOffsetY": 0,
+                "noiseAmplitude": 0.12
+              }
+            },
+            {
+              "type": "macroLandmass",
+              "id": "tree-w03-landmass",
+              "name": "Sap Caves and the Hollow City landmass",
+              "kind": "supercontinent",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "seedPolicy": "world-definition",
+              "params": {
+                "threshold": 0.15,
+                "noiseAmplitude": 0.12,
+                "scale": 128
+              }
+            }
+          ],
+          "environmentalField": [
+            {
+              "type": "environmentalField",
+              "id": "tree-w01-continentality",
+              "name": "Pilgrimage Plain of Giant Roots continentality",
+              "kind": "continentality",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "builtin",
+                "inputs": [
+                  {
+                    "type": "macroLandmass",
+                    "resource": "tree-w01-landmass"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w01-elevation",
+              "name": "Pilgrimage Plain of Giant Roots elevation",
+              "kind": "elevation",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "remap",
+                "params": {
+                  "inMin": 0,
+                  "inMax": 1,
+                  "outMin": 0.2,
+                  "outMax": 0.58
+                },
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w01-x-trunk-rise"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w01-moisture",
+              "name": "Pilgrimage Plain of Giant Roots moisture",
+              "kind": "moisture",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "builtin",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w01-elevation"
+                  },
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w01-temperature"
+                  },
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w01-continentality"
+                  },
+                  {
+                    "type": "macroLandmass",
+                    "resource": "tree-w01-landmass"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w01-roughness",
+              "name": "Pilgrimage Plain of Giant Roots roughness",
+              "kind": "roughness",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "builtin",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w01-elevation"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w01-temperature",
+              "name": "Pilgrimage Plain of Giant Roots temperature",
+              "kind": "temperature",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.002,
+              "sampler": {
+                "kind": "builtin",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w01-elevation"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w01-x-trunk-rise",
+              "name": "Pilgrimage Plain of Giant Roots geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "remap",
+                "params": {
+                  "inMin": 0.1,
+                  "inMax": 1,
+                  "outMin": 0,
+                  "outMax": 1
+                },
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w01-continentality"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-continentality",
+              "name": "Realm of Underground Roots and Aquifers continentality",
+              "kind": "continentality",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "builtin",
+                "inputs": [
+                  {
+                    "type": "macroLandmass",
+                    "resource": "tree-w02-landmass"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-elevation",
+              "name": "Realm of Underground Roots and Aquifers elevation",
+              "kind": "elevation",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "remap",
+                "params": {
+                  "inMin": 0,
+                  "inMax": 1,
+                  "outMin": 0.1,
+                  "outMax": 0.95
+                },
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-x-cavern"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-moisture",
+              "name": "Realm of Underground Roots and Aquifers moisture",
+              "kind": "moisture",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.024,
+              "sampler": {
+                "kind": "builtin",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-elevation"
+                  },
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-temperature"
+                  },
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-continentality"
+                  },
+                  {
+                    "type": "macroLandmass",
+                    "resource": "tree-w02-landmass"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-roughness",
+              "name": "Realm of Underground Roots and Aquifers roughness",
+              "kind": "roughness",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "builtin",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-elevation"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-temperature",
+              "name": "Realm of Underground Roots and Aquifers temperature",
+              "kind": "temperature",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.002,
+              "sampler": {
+                "kind": "builtin",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-elevation"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-x-cave-base",
+              "name": "Realm of Underground Roots and Aquifers geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "remap",
+                "params": {
+                  "inMin": 0.1,
+                  "inMax": 1,
+                  "outMin": 0.2,
+                  "outMax": 0.4
+                },
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-continentality"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-x-cavern",
+              "name": "Realm of Underground Roots and Aquifers geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "max",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-x-cave-base"
+                  },
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-x-walls-gapped"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-x-gap",
+              "name": "Realm of Underground Roots and Aquifers roughness",
+              "kind": "roughness",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "remap",
+                "params": {
+                  "inMin": 0.15,
+                  "inMax": 0.3,
+                  "outMin": 0,
+                  "outMax": 1
+                },
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-x-gap-n"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-x-gap-n",
+              "name": "Realm of Underground Roots and Aquifers roughness",
+              "kind": "roughness",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "noise",
+                "params": {
+                  "frequency": 0.11,
+                  "octaves": 1,
+                  "salt": "gap"
+                }
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-x-wall-a",
+              "name": "Realm of Underground Roots and Aquifers geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "min",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-x-wall-a-lo"
+                  },
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-x-wall-a-hi"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-x-wall-a-hi",
+              "name": "Realm of Underground Roots and Aquifers geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "invert",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-x-wall-a-hr"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-x-wall-a-hr",
+              "name": "Realm of Underground Roots and Aquifers geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "remap",
+                "params": {
+                  "inMin": 0.5,
+                  "inMax": 0.56,
+                  "outMin": 0,
+                  "outMax": 1
+                },
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-x-wall-a-n"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-x-wall-a-lo",
+              "name": "Realm of Underground Roots and Aquifers geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "remap",
+                "params": {
+                  "inMin": 0.44,
+                  "inMax": 0.5,
+                  "outMin": 0,
+                  "outMax": 1
+                },
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-x-wall-a-n"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-x-wall-a-n",
+              "name": "Realm of Underground Roots and Aquifers geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "noise",
+                "params": {
+                  "frequency": 0.1,
+                  "octaves": 1,
+                  "salt": "cave-a"
+                }
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-x-wall-b",
+              "name": "Realm of Underground Roots and Aquifers geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "min",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-x-wall-b-lo"
+                  },
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-x-wall-b-hi"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-x-wall-b-hi",
+              "name": "Realm of Underground Roots and Aquifers geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "invert",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-x-wall-b-hr"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-x-wall-b-hr",
+              "name": "Realm of Underground Roots and Aquifers geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "remap",
+                "params": {
+                  "inMin": 0.5,
+                  "inMax": 0.56,
+                  "outMin": 0,
+                  "outMax": 1
+                },
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-x-wall-b-n"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-x-wall-b-lo",
+              "name": "Realm of Underground Roots and Aquifers geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "remap",
+                "params": {
+                  "inMin": 0.44,
+                  "inMax": 0.5,
+                  "outMin": 0,
+                  "outMax": 1
+                },
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-x-wall-b-n"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-x-wall-b-n",
+              "name": "Realm of Underground Roots and Aquifers geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "noise",
+                "params": {
+                  "frequency": 0.1,
+                  "octaves": 1,
+                  "salt": "cave-b"
+                }
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-x-walls",
+              "name": "Realm of Underground Roots and Aquifers geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "max",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-x-wall-a"
+                  },
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-x-wall-b"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w02-x-walls-gapped",
+              "name": "Realm of Underground Roots and Aquifers geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "multiply",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-x-walls"
+                  },
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w02-x-gap"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-continentality",
+              "name": "Sap Caves and the Hollow City continentality",
+              "kind": "continentality",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "builtin",
+                "inputs": [
+                  {
+                    "type": "macroLandmass",
+                    "resource": "tree-w03-landmass"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-elevation",
+              "name": "Sap Caves and the Hollow City elevation",
+              "kind": "elevation",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "remap",
+                "params": {
+                  "inMin": 0,
+                  "inMax": 1,
+                  "outMin": 0.1,
+                  "outMax": 0.9
+                },
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-x-facility"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-moisture",
+              "name": "Sap Caves and the Hollow City moisture",
+              "kind": "moisture",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.009,
+              "sampler": {
+                "kind": "builtin",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-elevation"
+                  },
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-temperature"
+                  },
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-continentality"
+                  },
+                  {
+                    "type": "macroLandmass",
+                    "resource": "tree-w03-landmass"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-roughness",
+              "name": "Sap Caves and the Hollow City roughness",
+              "kind": "roughness",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "builtin",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-elevation"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-temperature",
+              "name": "Sap Caves and the Hollow City temperature",
+              "kind": "temperature",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.002,
+              "sampler": {
+                "kind": "builtin",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-elevation"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-x-door-open",
+              "name": "Sap Caves and the Hollow City roughness",
+              "kind": "roughness",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "remap",
+                "params": {
+                  "inMin": 0.6,
+                  "inMax": 0.68,
+                  "outMin": 0,
+                  "outMax": 1
+                },
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-x-gate-n"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-x-facility",
+              "name": "Sap Caves and the Hollow City geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "max",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-x-floor"
+                  },
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-x-shells-gated"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-x-floor",
+              "name": "Sap Caves and the Hollow City geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "remap",
+                "params": {
+                  "inMin": 0.1,
+                  "inMax": 1,
+                  "outMin": 0.25,
+                  "outMax": 0.45
+                },
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-continentality"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-x-gate",
+              "name": "Sap Caves and the Hollow City roughness",
+              "kind": "roughness",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "invert",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-x-door-open"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-x-gate-n",
+              "name": "Sap Caves and the Hollow City roughness",
+              "kind": "roughness",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "noise",
+                "params": {
+                  "frequency": 0.09,
+                  "octaves": 1,
+                  "salt": "shell-gate"
+                }
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-x-shell-inner",
+              "name": "Sap Caves and the Hollow City geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "min",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-x-shell-inner-lo"
+                  },
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-x-shell-inner-hi"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-x-shell-inner-hi",
+              "name": "Sap Caves and the Hollow City geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "invert",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-x-shell-inner-hr"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-x-shell-inner-hr",
+              "name": "Sap Caves and the Hollow City geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "remap",
+                "params": {
+                  "inMin": 0.82,
+                  "inMax": 0.8999999999999999,
+                  "outMin": 0,
+                  "outMax": 1
+                },
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-continentality"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-x-shell-inner-lo",
+              "name": "Sap Caves and the Hollow City geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "remap",
+                "params": {
+                  "inMin": 0.74,
+                  "inMax": 0.82,
+                  "outMin": 0,
+                  "outMax": 1
+                },
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-continentality"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-x-shell-outer",
+              "name": "Sap Caves and the Hollow City geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "min",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-x-shell-outer-lo"
+                  },
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-x-shell-outer-hi"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-x-shell-outer-hi",
+              "name": "Sap Caves and the Hollow City geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "invert",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-x-shell-outer-hr"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-x-shell-outer-hr",
+              "name": "Sap Caves and the Hollow City geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "remap",
+                "params": {
+                  "inMin": 0.5,
+                  "inMax": 0.58,
+                  "outMin": 0,
+                  "outMax": 1
+                },
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-continentality"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-x-shell-outer-lo",
+              "name": "Sap Caves and the Hollow City geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "remap",
+                "params": {
+                  "inMin": 0.42,
+                  "inMax": 0.5,
+                  "outMin": 0,
+                  "outMax": 1
+                },
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-continentality"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-x-shells",
+              "name": "Sap Caves and the Hollow City geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "max",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-x-shell-outer"
+                  },
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-x-shell-inner"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "environmentalField",
+              "id": "tree-w03-x-shells-gated",
+              "name": "Sap Caves and the Hollow City geology",
+              "kind": "geology",
+              "bounds": {
+                "x": -32,
+                "y": -32,
+                "width": 64,
+                "height": 64
+              },
+              "scale": 0.018,
+              "sampler": {
+                "kind": "multiply",
+                "inputs": [
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-x-shells"
+                  },
+                  {
+                    "type": "environmentalField",
+                    "resource": "tree-w03-x-gate"
+                  }
+                ]
+              }
+            }
+          ],
+          "macroFeatureNetwork": [
+            {
+              "type": "macroFeatureNetwork",
+              "id": "tree-w01-k1-coast",
+              "name": "Pilgrimage Plain of Giant Roots coast",
+              "description": "root shores; the land channel that keeps the route on the roots",
+              "stage": "primary",
+              "kind": "coast",
+              "sources": [
+                {
+                  "type": "macroLandmass",
+                  "resource": "tree-w01-landmass"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w01-elevation"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w01-roughness"
+                }
+              ],
+              "algorithm": {
+                "type": "algorithmKernel",
+                "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+              },
+              "constraints": {
+                "maxFeatures": 96,
+                "maxPathLength": 128,
+                "maxRiverSources": 1,
+                "ridgeThreshold": 1,
+                "valleyConcavityThreshold": 0.08,
+                "landWater": "land-only"
+              },
+              "protectedConnectors": []
+            },
+            {
+              "type": "macroFeatureNetwork",
+              "id": "tree-w02-k1-coast",
+              "name": "Realm of Underground Roots and Aquifers coast",
+              "description": "the underground sea shore",
+              "stage": "primary",
+              "kind": "coast",
+              "sources": [
+                {
+                  "type": "macroLandmass",
+                  "resource": "tree-w02-landmass"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-elevation"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-roughness"
+                }
+              ],
+              "algorithm": {
+                "type": "algorithmKernel",
+                "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+              },
+              "constraints": {
+                "ridgeThreshold": 0.45,
+                "valleyConcavityThreshold": 0.08,
+                "maxFeatures": 96,
+                "maxPathLength": 128,
+                "maxRiverSources": 1,
+                "landWater": "land-only"
+              },
+              "protectedConnectors": []
+            },
+            {
+              "type": "macroFeatureNetwork",
+              "id": "tree-w02-k1-ridge",
+              "name": "Realm of Underground Roots and Aquifers ridge",
+              "description": "cave walls forming chambers and passages along the shore",
+              "stage": "primary",
+              "kind": "ridge",
+              "sources": [
+                {
+                  "type": "macroLandmass",
+                  "resource": "tree-w02-landmass"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-elevation"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-roughness"
+                }
+              ],
+              "algorithm": {
+                "type": "algorithmKernel",
+                "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+              },
+              "constraints": {
+                "ridgeThreshold": 0.45,
+                "valleyConcavityThreshold": 0.08,
+                "maxFeatures": 96,
+                "maxPathLength": 128,
+                "maxRiverSources": 1,
+                "landWater": "land-only"
+              },
+              "protectedConnectors": []
+            },
+            {
+              "type": "macroFeatureNetwork",
+              "id": "tree-w03-k1-ridge",
+              "name": "Sap Caves and the Hollow City ridge",
+              "description": "shell walls",
+              "stage": "primary",
+              "kind": "ridge",
+              "sources": [
+                {
+                  "type": "macroLandmass",
+                  "resource": "tree-w03-landmass"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-elevation"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-roughness"
+                }
+              ],
+              "algorithm": {
+                "type": "algorithmKernel",
+                "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+              },
+              "constraints": {
+                "maxFeatures": 96,
+                "maxPathLength": 128,
+                "maxRiverSources": 1,
+                "ridgeThreshold": 0.6,
+                "valleyConcavityThreshold": 0.08,
+                "landWater": "land-only"
+              },
+              "protectedConnectors": []
+            },
+            {
+              "type": "macroFeatureNetwork",
+              "id": "tree-w03-k2-trunk-circulation",
+              "name": "Sap Caves and the Hollow City trunk-circulation",
+              "stage": "secondary",
+              "kind": "settlement-connection",
+              "sources": [
+                {
+                  "type": "biomeArchitecture",
+                  "resource": "tree-w03-ecology"
+                },
+                {
+                  "type": "macroFeatureNetwork",
+                  "resource": "tree-w03-k1-ridge",
+                  "stage": "primary"
+                }
+              ],
+              "algorithm": {
+                "type": "algorithmKernel",
+                "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+              },
+              "constraints": {
+                "maxAnchors": 4,
+                "maxCandidateEdges": 6,
+                "maxExtraEdges": 1,
+                "maxFeatures": 4,
+                "maxPathLength": 128,
+                "maxRepairAttempts": 1,
+                "maxMemoryBytes": 67108864,
+                "maxOutputCells": 1000000,
+                "maxWork": 1000000,
+                "extraEdgeRatio": 0,
+                "landWater": "land-only",
+                "regionBoundary": "allow"
+              },
+              "protectedConnectors": []
+            }
+          ],
+          "biomeArchitecture": [
+            {
+              "type": "biomeArchitecture",
+              "id": "tree-w01-ecology",
+              "name": "Pilgrimage Plain of Giant Roots ecology",
+              "strategy": "nested-biomes",
+              "fields": [
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w01-temperature"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w01-moisture"
+                }
+              ],
+              "archetypes": [
+                {
+                  "id": "r0-root-grass",
+                  "biome": "mega-mega-expansion-t02:t02-root-grass",
+                  "weight": 0.4
+                },
+                {
+                  "id": "r1-root-bark",
+                  "biome": "mega-mega-expansion-t02:t02-root-bark",
+                  "weight": 0.3
+                },
+                {
+                  "id": "r2-root-shade",
+                  "biome": "mega-mega-expansion-t02:t02-root-shade",
+                  "weight": 0.3
+                }
+              ]
+            },
+            {
+              "type": "biomeArchitecture",
+              "id": "tree-w02-ecology",
+              "name": "Realm of Underground Roots and Aquifers ecology",
+              "strategy": "nested-biomes",
+              "fields": [
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-temperature"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-moisture"
+                }
+              ],
+              "archetypes": [
+                {
+                  "id": "r0-root-shade",
+                  "biome": "mega-mega-expansion-t02:t02-root-shade",
+                  "weight": 0.35
+                },
+                {
+                  "id": "r1-mycelial-soil",
+                  "biome": "mega-mega-expansion-t02:t02-mycelial-soil",
+                  "weight": 0.35
+                },
+                {
+                  "id": "r2-root-water",
+                  "biome": "mega-mega-expansion-t02:t02-root-water",
+                  "weight": 0.3
+                }
+              ]
+            },
+            {
+              "type": "biomeArchitecture",
+              "id": "tree-w03-ecology",
+              "name": "Sap Caves and the Hollow City ecology",
+              "strategy": "nested-biomes",
+              "fields": [
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-temperature"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-moisture"
+                }
+              ],
+              "archetypes": [
+                {
+                  "id": "r0-root-bark",
+                  "biome": "mega-mega-expansion-t02:t02-root-bark",
+                  "weight": 0.34
+                },
+                {
+                  "id": "r1-sap-gallery",
+                  "biome": "mega-mega-expansion-t02:t02-sap-gallery",
+                  "weight": 0.33
+                },
+                {
+                  "id": "r2-hollow-town",
+                  "biome": "mega-mega-expansion-t02:t02-hollow-town",
+                  "weight": 0.33
+                }
+              ]
+            }
+          ],
+          "ecotoneProfile": [],
+          "worldGeography": [
+            {
+              "type": "worldGeography",
+              "id": "tree-w01-world",
+              "name": "Pilgrimage Plain of Giant Roots",
+              "description": "Pilgrimage Plain of Giant Roots",
+              "landmass": "tree-w01-landmass",
+              "fields": [
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w01-elevation"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w01-temperature"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w01-moisture"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w01-continentality"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w01-roughness"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w01-x-trunk-rise"
+                }
+              ],
+              "architecture": "worldgen-biomes:continental",
+              "biomeArchitecture": "tree-w01-ecology",
+              "networks": [
+                "tree-w01-k1-coast"
+              ],
+              "ecotones": [],
+              "backend": {
+                "mode": "fixed",
+                "cacheLimit": 3
+              },
+              "settlementIntent": {
+                "type": "settlement-intent",
+                "bounds": {
+                  "x": -31,
+                  "y": -31,
+                  "width": 62,
+                  "height": 62
+                },
+                "anchors": [
+                  {
+                    "id": "trunk-heart",
+                    "x": 0,
+                    "y": 0,
+                    "role": "trunk-root",
+                    "weight": 3
+                  }
+                ],
+                "definitionHash": "tree-w01-intent",
+                "settlementIntentHash": "tree-w01-intent-hash"
+              }
+            },
+            {
+              "type": "worldGeography",
+              "id": "tree-w02-world",
+              "name": "Realm of Underground Roots and Aquifers",
+              "description": "Realm of Underground Roots and Aquifers",
+              "landmass": "tree-w02-landmass",
+              "fields": [
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-elevation"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-temperature"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-moisture"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-continentality"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-roughness"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-x-cave-base"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-x-wall-a-n"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-x-wall-b-n"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-x-wall-a-lo"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-x-wall-a-hr"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-x-wall-a-hi"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-x-wall-a"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-x-wall-b-lo"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-x-wall-b-hr"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-x-wall-b-hi"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-x-wall-b"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-x-walls"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-x-gap-n"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-x-gap"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-x-walls-gapped"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w02-x-cavern"
+                }
+              ],
+              "architecture": "worldgen-biomes:continental",
+              "biomeArchitecture": "tree-w02-ecology",
+              "networks": [
+                "tree-w02-k1-coast",
+                "tree-w02-k1-ridge"
+              ],
+              "ecotones": [],
+              "backend": {
+                "mode": "fixed",
+                "cacheLimit": 3
+              },
+              "settlementIntent": {
+                "type": "settlement-intent",
+                "bounds": {
+                  "x": -31,
+                  "y": -31,
+                  "width": 62,
+                  "height": 62
+                },
+                "anchors": [
+                  {
+                    "id": "aquifer-basin",
+                    "x": 13,
+                    "y": 3,
+                    "role": "underground-water",
+                    "weight": 3
+                  }
+                ],
+                "definitionHash": "tree-w02-intent",
+                "settlementIntentHash": "tree-w02-intent-hash"
+              }
+            },
+            {
+              "type": "worldGeography",
+              "id": "tree-w03-world",
+              "name": "Sap Caves and the Hollow City",
+              "description": "Sap Caves and the Hollow City",
+              "landmass": "tree-w03-landmass",
+              "fields": [
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-elevation"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-temperature"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-moisture"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-continentality"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-roughness"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-x-shell-outer-lo"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-x-shell-outer-hr"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-x-shell-outer-hi"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-x-shell-outer"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-x-shell-inner-lo"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-x-shell-inner-hr"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-x-shell-inner-hi"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-x-shell-inner"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-x-shells"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-x-gate-n"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-x-door-open"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-x-gate"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-x-shells-gated"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-x-floor"
+                },
+                {
+                  "type": "environmentalField",
+                  "resource": "tree-w03-x-facility"
+                }
+              ],
+              "architecture": "worldgen-biomes:continental",
+              "biomeArchitecture": "tree-w03-ecology",
+              "networks": [
+                "tree-w03-k1-ridge",
+                "tree-w03-k2-trunk-circulation"
+              ],
+              "ecotones": [],
+              "backend": {
+                "mode": "fixed",
+                "cacheLimit": 3
+              },
+              "settlementIntent": {
+                "type": "settlement-intent",
+                "bounds": {
+                  "x": -31,
+                  "y": -31,
+                  "width": 62,
+                  "height": 62
+                },
+                "anchors": [
+                  {
+                    "id": "trunk-core",
+                    "x": 0,
+                    "y": 0,
+                    "role": "trunk-interior",
+                    "weight": 3
+                  },
+                  {
+                    "id": "outer-gate",
+                    "x": 23,
+                    "y": 3,
+                    "role": "entrance",
+                    "weight": 1
+                  },
+                  {
+                    "id": "lower-service",
+                    "x": -15,
+                    "y": -15,
+                    "role": "service",
+                    "weight": 1
+                  },
+                  {
+                    "id": "upper-service",
+                    "x": -15,
+                    "y": 15,
+                    "role": "service",
+                    "weight": 1
+                  }
+                ],
+                "definitionHash": "tree-w03-intent",
+                "settlementIntentHash": "tree-w03-intent-hash"
+              }
+            }
+          ]
+        }
+      },
+      "permittedUnaffectedPackageId": "mega-mega-expansion-t01",
+      "permittedUnaffectedWorldIds": [
+        "mme-01-01",
+        "mme-01-02",
+        "mme-01-03",
+        "mme-01-04",
+        "mme-01-05",
+        "mme-01-06"
+      ],
+      "manifestDescription": {
+        "before": "世界樹・巨大自然 category package of the Mega Mega Expansion (G02A).",
+        "after": "世界樹・巨大自然 category package of the Mega Mega Expansion (G02A + G02B)."
+      },
+      "permittedExtraPackages": [
+        {
+          "id": "mega-mega-expansion-t01",
+          "version": "11.14.1",
+          "integrity": "6b562c34cf31bdd3eaf0c93f2e8dbaf110871837d7736f9f929e8567884f5e50"
+        }
+      ],
+      "activeGates": [
+        "G02A",
+        "G02B"
+      ]
+    }
+  ]
+}

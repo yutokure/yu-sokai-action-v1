@@ -1,0 +1,1869 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T23",
+  "categoryNameJa": "数学・抽象",
+  "packageId": "mega-mega-expansion-t23",
+  "version": "0.7.0",
+  "activeGates": [
+    "G23A",
+    "G23B"
+  ],
+  "visualBundleCategory": "T23",
+  "audioSceneId": "as-t23",
+  "atmosphereProfileId": "at-t23",
+  "biomes": [
+    {
+      "id": "t23-quiet-plane",
+      "name": "静かな平面",
+      "description": "静かな平面",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t23:vs-t23-b",
+      "tags": [
+        "mme",
+        "t23",
+        "quiet-plane"
+      ]
+    },
+    {
+      "id": "t23-boundary-band",
+      "name": "図形の境界帯",
+      "description": "図形の境界帯",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t23:vs-t23-b",
+      "tags": [
+        "mme",
+        "t23",
+        "boundary-band"
+      ]
+    },
+    {
+      "id": "t23-facet-garden",
+      "name": "六辺の内庭",
+      "description": "六辺の内庭",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t23:vs-t23-b",
+      "tags": [
+        "mme",
+        "t23",
+        "facet-garden"
+      ]
+    },
+    {
+      "id": "t23-nested-chamber",
+      "name": "入れ子の室",
+      "description": "入れ子の室",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t23:vs-t23-b",
+      "tags": [
+        "mme",
+        "t23",
+        "nested-chamber"
+      ]
+    },
+    {
+      "id": "t23-radial-interstice",
+      "name": "放射の間隙",
+      "description": "放射の間隙",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t23:vs-t23-b",
+      "tags": [
+        "mme",
+        "t23",
+        "radial-interstice"
+      ]
+    },
+    {
+      "id": "t23-directional-run",
+      "name": "横断する方向帯",
+      "description": "Genuine Sidewinder passage corridors between complete transverse screens, outside broad formal transfer plains.",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t23:vs-t23-b",
+      "tags": [
+        "mme",
+        "t23",
+        "directional-run"
+      ]
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "geometric-anchor",
+      "class": "primary",
+      "nameJa": "幾何の中核",
+      "intent": "A real reachable mathematical structure, never a metadata-only marker."
+    },
+    {
+      "id": "boundary-figure",
+      "class": "secondary",
+      "nameJa": "境界の図形",
+      "intent": "Optional complete geometric figures conditioned on source and carrier."
+    },
+    {
+      "id": "quiet-inlay",
+      "class": "minor",
+      "nameJa": "余白の象嵌",
+      "intent": "Conditional figure traces, with no per-seed object quota."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL48",
+      "resourceId": "pl48-directional-planes",
+      "gate": "G23A",
+      "reason": "Actual Runtime Raw Sidewinder supports source-conditioned whole transverse screens and north crossovers."
+    },
+    {
+      "plId": "PL16",
+      "resourceId": "pl16-graph-streets",
+      "gate": "G23B",
+      "reason": "Actual Runtime Raw Poisson/RNG graph, original paths and mask drive complete degree-conditioned site parcels.",
+      "outputs": {
+        "points": {
+          "node": "poisson",
+          "port": "points",
+          "type": "point-set"
+        },
+        "graph": {
+          "node": "rng",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL44",
+      "resourceId": "pl44-braided-galleries",
+      "gate": "G23B",
+      "reason": "Genuine Runtime Raw backtracker-plus-braid tile map drives complete native lattice wall-panel chains and a real source-positive straight gallery inside formal G30."
+    },
+    {
+      "plId": "PL46",
+      "resourceId": "pl46-concentric-fractures",
+      "gate": "G23B",
+      "reason": "Genuine Runtime Raw perfect backtracker tree drives annular shutter selection and rooted fracture reach."
+    }
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-23-01",
+      "slug": "t23-w01",
+      "gate": "G23A",
+      "name": {
+        "ja": "六角領域の境界巡り",
+        "en": "Wandering Hexagonal Boundaries"
+      },
+      "geography": {
+        "preset": "G34",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL42",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "voronoi-ecology",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "quiet-plane",
+            "biome": "t23-quiet-plane",
+            "share": 0.33,
+            "weight": 0.33
+          },
+          {
+            "id": "boundary-band",
+            "biome": "t23-boundary-band",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "facet-garden",
+            "biome": "t23-facet-garden",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "hex-congruence-sculpture",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t23-w01-exploration",
+        "archetypeId": "source-boundary-and-six-sided-insets",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t23-w01-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t23-w01-boundary-infill",
+        "floors": [
+          {
+            "milestone": "open-border-fields",
+            "requiredLandmarkIds": [
+              "hex-congruence-sculpture"
+            ]
+          },
+          {
+            "milestone": "interlocking-six-sided-gardens",
+            "requiredLandmarkIds": [
+              "hex-congruence-sculpture"
+            ]
+          },
+          {
+            "milestone": "dense-inset-margins",
+            "requiredLandmarkIds": [
+              "hex-congruence-sculpture"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t23-w01-hex-boundaries-v3",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-08-01",
+        "rationale": "Formal G34 non-grid provinces retain actual streets while genuine PL42 equality defines a second spatial scale of porous seams and complete six-sided inset gardens. Their variable apertures and blocking polygon outlines create geometric detours rather than houses, biological beds or a regular hex tile grid."
+      },
+      "card": {
+        "summary": "Follow broad partition seams into small six-sided gardens and a quiet congruence sculpture.",
+        "summaryJa": "領域の境界帯を歩き、六辺の庭と合同の彫刻を見つける。",
+        "hooks": [
+          {
+            "ja": "不揃いな領域の広い境界帯",
+            "en": "Broad seams between irregular territories"
+          },
+          {
+            "ja": "六辺の庭を抜ける二つの開口",
+            "en": "Two apertures through six-sided insets"
+          },
+          {
+            "ja": "図形の間に残る静かな余白",
+            "en": "Quiet negative space between figures"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "hex-congruence-sculpture"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t23-w01-stage-1",
+          "geographyPreset": "G34",
+          "generatorVariant": "t23-w01-physical-1",
+          "physicalPredicate": "T23-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t23:t23-w01-hex-boundaries-v3"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t23-w01-stage-2",
+          "geographyPreset": "G34",
+          "generatorVariant": "t23-w01-physical-2",
+          "physicalPredicate": "T23-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t23:t23-w01-hex-boundaries-v3"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t23-w01-stage-3",
+          "geographyPreset": "G34",
+          "generatorVariant": "t23-w01-physical-3",
+          "physicalPredicate": "T23-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t23:t23-w01-hex-boundaries-v3"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "abstractContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "abstractContent": {
+        "schemaVersion": "t23-abstract-content-v1",
+        "world": "W01",
+        "geographyPreset": "G34",
+        "chapters": [
+          "広い境界帯と六辺の庭",
+          "噛み合う六辺と二つの開口",
+          "輪郭が密になる静かな領域"
+        ],
+        "destinationLandmarkId": "hex-congruence-sculpture",
+        "landmarkAsset": "core:obstacle-polygon-sculpture",
+        "places": [
+          {
+            "id": "hex-congruence-sculpture",
+            "nameJa": "合同の六角彫刻",
+            "asset": "core:obstacle-polygon-sculpture"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL42",
+          "file": "authoring/mme/content/sources/t23-hex-pl42.v1.json",
+          "fileSha256": "db8be90f4d6d154334edb50ff0ec009281f2e575c050d6e482a456203c40e241",
+          "projectionRevision": "pl42-six-sided-insets-v1",
+          "poolId": "t23-w01-pl42-source-pool-v1",
+          "poolSha256": "e3aa57f3af330ee5ed5fb7a602f905434373f8afe6d7d07efd227ea2336e5d58"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-23-02",
+      "slug": "t23-w02",
+      "gate": "G23A",
+      "name": {
+        "ja": "方向性迷路の平原",
+        "en": "Plains of the Directional Maze"
+      },
+      "geography": {
+        "preset": "G33",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL48",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "quiet-plane",
+            "biome": "t23-quiet-plane",
+            "share": 0.33,
+            "weight": 0.33
+          },
+          {
+            "id": "boundary-band",
+            "biome": "t23-boundary-band",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "directional-run",
+            "biome": "t23-directional-run",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "north-crossover-monolith",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t23-w02-exploration",
+        "archetypeId": "long-transverse-screens-and-transfer-plains",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t23-w02-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t23-w02-phase-and-contraction",
+        "floors": [
+          {
+            "milestone": "broad-transfer-plains",
+            "requiredLandmarkIds": [
+              "north-crossover-monolith"
+            ]
+          },
+          {
+            "milestone": "offset-transverse-screens",
+            "requiredLandmarkIds": [
+              "north-crossover-monolith"
+            ]
+          },
+          {
+            "milestone": "narrowing-transfer-interstices",
+            "requiredLandmarkIds": [
+              "north-crossover-monolith"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t23-w02-directional-planes",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-05-02",
+        "rationale": "G33 flat grid streets and broad transfer plains carry whole horizontal PL48 zero-run screens with original north crossovers kept open. A screen phase and shrinking plains change same-root topology. No hillside cultivation, hex inset figures or house-like rooms."
+      },
+      "card": {
+        "summary": "Follow long pale screens, find north crossovers and step out onto broad dark transfer plains.",
+        "summaryJa": "長い白いスクリーンをたどり、北への間隙と広い乗換平原を見つける。",
+        "hooks": [
+          {
+            "ja": "横に長く伸びる図形の壁",
+            "en": "Long transverse mathematical screens"
+          },
+          {
+            "ja": "元の迷路が残す北への接続",
+            "en": "North links from the genuine maze"
+          },
+          {
+            "ja": "階層ごとにずれる間隙と縮む平原",
+            "en": "Offset gaps and contracting transfer plains"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "north-crossover-monolith"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t23-w02-stage-1",
+          "geographyPreset": "G33",
+          "generatorVariant": "t23-w02-physical-1",
+          "physicalPredicate": "T23-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t23:t23-w02-directional-planes"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t23-w02-stage-2",
+          "geographyPreset": "G33",
+          "generatorVariant": "t23-w02-physical-2",
+          "physicalPredicate": "T23-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t23:t23-w02-directional-planes"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t23-w02-stage-3",
+          "geographyPreset": "G33",
+          "generatorVariant": "t23-w02-physical-3",
+          "physicalPredicate": "T23-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t23:t23-w02-directional-planes"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "abstractContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "abstractContent": {
+        "schemaVersion": "t23-directional-content-v1",
+        "world": "W02",
+        "geographyPreset": "G33",
+        "chapters": [
+          "長い横断幕と広い乗換平原",
+          "位相のずれた間隙",
+          "せばまる平原と濃い横断列"
+        ],
+        "destinationLandmarkId": "north-crossover-monolith",
+        "landmarkAsset": "core:obstacle-probability-monolith",
+        "places": [
+          {
+            "id": "north-crossover-monolith",
+            "nameJa": "北の交差のモノリス",
+            "asset": "core:obstacle-probability-monolith"
+          }
+        ],
+        "source": {
+          "kind": "runtime-raw",
+          "pipelineId": "PL48",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w02-directional-maze",
+          "resourceRef": "mega-mega-expansion-t23:pl48-directional-planes",
+          "projectionRevision": "pl48-whole-transverse-screens-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w02-directional-maze",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-23-03",
+      "slug": "t23-w03",
+      "gate": "G23A",
+      "name": {
+        "ja": "有限再帰の庭",
+        "en": "Garden of Finite Recursion"
+      },
+      "geography": {
+        "preset": "G36",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL32",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "nested-biomes",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "quiet-plane",
+            "biome": "t23-quiet-plane",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "boundary-band",
+            "biome": "t23-boundary-band",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "nested-chamber",
+            "biome": "t23-nested-chamber",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "recursive-courtyard-cube",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t23-w03-exploration",
+        "archetypeId": "nested-contours-and-omitted-echo-gardens",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t23-w03-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t23-w03-scale-and-omission",
+        "floors": [
+          {
+            "milestone": "enlarged-garden-echoes",
+            "requiredLandmarkIds": [
+              "recursive-courtyard-cube"
+            ]
+          },
+          {
+            "milestone": "finer-gardens-and-omissions",
+            "requiredLandmarkIds": [
+              "recursive-courtyard-cube"
+            ]
+          },
+          {
+            "milestone": "small-chambers-and-empty-blocks",
+            "requiredLandmarkIds": [
+              "recursive-courtyard-cube"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t23-w03-omitted-gardens",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "worldgen-biomes:abstract-world-clusters",
+        "rationale": "Formal G36 three-frequency contour chambers contain real sealed PL32 whole connected0/2 echoes at changing scale, while dense store-majority components selectively disappear. No hex rims, parallel screens, populated buildings, fixed touring route or true infinite geometry."
+      },
+      "card": {
+        "summary": "Cross large contour chambers and find fragments of a smaller garden, with a different set of absences at each scale.",
+        "summaryJa": "大きな輪郭の室を渡り、縮尺と欠落を変えながら繰り返す庭の断片を探す。",
+        "hooks": [
+          {
+            "ja": "大きな室に小さな室の輪郭が現れる",
+            "en": "Smaller chamber contours inside larger chambers"
+          },
+          {
+            "ja": "本物の入れ子WFCから生まれる庭の塊",
+            "en": "Garden masses from genuine Nested WFC"
+          },
+          {
+            "ja": "奥へ進むほど細かくなり、一部が欠ける",
+            "en": "Finer echoes and selective absences at depth"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "recursive-courtyard-cube"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t23-w03-stage-1",
+          "geographyPreset": "G36",
+          "generatorVariant": "t23-w03-physical-1",
+          "physicalPredicate": "T23-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t23:t23-w03-omitted-gardens"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t23-w03-stage-2",
+          "geographyPreset": "G36",
+          "generatorVariant": "t23-w03-physical-2",
+          "physicalPredicate": "T23-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t23:t23-w03-omitted-gardens"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t23-w03-stage-3",
+          "geographyPreset": "G36",
+          "generatorVariant": "t23-w03-physical-3",
+          "physicalPredicate": "T23-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t23:t23-w03-omitted-gardens"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "abstractContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "abstractContent": {
+        "schemaVersion": "t23-recursive-content-v1",
+        "world": "W03",
+        "geographyPreset": "G36",
+        "chapters": [
+          "大きな庭の反響",
+          "細かくなる輪郭と最初の欠落",
+          "省略された塊と小さな室"
+        ],
+        "destinationLandmarkId": "recursive-courtyard-cube",
+        "landmarkAsset": "core:obstacle-recursive-cube",
+        "places": [
+          {
+            "id": "recursive-courtyard-cube",
+            "nameJa": "反響する内庭の立方体",
+            "asset": "core:obstacle-recursive-cube"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL32",
+          "file": "authoring/mme/content/sources/t23-recursive-pl32.v1.json",
+          "fileSha256": "72c7e468b2727bba033beed2109dd410db04afd222deb445f75b5d83dbefa4b7",
+          "projectionRevision": "pl32-whole-components-and-omission-v1",
+          "poolId": "t23-w03-pl32-source-pool-v1",
+          "poolSha256": "da3f93f379f6e44f38cdae58b2e817a255cbe9dc2585d77c044a9f9378358368"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-23-04",
+      "slug": "t23-w04",
+      "gate": "G23B",
+      "name": {
+        "ja": "Graph都市の疎密",
+        "en": "The Sparse and Dense Graph City"
+      },
+      "geography": {
+        "preset": "G31",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL16",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "watershed-mosaic",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "quiet-plane",
+            "biome": "t23-quiet-plane",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "boundary-band",
+            "biome": "t23-boundary-band",
+            "share": 0.33,
+            "weight": 0.33
+          },
+          {
+            "id": "radial-interstice",
+            "biome": "t23-radial-interstice",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "graph-junction-observatory",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t23-w04-exploration",
+        "archetypeId": "graph-streets-branch-plazas-and-degree-parcels",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t23-w04-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t23-w04-street-contraction-and-plaza-growth",
+        "floors": [
+          {
+            "milestone": "wide-street-shoulders",
+            "requiredLandmarkIds": [
+              "graph-junction-observatory"
+            ]
+          },
+          {
+            "milestone": "branch-plazas",
+            "requiredLandmarkIds": [
+              "graph-junction-observatory"
+            ]
+          },
+          {
+            "milestone": "fine-dense-parcels",
+            "requiredLandmarkIds": [
+              "graph-junction-observatory"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t23-w04-graph-city",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-08-03",
+        "rationale": "Formal G31 and genuine Runtime PL16 Poisson/RNG graph support nearest-site parcels, real branching plazas and degree-conditioned gaps. Narrowing edge shoulders and growing node plazas are independent same-root physical mechanisms. No street-grid residential reuse or A hex/screens/recursive masses."
+      },
+      "card": {
+        "summary": "Cross sparse graph leaves into branching plazas and dense mathematical parcels.",
+        "summaryJa": "疎い街区の余白から枝分かれの広場へ。細い街路と密な図形の街区が接続を読ませる。",
+        "hooks": [
+          {
+            "ja": "疎い葉域と密な分岐街区",
+            "en": "Sparse leaf districts and dense branch parcels"
+          },
+          {
+            "ja": "本物のGraphが残す街路と広場",
+            "en": "Real graph streets and node plazas"
+          },
+          {
+            "ja": "狭まる街路と広がる分岐広場",
+            "en": "Contracting shoulders and growing branch plazas"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "graph-junction-observatory"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t23-w04-stage-1",
+          "geographyPreset": "G31",
+          "generatorVariant": "t23-w04-physical-1",
+          "physicalPredicate": "T23-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t23:t23-w04-graph-city"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t23-w04-stage-2",
+          "geographyPreset": "G31",
+          "generatorVariant": "t23-w04-physical-2",
+          "physicalPredicate": "T23-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t23:t23-w04-graph-city"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t23-w04-stage-3",
+          "geographyPreset": "G31",
+          "generatorVariant": "t23-w04-physical-3",
+          "physicalPredicate": "T23-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t23:t23-w04-graph-city"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "abstractContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "abstractContent": {
+        "schemaVersion": "t23-graph-content-v1",
+        "world": "W04",
+        "geographyPreset": "G31",
+        "chapters": [
+          "疎いGraph街路と遠い分岐",
+          "狭まる街路と育つ広場",
+          "密な街区をつなぐ細い接続"
+        ],
+        "destinationLandmarkId": "graph-junction-observatory",
+        "landmarkAsset": "core:obstacle-probability-monolith",
+        "places": [
+          {
+            "id": "graph-junction-observatory",
+            "nameJa": "分岐広場の観測碑",
+            "asset": "core:obstacle-probability-monolith"
+          }
+        ],
+        "source": {
+          "kind": "runtime-raw",
+          "pipelineId": "PL16",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w04-graph-streets",
+          "resourceRef": "mega-mega-expansion-t23:pl16-graph-streets",
+          "projectionRevision": "pl16-site-parcels-and-branch-plazas-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w04-graph-streets",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-23-05",
+      "slug": "t23-w05",
+      "gate": "G23B",
+      "name": {
+        "ja": "螺旋の中の直進路",
+        "en": "The Straight Gallery Inside the Spiral"
+      },
+      "geography": {
+        "preset": "G30",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL44",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "radial-ecology",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "quiet-plane",
+            "biome": "t23-quiet-plane",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "boundary-band",
+            "biome": "t23-boundary-band",
+            "share": 0.33,
+            "weight": 0.33
+          },
+          {
+            "id": "radial-interstice",
+            "biome": "t23-radial-interstice",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "axial-braid-mobile",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t23-w05-exploration",
+        "archetypeId": "spiral-corridors-braided-islands-and-axial-gallery",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t23-w05-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t23-w05-native-chain-length-and-contracting-gallery",
+        "floors": [
+          {
+            "milestone": "short-wall-panels-and-wide-gallery",
+            "requiredLandmarkIds": [
+              "axial-braid-mobile"
+            ]
+          },
+          {
+            "milestone": "linked-braided-wall-panels",
+            "requiredLandmarkIds": [
+              "axial-braid-mobile"
+            ]
+          },
+          {
+            "milestone": "long-wall-chains-and-narrow-straight-approach",
+            "requiredLandmarkIds": [
+              "axial-braid-mobile"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t23-w05-spiral-braid",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-03-03",
+        "rationale": "Actual G30 alternating doors retain a long spiral approach. Genuine PL44 native zero-wall panels assemble complete collinear chains while a real source-positive straight gallery remains. Independent native chain grouping and gallery shoulder contraction physically change Depth; source braid loops and final cell loops remain separate."
+      },
+      "card": {
+        "summary": "Turn through the real spiral, then find a straight gallery between genuine braided wall chains.",
+        "summaryJa": "螺旋の門を回り、編み壁の間でまっすぐな視線と道を見つける。",
+        "hooks": [
+          {
+            "ja": "回り込む螺旋とまっすぐな廊下",
+            "en": "Spiral turns and one straight gallery"
+          },
+          {
+            "ja": "本物の編み目がつなぐ壁",
+            "en": "Wall chains from a genuine braid"
+          },
+          {
+            "ja": "つながる編み壁と狭まる直線の肩",
+            "en": "Linked wall panels and contracting shoulders"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "axial-braid-mobile"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t23-w05-stage-1",
+          "geographyPreset": "G30",
+          "generatorVariant": "t23-w05-physical-1",
+          "physicalPredicate": "T23-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t23:t23-w05-spiral-braid"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t23-w05-stage-2",
+          "geographyPreset": "G30",
+          "generatorVariant": "t23-w05-physical-2",
+          "physicalPredicate": "T23-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t23:t23-w05-spiral-braid"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t23-w05-stage-3",
+          "geographyPreset": "G30",
+          "generatorVariant": "t23-w05-physical-3",
+          "physicalPredicate": "T23-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t23:t23-w05-spiral-braid"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "abstractContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "abstractContent": {
+        "schemaVersion": "t23-spiral-content-v1",
+        "world": "W05",
+        "geographyPreset": "G30",
+        "chapters": [
+          "短い編み壁と広い直進の余白",
+          "回り道の中でつながる壁",
+          "螺旋を抜ける細い直線"
+        ],
+        "destinationLandmarkId": "axial-braid-mobile",
+        "landmarkAsset": "core:obstacle-kinetic-mobile",
+        "places": [
+          {
+            "id": "axial-braid-mobile",
+            "nameJa": "直線の端の幾何mobile",
+            "asset": "core:obstacle-kinetic-mobile"
+          }
+        ],
+        "source": {
+          "kind": "runtime-raw",
+          "pipelineId": "PL44",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w05-braided-galleries",
+          "resourceRef": "mega-mega-expansion-t23:pl44-braided-galleries",
+          "projectionRevision": "pl44-native-wall-chains-and-axial-gallery-v2"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w05-braided-galleries",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-23-06",
+      "slug": "t23-w06",
+      "gate": "G23B",
+      "name": {
+        "ja": "同心層と断裂門",
+        "en": "Concentric Layers and Fracture Gates"
+      },
+      "geography": {
+        "preset": "G29",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL46",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "settlement-gradient",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "quiet-plane",
+            "biome": "t23-quiet-plane",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "nested-chamber",
+            "biome": "t23-nested-chamber",
+            "share": 0.33,
+            "weight": 0.33
+          },
+          {
+            "id": "radial-interstice",
+            "biome": "t23-radial-interstice",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "inner-fracture-prism",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t23-w06-exploration",
+        "archetypeId": "nested-shells-and-rooted-tree-fractures",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t23-w06-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t23-w06-annular-period-and-rooted-fracture-reach",
+        "floors": [
+          {
+            "milestone": "distant-shutters-long-fractures",
+            "requiredLandmarkIds": [
+              "inner-fracture-prism"
+            ]
+          },
+          {
+            "milestone": "closer-shutters-withdrawing-fractures",
+            "requiredLandmarkIds": [
+              "inner-fracture-prism"
+            ]
+          },
+          {
+            "milestone": "dense-shutters-inner-fracture-core",
+            "requiredLandmarkIds": [
+              "inner-fracture-prism"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t23-w06-concentric-fracture",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-09-01",
+        "rationale": "G29 real field-derived nested shells retain direct gates, unlike W05 alternating spiral. Runtime PL46 rooted perfect-tree depths withdraw fracture reach while radial shutter spacing contracts. Only source-zero tiles become colliding shutters, all source-positive owned passages survive, and each new barrier preserves original connectivity. No complete-new-ring or full-source-topology claim."
+      },
+      "card": {
+        "summary": "Walk through the formal shells and discover branching fractures between incomplete radial shutters.",
+        "summaryJa": "二重の殻を渡り、断裂した層の間で枝分かれを見つける。",
+        "hooks": [
+          {
+            "ja": "同心の殻を貫く門",
+            "en": "Direct gates through nested shells"
+          },
+          {
+            "ja": "木の深さを刻む断裂",
+            "en": "Fractures measured along a real tree"
+          },
+          {
+            "ja": "中心に残る鏡の核",
+            "en": "A mirror at the quiet center"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "inner-fracture-prism"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t23-w06-stage-1",
+          "geographyPreset": "G29",
+          "generatorVariant": "t23-w06-physical-1",
+          "physicalPredicate": "T23-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t23:t23-w06-concentric-fracture"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t23-w06-stage-2",
+          "geographyPreset": "G29",
+          "generatorVariant": "t23-w06-physical-2",
+          "physicalPredicate": "T23-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t23:t23-w06-concentric-fracture"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t23-w06-stage-3",
+          "geographyPreset": "G29",
+          "generatorVariant": "t23-w06-physical-3",
+          "physicalPredicate": "T23-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t23:t23-w06-concentric-fracture"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "abstractContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "abstractContent": {
+        "schemaVersion": "t23-concentric-content-v1",
+        "world": "W06",
+        "geographyPreset": "G29",
+        "chapters": [
+          "遠い層を長い断裂が渡る",
+          "密になる層と引き返す枝",
+          "中心に残る断裂と鏡の核"
+        ],
+        "destinationLandmarkId": "inner-fracture-prism",
+        "landmarkAsset": "core:obstacle-mirror-prism",
+        "places": [
+          {
+            "id": "inner-fracture-prism",
+            "nameJa": "同心の内庭の鏡prism",
+            "asset": "core:obstacle-mirror-prism"
+          }
+        ],
+        "source": {
+          "kind": "runtime-raw",
+          "pipelineId": "PL46",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w06-concentric-fractures",
+          "resourceRef": "mega-mega-expansion-t23:pl46-concentric-fractures",
+          "projectionRevision": "pl46-rooted-annular-shutters-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w06-concentric-fractures",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    }
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "id": "t23-w01-hex-boundaries",
+        "name": "六角領域の境界巡り / Hexagonal Boundaries",
+        "description": "Actual G34 street skeleton meets original PL42 partitions, fitted six-sided apertures and quiet unfilled border bands. Mathematical figures only.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-minimalist-bauhaus",
+          "decorationDensity": 0.12,
+          "palette": {
+            "base": "#e9e1ca",
+            "secondary": "#b5c1c8",
+            "line": "#2d4560",
+            "outline": "#1d2a3a",
+            "accent": "#d2a452",
+            "emissive": "#faf5dd"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#f7f1df",
+          "ambientIntensity": 1
+        },
+        "backgrounds": [
+          {
+            "type": "solid",
+            "color": "#0a101b",
+            "opacity": 1
+          }
+        ],
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "colorGrading": [],
+        "tags": [
+          "mme",
+          "t23",
+          "mathematical-abstract",
+          "source-equality",
+          "six-sided-insets"
+        ]
+      },
+      {
+        "id": "t23-w01-hex-boundaries-v2",
+        "name": "六角領域の境界巡り / Hexagonal Boundaries",
+        "description": "Sparse matte planes make real source-supported six-sided rims and broad seams readable. Original G34 collision/land/ownership remain sealed; named natural carrier display bindings map to geometric negative space.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-minimalist-bauhaus",
+          "decorationDensity": 0.12,
+          "palette": {
+            "base": "#e9e1ca",
+            "secondary": "#b5c1c8",
+            "line": "#2d4560",
+            "outline": "#1d2a3a",
+            "accent": "#d2a452",
+            "emissive": "#faf5dd"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#f7f1df",
+          "ambientIntensity": 1
+        },
+        "backgrounds": [
+          {
+            "type": "solid",
+            "color": "#0a101b",
+            "opacity": 1
+          }
+        ],
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "colorGrading": [],
+        "tags": [
+          "mme",
+          "t23",
+          "mathematical-abstract",
+          "source-equality",
+          "six-sided-insets"
+        ]
+      },
+      {
+        "id": "t23-w01-hex-boundaries-v3",
+        "name": "六角領域の境界巡り / Hexagonal Boundaries",
+        "description": "Sparse matte planes make real source-supported six-sided rims and broad seams readable. Original G34 collision/land/ownership remain sealed; named natural carrier display bindings map to geometric negative space. Scene-v3 additionally removes genuine source seaweed and verifies every actually used World asset is mathematical; older Scene readers retain their original output.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-minimalist-bauhaus",
+          "decorationDensity": 0.12,
+          "palette": {
+            "base": "#e9e1ca",
+            "secondary": "#b5c1c8",
+            "line": "#2d4560",
+            "outline": "#1d2a3a",
+            "accent": "#d2a452",
+            "emissive": "#faf5dd"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#f7f1df",
+          "ambientIntensity": 1
+        },
+        "backgrounds": [
+          {
+            "type": "solid",
+            "color": "#0a101b",
+            "opacity": 1
+          }
+        ],
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "colorGrading": [],
+        "tags": [
+          "mme",
+          "t23",
+          "mathematical-abstract",
+          "source-equality",
+          "six-sided-insets"
+        ]
+      },
+      {
+        "id": "t23-w02-directional-planes",
+        "name": "方向性迷路の平原 / Directional Planes",
+        "description": "Dark flat transfer plains and long ivory mathematical screens; genuine Runtime PL48 north links remain physically open.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-minimalist-bauhaus",
+          "decorationDensity": 0.12,
+          "palette": {
+            "base": "#303c47",
+            "secondary": "#66766f",
+            "line": "#e2ddc8",
+            "outline": "#182531",
+            "accent": "#d2c59e",
+            "emissive": "#d6e8dc"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#d7e2de",
+          "ambientIntensity": 1
+        },
+        "backgrounds": [
+          {
+            "type": "solid",
+            "color": "#0a101b",
+            "opacity": 1
+          }
+        ],
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "colorGrading": [],
+        "tags": [
+          "mme",
+          "t23",
+          "mathematical-abstract",
+          "directional-screen",
+          "transfer-plain"
+        ]
+      },
+      {
+        "id": "t23-w03-omitted-gardens",
+        "name": "有限再帰の庭 / Omitted Gardens",
+        "description": "Three-frequency formal G36 contour chambers hold genuine PL32 connected solids, enlarged at the first scale, finer and selectively absent deeper.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-minimalist-bauhaus",
+          "decorationDensity": 0.12,
+          "palette": {
+            "base": "#d2c8d5",
+            "secondary": "#a7a4bf",
+            "line": "#45354e",
+            "outline": "#2c2439",
+            "accent": "#c9b3d0",
+            "emissive": "#eee3ed"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#ede3ed",
+          "ambientIntensity": 1
+        },
+        "backgrounds": [
+          {
+            "type": "solid",
+            "color": "#211a2c",
+            "opacity": 1
+          }
+        ],
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "colorGrading": [],
+        "tags": [
+          "mme",
+          "t23",
+          "mathematical-abstract",
+          "finite-recursion",
+          "nested-wfc",
+          "selective-omission"
+        ]
+      },
+      {
+        "id": "t23-w04-graph-city",
+        "name": "Graph都市の疎密 / Graph City",
+        "description": "Genuine graph streets, degree-conditioned parcel masses and branch plazas, on unchanged formal G31 land/river/watershed.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-minimalist-bauhaus",
+          "decorationDensity": 0.12,
+          "palette": {
+            "base": "#1f3641",
+            "secondary": "#759c9b",
+            "line": "#dad4c0",
+            "outline": "#203c46",
+            "accent": "#d1aa65",
+            "emissive": "#d1e3d2"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#e5e8d7",
+          "ambientIntensity": 1
+        },
+        "backgrounds": [
+          {
+            "type": "solid",
+            "color": "#10252f",
+            "opacity": 1
+          }
+        ],
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "colorGrading": [],
+        "tags": [
+          "mme",
+          "t23",
+          "mathematical-abstract",
+          "genuine-graph",
+          "branch-plazas",
+          "degree-density"
+        ]
+      },
+      {
+        "id": "t23-w05-spiral-braid",
+        "name": "螺旋の中の直進路 / Straight Gallery in a Spiral",
+        "description": "Real G30 alternating ring doors frame complete native braided-wall chains and one source-positive straight gallery. The formal spiral is never cut by a radial shortcut.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-minimalist-bauhaus",
+          "decorationDensity": 0.12,
+          "palette": {
+            "base": "#51424d",
+            "secondary": "#746578",
+            "line": "#b891a0",
+            "outline": "#281d2b",
+            "accent": "#e8d9aa",
+            "emissive": "#efe1c0"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#efe1d2",
+          "ambientIntensity": 1
+        },
+        "backgrounds": [
+          {
+            "type": "solid",
+            "color": "#18151f",
+            "opacity": 1
+          }
+        ],
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "colorGrading": [],
+        "tags": [
+          "mme",
+          "t23",
+          "mathematical-abstract",
+          "genuine-braided-maze",
+          "straight-gallery",
+          "spiral-corridor"
+        ]
+      },
+      {
+        "id": "t23-w06-concentric-fracture",
+        "name": "同心層と断裂門 / Concentric Fractures",
+        "description": "Formal nested shells frame broken radial shutters and actual rooted perfect-tree fractures. Cool matte planes and pale walls leave quiet chambers.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-minimalist-bauhaus",
+          "decorationDensity": 0.12,
+          "palette": {
+            "base": "#344f61",
+            "secondary": "#7b969b",
+            "line": "#e5dbc3",
+            "outline": "#223d54",
+            "accent": "#bff2e5",
+            "emissive": "#d5f7eb"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#e1f1e8",
+          "ambientIntensity": 1
+        },
+        "backgrounds": [
+          {
+            "type": "solid",
+            "color": "#172c41",
+            "opacity": 1
+          }
+        ],
+        "surfaceTreatmentSets": [],
+        "decorationSets": [],
+        "colorGrading": [],
+        "tags": [
+          "mme",
+          "t23",
+          "mathematical-abstract",
+          "rooted-perfect-tree",
+          "broken-annular-shutters"
+        ]
+      }
+    ]
+  }
+}

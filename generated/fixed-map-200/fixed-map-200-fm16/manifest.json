@@ -1,0 +1,82 @@
+{
+  "api": "3.0",
+  "kind": "map-visual",
+  "id": "fixed-map-200-fm16",
+  "name": "Fixed Map 200 FM16 — Chinese / East Asian",
+  "version": "1.0.0",
+  "author": "Yu Sokai Action Project",
+  "description": "FM-16 Chinese / East Asian theme pack: ten authored fixed-tile maps — a walled city with its drum tower, a red-lantern night street, a Taoist temple on a sea of clouds, an imperial palace court, a canal town with an opera stage, an old village and its great stone bridge, a bamboo-hidden Buddhist temple, a mountain martial-arts monastery, a colossal city gate and a floating jade palace.",
+  "mediaProfile": "normal",
+  "features": [
+    "core-procedural-assets-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    },
+    {
+      "pack": "fantasy-jade",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-bamboo-path",
+        "audioScene:audio-dragon-gate-court",
+        "audioScene:audio-floating-dragon-peaks",
+        "audioScene:audio-jade-canal-city",
+        "audioScene:audio-jade-convergence",
+        "audioScene:audio-locale-fringe",
+        "audioScene:audio-mausoleum-approach",
+        "audioScene:audio-mountain-temples",
+        "audioScene:audio-pavilion-rings",
+        "audioScene:audio-spirit-river-valley"
+      ]
+    }
+  ],
+  "content": {
+    "fixedMaps": [
+      "maps/fm16-01.json",
+      "maps/fm16-02.json",
+      "maps/fm16-03.json",
+      "maps/fm16-04.json",
+      "maps/fm16-05.json",
+      "maps/fm16-06.json",
+      "maps/fm16-07.json",
+      "maps/fm16-08.json",
+      "maps/fm16-09.json",
+      "maps/fm16-10.json"
+    ],
+    "visualScenes": "visuals/scenes.json"
+  },
+  "exports": {
+    "fixedMap": [
+      "fm16-01",
+      "fm16-02",
+      "fm16-03",
+      "fm16-04",
+      "fm16-05",
+      "fm16-06",
+      "fm16-07",
+      "fm16-08",
+      "fm16-09",
+      "fm16-10"
+    ],
+    "visualScene": [
+      "fm16-01-city-afternoon",
+      "fm16-02-lantern-night",
+      "fm16-03-summit-dawn",
+      "fm16-04-imperial-noon",
+      "fm16-05-canal-drizzle",
+      "fm16-06-spring-morning",
+      "fm16-07-bamboo-dapple",
+      "fm16-08-mountain-noon",
+      "fm16-09-gate-sunset",
+      "fm16-10-jade-glow"
+    ]
+  }
+}

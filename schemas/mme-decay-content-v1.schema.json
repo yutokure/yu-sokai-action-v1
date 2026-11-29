@@ -1,0 +1,696 @@
+{
+  "anyOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "world",
+        "chapters",
+        "destinationLandmarkId",
+        "landmarkAsset",
+        "places",
+        "source"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "t16-decay-content-v1"
+        },
+        "world": {
+          "const": "W01"
+        },
+        "chapters": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "destinationLandmarkId": {
+          "const": "upheaved-crossing"
+        },
+        "landmarkAsset": {
+          "const": "core:obstacle-root-cluster"
+        },
+        "places": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "nameJa",
+              "asset"
+            ],
+            "properties": {
+              "id": {
+                "const": "upheaved-crossing"
+              },
+              "nameJa": {
+                "type": "string",
+                "minLength": 1
+              },
+              "asset": {
+                "const": "core:obstacle-root-cluster"
+              }
+            }
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pipelineId",
+            "file",
+            "fileSha256",
+            "projectionRevision",
+            "stamps"
+          ],
+          "properties": {
+            "pipelineId": {
+              "const": "PL20"
+            },
+            "file": {
+              "const": "authoring/mme/pipelines/stamps/pl20.stamps.json"
+            },
+            "fileSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "projectionRevision": {
+              "const": "pl20-boulevard-fracture-v2"
+            },
+            "stamps": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "bounds",
+                  "sourceSeed",
+                  "outputType",
+                  "encoding",
+                  "outputHash",
+                  "metrics",
+                  "budgetUsage",
+                  "nodeOrder",
+                  "data"
+                ],
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "a",
+                      "b"
+                    ]
+                  },
+                  "bounds": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "x",
+                      "y",
+                      "width",
+                      "height"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "integer"
+                      },
+                      "y": {
+                        "type": "integer"
+                      },
+                      "width": {
+                        "type": "integer",
+                        "minimum": 8,
+                        "maximum": 64
+                      },
+                      "height": {
+                        "type": "integer",
+                        "minimum": 8,
+                        "maximum": 64
+                      }
+                    }
+                  },
+                  "sourceSeed": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "outputType": {
+                    "const": "binary-mask"
+                  },
+                  "encoding": {
+                    "const": "rows-01-v1"
+                  },
+                  "outputHash": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "metrics": {
+                    "type": "object"
+                  },
+                  "budgetUsage": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "iterations",
+                      "steps",
+                      "nodes",
+                      "cells"
+                    ],
+                    "properties": {
+                      "iterations": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "steps": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "nodes": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "cells": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "nodeOrder": {
+                    "const": [
+                      "dla",
+                      "grow"
+                    ]
+                  },
+                  "data": {
+                    "type": "array",
+                    "minItems": 8,
+                    "maxItems": 64,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[01]{8,64}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "world",
+        "chapters",
+        "destinationLandmarkId",
+        "landmarkAsset",
+        "places",
+        "source"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "t16-decay-content-v1"
+        },
+        "world": {
+          "const": "W02"
+        },
+        "chapters": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "destinationLandmarkId": {
+          "const": "buried-civic-threshold"
+        },
+        "landmarkAsset": {
+          "const": "core:obstacle-ruined-column"
+        },
+        "places": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "nameJa",
+              "asset"
+            ],
+            "properties": {
+              "id": {
+                "const": "buried-civic-threshold"
+              },
+              "nameJa": {
+                "type": "string",
+                "minLength": 1
+              },
+              "asset": {
+                "const": "core:obstacle-ruined-column"
+              }
+            }
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pipelineId",
+            "file",
+            "fileSha256",
+            "projectionRevision",
+            "stamps"
+          ],
+          "properties": {
+            "pipelineId": {
+              "const": "PL27"
+            },
+            "file": {
+              "const": "authoring/mme/pipelines/stamps/pl27.stamps.json"
+            },
+            "fileSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "projectionRevision": {
+              "const": "pl27-wind-burial-v1"
+            },
+            "stamps": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "world",
+        "chapters",
+        "destinationLandmarkId",
+        "landmarkAsset",
+        "places",
+        "source"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "t16-decay-content-v1"
+        },
+        "world": {
+          "const": "W03"
+        },
+        "chapters": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "destinationLandmarkId": {
+          "const": "stranded-shopping-concourse"
+        },
+        "landmarkAsset": {
+          "const": "core:obstacle-street-kiosk"
+        },
+        "places": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "nameJa",
+              "asset"
+            ],
+            "properties": {
+              "id": {
+                "const": "stranded-shopping-concourse"
+              },
+              "nameJa": {
+                "type": "string",
+                "minLength": 1
+              },
+              "asset": {
+                "const": "core:obstacle-street-kiosk"
+              }
+            }
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pipelineId",
+            "file",
+            "fileSha256",
+            "bindingId",
+            "resourceRef",
+            "projectionRevision"
+          ],
+          "properties": {
+            "pipelineId": {
+              "const": "PL10"
+            },
+            "file": {
+              "const": "authoring/mme/pipelines/pipeline-library.v1.json"
+            },
+            "fileSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "bindingId": {
+              "const": "w03-retail-partitions"
+            },
+            "resourceRef": {
+              "const": "mega-mega-expansion-t16:pl10-retail-partitions"
+            },
+            "projectionRevision": {
+              "const": "pl10-flooded-arcades-v4"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "world",
+        "chapters",
+        "destinationLandmarkId",
+        "landmarkAsset",
+        "places",
+        "source"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "t16-decay-content-v1"
+        },
+        "world": {
+          "const": "W04"
+        },
+        "chapters": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "destinationLandmarkId": {
+          "const": "stranded-cargo-depot"
+        },
+        "landmarkAsset": {
+          "const": "core:obstacle-cargo-crate"
+        },
+        "places": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "nameJa",
+              "asset"
+            ],
+            "properties": {
+              "id": {
+                "const": "stranded-cargo-depot"
+              },
+              "nameJa": {
+                "type": "string",
+                "minLength": 1
+              },
+              "asset": {
+                "const": "core:obstacle-cargo-crate"
+              }
+            }
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pipelineId",
+            "file",
+            "fileSha256",
+            "bindingId",
+            "resourceRef",
+            "projectionRevision"
+          ],
+          "properties": {
+            "pipelineId": {
+              "const": "PL19"
+            },
+            "file": {
+              "const": "authoring/mme/pipelines/pipeline-library.v1.json"
+            },
+            "fileSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "bindingId": {
+              "const": "w04-harbor-links"
+            },
+            "resourceRef": {
+              "const": "mega-mega-expansion-t16:pl19-frozen-harbor-links"
+            },
+            "projectionRevision": {
+              "const": "pl19-frozen-harbor-v5"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "world",
+        "chapters",
+        "destinationLandmarkId",
+        "landmarkAsset",
+        "places",
+        "source"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "t16-decay-content-v1"
+        },
+        "world": {
+          "const": "W05"
+        },
+        "chapters": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "destinationLandmarkId": {
+          "const": "abandoned-interchange"
+        },
+        "landmarkAsset": {
+          "const": "core:obstacle-traffic-barrier"
+        },
+        "places": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "nameJa",
+              "asset"
+            ],
+            "properties": {
+              "id": {
+                "const": "abandoned-interchange"
+              },
+              "nameJa": {
+                "type": "string",
+                "minLength": 1
+              },
+              "asset": {
+                "const": "core:obstacle-traffic-barrier"
+              }
+            }
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "pipelineId",
+            "file",
+            "fileSha256",
+            "projectionRevision",
+            "poolId",
+            "poolSha256"
+          ],
+          "properties": {
+            "kind": {
+              "const": "sealed-build-time"
+            },
+            "pipelineId": {
+              "const": "PL26"
+            },
+            "file": {
+              "const": "authoring/mme/content/sources/t16-highway-pl26.v1.json"
+            },
+            "fileSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "projectionRevision": {
+              "const": "pl26-ring-highway-v1"
+            },
+            "poolId": {
+              "const": "t16-highway-pl26-v1"
+            },
+            "poolSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "world",
+        "chapters",
+        "destinationLandmarkId",
+        "landmarkAsset",
+        "places",
+        "source"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "t16-decay-content-v1"
+        },
+        "world": {
+          "const": "W06"
+        },
+        "chapters": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "destinationLandmarkId": {
+          "const": "abandoned-airfield-beacon"
+        },
+        "landmarkAsset": {
+          "const": "core:obstacle-signal-tower"
+        },
+        "places": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "nameJa",
+              "asset"
+            ],
+            "properties": {
+              "id": {
+                "const": "abandoned-airfield-beacon"
+              },
+              "nameJa": {
+                "type": "string",
+                "minLength": 1
+              },
+              "asset": {
+                "const": "core:obstacle-signal-tower"
+              }
+            }
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pipelineId",
+            "file",
+            "fileSha256",
+            "bindingId",
+            "resourceRef",
+            "projectionRevision"
+          ],
+          "properties": {
+            "pipelineId": {
+              "const": "PL06"
+            },
+            "file": {
+              "const": "authoring/mme/pipelines/pipeline-library.v1.json"
+            },
+            "fileSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "bindingId": {
+              "const": "w06-grass-colonies"
+            },
+            "resourceRef": {
+              "const": "mega-mega-expansion-t16:pl06-grass-colonies"
+            },
+            "projectionRevision": {
+              "const": "pl06-grass-airfield-v3"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

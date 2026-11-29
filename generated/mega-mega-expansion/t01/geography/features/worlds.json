@@ -1,0 +1,283 @@
+[
+  {
+    "id": "w02-headwater-k1-river",
+    "name": "Fog-drip Headwater Forest river",
+    "description": "long rivers running from the rim down to one terminal lake, merging on the way",
+    "stage": "primary",
+    "kind": "river",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "w02-headwater-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w02-headwater-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w02-headwater-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "riverSourceThreshold": 6,
+      "maxRiverSources": 40,
+      "minRiverLength": 6,
+      "maxPathLength": 128,
+      "maxFeatures": 96,
+      "ridgeThreshold": 1,
+      "valleyConcavityThreshold": 0.08,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "w02-headwater-k1-watershed",
+    "name": "Fog-drip Headwater Forest watershed",
+    "description": "every basin outlet lies on the same terminal lake",
+    "stage": "primary",
+    "kind": "watershed",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "w02-headwater-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w02-headwater-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w02-headwater-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "riverSourceThreshold": 6,
+      "maxRiverSources": 24,
+      "maxPathLength": 128,
+      "maxFeatures": 96,
+      "ridgeThreshold": 1,
+      "valleyConcavityThreshold": 0.08,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "w04-karst-oldwood-k1-ridge",
+    "name": "Sinkhole Old Forest ridge",
+    "description": "ring walls",
+    "stage": "primary",
+    "kind": "ridge",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "w04-karst-oldwood-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "ridgeThreshold": 0.6,
+      "valleyConcavityThreshold": 0.08,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "w05-mycelial-flood-k1-river",
+    "name": "Mycelial Floodplain river",
+    "description": "many short distributary-like channels wandering across the flat plain to the shore",
+    "stage": "primary",
+    "kind": "river",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "w05-mycelial-flood-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w05-mycelial-flood-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w05-mycelial-flood-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "riverSourceThreshold": 4,
+      "maxRiverSources": 40,
+      "minRiverLength": 4,
+      "ridgeThreshold": 1,
+      "valleyConcavityThreshold": 0.08,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "w05-mycelial-flood-k1-coast",
+    "name": "Mycelial Floodplain coast",
+    "description": "the delta front on the inland sea",
+    "stage": "primary",
+    "kind": "coast",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "w05-mycelial-flood-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w05-mycelial-flood-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w05-mycelial-flood-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "ridgeThreshold": 1,
+      "valleyConcavityThreshold": 0.08,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 40,
+      "riverSourceThreshold": 4,
+      "minRiverLength": 4,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "w06-seed-valley-k1-valley",
+    "name": "Isolated Seed Valley valley",
+    "description": "the canyon floor corridor",
+    "stage": "primary",
+    "kind": "valley",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "w06-seed-valley-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "ridgeThreshold": 0.62,
+      "valleyConcavityThreshold": 0.06,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "w06-seed-valley-k1-ridge",
+    "name": "Isolated Seed Valley ridge",
+    "description": "the two rims as cliff walls with side-canyon entries",
+    "stage": "primary",
+    "kind": "ridge",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "w06-seed-valley-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "ridgeThreshold": 0.62,
+      "valleyConcavityThreshold": 0.06,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "w06-seed-valley-k2-seed-trail",
+    "name": "Isolated Seed Valley seed-trail",
+    "stage": "secondary",
+    "kind": "road",
+    "sources": [
+      {
+        "type": "biomeArchitecture",
+        "resource": "w06-seed-valley-ecology"
+      },
+      {
+        "type": "macroFeatureNetwork",
+        "resource": "w06-seed-valley-k1-ridge",
+        "stage": "primary"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "maxAnchors": 3,
+      "maxCandidateEdges": 3,
+      "maxExtraEdges": 1,
+      "maxFeatures": 4,
+      "maxPathLength": 64,
+      "maxRepairAttempts": 1,
+      "maxMemoryBytes": 67108864,
+      "maxOutputCells": 1000000,
+      "maxWork": 1000000,
+      "extraEdgeRatio": 0,
+      "landWater": "land-only",
+      "regionBoundary": "allow"
+    },
+    "protectedConnectors": []
+  }
+]

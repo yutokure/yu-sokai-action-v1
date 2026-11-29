@@ -1,0 +1,80 @@
+{
+  "api": "3.0",
+  "kind": "map-visual",
+  "id": "fixed-map-200-fm14",
+  "name": "Fixed Map 200 FM14 — Western / European",
+  "version": "1.0.0",
+  "author": "Yu Sokai Action Project",
+  "description": "FM-14 Western / European theme pack: ten authored fixed-tile maps — cobbled old town, market square, canal town, Gothic church, noble manor, stone tavern, clock tower plaza, fortress gate, harbour warehouses and a snow mountain city.",
+  "mediaProfile": "normal",
+  "features": [
+    "core-procedural-assets-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    },
+    {
+      "pack": "fantasy-crown",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-border-hamlets",
+        "audioScene:audio-castle-waterworks",
+        "audioScene:audio-kings-road",
+        "audioScene:audio-market-city",
+        "audioScene:audio-ring-fortress",
+        "audioScene:audio-royal-capital",
+        "audioScene:audio-throne-forecourt",
+        "materialSet:materials"
+      ]
+    }
+  ],
+  "content": {
+    "fixedMaps": [
+      "maps/fm14-01.json",
+      "maps/fm14-02.json",
+      "maps/fm14-03.json",
+      "maps/fm14-04.json",
+      "maps/fm14-05.json",
+      "maps/fm14-06.json",
+      "maps/fm14-07.json",
+      "maps/fm14-08.json",
+      "maps/fm14-09.json",
+      "maps/fm14-10.json"
+    ],
+    "visualScenes": "visuals/scenes.json"
+  },
+  "exports": {
+    "fixedMap": [
+      "fm14-01",
+      "fm14-02",
+      "fm14-03",
+      "fm14-04",
+      "fm14-05",
+      "fm14-06",
+      "fm14-07",
+      "fm14-08",
+      "fm14-09",
+      "fm14-10"
+    ],
+    "visualScene": [
+      "fm14-01-rain-morning",
+      "fm14-02-market-morning",
+      "fm14-03-golden-canal",
+      "fm14-04-dusk-bells",
+      "fm14-05-spring-afternoon",
+      "fm14-06-tavern-night",
+      "fm14-07-midnight-chime",
+      "fm14-08-storm-gate",
+      "fm14-09-harbour-fog",
+      "fm14-10-winter-morning"
+    ]
+  }
+}

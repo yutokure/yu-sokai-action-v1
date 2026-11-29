@@ -1,0 +1,583 @@
+[
+  {
+    "id": "w01-windbreak-world",
+    "name": "Windbreak Groves and Open Clearings",
+    "description": "Windbreak Groves and Open Clearings",
+    "landmass": "w01-windbreak-landmass",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "w01-windbreak-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w01-windbreak-temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w01-windbreak-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w01-windbreak-continentality"
+      }
+    ],
+    "architecture": "worldgen-biomes:continental",
+    "biomeArchitecture": "w01-windbreak-ecology",
+    "networks": [],
+    "ecotones": [
+      "w01-windbreak-windbreak-edge"
+    ],
+    "backend": {
+      "mode": "fixed",
+      "cacheLimit": 3
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": -63,
+        "y": -63,
+        "width": 126,
+        "height": 126
+      },
+      "anchors": [
+        {
+          "id": "lee-heart",
+          "x": 0,
+          "y": 0,
+          "role": "lee-hollow",
+          "weight": 2
+        }
+      ],
+      "definitionHash": "w01-windbreak-intent",
+      "settlementIntentHash": "w01-windbreak-intent-hash"
+    }
+  },
+  {
+    "id": "w02-headwater-world",
+    "name": "Fog-drip Headwater Forest",
+    "description": "Fog-drip Headwater Forest",
+    "landmass": "w02-headwater-landmass",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "w02-headwater-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w02-headwater-temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w02-headwater-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w02-headwater-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w02-headwater-roughness"
+      }
+    ],
+    "architecture": "worldgen-biomes:continental",
+    "biomeArchitecture": "w02-headwater-ecology",
+    "networks": [
+      "w02-headwater-k1-river",
+      "w02-headwater-k1-watershed"
+    ],
+    "ecotones": [
+      "w02-headwater-wet-margin"
+    ],
+    "backend": {
+      "mode": "fixed",
+      "cacheLimit": 3
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": -31,
+        "y": -31,
+        "width": 62,
+        "height": 62
+      },
+      "anchors": [
+        {
+          "id": "lake-shore",
+          "x": 11,
+          "y": 0,
+          "role": "lake-shore",
+          "weight": 2
+        },
+        {
+          "id": "headwater",
+          "x": -7,
+          "y": -14,
+          "role": "headwater",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "w02-headwater-intent",
+      "settlementIntentHash": "w02-headwater-intent-hash"
+    }
+  },
+  {
+    "id": "w03-burn-mosaic-world",
+    "name": "Burn Scar and Sapling Mosaic",
+    "description": "Burn Scar and Sapling Mosaic",
+    "landmass": "w03-burn-mosaic-landmass",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "w03-burn-mosaic-elevation"
+      }
+    ],
+    "architecture": "worldgen-biomes:continental",
+    "biomeArchitecture": "w03-burn-mosaic-ecology",
+    "networks": [],
+    "ecotones": [
+      "w03-burn-mosaic-firebreak"
+    ],
+    "backend": {
+      "mode": "fixed",
+      "cacheLimit": 3
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": -63,
+        "y": -63,
+        "width": 126,
+        "height": 126
+      },
+      "anchors": [
+        {
+          "id": "ember-bed",
+          "x": 16,
+          "y": -23,
+          "role": "ember-bed",
+          "weight": 2
+        }
+      ],
+      "definitionHash": "w03-burn-mosaic-intent",
+      "settlementIntentHash": "w03-burn-mosaic-intent-hash"
+    }
+  },
+  {
+    "id": "w04-karst-oldwood-world",
+    "name": "Sinkhole Old Forest",
+    "description": "Sinkhole Old Forest",
+    "landmass": "w04-karst-oldwood-landmass",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-ring-a-lo"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-ring-a-hr"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-ring-a-hi"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-ring-a"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-ring-b-lo"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-ring-b-hr"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-ring-b-hi"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-ring-b"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-ring-c-lo"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-ring-c-hr"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-ring-c-hi"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-ring-c"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-side-n"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-side-hi"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-side-lo"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-spot-n"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-spot"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-rare-n"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-rare"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-rare2-n"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-rare2"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-rare-any"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-open-hi"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-open-lo"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-open-a"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-open-b"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-gate-a"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-gate-b"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-wall-a"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-wall-b"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-wall-c"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-rings-doored"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-floor"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w04-karst-oldwood-x-spiral"
+      }
+    ],
+    "architecture": "worldgen-biomes:continental",
+    "biomeArchitecture": "w04-karst-oldwood-ecology",
+    "networks": [
+      "w04-karst-oldwood-k1-ridge"
+    ],
+    "ecotones": [
+      "w04-karst-oldwood-karst-edge"
+    ],
+    "backend": {
+      "mode": "fixed",
+      "cacheLimit": 3
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": -31,
+        "y": -31,
+        "width": 62,
+        "height": 62
+      },
+      "anchors": [
+        {
+          "id": "doline-heart",
+          "x": 0,
+          "y": 0,
+          "role": "doline-heart",
+          "weight": 2
+        }
+      ],
+      "definitionHash": "w04-karst-oldwood-intent",
+      "settlementIntentHash": "w04-karst-oldwood-intent-hash"
+    }
+  },
+  {
+    "id": "w05-mycelial-flood-world",
+    "name": "Mycelial Floodplain",
+    "description": "Mycelial Floodplain",
+    "landmass": "w05-mycelial-flood-landmass",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "w05-mycelial-flood-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w05-mycelial-flood-temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w05-mycelial-flood-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w05-mycelial-flood-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w05-mycelial-flood-roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w05-mycelial-flood-x-meander-n"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w05-mycelial-flood-x-plain"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w05-mycelial-flood-x-delta-surface"
+      }
+    ],
+    "architecture": "worldgen-biomes:continental",
+    "biomeArchitecture": "w05-mycelial-flood-ecology",
+    "networks": [
+      "w05-mycelial-flood-k1-river",
+      "w05-mycelial-flood-k1-coast"
+    ],
+    "ecotones": [
+      "w05-mycelial-flood-colony-seam"
+    ],
+    "backend": {
+      "mode": "fixed",
+      "cacheLimit": 3
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": -31,
+        "y": -31,
+        "width": 62,
+        "height": 62
+      },
+      "anchors": [
+        {
+          "id": "flood-heart",
+          "x": 13,
+          "y": 19,
+          "role": "flood-heart",
+          "weight": 2
+        }
+      ],
+      "definitionHash": "w05-mycelial-flood-intent",
+      "settlementIntentHash": "w05-mycelial-flood-intent-hash"
+    }
+  },
+  {
+    "id": "w06-seed-valley-world",
+    "name": "Isolated Seed Valley",
+    "description": "Isolated Seed Valley",
+    "landmass": "w06-seed-valley-landmass",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-roughness"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-drift-n"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-driver"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-floor-lo"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-floor-hr"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-floor-hi"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-floor"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-rim-a-lo"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-rim-a-hr"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-rim-a-hi"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-rim-a"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-rim-b-lo"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-rim-b-hr"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-rim-b-hi"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-rim-b"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-rims"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-notch-n"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-notch"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-rims-gapped"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-plateau"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-floor-cut"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-cut"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "w06-seed-valley-x-canyon-relief"
+      }
+    ],
+    "architecture": "worldgen-biomes:continental",
+    "biomeArchitecture": "w06-seed-valley-ecology",
+    "networks": [
+      "w06-seed-valley-k1-valley",
+      "w06-seed-valley-k1-ridge",
+      "w06-seed-valley-k2-seed-trail"
+    ],
+    "ecotones": [
+      "w06-seed-valley-ridge-line"
+    ],
+    "backend": {
+      "mode": "fixed",
+      "cacheLimit": 3
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": -31,
+        "y": -31,
+        "width": 62,
+        "height": 62
+      },
+      "anchors": [
+        {
+          "id": "valley-mouth",
+          "x": 0,
+          "y": 18,
+          "role": "valley-mouth",
+          "weight": 1
+        },
+        {
+          "id": "west-grove",
+          "x": -18,
+          "y": 0,
+          "role": "seed-grove",
+          "weight": 1
+        },
+        {
+          "id": "seed-refuge",
+          "x": 16,
+          "y": 12,
+          "role": "seed-sanctuary",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "w06-seed-valley-intent",
+      "settlementIntentHash": "w06-seed-valley-intent-hash"
+    }
+  }
+]

@@ -1,0 +1,423 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM12-08",
+  "id": "fm12-08",
+  "name": "魔術師の塔",
+  "description": "円形外周書庫と内周の観測台。四方向の連絡路で回遊し、北の天球儀と東の写本机が方向の目印になる。",
+  "tags": [
+    "fixed-map-200",
+    "fm12",
+    "jrpg-dungeons"
+  ],
+  "visualScene": "fm12-08-scene",
+  "audioScene": "fantasy-shadow:audio-locale-echo",
+  "legend": {
+    "floor": {
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#d2b886"
+        }
+      },
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#78bdce"
+        }
+      },
+      "t": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor"
+      }
+    },
+    "wall": {
+      "#": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-stone"
+      },
+      "X": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-cave-rock"
+      }
+    },
+    "object": {
+      "p": {
+        "asset": "core:obstacle-prism-pillar",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#55748d",
+            "surface": "#c0e8ed",
+            "trim": "#383442",
+            "fabric": "#8b3d57",
+            "emissive": "#79d7f0",
+            "outline": "#23202e"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:obstacle-bookshelf",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#55748d",
+            "surface": "#c0e8ed",
+            "trim": "#383442",
+            "fabric": "#8b3d57",
+            "emissive": "#79d7f0",
+            "outline": "#23202e"
+          }
+        }
+      },
+      "o": {
+        "asset": "core:obstacle-celestial-globe",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#55748d",
+            "surface": "#c0e8ed",
+            "trim": "#383442",
+            "fabric": "#8b3d57",
+            "emissive": "#79d7f0",
+            "outline": "#23202e"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#55748d",
+            "surface": "#c0e8ed",
+            "trim": "#383442",
+            "fabric": "#8b3d57",
+            "emissive": "#79d7f0",
+            "outline": "#23202e"
+          }
+        }
+      }
+    },
+    "decoration": {
+      "r": {
+        "asset": "core:decor-floor-rune"
+      },
+      "B": {
+        "asset": "core:decor-book-stack"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm12",
+    "name": "Fixed Map 200 — JRPG Dungeons",
+    "version": "1.0.0",
+    "author": "Yu Sokai Action",
+    "description": "FM-12 authored dungeon content; certification pending.",
+    "imports": [
+      {
+        "pack": "yu-standard-tiles",
+        "version": "^1.1.0",
+        "required": true,
+        "allow": [
+          "materialSet:standard-materials"
+        ]
+      },
+      {
+        "pack": "fantasy-shadow",
+        "version": "^1.1.0",
+        "required": true,
+        "allow": [
+          "audioScene:audio-deep-catacombs",
+          "audioScene:audio-haunted-manor",
+          "audioScene:audio-lunar-mausoleum",
+          "audioScene:audio-locale-wound",
+          "audioScene:audio-locale-echo"
+        ]
+      }
+    ]
+  },
+  "scene": {
+    "id": "fm12-08-scene",
+    "name": "魔術師の塔 — authored lighting",
+    "coreStyle": {
+      "theme": "core:scene-crystal-geometric",
+      "decorationDensity": 0
+    },
+    "lighting": {
+      "ambientColor": "#687083",
+      "ambientIntensity": 0.85,
+      "lights": [
+        {
+          "x": 17.5,
+          "y": 7.5,
+          "radius": 5,
+          "color": "#b4a1f4",
+          "intensity": 0.65,
+          "falloff": "smooth"
+        },
+        {
+          "x": 17.5,
+          "y": 17.5,
+          "radius": 5,
+          "color": "#b4a1f4",
+          "intensity": 0.65,
+          "falloff": "smooth"
+        },
+        {
+          "x": 26.5,
+          "y": 16.5,
+          "radius": 5,
+          "color": "#b4a1f4",
+          "intensity": 0.65,
+          "falloff": "smooth"
+        }
+      ]
+    }
+  },
+  "review": {
+    "sizeTier": "S",
+    "spatialStructure": "Ring / Hub",
+    "densityClass": "high",
+    "primaryLandmark": "天球儀の円形書庫",
+    "themeStatement": "円形外周書庫と内周の観測台。四方向の連絡路で回遊し、北の天球儀と東の写本机が方向の目印になる。",
+    "design": {
+      "fantasy": "円形外周書庫と内周の観測台。四方向の連絡路で回遊し、北の天球儀と東の写本机が方向の目印になる。",
+      "firstView": "実spawnは中心に最も近い床。中心部を中継の戦闘空間として確保し、近い記念物から探索方向を読む。",
+      "entrance": [
+        17,
+        28
+      ],
+      "mainRoute": "入口→主景接近点→内部の出口注釈。出口は外周を開けない。",
+      "sightline": "天球儀の円形書庫",
+      "decorationLanguage": "機能と地形に沿う固定配置。儀礼具は祭壇、晶片は晶脈、菌類は沼縁、蝋燭は埋葬列。",
+      "materialLanguage": "crystal-geometric",
+      "lightingIntent": "主景と道の節だけを局所光で示し、足元の明度を保つ。",
+      "gameplayMovementSpace": "主要経路は幅2以上。広い退避・戦闘面を主景の手前に確保。",
+      "dangerSemantics": "溶岩と毒沼は明示的な壁地形による進入不能領域。新しいダメージ効果は追加しない。",
+      "distinctiveHook": "天球儀の円形書庫"
+    },
+    "anchors": {
+      "entry": {
+        "x": 17,
+        "y": 28
+      },
+      "primaryLandmarkAccess": {
+        "x": 17,
+        "y": 9
+      },
+      "exit": {
+        "x": 19,
+        "y": 5
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "secondary",
+          "x": 25,
+          "y": 16
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "quiet",
+          "x": 10,
+          "y": 23
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "battle",
+          "x": 16,
+          "y": 21
+        }
+      ]
+    },
+    "protectedRoutes": [
+      {
+        "id": "entry-primaryLandmarkAccess",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "minWidth": 2,
+        "waypoints": [
+          [
+            17,
+            28
+          ],
+          [
+            18,
+            28
+          ],
+          [
+            18,
+            16
+          ],
+          [
+            17,
+            16
+          ],
+          [
+            17,
+            9
+          ]
+        ]
+      },
+      {
+        "id": "primaryLandmarkAccess-exit",
+        "from": "primaryLandmarkAccess",
+        "to": "exit",
+        "minWidth": 2,
+        "waypoints": [
+          [
+            17,
+            9
+          ],
+          [
+            19,
+            9
+          ],
+          [
+            19,
+            5
+          ]
+        ]
+      }
+    ],
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "exit"
+      ],
+      [
+        "entry",
+        "quiet"
+      ],
+      [
+        "entry",
+        "battle"
+      ],
+      [
+        "entry",
+        "secondary"
+      ]
+    ],
+    "intendedEnclosures": [],
+    "capture": {
+      "x": 17.5,
+      "y": 17.5,
+      "zoom": 0.8
+    }
+  },
+  "terrain": [
+    "##################################",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXttttttttXXXXXXXXXXXX#",
+    "#XXXXXXXXXttttttttttttttXXXXXXXXX#",
+    "#XXXXXXXXtttttggggggtttttXXXXXXXX#",
+    "#XXXXXXtttttttggggggtttttttXXXXXX#",
+    "#XXXXXttttttttggggggttttttttXXXXX#",
+    "#XXXXtttttttttggggggtttttttttXXXX#",
+    "#XXXXtttttttttggggggtttttttttXXXX#",
+    "#XXXttttttttttggggggttttttttttXXX#",
+    "#XXtttttttttttggggggtttttttttttXX#",
+    "#XXtttttttttt#gggggg#ttttttttttXX#",
+    "#XXttttttttt##gggggg##tttttttttXX#",
+    "#Xttttttttt###gbbbbg###tttttttttX#",
+    "#XttggggggggggbbbbbbggggggggggttX#",
+    "#XttgggggggggbbbbbbbbgggggggggttX#",
+    "#XttgggggggggbbbbbbbbgggggggggttX#",
+    "#XttgggggggggbbbbbbbbgggggggggttX#",
+    "#XttgggggggggbbbbbbbbgggggggggttX#",
+    "#XttggggggggggbbbbbbggggggggggttX#",
+    "#Xttttttttt###gbbbbg###tttttttttX#",
+    "#XXttttttttt##gggggg##tttttttttXX#",
+    "#XXtttttttttt#gggggg#ttttttttttXX#",
+    "#XXtttttttttttggggggtttttttttttXX#",
+    "#XXXttttttttttggggggttttttttttXXX#",
+    "#XXXXtttttttttggggggtttttttttXXXX#",
+    "#XXXXtttttttttggggggtttttttttXXXX#",
+    "#XXXXXttttttttggggggttttttttXXXXX#",
+    "#XXXXXXtttttttggggggtttttttXXXXXX#",
+    "#XXXXXXXXtttttggggggtttttXXXXXXXX#",
+    "#XXXXXXXXXttttttttttttttXXXXXXXXX#",
+    "#XXXXXXXXXXXXttttttttXXXXXXXXXXXX#",
+    "#XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX#",
+    "##################################"
+  ],
+  "objects": [
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    ".......................b..........",
+    ".........b.......o................",
+    "..................................",
+    "..................................",
+    "...........................b......",
+    "......b...........................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..........................d.......",
+    ".................p................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "......b....................b......",
+    "..................................",
+    "..................................",
+    ".......................b..........",
+    "..........b.......................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    ".................................."
+  ],
+  "decorations": [
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "........B.........................",
+    "..................................",
+    "...............r..................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    ".........................B........",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    ".......B...........r..............",
+    "..................................",
+    "........................B.........",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    "..................................",
+    ".................................."
+  ]
+}

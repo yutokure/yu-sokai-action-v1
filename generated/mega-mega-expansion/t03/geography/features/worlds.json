@@ -1,0 +1,310 @@
+[
+  {
+    "id": "myth-w01-k1-coast",
+    "name": "Rune Stones and Misty Fjords coast",
+    "description": "long inlet shores reaching deep into the land",
+    "stage": "primary",
+    "kind": "coast",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "myth-w01-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "myth-w01-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "myth-w01-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "ridgeThreshold": 1,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "valleyConcavityThreshold": 0.07,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "myth-w01-k1-valley",
+    "name": "Rune Stones and Misty Fjords valley",
+    "description": "glacial troughs at the head of each inlet",
+    "stage": "primary",
+    "kind": "valley",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "myth-w01-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "myth-w01-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "myth-w01-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "ridgeThreshold": 1,
+      "valleyConcavityThreshold": 0.07,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "myth-w02-k1-ridge",
+    "name": "The Giants’ Old Mountain Pass ridge",
+    "description": "the spine itself: cliff walls with passes",
+    "stage": "primary",
+    "kind": "ridge",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "myth-w02-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "myth-w02-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "myth-w02-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "ridgeThreshold": 0.62,
+      "valleyConcavityThreshold": 0.08,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "myth-w02-k1-river",
+    "name": "The Giants’ Old Mountain Pass river",
+    "description": "rivers draining off both flanks",
+    "stage": "primary",
+    "kind": "river",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "myth-w02-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "myth-w02-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "myth-w02-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "riverSourceThreshold": 10,
+      "maxRiverSources": 40,
+      "minRiverLength": 6,
+      "ridgeThreshold": 0.62,
+      "valleyConcavityThreshold": 0.08,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "myth-w03-k1-ridge",
+    "name": "The Stargazers’ Pilgrimage Ring ridge",
+    "description": "medial wall of the ring",
+    "stage": "primary",
+    "kind": "ridge",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "myth-w03-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "myth-w03-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "myth-w03-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "ridgeThreshold": 0.6,
+      "valleyConcavityThreshold": 0.08,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "myth-w03-k1-coast",
+    "name": "The Stargazers’ Pilgrimage Ring coast",
+    "description": "inner and outer shores; the land channel for the maintenance route",
+    "stage": "primary",
+    "kind": "coast",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "myth-w03-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "myth-w03-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "myth-w03-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "ridgeThreshold": 0.6,
+      "valleyConcavityThreshold": 0.08,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "myth-w05-k1-valley",
+    "name": "The Canyon Divide of Fire and Ice valley",
+    "description": "the canyon floor corridor",
+    "stage": "primary",
+    "kind": "valley",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "myth-w05-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "myth-w05-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "myth-w05-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "ridgeThreshold": 0.62,
+      "valleyConcavityThreshold": 0.06,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "myth-w05-k1-ridge",
+    "name": "The Canyon Divide of Fire and Ice ridge",
+    "description": "the two rims as cliff walls with side-canyon entries",
+    "stage": "primary",
+    "kind": "ridge",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "myth-w05-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "myth-w05-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "myth-w05-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "ridgeThreshold": 0.62,
+      "valleyConcavityThreshold": 0.06,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "myth-w06-k1-ridge",
+    "name": "The Quiet Old Road of the Underworld ridge",
+    "description": "ring walls",
+    "stage": "primary",
+    "kind": "ridge",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "myth-w06-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "myth-w06-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "myth-w06-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "ridgeThreshold": 0.6,
+      "valleyConcavityThreshold": 0.08,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  }
+]

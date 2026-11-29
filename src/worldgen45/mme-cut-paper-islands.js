@@ -1,0 +1,69 @@
+// W02: cut sheets overlap on genuine G04 islands. The unchanged PL17 graph
+// supplies support sites and seam candidates; its entire mesh is not a map.
+import {canonicalMMESerialize,mmeSha256Hex} from './mme-contract.js';
+import {palette,paint,hash,open,biomeOwners,distances,terrainFingerprint} from './mme-nature-fields.js';
+import {validatePaperRaw} from './mme-paper-islands.js';
+import {toyRaster} from './mme-toy-canals.js';
+import {k1FinalMapSHA} from './mme-k1-execution.js';
+const plain=v=>ArrayBuffer.isView(v)?Array.from(v):Array.isArray(v)?v.map(plain):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,plain(x)])):v;
+const digest=v=>mmeSha256Hex(canonicalMMESerialize(plain(v)));
+const fail=m=>{const e=new TypeError('T21 cut paper: '+m);e.code='E_ART_MEDIUM_CONTENT';throw e;};
+const exact=(v,k)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===k.length&&k.every(x=>Object.hasOwn(v,x));
+const adj=i=>[i%64?i-1:-1,i%64<63?i+1:-1,i>=64?i-64:-1,i<4032?i+64:-1].filter(j=>j>=0);
+const interior=i=>i%64>0&&i%64<63&&(i>>6)>0&&(i>>6)<63;
+const components=allowed=>{const seen=new Uint8Array(4096),out=[];for(let i=0;i<4096;i++)if(!seen[i]&&allowed(i)){const q=[i];seen[i]=1;for(let h=0;h<q.length;h++)for(const j of adj(q[h]))if(!seen[j]&&allowed(j)){seen[j]=1;q.push(j);}out.push(q);}return out.sort((a,b)=>b.length-a.length);};
+const parent=new WeakMap();
+export function validateCutPaperContent(p,id=null){
+ if(!exact(p,['schemaVersion','world','geographyPreset','chapters','destinationLandmarkId','landmarkAsset','places','source'])||p.schemaVersion!=='t21-art-medium-content-v1'||p.world!=='W02'||p.geographyPreset!=='G04'||id&&id!=='mme-21-02'||!Array.isArray(p.chapters)||p.chapters.length!==3||p.chapters.some(x=>typeof x!=='string'||!x.trim()||x.length>80))fail('implemented W02/G04 identity differs');
+ if(p.destinationLandmarkId!=='layered-silhouette-screen'||p.landmarkAsset!=='core:obstacle-folding-screen'||p.places?.length!==1||!exact(p.places[0],['id','nameJa','asset'])||p.places[0].id!==p.destinationLandmarkId||p.places[0].asset!==p.landmarkAsset||p.places[0].nameJa!=='重ね切りの見本屏風')fail('physical sample screen identity differs');
+ const s=p.source;if(!exact(s,['pipelineId','bindingId','resourceRef','projectionRevision','file','fileSha256'])||s.pipelineId!=='PL17'||s.bindingId!=='w02-cut-sheet-mesh'||s.resourceRef!=='mega-mega-expansion-t21:pl17-cut-sheet-mesh'||s.projectionRevision!=='pl17-cut-sheets-v1'||s.file!=='authoring/mme/pipelines/pipeline-library.v1.json'||!/^[a-f0-9]{64}$/.test(s.fileSha256))fail('genuine PL17 source identity differs');return p;
+}
+// A bounded local topological test declines a raised edge that would close an
+// existing connection. It does not carve a route or move technical endpoints.
+function canRaise(f,i){const ns=adj(i).filter(j=>open(f,j)),q=ns.slice(0,1),seen=new Set(q),x=i%64,y=i>>6;for(let h=0;h<q.length;h++)for(const j of adj(q[h]))if(j!==i&&Math.abs(j%64-x)<=2&&Math.abs((j>>6)-y)<=2&&open(f,j)&&!seen.has(j)){seen.add(j);q.push(j);}return ns.every(j=>seen.has(j));}
+function projection(outputs,seed,floor,bounds){
+ const pts=outputs.points.value.items,graph=outputs.graph.value,paths=outputs.paths.value.items,raw=outputs.mask.value.data,selected=[],root=pts.map((_,i)=>i),find=i=>root[i]===i?i:root[i]=find(root[i]);
+ // Minimum connected support tree, biased by paper-grain direction. Further
+ // short seams can form cycles; no fixed number or prescribed island itinerary.
+ const edges=graph.edges.map((e,k)=>({...e,k,cost:e.weight*(.72+hash(e.from,e.to,seed^1717)*.56)})).sort((a,b)=>a.cost-b.cost||a.k-b.k);
+ for(const e of edges){const a=find(e.from),b=find(e.to);if(a!==b){root[a]=b;selected.push(e.k);}else if(e.weight<19&&hash(e.from,e.to,seed^1721)<.19)selected.push(e.k);}
+ const seam=new Uint8Array(4096);for(const k of selected){const a=toyRaster(paths[k].points,bounds);for(let i=0;i<4096;i++)if(a[i]){if(!raw[i])fail('selected seam lies outside original full Raw');seam[i]=1;}}
+ const sheets=pts.map((pt,k)=>({siteId:pt.id,k,x:pt.x-bounds.x+(.5-hash(k,11,seed))*3,y:pt.y-bounds.y+(.5-hash(k,13,seed))*3,rx:8+floor*1.8+hash(k,17,seed)*3,ry:5+floor*1.4+hash(k,19,seed)*3,angle:hash(k,23,seed)*Math.PI,order:hash(k,29,seed)})).sort((a,b)=>a.order-b.order||a.k-b.k);
+ const top=new Int16Array(4096).fill(-1),cover=new Uint8Array(4096),windowTop=new Int16Array(4096).fill(-1),windows=[];
+ for(const s of sheets){const c=Math.cos(s.angle),sn=Math.sin(s.angle),footprint=[],cutout=[];for(let i=0;i<4096;i++){const dx=i%64-s.x,dy=(i>>6)-s.y,u=(dx*c+dy*sn)/s.rx,v=(-dx*sn+dy*c)/s.ry,r=u*u+v*v;if(r>1||Math.abs(u+v*.4)>.91)continue;const window=((u-.15)**2/.13+(v+.07)**2/.16)<1;if(window){cutout.push(i);windowTop[i]=s.k;continue;}footprint.push(i);cover[i]++;top[i]=s.k;windowTop[i]=-1;}s.footprint=footprint;s.cutout=cutout;windows.push(...cutout);}
+ return{selectedEdges:selected.sort((a,b)=>a-b),seam:Array.from(seam),sheets,top:Array.from(top),cover:Array.from(cover),windowTop:Array.from(windowTop),windows:[...new Set(windows)]};
+}
+const readonlyFields=['floorMask','wallMask','floorMaterialMap','wallMaterialMap','biomeMap','objectCollisionMask','objectMap','decorationMap','protectedRouteMask'];
+export function produceCutPaperContent(f,o){
+ const {profile,seed,floor,typedSource:w}=o;validateCutPaperContent(profile);
+ if(f.bounds.width!==64||f.bounds.height!==64||![1,2,3].includes(floor)||w?.binding?.bindingId!==profile.source.bindingId||w.binding.sourceRef!==profile.source.resourceRef||w.binding.executionContract?.purpose!=='preserve-raw'||w.executed.nodeOrder.join(',')!=='poisson,lloyd,delaunay,paths,mask'||w.executed.trace.some(t=>t.mode!=='raw'))fail('genuine bounded Raw PL17 execution missing');
+ const limits={candidates:1536,cells:4468,evaluations:395520,iterations:50,nodes:5};if(digest(limits)!==digest(w.executed.budget.limits)||Object.entries(limits).some(([k,v])=>w.executed.budget.usage[k]>v))fail('PL17 admitted work exceeded');
+ try{validatePaperRaw(w.executed.outputs);}catch(e){fail('independent PL17 endpoint validation: '+e.message);}
+ const rawOutputs=plain(w.executed.outputs),pr=projection(rawOutputs,seed,floor,f.bounds),p=palette(f),back=p.ground('surface-snow'),sheet=p.ground('surface-sand'),overlap=p.ground('surface-gravel'),seam=p.ground('surface-ash'),rim=p.wall('wall-crystal'),owner=biomeOwners(f,['blank-paper','cut-paper','dry-brush']);
+ const permitted=Array.from({length:4096},(_,i)=>Number(!o.semanticMask[i]&&!f.protectedRouteMask[i]&&(o.landMask[i]||interior(i)&&pr.seam[i]))),readonly=Array.from({length:4096},(_,i)=>i).filter(i=>!permitted[i]).map(i=>[i,...readonlyFields.map(k=>f[k][i])]),landIslands=components(i=>!!(o.landMask[i]&&permitted[i]&&interior(i))),islandOf=new Int16Array(4096).fill(-1);landIslands.forEach((c,k)=>c.forEach(i=>islandOf[i]=k));
+ const border=[],bridges=[],layers=[],backs=[],overlaps=[];
+ for(let i=0;i<4096;i++)if(permitted[i]){if(!interior(i)){paint(f,i,back,rim);border.push(i);}else if(!o.landMask[i]){paint(f,i,seam);f.biomeMap[i]=owner['blank-paper'];bridges.push(i);}else{const coast=adj(i).some(j=>!o.landMask[j]),role=coast||pr.top[i]<0?'blank-paper':pr.cover[i]>1?'dry-brush':'cut-paper';paint(f,i,role==='blank-paper'?back:role==='cut-paper'?sheet:overlap);f.biomeMap[i]=owner[role];(role==='blank-paper'?backs:role==='cut-paper'?layers:overlaps).push(i);}}
+ const largest=new Set(components(i=>open(f,i))[0]),hardened=[];for(let i=0;i<4096;i++)if(permitted[i]&&open(f,i)&&!largest.has(i)){paint(f,i,back,rim);hardened.push(i);}
+ const raised=[],edges=Array.from({length:4096},(_,i)=>i).filter(i=>permitted[i]&&o.landMask[i]&&largest.has(i)&&open(f,i)&&!pr.seam[i]&&pr.cover[i]>0&&adj(i).some(j=>pr.top[j]!==pr.top[i])&&hash(pr.top[i],101,seed)<.55+floor*.1).sort((a,b)=>hash(a,103,seed)-hash(b,103,seed));
+ for(const i of edges)if(canRaise(f,i)){paint(f,i,overlap,rim);f.biomeMap[i]=owner['dry-brush'];raised.push(i);}
+ const safe=Array.from({length:4096},(_,i)=>i).filter(i=>permitted[i]&&o.landMask[i]&&open(f,i)&&adj(i).length===4&&adj(i).every(j=>o.landMask[j]&&open(f,j))),center=safe.slice().sort((a,b)=>hash(a,107,seed)-hash(b,107,seed))[0];if(center===undefined)fail('no safe physical sheet entry');const d0=distances(f,center),spawnIndex=safe.slice().sort((a,b)=>d0[b]-d0[a]||a-b)[0],d=distances(f,spawnIndex);
+ const destinations=safe.filter(i=>islandOf[i]!==islandOf[spawnIndex]&&d[i]>=24).sort((a,b)=>(d[b]+pr.cover[b]*3)-(d[a]+pr.cover[a]*3)||a-b),destinationIndex=destinations[0];if(destinationIndex===undefined)fail('no genuinely different source-linked destination island');
+ const scraps=[],scroll=p.decor('scroll');for(const s of pr.sheets){const i=Math.round(s.y)*64+Math.round(s.x);if(i<0||i>=4096||!permitted[i]||!o.landMask[i]||!open(f,i)||i===spawnIndex||i===destinationIndex||pr.cover[i]<2||hash(s.k,109,seed)>.14)continue;f.decorationMap[i]=scroll;scraps.push(i);}
+ f.decorationMap[spawnIndex]=0;f.decorationMap[destinationIndex]=0;
+ const rawSource={pipelineId:'PL17',bindingId:w.binding.bindingId,resourceRef:w.binding.sourceRef,sourceSeed:w.sourceSeed,nodeOrder:plain(w.executed.nodeOrder),trace:plain(w.executed.trace),work:plain(w.executed.budget.usage),limits,outputsSha256:digest(rawOutputs)};
+ const r={schemaVersion:profile.schemaVersion,world:'W02',floor,chapter:profile.chapters[floor-1],seed,spawnIndex,destinationIndex,destinationLandmarkId:profile.destinationLandmarkId,landmarkAsset:profile.landmarkAsset,landmarkIndices:{[profile.destinationLandmarkId]:destinationIndex},sourceSha256:digest(profile.source),rawOutputs,rawSource,projection:pr,formalLand:Array.from(o.landMask),semanticMask:Array.from(o.semanticMask),readonlyFields,readonly,border,hardened,landIslands,spawnIsland:islandOf[spawnIndex],destinationIsland:islandOf[destinationIndex],bridges:bridges.filter(i=>largest.has(i)),backs,layers,overlaps,raised,scraps,terrainSeal:terrainFingerprint(f)};
+ f.compatibility={...f.compatibility,artMediumContent:r};parent.set(f,{receipt:digest(r),rawHash:digest(rawOutputs)});return r;
+}
+export function verifyCutPaperContent(f,p,goal,landmarks,typedSource,expectedFloor){
+ validateCutPaperContent(p);const r=f.compatibility?.artMediumContent,w=parent.get(f);if(!r||!w||r.world!=='W02'||r.floor!==expectedFloor||r.chapter!==p.chapters[expectedFloor-1]||r.sourceSha256!==digest(p.source)||w.receipt!==digest(r)||r.terrainSeal!==terrainFingerprint(f))fail('private physical/source/Floor parent differs');
+ if(!typedSource?.executed?.outputs||digest(typedSource.executed.outputs)!==w.rawHash||w.rawHash!==r.rawSource.outputsSha256)fail('authentic PL17 execution missing/altered');
+ if(digest(projection(r.rawOutputs,r.seed,r.floor,f.bounds))!==digest(r.projection))fail('source-selected seams/sheet geometry changed');
+ for(const row of r.readonly)for(let n=0;n<r.readonlyFields.length;n++)if(f[r.readonlyFields[n]][row[0]]!==row[n+1])fail('unowned G04 sea/semantic channels changed');
+ for(const i of r.raised)if(!f.wallMask[i]||open(f,i)||!r.formalLand[i]||r.projection.seam[i]||r.projection.cover[i]<1||f.wallBindings[f.wallMaterialMap[i]]?.material!=='wall-crystal')fail('real raised cut edge absent');
+ const d=distances(f,r.spawnIndex),counts=new Map(),total=Array.from({length:4096},(_,i)=>i).filter(i=>open(f,i)&&d[i]>=0);for(const i of total)counts.set(f.biomeMap[i],(counts.get(f.biomeMap[i])??0)+1);
+ for(const i of r.bridges)if(!open(f,i)||r.formalLand[i]||!r.rawOutputs.mask.value.data[i]||!r.projection.seam[i]||d[i]<0||f.floorBindings[f.floorMaterialMap[i]]?.material!=='surface-ash')fail('real selected Raw sea seam absent');
+ const copy={...f,floorMask:Uint8Array.from(f.floorMask),wallMask:Uint8Array.from(f.wallMask)};for(const i of r.bridges){copy.floorMask[i]=0;copy.wallMask[i]=1;}const necessary=distances(copy,r.spawnIndex)[r.destinationIndex]<0,asset=f.objectBindings[f.objectMap[r.destinationIndex]]?.asset,record=landmarks?.landmarks?.find(x=>x.id===p.destinationLandmarkId);
+ if(goal?.status!=='POSTWRITE_VERIFIED'||goal.finalMapSHA!==k1FinalMapSHA(f)||goal.spawn.y*64+goal.spawn.x!==r.spawnIndex||goal.target.y*64+goal.target.x!==r.destinationIndex||d[r.destinationIndex]<24||!record?.reachable||asset!==p.landmarkAsset)fail('actual screen/Goal detached from reachable different island');
+ if(!necessary||r.spawnIsland===r.destinationIsland||r.raised.length<8||r.bridges.length<1||[...counts.values()].filter(n=>n/total.length>.03).length<3)fail('real layering/sea seams/three substantial paper Biomes missing '+JSON.stringify({raised:r.raised.length,shares:[...counts.values()].map(n=>n/total.length)}));
+ return{status:'POSTWRITE_VERIFIED',world:'W02',floor:r.floor,chapter:r.chapter,sourceSha256:r.sourceSha256,terrainSeal:r.terrainSeal,finalMapSha256:goal.finalMapSHA,rawSource:r.rawSource,projectionSha256:digest(r.projection),formalLandSha256:digest(r.formalLand),islands:r.landIslands.map(c=>c.length),islandCount:r.landIslands.filter(c=>c.some(i=>d[i]>=0)).length,selectedEdges:r.projection.selectedEdges.length,meshEdges:r.rawOutputs.graph.value.edges.length,meshPoints:r.rawOutputs.points.value.items.length,bridgeCells:r.bridges.length,necessaryBridgeProof:necessary,raisedCells:r.raised.length,overlapCells:r.overlaps.filter(i=>open(f,i)&&d[i]>=0).length,windowCells:r.projection.windows.filter(i=>r.projection.windowTop[i]>=0&&r.formalLand[i]&&open(f,i)&&d[i]>=0).length,exposedWindowCells:r.projection.windows.filter(i=>r.projection.windowTop[i]>=0&&r.projection.cover[i]<2&&r.formalLand[i]&&open(f,i)&&d[i]>=0).length,reachableCells:total.length,biomeCount:counts.size,biomeShares:Object.fromEntries([...counts].map(([id,n])=>[id,n/total.length])),optionalScraps:r.scraps.length,places:[{id:p.destinationLandmarkId,nameJa:p.places[0].nameJa,index:r.destinationIndex,distance:d[r.destinationIndex],asset}],readonlyCells:r.readonly.length};
+}

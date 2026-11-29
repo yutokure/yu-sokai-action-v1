@@ -1,0 +1,65 @@
+{
+  "api": "3.0",
+  "kind": "map-visual",
+  "id": "fixed-map-200-fm11",
+  "name": "Fixed Map 200 FM11 — JRPG Castle & Authority",
+  "version": "1.0.0",
+  "author": "Yu Sokai Action Project",
+  "description": "Fixed Map 200 Production Gate FM-11: ten hand-authored fixed-tile JRPG castle, court, knightly and sacred-authority maps (王城正門 … 廃れた旧王宮). Shared Standard Tiles materials and Core procedural objects / decorations are referenced, never copied.",
+  "mediaProfile": "normal",
+  "features": [
+    "core-procedural-assets-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    }
+  ],
+  "content": {
+    "fixedMaps": [
+      "maps/fm11-01.json",
+      "maps/fm11-02.json",
+      "maps/fm11-03.json",
+      "maps/fm11-04.json",
+      "maps/fm11-05.json",
+      "maps/fm11-06.json",
+      "maps/fm11-07.json",
+      "maps/fm11-08.json",
+      "maps/fm11-09.json",
+      "maps/fm11-10.json"
+    ],
+    "visualScenes": "visuals/scenes.json"
+  },
+  "exports": {
+    "fixedMap": [
+      "fm11-01",
+      "fm11-02",
+      "fm11-03",
+      "fm11-04",
+      "fm11-05",
+      "fm11-06",
+      "fm11-07",
+      "fm11-08",
+      "fm11-09",
+      "fm11-10"
+    ],
+    "visualScene": [
+      "fm11-01-dawn-gate",
+      "fm11-02-feast-night",
+      "fm11-03-sunlit-court",
+      "fm11-04-noon-court",
+      "fm11-05-drip-and-torch",
+      "fm11-06-storm-dusk",
+      "fm11-07-afternoon-order",
+      "fm11-08-rose-window",
+      "fm11-09-morning-mist",
+      "fm11-10-moon-ruin"
+    ]
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "gate": "N",
+  "kind": "research-same-seed-grid",
+  "sourcePack": "worldgen-research-algorithms:1.0.0",
+  "seed": 4511,
+  "bounds": {
+    "x": -28,
+    "y": -20,
+    "width": 20,
+    "height": 16
+  },
+  "context": {
+    "worldSeed": 4511,
+    "regionIdentity": "gate-n-region-01",
+    "regionArchitectureId": "worldgen-biomes:continental",
+    "comparisonIdentities": [
+      "worldgen45-showcase:world-01-climate-grid",
+      "worldgen45-showcase:world-17-climate-grid-chunked"
+    ],
+    "requestedWindows": [
+      {
+        "x": -28,
+        "y": -20,
+        "width": 1,
+        "height": 1
+      },
+      {
+        "x": -20,
+        "y": -16,
+        "width": 7,
+        "height": 5
+      },
+      {
+        "x": -12,
+        "y": -12,
+        "width": 4,
+        "height": 8
+      }
+    ],
+    "chunkCoordinates": [
+      [
+        -2,
+        -2
+      ],
+      [
+        -1,
+        -2
+      ],
+      [
+        -2,
+        -1
+      ],
+      [
+        -1,
+        -1
+      ]
+    ],
+    "visitOrders": {
+      "forward": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          -1,
+          -1
+        ]
+      ],
+      "reverse": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ]
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "id": "fixed",
+      "resource": "worldgen45-showcase:world-01-climate-grid",
+      "backend": "fixed",
+      "outputHash": "99b5b874c94bab122b45a2ea498437508489d3ecec9171c84ebb2adb6e2ec035",
+      "canonicalContentHash": "world-geography-canonical-content-da58cafd",
+      "materializedHash": "world-geography-materialized-dde4aee5"
+    },
+    {
+      "id": "chunked",
+      "resource": "worldgen45-showcase:world-17-climate-grid-chunked",
+      "backend": "chunked",
+      "outputHash": "99b5b874c94bab122b45a2ea498437508489d3ecec9171c84ebb2adb6e2ec035",
+      "canonicalContentHash": "world-geography-canonical-content-da58cafd",
+      "materializedHash": "world-geography-materialized-e16f8d07"
+    },
+    {
+      "id": "fixed-rerun",
+      "resource": "worldgen45-showcase:world-01-climate-grid",
+      "backend": "fixed",
+      "outputHash": "99b5b874c94bab122b45a2ea498437508489d3ecec9171c84ebb2adb6e2ec035",
+      "canonicalContentHash": "world-geography-canonical-content-da58cafd",
+      "materializedHash": "world-geography-materialized-dde4aee5"
+    }
+  ],
+  "expected": {
+    "fixedChunkedCanonicalContentParity": true,
+    "fixedChunkedStageParity": true,
+    "sameSeedRerun": true,
+    "chunkVisitOrderIndependent": true,
+    "cacheColdWarmEvictionClear": true,
+    "restartParity": true
+  },
+  "researchComparisons": [
+    {
+      "id": "kernel-value-noise-vs-gradient-noise",
+      "comparisonType": "algorithm-kernel",
+      "fixed": {
+        "worldSeed": 4511,
+        "bounds": {
+          "x": -28,
+          "y": -20,
+          "width": 20,
+          "height": 16
+        },
+        "regionIdentity": "gate-n-research-region",
+        "regionAssignmentIdentity": "gate-n-research-assignment-01",
+        "execution": {
+          "algorithmMode": "raw",
+          "backend": "fixed",
+          "pipelineId": "gate-n-research-algorithm",
+          "nodeId": "source",
+          "definitionHash": "gate-n-research-kernel-context"
+        }
+      },
+      "changedDimension": "algorithmKernel.resourceIdentity",
+      "left": {
+        "resourceType": "algorithmKernel",
+        "resourceIdentity": "worldgen-research-algorithms:value-noise-kernel",
+        "outputType": "scalar-field",
+        "outputHash": "56cd37aeaf24a2d577f81103ee0dae6b54eacd461ca266fcd146dfa16f9e0c1e"
+      },
+      "right": {
+        "resourceType": "algorithmKernel",
+        "resourceIdentity": "worldgen-research-algorithms:gradient-noise-kernel",
+        "outputType": "scalar-field",
+        "outputHash": "a2fd1e568d4eb36f7256ce0826b9cdaf2689ebeb255b29a268b0bf7fc3e2dc42"
+      },
+      "deterministicRerun": {
+        "leftOutputHash": "56cd37aeaf24a2d577f81103ee0dae6b54eacd461ca266fcd146dfa16f9e0c1e",
+        "rightOutputHash": "a2fd1e568d4eb36f7256ce0826b9cdaf2689ebeb255b29a268b0bf7fc3e2dc42",
+        "leftMatches": true,
+        "rightMatches": true
+      },
+      "expectedRelation": "same fixed seed, bounds, region, assignment, and execution context; only the selected algorithm kernel resource identity changes; output equality is not required"
+    },
+    {
+      "id": "pipeline-warp-value-vs-worley",
+      "comparisonType": "algorithm-pipeline",
+      "fixed": {
+        "worldSeed": 4511,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8
+        },
+        "regionIdentity": "gate-n-research-region",
+        "regionAssignmentIdentity": "gate-n-research-assignment-02",
+        "execution": {
+          "algorithmMode": "raw",
+          "backend": "fixed",
+          "pipelineId": "gate-n-research-pipeline-warp",
+          "nodeId": "source",
+          "definitionHash": "gate-n-research-pipeline-context"
+        }
+      },
+      "changedDimension": "algorithmPipeline.resourceIdentity",
+      "left": {
+        "resourceType": "algorithmPipeline",
+        "resourceIdentity": "worldgen-research-algorithms:hybrid-field-warp-value",
+        "outputType": "scalar-field",
+        "outputHash": "24b7d876e505c827ee7a08b740a394d690b6c4bc4612650576e8b9d06e7a1113"
+      },
+      "right": {
+        "resourceType": "algorithmPipeline",
+        "resourceIdentity": "worldgen-research-algorithms:hybrid-field-warp-worley",
+        "outputType": "scalar-field",
+        "outputHash": "b914735ddec8a44747b05b0a7a4bd14bb193ae3c6dbaea660549163e3e2a5599"
+      },
+      "deterministicRerun": {
+        "leftOutputHash": "24b7d876e505c827ee7a08b740a394d690b6c4bc4612650576e8b9d06e7a1113",
+        "rightOutputHash": "b914735ddec8a44747b05b0a7a4bd14bb193ae3c6dbaea660549163e3e2a5599",
+        "leftMatches": true,
+        "rightMatches": true
+      },
+      "expectedRelation": "same fixed seed, bounds, region, assignment, and execution context; only the selected algorithm pipeline resource identity changes; output equality is not required"
+    },
+    {
+      "id": "pipeline-thermal-gradient-vs-fbm",
+      "comparisonType": "algorithm-pipeline",
+      "fixed": {
+        "worldSeed": 4511,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8
+        },
+        "regionIdentity": "gate-n-research-region",
+        "regionAssignmentIdentity": "gate-n-research-assignment-03",
+        "execution": {
+          "algorithmMode": "raw",
+          "backend": "fixed",
+          "pipelineId": "gate-n-research-pipeline-thermal",
+          "nodeId": "source",
+          "definitionHash": "gate-n-research-pipeline-context"
+        }
+      },
+      "changedDimension": "algorithmPipeline.resourceIdentity",
+      "left": {
+        "resourceType": "algorithmPipeline",
+        "resourceIdentity": "worldgen-research-algorithms:hybrid-field-thermal-gradient",
+        "outputType": "scalar-field",
+        "outputHash": "0f1eef1e92a0877d6c081ae972164981984041d4fefafa1d621f361d1cd7eca2"
+      },
+      "right": {
+        "resourceType": "algorithmPipeline",
+        "resourceIdentity": "worldgen-research-algorithms:hybrid-field-thermal-fbm",
+        "outputType": "scalar-field",
+        "outputHash": "77299ec96e8de8a2f164e4dedcb808a982777ff5a3ebaa227f8da4b0fb1b090c"
+      },
+      "deterministicRerun": {
+        "leftOutputHash": "0f1eef1e92a0877d6c081ae972164981984041d4fefafa1d621f361d1cd7eca2",
+        "rightOutputHash": "77299ec96e8de8a2f164e4dedcb808a982777ff5a3ebaa227f8da4b0fb1b090c",
+        "leftMatches": true,
+        "rightMatches": true
+      },
+      "expectedRelation": "same fixed seed, bounds, region, assignment, and execution context; only the selected algorithm pipeline resource identity changes; output equality is not required"
+    }
+  ]
+}

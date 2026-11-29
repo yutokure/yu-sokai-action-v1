@@ -1,0 +1,280 @@
+[
+  {
+    "id": "extreme-w01-k1-valley",
+    "name": "Great Canyon Crossing valley",
+    "description": "the canyon floor corridor",
+    "stage": "primary",
+    "kind": "valley",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "extreme-w01-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "extreme-w01-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "extreme-w01-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "ridgeThreshold": 0.62,
+      "valleyConcavityThreshold": 0.06,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "extreme-w01-k1-ridge",
+    "name": "Great Canyon Crossing ridge",
+    "description": "the two rims as cliff walls with side-canyon entries",
+    "stage": "primary",
+    "kind": "ridge",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "extreme-w01-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "extreme-w01-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "extreme-w01-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "ridgeThreshold": 0.62,
+      "valleyConcavityThreshold": 0.06,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "extreme-w03-k1-river",
+    "name": "Karst Collapse Basins river",
+    "description": "short streams that vanish into dolines",
+    "stage": "primary",
+    "kind": "river",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "extreme-w03-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "extreme-w03-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "extreme-w03-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "riverSourceThreshold": 6,
+      "maxRiverSources": 64,
+      "minRiverLength": 3,
+      "ridgeThreshold": 1,
+      "valleyConcavityThreshold": 0.08,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "extreme-w03-k1-watershed",
+    "name": "Karst Collapse Basins watershed",
+    "description": "each doline owns a small closed basin",
+    "stage": "primary",
+    "kind": "watershed",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "extreme-w03-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "extreme-w03-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "extreme-w03-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "riverSourceThreshold": 6,
+      "ridgeThreshold": 1,
+      "valleyConcavityThreshold": 0.08,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 24,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "extreme-w04-k1-ridge",
+    "name": "Glacier Margins and Crevasses ridge",
+    "description": "short dashed crevasse lips as impassable cracks",
+    "stage": "primary",
+    "kind": "ridge",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "extreme-w04-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "extreme-w04-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "extreme-w04-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "ridgeThreshold": 0.6,
+      "valleyConcavityThreshold": 0.08,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "extreme-w04-k1-coast",
+    "name": "Glacier Margins and Crevasses coast",
+    "description": "the major crevasses (thin fractures) and the ice edge",
+    "stage": "primary",
+    "kind": "coast",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "extreme-w04-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "extreme-w04-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "extreme-w04-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "ridgeThreshold": 0.6,
+      "valleyConcavityThreshold": 0.08,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 1,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "extreme-w06-k1-watershed",
+    "name": "Rock Springs of the Dune Sea watershed",
+    "description": "isolated basins draining into rare oasis pools",
+    "stage": "primary",
+    "kind": "watershed",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "extreme-w06-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "extreme-w06-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "extreme-w06-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "riverSourceThreshold": 30,
+      "ridgeThreshold": 1,
+      "valleyConcavityThreshold": 0.08,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "maxRiverSources": 24,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  },
+  {
+    "id": "extreme-w06-k1-river",
+    "name": "Rock Springs of the Dune Sea river",
+    "description": "rare ephemeral wadis",
+    "stage": "primary",
+    "kind": "river",
+    "sources": [
+      {
+        "type": "macroLandmass",
+        "resource": "extreme-w06-landmass"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "extreme-w06-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "extreme-w06-roughness"
+      }
+    ],
+    "algorithm": {
+      "type": "algorithmKernel",
+      "resource": "worldgen-research-algorithms:fractal-brownian-motion-kernel"
+    },
+    "constraints": {
+      "riverSourceThreshold": 30,
+      "maxRiverSources": 12,
+      "minRiverLength": 6,
+      "ridgeThreshold": 1,
+      "valleyConcavityThreshold": 0.08,
+      "maxFeatures": 96,
+      "maxPathLength": 128,
+      "landWater": "land-only"
+    },
+    "protectedConnectors": []
+  }
+]

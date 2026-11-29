@@ -1,0 +1,1292 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM10-10",
+  "id": "fm10-10",
+  "name": "辺境の交易所",
+  "description": "砂塵の昼、隊商路が柵で囲んだ交易所の西門から東門を貫く。石の土台の物見塔、露店と天幕、幌馬車の円陣と焚き火、取引所の広間と倉庫、柵の外の井戸と岩と骨。",
+  "tags": [
+    "fixed-map-200",
+    "fm-10",
+    "jrpg-town",
+    "trading-post",
+    "frontier",
+    "caravan",
+    "axis",
+    "noon"
+  ],
+  "visualScene": "fm10-10-noon-dust",
+  "legend": {
+    "floor": {
+      "a": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-gravel"
+      },
+      "b": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-sand"
+      },
+      "c": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-barren-ground"
+      },
+      "d": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-grass",
+        "appearance": {
+          "hsv": {
+            "hue": 8,
+            "saturation": 0.7,
+            "value": 1.12
+          }
+        }
+      },
+      "e": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-trail"
+      },
+      "f": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-dirt",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.9,
+            "value": 0.7
+          }
+        }
+      },
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone"
+      },
+      "j": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#e3cfae"
+        }
+      },
+      "l": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.55,
+            "value": 0.9
+          }
+        }
+      },
+      "n": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.95,
+            "value": 0.78
+          }
+        }
+      },
+      "o": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.7,
+            "value": 0.66
+          }
+        }
+      },
+      "p": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-wood-floor",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1,
+            "value": 0.55
+          }
+        }
+      }
+    },
+    "wall": {
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-wood"
+      },
+      "h": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-wood",
+        "appearance": {
+          "hsv": {
+            "hue": 0,
+            "saturation": 1,
+            "value": 0.7
+          }
+        }
+      },
+      "k": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-stone",
+        "appearance": {
+          "tint": "#e0c9a4"
+        }
+      },
+      "m": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-wood",
+        "appearance": {
+          "tint": "#c4694f"
+        }
+      }
+    },
+    "object": {
+      "a": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-book"
+          }
+        ]
+      },
+      "b": {
+        "asset": "core:obstacle-weapon-rack",
+        "collision": "blocking"
+      },
+      "c": {
+        "asset": "core:obstacle-bed",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "surface": "#e8dfc8",
+            "fabric": "#8f3b35"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:obstacle-crate-stack",
+        "collision": "blocking"
+      },
+      "e": {
+        "asset": "core:obstacle-stone-lantern",
+        "collision": "blocking"
+      },
+      "f": {
+        "asset": "core:obstacle-barrel-stack",
+        "collision": "blocking"
+      },
+      "g": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-coin-pile"
+          }
+        ]
+      },
+      "h": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-weighing-scale"
+          }
+        ]
+      },
+      "i": {
+        "asset": "core:obstacle-market-stall",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "fabric": "#c04a3a",
+            "trim": "#f0e0c0",
+            "body": "#8a6038"
+          }
+        }
+      },
+      "j": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-fruit-display"
+          }
+        ]
+      },
+      "l": {
+        "asset": "core:obstacle-market-stall",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "fabric": "#d8a838",
+            "trim": "#f0e0c0",
+            "body": "#8a6038"
+          }
+        }
+      },
+      "m": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-pottery-set"
+          }
+        ]
+      },
+      "n": {
+        "asset": "core:obstacle-market-stall",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "fabric": "#3a6ab0",
+            "trim": "#f0e0c0",
+            "body": "#8a6038"
+          }
+        }
+      },
+      "o": {
+        "asset": "core:obstacle-market-stall",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "fabric": "#7a4aa8",
+            "trim": "#f0e0c0",
+            "body": "#8a6038"
+          }
+        }
+      },
+      "p": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-fish-basket"
+          }
+        ]
+      },
+      "q": {
+        "asset": "core:obstacle-hearth",
+        "collision": "blocking"
+      },
+      "r": {
+        "asset": "core:obstacle-fallen-log",
+        "collision": "blocking"
+      },
+      "s": {
+        "asset": "core:obstacle-market-stall",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#7a5230",
+            "fabric": "#eadfc2",
+            "trim": "#5a3a20",
+            "surface": "#c8b48a"
+          }
+        }
+      },
+      "t": {
+        "asset": "core:obstacle-handcart",
+        "collision": "blocking"
+      },
+      "u": {
+        "asset": "core:obstacle-hedge-block",
+        "collision": "blocking"
+      },
+      "v": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-bottle"
+          }
+        ]
+      },
+      "w": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-cup"
+          }
+        ]
+      },
+      "x": {
+        "asset": "core:obstacle-round-table",
+        "collision": "blocking",
+        "attachments": [
+          {
+            "slot": "surface",
+            "asset": "core:decor-cup"
+          }
+        ]
+      },
+      "y": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable"
+      },
+      "z": {
+        "asset": "core:obstacle-cupboard",
+        "collision": "blocking"
+      },
+      "A": {
+        "asset": "core:obstacle-bed",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "surface": "#dfe6f2",
+            "fabric": "#3b5a8f"
+          }
+        }
+      },
+      "B": {
+        "asset": "core:obstacle-bench",
+        "collision": "blocking"
+      },
+      "C": {
+        "asset": "core:obstacle-cargo-crate",
+        "collision": "blocking"
+      },
+      "D": {
+        "asset": "core:obstacle-pallet-stack",
+        "collision": "blocking"
+      },
+      "E": {
+        "asset": "core:obstacle-well",
+        "collision": "blocking"
+      },
+      "F": {
+        "asset": "core:obstacle-standing-stone",
+        "collision": "passable"
+      },
+      "G": {
+        "asset": "core:obstacle-desert-rock-spire",
+        "collision": "blocking"
+      },
+      "H": {
+        "asset": "core:obstacle-fossil-ribcage",
+        "collision": "blocking"
+      },
+      "I": {
+        "asset": "core:obstacle-round-cactus",
+        "collision": "blocking"
+      },
+      "J": {
+        "asset": "core:obstacle-saguaro-cactus",
+        "collision": "blocking"
+      },
+      "K": {
+        "asset": "core:obstacle-tribal-totem",
+        "collision": "blocking"
+      }
+    },
+    "decoration": {
+      "a": {
+        "asset": "core:decor-banner"
+      },
+      "b": {
+        "asset": "core:decor-signboard"
+      },
+      "c": {
+        "asset": "core:decor-crest-plaque"
+      },
+      "d": {
+        "asset": "core:decor-tool-set"
+      },
+      "e": {
+        "asset": "core:decor-scroll"
+      },
+      "f": {
+        "asset": "core:decor-candle"
+      },
+      "h": {
+        "asset": "core:decor-firewood"
+      },
+      "i": {
+        "asset": "core:decor-cup"
+      },
+      "j": {
+        "asset": "core:decor-bucket"
+      },
+      "k": {
+        "asset": "core:decor-rope-coil"
+      },
+      "l": {
+        "asset": "core:decor-blanket"
+      },
+      "m": {
+        "asset": "core:decor-sack"
+      },
+      "n": {
+        "asset": "core:decor-pottery-set"
+      },
+      "o": {
+        "asset": "core:decor-food-basket"
+      },
+      "p": {
+        "asset": "core:decor-hanging-lantern"
+      },
+      "q": {
+        "asset": "core:decor-coin-pile"
+      },
+      "r": {
+        "asset": "core:decor-weighing-scale"
+      },
+      "s": {
+        "asset": "core:decor-fruit-display"
+      },
+      "t": {
+        "asset": "core:decor-fabric-roll"
+      },
+      "u": {
+        "asset": "core:decor-fish-basket"
+      },
+      "v": {
+        "asset": "core:decor-basket"
+      },
+      "w": {
+        "asset": "core:decor-hanging-goods"
+      },
+      "y": {
+        "asset": "core:decor-wheat-sheaf"
+      },
+      "z": {
+        "asset": "core:decor-feather-scatter"
+      },
+      "A": {
+        "asset": "core:decor-bottle"
+      },
+      "B": {
+        "asset": "core:decor-dish-set"
+      },
+      "C": {
+        "asset": "core:decor-rug"
+      },
+      "D": {
+        "asset": "core:decor-cargo-label"
+      },
+      "E": {
+        "asset": "core:decor-chain-coil"
+      },
+      "F": {
+        "asset": "core:decor-bone-fragments"
+      },
+      "G": {
+        "asset": "core:decor-shell-fossil"
+      },
+      "I": {
+        "asset": "core:decor-knot-charm"
+      },
+      "J": {
+        "asset": "core:decor-offering-tray"
+      },
+      "K": {
+        "asset": "core:decor-tumbleweed"
+      },
+      "L": {
+        "asset": "core:decor-desert-grass"
+      },
+      "M": {
+        "asset": "core:decor-cactus-sprout"
+      },
+      "N": {
+        "asset": "core:decor-pebble-cluster"
+      },
+      "O": {
+        "asset": "core:decor-salt-crystals"
+      },
+      "P": {
+        "asset": "core:decor-tall-grass"
+      },
+      "Q": {
+        "asset": "core:decor-oil-stain"
+      },
+      "R": {
+        "asset": "core:decor-scratch-marks"
+      },
+      "S": {
+        "asset": "core:decor-leaf-litter"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm10"
+  },
+  "scene": {
+    "id": "fm10-10-noon-dust",
+    "name": "辺境の交易所 — 昼の砂塵",
+    "description": "A hard, bright noon on the frontier: pale sky, dust hanging over the caravan road, deep warm shade under awnings, a campfire still burning by the wagons.",
+    "coreStyle": {
+      "theme": "core:scene-arid-frontier",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#8a7a5a",
+        "secondary": "#a89a76",
+        "line": "#f2e8cc",
+        "accent": "#c8782a",
+        "emissive": "#ffc27a",
+        "outline": "#2a2214",
+        "body": "#9a7a52",
+        "surface": "#d4c49a",
+        "trim": "#5a4428",
+        "metal": "#98907c",
+        "fabric": "#b8503a",
+        "detail": "#e8dcba",
+        "light": "#fff4d6",
+        "leaf": "#7a8a48",
+        "stem": "#6a5430",
+        "petal": "#e0905a"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#fff3d8",
+      "ambientIntensity": 1,
+      "lights": [
+        {
+          "x": 29.5,
+          "y": 29.5,
+          "radius": 6,
+          "color": "#ff9a3a",
+          "intensity": 0.8,
+          "falloff": "smooth",
+          "flicker": 0.14
+        },
+        {
+          "x": 29.5,
+          "y": 29.5,
+          "radius": 2.4,
+          "color": "#ffe0a0",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 27,
+          "y": 15,
+          "radius": 5.5,
+          "color": "#ffc27a",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 36.5,
+          "y": 10,
+          "radius": 4.5,
+          "color": "#ffc27a",
+          "intensity": 0.45,
+          "falloff": "smooth",
+          "flicker": 0.05
+        },
+        {
+          "x": 18.5,
+          "y": 30.5,
+          "radius": 4,
+          "color": "#ffc27a",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 12.5,
+          "y": 21.5,
+          "radius": 3.2,
+          "color": "#ffc27a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 12.5,
+          "y": 24.5,
+          "radius": 3.2,
+          "color": "#ffc27a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 43.5,
+          "y": 21.5,
+          "radius": 3.2,
+          "color": "#ffc27a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 43.5,
+          "y": 24.5,
+          "radius": 3.2,
+          "color": "#ffc27a",
+          "intensity": 0.4,
+          "falloff": "smooth",
+          "flicker": 0.07
+        },
+        {
+          "x": 20,
+          "y": 22,
+          "radius": 9,
+          "color": "#fff4d6",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 34,
+          "y": 22,
+          "radius": 9,
+          "color": "#fff4d6",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 27,
+          "y": 8,
+          "radius": 9,
+          "color": "#fff4d6",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 8,
+          "y": 22,
+          "radius": 9,
+          "color": "#fff4d6",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 48,
+          "y": 22,
+          "radius": 9,
+          "color": "#fff4d6",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 20,
+          "y": 32,
+          "radius": 9,
+          "color": "#fff4d6",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 36,
+          "y": 30,
+          "radius": 9,
+          "color": "#fff4d6",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 14,
+          "y": 19,
+          "radius": 3.6,
+          "color": "#ffc27a",
+          "intensity": 0.26,
+          "falloff": "smooth"
+        },
+        {
+          "x": 20,
+          "y": 18.5,
+          "radius": 3.6,
+          "color": "#ffc27a",
+          "intensity": 0.26,
+          "falloff": "smooth"
+        },
+        {
+          "x": 39,
+          "y": 18.5,
+          "radius": 3.6,
+          "color": "#ffc27a",
+          "intensity": 0.26,
+          "falloff": "smooth"
+        },
+        {
+          "x": 34,
+          "y": 26,
+          "radius": 3.6,
+          "color": "#ffc27a",
+          "intensity": 0.26,
+          "falloff": "smooth"
+        },
+        {
+          "x": 23,
+          "y": 26.5,
+          "radius": 3.6,
+          "color": "#ffc27a",
+          "intensity": 0.26,
+          "falloff": "smooth"
+        },
+        {
+          "x": 14,
+          "y": 26,
+          "radius": 3.6,
+          "color": "#ffc27a",
+          "intensity": 0.26,
+          "falloff": "smooth"
+        },
+        {
+          "x": 41,
+          "y": 26,
+          "radius": 3.6,
+          "color": "#ffc27a",
+          "intensity": 0.26,
+          "falloff": "smooth"
+        },
+        {
+          "x": 22,
+          "y": 13,
+          "radius": 4,
+          "color": "#ffc27a",
+          "intensity": 0.24,
+          "falloff": "smooth"
+        },
+        {
+          "x": 17,
+          "y": 31,
+          "radius": 3.4,
+          "color": "#ffc27a",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 5,
+          "y": 14.5,
+          "radius": 4,
+          "color": "#cfe8ff",
+          "intensity": 0.24,
+          "falloff": "smooth"
+        },
+        {
+          "x": 49,
+          "y": 14,
+          "radius": 4,
+          "color": "#ffc27a",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "fog": {
+      "mode": "low-ground",
+      "color": "#f2dcae",
+      "opacity": 0.11,
+      "speed": 0.04,
+      "scale": 2
+    },
+    "colorGrading": [
+      {
+        "type": "color-tint",
+        "color": "#ffd890",
+        "strength": 0.1
+      },
+      {
+        "type": "contrast",
+        "strength": 0.1
+      },
+      {
+        "type": "vignette",
+        "strength": 0.18
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "M",
+    "spatialStructure": [
+      "axis",
+      "hub",
+      "ring"
+    ],
+    "densityClass": "medium",
+    "themeStatement": "砂塵の昼、隊商路が柵で囲んだ交易所を西門から東門へまっすぐ貫く。道の脇に立つ石の土台の物見塔、両側に並ぶ露店と天幕と帳場、道の南に幌馬車で円く囲った野営と焚き火、北西の家畜の囲い、北東の取引所の広間、南の倉庫。柵の外には井戸、骨、岩の尖塔、サボテン。",
+    "primaryLandmark": {
+      "type": "watchtower",
+      "description": "道の北側にそびえる石の土台の物見塔（旗と標識、道の軸線の中ほどに立ち、西門からも東門からも見通せる）",
+      "cells": [
+        [
+          27,
+          15
+        ]
+      ],
+      "viewOnly": false
+    },
+    "anchors": {
+      "entry": {
+        "x": 2,
+        "y": 22,
+        "passableRequired": true,
+        "note": "西の隊商路。柵の西門が正面に見える"
+      },
+      "primaryLandmarkAccess": {
+        "x": 27,
+        "y": 19,
+        "passableRequired": true,
+        "note": "物見塔の戸口の前、道の北縁"
+      },
+      "exit": {
+        "x": 53,
+        "y": 22,
+        "passableRequired": true,
+        "note": "東の隊商路（道の続き）"
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "westGate",
+          "x": 12,
+          "y": 22,
+          "note": "西門の内側"
+        },
+        {
+          "id": "eastGate",
+          "x": 43,
+          "y": 22,
+          "note": "東門の内側"
+        },
+        {
+          "id": "towerInside",
+          "x": 27,
+          "y": 15,
+          "note": "物見塔の中"
+        },
+        {
+          "id": "campfire",
+          "x": 29,
+          "y": 28,
+          "note": "幌馬車の円陣の焚き火"
+        },
+        {
+          "id": "campfireNorth",
+          "x": 28,
+          "y": 26,
+          "note": "円陣の北の入口（道の南）"
+        },
+        {
+          "id": "lodge",
+          "x": 36,
+          "y": 10,
+          "note": "取引所の広間"
+        },
+        {
+          "id": "storehouse",
+          "x": 19,
+          "y": 30,
+          "note": "倉庫の中"
+        },
+        {
+          "id": "pens",
+          "x": 17,
+          "y": 14,
+          "note": "家畜の囲い"
+        },
+        {
+          "id": "well",
+          "x": 6,
+          "y": 15,
+          "note": "柵の外の井戸"
+        },
+        {
+          "id": "cairn",
+          "x": 48,
+          "y": 15,
+          "note": "旅の安全を祈る石積み"
+        },
+        {
+          "id": "bones",
+          "x": 10,
+          "y": 31,
+          "note": "骨の転がる砂地"
+        },
+        {
+          "id": "gateSign",
+          "x": 12,
+          "y": 21,
+          "note": "西門の標識の前"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "road",
+          "x": 20,
+          "y": 22
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "steppe",
+          "x": 8,
+          "y": 8
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "towerInside"
+      ],
+      [
+        "entry",
+        "exit"
+      ],
+      [
+        "entry",
+        "westGate"
+      ],
+      [
+        "entry",
+        "eastGate"
+      ],
+      [
+        "entry",
+        "campfire"
+      ],
+      [
+        "entry",
+        "campfireNorth"
+      ],
+      [
+        "entry",
+        "lodge"
+      ],
+      [
+        "entry",
+        "storehouse"
+      ],
+      [
+        "entry",
+        "pens"
+      ],
+      [
+        "entry",
+        "well"
+      ],
+      [
+        "entry",
+        "cairn"
+      ],
+      [
+        "entry",
+        "bones"
+      ],
+      [
+        "entry",
+        "gateSign"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "caravan-road",
+        "from": "entry",
+        "to": "exit",
+        "waypoints": [
+          [
+            2,
+            22
+          ],
+          [
+            53,
+            22
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "西の隊商路から西門、交易所の中の道、東門を抜けて東の隊商路へ"
+      },
+      {
+        "id": "road-to-tower",
+        "from": "westGate",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            12,
+            22
+          ],
+          [
+            27,
+            22
+          ],
+          [
+            27,
+            19
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "西門から道に沿って物見塔の戸口の前へ"
+      },
+      {
+        "id": "road-to-camp",
+        "from": "primaryLandmarkAccess",
+        "to": "campfireNorth",
+        "waypoints": [
+          [
+            27,
+            19
+          ],
+          [
+            27,
+            26
+          ],
+          [
+            28,
+            26
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "道から南へ、幌馬車の円陣の焚き火へ"
+      }
+    ],
+    "evidenceShots": [
+      {
+        "name": "representative",
+        "x": 27.5,
+        "y": 17.5,
+        "zoom": 0.85,
+        "player": {
+          "x": 24.5,
+          "y": 22.5
+        },
+        "note": "Primary Landmark: the stone-footed watchtower beside the caravan road, tents and counters either side."
+      },
+      {
+        "name": "arrival",
+        "x": 8.5,
+        "y": 22.5,
+        "zoom": 0.85,
+        "player": {
+          "x": 2.5,
+          "y": 22.5
+        },
+        "note": "Entry: the caravan road and the west gate in the palisade."
+      },
+      {
+        "name": "camp",
+        "x": 29.5,
+        "y": 29.5,
+        "zoom": 0.9,
+        "player": {
+          "x": 28.5,
+          "y": 26.5
+        },
+        "note": "Wagon circle and campfire."
+      },
+      {
+        "name": "lodge",
+        "x": 36.5,
+        "y": 10.5,
+        "zoom": 0.9,
+        "player": {
+          "x": 36.5,
+          "y": 15.5
+        },
+        "note": "The traders' lodge."
+      },
+      {
+        "name": "pens",
+        "x": 17.5,
+        "y": 13.5,
+        "zoom": 0.9,
+        "player": {
+          "x": 17.5,
+          "y": 19.5
+        },
+        "note": "Livestock pens."
+      },
+      {
+        "name": "outside",
+        "x": 6.5,
+        "y": 15.5,
+        "zoom": 0.9,
+        "player": {
+          "x": 9.5,
+          "y": 17.5
+        },
+        "note": "The steppe outside the west gate: well, cactus, rock."
+      },
+      {
+        "name": "overview",
+        "x": 28,
+        "y": 20,
+        "zoom": 0.4,
+        "player": {
+          "x": 24.5,
+          "y": 22.5
+        },
+        "note": "Zoomed-out gameplay overview."
+      }
+    ],
+    "visualSelfQa": {
+      "V01_primaryLandmarkReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "道の北にそびえる石の土台の物見塔（旗、標識、戸口の灯り）は、西門からも東門からも道の軸線で見通せ、representative で主役として読める。"
+      },
+      "V02_themeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "柵、西門と東門、道沿いの帳場と天幕、幌馬車の円陣と焚き火、取引所の広間、倉庫、家畜の囲い、柵の外の井戸と岩と骨が揃い、辺境の交易所として読める。"
+      },
+      "V03_routeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "西の隊商路から西門、交易所の道、東門、東の隊商路まで幅 6 の道が直進。塔の戸口と焚き火へも blocking なし。"
+      },
+      "V04_decorationSemanticCoherence": {
+        "status": "SELF_QA_PASS",
+        "note": "帳場の硬貨と秤、天幕の布と果物、焚き火の薪と器、囲いの藁と羽根、骨と回転草は柵の外の砂地に限定した。"
+      },
+      "V05_density": {
+        "status": "SELF_QA_PASS",
+        "note": "道と庭は余白（砂埃）、帳場・天幕・倉庫は密。中密度。"
+      },
+      "V06_collisionReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "遮蔽は柵、塔、荷、荷馬車、家具、岩、サボテンだけ。collision overlay と screenshot に意味論ズレなし。"
+      },
+      "V07_screenshotDistinctiveness": {
+        "status": "SELF_QA_PASS",
+        "note": "白い昼の砂色と強い影。霧の港や夕映えの湖と異なる乾いた色。"
+      },
+      "V08_compositionIntent": {
+        "status": "SELF_QA_PASS",
+        "note": "axis（隊商路）+ hub（塔と焚き火）+ ring（幌馬車の円陣）。"
+      }
+    },
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+    "hbbbccbbbbbbbbbcccbbaaaaabbccccccbbbbcccdccbbbbccbbbbbbh",
+    "hbbbbbbbbbbbbabcccbbbbbbabbbbbbccbbaabcccccbbbbccccccbch",
+    "hcbbbbbbccbbbbbcccccbcbbbbbaabbccbbaabbbbcccccccccccccch",
+    "hdcbbbccccbaabcccdccccbbbaaaabbcccbaaabbbbcccccccccccddh",
+    "hdcbbbbcccbggggggggggggggggggggggggggggggggggccccccccddh",
+    "hcccbbbccbbgccccfcccaffffaaaccfmmmmmmmmmmmmggcdddccccddh",
+    "hccbbbbcccbgccccccccaaaafffccffmnnnnnnnnnnmggccdddccccch",
+    "hcbbbbcccccgacccacccaaaccffffffmnnnnnnnnnnmggbcddddcccch",
+    "hbbbbbcccccgaacaacccaacccffffffmnnnnnnnnnnmggccdddccccch",
+    "hbbbbbbccdcgaffffffffffccffffffmnnnnnnnnnnmggdddccccccch",
+    "haabbbbcddcgcffffffffffiiiiiiiimnnnnnnnnnnmggddcccccccch",
+    "haabbbcddccgcffffffffffijjjjjjjmnnnnnnnnnnmggddccccddcch",
+    "habbjjjccccgfffffffffffijkkkkkjmmmmmjjmmmmmggdccccccccch",
+    "hbbbjjjbbcbgfffffffffffijklllkjiaaacccccccacgcccccccccch",
+    "hbccjjjcccbgcffffffffffijklllkjicaacccccffccgccccccbbbbh",
+    "hccccccccccgfffffffffffijklllkjiccaccccaaaccgdccccbbbbbh",
+    "hcccccccccbgfffffffffffijkkjkkjiccccccccccccgccbbcbbbbbh",
+    "hbbbbcccccbgffffffcaaccijjjjjjjiaccfccccccffgcbbbcbbbbbh",
+    "hcbaabccccbhacccffaaccciiiiiiiiiacccccacccffhbbbbbbbbbbh",
+    "haaaaaaaaaaeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeaaaaaaaaaah",
+    "heeeeeeeeeceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeh",
+    "heeeceeeeeeeceeeeeeecccceeeeeeeeeeeeeeeeeeeeeeeeeeceeeeh",
+    "heeeeeeeeeeeeeeeeeeeceeeceeeeeeeeeeeeeeeeeeeeeeeeeceeeeh",
+    "heeeeeeeeeeeeeeeeecceeeecceeeeeeecccccceeeeeeeeeeeccceeh",
+    "haaaaaaaaaaeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeaaaaaaaaaah",
+    "hbbbbbbcccchffacccccccffffcccaaacccccccfffcchbbaaabbbbbh",
+    "hcbbabbbbbbgfffcccccccfffffccccccccccccfffffgbaaaaaaaabh",
+    "hccaaabbbabgfffhhhpphhhffffcccccccaccccfffffgaaaaaabaaah",
+    "hccbbabbbabgffchoooooohfccccccccccccccccffffgbbaabbbbaah",
+    "hccccbbbbabgffchoooooohcccccccccacccafffffffgbbccbbbbbbh",
+    "hccccbbbbbbgffchoooooohcccccccccccccccffccffgcccccccccch",
+    "hbccccbbbbcgffchoooooohcaffccfaccccccaaaccccgcccddddddch",
+    "hbcccccbbbbgffchhhhhhhhcffffffcccfffccacccccgcccccccddch",
+    "hbcccdcbbbbggggggggggggggggggggggggggggggggggccccbbbbcch",
+    "habccccbbbbccccccccccddddcbaaabbbbbccccccccbbcbbbbbabbbh",
+    "habcccbaabcccccdddddddddddcbaaabbabccddccccbbbbbbbbaaaah",
+    "habcdcbbbbccccccdcdddddddccbaaabbbbccdcccccbbbbbaaabbaah",
+    "habddccbbbbbbccccccddddddcbbbbbbbbcccdcccccbaaaaaaabbbbh",
+    "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+  ],
+  "objects": [
+    "........................................................",
+    ".........................I..............................",
+    ".....................................I..................",
+    ".G........I.......F.............G.......................",
+    "........................................................",
+    ".......J.............................................G..",
+    "........................................................",
+    ".............................d................F.........",
+    "....I....G...........f...d.......v..w....q......G.......",
+    "..G...................................yxy...............",
+    ".............uuuuuuuuuu............B....................",
+    ".............u..f.d...ue.........zf....cA...............",
+    ".............u.r......u.f.....d.........................",
+    ".............u...t......................................",
+    ".....E.......u............a.b...................IF......",
+    ".............u......f.u.............................I...",
+    ".............u........u...c.d..............t............",
+    ".............uuuuuuuuuu.................................",
+    "...............r....i.................fl......G.........",
+    ".........e....g..h...............j............e...K.....",
+    "........................................................",
+    "........................................................",
+    "........................................................",
+    "........................................................",
+    "........................................................",
+    "........................................................",
+    ".........e....m........n..........o...i..p....e.........",
+    "...t...d.....................r.....................J....",
+    ".....................................t...............G..",
+    "....G.......r...dd...f.s...r.q.r........................",
+    ".....................f............s.....................",
+    "...G............dyg.....s....r....................I.....",
+    "................C...D..........s.d......................",
+    ".F......H..........................t..............G.I...",
+    "........................................................",
+    "........................................................",
+    ".............................................J..........",
+    ".................I......................................",
+    "..........I...........................J.............F...",
+    "........................................................"
+  ],
+  "decorations": [
+    "........................................................",
+    ".....F....N.........M.L....F............N...........F.M.",
+    "..............K..........F...F...M...........N....N.....",
+    "............L....O.............P........K..L....L.......",
+    ".......N...............L..........N................F....",
+    ".........O..............................................",
+    "........................................................",
+    "..M...F...........................w.c.w.........F.......",
+    "..........K...............R........f.........P..........",
+    "......N.......S........S.........A..i...........N....L..",
+    "....K.........................N........B................",
+    "............S..z....................CC.......L.P........",
+    "....F.K.P.....y....y...................l................",
+    "....................k............................G......",
+    "....k.j...N.....y.z...................N.......L...I.....",
+    "..............jN..........ef........b......z.....J......",
+    "..........M.z.m.k...y............z............P..N......",
+    "........................................................",
+    "....O....................abc.a......Q......R........N...",
+    ".F..........a..............................a....L.......",
+    "....N.....F..kq.Nr.Q....k.......Rs..t.........N.........",
+    ".N.......L..p.....i........................p.....N...K..",
+    "......K.....b........k.....................b............",
+    "..........................S......Q........N....N........",
+    "..........N.pQ.............................p.........K..",
+    ".K..L..K...........S....Q..............R.....K..FK......",
+    "....L.....F.a..............Q.....R.........a.F..........",
+    "......O.......n..R..bv...............S...u.....L....L.N.",
+    "..........K...............i.j.n.i.......................",
+    "...L...P........................km................M.P.M.",
+    "..........N......D.D......k.hfh...............L.........",
+    ".......P.....S......kd....Slo...l.......................",
+    "........F........E.m..................z...........N.....",
+    ".........F....................R...k............P........",
+    "....K..............................................L....",
+    "............F........O..............P...................",
+    "......F...K.......L....N...K.F..............M..L........",
+    ".....................................................O..",
+    "..M...F..........P.......N...M..K.O............M........",
+    "........................................................"
+  ]
+}

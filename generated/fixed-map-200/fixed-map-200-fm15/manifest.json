@@ -1,0 +1,82 @@
+{
+  "api": "3.0",
+  "kind": "map-visual",
+  "id": "fixed-map-200-fm15",
+  "name": "Fixed Map 200 FM15 — Japanese",
+  "version": "1.0.0",
+  "author": "Yu Sokai Action Project",
+  "description": "FM-15 Japanese theme pack: ten authored fixed-tile maps — a post-town road, a shrine approach, a mountain shrine, a five-storey pagoda precinct, a castle town, a stroll garden, an onsen inn, a fishing village, a bamboo path and an old highway on a night of yokai.",
+  "mediaProfile": "normal",
+  "features": [
+    "core-procedural-assets-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    },
+    {
+      "pack": "fantasy-jade",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-bamboo-path",
+        "audioScene:audio-dragon-gate-court",
+        "audioScene:audio-foxfire-forest",
+        "audioScene:audio-jade-canal-city",
+        "audioScene:audio-locale-fringe",
+        "audioScene:audio-locale-heart",
+        "audioScene:audio-mausoleum-approach",
+        "audioScene:audio-mountain-temples",
+        "audioScene:audio-pavilion-rings",
+        "audioScene:audio-spirit-river-valley"
+      ]
+    }
+  ],
+  "content": {
+    "fixedMaps": [
+      "maps/fm15-01.json",
+      "maps/fm15-02.json",
+      "maps/fm15-03.json",
+      "maps/fm15-04.json",
+      "maps/fm15-05.json",
+      "maps/fm15-06.json",
+      "maps/fm15-07.json",
+      "maps/fm15-08.json",
+      "maps/fm15-09.json",
+      "maps/fm15-10.json"
+    ],
+    "visualScenes": "visuals/scenes.json"
+  },
+  "exports": {
+    "fixedMap": [
+      "fm15-01",
+      "fm15-02",
+      "fm15-03",
+      "fm15-04",
+      "fm15-05",
+      "fm15-06",
+      "fm15-07",
+      "fm15-08",
+      "fm15-09",
+      "fm15-10"
+    ],
+    "visualScene": [
+      "fm15-01-dusk-highway",
+      "fm15-02-morning-sando",
+      "fm15-03-forgotten-shrine",
+      "fm15-04-autumn-precinct",
+      "fm15-05-castle-town-noon",
+      "fm15-06-spring-garden",
+      "fm15-07-snow-night-onsen",
+      "fm15-08-dawn-bay",
+      "fm15-09-green-grove",
+      "fm15-10-yokai-night"
+    ]
+  }
+}

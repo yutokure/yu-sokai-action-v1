@@ -1,0 +1,2569 @@
+{
+  "schemaVersion": "t09-campus-pl33-library-v1",
+  "pipelineId": "PL33",
+  "sourceTemplate": "authoring/mme/pipelines/stamps/pl33.stamps.json",
+  "sourceTemplateSha256": "cae0be00bb4188cb54542a3bf97bb4b5fe35cf976b5b840851231df442842b03",
+  "librarySha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+  "route": "MOD3 lab → Mod3Runtime.executeWorldgen45Pipeline / Raw",
+  "grammar": "Unchanged PL33: 0 building, 1 lane, 2 yard, 3 plaza, 4 garden. Whole original zoning footprints become campus grounds; architectural shells, thresholds and interior use are a separate projection.",
+  "templates": [
+    {
+      "id": "t09-campus-1",
+      "width": 4,
+      "height": 3,
+      "rows": [
+        "0013",
+        "1011",
+        "4133"
+      ],
+      "rawOutputHash": "2c5b330630ed4394b1402d9cf427b8eff0738389c31214e535f97f35283b57d1",
+      "buildSeed": 20263301,
+      "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+      "work": {
+        "nodes": 1,
+        "backtracks": 16,
+        "cells": 12
+      },
+      "fidelity": {
+        "pairs": 17,
+        "adjacencyViolations": 0,
+        "boundaryCells": 0,
+        "boundaryViolations": 0,
+        "faithful": true
+      },
+      "nodeOrder": [
+        "synth"
+      ],
+      "raw": {
+        "type": "tile-map",
+        "value": {
+          "adjacencyRule": "directional-support",
+          "algorithm": "model-synthesis",
+          "backtrackCount": 16,
+          "backtrackTrailEntries": 12,
+          "backtrackTrailLimit": 48,
+          "bounds": {
+            "height": 3,
+            "width": 4,
+            "x": 0,
+            "y": 0
+          },
+          "canonicalStrategy": "finite-single-window",
+          "data": [
+            0,
+            0,
+            1,
+            3,
+            1,
+            0,
+            1,
+            1,
+            4,
+            1,
+            3,
+            3
+          ],
+          "height": 3,
+          "maxDecisionDepth": 12,
+          "memoryBreakdown": {
+            "backtrackTrail": 1152,
+            "decisionStack": 768,
+            "domainSets": 480,
+            "metadataSnapshot": 2048,
+            "outputData": 12,
+            "propagationQueue": 2712
+          },
+          "memoryEstimateBytes": 7172,
+          "memoryPolicy": "bounded-change-trail",
+          "patternCount": 5,
+          "preflightNodeEstimate": 240,
+          "propagationQueueEntries": 34,
+          "propagationQueueLimit": 226,
+          "propagationRounds": 75,
+          "rollbackCount": 4,
+          "searchDepthLimit": 12,
+          "searchImplementation": "iterative-decision-stack",
+          "synthesisRule": "pattern-adjacency-ac3-min-entropy",
+          "tiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "width": 4
+        }
+      },
+      "trace": [
+        {
+          "id": "synth",
+          "kind": "model-synthesis",
+          "mode": "raw",
+          "requiredHalo": 0,
+          "budget": {
+            "limits": {
+              "backtracks": 100000,
+              "nodes": 1000000
+            },
+            "usage": {
+              "iterations": 0,
+              "steps": 0,
+              "nodes": 75,
+              "backtracks": 16,
+              "evaluations": 0,
+              "candidates": 0,
+              "decisions": 0,
+              "grounding": 0,
+              "generations": 0,
+              "archive": 0,
+              "cells": 12
+            }
+          }
+        }
+      ],
+      "budget": {
+        "limits": {
+          "backtracks": 20000,
+          "cells": 4096,
+          "nodes": 1
+        },
+        "usage": {
+          "iterations": 0,
+          "steps": 0,
+          "nodes": 1,
+          "backtracks": 16,
+          "evaluations": 0,
+          "candidates": 0,
+          "decisions": 0,
+          "grounding": 0,
+          "generations": 0,
+          "archive": 0,
+          "cells": 12
+        }
+      }
+    },
+    {
+      "id": "t09-campus-2",
+      "width": 4,
+      "height": 4,
+      "rows": [
+        "2412",
+        "4131",
+        "4410",
+        "4441"
+      ],
+      "rawOutputHash": "46e22b318dcacfc136eed6f4d394a6545a4b3bb9e08e9f0f86a49bfd2afdbc7a",
+      "buildSeed": 20263302,
+      "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+      "work": {
+        "nodes": 1,
+        "backtracks": 28,
+        "cells": 16
+      },
+      "fidelity": {
+        "pairs": 24,
+        "adjacencyViolations": 0,
+        "boundaryCells": 0,
+        "boundaryViolations": 0,
+        "faithful": true
+      },
+      "nodeOrder": [
+        "synth"
+      ],
+      "raw": {
+        "type": "tile-map",
+        "value": {
+          "adjacencyRule": "directional-support",
+          "algorithm": "model-synthesis",
+          "backtrackCount": 28,
+          "backtrackTrailEntries": 16,
+          "backtrackTrailLimit": 64,
+          "bounds": {
+            "height": 4,
+            "width": 4,
+            "x": 0,
+            "y": 0
+          },
+          "canonicalStrategy": "finite-single-window",
+          "data": [
+            2,
+            4,
+            1,
+            2,
+            4,
+            1,
+            3,
+            1,
+            4,
+            4,
+            1,
+            0,
+            4,
+            4,
+            4,
+            1
+          ],
+          "height": 4,
+          "maxDecisionDepth": 16,
+          "memoryBreakdown": {
+            "backtrackTrail": 1536,
+            "decisionStack": 1024,
+            "domainSets": 640,
+            "metadataSnapshot": 2048,
+            "outputData": 16,
+            "propagationQueue": 3648
+          },
+          "memoryEstimateBytes": 8912,
+          "memoryPolicy": "bounded-change-trail",
+          "patternCount": 5,
+          "preflightNodeEstimate": 320,
+          "propagationQueueEntries": 48,
+          "propagationQueueLimit": 304,
+          "propagationRounds": 116,
+          "rollbackCount": 12,
+          "searchDepthLimit": 16,
+          "searchImplementation": "iterative-decision-stack",
+          "synthesisRule": "pattern-adjacency-ac3-min-entropy",
+          "tiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "width": 4
+        }
+      },
+      "trace": [
+        {
+          "id": "synth",
+          "kind": "model-synthesis",
+          "mode": "raw",
+          "requiredHalo": 0,
+          "budget": {
+            "limits": {
+              "backtracks": 100000,
+              "nodes": 1000000
+            },
+            "usage": {
+              "iterations": 0,
+              "steps": 0,
+              "nodes": 116,
+              "backtracks": 28,
+              "evaluations": 0,
+              "candidates": 0,
+              "decisions": 0,
+              "grounding": 0,
+              "generations": 0,
+              "archive": 0,
+              "cells": 16
+            }
+          }
+        }
+      ],
+      "budget": {
+        "limits": {
+          "backtracks": 20000,
+          "cells": 4096,
+          "nodes": 1
+        },
+        "usage": {
+          "iterations": 0,
+          "steps": 0,
+          "nodes": 1,
+          "backtracks": 28,
+          "evaluations": 0,
+          "candidates": 0,
+          "decisions": 0,
+          "grounding": 0,
+          "generations": 0,
+          "archive": 0,
+          "cells": 16
+        }
+      }
+    },
+    {
+      "id": "t09-campus-3",
+      "width": 5,
+      "height": 3,
+      "rows": [
+        "11414",
+        "31444",
+        "14124"
+      ],
+      "rawOutputHash": "7c710cdc7f7ce58e0f22272c0c65ca11ecf888b9c99ded4e62039aadbae40c14",
+      "buildSeed": 20263303,
+      "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+      "work": {
+        "nodes": 1,
+        "backtracks": 19,
+        "cells": 15
+      },
+      "fidelity": {
+        "pairs": 22,
+        "adjacencyViolations": 0,
+        "boundaryCells": 0,
+        "boundaryViolations": 0,
+        "faithful": true
+      },
+      "nodeOrder": [
+        "synth"
+      ],
+      "raw": {
+        "type": "tile-map",
+        "value": {
+          "adjacencyRule": "directional-support",
+          "algorithm": "model-synthesis",
+          "backtrackCount": 19,
+          "backtrackTrailEntries": 15,
+          "backtrackTrailLimit": 60,
+          "bounds": {
+            "height": 3,
+            "width": 5,
+            "x": 0,
+            "y": 0
+          },
+          "canonicalStrategy": "finite-single-window",
+          "data": [
+            1,
+            1,
+            4,
+            1,
+            4,
+            3,
+            1,
+            4,
+            4,
+            4,
+            1,
+            4,
+            1,
+            2,
+            4
+          ],
+          "height": 3,
+          "maxDecisionDepth": 15,
+          "memoryBreakdown": {
+            "backtrackTrail": 1440,
+            "decisionStack": 960,
+            "domainSets": 600,
+            "metadataSnapshot": 2048,
+            "outputData": 15,
+            "propagationQueue": 3408
+          },
+          "memoryEstimateBytes": 8471,
+          "memoryPolicy": "bounded-change-trail",
+          "patternCount": 5,
+          "preflightNodeEstimate": 300,
+          "propagationQueueEntries": 44,
+          "propagationQueueLimit": 284,
+          "propagationRounds": 94,
+          "rollbackCount": 4,
+          "searchDepthLimit": 15,
+          "searchImplementation": "iterative-decision-stack",
+          "synthesisRule": "pattern-adjacency-ac3-min-entropy",
+          "tiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "width": 5
+        }
+      },
+      "trace": [
+        {
+          "id": "synth",
+          "kind": "model-synthesis",
+          "mode": "raw",
+          "requiredHalo": 0,
+          "budget": {
+            "limits": {
+              "backtracks": 100000,
+              "nodes": 1000000
+            },
+            "usage": {
+              "iterations": 0,
+              "steps": 0,
+              "nodes": 94,
+              "backtracks": 19,
+              "evaluations": 0,
+              "candidates": 0,
+              "decisions": 0,
+              "grounding": 0,
+              "generations": 0,
+              "archive": 0,
+              "cells": 15
+            }
+          }
+        }
+      ],
+      "budget": {
+        "limits": {
+          "backtracks": 20000,
+          "cells": 4096,
+          "nodes": 1
+        },
+        "usage": {
+          "iterations": 0,
+          "steps": 0,
+          "nodes": 1,
+          "backtracks": 19,
+          "evaluations": 0,
+          "candidates": 0,
+          "decisions": 0,
+          "grounding": 0,
+          "generations": 0,
+          "archive": 0,
+          "cells": 15
+        }
+      }
+    },
+    {
+      "id": "t09-campus-4",
+      "width": 5,
+      "height": 4,
+      "rows": [
+        "41000",
+        "24110",
+        "24410",
+        "44221"
+      ],
+      "rawOutputHash": "8c29bbf61a9641515070418189676c4072b6000753d874eb365a9d9c119cc8f2",
+      "buildSeed": 20263304,
+      "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+      "work": {
+        "nodes": 1,
+        "backtracks": 38,
+        "cells": 20
+      },
+      "fidelity": {
+        "pairs": 31,
+        "adjacencyViolations": 0,
+        "boundaryCells": 0,
+        "boundaryViolations": 0,
+        "faithful": true
+      },
+      "nodeOrder": [
+        "synth"
+      ],
+      "raw": {
+        "type": "tile-map",
+        "value": {
+          "adjacencyRule": "directional-support",
+          "algorithm": "model-synthesis",
+          "backtrackCount": 38,
+          "backtrackTrailEntries": 20,
+          "backtrackTrailLimit": 80,
+          "bounds": {
+            "height": 4,
+            "width": 5,
+            "x": 0,
+            "y": 0
+          },
+          "canonicalStrategy": "finite-single-window",
+          "data": [
+            4,
+            1,
+            0,
+            0,
+            0,
+            2,
+            4,
+            1,
+            1,
+            0,
+            2,
+            4,
+            4,
+            1,
+            0,
+            4,
+            4,
+            2,
+            2,
+            1
+          ],
+          "height": 4,
+          "maxDecisionDepth": 20,
+          "memoryBreakdown": {
+            "backtrackTrail": 1920,
+            "decisionStack": 1280,
+            "domainSets": 800,
+            "metadataSnapshot": 2048,
+            "outputData": 20,
+            "propagationQueue": 4584
+          },
+          "memoryEstimateBytes": 10652,
+          "memoryPolicy": "bounded-change-trail",
+          "patternCount": 5,
+          "preflightNodeEstimate": 400,
+          "propagationQueueEntries": 62,
+          "propagationQueueLimit": 382,
+          "propagationRounds": 161,
+          "rollbackCount": 18,
+          "searchDepthLimit": 20,
+          "searchImplementation": "iterative-decision-stack",
+          "synthesisRule": "pattern-adjacency-ac3-min-entropy",
+          "tiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "width": 5
+        }
+      },
+      "trace": [
+        {
+          "id": "synth",
+          "kind": "model-synthesis",
+          "mode": "raw",
+          "requiredHalo": 0,
+          "budget": {
+            "limits": {
+              "backtracks": 100000,
+              "nodes": 1000000
+            },
+            "usage": {
+              "iterations": 0,
+              "steps": 0,
+              "nodes": 161,
+              "backtracks": 38,
+              "evaluations": 0,
+              "candidates": 0,
+              "decisions": 0,
+              "grounding": 0,
+              "generations": 0,
+              "archive": 0,
+              "cells": 20
+            }
+          }
+        }
+      ],
+      "budget": {
+        "limits": {
+          "backtracks": 20000,
+          "cells": 4096,
+          "nodes": 1
+        },
+        "usage": {
+          "iterations": 0,
+          "steps": 0,
+          "nodes": 1,
+          "backtracks": 38,
+          "evaluations": 0,
+          "candidates": 0,
+          "decisions": 0,
+          "grounding": 0,
+          "generations": 0,
+          "archive": 0,
+          "cells": 20
+        }
+      }
+    },
+    {
+      "id": "t09-campus-5",
+      "width": 4,
+      "height": 5,
+      "rows": [
+        "4121",
+        "1142",
+        "2144",
+        "4114",
+        "2224"
+      ],
+      "rawOutputHash": "34e7438725e6f64c64e56dcb184739002c471dad778bd179dd2dea2540ea22aa",
+      "buildSeed": 20263305,
+      "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+      "work": {
+        "nodes": 1,
+        "backtracks": 28,
+        "cells": 20
+      },
+      "fidelity": {
+        "pairs": 31,
+        "adjacencyViolations": 0,
+        "boundaryCells": 0,
+        "boundaryViolations": 0,
+        "faithful": true
+      },
+      "nodeOrder": [
+        "synth"
+      ],
+      "raw": {
+        "type": "tile-map",
+        "value": {
+          "adjacencyRule": "directional-support",
+          "algorithm": "model-synthesis",
+          "backtrackCount": 28,
+          "backtrackTrailEntries": 20,
+          "backtrackTrailLimit": 80,
+          "bounds": {
+            "height": 5,
+            "width": 4,
+            "x": 0,
+            "y": 0
+          },
+          "canonicalStrategy": "finite-single-window",
+          "data": [
+            4,
+            1,
+            2,
+            1,
+            1,
+            1,
+            4,
+            2,
+            2,
+            1,
+            4,
+            4,
+            4,
+            1,
+            1,
+            4,
+            2,
+            2,
+            2,
+            4
+          ],
+          "height": 5,
+          "maxDecisionDepth": 20,
+          "memoryBreakdown": {
+            "backtrackTrail": 1920,
+            "decisionStack": 1280,
+            "domainSets": 800,
+            "metadataSnapshot": 2048,
+            "outputData": 20,
+            "propagationQueue": 4584
+          },
+          "memoryEstimateBytes": 10652,
+          "memoryPolicy": "bounded-change-trail",
+          "patternCount": 5,
+          "preflightNodeEstimate": 400,
+          "propagationQueueEntries": 62,
+          "propagationQueueLimit": 382,
+          "propagationRounds": 141,
+          "rollbackCount": 8,
+          "searchDepthLimit": 20,
+          "searchImplementation": "iterative-decision-stack",
+          "synthesisRule": "pattern-adjacency-ac3-min-entropy",
+          "tiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "width": 4
+        }
+      },
+      "trace": [
+        {
+          "id": "synth",
+          "kind": "model-synthesis",
+          "mode": "raw",
+          "requiredHalo": 0,
+          "budget": {
+            "limits": {
+              "backtracks": 100000,
+              "nodes": 1000000
+            },
+            "usage": {
+              "iterations": 0,
+              "steps": 0,
+              "nodes": 141,
+              "backtracks": 28,
+              "evaluations": 0,
+              "candidates": 0,
+              "decisions": 0,
+              "grounding": 0,
+              "generations": 0,
+              "archive": 0,
+              "cells": 20
+            }
+          }
+        }
+      ],
+      "budget": {
+        "limits": {
+          "backtracks": 20000,
+          "cells": 4096,
+          "nodes": 1
+        },
+        "usage": {
+          "iterations": 0,
+          "steps": 0,
+          "nodes": 1,
+          "backtracks": 28,
+          "evaluations": 0,
+          "candidates": 0,
+          "decisions": 0,
+          "grounding": 0,
+          "generations": 0,
+          "archive": 0,
+          "cells": 20
+        }
+      }
+    },
+    {
+      "id": "t09-campus-6",
+      "width": 6,
+      "height": 3,
+      "rows": [
+        "012444",
+        "014111",
+        "001210"
+      ],
+      "rawOutputHash": "8e413010c2b40818a69fa23fd7231b72075e7d6b161ab322d55e5f9bdc99794c",
+      "buildSeed": 20263306,
+      "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+      "work": {
+        "nodes": 1,
+        "backtracks": 28,
+        "cells": 18
+      },
+      "fidelity": {
+        "pairs": 27,
+        "adjacencyViolations": 0,
+        "boundaryCells": 0,
+        "boundaryViolations": 0,
+        "faithful": true
+      },
+      "nodeOrder": [
+        "synth"
+      ],
+      "raw": {
+        "type": "tile-map",
+        "value": {
+          "adjacencyRule": "directional-support",
+          "algorithm": "model-synthesis",
+          "backtrackCount": 28,
+          "backtrackTrailEntries": 18,
+          "backtrackTrailLimit": 72,
+          "bounds": {
+            "height": 3,
+            "width": 6,
+            "x": 0,
+            "y": 0
+          },
+          "canonicalStrategy": "finite-single-window",
+          "data": [
+            0,
+            1,
+            2,
+            4,
+            4,
+            4,
+            0,
+            1,
+            4,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            2,
+            1,
+            0
+          ],
+          "height": 3,
+          "maxDecisionDepth": 18,
+          "memoryBreakdown": {
+            "backtrackTrail": 1728,
+            "decisionStack": 1152,
+            "domainSets": 720,
+            "metadataSnapshot": 2048,
+            "outputData": 18,
+            "propagationQueue": 4104
+          },
+          "memoryEstimateBytes": 9770,
+          "memoryPolicy": "bounded-change-trail",
+          "patternCount": 5,
+          "preflightNodeEstimate": 360,
+          "propagationQueueEntries": 54,
+          "propagationQueueLimit": 342,
+          "propagationRounds": 126,
+          "rollbackCount": 10,
+          "searchDepthLimit": 18,
+          "searchImplementation": "iterative-decision-stack",
+          "synthesisRule": "pattern-adjacency-ac3-min-entropy",
+          "tiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "width": 6
+        }
+      },
+      "trace": [
+        {
+          "id": "synth",
+          "kind": "model-synthesis",
+          "mode": "raw",
+          "requiredHalo": 0,
+          "budget": {
+            "limits": {
+              "backtracks": 100000,
+              "nodes": 1000000
+            },
+            "usage": {
+              "iterations": 0,
+              "steps": 0,
+              "nodes": 126,
+              "backtracks": 28,
+              "evaluations": 0,
+              "candidates": 0,
+              "decisions": 0,
+              "grounding": 0,
+              "generations": 0,
+              "archive": 0,
+              "cells": 18
+            }
+          }
+        }
+      ],
+      "budget": {
+        "limits": {
+          "backtracks": 20000,
+          "cells": 4096,
+          "nodes": 1
+        },
+        "usage": {
+          "iterations": 0,
+          "steps": 0,
+          "nodes": 1,
+          "backtracks": 28,
+          "evaluations": 0,
+          "candidates": 0,
+          "decisions": 0,
+          "grounding": 0,
+          "generations": 0,
+          "archive": 0,
+          "cells": 18
+        }
+      }
+    },
+    {
+      "id": "t09-campus-7",
+      "width": 6,
+      "height": 4,
+      "rows": [
+        "221442",
+        "110144",
+        "000011",
+        "000000"
+      ],
+      "rawOutputHash": "b93eb8e20c922db7983e58f37d2ee1109fd579c96d0ac375caf375f80247e5a3",
+      "buildSeed": 20263307,
+      "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+      "work": {
+        "nodes": 1,
+        "backtracks": 46,
+        "cells": 24
+      },
+      "fidelity": {
+        "pairs": 38,
+        "adjacencyViolations": 0,
+        "boundaryCells": 0,
+        "boundaryViolations": 0,
+        "faithful": true
+      },
+      "nodeOrder": [
+        "synth"
+      ],
+      "raw": {
+        "type": "tile-map",
+        "value": {
+          "adjacencyRule": "directional-support",
+          "algorithm": "model-synthesis",
+          "backtrackCount": 46,
+          "backtrackTrailEntries": 24,
+          "backtrackTrailLimit": 96,
+          "bounds": {
+            "height": 4,
+            "width": 6,
+            "x": 0,
+            "y": 0
+          },
+          "canonicalStrategy": "finite-single-window",
+          "data": [
+            2,
+            2,
+            1,
+            4,
+            4,
+            2,
+            1,
+            1,
+            0,
+            1,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "height": 4,
+          "maxDecisionDepth": 24,
+          "memoryBreakdown": {
+            "backtrackTrail": 2304,
+            "decisionStack": 1536,
+            "domainSets": 960,
+            "metadataSnapshot": 2048,
+            "outputData": 24,
+            "propagationQueue": 5520
+          },
+          "memoryEstimateBytes": 12392,
+          "memoryPolicy": "bounded-change-trail",
+          "patternCount": 5,
+          "preflightNodeEstimate": 480,
+          "propagationQueueEntries": 76,
+          "propagationQueueLimit": 460,
+          "propagationRounds": 202,
+          "rollbackCount": 22,
+          "searchDepthLimit": 24,
+          "searchImplementation": "iterative-decision-stack",
+          "synthesisRule": "pattern-adjacency-ac3-min-entropy",
+          "tiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "width": 6
+        }
+      },
+      "trace": [
+        {
+          "id": "synth",
+          "kind": "model-synthesis",
+          "mode": "raw",
+          "requiredHalo": 0,
+          "budget": {
+            "limits": {
+              "backtracks": 100000,
+              "nodes": 1000000
+            },
+            "usage": {
+              "iterations": 0,
+              "steps": 0,
+              "nodes": 202,
+              "backtracks": 46,
+              "evaluations": 0,
+              "candidates": 0,
+              "decisions": 0,
+              "grounding": 0,
+              "generations": 0,
+              "archive": 0,
+              "cells": 24
+            }
+          }
+        }
+      ],
+      "budget": {
+        "limits": {
+          "backtracks": 20000,
+          "cells": 4096,
+          "nodes": 1
+        },
+        "usage": {
+          "iterations": 0,
+          "steps": 0,
+          "nodes": 1,
+          "backtracks": 46,
+          "evaluations": 0,
+          "candidates": 0,
+          "decisions": 0,
+          "grounding": 0,
+          "generations": 0,
+          "archive": 0,
+          "cells": 24
+        }
+      }
+    },
+    {
+      "id": "t09-campus-8",
+      "width": 5,
+      "height": 5,
+      "rows": [
+        "33131",
+        "11131",
+        "33311",
+        "13100",
+        "31410"
+      ],
+      "rawOutputHash": "3277d8a2c462345810dc8faabf5e36b4e0ddaface86fa1a1c61dc4bd897aab21",
+      "buildSeed": 20263308,
+      "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+      "work": {
+        "nodes": 1,
+        "backtracks": 38,
+        "cells": 25
+      },
+      "fidelity": {
+        "pairs": 40,
+        "adjacencyViolations": 0,
+        "boundaryCells": 0,
+        "boundaryViolations": 0,
+        "faithful": true
+      },
+      "nodeOrder": [
+        "synth"
+      ],
+      "raw": {
+        "type": "tile-map",
+        "value": {
+          "adjacencyRule": "directional-support",
+          "algorithm": "model-synthesis",
+          "backtrackCount": 38,
+          "backtrackTrailEntries": 25,
+          "backtrackTrailLimit": 100,
+          "bounds": {
+            "height": 5,
+            "width": 5,
+            "x": 0,
+            "y": 0
+          },
+          "canonicalStrategy": "finite-single-window",
+          "data": [
+            3,
+            3,
+            1,
+            3,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            3,
+            1,
+            4,
+            1,
+            0
+          ],
+          "height": 5,
+          "maxDecisionDepth": 25,
+          "memoryBreakdown": {
+            "backtrackTrail": 2400,
+            "decisionStack": 1600,
+            "domainSets": 1000,
+            "metadataSnapshot": 2048,
+            "outputData": 25,
+            "propagationQueue": 5760
+          },
+          "memoryEstimateBytes": 12833,
+          "memoryPolicy": "bounded-change-trail",
+          "patternCount": 5,
+          "preflightNodeEstimate": 500,
+          "propagationQueueEntries": 80,
+          "propagationQueueLimit": 480,
+          "propagationRounds": 183,
+          "rollbackCount": 13,
+          "searchDepthLimit": 25,
+          "searchImplementation": "iterative-decision-stack",
+          "synthesisRule": "pattern-adjacency-ac3-min-entropy",
+          "tiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "width": 5
+        }
+      },
+      "trace": [
+        {
+          "id": "synth",
+          "kind": "model-synthesis",
+          "mode": "raw",
+          "requiredHalo": 0,
+          "budget": {
+            "limits": {
+              "backtracks": 100000,
+              "nodes": 1000000
+            },
+            "usage": {
+              "iterations": 0,
+              "steps": 0,
+              "nodes": 183,
+              "backtracks": 38,
+              "evaluations": 0,
+              "candidates": 0,
+              "decisions": 0,
+              "grounding": 0,
+              "generations": 0,
+              "archive": 0,
+              "cells": 25
+            }
+          }
+        }
+      ],
+      "budget": {
+        "limits": {
+          "backtracks": 20000,
+          "cells": 4096,
+          "nodes": 1
+        },
+        "usage": {
+          "iterations": 0,
+          "steps": 0,
+          "nodes": 1,
+          "backtracks": 38,
+          "evaluations": 0,
+          "candidates": 0,
+          "decisions": 0,
+          "grounding": 0,
+          "generations": 0,
+          "archive": 0,
+          "cells": 25
+        }
+      }
+    },
+    {
+      "id": "t09-campus-9",
+      "width": 4,
+      "height": 4,
+      "rows": [
+        "4133",
+        "2111",
+        "2412",
+        "1101"
+      ],
+      "rawOutputHash": "1b7d0915fc8fd75b1707df6c9cc956b2cd1c2a51dbebac9eb921705ca4600a09",
+      "buildSeed": 20263309,
+      "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+      "work": {
+        "nodes": 1,
+        "backtracks": 22,
+        "cells": 16
+      },
+      "fidelity": {
+        "pairs": 24,
+        "adjacencyViolations": 0,
+        "boundaryCells": 0,
+        "boundaryViolations": 0,
+        "faithful": true
+      },
+      "nodeOrder": [
+        "synth"
+      ],
+      "raw": {
+        "type": "tile-map",
+        "value": {
+          "adjacencyRule": "directional-support",
+          "algorithm": "model-synthesis",
+          "backtrackCount": 22,
+          "backtrackTrailEntries": 16,
+          "backtrackTrailLimit": 64,
+          "bounds": {
+            "height": 4,
+            "width": 4,
+            "x": 0,
+            "y": 0
+          },
+          "canonicalStrategy": "finite-single-window",
+          "data": [
+            4,
+            1,
+            3,
+            3,
+            2,
+            1,
+            1,
+            1,
+            2,
+            4,
+            1,
+            2,
+            1,
+            1,
+            0,
+            1
+          ],
+          "height": 4,
+          "maxDecisionDepth": 16,
+          "memoryBreakdown": {
+            "backtrackTrail": 1536,
+            "decisionStack": 1024,
+            "domainSets": 640,
+            "metadataSnapshot": 2048,
+            "outputData": 16,
+            "propagationQueue": 3648
+          },
+          "memoryEstimateBytes": 8912,
+          "memoryPolicy": "bounded-change-trail",
+          "patternCount": 5,
+          "preflightNodeEstimate": 320,
+          "propagationQueueEntries": 48,
+          "propagationQueueLimit": 304,
+          "propagationRounds": 105,
+          "rollbackCount": 6,
+          "searchDepthLimit": 16,
+          "searchImplementation": "iterative-decision-stack",
+          "synthesisRule": "pattern-adjacency-ac3-min-entropy",
+          "tiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "width": 4
+        }
+      },
+      "trace": [
+        {
+          "id": "synth",
+          "kind": "model-synthesis",
+          "mode": "raw",
+          "requiredHalo": 0,
+          "budget": {
+            "limits": {
+              "backtracks": 100000,
+              "nodes": 1000000
+            },
+            "usage": {
+              "iterations": 0,
+              "steps": 0,
+              "nodes": 105,
+              "backtracks": 22,
+              "evaluations": 0,
+              "candidates": 0,
+              "decisions": 0,
+              "grounding": 0,
+              "generations": 0,
+              "archive": 0,
+              "cells": 16
+            }
+          }
+        }
+      ],
+      "budget": {
+        "limits": {
+          "backtracks": 20000,
+          "cells": 4096,
+          "nodes": 1
+        },
+        "usage": {
+          "iterations": 0,
+          "steps": 0,
+          "nodes": 1,
+          "backtracks": 22,
+          "evaluations": 0,
+          "candidates": 0,
+          "decisions": 0,
+          "grounding": 0,
+          "generations": 0,
+          "archive": 0,
+          "cells": 16
+        }
+      }
+    },
+    {
+      "id": "t09-campus-10",
+      "width": 5,
+      "height": 4,
+      "rows": [
+        "14100",
+        "01110",
+        "00000",
+        "00010"
+      ],
+      "rawOutputHash": "5396521c8efd224c65eb4fad4106a3ded4495a9688f8cb53d9340fa7d48b0945",
+      "buildSeed": 20263310,
+      "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+      "work": {
+        "nodes": 1,
+        "backtracks": 38,
+        "cells": 20
+      },
+      "fidelity": {
+        "pairs": 31,
+        "adjacencyViolations": 0,
+        "boundaryCells": 0,
+        "boundaryViolations": 0,
+        "faithful": true
+      },
+      "nodeOrder": [
+        "synth"
+      ],
+      "raw": {
+        "type": "tile-map",
+        "value": {
+          "adjacencyRule": "directional-support",
+          "algorithm": "model-synthesis",
+          "backtrackCount": 38,
+          "backtrackTrailEntries": 20,
+          "backtrackTrailLimit": 80,
+          "bounds": {
+            "height": 4,
+            "width": 5,
+            "x": 0,
+            "y": 0
+          },
+          "canonicalStrategy": "finite-single-window",
+          "data": [
+            1,
+            4,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "height": 4,
+          "maxDecisionDepth": 20,
+          "memoryBreakdown": {
+            "backtrackTrail": 1920,
+            "decisionStack": 1280,
+            "domainSets": 800,
+            "metadataSnapshot": 2048,
+            "outputData": 20,
+            "propagationQueue": 4584
+          },
+          "memoryEstimateBytes": 10652,
+          "memoryPolicy": "bounded-change-trail",
+          "patternCount": 5,
+          "preflightNodeEstimate": 400,
+          "propagationQueueEntries": 62,
+          "propagationQueueLimit": 382,
+          "propagationRounds": 144,
+          "rollbackCount": 18,
+          "searchDepthLimit": 20,
+          "searchImplementation": "iterative-decision-stack",
+          "synthesisRule": "pattern-adjacency-ac3-min-entropy",
+          "tiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "width": 5
+        }
+      },
+      "trace": [
+        {
+          "id": "synth",
+          "kind": "model-synthesis",
+          "mode": "raw",
+          "requiredHalo": 0,
+          "budget": {
+            "limits": {
+              "backtracks": 100000,
+              "nodes": 1000000
+            },
+            "usage": {
+              "iterations": 0,
+              "steps": 0,
+              "nodes": 144,
+              "backtracks": 38,
+              "evaluations": 0,
+              "candidates": 0,
+              "decisions": 0,
+              "grounding": 0,
+              "generations": 0,
+              "archive": 0,
+              "cells": 20
+            }
+          }
+        }
+      ],
+      "budget": {
+        "limits": {
+          "backtracks": 20000,
+          "cells": 4096,
+          "nodes": 1
+        },
+        "usage": {
+          "iterations": 0,
+          "steps": 0,
+          "nodes": 1,
+          "backtracks": 38,
+          "evaluations": 0,
+          "candidates": 0,
+          "decisions": 0,
+          "grounding": 0,
+          "generations": 0,
+          "archive": 0,
+          "cells": 20
+        }
+      }
+    },
+    {
+      "id": "t09-campus-11",
+      "width": 4,
+      "height": 3,
+      "rows": [
+        "2141",
+        "1113",
+        "2113"
+      ],
+      "rawOutputHash": "8a4581ad3d268d812b146e46039748fa9486e88482656a2bee7c1f63ed12e490",
+      "buildSeed": 20263311,
+      "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+      "work": {
+        "nodes": 1,
+        "backtracks": 14,
+        "cells": 12
+      },
+      "fidelity": {
+        "pairs": 17,
+        "adjacencyViolations": 0,
+        "boundaryCells": 0,
+        "boundaryViolations": 0,
+        "faithful": true
+      },
+      "nodeOrder": [
+        "synth"
+      ],
+      "raw": {
+        "type": "tile-map",
+        "value": {
+          "adjacencyRule": "directional-support",
+          "algorithm": "model-synthesis",
+          "backtrackCount": 14,
+          "backtrackTrailEntries": 12,
+          "backtrackTrailLimit": 48,
+          "bounds": {
+            "height": 3,
+            "width": 4,
+            "x": 0,
+            "y": 0
+          },
+          "canonicalStrategy": "finite-single-window",
+          "data": [
+            2,
+            1,
+            4,
+            1,
+            1,
+            1,
+            1,
+            3,
+            2,
+            1,
+            1,
+            3
+          ],
+          "height": 3,
+          "maxDecisionDepth": 12,
+          "memoryBreakdown": {
+            "backtrackTrail": 1152,
+            "decisionStack": 768,
+            "domainSets": 480,
+            "metadataSnapshot": 2048,
+            "outputData": 12,
+            "propagationQueue": 2712
+          },
+          "memoryEstimateBytes": 7172,
+          "memoryPolicy": "bounded-change-trail",
+          "patternCount": 5,
+          "preflightNodeEstimate": 240,
+          "propagationQueueEntries": 34,
+          "propagationQueueLimit": 226,
+          "propagationRounds": 71,
+          "rollbackCount": 2,
+          "searchDepthLimit": 12,
+          "searchImplementation": "iterative-decision-stack",
+          "synthesisRule": "pattern-adjacency-ac3-min-entropy",
+          "tiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "width": 4
+        }
+      },
+      "trace": [
+        {
+          "id": "synth",
+          "kind": "model-synthesis",
+          "mode": "raw",
+          "requiredHalo": 0,
+          "budget": {
+            "limits": {
+              "backtracks": 100000,
+              "nodes": 1000000
+            },
+            "usage": {
+              "iterations": 0,
+              "steps": 0,
+              "nodes": 71,
+              "backtracks": 14,
+              "evaluations": 0,
+              "candidates": 0,
+              "decisions": 0,
+              "grounding": 0,
+              "generations": 0,
+              "archive": 0,
+              "cells": 12
+            }
+          }
+        }
+      ],
+      "budget": {
+        "limits": {
+          "backtracks": 20000,
+          "cells": 4096,
+          "nodes": 1
+        },
+        "usage": {
+          "iterations": 0,
+          "steps": 0,
+          "nodes": 1,
+          "backtracks": 14,
+          "evaluations": 0,
+          "candidates": 0,
+          "decisions": 0,
+          "grounding": 0,
+          "generations": 0,
+          "archive": 0,
+          "cells": 12
+        }
+      }
+    },
+    {
+      "id": "t09-campus-12",
+      "width": 6,
+      "height": 5,
+      "rows": [
+        "144241",
+        "012242",
+        "001124",
+        "000014",
+        "010001"
+      ],
+      "rawOutputHash": "0f1c83c50c57badd4c6dd70d267983a22ae9292a5921fef019fc4982d49685a3",
+      "buildSeed": 20263312,
+      "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+      "work": {
+        "nodes": 1,
+        "backtracks": 50,
+        "cells": 30
+      },
+      "fidelity": {
+        "pairs": 49,
+        "adjacencyViolations": 0,
+        "boundaryCells": 0,
+        "boundaryViolations": 0,
+        "faithful": true
+      },
+      "nodeOrder": [
+        "synth"
+      ],
+      "raw": {
+        "type": "tile-map",
+        "value": {
+          "adjacencyRule": "directional-support",
+          "algorithm": "model-synthesis",
+          "backtrackCount": 50,
+          "backtrackTrailEntries": 30,
+          "backtrackTrailLimit": 120,
+          "bounds": {
+            "height": 5,
+            "width": 6,
+            "x": 0,
+            "y": 0
+          },
+          "canonicalStrategy": "finite-single-window",
+          "data": [
+            1,
+            4,
+            4,
+            2,
+            4,
+            1,
+            0,
+            1,
+            2,
+            2,
+            4,
+            2,
+            0,
+            0,
+            1,
+            1,
+            2,
+            4,
+            0,
+            0,
+            0,
+            0,
+            1,
+            4,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "height": 5,
+          "maxDecisionDepth": 30,
+          "memoryBreakdown": {
+            "backtrackTrail": 2880,
+            "decisionStack": 1920,
+            "domainSets": 1200,
+            "metadataSnapshot": 2048,
+            "outputData": 30,
+            "propagationQueue": 6936
+          },
+          "memoryEstimateBytes": 15014,
+          "memoryPolicy": "bounded-change-trail",
+          "patternCount": 5,
+          "preflightNodeEstimate": 600,
+          "propagationQueueEntries": 98,
+          "propagationQueueLimit": 578,
+          "propagationRounds": 229,
+          "rollbackCount": 20,
+          "searchDepthLimit": 30,
+          "searchImplementation": "iterative-decision-stack",
+          "synthesisRule": "pattern-adjacency-ac3-min-entropy",
+          "tiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "width": 6
+        }
+      },
+      "trace": [
+        {
+          "id": "synth",
+          "kind": "model-synthesis",
+          "mode": "raw",
+          "requiredHalo": 0,
+          "budget": {
+            "limits": {
+              "backtracks": 100000,
+              "nodes": 1000000
+            },
+            "usage": {
+              "iterations": 0,
+              "steps": 0,
+              "nodes": 229,
+              "backtracks": 50,
+              "evaluations": 0,
+              "candidates": 0,
+              "decisions": 0,
+              "grounding": 0,
+              "generations": 0,
+              "archive": 0,
+              "cells": 30
+            }
+          }
+        }
+      ],
+      "budget": {
+        "limits": {
+          "backtracks": 20000,
+          "cells": 4096,
+          "nodes": 1
+        },
+        "usage": {
+          "iterations": 0,
+          "steps": 0,
+          "nodes": 1,
+          "backtracks": 50,
+          "evaluations": 0,
+          "candidates": 0,
+          "decisions": 0,
+          "grounding": 0,
+          "generations": 0,
+          "archive": 0,
+          "cells": 30
+        }
+      }
+    },
+    {
+      "id": "t09-campus-13",
+      "width": 3,
+      "height": 4,
+      "rows": [
+        "310",
+        "310",
+        "100",
+        "110"
+      ],
+      "rawOutputHash": "b957031c0f3124375a252be78879ca8b4b3d71f72d2e8b07c393287d0aa794d7",
+      "buildSeed": 20263313,
+      "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+      "work": {
+        "nodes": 1,
+        "backtracks": 19,
+        "cells": 12
+      },
+      "fidelity": {
+        "pairs": 17,
+        "adjacencyViolations": 0,
+        "boundaryCells": 0,
+        "boundaryViolations": 0,
+        "faithful": true
+      },
+      "nodeOrder": [
+        "synth"
+      ],
+      "raw": {
+        "type": "tile-map",
+        "value": {
+          "adjacencyRule": "directional-support",
+          "algorithm": "model-synthesis",
+          "backtrackCount": 19,
+          "backtrackTrailEntries": 12,
+          "backtrackTrailLimit": 48,
+          "bounds": {
+            "height": 4,
+            "width": 3,
+            "x": 0,
+            "y": 0
+          },
+          "canonicalStrategy": "finite-single-window",
+          "data": [
+            3,
+            1,
+            0,
+            3,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "height": 4,
+          "maxDecisionDepth": 12,
+          "memoryBreakdown": {
+            "backtrackTrail": 1152,
+            "decisionStack": 768,
+            "domainSets": 480,
+            "metadataSnapshot": 2048,
+            "outputData": 12,
+            "propagationQueue": 2712
+          },
+          "memoryEstimateBytes": 7172,
+          "memoryPolicy": "bounded-change-trail",
+          "patternCount": 5,
+          "preflightNodeEstimate": 240,
+          "propagationQueueEntries": 34,
+          "propagationQueueLimit": 226,
+          "propagationRounds": 81,
+          "rollbackCount": 7,
+          "searchDepthLimit": 12,
+          "searchImplementation": "iterative-decision-stack",
+          "synthesisRule": "pattern-adjacency-ac3-min-entropy",
+          "tiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "width": 3
+        }
+      },
+      "trace": [
+        {
+          "id": "synth",
+          "kind": "model-synthesis",
+          "mode": "raw",
+          "requiredHalo": 0,
+          "budget": {
+            "limits": {
+              "backtracks": 100000,
+              "nodes": 1000000
+            },
+            "usage": {
+              "iterations": 0,
+              "steps": 0,
+              "nodes": 81,
+              "backtracks": 19,
+              "evaluations": 0,
+              "candidates": 0,
+              "decisions": 0,
+              "grounding": 0,
+              "generations": 0,
+              "archive": 0,
+              "cells": 12
+            }
+          }
+        }
+      ],
+      "budget": {
+        "limits": {
+          "backtracks": 20000,
+          "cells": 4096,
+          "nodes": 1
+        },
+        "usage": {
+          "iterations": 0,
+          "steps": 0,
+          "nodes": 1,
+          "backtracks": 19,
+          "evaluations": 0,
+          "candidates": 0,
+          "decisions": 0,
+          "grounding": 0,
+          "generations": 0,
+          "archive": 0,
+          "cells": 12
+        }
+      }
+    },
+    {
+      "id": "t09-campus-14",
+      "width": 3,
+      "height": 5,
+      "rows": [
+        "001",
+        "000",
+        "000",
+        "000",
+        "010"
+      ],
+      "rawOutputHash": "a8e8bfc6a65f9949cebe1b0532b38a7949960932ad230d64ec391a6a8812624a",
+      "buildSeed": 20263314,
+      "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+      "work": {
+        "nodes": 1,
+        "backtracks": 25,
+        "cells": 15
+      },
+      "fidelity": {
+        "pairs": 22,
+        "adjacencyViolations": 0,
+        "boundaryCells": 0,
+        "boundaryViolations": 0,
+        "faithful": true
+      },
+      "nodeOrder": [
+        "synth"
+      ],
+      "raw": {
+        "type": "tile-map",
+        "value": {
+          "adjacencyRule": "directional-support",
+          "algorithm": "model-synthesis",
+          "backtrackCount": 25,
+          "backtrackTrailEntries": 15,
+          "backtrackTrailLimit": 60,
+          "bounds": {
+            "height": 5,
+            "width": 3,
+            "x": 0,
+            "y": 0
+          },
+          "canonicalStrategy": "finite-single-window",
+          "data": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "height": 5,
+          "maxDecisionDepth": 15,
+          "memoryBreakdown": {
+            "backtrackTrail": 1440,
+            "decisionStack": 960,
+            "domainSets": 600,
+            "metadataSnapshot": 2048,
+            "outputData": 15,
+            "propagationQueue": 3408
+          },
+          "memoryEstimateBytes": 8471,
+          "memoryPolicy": "bounded-change-trail",
+          "patternCount": 5,
+          "preflightNodeEstimate": 300,
+          "propagationQueueEntries": 44,
+          "propagationQueueLimit": 284,
+          "propagationRounds": 104,
+          "rollbackCount": 10,
+          "searchDepthLimit": 15,
+          "searchImplementation": "iterative-decision-stack",
+          "synthesisRule": "pattern-adjacency-ac3-min-entropy",
+          "tiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "width": 3
+        }
+      },
+      "trace": [
+        {
+          "id": "synth",
+          "kind": "model-synthesis",
+          "mode": "raw",
+          "requiredHalo": 0,
+          "budget": {
+            "limits": {
+              "backtracks": 100000,
+              "nodes": 1000000
+            },
+            "usage": {
+              "iterations": 0,
+              "steps": 0,
+              "nodes": 104,
+              "backtracks": 25,
+              "evaluations": 0,
+              "candidates": 0,
+              "decisions": 0,
+              "grounding": 0,
+              "generations": 0,
+              "archive": 0,
+              "cells": 15
+            }
+          }
+        }
+      ],
+      "budget": {
+        "limits": {
+          "backtracks": 20000,
+          "cells": 4096,
+          "nodes": 1
+        },
+        "usage": {
+          "iterations": 0,
+          "steps": 0,
+          "nodes": 1,
+          "backtracks": 25,
+          "evaluations": 0,
+          "candidates": 0,
+          "decisions": 0,
+          "grounding": 0,
+          "generations": 0,
+          "archive": 0,
+          "cells": 15
+        }
+      }
+    },
+    {
+      "id": "t09-campus-15",
+      "width": 4,
+      "height": 5,
+      "rows": [
+        "4444",
+        "4112",
+        "1411",
+        "4211",
+        "4142"
+      ],
+      "rawOutputHash": "45e8be763ce94c77a66696d3d1e559b230e7ff2d09edfe21064803b5a1db65b8",
+      "buildSeed": 20263315,
+      "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+      "work": {
+        "nodes": 1,
+        "backtracks": 25,
+        "cells": 20
+      },
+      "fidelity": {
+        "pairs": 31,
+        "adjacencyViolations": 0,
+        "boundaryCells": 0,
+        "boundaryViolations": 0,
+        "faithful": true
+      },
+      "nodeOrder": [
+        "synth"
+      ],
+      "raw": {
+        "type": "tile-map",
+        "value": {
+          "adjacencyRule": "directional-support",
+          "algorithm": "model-synthesis",
+          "backtrackCount": 25,
+          "backtrackTrailEntries": 20,
+          "backtrackTrailLimit": 80,
+          "bounds": {
+            "height": 5,
+            "width": 4,
+            "x": 0,
+            "y": 0
+          },
+          "canonicalStrategy": "finite-single-window",
+          "data": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            1,
+            1,
+            2,
+            1,
+            4,
+            1,
+            1,
+            4,
+            2,
+            1,
+            1,
+            4,
+            1,
+            4,
+            2
+          ],
+          "height": 5,
+          "maxDecisionDepth": 20,
+          "memoryBreakdown": {
+            "backtrackTrail": 1920,
+            "decisionStack": 1280,
+            "domainSets": 800,
+            "metadataSnapshot": 2048,
+            "outputData": 20,
+            "propagationQueue": 4584
+          },
+          "memoryEstimateBytes": 10652,
+          "memoryPolicy": "bounded-change-trail",
+          "patternCount": 5,
+          "preflightNodeEstimate": 400,
+          "propagationQueueEntries": 62,
+          "propagationQueueLimit": 382,
+          "propagationRounds": 134,
+          "rollbackCount": 5,
+          "searchDepthLimit": 20,
+          "searchImplementation": "iterative-decision-stack",
+          "synthesisRule": "pattern-adjacency-ac3-min-entropy",
+          "tiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "width": 4
+        }
+      },
+      "trace": [
+        {
+          "id": "synth",
+          "kind": "model-synthesis",
+          "mode": "raw",
+          "requiredHalo": 0,
+          "budget": {
+            "limits": {
+              "backtracks": 100000,
+              "nodes": 1000000
+            },
+            "usage": {
+              "iterations": 0,
+              "steps": 0,
+              "nodes": 134,
+              "backtracks": 25,
+              "evaluations": 0,
+              "candidates": 0,
+              "decisions": 0,
+              "grounding": 0,
+              "generations": 0,
+              "archive": 0,
+              "cells": 20
+            }
+          }
+        }
+      ],
+      "budget": {
+        "limits": {
+          "backtracks": 20000,
+          "cells": 4096,
+          "nodes": 1
+        },
+        "usage": {
+          "iterations": 0,
+          "steps": 0,
+          "nodes": 1,
+          "backtracks": 25,
+          "evaluations": 0,
+          "candidates": 0,
+          "decisions": 0,
+          "grounding": 0,
+          "generations": 0,
+          "archive": 0,
+          "cells": 20
+        }
+      }
+    },
+    {
+      "id": "t09-campus-16",
+      "width": 5,
+      "height": 3,
+      "rows": [
+        "42414",
+        "42131",
+        "22111"
+      ],
+      "rawOutputHash": "86d0e542ed6e11d424e0fe10c3361533f7a94b10fdb726f9120ee404f77b3798",
+      "buildSeed": 20263316,
+      "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+      "work": {
+        "nodes": 1,
+        "backtracks": 25,
+        "cells": 15
+      },
+      "fidelity": {
+        "pairs": 22,
+        "adjacencyViolations": 0,
+        "boundaryCells": 0,
+        "boundaryViolations": 0,
+        "faithful": true
+      },
+      "nodeOrder": [
+        "synth"
+      ],
+      "raw": {
+        "type": "tile-map",
+        "value": {
+          "adjacencyRule": "directional-support",
+          "algorithm": "model-synthesis",
+          "backtrackCount": 25,
+          "backtrackTrailEntries": 15,
+          "backtrackTrailLimit": 60,
+          "bounds": {
+            "height": 3,
+            "width": 5,
+            "x": 0,
+            "y": 0
+          },
+          "canonicalStrategy": "finite-single-window",
+          "data": [
+            4,
+            2,
+            4,
+            1,
+            4,
+            4,
+            2,
+            1,
+            3,
+            1,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "height": 3,
+          "maxDecisionDepth": 15,
+          "memoryBreakdown": {
+            "backtrackTrail": 1440,
+            "decisionStack": 960,
+            "domainSets": 600,
+            "metadataSnapshot": 2048,
+            "outputData": 15,
+            "propagationQueue": 3408
+          },
+          "memoryEstimateBytes": 8471,
+          "memoryPolicy": "bounded-change-trail",
+          "patternCount": 5,
+          "preflightNodeEstimate": 300,
+          "propagationQueueEntries": 44,
+          "propagationQueueLimit": 284,
+          "propagationRounds": 106,
+          "rollbackCount": 10,
+          "searchDepthLimit": 15,
+          "searchImplementation": "iterative-decision-stack",
+          "synthesisRule": "pattern-adjacency-ac3-min-entropy",
+          "tiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "width": 5
+        }
+      },
+      "trace": [
+        {
+          "id": "synth",
+          "kind": "model-synthesis",
+          "mode": "raw",
+          "requiredHalo": 0,
+          "budget": {
+            "limits": {
+              "backtracks": 100000,
+              "nodes": 1000000
+            },
+            "usage": {
+              "iterations": 0,
+              "steps": 0,
+              "nodes": 106,
+              "backtracks": 25,
+              "evaluations": 0,
+              "candidates": 0,
+              "decisions": 0,
+              "grounding": 0,
+              "generations": 0,
+              "archive": 0,
+              "cells": 15
+            }
+          }
+        }
+      ],
+      "budget": {
+        "limits": {
+          "backtracks": 20000,
+          "cells": 4096,
+          "nodes": 1
+        },
+        "usage": {
+          "iterations": 0,
+          "steps": 0,
+          "nodes": 1,
+          "backtracks": 25,
+          "evaluations": 0,
+          "candidates": 0,
+          "decisions": 0,
+          "grounding": 0,
+          "generations": 0,
+          "archive": 0,
+          "cells": 15
+        }
+      }
+    },
+    {
+      "id": "t09-campus-17",
+      "width": 5,
+      "height": 4,
+      "rows": [
+        "10000",
+        "10000",
+        "00000",
+        "00000"
+      ],
+      "rawOutputHash": "ce0f0533dcab8da0e7de750e778f58141e0606f00606966295b9245130c3f43b",
+      "buildSeed": 20263317,
+      "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+      "work": {
+        "nodes": 1,
+        "backtracks": 48,
+        "cells": 20
+      },
+      "fidelity": {
+        "pairs": 31,
+        "adjacencyViolations": 0,
+        "boundaryCells": 0,
+        "boundaryViolations": 0,
+        "faithful": true
+      },
+      "nodeOrder": [
+        "synth"
+      ],
+      "raw": {
+        "type": "tile-map",
+        "value": {
+          "adjacencyRule": "directional-support",
+          "algorithm": "model-synthesis",
+          "backtrackCount": 48,
+          "backtrackTrailEntries": 20,
+          "backtrackTrailLimit": 80,
+          "bounds": {
+            "height": 4,
+            "width": 5,
+            "x": 0,
+            "y": 0
+          },
+          "canonicalStrategy": "finite-single-window",
+          "data": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "height": 4,
+          "maxDecisionDepth": 20,
+          "memoryBreakdown": {
+            "backtrackTrail": 1920,
+            "decisionStack": 1280,
+            "domainSets": 800,
+            "metadataSnapshot": 2048,
+            "outputData": 20,
+            "propagationQueue": 4584
+          },
+          "memoryEstimateBytes": 10652,
+          "memoryPolicy": "bounded-change-trail",
+          "patternCount": 5,
+          "preflightNodeEstimate": 400,
+          "propagationQueueEntries": 62,
+          "propagationQueueLimit": 382,
+          "propagationRounds": 161,
+          "rollbackCount": 28,
+          "searchDepthLimit": 20,
+          "searchImplementation": "iterative-decision-stack",
+          "synthesisRule": "pattern-adjacency-ac3-min-entropy",
+          "tiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "width": 5
+        }
+      },
+      "trace": [
+        {
+          "id": "synth",
+          "kind": "model-synthesis",
+          "mode": "raw",
+          "requiredHalo": 0,
+          "budget": {
+            "limits": {
+              "backtracks": 100000,
+              "nodes": 1000000
+            },
+            "usage": {
+              "iterations": 0,
+              "steps": 0,
+              "nodes": 161,
+              "backtracks": 48,
+              "evaluations": 0,
+              "candidates": 0,
+              "decisions": 0,
+              "grounding": 0,
+              "generations": 0,
+              "archive": 0,
+              "cells": 20
+            }
+          }
+        }
+      ],
+      "budget": {
+        "limits": {
+          "backtracks": 20000,
+          "cells": 4096,
+          "nodes": 1
+        },
+        "usage": {
+          "iterations": 0,
+          "steps": 0,
+          "nodes": 1,
+          "backtracks": 48,
+          "evaluations": 0,
+          "candidates": 0,
+          "decisions": 0,
+          "grounding": 0,
+          "generations": 0,
+          "archive": 0,
+          "cells": 20
+        }
+      }
+    },
+    {
+      "id": "t09-campus-18",
+      "width": 4,
+      "height": 4,
+      "rows": [
+        "2244",
+        "4241",
+        "4121",
+        "2411"
+      ],
+      "rawOutputHash": "774ca6f0627c7c97d37765ff71fe189bb3ad19e4e1f539c8a1fad481bf11d197",
+      "buildSeed": 20263318,
+      "definitionHash": "6b64dee1fb815ed96cc251d08b17657f092269ae0e99ec9b5c489b76da96f602",
+      "work": {
+        "nodes": 1,
+        "backtracks": 21,
+        "cells": 16
+      },
+      "fidelity": {
+        "pairs": 24,
+        "adjacencyViolations": 0,
+        "boundaryCells": 0,
+        "boundaryViolations": 0,
+        "faithful": true
+      },
+      "nodeOrder": [
+        "synth"
+      ],
+      "raw": {
+        "type": "tile-map",
+        "value": {
+          "adjacencyRule": "directional-support",
+          "algorithm": "model-synthesis",
+          "backtrackCount": 21,
+          "backtrackTrailEntries": 16,
+          "backtrackTrailLimit": 64,
+          "bounds": {
+            "height": 4,
+            "width": 4,
+            "x": 0,
+            "y": 0
+          },
+          "canonicalStrategy": "finite-single-window",
+          "data": [
+            2,
+            2,
+            4,
+            4,
+            4,
+            2,
+            4,
+            1,
+            4,
+            1,
+            2,
+            1,
+            2,
+            4,
+            1,
+            1
+          ],
+          "height": 4,
+          "maxDecisionDepth": 16,
+          "memoryBreakdown": {
+            "backtrackTrail": 1536,
+            "decisionStack": 1024,
+            "domainSets": 640,
+            "metadataSnapshot": 2048,
+            "outputData": 16,
+            "propagationQueue": 3648
+          },
+          "memoryEstimateBytes": 8912,
+          "memoryPolicy": "bounded-change-trail",
+          "patternCount": 5,
+          "preflightNodeEstimate": 320,
+          "propagationQueueEntries": 48,
+          "propagationQueueLimit": 304,
+          "propagationRounds": 105,
+          "rollbackCount": 5,
+          "searchDepthLimit": 16,
+          "searchImplementation": "iterative-decision-stack",
+          "synthesisRule": "pattern-adjacency-ac3-min-entropy",
+          "tiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "width": 4
+        }
+      },
+      "trace": [
+        {
+          "id": "synth",
+          "kind": "model-synthesis",
+          "mode": "raw",
+          "requiredHalo": 0,
+          "budget": {
+            "limits": {
+              "backtracks": 100000,
+              "nodes": 1000000
+            },
+            "usage": {
+              "iterations": 0,
+              "steps": 0,
+              "nodes": 105,
+              "backtracks": 21,
+              "evaluations": 0,
+              "candidates": 0,
+              "decisions": 0,
+              "grounding": 0,
+              "generations": 0,
+              "archive": 0,
+              "cells": 16
+            }
+          }
+        }
+      ],
+      "budget": {
+        "limits": {
+          "backtracks": 20000,
+          "cells": 4096,
+          "nodes": 1
+        },
+        "usage": {
+          "iterations": 0,
+          "steps": 0,
+          "nodes": 1,
+          "backtracks": 21,
+          "evaluations": 0,
+          "candidates": 0,
+          "decisions": 0,
+          "grounding": 0,
+          "generations": 0,
+          "archive": 0,
+          "cells": 16
+        }
+      }
+    }
+  ]
+}

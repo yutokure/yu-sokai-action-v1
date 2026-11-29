@@ -1,0 +1,38 @@
+{
+  "api": "3.0",
+  "kind": "map-visual",
+  "id": "fixed-map-200-fm18",
+  "name": "Fixed Map 200 FM18 — FM-06 Vertical Slice (NON-SHIPPING)",
+  "version": "0.7.0",
+  "author": "Yu Sokai Action Project",
+  "description": "FM-06 vertical slice (Core Visual update redesign): FM18-01 地方駅前. Non-shipping; FM-18 owns the production pack.",
+  "mediaProfile": "normal",
+  "features": [
+    "core-procedural-assets-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    }
+  ],
+  "content": {
+    "fixedMaps": [
+      "maps/fm18-01.json"
+    ],
+    "visualScenes": "visuals/scenes.json"
+  },
+  "exports": {
+    "fixedMap": [
+      "fm18-01"
+    ],
+    "visualScene": [
+      "fm18-01-goldenhour"
+    ]
+  }
+}

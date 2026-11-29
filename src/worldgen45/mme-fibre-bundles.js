@@ -1,0 +1,68 @@
+// T22 W03: aligned negative PL28 fibre bodies; positive interbundle exploration.
+// The original grammar and turtle execute only in bounded authoring, never here.
+import {normalizeBinding} from '../core-visuals/bindings.js';
+import {canonicalMMESerialize,mmeSha256Hex} from './mme-contract.js';
+import {k1FinalMapSHA} from './mme-k1-execution.js';
+import {hash,field,palette,writable,open,paint,distances,terrainFingerprint,biomeOwners,selectJourney} from './mme-nature-fields.js';
+import {FIBRE_SOURCE_SHA256,FIBRE_LIBRARY} from './mme-fibre-library.generated.js';
+const digest=v=>mmeSha256Hex(canonicalMMESerialize(v)),parents=new WeakMap(),READONLY=['floorMask','wallMask','floorMaterialMap','wallMaterialMap','biomeMap'];
+const fail=m=>{const e=Error('T22 fibre bundles: '+m);e.code='E_MICROSCOPIC_CONTENT';throw e;};
+const exact=(v,ks)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===ks.length&&ks.every(k=>Object.hasOwn(v,k));
+export const fibreAdjacent=i=>[i%64?i-1:-1,i%64<63?i+1:-1,i>=64?i-64:-1,i<4032?i+64:-1].filter(j=>j>=0);
+function canBlock(f,i){const ns=fibreAdjacent(i).filter(j=>open(f,j));if(ns.length<2)return false;const q=[ns[0]],seen=new Uint8Array(4096);seen[ns[0]]=1;for(let h=0;h<q.length;h++)for(const j of fibreAdjacent(q[h]))if(j!==i&&!seen[j]&&open(f,j)){seen[j]=1;q.push(j);}return ns.every(j=>seen[j]);}
+function binding(f,kind,material,tint){const v=normalizeBinding(kind,{materialSet:'yu-standard-tiles:standard-materials',material,appearance:{tint}}),a=f[`${kind}Bindings`];if(!a.length)a.push(null);let i=a.findIndex(x=>JSON.stringify(x)===JSON.stringify(v));if(i<0){if(a.length>=256)fail('binding budget');i=a.length;a.push(v);}return i;}
+export function validateFibreContent(p,id=null){
+ if(!exact(p,['schemaVersion','world','geographyPreset','chapters','destinationLandmarkId','landmarkAsset','places','source'])||p.schemaVersion!=='t22-microscopic-content-v1'||p.world!=='W03'||p.geographyPreset!=='G26'||id&&id!=='mme-22-03')fail('own implemented World03/G26 required');
+ if(p.chapters?.length!==3||p.chapters.some(v=>typeof v!=='string'||!v||v.length>80))fail('three physical Floor distributions required');
+ if(p.destinationLandmarkId!=='fibre-cleft'||p.landmarkAsset!=='core:obstacle-biotech-pod'||p.places?.length!==1||!exact(p.places[0],['id','nameJa','asset'])||p.places[0].id!==p.destinationLandmarkId||p.places[0].asset!==p.landmarkAsset||!p.places[0].nameJa||p.places[0].nameJa.length>80)fail('physical fibre cleft required');
+ const s=p.source;if(!exact(s,['kind','pipelineId','file','fileSha256','projectionRevision','poolId','poolSha256'])||s.kind!=='sealed-build-time'||s.pipelineId!=='PL28'||s.file!=='authoring/mme/content/sources/t22-fibre-pl28.v1.json'||s.fileSha256!==FIBRE_SOURCE_SHA256||s.poolId!=='t22-fibre-pl28-sixteen-v1'||s.poolSha256!==digest(FIBRE_LIBRARY.templates)||s.projectionRevision!=='pl28-aligned-fibre-bundles-v2')fail('genuine sealed PL28 source pins required');return p;
+}
+export function measureFibreBodies(f,cells){
+ const body=cells.filter(i=>f.wallMask[i]&&!f.floorMask[i]&&f.wallBindings[f.wallMaterialMap[i]]?.material==='wall-root'),set=new Set(body),bands=[];
+ for(let y=0;y<64;y+=2){const a=body.filter(i=>(i>>6)>=y&&(i>>6)<y+2),xs=a.map(i=>i%64);if(a.length>=8&&Math.max(...xs)-Math.min(...xs)>=12)bands.push({y,cells:a.length,span:Math.max(...xs)-Math.min(...xs)});}
+ let sideChannels=0;for(const i of body)if(fibreAdjacent(i).some(j=>open(f,j)))sideChannels++;
+ const flowCells=[];for(let y=1;y<63;y++)for(let x=1;x<63;x++){const i=y*64+x;if(!open(f,i)||!open(f,i-1)||!open(f,i+1))continue;let up=false,down=false;for(let n=1;n<=8&&y-n>=0;n++){const j=i-n*64;if(set.has(j)){up=true;break;}if(!open(f,j))break;}for(let n=1;n<=8&&y+n<64;n++){const j=i+n*64;if(set.has(j)){down=true;break;}if(!open(f,j))break;}if(up&&down)flowCells.push(i);}
+ const flowSpan=flowCells.length?Math.max(...flowCells.map(i=>i%64))-Math.min(...flowCells.map(i=>i%64)):0;
+ const xs=body.map(i=>i%64),ys=body.map(i=>i>>6),span=body.length?Math.max(...xs)-Math.min(...xs):0,transverseSpan=body.length?Math.max(...ys)-Math.min(...ys):0;
+ return{bodyCells:body.length,longitudinalSpan:span,transverseSpan,alignedBands:bands.length,bands,sideChannels,flowCells:flowCells.length,flowSpan,physical:body.length>=60&&span>=24&&transverseSpan>=4&&bands.length>=2&&sideChannels>=24&&flowCells.length>=12&&flowSpan>=12};
+}
+export function produceFibreBundles(f,o){
+ const{profile,seed:s,floor}=o;validateFibreContent(profile);if(f.bounds.width!==64||f.bounds.height!==64||![1,2,3].includes(floor)||o.typedSource)fail('finite formal G26 and build-time source required');
+ const carrier=JSON.parse(JSON.stringify(o.plan?.settlementIntent));if(!carrier?.anchors?.length||!f.protectedRouteMask.some(Boolean))fail('genuine G26 nested journey carrier missing');
+ const sourceIndex=Math.floor(hash(220301,220303,s)*16),t=FIBRE_LIBRARY.templates[sourceIndex],raster=t.interpretation.value.data,pts=[];for(let i=0;i<4096;i++)if(raster[i])pts.push([i%64,i>>6]);
+ const minX=Math.min(...pts.map(p=>p[0])),maxX=Math.max(...pts.map(p=>p[0])),minY=Math.min(...pts.map(p=>p[1])),maxY=Math.max(...pts.map(p=>p[1]));
+ const wet=i=>field(f.bounds.x+i%64,f.bounds.y+(i>>6),s^220309,14),mirror=hash(220305,0,s)>.5;
+ const bundles=[{kind:'core-bundle',x:31.5+(hash(220307,1,s)-.5)*6,y:31.5+(hash(220311,1,s)-.5)*7,width:45+hash(220313,1,s)*10,height:19-floor*2.4,mirror,plies:[-4,4]}];
+ // Six environmental opportunities, never a required count. Zero or many
+ // satellite tufts can survive the actual carrier and moisture conditions.
+ for(let k=0;k<6;k++){const x=12+hash(k,220315,s)*40,y=9+hash(k,220317,s)*46,i=Math.round(y)*64+Math.round(x);if(!o.landMask[i]||wet(i)<.36||hash(k,220319,s)>.31)continue;bundles.push({kind:'optional-tuft',x,y,width:17+hash(k,220321,s)*15,height:5+hash(k,220323,s)*5,mirror:!mirror,plies:[0]});}
+ const points=[];for(const[b,a]of bundles.entries())for(const ply of a.plies)for(const[x,y]of pts)points.push({x:a.x+((x-minX)/(maxX-minX)-.5)*a.width*(a.mirror?-1:1),y:a.y+ply+((y-minY)/(maxY-minY)-.5)*a.height,bundle:b,ply,sourceX:x,sourceY:y});
+ const owned=Array.from({length:4096},(_,i)=>i).filter(i=>writable(f,o,i)&&open(f,i)),allowed=new Set(owned),readonly=Array.from({length:4096},(_,i)=>allowed.has(i)?null:[i,...READONLY.map(k=>f[k][i])]).filter(Boolean),distance=new Float32Array(4096).fill(999);let sampleVisits=0;
+ for(const i of owned)for(const p of points){sampleVisits++;distance[i]=Math.min(distance[i],Math.hypot(i%64-p.x,(i>>6)-p.y));}
+ const sleeve=binding(f,'floor','surface-wood-floor','#b8c2bc'),fluid=binding(f,'floor','surface-polished-stone','#41656d'),voidFloor=binding(f,'floor','surface-sand','#7e6b84'),body=binding(f,'wall','wall-root','#d3c4aa'),owners=biomeOwners(f,['fibre-sleeve','hydrated-cleft','quiet-serum']),finalBiome=[],bodyCells=[],gaps=[];
+ for(const i of owned){const habitat=distance[i]<=2.7?'fibre-sleeve':wet(i)>.48?'hydrated-cleft':'quiet-serum';f.biomeMap[i]=owners[habitat];finalBiome.push([i,owners[habitat]]);paint(f,i,habitat==='fibre-sleeve'?sleeve:habitat==='hydrated-cleft'?fluid:voidFloor);}
+ const radius=floor===1?.73:floor===2?1.18:.9,candidates=owned.filter(i=>distance[i]<=radius||(floor===3&&distance[i]<=1.7&&wet(i)>.58)).sort((a,b)=>distance[a]-distance[b]||a-b);
+ for(const i of candidates){if(fibreAdjacent(i).some(j=>f.protectedRouteMask[j])||!canBlock(f,i)){gaps.push(i);continue;}paint(f,i,sleeve,body);bodyCells.push(i);}
+ const p=palette(f),thread=p.decor('vein-tendril'),dust=p.decor('pollen-sac');for(const i of owned)if(open(f,i)&&hash(i,220325,s)<(distance[i]<3?.035:.012))f.decorationMap[i]=distance[i]<3?thread:dust;
+ const safe=owned.filter(i=>open(f,i)&&fibreAdjacent(i).every(j=>open(f,j))),focus=safe.filter(i=>distance[i]<=3.5).sort((a,b)=>distance[a]-distance[b]||hash(a,220327,s)-hash(b,220327,s));
+ let journey=null,best=-1;for(const destinationIndex of focus){const d=distances(f,destinationIndex);if(!Array.from(f.protectedRouteMask).some((v,i)=>v&&d[i]>=0))continue;const spawnIndex=safe.filter(i=>distance[i]<=5.5).reduce((a,b)=>d[b]>d[a]?b:a,destinationIndex);if(d[spawnIndex]>=44&&(d[spawnIndex]>best)){best=d[spawnIndex];journey={spawnIndex,destinationIndex};}if(best>=64)break;}if(!journey)fail('actual source sleeve has no distant connected safe approach');
+ for(const i of[journey.spawnIndex,journey.destinationIndex,...fibreAdjacent(journey.destinationIndex)])f.decorationMap[i]=0;
+ const physical=measureFibreBodies(f,bodyCells);if(!physical.physical)fail('aligned physical fibres absent '+JSON.stringify(physical));
+ const rawSource={execution:'build-time',runtimeExecution:false,pipelineId:'PL28',sourceSeed:t.sourceSeed,templateId:t.id,symbols:t.raw.value.symbols.join(''),rawHash:t.rawHash,interpretationHash:t.interpretationHash,nodeOrder:t.nodeOrder,work:t.budget,counts:t.counts,converter:FIBRE_LIBRARY.converter,librarySha256:FIBRE_LIBRARY.librarySha256};
+ const projection={revision:profile.source.projectionRevision,carrier,sourceIndex,bundles,points,sampleVisits,distance:Array.from(distance),radius,bodyCells,gaps,finalBiome,readonly,physical,semantics:'Flattened genuine PL28 turtle source forms aligned blocking fibre bodies. G26 and source condition walkable interbundle sleeves; gaps are admitted connectivity, no objective route carving.'};
+ const r={schemaVersion:profile.schemaVersion,world:'W03',seed:s,floor,chapter:profile.chapters[floor-1],...journey,destinationLandmarkId:profile.destinationLandmarkId,landmarkAsset:profile.landmarkAsset,landmarkIndices:{[profile.destinationLandmarkId]:journey.destinationIndex},sourceSha256:digest(profile.source),rawSource,projection,projectionSha256:digest(projection),terrainSeal:terrainFingerprint(f)};f.compatibility={...f.compatibility,microscopicContent:r};parents.set(f,{profile:digest(profile),projection:r.projectionSha256,raw:digest(rawSource),seed:s,floor});return r;
+}
+export function verifyFibreBundles(f,p,g,l){
+ const r=f.compatibility?.microscopicContent,a=parents.get(f);if(!a||r?.world!=='W03'||r.seed!==a.seed||r.floor!==a.floor||digest(p)!==a.profile||r.sourceSha256!==digest(p.source)||digest(r.projection)!==a.projection||r.projectionSha256!==a.projection||digest(r.rawSource)!==a.raw||r.terrainSeal!==terrainFingerprint(f))fail('genuine producer/source/final terrain changed');
+ const t=FIBRE_LIBRARY.templates[r.projection.sourceIndex];
+ const rawPoints=[];for(let i=0;i<4096;i++)if(t.interpretation.value.data[i])rawPoints.push([i%64,i>>6]);const loX=Math.min(...rawPoints.map(p=>p[0])),hiX=Math.max(...rawPoints.map(p=>p[0])),loY=Math.min(...rawPoints.map(p=>p[1])),hiY=Math.max(...rawPoints.map(p=>p[1])),rebuilt=[];
+ for(const[b,a]of r.projection.bundles.entries())for(const ply of a.plies)for(const[x,y]of rawPoints)rebuilt.push({x:a.x+((x-loX)/(hiX-loX)-.5)*a.width*(a.mirror?-1:1),y:a.y+ply+((y-loY)/(hiY-loY)-.5)*a.height,bundle:b,ply,sourceX:x,sourceY:y});if(digest(rebuilt)!==digest(r.projection.points))fail('projection detached from original turtle raster');for(const i of r.projection.bodyCells){const distance=Math.min(...rebuilt.map(p=>Math.hypot(i%64-p.x,(i>>6)-p.y)));if(Math.abs(distance-r.projection.distance[i])>.00001)fail('body distance detached from original turtle');}
+ if(t.rawHash!==r.rawSource.rawHash||t.interpretationHash!==r.rawSource.interpretationHash||t.raw.value.symbols.join('')!==r.rawSource.symbols)fail('authentic grammar source detached');
+ if(g?.status!=='POSTWRITE_VERIFIED'||k1FinalMapSHA(f)!==g.finalMapSHA||g.spawn.y*64+g.spawn.x!==r.spawnIndex||g.target.y*64+g.target.x!==r.destinationIndex)fail('actual Goal detached from interbundle journey');
+ const proof=l?.landmarks?.find(x=>x.id===p.destinationLandmarkId);if(!proof?.reachable||f.objectBindings[f.objectMap[r.destinationIndex]]?.asset!==p.landmarkAsset)fail('required cleft object absent');
+ for(const row of r.projection.readonly)if(READONLY.some((k,n)=>f[k][row[0]]!==row[n+1]))fail('formal readonly carrier changed');for(const[i,owner]of r.projection.finalBiome)if(f.biomeMap[i]!==owner)fail('source habitat changed');
+ for(const i of r.projection.bodyCells)if(!f.wallMask[i]||f.floorMask[i]||r.projection.distance[i]>1.7||f.wallBindings[f.wallMaterialMap[i]]?.material!=='wall-root')fail('actual source fibre removed');
+ const physical=measureFibreBodies(f,r.projection.bodyCells),d=distances(f,r.spawnIndex),counts=new Map();let reachable=0,sleeveCells=0;for(let i=0;i<4096;i++)if(open(f,i)&&d[i]>=0){reachable++;counts.set(f.biomeMap[i],(counts.get(f.biomeMap[i])??0)+1);if(r.projection.distance[i]<=3)sleeveCells++;}
+ if(!physical.physical||sleeveCells<24||g.playerBfs4Distance<40||r.projection.distance[r.destinationIndex]>3.5||[...counts.values()].filter(n=>n/reachable>=.03).length<3)fail('fibre/flow/three significant habitats absent '+JSON.stringify({physical,sleeveCells,distance:g.playerBfs4Distance,counts:[...counts]}));
+ return{status:'POSTWRITE_VERIFIED',world:'W03',floor:r.floor,chapter:r.chapter,terrainSeal:r.terrainSeal,sourceSha256:r.sourceSha256,rawSource:r.rawSource,projectionSha256:r.projectionSha256,physicalFibres:physical,sleeveCells,bundles:r.projection.bundles.length,optionalTufts:r.projection.bundles.length-1,bodyCells:r.projection.bodyCells.length,connectivityGaps:r.projection.gaps.length,readonlyCarrierCells:r.projection.readonly.length,finalBiomeProjectionCells:r.projection.finalBiome.length,biomeShares:Object.fromEntries([...counts].map(([id,n])=>[id,n/reachable])),biomeCount:counts.size,places:[{id:p.destinationLandmarkId,nameJa:p.places[0].nameJa,index:r.destinationIndex,reachable:true,distance:g.playerBfs4Distance}],biologicalSimulation:false};
+}

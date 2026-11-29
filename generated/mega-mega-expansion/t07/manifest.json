@@ -1,0 +1,145 @@
+{
+  "api": "3.0",
+  "minimumRuntime": "4.5.0",
+  "kind": "map-visual",
+  "id": "mega-mega-expansion-t07",
+  "name": "Mega Mega Expansion T07",
+  "version": "0.1.0",
+  "author": "Yu Sokai Action",
+  "description": "歴史的景観 category package of the Mega Mega Expansion (G07A).",
+  "features": [
+    "algorithm-kernels-v1",
+    "algorithm-pipelines-v1",
+    "macro-landmass-v1",
+    "environmental-fields-v1",
+    "macro-feature-network-v1",
+    "biome-architecture-v1",
+    "ecotone-v1",
+    "world-geography-v1",
+    "fixed-geography-v1",
+    "core-procedural-assets-v1",
+    "visual-recipes-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "mega-mega-expansion-core",
+      "version": "^1.0.0",
+      "required": true,
+      "allow": [
+        "audioScene:as-t07"
+      ]
+    },
+    {
+      "pack": "worldgen-biomes",
+      "version": "^0.3.0",
+      "required": true,
+      "allow": [
+        "generator:forest-glades",
+        "generator:forest-hamlet",
+        "generator:prairie-windbreaks",
+        "generator:spring-fed-channels",
+        "surfaceTreatmentSet:identity-wall-ruin-fall",
+        "worldArchitecture:continental"
+      ]
+    },
+    {
+      "pack": "worldgen-research-algorithms",
+      "version": "^1.0.0",
+      "required": true,
+      "allow": [
+        "algorithmKernel:bsp-kernel",
+        "algorithmKernel:delaunay-kernel",
+        "algorithmKernel:fractal-brownian-motion-kernel",
+        "algorithmKernel:minimum-spanning-tree-kernel"
+      ]
+    },
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    }
+  ],
+  "content": {
+    "biomes": "biomes/biomes.json",
+    "macroLandmasses": "geography/landmasses/worlds.json",
+    "environmentalFields": "geography/fields/worlds.json",
+    "macroFeatureNetworks": "geography/features/worlds.json",
+    "biomeArchitectures": "geography/biomes/worlds.json",
+    "worldGeographies": "worlds/geographies/worlds.json",
+    "algorithmPipelines": "algorithms/pipelines/local-sources.json",
+    "visualScenes": "visuals/scenes.json",
+    "decorationSets": "visuals/decorations.json",
+    "surfaceTreatmentSets": "visuals/treatments.json",
+    "particleEmitters": "visuals/particles.json"
+  },
+  "exports": {
+    "biome": [
+      "t07-river-bank",
+      "t07-old-street",
+      "t07-courtyard",
+      "t07-field-margin",
+      "t07-abandoned-yard"
+    ],
+    "macroLandmass": [
+      "t07-w01-landmass"
+    ],
+    "environmentalField": [
+      "t07-w01-elevation",
+      "t07-w01-temperature",
+      "t07-w01-moisture",
+      "t07-w01-continentality",
+      "t07-w01-roughness"
+    ],
+    "macroFeatureNetwork": [
+      "t07-w01-k1-river",
+      "t07-w01-k1-watershed"
+    ],
+    "biomeArchitecture": [
+      "t07-w01-ecology"
+    ],
+    "worldGeography": [
+      "t07-w01-world"
+    ],
+    "algorithmPipeline": [
+      "pl18-old-city"
+    ],
+    "visualScene": [
+      "vs-t07-a",
+      "vs-t07-b",
+      "vs-t07-c",
+      "t07-river-city"
+    ],
+    "decorationSet": [
+      "ds-t07-braziers",
+      "ds-t07-civic-remnants",
+      "ds-t07-yard-machinery",
+      "ds-t07-yard-clutter",
+      "ds-t07-waymarks",
+      "ds-t07-ruin-litter"
+    ],
+    "surfaceTreatmentSet": [
+      "st-t07-flagstones",
+      "st-t07-wheel-ruts",
+      "st-t07-ashlar",
+      "st-t07-weathered-stone",
+      "st-t07-heraldry",
+      "st-t07-rail-lines",
+      "st-t07-soot",
+      "st-t07-soot-brick",
+      "st-t07-pipe-runs",
+      "st-t07-rivets",
+      "st-t07-overgrown-joints",
+      "st-t07-silt",
+      "st-t07-moss-masonry",
+      "st-t07-old-waterline"
+    ],
+    "particleEmitter": [
+      "pe-t07-soot-rise",
+      "pe-t07-pollen-drift"
+    ]
+  }
+}

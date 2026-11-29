@@ -1,0 +1,64 @@
+[
+  {
+    "id": "oracle-plaza",
+    "name": "神託広場",
+    "description": "異文明紋が一つの星図へ重なり、最新層だけ中央を空白にした96×72広場を描く。異なる時代の都市が同じ道と中核を再利用し、複数文明の層として重なる。",
+    "tags": [
+      "ruins",
+      "fantasy",
+      "fixed-tableau"
+    ],
+    "semanticRoles": [
+      "scene.visual"
+    ],
+    "traits": [
+      "fantasy",
+      "ancient",
+      "ruined"
+    ],
+    "usage": {
+      "generator": true,
+      "modifier": true,
+      "composer": true
+    },
+    "reuseScope": "realm-local",
+    "realm": "ruins",
+    "kind": "fixed-image",
+    "space": {
+      "mode": "fixed",
+      "width": 96,
+      "height": 72
+    },
+    "imageMap": {
+      "base": "assets/maps/ruins-oracle-plaza-base.png",
+      "foreground": "assets/maps/ruins-oracle-plaza-foreground.png",
+      "collision": "maps/ruins-oracle-plaza-collision.bin",
+      "regionMap": "maps/ruins-oracle-plaza-regions.png",
+      "pixelsPerTile": 24
+    },
+    "visualScene": "scene-fringe",
+    "audioScene": "audio-oracle-plaza",
+    "biomeTable": [
+      "biome-fringe",
+      "biome-threshold",
+      "biome-wound",
+      "biome-heart",
+      "biome-echo"
+    ],
+    "atmosphere": {
+      "sampleRadius": 4,
+      "updateInterval": 0.25,
+      "fadeSeconds": 3.5,
+      "hysteresis": 0.12,
+      "maxBlendedScenes": 2
+    },
+    "ambientCycle": {
+      "seconds": 151,
+      "volumeVariance": 0.08,
+      "particleRateVariance": 0.15,
+      "fogVariance": 0.05,
+      "ambientLightVariance": 0.08,
+      "affectsGameplay": false
+    }
+  }
+]

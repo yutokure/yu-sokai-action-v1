@@ -1,0 +1,96 @@
+{
+  "api": "3.0",
+  "kind": "map-visual",
+  "id": "fixed-map-200-fm29",
+  "name": "Fixed Map 200 FM29 — Experimental Otherworld",
+  "version": "1.0.0",
+  "author": "Yu Sokai Action Project",
+  "description": "FM-29 Experimental Otherworld theme pack: ten authored fixed-tile maps where genres collide on purpose — a circuit-board continent, a city of bookshelves, a giant toy box, a town of sweets, a walkable painting, an RGB grid, a broken game, a city of colliding eras, a JRPG inn drifting in space and a lobby of doors to every world.",
+  "mediaProfile": "normal",
+  "features": [
+    "core-procedural-assets-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    },
+    {
+      "pack": "fantasy-arcane",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-clockwork-archive",
+        "audioScene:audio-crystal-nexus",
+        "audioScene:audio-infinite-library",
+        "audioScene:audio-mage-academy"
+      ]
+    },
+    {
+      "pack": "fantasy-celestial",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-astral-sanctuaries",
+        "audioScene:audio-cloud-archipelago",
+        "audioScene:audio-gate-of-dawn",
+        "audioScene:audio-pilgrim-road"
+      ]
+    },
+    {
+      "pack": "fantasy-infernal",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "audioScene:audio-chaos-maze",
+        "audioScene:audio-fractured-dream-halls"
+      ]
+    }
+  ],
+  "content": {
+    "fixedMaps": [
+      "maps/fm29-01.json",
+      "maps/fm29-02.json",
+      "maps/fm29-03.json",
+      "maps/fm29-04.json",
+      "maps/fm29-05.json",
+      "maps/fm29-06.json",
+      "maps/fm29-07.json",
+      "maps/fm29-08.json",
+      "maps/fm29-09.json",
+      "maps/fm29-10.json"
+    ],
+    "visualScenes": "visuals/scenes.json"
+  },
+  "exports": {
+    "fixedMap": [
+      "fm29-01",
+      "fm29-02",
+      "fm29-03",
+      "fm29-04",
+      "fm29-05",
+      "fm29-06",
+      "fm29-07",
+      "fm29-08",
+      "fm29-09",
+      "fm29-10"
+    ],
+    "visualScene": [
+      "fm29-01-board-glow",
+      "fm29-02-library-city",
+      "fm29-03-toybox-bright",
+      "fm29-04-sugar-light",
+      "fm29-05-oil-light",
+      "fm29-06-additive",
+      "fm29-07-render-fault",
+      "fm29-08-clash-dusk",
+      "fm29-09-starlight-inn",
+      "fm29-10-lobby-light"
+    ]
+  }
+}

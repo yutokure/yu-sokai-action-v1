@@ -1,0 +1,1978 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T14",
+  "categoryNameJa": "極端地形",
+  "packageId": "mega-mega-expansion-t14",
+  "version": "0.6.1",
+  "activeGates": [
+    "G14A",
+    "G14B"
+  ],
+  "visualBundleCategory": "T14",
+  "audioSceneId": "as-t14",
+  "atmosphereProfileId": "AP-T14",
+  "biomes": [
+    {
+      "id": "t14-broken-ground",
+      "name": "破砕帯",
+      "description": "破砕帯; T14 terrain-conditioned habitat candidate, not a required prop count.",
+      "tags": [
+        "mme",
+        "t14",
+        "broken-ground"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t14:t14-canyon-strata"
+    },
+    {
+      "id": "t14-open-bench",
+      "name": "露出段丘",
+      "description": "露出段丘; T14 terrain-conditioned habitat candidate, not a required prop count.",
+      "tags": [
+        "mme",
+        "t14",
+        "open-bench"
+      ],
+      "generator": "worldgen-biomes:chalk-downs",
+      "visualScene": "mega-mega-expansion-t14:t14-canyon-strata"
+    },
+    {
+      "id": "t14-sheltered-floor",
+      "name": "風陰の底地",
+      "description": "風陰の底地; T14 terrain-conditioned habitat candidate, not a required prop count.",
+      "tags": [
+        "mme",
+        "t14",
+        "sheltered-floor"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t14:t14-canyon-strata"
+    },
+    {
+      "id": "t14-mineral-flat",
+      "name": "鉱物の平坦地",
+      "description": "鉱物の平坦地; T14 terrain-conditioned habitat candidate, not a required prop count.",
+      "tags": [
+        "mme",
+        "t14",
+        "mineral-flat"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t14:t14-canyon-strata"
+    },
+    {
+      "id": "t14-isolated-rock",
+      "name": "孤立岩塊",
+      "description": "孤立岩塊; T14 terrain-conditioned habitat candidate, not a required prop count.",
+      "tags": [
+        "mme",
+        "t14",
+        "isolated-rock"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t14:t14-canyon-strata"
+    },
+    {
+      "id": "t14-glacial-foreland",
+      "name": "氷河前縁の露岩",
+      "description": "氷河前縁の露岩; real G20 and sealed PL39 condition ground and collision.",
+      "tags": [
+        "mme",
+        "t14",
+        "glacier"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t14:t14-glacier-margin"
+    },
+    {
+      "id": "t14-ice-margin",
+      "name": "氷壁と割れ目の縁",
+      "description": "氷壁と割れ目の縁; real G20 and sealed PL39 condition ground and collision.",
+      "tags": [
+        "mme",
+        "t14",
+        "glacier"
+      ],
+      "generator": "worldgen-biomes:ice-sheet",
+      "visualScene": "mega-mega-expansion-t14:t14-glacier-margin"
+    },
+    {
+      "id": "t14-wind-snowfield",
+      "name": "風雪の氷原",
+      "description": "風雪の氷原; real G20 and sealed PL39 condition ground and collision.",
+      "tags": [
+        "mme",
+        "t14",
+        "glacier"
+      ],
+      "generator": "worldgen-biomes:snowfield",
+      "visualScene": "mega-mega-expansion-t14:t14-glacier-margin"
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "geological-destination",
+      "class": "primary",
+      "nameJa": "地形の向こうの到達点",
+      "intent": "A genuine materialized destination selected from actual distant terrain."
+    },
+    {
+      "id": "conditional-formation",
+      "class": "secondary",
+      "nameJa": "条件付き地質形成",
+      "intent": "Optional landscape opportunities may be absent, singular or plural."
+    },
+    {
+      "id": "quiet-trace",
+      "class": "minor",
+      "nameJa": "風陰の小さな痕跡",
+      "intent": "Sparse conditional details; no per-seed quota."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL22",
+      "resourceId": "pl22-canyon-strata",
+      "gate": "G14A",
+      "contractVersion": "mme-pipeline-library-v2",
+      "reason": "Execute the genuine ridged → domain-warp → threshold graph once. Actual warped field and mask shape rock strata and weathered scarp openings, with the explicit successor Runtime envelope.",
+      "outputs": {
+        "field": {
+          "node": "warp",
+          "port": "field",
+          "type": "scalar-field"
+        }
+      }
+    },
+    {
+      "plId": "PL41",
+      "resourceId": "pl41-salt-island-nuclei",
+      "gate": "G14A",
+      "contractVersion": "mme-pipeline-library-v2",
+      "reason": "Execute real Worley → threshold → morphological dilation; genuine nuclei support residual rock bodies in the dry G10 basin.",
+      "outputs": {
+        "field": {
+          "node": "worley",
+          "port": "field",
+          "type": "scalar-field"
+        },
+        "nuclei": {
+          "node": "threshold",
+          "port": "mask",
+          "type": "binary-mask"
+        }
+      }
+    },
+    {
+      "plId": "PL07",
+      "resourceId": "pl07-doline-breaches",
+      "gate": "G14A",
+      "reason": "Actual cave CA regions, centroids and Delaunay v2 paths condition limestone doline rims and their real physical breaches; bounded explicit 64-region work range.",
+      "budget": {
+        "cells": 36960,
+        "evaluations": 20608,
+        "iterations": 68,
+        "nodes": 7
+      },
+      "outputs": {
+        "cave": {
+          "node": "cave",
+          "port": "mask",
+          "type": "binary-mask"
+        },
+        "regions": {
+          "node": "regions",
+          "port": "regions",
+          "type": "region-set"
+        },
+        "centroids": {
+          "node": "centroids",
+          "port": "points",
+          "type": "point-set"
+        },
+        "graph": {
+          "node": "delaunay",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      },
+      "contractVersion": "mme-pipeline-library-v2"
+    }
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-14-01",
+      "slug": "extreme-w01",
+      "gate": "G14A",
+      "name": {
+        "ja": "巨大峡谷の横断路",
+        "en": "Great Canyon Crossing"
+      },
+      "geography": {
+        "preset": "G19",
+        "size": 64,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL22",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "ridge-valley",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "scree",
+            "biome": "t14-broken-ground",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "bench",
+            "biome": "t14-open-bench",
+            "share": 0.45,
+            "weight": 0.45
+          },
+          {
+            "id": "canyon-floor",
+            "biome": "t14-sheltered-floor",
+            "share": 0.2,
+            "weight": 0.2
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "canyon-country",
+          "dx": 0,
+          "dy": 0,
+          "role": "notched-canyon-and-opposite-plateaux",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "far-bench-cairn",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t14-w01-exploration",
+        "archetypeId": "mountain-crossing",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t14-w01-depth",
+        "modelId": "d4-wild-to-sacred",
+        "progressionKey": "t14-w01-strata",
+        "floors": [
+          {
+            "milestone": "wide-erosion-benches",
+            "requiredLandmarkIds": [
+              "far-bench-cairn"
+            ]
+          },
+          {
+            "milestone": "talus-in-the-crossings",
+            "requiredLandmarkIds": [
+              "far-bench-cairn"
+            ]
+          },
+          {
+            "milestone": "narrow-shelves-and-lee-hollows",
+            "requiredLandmarkIds": [
+              "far-bench-cairn"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t14-canyon-strata",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "A real dry G19 canyon separates broad opposing benches. The authentic PL22 warped field and threshold determine hard strata, coherent cliff teeth and weathered openings; the finished physical map selects an entry on one bank and a distant cairn on the opposite bank. Step through genuine rim notches, compare talus fans and quiet sheltered washes; no fire/ice contact, shrine itinerary, river, flight or fixed bridge graph.",
+        "nearestExistingMatch": "worldgen-biomes:scree-passes"
+      },
+      "card": {
+        "summary": "Read the notches in a giant dry canyon, cross its talus and discover the opposite rock bench.",
+        "summaryJa": "巨大な乾いた峡谷の切れ目を読み、崖錐と石棚を渡って向こう岸の露出段丘へ向かう。",
+        "hooks": [
+          {
+            "ja": "幅のある二つの台地と、その間を隔てる岩層。渡り口は実際の岩の切れ目に限られる。",
+            "en": "Broad opposing benches are separated by real rock scarps. Cross only through their actual openings."
+          },
+          {
+            "ja": "堆積岩の突出と崖錐扇は、同じ地形の曲線と歪んだ地質場に従って生じる。seedで迂回や見通しが変わる。",
+            "en": "Strata, rock teeth and talus follow the actual Geography and warped source. Seeds change detours and sight lines."
+          },
+          {
+            "ja": "奥ほど岩棚が狭まり、風陰には小さな草や風食窪地が現れることがある。寄り道の数や順は決めない。",
+            "en": "Depth narrows the rock shelves. Lee hollows and sparse plants may emerge conditionally, without an ordered itinerary."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "far-bench-cairn"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t14-w01-stage-1",
+          "geographyPreset": "G19",
+          "generatorVariant": "t14-w01-physical-1",
+          "physicalPredicate": "T14-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t14:t14-canyon-strata"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t14-w01-stage-2",
+          "geographyPreset": "G19",
+          "generatorVariant": "t14-w01-physical-2",
+          "physicalPredicate": "T14-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t14:t14-canyon-strata"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t14-w01-stage-3",
+          "geographyPreset": "G19",
+          "generatorVariant": "t14-w01-physical-3",
+          "physicalPredicate": "T14-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t14:t14-canyon-strata"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "extremeContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w01-strata-field",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "extremeContent": {
+        "schemaVersion": "t14-extreme-content-v1",
+        "world": "W01",
+        "geographyPreset": "G19",
+        "chapters": [
+          "開けた侵食段丘",
+          "切れ目に迫る崖錐",
+          "狭い岩棚と風陰の窪地"
+        ],
+        "destinationLandmarkId": "far-bench-cairn",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "far-bench-cairn",
+            "nameJa": "向こう岸の風化石標",
+            "asset": "core:obstacle-standing-stone"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL22",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w01-strata-field",
+          "resourceRef": "mega-mega-expansion-t14:pl22-canyon-strata",
+          "projectionRevision": "pl22-canyon-strata-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-14-02",
+      "slug": "extreme-w02",
+      "gate": "G14A",
+      "name": {
+        "ja": "塩原の孤立岩島",
+        "en": "Rock Islands of the Salt Pan"
+      },
+      "geography": {
+        "preset": "G10",
+        "size": 128,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL41",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "salt-flat",
+            "biome": "t14-mineral-flat",
+            "share": 0.65,
+            "weight": 0.65
+          },
+          {
+            "id": "rock-apron",
+            "biome": "t14-isolated-rock",
+            "share": 0.2,
+            "weight": 0.2
+          },
+          {
+            "id": "basin-margin",
+            "biome": "t14-broken-ground",
+            "share": 0.15,
+            "weight": 0.15
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "closed-salt-basin",
+          "dx": 0,
+          "dy": 0,
+          "role": "dry-basin-with-isolated-residual-rock",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "island-lee-cairn",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t14-w02-exploration",
+        "archetypeId": "open-salt-pan",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t14-w02-depth",
+        "modelId": "d4-wild-to-sacred",
+        "progressionKey": "t14-w02-evaporite",
+        "floors": [
+          {
+            "milestone": "bare-pan-and-low-residual",
+            "requiredLandmarkIds": [
+              "island-lee-cairn"
+            ]
+          },
+          {
+            "milestone": "mineral-tongues-at-the-foot",
+            "requiredLandmarkIds": [
+              "island-lee-cairn"
+            ]
+          },
+          {
+            "milestone": "expanded-rock-and-crust-rings",
+            "requiredLandmarkIds": [
+              "island-lee-cairn"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t14-salt-islands",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "A genuine closed G10 basin retains its terminal water and rim. Actual PL41 Worley nuclei grow into isolated continuous collision-bearing rock masses, separated by broad walkable salt country. Read mineral tongues, quiet white distances and the rock foot; the cairn is selected on a real island apron after terrain exists, without a bridge chain, fixed island tour or crystal-gap maze.",
+        "nearestExistingMatch": "worldgen-biomes:salt-basin"
+      },
+      "card": {
+        "summary": "Cross the quiet salt pan and circle a residual rock island, where mineral tongues meet the shaded stone foot.",
+        "summaryJa": "静かな塩原を渡り、鉱物の舌が岩の足元へ入り込む孤立岩島を回り込む。",
+        "hooks": [
+          {
+            "ja": "盆底の乾いた余白に岩体が孤立する。岩島は実際の壁と歩ける岩裾から生まれる。",
+            "en": "Continuous rock bodies stand apart in the dry basin. Real walls and walkable aprons make their shape."
+          },
+          {
+            "ja": "実Worley核の位置と成長が島の形を変え、塩紋は閉鎖盆地の水域と岩裾に従う。",
+            "en": "Actual Worley nuclei change island positions and shapes; mineral crust follows terminal water and rock distance."
+          },
+          {
+            "ja": "奥ほど岩が張り出し、鉱物帯が広がる。広い空白の先にどちらからでも岩裾へ近づける。",
+            "en": "Depth expands rock bodies and mineral bands; the open pan admits approaches from several directions."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "island-lee-cairn"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t14-w02-stage-1",
+          "geographyPreset": "G10",
+          "generatorVariant": "t14-w02-physical-1",
+          "physicalPredicate": "T14-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t14:t14-salt-islands"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t14-w02-stage-2",
+          "geographyPreset": "G10",
+          "generatorVariant": "t14-w02-physical-2",
+          "physicalPredicate": "T14-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t14:t14-salt-islands"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t14-w02-stage-3",
+          "geographyPreset": "G10",
+          "generatorVariant": "t14-w02-physical-3",
+          "physicalPredicate": "T14-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t14:t14-salt-islands"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "extremeContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w02-crystal-nuclei",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ],
+      "extremeContent": {
+        "schemaVersion": "t14-extreme-content-v1",
+        "world": "W02",
+        "geographyPreset": "G10",
+        "chapters": [
+          "白い盆底と低い岩島",
+          "厚い岩裾と鉱物の舌",
+          "張り出す岩体と閉じた塩紋"
+        ],
+        "destinationLandmarkId": "island-lee-cairn",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "island-lee-cairn",
+            "nameJa": "岩島の風陰に残る石標",
+            "asset": "core:obstacle-standing-stone"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL41",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w02-crystal-nuclei",
+          "resourceRef": "mega-mega-expansion-t14:pl41-salt-island-nuclei",
+          "projectionRevision": "pl41-salt-residual-islands-v1"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-14-03",
+      "slug": "extreme-w03",
+      "gate": "G14A",
+      "name": {
+        "ja": "カルストの陥没群",
+        "en": "Karst Collapse Basins"
+      },
+      "geography": {
+        "preset": "G18",
+        "size": 64,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL07",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "watershed-mosaic",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "limestone-pavement",
+            "biome": "t14-open-bench",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "collapse-rim",
+            "biome": "t14-broken-ground",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "doline-bottom",
+            "biome": "t14-sheltered-floor",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "doline-country",
+          "dx": 0,
+          "dy": 0,
+          "role": "limestone-pavement-and-water-filled-collapse-basins",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "doline-bottom-cairn",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t14-w03-exploration",
+        "archetypeId": "karst-basin-field",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t14-w03-depth",
+        "modelId": "d4-wild-to-sacred",
+        "progressionKey": "t14-w03-dissolution",
+        "floors": [
+          {
+            "milestone": "open-limestone-lips",
+            "requiredLandmarkIds": [
+              "doline-bottom-cairn"
+            ]
+          },
+          {
+            "milestone": "deepening-collapse-rims",
+            "requiredLandmarkIds": [
+              "doline-bottom-cairn"
+            ]
+          },
+          {
+            "milestone": "wet-bottoms-and-narrow-breaches",
+            "requiredLandmarkIds": [
+              "doline-bottom-cairn"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t14-karst-dolines",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Surface limestone pavement surrounds actual closed G18 water dolines. Real PL07 CA regions and Delaunay connections condition collision-bearing collapse lips and breaches. Walk the dry pavement, enter damp open bowls and discover another water hole beyond the rim; geography and network determine alternatives, without underground chamber tiling, isolated rock-island tour, falling physics or a fixed route. Required bottom and observation points are authenticated against actual physically closed water components; exterior shorelines cannot qualify.",
+        "nearestExistingMatch": "worldgen-biomes:fault-tunnels"
+      },
+      "card": {
+        "summary": "Walk the limestone pavement and enter wet collapse basins through broken rims.",
+        "summaryJa": "石灰岩の台地を歩き、崩れた縁の切れ目から湿った陥没底へ入る。",
+        "hooks": [
+          {
+            "ja": "水穴は地理が作る本当の閉鎖水域。白い台地から湿った底へ、石灰岩の縁を読む。",
+            "en": "True closed water holes puncture the limestone country. Read the broken lips between dry pavement and damp bottoms."
+          },
+          {
+            "ja": "洞窟の領域と接続網が崩落縁の形と通れる口を変える。窪地のまとまりと迂回はseedごとに変わる。",
+            "en": "Actual cellular regions and their connection network shape collapse rims and their walkable breaches. Seeds change basin groups and detours."
+          },
+          {
+            "ja": "奥では崩落縁が張り出し、底地の湿りが広がる。小さな乾いた陥没や苔の残りは条件が合うときだけ現れる。",
+            "en": "Depth extends collapse lips and damp ground. Dry hollows and moss appear only where terrain permits."
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "doline-bottom-cairn"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t14-w03-stage-1",
+          "geographyPreset": "G18",
+          "generatorVariant": "t14-w03-physical-1",
+          "physicalPredicate": "T14-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t14:t14-karst-dolines"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t14-w03-stage-2",
+          "geographyPreset": "G18",
+          "generatorVariant": "t14-w03-physical-2",
+          "physicalPredicate": "T14-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t14:t14-karst-dolines"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t14-w03-stage-3",
+          "geographyPreset": "G18",
+          "generatorVariant": "t14-w03-physical-3",
+          "physicalPredicate": "T14-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t14:t14-karst-dolines"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "extremeContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w03-doline-breaches",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          },
+          "workContract": {
+            "schemaVersion": "pipeline-work-contract-v1",
+            "maxWidth": 64,
+            "maxHeight": 64,
+            "maxRegions": 64
+          }
+        }
+      ],
+      "extremeContent": {
+        "schemaVersion": "t14-extreme-content-v1",
+        "world": "W03",
+        "geographyPreset": "G18",
+        "chapters": [
+          "白い石灰台地と開いた陥没縁",
+          "張り出す崩落縁と繋がる切れ目",
+          "湿った底地と狭まる石灰の口"
+        ],
+        "destinationLandmarkId": "doline-bottom-cairn",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "doline-bottom-cairn",
+            "nameJa": "陥没底に残る水際の石標",
+            "asset": "core:obstacle-standing-stone"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL07",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w03-doline-breaches",
+          "resourceRef": "mega-mega-expansion-t14:pl07-doline-breaches",
+          "projectionRevision": "pl07-karst-closed-dolines-v2"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-14-04",
+      "slug": "extreme-w04",
+      "gate": "G14B",
+      "name": {
+        "ja": "氷河の縁と割れ目",
+        "en": "Glacier Margins and Crevasses"
+      },
+      "geography": {
+        "preset": "G20",
+        "size": 64,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL39",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "temperature"
+        ],
+        "archetypes": [
+          {
+            "id": "exposed-foreland",
+            "biome": "t14-glacial-foreland",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "ice-margin",
+            "biome": "t14-ice-margin",
+            "share": 0.25,
+            "weight": 0.25
+          },
+          {
+            "id": "snowfield",
+            "biome": "t14-wind-snowfield",
+            "share": 0.4,
+            "weight": 0.4
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "ice-front-country",
+          "dx": 0,
+          "dy": 0,
+          "role": "glacier-foreland-ice-tongues-and-thin-wet-fissures",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "ice-margin-cairn",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t14-w04-exploration",
+        "archetypeId": "ice-front-field",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t14-w04-depth",
+        "modelId": "d4-wild-to-sacred",
+        "progressionKey": "t14-w04-ice-advance",
+        "floors": [
+          {
+            "milestone": "exposed-foreland",
+            "requiredLandmarkIds": [
+              "ice-margin-cairn"
+            ]
+          },
+          {
+            "milestone": "advancing-ice-tongues",
+            "requiredLandmarkIds": [
+              "ice-margin-cairn"
+            ]
+          },
+          {
+            "milestone": "snow-and-narrow-ledges",
+            "requiredLandmarkIds": [
+              "ice-margin-cairn"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t14-glacier-margin",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "G20 thin wet fractures interrupt an exposed glacier foreland. Four genuine baked PL39 height/thermal/threshold sources combine with current Geography cold and bridge Fields to shape collision-bearing ice tongues. Advance along the ice front, find sheltered gravel scours and read wet fissures from safe ledges; no prescribed crack crossing tour, falling or climbing. Depth moves actual ice and snow boundaries.",
+        "nearestExistingMatch": "worldgen-biomes:ice-sheet"
+      },
+      "card": {
+        "summary": "Read a changing ice front above narrow wet fractures.",
+        "summaryJa": "露岩地から氷壁の前縁へ。細い水の割れ目と雪の舌を読み、石標のある縁へ歩く。",
+        "hooks": [
+          "Glacier tongues emerge from baked eroded terrain and current cold Fields.",
+          "Wet fissures and upstream snow bridges retain their physical ownership.",
+          "Depth advances ice walls and snow boundaries."
+        ],
+        "hooksJa": [
+          "焼いた侵食地形と現在の寒冷Fieldが氷の舌をつくる。",
+          "実際の割れ目と雪橋が足場の形を変える。",
+          "Depthで氷壁と雪の境界が進む。"
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "ice-margin-cairn"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t14-w04-stage-1",
+          "geographyPreset": "G20",
+          "generatorVariant": "t14-w04-physical-1",
+          "physicalPredicate": "T14-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t14:t14-glacier-margin"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t14-w04-stage-2",
+          "geographyPreset": "G20",
+          "generatorVariant": "t14-w04-physical-2",
+          "physicalPredicate": "T14-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t14:t14-glacier-margin"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t14-w04-stage-3",
+          "geographyPreset": "G20",
+          "generatorVariant": "t14-w04-physical-3",
+          "physicalPredicate": "T14-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t14:t14-glacier-margin"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "extremeContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "extremeContent": {
+        "schemaVersion": "t14-extreme-content-v1",
+        "world": "W04",
+        "geographyPreset": "G20",
+        "chapters": [
+          "露岩の前縁",
+          "氷舌の進入",
+          "雪に狭まる岩棚"
+        ],
+        "destinationLandmarkId": "ice-margin-cairn",
+        "landmarkAsset": "core:obstacle-standing-stone",
+        "places": [
+          {
+            "id": "ice-margin-cairn",
+            "nameJa": "割れ目を望む氷縁の石標",
+            "asset": "core:obstacle-standing-stone"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL39",
+          "file": "authoring/mme/content/sources/t14-glacier-pl39.v1.json",
+          "fileSha256": "c6aff9f0908a4e19fad5a1eb83a06ea2eaeb5d1b6193d40fd3fd5a2acdcb70a1",
+          "poolId": "t14-w04-pl39-source-pool-v1",
+          "poolSha256": "ce3bc940250d9eae5896df2bf351aea3cee776f9f8da7f6b14002945c8423549",
+          "projectionRevision": "pl39-ice-margin-v3"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-14-05",
+      "slug": "extreme-w05",
+      "gate": "G14B",
+      "name": {
+        "ja": "黒曜石カルデラ",
+        "en": "Obsidian Caldera"
+      },
+      "geography": {
+        "preset": "G11",
+        "size": 128,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL40",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "roughness"
+        ],
+        "archetypes": [
+          {
+            "id": "ash-flat",
+            "biome": "t14-mineral-flat",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "glass-talus",
+            "biome": "t14-broken-ground",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "fault-bench",
+            "biome": "t14-open-bench",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "caldera-fault-country",
+          "dx": 0,
+          "dy": 0,
+          "role": "ash-floor-fault-scarps-and-mineral-runout",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "glass-fault-bloom",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t14-w05-exploration",
+        "archetypeId": "faulted-caldera-floor",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t14-w05-depth",
+        "modelId": "d4-wild-to-sacred",
+        "progressionKey": "t14-w05-fault-exposure",
+        "floors": [
+          {
+            "milestone": "bare-ash-country",
+            "requiredLandmarkIds": [
+              "glass-fault-bloom"
+            ]
+          },
+          {
+            "milestone": "exposed-fault-scarps",
+            "requiredLandmarkIds": [
+              "glass-fault-bloom"
+            ]
+          },
+          {
+            "milestone": "eroded-mineral-aprons",
+            "requiredLandmarkIds": [
+              "glass-fault-bloom"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t14-obsidian-caldera",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "A quiet G11 caldera ash floor is partitioned by long source-supported glass fault scarps, not isolated rock nuclei. Genuine baked PL40 raised blocks and hydraulic runout interact with current elevation and roughness. Open ash, gravel aprons and dark benches give free choices around physical fault ends; a real obsidian bloom occupies a finished scarp foot. Depth expands the scarp envelope and moves material habitats.",
+        "nearestExistingMatch": "mme-12-03"
+      },
+      "card": {
+        "summary": "Quiet ash opens into black glass fault scarps.",
+        "summaryJa": "静かな灰原を歩き、断層の黒い段崖と不意の鉱物露頭を見つける。",
+        "hooks": [
+          "Actual raised PL40 fault blocks partition ash country.",
+          "Hydraulic erosion conditions mineral aprons.",
+          "The caldera rim and lake retain genuine G11 geography."
+        ],
+        "hooksJa": [
+          "真正PL40の隆起断層が灰原を分ける。",
+          "水食の差が鉱物の裾をつくる。",
+          "実G11の火口縁と湖を保つ。"
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "glass-fault-bloom"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t14-w05-stage-1",
+          "geographyPreset": "G11",
+          "generatorVariant": "t14-w05-physical-1",
+          "physicalPredicate": "T14-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t14:t14-obsidian-caldera"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t14-w05-stage-2",
+          "geographyPreset": "G11",
+          "generatorVariant": "t14-w05-physical-2",
+          "physicalPredicate": "T14-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t14:t14-obsidian-caldera"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t14-w05-stage-3",
+          "geographyPreset": "G11",
+          "generatorVariant": "t14-w05-physical-3",
+          "physicalPredicate": "T14-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t14:t14-obsidian-caldera"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "extremeContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "extremeContent": {
+        "schemaVersion": "t14-extreme-content-v1",
+        "world": "W05",
+        "geographyPreset": "G11",
+        "chapters": [
+          "風の灰原",
+          "露出する黒い断層",
+          "鉱物の裾と冷えた岩棚"
+        ],
+        "destinationLandmarkId": "glass-fault-bloom",
+        "landmarkAsset": "core:obstacle-obsidian-cluster",
+        "places": [
+          {
+            "id": "glass-fault-bloom",
+            "nameJa": "黒い断層の足元の黒曜花",
+            "asset": "core:obstacle-obsidian-cluster"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL40",
+          "file": "authoring/mme/content/sources/t14-caldera-pl40.v1.json",
+          "fileSha256": "c9a39ebb08ea11ee245187b23bf5f73fae55cbaed40e4baebca046f652f1c2a6",
+          "poolId": "t14-w05-pl40-source-pool-v1",
+          "poolSha256": "957ce75888371e63b2e46ac2e470d3b27188b8da6b7647376043bfd9d55989ea",
+          "projectionRevision": "pl40-glass-faults-v2"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-14-06",
+      "slug": "extreme-w06",
+      "gate": "G14B",
+      "name": {
+        "ja": "砂丘海の岩窟泉",
+        "en": "Rock Springs of the Dune Sea"
+      },
+      "geography": {
+        "preset": "G21",
+        "size": 64,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL24",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "dune-sheets",
+            "biome": "t14-open-bench",
+            "share": 0.5,
+            "weight": 0.5
+          },
+          {
+            "id": "rock-lee",
+            "biome": "t14-isolated-rock",
+            "share": 0.25,
+            "weight": 0.25
+          },
+          {
+            "id": "spring-wash",
+            "biome": "t14-sheltered-floor",
+            "share": 0.25,
+            "weight": 0.25
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "dune-rock-catchment",
+          "dx": 0,
+          "dy": 0,
+          "role": "closed-source-basin-rock-chamber-and-spring",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "alcove-spring-well",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t14-w06-exploration",
+        "archetypeId": "dune-sea-hidden-rock-spring",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t14-w06-depth",
+        "modelId": "d4-wild-to-sacred",
+        "progressionKey": "t14-w06-water-and-rock-envelope",
+        "floors": [
+          {
+            "milestone": "dry-dune-small-spring",
+            "requiredLandmarkIds": [
+              "alcove-spring-well"
+            ]
+          },
+          {
+            "milestone": "thicker-rock-wet-outwash",
+            "requiredLandmarkIds": [
+              "alcove-spring-well"
+            ]
+          },
+          {
+            "milestone": "deep-rock-spring-wash",
+            "requiredLandmarkIds": [
+              "alcove-spring-well"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t14-rock-springs",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Broad G21 dune country hides actual PL24 lowland rock chambers. Enclosing source uplands become colliding sandstone walls; the lowest eroded sill opens onto the sand. Small real interior pools, dry alcoves and humidity-following outwash make discovery local and conditional. Floors thicken rock shells and grow physical spring water. No fixed travel corridor, simulated ceiling or global groundwater claim.",
+        "nearestExistingMatch": "mme-06-03"
+      },
+      "card": {
+        "summary": "A rock opening interrupts the broad silent dune sea.",
+        "summaryJa": "砂丘の海の岩の開口を見つけ、内側の小さな湧水へ歩く。",
+        "hooks": [
+          "Actual rock chambers open through eroded sills.",
+          "Interior springs condition damp ground and scarce plants.",
+          "The real dune geography survives each seed."
+        ],
+        "hooksJa": [
+          "実壁に囲まれた岩窟が水食の敷居で開く。",
+          "内水の泉が湿った裾と疎らな植物をつくる。",
+          "実砂丘地理とseedごとの探索を保つ。"
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "alcove-spring-well"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t14-w06-stage-1",
+          "geographyPreset": "G21",
+          "generatorVariant": "t14-w06-physical-1",
+          "physicalPredicate": "T14-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t14:t14-rock-springs"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t14-w06-stage-2",
+          "geographyPreset": "G21",
+          "generatorVariant": "t14-w06-physical-2",
+          "physicalPredicate": "T14-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t14:t14-rock-springs"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t14-w06-stage-3",
+          "geographyPreset": "G21",
+          "generatorVariant": "t14-w06-physical-3",
+          "physicalPredicate": "T14-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t14:t14-rock-springs"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "extremeContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "extremeContent": {
+        "schemaVersion": "t14-extreme-content-v1",
+        "world": "W06",
+        "geographyPreset": "G21",
+        "chapters": [
+          "乾いた砂丘と小さな岩窟泉",
+          "厚い岩陰と広がる湧水",
+          "深い砂岩の殻と湿った裾"
+        ],
+        "destinationLandmarkId": "alcove-spring-well",
+        "landmarkAsset": "core:obstacle-well",
+        "places": [
+          {
+            "id": "alcove-spring-well",
+            "nameJa": "砂岩の岩窟内の湧水井",
+            "asset": "core:obstacle-well"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL24",
+          "file": "authoring/mme/content/sources/t14-spring-pl24.v1.json",
+          "fileSha256": "5c0ff149bcc7e2cb9c954f8e6413194eccb99c04d0e4697ac2fe76e62178a0fb",
+          "poolId": "t14-w06-pl24-source-pool-v2",
+          "poolSha256": "856bbc3ce591100afb1000fa473f70e26ef423ea920d7c02d22d879c7e202cb0",
+          "projectionRevision": "pl24-rock-spring-v2"
+        }
+      }
+    }
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "colorGrading": [
+          {
+            "color": "#ffb070",
+            "strength": 0.1,
+            "type": "color-tint"
+          },
+          {
+            "strength": 0.08,
+            "type": "contrast"
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.5,
+          "palette": {
+            "accent": "#e06030",
+            "base": "#c88a5a",
+            "body": "#8a9a50",
+            "emissive": "#fff0c8",
+            "leaf": "#a8b060",
+            "line": "#5a2a14",
+            "outline": "#200c04",
+            "petal": "#e8d0a0",
+            "secondary": "#e8c090",
+            "stem": "#6a5a30",
+            "thorn": "#4a3a20"
+          },
+          "theme": "core:scene-arid-frontier"
+        },
+        "decorationSets": [
+          "ds-t14-desert-hardies",
+          "ds-t14-canyon-grit"
+        ],
+        "description": "Actual dry strata, talus and notched scarps; all geological surfaces retain collision readability with reduced FX.",
+        "id": "t14-canyon-strata",
+        "lighting": {
+          "ambientColor": "#fff0d8",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "巨大峡谷の地層と岩棚",
+        "surfaceTreatmentSets": [
+          "st-t14-scour-contours",
+          "st-t14-wash-gravel",
+          "st-t14-canyon-base",
+          "st-t14-strata-red",
+          "st-t14-strata-ochre",
+          "st-t14-talus"
+        ],
+        "tags": [
+          "mme",
+          "f-track",
+          "t14",
+          "vs-t14-a",
+          "openness-gorge",
+          "density-sparse",
+          "register-geologic",
+          "mood-awe",
+          "scale-colossal",
+          "light-hard-sun"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t14"
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "contrast",
+            "strength": 0.07
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.35,
+          "palette": {
+            "accent": "#d8d7c7",
+            "base": "#ece8d8",
+            "body": "#8a9a50",
+            "emissive": "#fff0c8",
+            "leaf": "#a8b060",
+            "line": "#696d74",
+            "outline": "#20232b",
+            "petal": "#e8d0a0",
+            "secondary": "#d4cdb9",
+            "stem": "#6a5a30",
+            "thorn": "#4a3a20"
+          },
+          "theme": "core:scene-arid-frontier"
+        },
+        "decorationSets": [],
+        "description": "Dry salt pan, dark residual rock bodies and mineral tongues. Physical contrast survives true FX OFF.",
+        "id": "t14-salt-islands",
+        "lighting": {
+          "ambientColor": "#fff9eb",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "塩原の白い余白と岩島",
+        "surfaceTreatmentSets": [
+          "t14-salt-contours",
+          "t14-salt-body"
+        ],
+        "tags": [
+          "mme",
+          "t14",
+          "closed-basin",
+          "salt-pan",
+          "isolated-rock",
+          "quiet-distance"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t14"
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "contrast",
+            "strength": 0.06
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.35,
+          "palette": {
+            "accent": "#a9b6a8",
+            "base": "#d8ded2",
+            "body": "#8a9a50",
+            "emissive": "#fff0c8",
+            "leaf": "#a8b060",
+            "line": "#64756f",
+            "outline": "#263d3a",
+            "petal": "#e8d0a0",
+            "secondary": "#b4bda9",
+            "stem": "#6a5a30",
+            "thorn": "#4a3a20"
+          },
+          "theme": "core:scene-arid-frontier"
+        },
+        "decorationSets": [],
+        "description": "Open surface limestone pavement, broken rock lips and damp collapse bottoms around actual closed water holes.",
+        "id": "t14-karst-dolines",
+        "lighting": {
+          "ambientColor": "#e8f3ed",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "石灰台地と湿った陥没底",
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t14",
+          "karst",
+          "limestone",
+          "closed-dolines",
+          "surface-basins"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t14"
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "contrast",
+            "strength": 0.06
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.18,
+          "palette": {
+            "accent": "#83b5c9",
+            "base": "#d9e9eb",
+            "body": "#8a9a50",
+            "emissive": "#fff0c8",
+            "leaf": "#a8b060",
+            "line": "#537c90",
+            "outline": "#274753",
+            "petal": "#e8d0a0",
+            "secondary": "#adcfdb",
+            "stem": "#6a5a30",
+            "thorn": "#4a3a20"
+          },
+          "theme": "core:scene-ice-snow"
+        },
+        "decorationSets": [],
+        "description": "Cold open gravel, continuous glacier tongues and dark physical wet fissures. Snow and ice remain readable without effects.",
+        "id": "t14-glacier-margin",
+        "lighting": {
+          "ambientColor": "#e3f2f8",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "氷壁の前縁と割れ目",
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t14",
+          "glacier",
+          "ice-front",
+          "crevasses"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t14"
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "contrast",
+            "strength": 0.04
+          }
+        ],
+        "coreStyle": {
+          "theme": "core:scene-volcanic-infernal",
+          "decorationDensity": 0.15,
+          "palette": {
+            "base": "#38363f",
+            "secondary": "#76717b",
+            "accent": "#a699ac",
+            "outline": "#10131c",
+            "emissive": "#e1d8eb",
+            "body": "#484250",
+            "leaf": "#686165",
+            "line": "#222636",
+            "petal": "#c7b8d5",
+            "stem": "#56505a",
+            "thorn": "#20212d"
+          }
+        },
+        "decorationSets": [],
+        "description": "Quiet ash basins, physical glass fault scarps and sparse mineral runout. Reduced FX retain the actual geology.",
+        "id": "t14-obsidian-caldera",
+        "lighting": {
+          "ambientColor": "#e5dce5",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "黒曜石カルデラの灰原と段崖",
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t14",
+          "caldera",
+          "obsidian",
+          "fault-scarps"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t14"
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "contrast",
+            "strength": 0.04
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.12,
+          "palette": {
+            "accent": "#6eafa5",
+            "base": "#d7b178",
+            "body": "#8a9a50",
+            "emissive": "#fff0c8",
+            "leaf": "#a8b060",
+            "line": "#7c5f42",
+            "outline": "#49392d",
+            "petal": "#e8d0a0",
+            "secondary": "#be9162",
+            "stem": "#6a5a30",
+            "thorn": "#4a3a20"
+          },
+          "theme": "core:scene-arid-frontier"
+        },
+        "decorationSets": [],
+        "description": "Broad quiet sand, colliding sandstone shells, real interior water and damp stone. The spring remains readable with effects disabled.",
+        "id": "t14-rock-springs",
+        "lighting": {
+          "ambientColor": "#fff0d8",
+          "ambientIntensity": 1
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "砂丘海の砂岩岩窟と泉",
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "t14",
+          "dune-sea",
+          "sandstone-alcove",
+          "interior-spring"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t14"
+      }
+    ],
+    "surfaceTreatmentSets": [
+      {
+        "id": "t14-salt-contours",
+        "placement": {
+          "mode": "random",
+          "density": 0.24
+        },
+        "entries": [
+          {
+            "opacity": 0.09,
+            "blend": "multiply",
+            "id": "salt-0",
+            "minimumQuality": "light",
+            "proceduralAsset": "core:floor-topographic-lines"
+          }
+        ],
+        "filters": {
+          "floorMaterials": [
+            "surface-sand"
+          ]
+        },
+        "name": "t14-salt-contours",
+        "target": "floor",
+        "selectionMode": "all",
+        "criticalCellExclusion": true,
+        "tags": [
+          "mme",
+          "t14",
+          "salt-pan"
+        ]
+      },
+      {
+        "id": "t14-salt-body",
+        "placement": {
+          "mode": "random",
+          "density": 1
+        },
+        "entries": [
+          {
+            "tint": "#485361",
+            "opacity": 0.3,
+            "id": "salt-0",
+            "minimumQuality": "light"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "wall-cliff-rock"
+          ]
+        },
+        "name": "t14-salt-body",
+        "target": "wall",
+        "selectionMode": "all",
+        "criticalCellExclusion": true,
+        "tags": [
+          "mme",
+          "t14",
+          "salt-pan"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "New T14 generation opts into the adopted v2 Geography noise and explicit Pipeline Library v2. Historical Worlds and old saves do not migrate.",
+    "Five category terrain-habitat candidates are reusable; each implemented World must actually support at least three meaningful habitats in its spawn-connected country.",
+    "W04–W06 are design references only at W03 completion; no future World is pre-implemented."
+  ]
+}

@@ -1,0 +1,3173 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T06",
+  "categoryNameJa": "地域文化の生活景観",
+  "packageId": "mega-mega-expansion-t06",
+  "version": "0.16.0",
+  "activeGates": [
+    "G06A",
+    "G06B"
+  ],
+  "visualBundleCategory": "T06",
+  "audioSceneId": "as-t06",
+  "atmosphereProfileId": "AP-T06",
+  "biomes": [
+    {
+      "id": "t06-waterbank",
+      "name": "Waterside Working Bank",
+      "description": "Walkable stone quays and steps beside real blocked water.",
+      "tags": [
+        "mme",
+        "t06",
+        "waterbank"
+      ],
+      "generator": "worldgen-biomes:spring-fed-channels",
+      "visualScene": "mega-mega-expansion-t06:t06-water-town"
+    },
+    {
+      "id": "t06-court-yard",
+      "name": "Communal Courtyard",
+      "description": "Domestic commons and grass margins around true paved masonry courtyards and inward verandas.",
+      "tags": [
+        "mme",
+        "t06",
+        "court-yard"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t06:t06-water-town"
+    },
+    {
+      "id": "t06-garden-soil",
+      "name": "Sheltered Garden Soil",
+      "description": "Cultivated and planted ground in sheltered inward yards.",
+      "tags": [
+        "mme",
+        "t06",
+        "garden-soil"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t06:t06-water-town"
+    },
+    {
+      "id": "t06-dry-court",
+      "name": "Dry Communal Ground",
+      "description": "Category candidate for water-storing dry settlement courts.",
+      "tags": [
+        "mme",
+        "t06",
+        "dry-court"
+      ],
+      "generator": "worldgen-biomes:rocky-badlands",
+      "visualScene": "mega-mega-expansion-t06:t06-water-town"
+    },
+    {
+      "id": "t06-terrace-field",
+      "name": "Terrace Field",
+      "description": "Category candidate for cultivated slope benches and shared retaining ways.",
+      "tags": [
+        "mme",
+        "t06",
+        "terrace-field"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t06:t06-water-town"
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "shared-water-court",
+      "class": "primary",
+      "nameJa": "共同水場の中庭",
+      "intent": "A real reachable shared working court related to water and household lanes."
+    },
+    {
+      "id": "loading-apron",
+      "class": "secondary",
+      "nameJa": "荷揚げの前庭",
+      "intent": "Optional land-side working surface at water access; occurrence follows water/route suitability."
+    },
+    {
+      "id": "sheltered-garden",
+      "class": "minor",
+      "nameJa": "塀の内側の菜園",
+      "intent": "Optional planted inward space; no fixed count per seed."
+    },
+    {
+      "id": "shared-harvest-floor",
+      "class": "primary",
+      "nameJa": "共同の収穫広場",
+      "intent": "A real common drying/sorting ground at the meeting of terrace cultivation and local roads."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL14",
+      "resourceId": "pl14-waterside-streets",
+      "gate": "G06A",
+      "reason": "Original Poisson→Delaunay→MST→paths→mask supplies real streets and courtyard opportunity sites. Explicit v2 bounded work covers exact geometry predicates.",
+      "budget": {
+        "candidates": 2048,
+        "cells": 16384,
+        "evaluations": 25000,
+        "iterations": 256,
+        "nodes": 5
+      },
+      "outputs": {
+        "points": {
+          "node": "poisson",
+          "port": "points",
+          "type": "point-set"
+        },
+        "delaunay": {
+          "node": "delaunay",
+          "port": "graph",
+          "type": "graph"
+        },
+        "tree": {
+          "node": "mst",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL18",
+      "resourceId": "pl18-irrigation-gardens",
+      "gate": "G06A",
+      "reason": "Original BSP compartments, actual room centroids, exact Delaunay and MST define bounded irrigation gardens and maintenance links. Single-room empty graph remains valid.",
+      "budget": {
+        "candidates": 4096,
+        "cells": 32768,
+        "evaluations": 60000,
+        "iterations": 512,
+        "nodes": 6
+      },
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "points": {
+          "node": "centroids",
+          "port": "points",
+          "type": "point-set"
+        },
+        "delaunay": {
+          "node": "delaunay",
+          "port": "graph",
+          "type": "graph"
+        },
+        "tree": {
+          "node": "mst",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL15",
+      "resourceId": "pl15-terrace-roads",
+      "gate": "G06A",
+      "reason": "Original Poisson→Gabriel→paths→mask retains proximity loops as local working roads between actual contour cultivation catchments.",
+      "budget": {
+        "candidates": 3072,
+        "cells": 16384,
+        "evaluations": 450000,
+        "iterations": 512,
+        "nodes": 4
+      },
+      "outputs": {
+        "points": {
+          "node": "poisson",
+          "port": "points",
+          "type": "point-set"
+        },
+        "gabriel": {
+          "node": "gabriel",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    },
+    {
+      "plId": "PL13",
+      "resourceId": "pl13-harbor-blocks",
+      "gate": "G06B",
+      "reason": "Preserve genuine packed rooms and the exact ID-normalized original room-corridor map; project porous stone hillside blocks outside the source floor, with open seaward fronts and actual coastal loading.",
+      "budget": {
+        "candidates": 196608,
+        "cells": 5248,
+        "steps": 20000,
+        "nodes": 2
+      },
+      "outputs": {
+        "rooms": {
+          "node": "packing",
+          "port": "rooms",
+          "type": "room-set"
+        }
+      }
+    },
+    {
+      "plId": "PL16",
+      "resourceId": "pl16-atoll-trails",
+      "gate": "G06B",
+      "reason": "Genuine bounded Poisson→empty-lune relative-neighborhood graph→paths→mask supplies sparse trails and working-ground opportunities. No supported work-contract-v1 label.",
+      "budget": {
+        "candidates": 3072,
+        "cells": 16384,
+        "evaluations": 450000,
+        "iterations": 512,
+        "nodes": 4
+      },
+      "outputs": {
+        "points": {
+          "node": "poisson",
+          "port": "points",
+          "type": "point-set"
+        },
+        "rng": {
+          "node": "rng",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        },
+        "mask": {
+          "node": "mask",
+          "port": "mask",
+          "type": "binary-mask"
+        }
+      }
+    }
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-06-01",
+      "slug": "water-w01",
+      "gate": "G06A",
+      "name": {
+        "ja": "水郷の橋と中庭",
+        "en": "Bridges and Courtyards of the Water Town"
+      },
+      "geography": {
+        "preset": "G14",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL14",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "river-corridor",
+        "fields": [
+          "moisture",
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "waterbank",
+            "biome": "t06-waterbank",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "court-yard",
+            "biome": "t06-court-yard",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "garden-soil",
+            "biome": "t06-garden-soil",
+            "share": 0.26,
+            "weight": 0.26
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "entrance",
+          "dx": 0,
+          "dy": 0,
+          "role": "entrance",
+          "weight": 1
+        },
+        {
+          "id": "core",
+          "dx": -20,
+          "dy": 0,
+          "role": "core",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "shared-water-court",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t06-w01-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t06-w01-depth",
+        "modelId": "t06-water-use-public-to-inward-v1",
+        "progressionKey": "t06-w01-water-use",
+        "floors": [
+          {
+            "milestone": "quay-and-bank",
+            "requiredLandmarkIds": [
+              "shared-water-court"
+            ]
+          },
+          {
+            "milestone": "court-and-veranda",
+            "requiredLandmarkIds": [
+              "shared-water-court"
+            ]
+          },
+          {
+            "milestone": "garden-and-cistern",
+            "requiredLandmarkIds": [
+              "shared-water-court"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t06-water-town",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Living courts connect to genuine PL14 sparse embankment streets; blocked water channels, bridge crossings, loading aprons and inward gardens create public/private transitions in a genuine G14 delta. No Toy Canal or root-crown template is used.",
+        "nearestExistingMatch": "worldgen-biomes:canal-city"
+      },
+      "card": {
+        "summary": "An interwoven delta settlement of raised streets, inward courts and quiet loading steps.",
+        "summaryJa": "橋を渡り、岸の荷揚げ場から塀の内側の中庭へ。水を運ぶ線と人が歩く線が離れては出会う。",
+        "hooks": [
+          {
+            "ja": "水際の共同広場と路地の表裏",
+            "en": "Communal waterside court and quieter rear lanes"
+          },
+          {
+            "ja": "原MSTに沿う堤道と実水路を横切る木橋",
+            "en": "Original MST embankment streets and wooden crossings over blocked water"
+          },
+          {
+            "ja": "階層で変わる中庭の囲いと水利用",
+            "en": "Floor changes in enclosure and communal water use"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "shared-water-court"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t06-w01-stage-1",
+          "geographyPreset": "G14",
+          "generatorVariant": "t06-w01-physical-1",
+          "physicalPredicate": "T06-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t06:t06-water-town"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t06-w01-stage-2",
+          "geographyPreset": "G14",
+          "generatorVariant": "t06-w01-physical-2",
+          "physicalPredicate": "T06-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t06:t06-water-town"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t06-w01-stage-3",
+          "geographyPreset": "G14",
+          "generatorVariant": "t06-w01-physical-3",
+          "physicalPredicate": "T06-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t06:t06-water-town"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "regionalContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "regionalContent": {
+        "schemaVersion": "t06-regional-content-v1",
+        "world": "W01",
+        "chapters": [
+          "川岸の荷揚げと開いた共同庭",
+          "水路を挟んだ住宅の中庭",
+          "水を蓄える静かな菜園と共同庭"
+        ],
+        "destinationLandmarkId": "shared-water-court",
+        "landmarkAsset": "core:obstacle-well",
+        "places": [
+          {
+            "id": "shared-water-court",
+            "nameJa": "水辺の共同中庭",
+            "asset": "core:obstacle-well"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL14",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w01-court-network",
+          "resourceRef": "mega-mega-expansion-t06:pl14-waterside-streets",
+          "projectionRevision": "pl14-water-courts-v2"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w01-court-network",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-06-02",
+      "slug": "garden-w02",
+      "gate": "G06A",
+      "name": {
+        "ja": "乾燥地の水路庭園",
+        "en": "Irrigation Gardens of the Dry Basin"
+      },
+      "geography": {
+        "preset": "G21",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL18",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "river-corridor",
+        "fields": [
+          "moisture",
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "dry-court",
+            "biome": "t06-dry-court",
+            "share": 0.58,
+            "weight": 0.58
+          },
+          {
+            "id": "waterbank",
+            "biome": "t06-waterbank",
+            "share": 0.16,
+            "weight": 0.16
+          },
+          {
+            "id": "garden-soil",
+            "biome": "t06-garden-soil",
+            "share": 0.26,
+            "weight": 0.26
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "entrance",
+          "dx": 0,
+          "dy": 0,
+          "role": "entrance",
+          "weight": 1
+        },
+        {
+          "id": "core",
+          "dx": 20,
+          "dy": 0,
+          "role": "core",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "shared-water-court",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t06-w02-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t06-w02-depth",
+        "modelId": "t06-irrigation-storage-to-cultivation-v1",
+        "progressionKey": "t06-w02-water-use",
+        "floors": [
+          {
+            "milestone": "storage-and-dry-court",
+            "requiredLandmarkIds": [
+              "shared-water-court"
+            ]
+          },
+          {
+            "milestone": "extended-water-troughs",
+            "requiredLandmarkIds": [
+              "shared-water-court"
+            ]
+          },
+          {
+            "milestone": "cultivated-water-gardens",
+            "requiredLandmarkIds": [
+              "shared-water-court"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t06-irrigation-garden",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Original BSP room extents govern unequal enclosed irrigation gardens in G21 dry terrain; actual MST provides maintenance paths while watered beds and dry outside ground invite detours. No palace grid, ring oasis or W01 bridge settlement.",
+        "nearestExistingMatch": "worldgen-biomes:oasis-settlement"
+      },
+      "card": {
+        "summary": "Unequal quiet gardens hold narrow storage water in a broad dry basin.",
+        "summaryJa": "乾いた砂地の向こうに、水を蓄えた細い溝と畑の囲いが見える。水辺を歩けば、異なる広さの庭と静かな分水場が現れる。",
+        "hooks": [
+          {
+            "ja": "水を蓄える溝と手入れの道",
+            "en": "Storage troughs beside maintenance paths"
+          },
+          {
+            "ja": "原BSP区画に沿った大小の庭",
+            "en": "Unequal gardens shaped by original BSP rooms"
+          },
+          {
+            "ja": "階層で延びる灌漑と変わる植生",
+            "en": "Floor changes in irrigation extent and cultivation"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "shared-water-court"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t06-w02-stage-1",
+          "geographyPreset": "G21",
+          "generatorVariant": "t06-w02-physical-1",
+          "physicalPredicate": "T06-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t06:t06-irrigation-garden"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t06-w02-stage-2",
+          "geographyPreset": "G21",
+          "generatorVariant": "t06-w02-physical-2",
+          "physicalPredicate": "T06-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t06:t06-irrigation-garden"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t06-w02-stage-3",
+          "geographyPreset": "G21",
+          "generatorVariant": "t06-w02-physical-3",
+          "physicalPredicate": "T06-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t06:t06-irrigation-garden"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "regionalContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "regionalContent": {
+        "schemaVersion": "t06-regional-content-v1",
+        "world": "W02",
+        "chapters": [
+          "乾いた外庭と貯水の溝",
+          "水を庭の奥へ配る細い水路",
+          "灌漑の届く菜園と静かな分水場"
+        ],
+        "destinationLandmarkId": "shared-water-court",
+        "landmarkAsset": "core:obstacle-well",
+        "places": [
+          {
+            "id": "shared-water-court",
+            "nameJa": "庭を養う共同分水場",
+            "asset": "core:obstacle-well"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL18",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w02-garden-compartments",
+          "resourceRef": "mega-mega-expansion-t06:pl18-irrigation-gardens",
+          "projectionRevision": "pl18-irrigation-gardens-v1"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w02-garden-compartments",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-06-03",
+      "slug": "terrace-w03",
+      "gate": "G06A",
+      "name": {
+        "ja": "山岳段畑の集落",
+        "en": "Settlement of Mountain Terraces"
+      },
+      "geography": {
+        "preset": "G17",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL15",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "altitude-bands",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "terrace-field",
+            "biome": "t06-terrace-field",
+            "share": 0.5,
+            "weight": 0.5
+          },
+          {
+            "id": "court-yard",
+            "biome": "t06-court-yard",
+            "share": 0.24,
+            "weight": 0.24
+          },
+          {
+            "id": "garden-soil",
+            "biome": "t06-garden-soil",
+            "share": 0.26,
+            "weight": 0.26
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "entrance",
+          "dx": 0,
+          "dy": 0,
+          "role": "entrance",
+          "weight": 1
+        },
+        {
+          "id": "core",
+          "dx": 20,
+          "dy": 0,
+          "role": "core",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "shared-harvest-floor",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t06-w03-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t06-w03-depth",
+        "modelId": "t06-contour-cultivation-common-harvest-v1",
+        "progressionKey": "t06-w03-land-use",
+        "floors": [
+          {
+            "milestone": "open-cultivated-benches",
+            "requiredLandmarkIds": [
+              "shared-harvest-floor"
+            ]
+          },
+          {
+            "milestone": "retained-working-edges",
+            "requiredLandmarkIds": [
+              "shared-harvest-floor"
+            ]
+          },
+          {
+            "milestone": "intensive-bench-cultivation",
+            "requiredLandmarkIds": [
+              "shared-harvest-floor"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t06-contour-settlement",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Actual G17 height contours and valley/river relation organize cultivated benches and retaining edges; original Gabriel loops provide multiple working roads between source-linked homes and common harvest ground. No monastery ascent, fixed terrace grid, W01 court or W02 irrigation-room layout.",
+        "nearestExistingMatch": "worldgen-biomes:terraced-villages"
+      },
+      "card": {
+        "summary": "Cultivated contours, open local roads and a shared harvest ground between bench-edge homes.",
+        "summaryJa": "谷の筋に沿う畑と石積みの縁を歩く。街道の分かれ道の向こうで、斜面の住まいと共同の収穫広場がつながる。",
+        "hooks": [
+          {
+            "ja": "実標高の輪郭に沿う段畑と保持縁",
+            "en": "Cultivated benches and retaining edges along actual elevation"
+          },
+          {
+            "ja": "環を残す局所街道と畑への寄り道",
+            "en": "Looped local roads and detours into cultivation"
+          },
+          {
+            "ja": "階層で変わる保持境界と栽培密度",
+            "en": "Floor changes in retaining boundaries and cultivated use"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "shared-harvest-floor"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t06-w03-stage-1",
+          "geographyPreset": "G17",
+          "generatorVariant": "t06-w03-physical-1",
+          "physicalPredicate": "T06-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t06:t06-contour-settlement"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t06-w03-stage-2",
+          "geographyPreset": "G17",
+          "generatorVariant": "t06-w03-physical-2",
+          "physicalPredicate": "T06-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t06:t06-contour-settlement"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t06-w03-stage-3",
+          "geographyPreset": "G17",
+          "generatorVariant": "t06-w03-physical-3",
+          "physicalPredicate": "T06-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t06:t06-contour-settlement"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "regionalContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "regionalContent": {
+        "schemaVersion": "t06-regional-content-v1",
+        "world": "W03",
+        "chapters": [
+          "谷沿いの畑と開いた段丘の道",
+          "石積みを保つ畑の縁と住まい",
+          "密な耕作と共同の収穫広場"
+        ],
+        "destinationLandmarkId": "shared-harvest-floor",
+        "landmarkAsset": "core:obstacle-crate-stack",
+        "places": [
+          {
+            "id": "shared-harvest-floor",
+            "nameJa": "畑を結ぶ共同の収穫広場",
+            "asset": "core:obstacle-crate-stack"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL15",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w03-terrace-roads",
+          "resourceRef": "mega-mega-expansion-t06:pl15-terrace-roads",
+          "projectionRevision": "pl15-contour-settlement-v3"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w03-terrace-roads",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-06-04",
+      "slug": "harbor-w04",
+      "gate": "G06B",
+      "name": {
+        "ja": "地中海風の斜面港",
+        "en": "Mediterranean Hillside Port"
+      },
+      "geography": {
+        "preset": "G08",
+        "size": 128
+      },
+      "pipeline": {
+        "primary": "PL13",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "settlement-gradient",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "harbor-bank",
+            "biome": "t06-waterbank",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "through-loggia",
+            "biome": "t06-court-yard",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "upper-court",
+            "biome": "t06-dry-court",
+            "share": 0.26,
+            "weight": 0.26
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "entrance",
+          "dx": 0,
+          "dy": 0,
+          "role": "entrance",
+          "weight": 1
+        },
+        {
+          "id": "core",
+          "dx": 20,
+          "dy": 0,
+          "role": "core",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "loading-apron",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t06-w04-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t06-w04-depth",
+        "modelId": "t06-coast-to-hillside-blocks-v1",
+        "progressionKey": "t06-harbor-work-to-upper-commons",
+        "floors": [
+          {
+            "milestone": "shore-work-and-landward-blocks",
+            "requiredLandmarkIds": [
+              "loading-apron"
+            ]
+          },
+          {
+            "milestone": "stores-and-shared-loggias",
+            "requiredLandmarkIds": [
+              "loading-apron"
+            ]
+          },
+          {
+            "milestone": "upper-dwellings-and-garden-courts",
+            "requiredLandmarkIds": [
+              "loading-apron"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t06-hillside-port",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "G08 real sea and elevation organize compact stone block fabric opening toward the shore. Genuine PL13 rooms remain full open work courts/loggias; walls occupy permissible original zero cells outside them and true corridors stay passages. This reverses the detached perimeter-house/outdoor-lane grammar of adopted mme-05-03, without changing the assigned Geography or Pipeline. Loading, sheltered storage and quieter upper rooms follow coast and slope; no fixed ascent or visiting order.",
+        "nearestExistingMatch": "mme-05-03"
+      },
+      "card": {
+        "summary": "Leave the open loading shore for porous hillside blocks, through loggias and quiet upper courts.",
+        "summaryJa": "開いた荷揚げ場から、海に前庭を開く斜面街区と静かな上部の小庭へ歩く。",
+        "hooks": [
+          {
+            "ja": "海と倉のあいだの荷揚げ床",
+            "en": "Loading ground between sea and storage"
+          },
+          {
+            "ja": "海風の通るロッジアと小さな街区",
+            "en": "Seaward loggias and intimate hillside blocks"
+          },
+          {
+            "ja": "日陰の通りから上部の静かな小庭へ",
+            "en": "From sheltered passages to quiet upper courts"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "loading-apron"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t06-w04-stage-1",
+          "geographyPreset": "G08",
+          "generatorVariant": "t06-w04-physical-1",
+          "physicalPredicate": "T06-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t06:t06-hillside-port"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t06-w04-stage-2",
+          "geographyPreset": "G08",
+          "generatorVariant": "t06-w04-physical-2",
+          "physicalPredicate": "T06-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t06:t06-hillside-port"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t06-w04-stage-3",
+          "geographyPreset": "G08",
+          "generatorVariant": "t06-w04-physical-3",
+          "physicalPredicate": "T06-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t06:t06-hillside-port"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "regionalContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "regionalContent": {
+        "schemaVersion": "t06-regional-content-v1",
+        "world": "W04",
+        "chapters": [
+          "開いた荷揚げ岸と奥の石造街区",
+          "物置とロッジアがつなぐ斜面の通り",
+          "上部の住まいと中庭の小庭"
+        ],
+        "destinationLandmarkId": "loading-apron",
+        "landmarkAsset": "core:obstacle-crate-stack",
+        "places": [
+          {
+            "id": "loading-apron",
+            "nameJa": "海際の共同荷揚げ床",
+            "asset": "core:obstacle-crate-stack"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL13",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w04-harbor-blocks",
+          "resourceRef": "mega-mega-expansion-t06:pl13-harbor-blocks",
+          "projectionRevision": "pl13-hillside-port-v3"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w04-harbor-blocks",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-06-05",
+      "slug": "atoll-w05",
+      "gate": "G06B",
+      "name": {
+        "ja": "環礁の共同水場",
+        "en": "Atoll Shared Water Ground"
+      },
+      "geography": {
+        "preset": "G06",
+        "size": 128
+      },
+      "pipeline": {
+        "primary": "PL16",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "settlement-gradient",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "waterbank",
+            "biome": "t06-waterbank",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "court-yard",
+            "biome": "t06-court-yard",
+            "share": 0.33,
+            "weight": 0.33
+          },
+          {
+            "id": "garden-soil",
+            "biome": "t06-garden-soil",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "entrance",
+          "dx": 0,
+          "dy": 0,
+          "role": "entrance",
+          "weight": 1
+        },
+        {
+          "id": "core",
+          "dx": 20,
+          "dy": 0,
+          "role": "core",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": 0,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "shared-water-court",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t06-w05-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t06-w05-depth",
+        "modelId": "t06-atoll-catchment-shelter-grove-v1",
+        "progressionKey": "t06-w05-shared-water-use",
+        "floors": [
+          {
+            "milestone": "open-shore-collection",
+            "requiredLandmarkIds": [
+              "shared-water-court"
+            ]
+          },
+          {
+            "milestone": "sheltered-storage",
+            "requiredLandmarkIds": [
+              "shared-water-court"
+            ]
+          },
+          {
+            "milestone": "grove-and-shared-maintenance",
+            "requiredLandmarkIds": [
+              "shared-water-court"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t06-atoll-water-ground",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Real inner lagoon and outer shore bound a broad sandy ring. Original PL16 empty-lune trails cross open living ground, rainwater catchments and porous timber wind screens. No enclosed stone court, irrigation channels, harbor block fabric or prescribed coastal itinerary.",
+        "nearestExistingMatch": "worldgen-biomes:atoll-chain"
+      },
+      "card": {
+        "summary": "Follow sparse sandy trails between lagoon and sea, into shaded communal rainwater grounds.",
+        "summaryJa": "内海と外海のあいだ、砂の小道から木陰の共同水場へ。集水の床と貯水槽を抜け、環の陸に散らばる生活の余白を歩く。",
+        "hooks": [
+          {
+            "ja": "内海と外海に挟まれた環状の砂地",
+            "en": "Sandy ring between lagoon and ocean"
+          },
+          {
+            "ja": "疎な小道と開いた共同集水床",
+            "en": "Sparse trails and open shared catchments"
+          },
+          {
+            "ja": "階層で育つ風除けと水場の木陰",
+            "en": "Changing wind shelter and shaded water ground"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "shared-water-court"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t06-w05-stage-1",
+          "geographyPreset": "G06",
+          "generatorVariant": "t06-w05-physical-1",
+          "physicalPredicate": "T06-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t06:t06-atoll-water-ground"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t06-w05-stage-2",
+          "geographyPreset": "G06",
+          "generatorVariant": "t06-w05-physical-2",
+          "physicalPredicate": "T06-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t06:t06-atoll-water-ground"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t06-w05-stage-3",
+          "geographyPreset": "G06",
+          "generatorVariant": "t06-w05-physical-3",
+          "physicalPredicate": "T06-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t06:t06-atoll-water-ground"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "regionalContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "regionalContent": {
+        "schemaVersion": "t06-regional-content-v1",
+        "world": "W05",
+        "chapters": [
+          "砂の道と開いた共同集水床",
+          "貯水を守る木の風除けと作業台",
+          "木陰の共有地と水場の手入れ"
+        ],
+        "destinationLandmarkId": "shared-water-court",
+        "landmarkAsset": "core:obstacle-well",
+        "places": [
+          {
+            "id": "shared-water-court",
+            "nameJa": "環礁の共同集水・貯水場",
+            "asset": "core:obstacle-well"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL16",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w05-atoll-trails",
+          "resourceRef": "mega-mega-expansion-t06:pl16-atoll-trails",
+          "projectionRevision": "pl16-atoll-water-ground-v2"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w05-atoll-trails",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-06-06",
+      "slug": "earthen-w06",
+      "gate": "G06B",
+      "name": {
+        "ja": "サヘルの土壁路地",
+        "en": "Sahel Earthen Lanes"
+      },
+      "geography": {
+        "preset": "G21",
+        "size": 64
+      },
+      "pipeline": {
+        "primary": "PL27",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "settlement-gradient",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "dry-court",
+            "biome": "t06-dry-court",
+            "share": 0.45,
+            "weight": 0.45
+          },
+          {
+            "id": "court-yard",
+            "biome": "t06-court-yard",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "garden-soil",
+            "biome": "t06-garden-soil",
+            "share": 0.2,
+            "weight": 0.2
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "entrance",
+          "dx": 0,
+          "dy": 0,
+          "role": "entrance",
+          "weight": 1
+        },
+        {
+          "id": "core",
+          "dx": 20,
+          "dy": 0,
+          "role": "core",
+          "weight": 3
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "shared-harvest-floor",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t06-w06-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t06-w06-depth",
+        "modelId": "t06-earthen-screen-workyard-v1",
+        "progressionKey": "t06-w06-inhabited-earth",
+        "floors": [
+          {
+            "milestone": "open-dry-working-lanes",
+            "requiredLandmarkIds": [
+              "shared-harvest-floor"
+            ]
+          },
+          {
+            "milestone": "screened-craft-thresholds",
+            "requiredLandmarkIds": [
+              "shared-harvest-floor"
+            ]
+          },
+          {
+            "milestone": "sheltered-planted-living-edge",
+            "requiredLandmarkIds": [
+              "shared-harvest-floor"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t06-earthen-lanes",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Complete four-room wings of genuine PL27 divided earth dwellings retain paired shared-wall doors and one yard entrance. Seed changes building sizes/locations and residual alleys. Narrow interiors, dry workyards, lateral shade screens and moisture-related planted ground differ from irrigated compartments, porous harbor blocks and open atoll trails.",
+        "nearestExistingMatch": "worldgen-biomes:oasis-settlement"
+      },
+      "card": {
+        "summary": "Through thick earthen rooms and linked doorways, return from dry commons to shaded working lanes.",
+        "summaryJa": "厚い土壁の戸口をくぐり、乾いた作業庭から壁際の木陰へ。家並みのすき間と内側の小部屋が、seedごとに違う路地をつくる。",
+        "hooks": [
+          {
+            "ja": "土壁の室群と連なる戸口",
+            "en": "Earthen rooms with linked doorways"
+          },
+          {
+            "ja": "乾いた共有地と壁際の作業庭",
+            "en": "Dry commons and sheltered working strips"
+          },
+          {
+            "ja": "階層で長くなる風除けと植え庭",
+            "en": "Growing side screens and planted yards"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "shared-harvest-floor"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t06-w06-stage-1",
+          "geographyPreset": "G21",
+          "generatorVariant": "t06-w06-physical-1",
+          "physicalPredicate": "T06-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t06:t06-earthen-lanes"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t06-w06-stage-2",
+          "geographyPreset": "G21",
+          "generatorVariant": "t06-w06-physical-2",
+          "physicalPredicate": "T06-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t06:t06-earthen-lanes"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t06-w06-stage-3",
+          "geographyPreset": "G21",
+          "generatorVariant": "t06-w06-physical-3",
+          "physicalPredicate": "T06-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t06:t06-earthen-lanes"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "regionalContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "regionalContent": {
+        "schemaVersion": "t06-regional-content-v1",
+        "world": "W06",
+        "chapters": [
+          "乾いた共有地と土壁の連戸口",
+          "壁際の風除けと手仕事の前庭",
+          "長い木陰と植え庭の生活縁"
+        ],
+        "destinationLandmarkId": "shared-harvest-floor",
+        "landmarkAsset": "core:obstacle-crate-stack",
+        "places": [
+          {
+            "id": "shared-harvest-floor",
+            "nameJa": "土壁の共同仕分け・手仕事の床",
+            "asset": "core:obstacle-crate-stack"
+          }
+        ],
+        "source": {
+          "pipelineId": "PL27",
+          "file": "authoring/mme/content/sources/t06-earthen-pl27.v1.json",
+          "fileSha256": "574c24dd8db6ec14b2b6c6091bf1e08d03b1be9fe13ba5abdbbb2f4db4dc55d9",
+          "projectionRevision": "pl27-earthen-lanes-v5",
+          "templates": [
+            {
+              "id": "pl27-a",
+              "raw": {
+                "schemaVersion": "t06-encoded-features-v1",
+                "encoding": "pl27-binary-leaf-rectangles-v1",
+                "rectangles": [
+                  [
+                    -94,
+                    -62,
+                    10,
+                    7
+                  ],
+                  [
+                    -94,
+                    -55,
+                    10,
+                    11
+                  ],
+                  [
+                    -84,
+                    -62,
+                    14,
+                    7
+                  ],
+                  [
+                    -84,
+                    -55,
+                    14,
+                    11
+                  ],
+                  [
+                    -94,
+                    -44,
+                    10,
+                    10
+                  ],
+                  [
+                    -84,
+                    -44,
+                    14,
+                    10
+                  ],
+                  [
+                    -94,
+                    -34,
+                    10,
+                    16
+                  ],
+                  [
+                    -84,
+                    -34,
+                    14,
+                    16
+                  ],
+                  [
+                    -70,
+                    -62,
+                    14,
+                    7
+                  ],
+                  [
+                    -70,
+                    -55,
+                    14,
+                    11
+                  ],
+                  [
+                    -56,
+                    -62,
+                    9,
+                    18
+                  ],
+                  [
+                    -47,
+                    -62,
+                    13,
+                    18
+                  ],
+                  [
+                    -70,
+                    -44,
+                    14,
+                    10
+                  ],
+                  [
+                    -70,
+                    -34,
+                    14,
+                    16
+                  ],
+                  [
+                    -56,
+                    -44,
+                    22,
+                    10
+                  ],
+                  [
+                    -56,
+                    -34,
+                    22,
+                    16
+                  ]
+                ]
+              },
+              "map": {
+                "schemaVersion": "t06-encoded-typed-map-v1",
+                "outputType": "tile-map",
+                "bounds": {
+                  "height": 48,
+                  "width": 64,
+                  "x": -96,
+                  "y": -64
+                },
+                "width": 64,
+                "height": 48,
+                "encoding": "rows-0123-v1",
+                "rows": [
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0022222222222222222222222222222222222222222222222222222222222200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111133111111111111331111111111113311111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0022223222222222223222222222222232222222211111112211111111111200",
+                  "0022223222222222223222222222222232222222211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111113311111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111133111111111111331111111111113311111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0021111111122111111111111221111111111112211111112211111111111200",
+                  "0022223222222222223222222222222232222222222232222222222322222200",
+                  "0022223222222222223222222222222232222222222232222222222322222200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111133111111111111331111111111113311111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0022223222222222223222222222222232222222222222222232222222222200",
+                  "0022223222222222223222222222222232222222222222222232222222222200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111133111111111111331111111111113311111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0021111111122111111111111221111111111112211111111111111111111200",
+                  "0022222322222222222222222222222222222222222222222222222222222200",
+                  "0000000000000000000000000000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ]
+              },
+              "receipt": {
+                "schemaVersion": "t06-compact-pl27-receipt-v1",
+                "seed": 240725,
+                "bounds": {
+                  "x": -96,
+                  "y": -64,
+                  "width": 64,
+                  "height": 48
+                },
+                "definitionHash": "f90683f0c07d5a5389d38dd7d70532baf218edefc5b5a136fe36376f66b272e7",
+                "nodeOrder": [
+                  "grammar"
+                ],
+                "rawSha256": "a2926d5eac61cbe7cd0b876ece96ae96846e68bc5171b34629ec2eb471f5ee59",
+                "convertedSha256": "989f830ee44699fbdd033bb832ed4341e2d5262c48a89cbafc6310f4ca9e8e48",
+                "counts": {
+                  "features": 16,
+                  "rooms": 16,
+                  "solidFeatures": 0,
+                  "doors": 51,
+                  "entranceDoors": 1
+                },
+                "budget": {
+                  "limits": {
+                    "cells": 16,
+                    "nodes": 1,
+                    "steps": 4
+                  },
+                  "usage": {
+                    "steps": 4,
+                    "nodes": 1,
+                    "cells": 16
+                  }
+                },
+                "trace": [
+                  {
+                    "id": "grammar",
+                    "kind": "shape-grammar",
+                    "mode": "raw",
+                    "requiredHalo": 0,
+                    "budget": {
+                      "limits": {
+                        "steps": 12
+                      },
+                      "usage": {
+                        "steps": 4,
+                        "cells": 16
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "pl27-b",
+              "raw": {
+                "schemaVersion": "t06-encoded-features-v1",
+                "encoding": "pl27-binary-leaf-rectangles-v1",
+                "rectangles": [
+                  [
+                    -62,
+                    -62,
+                    6,
+                    6
+                  ],
+                  [
+                    -62,
+                    -56,
+                    6,
+                    8
+                  ],
+                  [
+                    -56,
+                    -62,
+                    8,
+                    6
+                  ],
+                  [
+                    -56,
+                    -56,
+                    8,
+                    8
+                  ],
+                  [
+                    -62,
+                    -48,
+                    6,
+                    9
+                  ],
+                  [
+                    -56,
+                    -48,
+                    8,
+                    9
+                  ],
+                  [
+                    -62,
+                    -39,
+                    6,
+                    13
+                  ],
+                  [
+                    -56,
+                    -39,
+                    8,
+                    13
+                  ],
+                  [
+                    -48,
+                    -62,
+                    9,
+                    6
+                  ],
+                  [
+                    -48,
+                    -56,
+                    9,
+                    8
+                  ],
+                  [
+                    -39,
+                    -62,
+                    13,
+                    6
+                  ],
+                  [
+                    -39,
+                    -56,
+                    13,
+                    8
+                  ],
+                  [
+                    -48,
+                    -48,
+                    9,
+                    9
+                  ],
+                  [
+                    -48,
+                    -39,
+                    9,
+                    13
+                  ],
+                  [
+                    -39,
+                    -48,
+                    13,
+                    9
+                  ],
+                  [
+                    -39,
+                    -39,
+                    13,
+                    13
+                  ]
+                ]
+              },
+              "map": {
+                "schemaVersion": "t06-encoded-typed-map-v1",
+                "outputType": "tile-map",
+                "bounds": {
+                  "height": 40,
+                  "width": 40,
+                  "x": -64,
+                  "y": -64
+                },
+                "width": 40,
+                "height": 40,
+                "encoding": "rows-0123-v1",
+                "rows": [
+                  "0000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000",
+                  "0022222222222222222222222222222222222200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111331111113311111113311111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0022322222232222222232222222222322222200",
+                  "0022322222232222222232222222222322222200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111331111113311111113311111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0022322222232222222232222222222322222200",
+                  "0022322222232222222232222222222322222200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111331111113311111113311111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0022322222232222222232222222222322222200",
+                  "0022322222232222222232222222222322222200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111331111113311111113311111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0021111221111112211111112211111111111200",
+                  "0022232222222222222222222222222222222200",
+                  "0000000000000000000000000000000000000000",
+                  "0000000000000000000000000000000000000000"
+                ]
+              },
+              "receipt": {
+                "schemaVersion": "t06-compact-pl27-receipt-v1",
+                "seed": 4511,
+                "bounds": {
+                  "x": -64,
+                  "y": -64,
+                  "width": 40,
+                  "height": 40
+                },
+                "definitionHash": "f90683f0c07d5a5389d38dd7d70532baf218edefc5b5a136fe36376f66b272e7",
+                "nodeOrder": [
+                  "grammar"
+                ],
+                "rawSha256": "dbb2f83c30411f15d87140c3b25dfa9bb6cef98e49d4a6c946f4642b6013ffcb",
+                "convertedSha256": "e4bdb7913ff207bc5dc0122750f75b4fcfaee76165a433dbf4386602f84a1e6c",
+                "counts": {
+                  "features": 16,
+                  "rooms": 16,
+                  "solidFeatures": 0,
+                  "doors": 49,
+                  "entranceDoors": 1
+                },
+                "budget": {
+                  "limits": {
+                    "cells": 16,
+                    "nodes": 1,
+                    "steps": 4
+                  },
+                  "usage": {
+                    "steps": 4,
+                    "nodes": 1,
+                    "cells": 16
+                  }
+                },
+                "trace": [
+                  {
+                    "id": "grammar",
+                    "kind": "shape-grammar",
+                    "mode": "raw",
+                    "requiredHalo": 0,
+                    "budget": {
+                      "limits": {
+                        "steps": 12
+                      },
+                      "usage": {
+                        "steps": 4,
+                        "cells": 16
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "pl27-dwelling-1",
+              "raw": {
+                "schemaVersion": "t06-encoded-features-v1",
+                "encoding": "pl27-binary-leaf-rectangles-v1",
+                "rectangles": [
+                  [
+                    2,
+                    2,
+                    4,
+                    3
+                  ],
+                  [
+                    2,
+                    5,
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    2,
+                    6,
+                    3
+                  ],
+                  [
+                    6,
+                    5,
+                    6,
+                    5
+                  ],
+                  [
+                    2,
+                    10,
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    10,
+                    6,
+                    5
+                  ],
+                  [
+                    2,
+                    15,
+                    4,
+                    7
+                  ],
+                  [
+                    6,
+                    15,
+                    6,
+                    7
+                  ],
+                  [
+                    12,
+                    2,
+                    6,
+                    3
+                  ],
+                  [
+                    12,
+                    5,
+                    6,
+                    5
+                  ],
+                  [
+                    18,
+                    2,
+                    3,
+                    8
+                  ],
+                  [
+                    21,
+                    2,
+                    5,
+                    8
+                  ],
+                  [
+                    12,
+                    10,
+                    6,
+                    5
+                  ],
+                  [
+                    12,
+                    15,
+                    6,
+                    7
+                  ],
+                  [
+                    18,
+                    10,
+                    8,
+                    5
+                  ],
+                  [
+                    18,
+                    15,
+                    8,
+                    7
+                  ]
+                ]
+              },
+              "map": {
+                "schemaVersion": "t06-encoded-typed-map-v1",
+                "outputType": "tile-map",
+                "bounds": {
+                  "height": 24,
+                  "width": 28,
+                  "x": 0,
+                  "y": 0
+                },
+                "width": 28,
+                "height": 24,
+                "encoding": "rows-0123-v1",
+                "rows": [
+                  "0000000000000000000000000000",
+                  "0000000000000000000000000000",
+                  "0022222222222222222222222200",
+                  "0021133111133111133122111200",
+                  "0023222232222232222122111200",
+                  "0023222232222232222133111200",
+                  "0021122111122111122122111200",
+                  "0021133111133111133122111200",
+                  "0021122111122111122122111200",
+                  "0023222232222232222322232200",
+                  "0023222232222232222322232200",
+                  "0021122111122111122111111200",
+                  "0021133111133111133111111200",
+                  "0021122111122111122111111200",
+                  "0023222232222232222223222200",
+                  "0023222232222232222223222200",
+                  "0021122111122111122111111200",
+                  "0021122111122111122111111200",
+                  "0021133111133111133111111200",
+                  "0021122111122111122111111200",
+                  "0021122111122111122111111200",
+                  "0022322222222222222222222200",
+                  "0000000000000000000000000000",
+                  "0000000000000000000000000000"
+                ]
+              },
+              "receipt": {
+                "schemaVersion": "t06-compact-pl27-receipt-v1",
+                "seed": 240725,
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 28,
+                  "height": 24
+                },
+                "definitionHash": "f90683f0c07d5a5389d38dd7d70532baf218edefc5b5a136fe36376f66b272e7",
+                "nodeOrder": [
+                  "grammar"
+                ],
+                "rawSha256": "45bb0a5c5406a18959f3c65278504753647052e6cf083c0f3b352e485520ac34",
+                "convertedSha256": "b0cb6869267f5529ece8a0ba2b68d693f51c3d148cb8b3605d6573169924ddb3",
+                "counts": {
+                  "features": 16,
+                  "rooms": 16,
+                  "solidFeatures": 0,
+                  "doors": 51,
+                  "entranceDoors": 1
+                },
+                "budget": {
+                  "limits": {
+                    "cells": 16,
+                    "nodes": 1,
+                    "steps": 4
+                  },
+                  "usage": {
+                    "steps": 4,
+                    "nodes": 1,
+                    "cells": 16
+                  }
+                },
+                "trace": [
+                  {
+                    "id": "grammar",
+                    "kind": "shape-grammar",
+                    "mode": "raw",
+                    "requiredHalo": 0,
+                    "budget": {
+                      "limits": {
+                        "steps": 12
+                      },
+                      "usage": {
+                        "steps": 4,
+                        "cells": 16
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "pl27-dwelling-2",
+              "raw": {
+                "schemaVersion": "t06-encoded-features-v1",
+                "encoding": "pl27-binary-leaf-rectangles-v1",
+                "rectangles": [
+                  [
+                    2,
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    2,
+                    5,
+                    4
+                  ],
+                  [
+                    2,
+                    6,
+                    3,
+                    6
+                  ],
+                  [
+                    5,
+                    6,
+                    5,
+                    6
+                  ],
+                  [
+                    10,
+                    2,
+                    5,
+                    4
+                  ],
+                  [
+                    10,
+                    6,
+                    5,
+                    6
+                  ],
+                  [
+                    15,
+                    2,
+                    7,
+                    4
+                  ],
+                  [
+                    15,
+                    6,
+                    7,
+                    6
+                  ],
+                  [
+                    2,
+                    12,
+                    3,
+                    6
+                  ],
+                  [
+                    5,
+                    12,
+                    5,
+                    6
+                  ],
+                  [
+                    2,
+                    18,
+                    3,
+                    8
+                  ],
+                  [
+                    5,
+                    18,
+                    5,
+                    8
+                  ],
+                  [
+                    10,
+                    12,
+                    5,
+                    6
+                  ],
+                  [
+                    15,
+                    12,
+                    7,
+                    6
+                  ],
+                  [
+                    10,
+                    18,
+                    5,
+                    8
+                  ],
+                  [
+                    15,
+                    18,
+                    7,
+                    8
+                  ]
+                ]
+              },
+              "map": {
+                "schemaVersion": "t06-encoded-typed-map-v1",
+                "outputType": "tile-map",
+                "bounds": {
+                  "height": 28,
+                  "width": 24,
+                  "x": 0,
+                  "y": 0
+                },
+                "width": 24,
+                "height": 28,
+                "encoding": "rows-0123-v1",
+                "rows": [
+                  "000000000000000000000000",
+                  "000000000000000000000000",
+                  "002222222222222222222200",
+                  "002133111331113311111200",
+                  "002122111221112211111200",
+                  "002322232222322222322200",
+                  "002322232222322222322200",
+                  "002122111221112211111200",
+                  "002133111331113311111200",
+                  "002122111221112211111200",
+                  "002122111221112211111200",
+                  "002322232222322222322200",
+                  "002322232222322222322200",
+                  "002122111221112211111200",
+                  "002133111331113311111200",
+                  "002122111221112211111200",
+                  "002122111221112211111200",
+                  "002322232222322222322200",
+                  "002322232222322222322200",
+                  "002122111221112211111200",
+                  "002122111221112211111200",
+                  "002133111331113311111200",
+                  "002122111221112211111200",
+                  "002122111221112211111200",
+                  "002122111221112211111200",
+                  "002322222222222222222200",
+                  "000000000000000000000000",
+                  "000000000000000000000000"
+                ]
+              },
+              "receipt": {
+                "schemaVersion": "t06-compact-pl27-receipt-v1",
+                "seed": 4511,
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 24,
+                  "height": 28
+                },
+                "definitionHash": "f90683f0c07d5a5389d38dd7d70532baf218edefc5b5a136fe36376f66b272e7",
+                "nodeOrder": [
+                  "grammar"
+                ],
+                "rawSha256": "aed35a9b211077907a7ec93b6bdebaf8e53efc3dbc8ecf71dceb51c443b86a5b",
+                "convertedSha256": "ff89c34b6f6fd3e35d25e7df7bfd98e4b2aa2f571cb7c875b21fdb30c672c9a6",
+                "counts": {
+                  "features": 16,
+                  "rooms": 16,
+                  "solidFeatures": 0,
+                  "doors": 49,
+                  "entranceDoors": 1
+                },
+                "budget": {
+                  "limits": {
+                    "cells": 16,
+                    "nodes": 1,
+                    "steps": 4
+                  },
+                  "usage": {
+                    "steps": 4,
+                    "nodes": 1,
+                    "cells": 16
+                  }
+                },
+                "trace": [
+                  {
+                    "id": "grammar",
+                    "kind": "shape-grammar",
+                    "mode": "raw",
+                    "requiredHalo": 0,
+                    "budget": {
+                      "limits": {
+                        "steps": 12
+                      },
+                      "usage": {
+                        "steps": 4,
+                        "cells": 16
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "pl27-dwelling-3",
+              "raw": {
+                "schemaVersion": "t06-encoded-features-v1",
+                "encoding": "pl27-binary-leaf-rectangles-v1",
+                "rectangles": [
+                  [
+                    2,
+                    2,
+                    4,
+                    4
+                  ],
+                  [
+                    2,
+                    6,
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    2,
+                    5,
+                    4
+                  ],
+                  [
+                    6,
+                    6,
+                    5,
+                    5
+                  ],
+                  [
+                    2,
+                    11,
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    11,
+                    5,
+                    5
+                  ],
+                  [
+                    2,
+                    16,
+                    4,
+                    8
+                  ],
+                  [
+                    6,
+                    16,
+                    5,
+                    8
+                  ],
+                  [
+                    11,
+                    2,
+                    5,
+                    4
+                  ],
+                  [
+                    11,
+                    6,
+                    5,
+                    5
+                  ],
+                  [
+                    16,
+                    2,
+                    8,
+                    4
+                  ],
+                  [
+                    16,
+                    6,
+                    8,
+                    5
+                  ],
+                  [
+                    11,
+                    11,
+                    5,
+                    5
+                  ],
+                  [
+                    11,
+                    16,
+                    5,
+                    8
+                  ],
+                  [
+                    16,
+                    11,
+                    8,
+                    5
+                  ],
+                  [
+                    16,
+                    16,
+                    8,
+                    8
+                  ]
+                ]
+              },
+              "map": {
+                "schemaVersion": "t06-encoded-typed-map-v1",
+                "outputType": "tile-map",
+                "bounds": {
+                  "height": 26,
+                  "width": 26,
+                  "x": 0,
+                  "y": 0
+                },
+                "width": 26,
+                "height": 26,
+                "encoding": "rows-0123-v1",
+                "rows": [
+                  "00000000000000000000000000",
+                  "00000000000000000000000000",
+                  "00222222222222222222222200",
+                  "00211331113311133111111200",
+                  "00211221112211122111111200",
+                  "00232222322223222223222200",
+                  "00232222322223222223222200",
+                  "00211221112211122111111200",
+                  "00211331113311133111111200",
+                  "00211221112211122111111200",
+                  "00232222322223222223222200",
+                  "00232222322223222223222200",
+                  "00211221112211122111111200",
+                  "00211331113311133111111200",
+                  "00211221112211122111111200",
+                  "00232222322223222223222200",
+                  "00232222322223222223222200",
+                  "00211221112211122111111200",
+                  "00211221112211122111111200",
+                  "00211331113311133111111200",
+                  "00211221112211122111111200",
+                  "00211221112211122111111200",
+                  "00211221112211122111111200",
+                  "00223222222222222222222200",
+                  "00000000000000000000000000",
+                  "00000000000000000000000000"
+                ]
+              },
+              "receipt": {
+                "schemaVersion": "t06-compact-pl27-receipt-v1",
+                "seed": 1,
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 26,
+                  "height": 26
+                },
+                "definitionHash": "f90683f0c07d5a5389d38dd7d70532baf218edefc5b5a136fe36376f66b272e7",
+                "nodeOrder": [
+                  "grammar"
+                ],
+                "rawSha256": "0679c5fbe3ba91cf70b0948cad3397de0c4828fa67e2bc51d9b0f6ff0e9a248e",
+                "convertedSha256": "3cc7c07bcb6262e80f98cebc8a9e584b23581479ced331e790bdb5490e303fcf",
+                "counts": {
+                  "features": 16,
+                  "rooms": 16,
+                  "solidFeatures": 0,
+                  "doors": 49,
+                  "entranceDoors": 1
+                },
+                "budget": {
+                  "limits": {
+                    "cells": 16,
+                    "nodes": 1,
+                    "steps": 4
+                  },
+                  "usage": {
+                    "steps": 4,
+                    "nodes": 1,
+                    "cells": 16
+                  }
+                },
+                "trace": [
+                  {
+                    "id": "grammar",
+                    "kind": "shape-grammar",
+                    "mode": "raw",
+                    "requiredHalo": 0,
+                    "budget": {
+                      "limits": {
+                        "steps": 12
+                      },
+                      "usage": {
+                        "steps": 4,
+                        "cells": 16
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "pl27-dwelling-4",
+              "raw": {
+                "schemaVersion": "t06-encoded-features-v1",
+                "encoding": "pl27-binary-leaf-rectangles-v1",
+                "rectangles": [
+                  [
+                    2,
+                    2,
+                    4,
+                    3
+                  ],
+                  [
+                    2,
+                    5,
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    2,
+                    6,
+                    3
+                  ],
+                  [
+                    6,
+                    5,
+                    6,
+                    5
+                  ],
+                  [
+                    2,
+                    10,
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    10,
+                    6,
+                    5
+                  ],
+                  [
+                    2,
+                    15,
+                    4,
+                    7
+                  ],
+                  [
+                    6,
+                    15,
+                    6,
+                    7
+                  ],
+                  [
+                    12,
+                    2,
+                    6,
+                    3
+                  ],
+                  [
+                    12,
+                    5,
+                    6,
+                    5
+                  ],
+                  [
+                    18,
+                    2,
+                    4,
+                    8
+                  ],
+                  [
+                    22,
+                    2,
+                    6,
+                    8
+                  ],
+                  [
+                    12,
+                    10,
+                    6,
+                    5
+                  ],
+                  [
+                    12,
+                    15,
+                    6,
+                    7
+                  ],
+                  [
+                    18,
+                    10,
+                    10,
+                    5
+                  ],
+                  [
+                    18,
+                    15,
+                    10,
+                    7
+                  ]
+                ]
+              },
+              "map": {
+                "schemaVersion": "t06-encoded-typed-map-v1",
+                "outputType": "tile-map",
+                "bounds": {
+                  "height": 24,
+                  "width": 30,
+                  "x": 0,
+                  "y": 0
+                },
+                "width": 30,
+                "height": 24,
+                "encoding": "rows-0123-v1",
+                "rows": [
+                  "000000000000000000000000000000",
+                  "000000000000000000000000000000",
+                  "002222222222222222222222222200",
+                  "002113311113311113311221111200",
+                  "002322223222223222211221111200",
+                  "002322223222223222211331111200",
+                  "002112211112211112211221111200",
+                  "002113311113311113311221111200",
+                  "002112211112211112211221111200",
+                  "002322223222223222232222322200",
+                  "002322223222223222232222322200",
+                  "002112211112211112211111111200",
+                  "002113311113311113311111111200",
+                  "002112211112211112211111111200",
+                  "002322223222223222222232222200",
+                  "002322223222223222222232222200",
+                  "002112211112211112211111111200",
+                  "002112211112211112211111111200",
+                  "002113311113311113311111111200",
+                  "002112211112211112211111111200",
+                  "002112211112211112211111111200",
+                  "002232222222222222222222222200",
+                  "000000000000000000000000000000",
+                  "000000000000000000000000000000"
+                ]
+              },
+              "receipt": {
+                "schemaVersion": "t06-compact-pl27-receipt-v1",
+                "seed": 77,
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 30,
+                  "height": 24
+                },
+                "definitionHash": "f90683f0c07d5a5389d38dd7d70532baf218edefc5b5a136fe36376f66b272e7",
+                "nodeOrder": [
+                  "grammar"
+                ],
+                "rawSha256": "2fca561db97b90345bac2ed8e99caa0a56aef00ccecfb8a0040a83dd509b61eb",
+                "convertedSha256": "2928af8d5c10c1924a6c995d112774b0726ddfaa4a5ec81cafb8b02d518c140a",
+                "counts": {
+                  "features": 16,
+                  "rooms": 16,
+                  "solidFeatures": 0,
+                  "doors": 51,
+                  "entranceDoors": 1
+                },
+                "budget": {
+                  "limits": {
+                    "cells": 16,
+                    "nodes": 1,
+                    "steps": 4
+                  },
+                  "usage": {
+                    "steps": 4,
+                    "nodes": 1,
+                    "cells": 16
+                  }
+                },
+                "trace": [
+                  {
+                    "id": "grammar",
+                    "kind": "shape-grammar",
+                    "mode": "raw",
+                    "requiredHalo": 0,
+                    "budget": {
+                      "limits": {
+                        "steps": 12
+                      },
+                      "usage": {
+                        "steps": 4,
+                        "cells": 16
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "notes": [
+    "G06A W01–W03 production candidates. Human C10/C22 and target-device acceptance pending.",
+    "G06B W04 candidate adds genuine G08/PL13 porous hillside port; prior five Biomes/four candidates/three Worlds/Pipelines/Scenes stay exact. W05/W06 are not implemented by this successor.",
+    "G06B W05 adds genuine G06/PL16 communal atoll catchments. Prior21 definitions stay exact; W06 remains unimplemented."
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "id": "t06-water-town",
+        "name": "水郷の生活路 / Waterside Working Courts",
+        "description": "Stone waterbanks, white masonry courtyard walls, timber bridge decks and planted inward yards.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-village-domestic",
+          "decorationDensity": 0.5,
+          "palette": {
+            "base": "#87978c",
+            "secondary": "#cfc7ad",
+            "line": "#3f524c",
+            "outline": "#243a36",
+            "accent": "#ad7845",
+            "body": "#e5dfcd",
+            "leaf": "#70836b",
+            "stem": "#625b42"
+          }
+        },
+        "decorationSets": [],
+        "particleEmitters": [],
+        "lighting": {
+          "ambientColor": "#eef1dd",
+          "ambientIntensity": 0.93
+        },
+        "fog": {
+          "mode": "low-ground",
+          "color": "#c0d2c8",
+          "opacity": 0.07,
+          "scale": 1,
+          "speed": 0.03
+        },
+        "audioScene": "mega-mega-expansion-core:as-t06"
+      },
+      {
+        "id": "t06-irrigation-garden",
+        "name": "乾燥地の水庭 / Dry Basin Water Gardens",
+        "description": "Pale dry earth, narrow dark storage water, cultivated soil and restrained shade against unequal garden walls.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-village-domestic",
+          "decorationDensity": 0.5,
+          "palette": {
+            "base": "#b5a17c",
+            "secondary": "#d5c39b",
+            "line": "#675b45",
+            "outline": "#403c31",
+            "accent": "#548b83",
+            "body": "#d4bd93",
+            "leaf": "#7e8e51",
+            "stem": "#7b6541"
+          }
+        },
+        "decorationSets": [],
+        "particleEmitters": [],
+        "lighting": {
+          "ambientColor": "#fff1cc",
+          "ambientIntensity": 0.96
+        },
+        "fog": {
+          "mode": "low-ground",
+          "color": "#d6bb91",
+          "opacity": 0.035,
+          "scale": 1,
+          "speed": 0.03
+        },
+        "audioScene": "mega-mega-expansion-core:as-t06"
+      },
+      {
+        "id": "t06-contour-settlement",
+        "name": "段畑と収穫の共同地 / Contour Cultivation",
+        "description": "Cultivated contour benches, dark retaining stone, timber bench-edge sheds and earthy common drying ground.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-village-domestic",
+          "decorationDensity": 0.5,
+          "palette": {
+            "base": "#84906a",
+            "secondary": "#b1a477",
+            "line": "#536047",
+            "outline": "#303b2f",
+            "accent": "#b49b4e",
+            "body": "#a19471",
+            "leaf": "#698550",
+            "stem": "#756448"
+          }
+        },
+        "decorationSets": [],
+        "particleEmitters": [],
+        "lighting": {
+          "ambientColor": "#e4ead5",
+          "ambientIntensity": 0.93
+        },
+        "fog": {
+          "mode": "low-ground",
+          "color": "#c4d0ba",
+          "opacity": 0.055,
+          "scale": 1,
+          "speed": 0.03
+        },
+        "audioScene": "mega-mega-expansion-core:as-t06"
+      },
+      {
+        "id": "t06-hillside-port",
+        "name": "T06 hillside work port",
+        "description": "Pale porous stone blocks, warm working courts, sheltered upper loggias and actual open sea.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-village-domestic",
+          "decorationDensity": 0.42,
+          "palette": {
+            "base": "#b8b19b",
+            "secondary": "#d6cbb2",
+            "line": "#74654d",
+            "outline": "#433f36",
+            "accent": "#bd744d",
+            "body": "#d8ccac",
+            "leaf": "#768266",
+            "stem": "#827256"
+          }
+        },
+        "decorationSets": [],
+        "particleEmitters": [],
+        "lighting": {
+          "ambientColor": "#f1e8d7",
+          "ambientIntensity": 0.96
+        },
+        "fog": {
+          "mode": "low-ground",
+          "color": "#d9e5e4",
+          "opacity": 0.035,
+          "scale": 1,
+          "speed": 0.04
+        },
+        "audioScene": "mega-mega-expansion-core:as-t06"
+      },
+      {
+        "id": "t06-atoll-water-ground",
+        "name": "環礁の共同水場 / Atoll Water Ground",
+        "description": "Pale sand, turquoise lagoon and ocean, sparse shell gravel trails, timber catchment grounds and shaded planted island interior.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-village-domestic",
+          "decorationDensity": 0.5,
+          "palette": {
+            "base": "#c4c4a0",
+            "secondary": "#e3d9b0",
+            "line": "#6c8073",
+            "outline": "#345b57",
+            "accent": "#4daba6",
+            "body": "#d6c8a0",
+            "leaf": "#5e9371",
+            "stem": "#8b7751"
+          }
+        },
+        "decorationSets": [],
+        "particleEmitters": [],
+        "lighting": {
+          "ambientColor": "#e9f5e5",
+          "ambientIntensity": 0.96
+        },
+        "fog": {
+          "mode": "low-ground",
+          "color": "#a9dad1",
+          "opacity": 0.025,
+          "scale": 1,
+          "speed": 0.03
+        },
+        "audioScene": "mega-mega-expansion-core:as-t06"
+      },
+      {
+        "id": "t06-earthen-lanes",
+        "name": "T06 earthen living lanes",
+        "description": "Warm clay wall mass, dry pale commons, intimate dark work floors and restrained sheltered planting.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "coreStyle": {
+          "theme": "core:scene-village-domestic",
+          "decorationDensity": 0.42,
+          "palette": {
+            "base": "#b98962",
+            "secondary": "#d5b38a",
+            "line": "#795d48",
+            "outline": "#4d3b2d",
+            "accent": "#b36b44",
+            "body": "#c9966d",
+            "leaf": "#727e55",
+            "stem": "#8d7754"
+          }
+        },
+        "decorationSets": [],
+        "particleEmitters": [],
+        "lighting": {
+          "ambientColor": "#f7e8cd",
+          "ambientIntensity": 0.94
+        },
+        "fog": {
+          "mode": "low-ground",
+          "color": "#d8bc95",
+          "opacity": 0.022,
+          "scale": 1,
+          "speed": 0.03
+        },
+        "audioScene": "mega-mega-expansion-core:as-t06"
+      }
+    ]
+  }
+}

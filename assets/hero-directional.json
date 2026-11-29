@@ -1,0 +1,1343 @@
+{
+  "version": 2,
+  "generator": "tools/build-hero-atlas.mjs",
+  "directions": [
+    "east",
+    "south-east",
+    "south",
+    "south-west",
+    "west",
+    "north-west",
+    "north",
+    "north-east"
+  ],
+  "atlas": {
+    "width": 1568,
+    "height": 1176,
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "guard": 2,
+    "page": "hero"
+  },
+  "render": {
+    "scale": 0.5,
+    "interpolation": "nearest",
+    "anchor": "feet-center",
+    "shadowOffsetX": 0,
+    "shadowOffsetY": 0
+  },
+  "variants": {
+    "normal": {
+      "image": "./assets/hero-directional.png",
+      "layout": "shared"
+    },
+    "gold": {
+      "image": "./assets/hero-directional-gold.png",
+      "layout": "shared"
+    }
+  },
+  "portraits": {
+    "normal": {
+      "image": "./assets/hero-portrait-normal.png",
+      "width": 512,
+      "height": 512
+    },
+    "gold": {
+      "image": "./assets/hero-portrait-awakened.png",
+      "width": 512,
+      "height": 512
+    }
+  },
+  "animations": {
+    "idle": {
+      "east": [
+        "hero.idle.east.0"
+      ],
+      "south-east": [
+        "hero.idle.south-east.0"
+      ],
+      "south": [
+        "hero.idle.south.0"
+      ],
+      "south-west": [
+        "hero.idle.south-west.0"
+      ],
+      "west": [
+        "hero.idle.west.0"
+      ],
+      "north-west": [
+        "hero.idle.north-west.0"
+      ],
+      "north": [
+        "hero.idle.north.0"
+      ],
+      "north-east": [
+        "hero.idle.north-east.0"
+      ]
+    },
+    "run": {
+      "east": [
+        "hero.run.east.0",
+        "hero.run.east.1"
+      ],
+      "south-east": [
+        "hero.run.south-east.0",
+        "hero.run.south-east.1"
+      ],
+      "south": [
+        "hero.run.south.0",
+        "hero.run.south.1"
+      ],
+      "south-west": [
+        "hero.run.south-west.0",
+        "hero.run.south-west.1"
+      ],
+      "west": [
+        "hero.run.west.0",
+        "hero.run.west.1"
+      ],
+      "north-west": [
+        "hero.run.north-west.0",
+        "hero.run.north-west.1"
+      ],
+      "north": [
+        "hero.run.north.0",
+        "hero.run.north.1"
+      ],
+      "north-east": [
+        "hero.run.north-east.0",
+        "hero.run.north-east.1"
+      ]
+    },
+    "sword": {
+      "east": [
+        "hero.sword.east.0"
+      ],
+      "south-east": [
+        "hero.sword.south-east.0"
+      ],
+      "south": [
+        "hero.sword.south.0"
+      ],
+      "south-west": [
+        "hero.sword.south-west.0"
+      ],
+      "west": [
+        "hero.sword.west.0"
+      ],
+      "north-west": [
+        "hero.sword.north-west.0"
+      ],
+      "north": [
+        "hero.sword.north.0"
+      ],
+      "north-east": [
+        "hero.sword.north-east.0"
+      ]
+    },
+    "gun": {
+      "east": [
+        "hero.gun.east.0"
+      ],
+      "south-east": [
+        "hero.gun.south-east.0"
+      ],
+      "south": [
+        "hero.gun.south.0"
+      ],
+      "south-west": [
+        "hero.gun.south-west.0"
+      ],
+      "west": [
+        "hero.gun.west.0"
+      ],
+      "north-west": [
+        "hero.gun.north-west.0"
+      ],
+      "north": [
+        "hero.gun.north.0"
+      ],
+      "north-east": [
+        "hero.gun.north-east.0"
+      ]
+    },
+    "hit": {
+      "east": [
+        "hero.hit.east.0"
+      ],
+      "south-east": [
+        "hero.hit.south-east.0"
+      ],
+      "south": [
+        "hero.hit.south.0"
+      ],
+      "south-west": [
+        "hero.hit.south-west.0"
+      ],
+      "west": [
+        "hero.hit.west.0"
+      ],
+      "north-west": [
+        "hero.hit.north-west.0"
+      ],
+      "north": [
+        "hero.hit.north.0"
+      ],
+      "north-east": [
+        "hero.hit.north-east.0"
+      ]
+    }
+  },
+  "frames": {
+    "hero.idle.east.0": {
+      "id": "hero.idle.east.0",
+      "page": "hero",
+      "x": 2,
+      "y": 2,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "east",
+      "action": "idle",
+      "index": 0,
+      "duration": 250,
+      "source": "art/source/hero/{variant}/idle/east/0.png",
+      "contentHash": {
+        "normal": "e9c71540a604b394d956aca1de031796d6ccc2e26b77e1c649dd1f16598d176c",
+        "gold": "e5c8a7f4423026eaf6a6ce6669afd94875a4c7d4707c33f04bbb2386b354320c"
+      }
+    },
+    "hero.idle.south-east.0": {
+      "id": "hero.idle.south-east.0",
+      "page": "hero",
+      "x": 198,
+      "y": 2,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "south-east",
+      "action": "idle",
+      "index": 0,
+      "duration": 250,
+      "source": "art/source/hero/{variant}/idle/south-east/0.png",
+      "contentHash": {
+        "normal": "a395375702745f0c230ff831a3800363a07272dd71a5dc5634efef3642c7005a",
+        "gold": "dd32bc2b7d51722b789223877b5cf35c91ef5853078f73e1bb9dadbb4c2c20cc"
+      }
+    },
+    "hero.idle.south.0": {
+      "id": "hero.idle.south.0",
+      "page": "hero",
+      "x": 394,
+      "y": 2,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "south",
+      "action": "idle",
+      "index": 0,
+      "duration": 250,
+      "source": "art/source/hero/{variant}/idle/south/0.png",
+      "contentHash": {
+        "normal": "39a0b49d85c0ac04fb73c85f917e6271b3a9fd58b9a88373e21d4e76dc12b0c1",
+        "gold": "673f01b1bb139802536d59901dfb631a3ece0ad60bbb842a79b6925600ac91a6"
+      }
+    },
+    "hero.idle.south-west.0": {
+      "id": "hero.idle.south-west.0",
+      "page": "hero",
+      "x": 590,
+      "y": 2,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "south-west",
+      "action": "idle",
+      "index": 0,
+      "duration": 250,
+      "source": "art/source/hero/{variant}/idle/south-west/0.png",
+      "contentHash": {
+        "normal": "1c51ee46b45282c39855df2699816549f5f9af1b95cd3e457d41f71d6bde2ba4",
+        "gold": "123cf72ddb1e2ad3ff03fd054a3aac4242c96ae497c52f7f2a001eb00a24ccbe"
+      }
+    },
+    "hero.idle.west.0": {
+      "id": "hero.idle.west.0",
+      "page": "hero",
+      "x": 786,
+      "y": 2,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "west",
+      "action": "idle",
+      "index": 0,
+      "duration": 250,
+      "source": "art/source/hero/{variant}/idle/west/0.png",
+      "contentHash": {
+        "normal": "e7413430ac9a19b6ef3a3052df36400f1caf0d063a7005335bdfb14931976d0f",
+        "gold": "cfce601df1e28d7fa0f3c4db3c4fd411824afb756376900c7bcaee34d5c33113"
+      }
+    },
+    "hero.idle.north-west.0": {
+      "id": "hero.idle.north-west.0",
+      "page": "hero",
+      "x": 982,
+      "y": 2,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "north-west",
+      "action": "idle",
+      "index": 0,
+      "duration": 250,
+      "source": "art/source/hero/{variant}/idle/north-west/0.png",
+      "contentHash": {
+        "normal": "1ab84f6fa51413b589c088d01ae232ada39c80e63f48a748996ad97411ed346b",
+        "gold": "38e3b68b6d941a762f16d903890ffee34a5e7f43207015cadbb8ad58f3f1f456"
+      }
+    },
+    "hero.idle.north.0": {
+      "id": "hero.idle.north.0",
+      "page": "hero",
+      "x": 1178,
+      "y": 2,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "north",
+      "action": "idle",
+      "index": 0,
+      "duration": 250,
+      "source": "art/source/hero/{variant}/idle/north/0.png",
+      "contentHash": {
+        "normal": "69860143f287daf11f25ace05b631cdd0354b1a0682006aa7539075799e16233",
+        "gold": "5448f09f554d61be4f9b9b813a022079002faf9921f0e21df7a00d008fc1d2b1"
+      }
+    },
+    "hero.idle.north-east.0": {
+      "id": "hero.idle.north-east.0",
+      "page": "hero",
+      "x": 1374,
+      "y": 2,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "north-east",
+      "action": "idle",
+      "index": 0,
+      "duration": 250,
+      "source": "art/source/hero/{variant}/idle/north-east/0.png",
+      "contentHash": {
+        "normal": "23b1b2d1474b70a175097bf46f8a496aeeb95d02a3497dffa7e3f7579bfb5d3b",
+        "gold": "253fc322b91e4decfb4e3f2707be71dd0dc75f1e5bfcecb772fbe0324d0e4802"
+      }
+    },
+    "hero.run.east.0": {
+      "id": "hero.run.east.0",
+      "page": "hero",
+      "x": 2,
+      "y": 198,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "east",
+      "action": "run",
+      "index": 0,
+      "duration": 110,
+      "source": "art/source/hero/{variant}/run/east/0.png",
+      "contentHash": {
+        "normal": "98077befcd88635d9b21655f8243f0df8811b9b75897319fb4cffea7adec8464",
+        "gold": "3f963a03d6e947927b2f953c95e9c132f856fbe7e33dc3538f022bfbae262172"
+      },
+      "coreAnchorX": 96,
+      "coreAnchorY": 74,
+      "footAnchorX": 96,
+      "footAnchorY": 184,
+      "grounded": true,
+      "verticalLift": 0
+    },
+    "hero.run.south-east.0": {
+      "id": "hero.run.south-east.0",
+      "page": "hero",
+      "x": 198,
+      "y": 198,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "south-east",
+      "action": "run",
+      "index": 0,
+      "duration": 110,
+      "source": "art/source/hero/{variant}/run/south-east/0.png",
+      "contentHash": {
+        "normal": "cc6858eccd2fcf1d71615f019d399af7a292708130d83287a9ae54d26d14a68b",
+        "gold": "e34205b3db74b0580dc97f8837be0ca69f9b7706438827c0203692d1e5d8342d"
+      },
+      "coreAnchorX": 96,
+      "coreAnchorY": 75,
+      "footAnchorX": 96,
+      "footAnchorY": 184,
+      "grounded": true,
+      "verticalLift": 0
+    },
+    "hero.run.south.0": {
+      "id": "hero.run.south.0",
+      "page": "hero",
+      "x": 394,
+      "y": 198,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "south",
+      "action": "run",
+      "index": 0,
+      "duration": 110,
+      "source": "art/source/hero/{variant}/run/south/0.png",
+      "contentHash": {
+        "normal": "68fe9d3d5d28bf08c37351f33024ba1144e5aafa9eab6007a5b1b8e8d9fadbf9",
+        "gold": "f027e16b4ee539b7855c706460428d996a9e2b21959e4c342d44adc5b6d87694"
+      },
+      "coreAnchorX": 97,
+      "coreAnchorY": 73,
+      "footAnchorX": 96,
+      "footAnchorY": 184,
+      "grounded": true,
+      "verticalLift": 0
+    },
+    "hero.run.south-west.0": {
+      "id": "hero.run.south-west.0",
+      "page": "hero",
+      "x": 590,
+      "y": 198,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "south-west",
+      "action": "run",
+      "index": 0,
+      "duration": 110,
+      "source": "art/source/hero/{variant}/run/south-west/0.png",
+      "contentHash": {
+        "normal": "949677c02a1b434fff841950002ea3a4e942ba3fd772db02bf75c3e73dad8d35",
+        "gold": "b1eae7eeefbfff6546d6378648a3226b12841069a8d3873609ee6477714952b1"
+      },
+      "coreAnchorX": 96,
+      "coreAnchorY": 77,
+      "footAnchorX": 96,
+      "footAnchorY": 184,
+      "grounded": true,
+      "verticalLift": 0
+    },
+    "hero.run.west.0": {
+      "id": "hero.run.west.0",
+      "page": "hero",
+      "x": 786,
+      "y": 198,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "west",
+      "action": "run",
+      "index": 0,
+      "duration": 110,
+      "source": "art/source/hero/{variant}/run/west/0.png",
+      "contentHash": {
+        "normal": "5a0ac9b8ec12b5ad87e4287173551d8e5e9df5a9fe65e7512216edb334453bd6",
+        "gold": "6ce847507034ab160f3b2656114dd5f446cc7da39b3b771bf911f9456bc20274"
+      },
+      "coreAnchorX": 97,
+      "coreAnchorY": 76,
+      "footAnchorX": 96,
+      "footAnchorY": 184,
+      "grounded": true,
+      "verticalLift": 0
+    },
+    "hero.run.north-west.0": {
+      "id": "hero.run.north-west.0",
+      "page": "hero",
+      "x": 982,
+      "y": 198,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "north-west",
+      "action": "run",
+      "index": 0,
+      "duration": 110,
+      "source": "art/source/hero/{variant}/run/north-west/0.png",
+      "contentHash": {
+        "normal": "b67a9ee693ace715bb8079781d3d39269b2c4322e6a2afe65d0fcb19e05cf39a",
+        "gold": "884816cf90225ef7fe166ccc3fd63a397151eeee95d7fa4a56e50ab6435d9260"
+      },
+      "coreAnchorX": 96,
+      "coreAnchorY": 74,
+      "footAnchorX": 96,
+      "footAnchorY": 184,
+      "grounded": true,
+      "verticalLift": 0
+    },
+    "hero.run.north.0": {
+      "id": "hero.run.north.0",
+      "page": "hero",
+      "x": 1178,
+      "y": 198,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "north",
+      "action": "run",
+      "index": 0,
+      "duration": 110,
+      "source": "art/source/hero/{variant}/run/north/0.png",
+      "contentHash": {
+        "normal": "c36ed5fe2f62bfc7be7f28316fc1dcad308449ab48629d5c19d8f6111a008049",
+        "gold": "4fdcf37c0734731c1a516de6365a3cb9aa8a0a8d983778ebd9060f80a08900eb"
+      },
+      "coreAnchorX": 96,
+      "coreAnchorY": 74,
+      "footAnchorX": 96,
+      "footAnchorY": 184,
+      "grounded": true,
+      "verticalLift": 0
+    },
+    "hero.run.north-east.0": {
+      "id": "hero.run.north-east.0",
+      "page": "hero",
+      "x": 1374,
+      "y": 198,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "north-east",
+      "action": "run",
+      "index": 0,
+      "duration": 110,
+      "source": "art/source/hero/{variant}/run/north-east/0.png",
+      "contentHash": {
+        "normal": "57fb965e5b1674ef82deab0eaa59f866f5ef85b6a494364c639a1c77770be551",
+        "gold": "9e6c58f0cd3a656ed07b9b76238af64c0d314b0d9c4a580eef7f635692479611"
+      },
+      "coreAnchorX": 96,
+      "coreAnchorY": 75,
+      "footAnchorX": 96,
+      "footAnchorY": 184,
+      "grounded": true,
+      "verticalLift": 0
+    },
+    "hero.run.east.1": {
+      "id": "hero.run.east.1",
+      "page": "hero",
+      "x": 2,
+      "y": 394,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "east",
+      "action": "run",
+      "index": 1,
+      "duration": 110,
+      "source": "art/source/hero/{variant}/run/east/1.png",
+      "contentHash": {
+        "normal": "cb907520ec674f55e8ee8ea950e96771b60ba2ee91281e09c895b468011c95ab",
+        "gold": "f5a86b23fc7b3b78172cba6b74cdbaec46ccbe72f0fac1d54f5bae31f96caaf0"
+      },
+      "coreAnchorX": 97,
+      "coreAnchorY": 72,
+      "footAnchorX": 96,
+      "footAnchorY": 182,
+      "grounded": false,
+      "verticalLift": 2
+    },
+    "hero.run.south-east.1": {
+      "id": "hero.run.south-east.1",
+      "page": "hero",
+      "x": 198,
+      "y": 394,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "south-east",
+      "action": "run",
+      "index": 1,
+      "duration": 110,
+      "source": "art/source/hero/{variant}/run/south-east/1.png",
+      "contentHash": {
+        "normal": "3b87ebfc91f5e3d2a6f073aed2825137ff36c8af76c076ce1cb9ed08b518fa32",
+        "gold": "629c970e9c2500f7d50eae776228bf63d4e804ebd082579328ed465f76f75db1"
+      },
+      "coreAnchorX": 96,
+      "coreAnchorY": 73,
+      "footAnchorX": 96,
+      "footAnchorY": 182,
+      "grounded": false,
+      "verticalLift": 2
+    },
+    "hero.run.south.1": {
+      "id": "hero.run.south.1",
+      "page": "hero",
+      "x": 394,
+      "y": 394,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "south",
+      "action": "run",
+      "index": 1,
+      "duration": 110,
+      "source": "art/source/hero/{variant}/run/south/1.png",
+      "contentHash": {
+        "normal": "145e62a2ebb4fee54a5a17a79b2c4a337d41c73b43f993a1b87df9ca575d6b64",
+        "gold": "246d7651b8b7e3752a5ca0f113b0c64e4c6cd6eb8df36de7ec2e5ab08a125bcc"
+      },
+      "coreAnchorX": 97,
+      "coreAnchorY": 71,
+      "footAnchorX": 96,
+      "footAnchorY": 182,
+      "grounded": false,
+      "verticalLift": 2
+    },
+    "hero.run.south-west.1": {
+      "id": "hero.run.south-west.1",
+      "page": "hero",
+      "x": 590,
+      "y": 394,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "south-west",
+      "action": "run",
+      "index": 1,
+      "duration": 110,
+      "source": "art/source/hero/{variant}/run/south-west/1.png",
+      "contentHash": {
+        "normal": "ed8c6c0db56ee155009498681e1a732f1b68768d206777a7c96b50b56b636514",
+        "gold": "a92fd32e2fa0ad690847c35aef70a0c5f18fbe3c12e2ce1e34976c43f1295463"
+      },
+      "coreAnchorX": 97,
+      "coreAnchorY": 74,
+      "footAnchorX": 96,
+      "footAnchorY": 182,
+      "grounded": false,
+      "verticalLift": 2
+    },
+    "hero.run.west.1": {
+      "id": "hero.run.west.1",
+      "page": "hero",
+      "x": 786,
+      "y": 394,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "west",
+      "action": "run",
+      "index": 1,
+      "duration": 110,
+      "source": "art/source/hero/{variant}/run/west/1.png",
+      "contentHash": {
+        "normal": "c6a0f79087a23a1af86608253b299186d1ab6f89dcda2346e49c2b8caca03a1f",
+        "gold": "0dddbb559e4a836162b916d097c9914e89ad992e611e1707432bf8d6da4a5618"
+      },
+      "coreAnchorX": 96,
+      "coreAnchorY": 72,
+      "footAnchorX": 96,
+      "footAnchorY": 182,
+      "grounded": false,
+      "verticalLift": 2
+    },
+    "hero.run.north-west.1": {
+      "id": "hero.run.north-west.1",
+      "page": "hero",
+      "x": 982,
+      "y": 394,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "north-west",
+      "action": "run",
+      "index": 1,
+      "duration": 110,
+      "source": "art/source/hero/{variant}/run/north-west/1.png",
+      "contentHash": {
+        "normal": "f0c07f2c1a96bfbded0a3a2ed3da2b1e5305056e2fc5a13da862f69970487185",
+        "gold": "53aaa07c59e46a251cc0d5da87d92b0e3a26dda24f4b31bf1bc80dace40da14e"
+      },
+      "coreAnchorX": 96,
+      "coreAnchorY": 72,
+      "footAnchorX": 96,
+      "footAnchorY": 182,
+      "grounded": false,
+      "verticalLift": 2
+    },
+    "hero.run.north.1": {
+      "id": "hero.run.north.1",
+      "page": "hero",
+      "x": 1178,
+      "y": 394,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "north",
+      "action": "run",
+      "index": 1,
+      "duration": 110,
+      "source": "art/source/hero/{variant}/run/north/1.png",
+      "contentHash": {
+        "normal": "20964f433c8c7de64dad2a3740d2c26fe09e0fdd39e9d77eb3e345dc523e3824",
+        "gold": "212805780e520b9637d2d753597450dadf45660397f52c8740f0e9f00b2a0b8e"
+      },
+      "coreAnchorX": 96,
+      "coreAnchorY": 71,
+      "footAnchorX": 96,
+      "footAnchorY": 182,
+      "grounded": false,
+      "verticalLift": 2
+    },
+    "hero.run.north-east.1": {
+      "id": "hero.run.north-east.1",
+      "page": "hero",
+      "x": 1374,
+      "y": 394,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "north-east",
+      "action": "run",
+      "index": 1,
+      "duration": 110,
+      "source": "art/source/hero/{variant}/run/north-east/1.png",
+      "contentHash": {
+        "normal": "74fc13d3a49e37cbf8165e6b36563f9c742f59554d01705e270ea55f8f46c15c",
+        "gold": "c5fdd611ac9cd2f3a73931dc5488fcd80d8d4dbf023127c2097a3c8fcfb74e57"
+      },
+      "coreAnchorX": 97,
+      "coreAnchorY": 72,
+      "footAnchorX": 96,
+      "footAnchorY": 182,
+      "grounded": false,
+      "verticalLift": 2
+    },
+    "hero.sword.east.0": {
+      "id": "hero.sword.east.0",
+      "page": "hero",
+      "x": 2,
+      "y": 590,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "east",
+      "action": "sword",
+      "index": 0,
+      "duration": 300,
+      "source": "art/source/hero/{variant}/sword/east/0.png",
+      "contentHash": {
+        "normal": "72172165c676281068a352de492678182e258d16f63fa6109224dfdfb73fbde8",
+        "gold": "1c3f5a9412c33a4cf6a8cb38608ff90e1cbfac927d822381c32e01d4b1dc431c"
+      }
+    },
+    "hero.sword.south-east.0": {
+      "id": "hero.sword.south-east.0",
+      "page": "hero",
+      "x": 198,
+      "y": 590,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "south-east",
+      "action": "sword",
+      "index": 0,
+      "duration": 300,
+      "source": "art/source/hero/{variant}/sword/south-east/0.png",
+      "contentHash": {
+        "normal": "fa850a377b9268e12bcb0bed1679d182ffe80eed0e20dfc0ae3fe9d3699777bf",
+        "gold": "5c89da42c833db97b01f609a82a1bdea69e7cb3fe870e2efeed23993d81ab65b"
+      }
+    },
+    "hero.sword.south.0": {
+      "id": "hero.sword.south.0",
+      "page": "hero",
+      "x": 394,
+      "y": 590,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "south",
+      "action": "sword",
+      "index": 0,
+      "duration": 300,
+      "source": "art/source/hero/{variant}/sword/south/0.png",
+      "contentHash": {
+        "normal": "b917bff342bc2d613577a9ba3a3160961bf9d7eeb6b46ae85d1cc5c6ba81be43",
+        "gold": "94545de99ea06f5cbecaafb8605c046f301eca3096a8281dbf6a23e3a4c31b21"
+      }
+    },
+    "hero.sword.south-west.0": {
+      "id": "hero.sword.south-west.0",
+      "page": "hero",
+      "x": 590,
+      "y": 590,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "south-west",
+      "action": "sword",
+      "index": 0,
+      "duration": 300,
+      "source": "art/source/hero/{variant}/sword/south-west/0.png",
+      "contentHash": {
+        "normal": "5d06aadf504b1e2c75752056eca4c0b82514f31b31e7fc31fb802faaf06ad380",
+        "gold": "82ba8dfeb7d4a9a414c464603dcaa3218ce74c24bde83fdabcc737a651b733e2"
+      }
+    },
+    "hero.sword.west.0": {
+      "id": "hero.sword.west.0",
+      "page": "hero",
+      "x": 786,
+      "y": 590,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "west",
+      "action": "sword",
+      "index": 0,
+      "duration": 300,
+      "source": "art/source/hero/{variant}/sword/west/0.png",
+      "contentHash": {
+        "normal": "fd1355606a83818bb4901b56a893187b8e672742a40ddad620486c5ed8241c98",
+        "gold": "1631183530862d8f75c113563ccf40548d3049169cc940e3f8c3f7198a43dee9"
+      }
+    },
+    "hero.sword.north-west.0": {
+      "id": "hero.sword.north-west.0",
+      "page": "hero",
+      "x": 982,
+      "y": 590,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "north-west",
+      "action": "sword",
+      "index": 0,
+      "duration": 300,
+      "source": "art/source/hero/{variant}/sword/north-west/0.png",
+      "contentHash": {
+        "normal": "d864e041437ed393be79914012f2238d7e69cc72c7d46a5a52c9f25bbfc6ceff",
+        "gold": "41398e1a4c4a50e0a999a70e56937328dfe22ffaced801b5d3486b81765caac3"
+      }
+    },
+    "hero.sword.north.0": {
+      "id": "hero.sword.north.0",
+      "page": "hero",
+      "x": 1178,
+      "y": 590,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "north",
+      "action": "sword",
+      "index": 0,
+      "duration": 300,
+      "source": "art/source/hero/{variant}/sword/north/0.png",
+      "contentHash": {
+        "normal": "d1e3d1deaca9aaf5fc5a50c56e4470bc4335b3f25b279fb4f7c8fa8479bd449f",
+        "gold": "d85542ec4ea5bbb78998274305fb4ece8ee6e86999e0823ca2aca8ad993c50e5"
+      }
+    },
+    "hero.sword.north-east.0": {
+      "id": "hero.sword.north-east.0",
+      "page": "hero",
+      "x": 1374,
+      "y": 590,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "north-east",
+      "action": "sword",
+      "index": 0,
+      "duration": 300,
+      "source": "art/source/hero/{variant}/sword/north-east/0.png",
+      "contentHash": {
+        "normal": "790e18b5593be38dd685a2a74e1752e23ff306fe8638801e654aac0731597c33",
+        "gold": "ab083fa635d935426f1073b1753d2510af58f0f7fe9266f17e03de953047aad9"
+      }
+    },
+    "hero.gun.east.0": {
+      "id": "hero.gun.east.0",
+      "page": "hero",
+      "x": 2,
+      "y": 786,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "east",
+      "action": "gun",
+      "index": 0,
+      "duration": 300,
+      "source": "art/source/hero/{variant}/gun/east/0.png",
+      "contentHash": {
+        "normal": "2ae940bb15e9108e20886a29b2859ad036c1a77689edec791751052b15d5803f",
+        "gold": "8ef4e2a310a754a60412a67af60a018b8942b06e3fc1ada3e62d5923b0055ce7"
+      }
+    },
+    "hero.gun.south-east.0": {
+      "id": "hero.gun.south-east.0",
+      "page": "hero",
+      "x": 198,
+      "y": 786,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "south-east",
+      "action": "gun",
+      "index": 0,
+      "duration": 300,
+      "source": "art/source/hero/{variant}/gun/south-east/0.png",
+      "contentHash": {
+        "normal": "4e866b75c8de59d099b2991bc8d6068646bc1f2bed613fa65ba284010bc3363f",
+        "gold": "9f134f0436532feb01c4c82c03331622c463cdfbc0e2d030ae13586bc6c150ee"
+      }
+    },
+    "hero.gun.south.0": {
+      "id": "hero.gun.south.0",
+      "page": "hero",
+      "x": 394,
+      "y": 786,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "south",
+      "action": "gun",
+      "index": 0,
+      "duration": 300,
+      "source": "art/source/hero/{variant}/gun/south/0.png",
+      "contentHash": {
+        "normal": "8b0a8679f100c8ac2284837066da29e1083af4e1d1c962b3d30c32712daaed17",
+        "gold": "6ca7210f6639bea99372a0a311dee364b6b98565b1e551b94bca1eb5d30cdc60"
+      }
+    },
+    "hero.gun.south-west.0": {
+      "id": "hero.gun.south-west.0",
+      "page": "hero",
+      "x": 590,
+      "y": 786,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "south-west",
+      "action": "gun",
+      "index": 0,
+      "duration": 300,
+      "source": "art/source/hero/{variant}/gun/south-west/0.png",
+      "contentHash": {
+        "normal": "aceb27f3a67f785521893092ff0a8ad7cbd6239cb431913ae1b6a4eb2c3d7fcd",
+        "gold": "ee4dd5e2671a7c278991ff631b9b55ea64360551d197da7666337cb7bc74b1fc"
+      }
+    },
+    "hero.gun.west.0": {
+      "id": "hero.gun.west.0",
+      "page": "hero",
+      "x": 786,
+      "y": 786,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "west",
+      "action": "gun",
+      "index": 0,
+      "duration": 300,
+      "source": "art/source/hero/{variant}/gun/west/0.png",
+      "contentHash": {
+        "normal": "b2dc8a96327ec5f732aa75d38ea0941a224f8bcb6b4b04ce8942818e73652936",
+        "gold": "501f07114ddf8e91f8bf7a97c376303e574a64cd02c4fa5fcbc08aa889c24ee6"
+      }
+    },
+    "hero.gun.north-west.0": {
+      "id": "hero.gun.north-west.0",
+      "page": "hero",
+      "x": 982,
+      "y": 786,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "north-west",
+      "action": "gun",
+      "index": 0,
+      "duration": 300,
+      "source": "art/source/hero/{variant}/gun/north-west/0.png",
+      "contentHash": {
+        "normal": "f6e6e7d6e1d1a73af3f37906cce36724e6b7d97e9fceef24089c7572c8fcaecc",
+        "gold": "a2745c977219176b096ce89686f8d13c4fcfa0eb0d3fe37ff49f0b5937cbcce6"
+      }
+    },
+    "hero.gun.north.0": {
+      "id": "hero.gun.north.0",
+      "page": "hero",
+      "x": 1178,
+      "y": 786,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "north",
+      "action": "gun",
+      "index": 0,
+      "duration": 300,
+      "source": "art/source/hero/{variant}/gun/north/0.png",
+      "contentHash": {
+        "normal": "491c875095cfbc7c9e4a7d4a043ae068844892c60e1e32625495622e986ae3bd",
+        "gold": "1be9951fe06e6f74572ea361b7624d90cd9a84e83db71e4b1b7605a1db037271"
+      }
+    },
+    "hero.gun.north-east.0": {
+      "id": "hero.gun.north-east.0",
+      "page": "hero",
+      "x": 1374,
+      "y": 786,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "north-east",
+      "action": "gun",
+      "index": 0,
+      "duration": 300,
+      "source": "art/source/hero/{variant}/gun/north-east/0.png",
+      "contentHash": {
+        "normal": "ba338343e85edb4e8e92c2c34aaa8f3a35dbe7abb909dfdac2aba2ab39e784df",
+        "gold": "1727cd947aeaa9bdd63d884a3c0b80670c9705d474569790024e5ff1bd1bda96"
+      }
+    },
+    "hero.hit.east.0": {
+      "id": "hero.hit.east.0",
+      "page": "hero",
+      "x": 2,
+      "y": 982,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "east",
+      "action": "hit",
+      "index": 0,
+      "duration": 180,
+      "source": "art/source/hero/{variant}/hit/east/0.png",
+      "contentHash": {
+        "normal": "9ef9158ae1b53ccb35b8c1325549e5b85f45022a5b45ef8965bc8b4bea7afba2",
+        "gold": "7ebd63350a4bd12cd60ff44866e9b4f75d0b9aa3a057b8451538f93662241cf9"
+      }
+    },
+    "hero.hit.south-east.0": {
+      "id": "hero.hit.south-east.0",
+      "page": "hero",
+      "x": 198,
+      "y": 982,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "south-east",
+      "action": "hit",
+      "index": 0,
+      "duration": 180,
+      "source": "art/source/hero/{variant}/hit/south-east/0.png",
+      "contentHash": {
+        "normal": "21054b3104109cae1fc3d1620d962eadd1eb7ccf21d4e9fbecefb945f7662194",
+        "gold": "f1e347864323384b2b81cdfd5d15b2303f5e4d9539bb27d9be85c1bd5ffe411a"
+      }
+    },
+    "hero.hit.south.0": {
+      "id": "hero.hit.south.0",
+      "page": "hero",
+      "x": 394,
+      "y": 982,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "south",
+      "action": "hit",
+      "index": 0,
+      "duration": 180,
+      "source": "art/source/hero/{variant}/hit/south/0.png",
+      "contentHash": {
+        "normal": "2f45f5d9bd6906d285e587f5bd9e00487a64646e0869e7598d14626ce3d22f7c",
+        "gold": "88d4680d1df9844b83fb6aabf0cb4160949ade5200fb54540a4f6de56af07589"
+      }
+    },
+    "hero.hit.south-west.0": {
+      "id": "hero.hit.south-west.0",
+      "page": "hero",
+      "x": 590,
+      "y": 982,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "south-west",
+      "action": "hit",
+      "index": 0,
+      "duration": 180,
+      "source": "art/source/hero/{variant}/hit/south-west/0.png",
+      "contentHash": {
+        "normal": "11443c9afb0deb510b39a66a528ef491d00aea54370966f76167ab747a2123d2",
+        "gold": "23012c532bc21550a27b05116471a7d211c8c1c14971a1270070b3425a5e70f1"
+      }
+    },
+    "hero.hit.west.0": {
+      "id": "hero.hit.west.0",
+      "page": "hero",
+      "x": 786,
+      "y": 982,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "west",
+      "action": "hit",
+      "index": 0,
+      "duration": 180,
+      "source": "art/source/hero/{variant}/hit/west/0.png",
+      "contentHash": {
+        "normal": "226ef8d29c05a0a128039e8a8d24c8c8e4c8ecca124d73bde327d406dc5ead80",
+        "gold": "a4ef7c4216876dba8062b5596d49e32015b6f1b052560e99b729fe90c2d0a94d"
+      }
+    },
+    "hero.hit.north-west.0": {
+      "id": "hero.hit.north-west.0",
+      "page": "hero",
+      "x": 982,
+      "y": 982,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "north-west",
+      "action": "hit",
+      "index": 0,
+      "duration": 180,
+      "source": "art/source/hero/{variant}/hit/north-west/0.png",
+      "contentHash": {
+        "normal": "80e63b6c3bb8cbc2edc3b25f8a3996c2228336f08c0831a36da3ba5028c78981",
+        "gold": "6db8918f372769111e97bf6f2a6aa2d1ddaf3f06f165dc8648d20ad8e8605686"
+      }
+    },
+    "hero.hit.north.0": {
+      "id": "hero.hit.north.0",
+      "page": "hero",
+      "x": 1178,
+      "y": 982,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "north",
+      "action": "hit",
+      "index": 0,
+      "duration": 180,
+      "source": "art/source/hero/{variant}/hit/north/0.png",
+      "contentHash": {
+        "normal": "ebdccff1b9e474ef9701e4f1468872035ea185f6019d32cdbe82e70867a2fc9f",
+        "gold": "2e578664cbaa87c550322dd3d3d6dd5d88cfad6d2a975fafd045fd576541528b"
+      }
+    },
+    "hero.hit.north-east.0": {
+      "id": "hero.hit.north-east.0",
+      "page": "hero",
+      "x": 1374,
+      "y": 982,
+      "width": 192,
+      "height": 192,
+      "pivotX": 96,
+      "pivotY": 184,
+      "direction": "north-east",
+      "action": "hit",
+      "index": 0,
+      "duration": 180,
+      "source": "art/source/hero/{variant}/hit/north-east/0.png",
+      "contentHash": {
+        "normal": "78777f932a2ee0a6d83eefbee2f7039b76d2c7fc880ac4aa2b37c90578f699bb",
+        "gold": "fbf4f928df17acdbd79a3a14dc7ee5500aea974ecbc049835cf707a9d304eac3"
+      }
+    }
+  },
+  "weaponLayers": {
+    "sword": {
+      "renderer": "image",
+      "image": "./assets/hero-weapon-sword.png",
+      "width": 128,
+      "height": 40,
+      "handleX": 24,
+      "handleY": 20,
+      "scale": 0.55,
+      "originX": 0,
+      "originY": -40,
+      "origins": {
+        "east": {
+          "x": 11,
+          "y": -30
+        },
+        "south-east": {
+          "x": 16,
+          "y": -29
+        },
+        "south": {
+          "x": 0,
+          "y": -30
+        },
+        "south-west": {
+          "x": -16,
+          "y": -29
+        },
+        "west": {
+          "x": -11,
+          "y": -30
+        },
+        "north-west": {
+          "x": -11,
+          "y": -20
+        },
+        "north": {
+          "x": 0,
+          "y": -21
+        },
+        "north-east": {
+          "x": 11,
+          "y": -20
+        }
+      },
+      "behindDirections": [
+        "north-west",
+        "north",
+        "north-east"
+      ],
+      "vfx": "existing-sword-arc"
+    },
+    "gun": {
+      "renderer": "image",
+      "image": "./assets/hero-weapon-gun.png",
+      "width": 96,
+      "height": 48,
+      "handleX": 21,
+      "handleY": 29,
+      "scale": 0.62,
+      "originX": 0,
+      "originY": -40,
+      "origins": {
+        "east": {
+          "x": 11,
+          "y": -30
+        },
+        "south-east": {
+          "x": 16,
+          "y": -29
+        },
+        "south": {
+          "x": 0,
+          "y": -30
+        },
+        "south-west": {
+          "x": -16,
+          "y": -29
+        },
+        "west": {
+          "x": -11,
+          "y": -30
+        },
+        "north-west": {
+          "x": -11,
+          "y": -20
+        },
+        "north": {
+          "x": 0,
+          "y": -21
+        },
+        "north-east": {
+          "x": 11,
+          "y": -20
+        }
+      },
+      "behindDirections": [
+        "north-west",
+        "north",
+        "north-east"
+      ],
+      "vfx": "existing-tracer-and-hit"
+    }
+  },
+  "validation": {
+    "edgePadding": 2,
+    "footTolerance": 2,
+    "allowedDuplicateDirections": [],
+    "requireIndependentDirections": true,
+    "runCoreAnchorXTolerance": 1,
+    "runFootAnchorXTolerance": 2,
+    "runVerticalBob": 2
+  },
+  "provenance": {
+    "immutableOriginals": [
+      "./art/reference/hero/protagonist-character-sheet-v1.0.png",
+      "./art/reference/hero/protagonist-sprite-spec-v1.0.png",
+      "./docs/Yu_sokai_protagonist_character_spec_v1.0.md"
+    ],
+    "generatedSources": [
+      "./art/source/hero/_generated/official-v1"
+    ],
+    "directionOrders": {
+      "cardinal": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "diagonal": [
+        "south-east",
+        "north-east",
+        "north-west",
+        "south-west"
+      ]
+    },
+    "construction": {
+      "directions": "eight independently authored sprites; no horizontal reflection or missing-direction reconstruction",
+      "awakened": "fixed masks and fixed gold palette over normal frames; identical alpha geometry",
+      "effects": "sword arc, muzzle flash, projectiles, and hit sparks remain Canvas VFX"
+    }
+  }
+}

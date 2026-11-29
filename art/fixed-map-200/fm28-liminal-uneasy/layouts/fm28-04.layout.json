@@ -1,0 +1,1917 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM28-04",
+  "id": "fm28-04",
+  "name": "閉鎖された病院",
+  "description": "順番表の点いたままの待合ホール、バリケードで塞がれた廊下、同じ病室の列。清潔なまま止められた建物の南で、殺菌灯だけが光っている。",
+  "tags": [
+    "fixed-map-200",
+    "fm-28",
+    "liminal",
+    "hospital",
+    "closed",
+    "ward",
+    "barricade"
+  ],
+  "visualScene": "fm28-04-told-to-stop",
+  "spawn": {
+    "x": 41,
+    "y": 6
+  },
+  "legend": {
+    "floor": {
+      "E": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#ffffff",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.35,
+            "value": 1.209
+          }
+        }
+      },
+      "G": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#c2c3c4",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.35,
+            "value": 1.209
+          }
+        }
+      },
+      "K": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#dffdf2",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.35,
+            "value": 1.209
+          }
+        }
+      },
+      "L": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#c8e8db",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.35,
+            "value": 1.209
+          }
+        }
+      },
+      "M": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#b4dac1",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.35,
+            "value": 1.209
+          }
+        }
+      },
+      "N": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#9fc8af",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.35,
+            "value": 1.209
+          }
+        }
+      },
+      "O": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#bde8f9",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.35,
+            "value": 1.209
+          }
+        }
+      },
+      "d": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-concrete",
+        "appearance": {
+          "tint": "#7d7d81",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.35,
+            "value": 1.424
+          }
+        }
+      },
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-concrete",
+        "appearance": {
+          "tint": "#bf7468",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.35,
+            "value": 1.424
+          }
+        }
+      }
+    },
+    "wall": {
+      "Ñ": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-concrete",
+        "appearance": {
+          "tint": "#464763",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.35,
+            "value": 0.937
+          }
+        }
+      },
+      "Ó": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-concrete",
+        "appearance": {
+          "tint": "#c7eee3",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.35,
+            "value": 2
+          }
+        }
+      },
+      "Ô": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-concrete",
+        "appearance": {
+          "tint": "#f6fefd",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.35,
+            "value": 2
+          }
+        }
+      },
+      "ì": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-metal",
+        "appearance": {
+          "tint": "#ffffff",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.35,
+            "value": 2
+          }
+        }
+      },
+      "ö": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-deep-water-as-wall",
+        "appearance": {
+          "tint": "#4b5c87",
+          "hsv": {
+            "hue": 0,
+            "saturation": 0.35,
+            "value": 2
+          }
+        }
+      }
+    },
+    "object": {
+      "2": {
+        "asset": "core:obstacle-safety-barricade",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "metal": "#8a8e94",
+            "secondary": "#c8ccd0",
+            "panel": "#d8d6c4",
+            "light": "#fff0c0",
+            "warning": "#e0902a",
+            "emissive": "#fff0c0",
+            "outline": "#1c1c22"
+          }
+        }
+      },
+      "6": {
+        "asset": "core:obstacle-stone-column",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#dcdcd6",
+            "surface": "#f0f0ea",
+            "trim": "#a0a09a",
+            "fabric": "#dcdcd6"
+          }
+        }
+      },
+      "D": {
+        "asset": "core:obstacle-filing-cabinet",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8e949c",
+            "surface": "#b4bac2",
+            "trim": "#555b64",
+            "fabric": "#7a8088"
+          }
+        }
+      },
+      "Q": {
+        "asset": "core:obstacle-bench",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#4e6e9a",
+            "surface": "#6c8ebc",
+            "trim": "#2e4260",
+            "fabric": "#4e6e9a"
+          }
+        }
+      },
+      "U": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable",
+        "appearance": {
+          "palette": {
+            "body": "#4e6e9a",
+            "surface": "#6c8ebc",
+            "trim": "#2e4260",
+            "fabric": "#4e6e9a"
+          }
+        }
+      },
+      "W": {
+        "asset": "core:obstacle-chair",
+        "collision": "passable",
+        "appearance": {
+          "palette": {
+            "body": "#6a727e",
+            "surface": "#8a929e",
+            "trim": "#40464e",
+            "fabric": "#6a727e"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:obstacle-long-table",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#cfcfc8",
+            "surface": "#ecece6",
+            "trim": "#8a8a84",
+            "fabric": "#cfcfc8"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:obstacle-cupboard",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#7a4e34",
+            "surface": "#9a6a48",
+            "trim": "#c8a24a",
+            "fabric": "#7a4e34"
+          }
+        }
+      },
+      "k": {
+        "asset": "core:obstacle-medical-bed",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#dfe6e6",
+            "surface": "#f2f6f6",
+            "trim": "#7a8a8a",
+            "fabric": "#cfe0dc"
+          }
+        }
+      },
+      "l": {
+        "asset": "core:obstacle-lab-bench",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#cfd6d6",
+            "surface": "#e8eeee",
+            "trim": "#7a8686",
+            "fabric": "#aebcbc"
+          }
+        }
+      },
+      "m": {
+        "asset": "core:obstacle-scanner",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#dfe6e6",
+            "surface": "#f2f6f6",
+            "trim": "#7a8a8a",
+            "fabric": "#9ab4b4"
+          }
+        }
+      },
+      "n": {
+        "asset": "core:obstacle-surgery-console",
+        "collision": "passable",
+        "appearance": {
+          "palette": {
+            "body": "#cfd6d6",
+            "surface": "#e8eeee",
+            "trim": "#7a8686",
+            "fabric": "#8aa4a4"
+          }
+        }
+      },
+      "o": {
+        "asset": "core:obstacle-cleanroom-locker",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#d4dcdc",
+            "surface": "#eef2f2",
+            "trim": "#7e8c8c",
+            "fabric": "#a4b8b8"
+          }
+        }
+      },
+      "p": {
+        "asset": "core:obstacle-cryo-pod",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#cfd6d6",
+            "surface": "#e8eeee",
+            "trim": "#7a8686",
+            "fabric": "#8cc4c4"
+          }
+        }
+      },
+      "w": {
+        "asset": "core:obstacle-street-kiosk",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#5a7aa0",
+            "surface": "#9ab4d4",
+            "trim": "#34455e",
+            "metal": "#8a949e",
+            "fabric": "#5a7aa0",
+            "leaf": "#4c7a5a",
+            "stem": "#5e4a36",
+            "petal": "#e4b0a0",
+            "flowerCenter": "#f0e0a0",
+            "thorn": "#5a5a5a",
+            "outline": "#1c1c24"
+          }
+        }
+      },
+      "<": {
+        "asset": "core:obstacle-crate-stack",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8a6a48",
+            "surface": "#a8845e",
+            "trim": "#5a4430",
+            "fabric": "#8a6a48"
+          }
+        }
+      },
+      "=": {
+        "asset": "core:obstacle-cargo-crate",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "metal": "#a8885e",
+            "secondary": "#c4a47a",
+            "panel": "#8a6c48",
+            "light": "#e0c89c",
+            "warning": "#d8a832",
+            "emissive": "#e0c89c",
+            "outline": "#3a2c1c"
+          }
+        }
+      },
+      ">": {
+        "asset": "core:obstacle-pallet-stack",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "metal": "#9a7a52",
+            "secondary": "#b8966a",
+            "panel": "#7a6040",
+            "light": "#d8bc90",
+            "warning": "#d8a832",
+            "emissive": "#d8bc90",
+            "outline": "#3a2c1c"
+          }
+        }
+      },
+      "^": {
+        "asset": "core:obstacle-handcart",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8a929c",
+            "surface": "#aab2bc",
+            "trim": "#4e545c",
+            "fabric": "#8a929c"
+          }
+        }
+      }
+    },
+    "decoration": {
+      "3": {
+        "asset": "core:decor-rubble",
+        "appearance": {
+          "palette": {
+            "base": "#6a6e78",
+            "secondary": "#8a8e98",
+            "line": "#2a2e36",
+            "accent": "#aab0b8"
+          }
+        }
+      },
+      "4": {
+        "asset": "core:decor-torn-drape",
+        "appearance": {
+          "palette": {
+            "base": "#7a2e3a",
+            "secondary": "#a04656",
+            "line": "#4a1a22",
+            "accent": "#c07a86"
+          }
+        }
+      },
+      "H": {
+        "asset": "core:decor-signboard",
+        "appearance": {
+          "palette": {
+            "base": "#2e6a4c",
+            "secondary": "#4a8a6a",
+            "line": "#e8f4ec",
+            "accent": "#a8e0b8",
+            "emissive": "#b8f4c8"
+          }
+        }
+      },
+      "J": {
+        "asset": "core:decor-escape-marker",
+        "appearance": {
+          "palette": {
+            "base": "#2c8a5c",
+            "secondary": "#46a878",
+            "line": "#f4fff8",
+            "accent": "#b8f4cc",
+            "emissive": "#b8f4cc"
+          }
+        }
+      },
+      "L": {
+        "asset": "core:decor-floor-guidance",
+        "appearance": {
+          "palette": {
+            "base": "#d8b838",
+            "secondary": "#f0d458",
+            "line": "#fff4b8",
+            "accent": "#e8c840"
+          }
+        }
+      },
+      "R": {
+        "asset": "core:decor-newspaper",
+        "appearance": {
+          "palette": {
+            "base": "#c8c4b8",
+            "secondary": "#e4e0d4",
+            "line": "#5a5a60",
+            "accent": "#9a9aa0"
+          }
+        }
+      },
+      "S": {
+        "asset": "core:decor-cardboard-stack",
+        "appearance": {
+          "palette": {
+            "base": "#a8885e",
+            "secondary": "#c4a47a",
+            "line": "#6a5238",
+            "accent": "#d8bc90"
+          }
+        }
+      },
+      "T": {
+        "asset": "core:decor-trash-bag",
+        "appearance": {
+          "palette": {
+            "base": "#3a3c46",
+            "secondary": "#585c6a",
+            "line": "#1e2028",
+            "accent": "#6a6e7a"
+          }
+        }
+      },
+      "U": {
+        "asset": "core:decor-security-camera",
+        "appearance": {
+          "palette": {
+            "base": "#6a727c",
+            "secondary": "#8a929c",
+            "line": "#2a3038",
+            "accent": "#d84a3c",
+            "emissive": "#ff6a5a"
+          }
+        }
+      },
+      "V": {
+        "asset": "core:decor-monitor-screen",
+        "appearance": {
+          "palette": {
+            "base": "#3a424c",
+            "secondary": "#5a626c",
+            "line": "#cfeaff",
+            "accent": "#8ac4e8",
+            "emissive": "#bfe4ff"
+          }
+        }
+      },
+      "W": {
+        "asset": "core:decor-monitor-screen",
+        "appearance": {
+          "palette": {
+            "base": "#2a2e36",
+            "secondary": "#3a424c",
+            "line": "#4a5260",
+            "accent": "#5a626c"
+          }
+        }
+      },
+      "Z": {
+        "asset": "core:decor-potted-plant",
+        "appearance": {
+          "palette": {
+            "body": "#8a6a52",
+            "leaf": "#4e8a50",
+            "stem": "#6a8e5a",
+            "petal": "#e4c0c8",
+            "flowerCenter": "#f0e4a0",
+            "thorn": "#4a5a46",
+            "outline": "#1c2018"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:decor-traffic-cone",
+        "appearance": {
+          "palette": {
+            "base": "#e0702a",
+            "secondary": "#f08a42",
+            "line": "#f4f0e0",
+            "accent": "#f4a860"
+          }
+        }
+      },
+      "j": {
+        "asset": "core:decor-medical-supplies",
+        "appearance": {
+          "palette": {
+            "base": "#e8eeee",
+            "secondary": "#f6fafa",
+            "line": "#7a8a8a",
+            "accent": "#d8584c"
+          }
+        }
+      },
+      "k": {
+        "asset": "core:decor-sterilizer-light",
+        "appearance": {
+          "palette": {
+            "base": "#cfd6d6",
+            "secondary": "#e8eeee",
+            "line": "#7a8686",
+            "accent": "#aef0ff",
+            "emissive": "#bff4ff"
+          }
+        }
+      },
+      "l": {
+        "asset": "core:decor-glass-shards",
+        "appearance": {
+          "palette": {
+            "base": "#9ac4d8",
+            "secondary": "#c4e4f0",
+            "line": "#5a8aa0",
+            "accent": "#e8f6fc"
+          }
+        }
+      },
+      "m": {
+        "asset": "core:decor-data-sheet",
+        "appearance": {
+          "palette": {
+            "metal": "#cfd6dc",
+            "secondary": "#e8eef2",
+            "panel": "#8aa0b4",
+            "light": "#d8f0ff",
+            "warning": "#8a98a8",
+            "emissive": "#d8f0ff",
+            "outline": "#2a3038"
+          }
+        }
+      },
+      "n": {
+        "asset": "core:decor-book-stack",
+        "appearance": {
+          "palette": {
+            "base": "#7a5a6a",
+            "secondary": "#9a7a8a",
+            "line": "#e8d8b8",
+            "accent": "#d8b878"
+          }
+        }
+      },
+      "q": {
+        "asset": "core:decor-cup",
+        "appearance": {
+          "palette": {
+            "base": "#d8d4c4",
+            "secondary": "#eeeadc",
+            "line": "#7a7a74",
+            "accent": "#b8c4cc"
+          }
+        }
+      },
+      "r": {
+        "asset": "core:decor-bottle",
+        "appearance": {
+          "palette": {
+            "base": "#4e8a6a",
+            "secondary": "#6eaa8a",
+            "line": "#c8d0d8",
+            "accent": "#d86a52"
+          }
+        }
+      },
+      "t": {
+        "asset": "core:decor-hazard-symbol",
+        "appearance": {
+          "palette": {
+            "metal": "#d8a832",
+            "secondary": "#f0c850",
+            "panel": "#2a2a30",
+            "light": "#fff0b0",
+            "warning": "#d8a832",
+            "emissive": "#fff0b0",
+            "outline": "#1c1c22"
+          }
+        }
+      },
+      "u": {
+        "asset": "core:decor-warning-stripe",
+        "appearance": {
+          "palette": {
+            "metal": "#d8b832",
+            "secondary": "#f0d452",
+            "panel": "#2a2a30",
+            "light": "#fff0b0",
+            "warning": "#d8b832",
+            "emissive": "#fff0b0",
+            "outline": "#1c1c22"
+          }
+        }
+      },
+      "w": {
+        "asset": "core:decor-cable-bundle",
+        "appearance": {
+          "palette": {
+            "metal": "#3a3c46",
+            "secondary": "#585c6a",
+            "panel": "#1e2028",
+            "light": "#8aa0b4",
+            "warning": "#d8a832",
+            "emissive": "#8aa0b4",
+            "outline": "#1c1c22"
+          }
+        }
+      },
+      ":": {
+        "asset": "core:decor-holo-screen",
+        "appearance": {
+          "palette": {
+            "base": "#3a424c",
+            "secondary": "#5a626c",
+            "line": "#bfeaff",
+            "accent": "#8ac4e8",
+            "emissive": "#bff4ff"
+          }
+        }
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm28",
+    "name": "Fixed Map 200 FM28 — Liminal / Uneasy",
+    "version": "1.0.0",
+    "author": "Yu Sokai Action Project",
+    "description": "FM-28 Liminal / Uneasy theme pack: ten authored fixed-tile maps of everyday public places with the people taken out — a night mall, a yellow underground passage, an empty hotel, a closed hospital, a school at night, a subway platform with a waiting train, an old municipal pool, a vast car park, an endless office and a suburb where only the rain falls.",
+    "features": [
+      "core-procedural-assets-v1"
+    ]
+  },
+  "scene": {
+    "id": "fm28-04-told-to-stop",
+    "name": "閉鎖された病院 — 止められた建物",
+    "description": "Green-white tubes over mint tile, a waiting hall with its ticket display still lit, a corridor taped off with amber warnings, and a sterilising lamp burning in a clean operating suite.",
+    "coreStyle": {
+      "theme": "core:scene-laboratory-facility",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#4a6a60",
+        "secondary": "#a8d0c4",
+        "line": "#e8ecf0",
+        "accent": "#aeeeff",
+        "emissive": "#e8fff6",
+        "outline": "#16161e",
+        "body": "#8a8e98",
+        "surface": "#d8efe8",
+        "trim": "#4a4e58",
+        "metal": "#8e949c",
+        "fabric": "#7a8090",
+        "detail": "#b8bec8",
+        "leaf": "#4a7a4c",
+        "stem": "#6a5a42",
+        "petal": "#e0b8b8",
+        "light": "#e8fff6"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#b0c8c4",
+      "ambientIntensity": 0.36,
+      "lights": [
+        {
+          "x": 36.5,
+          "y": 12.5,
+          "radius": 9,
+          "color": "#d8fff0",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 46.5,
+          "y": 12.5,
+          "radius": 9,
+          "color": "#d8fff0",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 41.5,
+          "y": 6,
+          "radius": 6,
+          "color": "#e8fff6",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 41.5,
+          "y": 24.5,
+          "radius": 6,
+          "color": "#d8fff0",
+          "intensity": 0.42,
+          "falloff": "smooth"
+        },
+        {
+          "x": 41.5,
+          "y": 30.5,
+          "radius": 7,
+          "color": "#ffb040",
+          "intensity": 0.5,
+          "falloff": "smooth",
+          "flicker": 0.1
+        },
+        {
+          "x": 41.5,
+          "y": 38.5,
+          "radius": 6,
+          "color": "#cfe8e0",
+          "intensity": 0.28,
+          "falloff": "smooth"
+        },
+        {
+          "x": 8.5,
+          "y": 13.5,
+          "radius": 7,
+          "color": "#d8fff0",
+          "intensity": 0.38,
+          "falloff": "smooth"
+        },
+        {
+          "x": 18.5,
+          "y": 13.5,
+          "radius": 7,
+          "color": "#d8fff0",
+          "intensity": 0.38,
+          "falloff": "smooth"
+        },
+        {
+          "x": 64.5,
+          "y": 13.5,
+          "radius": 7,
+          "color": "#d8fff0",
+          "intensity": 0.38,
+          "falloff": "smooth"
+        },
+        {
+          "x": 74.5,
+          "y": 13.5,
+          "radius": 7,
+          "color": "#d8fff0",
+          "intensity": 0.38,
+          "falloff": "smooth"
+        },
+        {
+          "x": 15.5,
+          "y": 20.5,
+          "radius": 7,
+          "color": "#fff4d8",
+          "intensity": 0.55,
+          "falloff": "smooth"
+        },
+        {
+          "x": 8.5,
+          "y": 7.5,
+          "radius": 4,
+          "color": "#9ab0b0",
+          "intensity": 0.14,
+          "falloff": "smooth"
+        },
+        {
+          "x": 21.5,
+          "y": 7.5,
+          "radius": 4,
+          "color": "#9ab0b0",
+          "intensity": 0.14,
+          "falloff": "smooth"
+        },
+        {
+          "x": 8.5,
+          "y": 20.5,
+          "radius": 4,
+          "color": "#9ab0b0",
+          "intensity": 0.14,
+          "falloff": "smooth"
+        },
+        {
+          "x": 21.5,
+          "y": 20.5,
+          "radius": 4,
+          "color": "#9ab0b0",
+          "intensity": 0.14,
+          "falloff": "smooth"
+        },
+        {
+          "x": 64.5,
+          "y": 7.5,
+          "radius": 7,
+          "color": "#c0e8ff",
+          "intensity": 0.42,
+          "falloff": "smooth"
+        },
+        {
+          "x": 75.5,
+          "y": 7.5,
+          "radius": 7,
+          "color": "#b0d0ff",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 64.5,
+          "y": 20.5,
+          "radius": 7,
+          "color": "#e8fff0",
+          "intensity": 0.4,
+          "falloff": "smooth"
+        },
+        {
+          "x": 2.5,
+          "y": 20.5,
+          "radius": 6,
+          "color": "#d0f0e0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 81.5,
+          "y": 20.5,
+          "radius": 6,
+          "color": "#d0f0e0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 2.5,
+          "y": 30.5,
+          "radius": 6,
+          "color": "#d0f0e0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 81.5,
+          "y": 30.5,
+          "radius": 6,
+          "color": "#d0f0e0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 2.5,
+          "y": 40.5,
+          "radius": 6,
+          "color": "#d0f0e0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 81.5,
+          "y": 40.5,
+          "radius": 6,
+          "color": "#d0f0e0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 2.5,
+          "y": 50.5,
+          "radius": 6,
+          "color": "#d0f0e0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 81.5,
+          "y": 50.5,
+          "radius": 6,
+          "color": "#d0f0e0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 41.5,
+          "y": 50.5,
+          "radius": 12,
+          "color": "#aeeeff",
+          "intensity": 0.66,
+          "falloff": "smooth"
+        },
+        {
+          "x": 41.5,
+          "y": 50.5,
+          "radius": 5,
+          "color": "#e8fbff",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 14.5,
+          "y": 51.5,
+          "radius": 7,
+          "color": "#d0f0e0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        },
+        {
+          "x": 68.5,
+          "y": 51.5,
+          "radius": 7,
+          "color": "#d0f0e0",
+          "intensity": 0.34,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "fog": {
+      "mode": "layered-noise",
+      "color": "#d8efe8",
+      "opacity": 0.035,
+      "speed": 0.015,
+      "scale": 3
+    },
+    "colorGrading": [
+      {
+        "type": "color-tint",
+        "color": "#c8ffe8",
+        "strength": 0.07
+      },
+      {
+        "type": "contrast",
+        "strength": 0.1
+      },
+      {
+        "type": "vignette",
+        "strength": 0.3
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "L",
+    "spatialStructure": [
+      "fragmented",
+      "hub",
+      "corridor"
+    ],
+    "densityClass": "medium",
+    "themeStatement": "閉鎖された病院。北のガラスの扉から入ると、同じ青い椅子が四列に並ぶ待合ホール。順番表は点いたまま何も表示せず、受付には誰もいない。病院を真っ直ぐ貫く廊下はバリケードと琥珀色の警告で塞がれ、建物は西か東のサービス通路を回って渡るしかない。二つのベッドとカーテンとモニターの同じ病室が続き、検査室、放射線室、薬局、倉庫を経て、南の手術室に出る。そこでは殺菌灯が建物でいちばん明るい。倒れたものも汚れもなく、ただ清潔なまま止められた建物。",
+    "primaryLandmark": {
+      "description": "待合ホール：同じ青い椅子が四列に並んで点いたままの順番表に向き、誰もいない受付カウンターがある。手前に塞がれた廊下のバリケードの列",
+      "cells": [
+        [
+          26,
+          4
+        ],
+        [
+          57,
+          20
+        ]
+      ],
+      "viewOnly": false
+    },
+    "anchors": {
+      "entry": {
+        "x": 41,
+        "y": 6,
+        "passableRequired": true,
+        "note": "北のガラスの扉（開始地点）"
+      },
+      "primaryLandmarkAccess": {
+        "x": 41,
+        "y": 18,
+        "passableRequired": true,
+        "note": "待合ホールの椅子の列の南"
+      },
+      "exits": [],
+      "secondaryLandmarks": [
+        {
+          "id": "closed-corridor",
+          "x": 41,
+          "y": 30,
+          "note": "バリケードで塞がれた貫通廊下の北側"
+        },
+        {
+          "id": "west-wards",
+          "x": 14,
+          "y": 14,
+          "note": "西の病棟廊下"
+        },
+        {
+          "id": "lit-ward",
+          "x": 14,
+          "y": 19,
+          "note": "灯りの点いた唯一の病室"
+        },
+        {
+          "id": "west-service",
+          "x": 2,
+          "y": 30,
+          "note": "西のサービス通路"
+        },
+        {
+          "id": "south-west",
+          "x": 14,
+          "y": 51,
+          "note": "南西の通路"
+        },
+        {
+          "id": "operating-suite",
+          "x": 41,
+          "y": 49,
+          "note": "殺菌灯の光る手術室"
+        },
+        {
+          "id": "south-east",
+          "x": 68,
+          "y": 51,
+          "note": "南東の通路"
+        },
+        {
+          "id": "east-service",
+          "x": 81,
+          "y": 30,
+          "note": "東のサービス通路"
+        },
+        {
+          "id": "east-wing",
+          "x": 68,
+          "y": 14,
+          "note": "東の廊下"
+        },
+        {
+          "id": "lab",
+          "x": 64,
+          "y": 8,
+          "note": "検査室"
+        },
+        {
+          "id": "sealed-pocket",
+          "x": 41,
+          "y": 40,
+          "note": "手術室側から入れる塞がれた廊下の南半分"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "waiting-hall",
+          "x": 41,
+          "y": 18
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "lit-ward-quiet",
+          "x": 14,
+          "y": 19
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "closed-corridor"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "west-wards"
+      ],
+      [
+        "west-wards",
+        "lit-ward"
+      ],
+      [
+        "west-wards",
+        "west-service"
+      ],
+      [
+        "west-service",
+        "south-west"
+      ],
+      [
+        "south-west",
+        "operating-suite"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "east-wing"
+      ],
+      [
+        "east-wing",
+        "lab"
+      ],
+      [
+        "east-wing",
+        "east-service"
+      ],
+      [
+        "east-service",
+        "south-east"
+      ],
+      [
+        "south-east",
+        "operating-suite"
+      ],
+      [
+        "operating-suite",
+        "sealed-pocket"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "entry-to-hall",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            41,
+            6
+          ],
+          [
+            41,
+            18
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "ガラスの扉から待合ホールへ"
+      },
+      {
+        "id": "hall-to-corridor",
+        "from": "primaryLandmarkAccess",
+        "to": "closed-corridor",
+        "waypoints": [
+          [
+            41,
+            18
+          ],
+          [
+            41,
+            22
+          ],
+          [
+            41,
+            30
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "貫通廊下のバリケードの前まで"
+      },
+      {
+        "id": "hall-to-west",
+        "from": "primaryLandmarkAccess",
+        "to": "west-wards",
+        "waypoints": [
+          [
+            41,
+            18
+          ],
+          [
+            31,
+            18
+          ],
+          [
+            31,
+            17
+          ],
+          [
+            28,
+            17
+          ],
+          [
+            28,
+            16
+          ],
+          [
+            26,
+            16
+          ],
+          [
+            26,
+            15
+          ],
+          [
+            20,
+            15
+          ],
+          [
+            20,
+            14
+          ],
+          [
+            14,
+            14
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "西の病棟廊下へ"
+      },
+      {
+        "id": "west-to-lit-ward",
+        "from": "west-wards",
+        "to": "lit-ward",
+        "waypoints": [
+          [
+            14,
+            14
+          ],
+          [
+            14,
+            19
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "灯りの点いた病室へ"
+      },
+      {
+        "id": "west-to-service",
+        "from": "west-wards",
+        "to": "west-service",
+        "waypoints": [
+          [
+            14,
+            14
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            3,
+            15
+          ],
+          [
+            3,
+            22
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            2,
+            27
+          ],
+          [
+            3,
+            27
+          ],
+          [
+            3,
+            30
+          ],
+          [
+            2,
+            30
+          ]
+        ],
+        "minWidth": 1,
+        "narrowIntent": "三マス幅のサービス通路",
+        "purpose": "西のサービス通路へ"
+      },
+      {
+        "id": "service-to-south-west",
+        "from": "west-service",
+        "to": "south-west",
+        "waypoints": [
+          [
+            2,
+            30
+          ],
+          [
+            2,
+            35
+          ],
+          [
+            3,
+            35
+          ],
+          [
+            3,
+            38
+          ],
+          [
+            2,
+            38
+          ],
+          [
+            2,
+            43
+          ],
+          [
+            3,
+            43
+          ],
+          [
+            3,
+            46
+          ],
+          [
+            2,
+            46
+          ],
+          [
+            2,
+            50
+          ],
+          [
+            3,
+            50
+          ],
+          [
+            3,
+            51
+          ],
+          [
+            14,
+            51
+          ]
+        ],
+        "minWidth": 1,
+        "narrowIntent": "三マス幅のサービス通路",
+        "purpose": "南西の通路へ"
+      },
+      {
+        "id": "south-west-to-suite",
+        "from": "south-west",
+        "to": "operating-suite",
+        "waypoints": [
+          [
+            14,
+            51
+          ],
+          [
+            33,
+            51
+          ],
+          [
+            33,
+            50
+          ],
+          [
+            35,
+            50
+          ],
+          [
+            35,
+            49
+          ],
+          [
+            41,
+            49
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "手術室へ"
+      },
+      {
+        "id": "hall-to-east",
+        "from": "primaryLandmarkAccess",
+        "to": "east-wing",
+        "waypoints": [
+          [
+            41,
+            18
+          ],
+          [
+            50,
+            18
+          ],
+          [
+            50,
+            17
+          ],
+          [
+            52,
+            17
+          ],
+          [
+            52,
+            15
+          ],
+          [
+            54,
+            15
+          ],
+          [
+            54,
+            14
+          ],
+          [
+            68,
+            14
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "東の廊下へ"
+      },
+      {
+        "id": "east-to-lab",
+        "from": "east-wing",
+        "to": "lab",
+        "waypoints": [
+          [
+            68,
+            14
+          ],
+          [
+            68,
+            13
+          ],
+          [
+            66,
+            13
+          ],
+          [
+            66,
+            12
+          ],
+          [
+            65,
+            12
+          ],
+          [
+            65,
+            11
+          ],
+          [
+            64,
+            11
+          ],
+          [
+            64,
+            8
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "検査室へ"
+      },
+      {
+        "id": "east-to-service",
+        "from": "east-wing",
+        "to": "east-service",
+        "waypoints": [
+          [
+            68,
+            14
+          ],
+          [
+            77,
+            14
+          ],
+          [
+            77,
+            16
+          ],
+          [
+            78,
+            16
+          ],
+          [
+            78,
+            17
+          ],
+          [
+            79,
+            17
+          ],
+          [
+            79,
+            21
+          ],
+          [
+            80,
+            21
+          ],
+          [
+            80,
+            30
+          ],
+          [
+            81,
+            30
+          ]
+        ],
+        "minWidth": 1,
+        "narrowIntent": "三マス幅のサービス通路",
+        "purpose": "東のサービス通路へ"
+      },
+      {
+        "id": "service-to-south-east",
+        "from": "east-service",
+        "to": "south-east",
+        "waypoints": [
+          [
+            81,
+            30
+          ],
+          [
+            81,
+            35
+          ],
+          [
+            82,
+            35
+          ],
+          [
+            82,
+            38
+          ],
+          [
+            81,
+            38
+          ],
+          [
+            81,
+            42
+          ],
+          [
+            82,
+            42
+          ],
+          [
+            82,
+            46
+          ],
+          [
+            81,
+            46
+          ],
+          [
+            81,
+            51
+          ],
+          [
+            68,
+            51
+          ]
+        ],
+        "minWidth": 1,
+        "narrowIntent": "三マス幅のサービス通路",
+        "purpose": "南東の通路へ"
+      },
+      {
+        "id": "south-east-to-suite",
+        "from": "south-east",
+        "to": "operating-suite",
+        "waypoints": [
+          [
+            68,
+            51
+          ],
+          [
+            50,
+            51
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            48,
+            50
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            41,
+            49
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "手術室へ（輪）"
+      },
+      {
+        "id": "suite-to-pocket",
+        "from": "operating-suite",
+        "to": "sealed-pocket",
+        "waypoints": [
+          [
+            41,
+            49
+          ],
+          [
+            41,
+            40
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "手術室から塞がれた廊下の南半分へ"
+      }
+    ],
+    "visualSelfQa": {
+      "V01_primaryLandmarkReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "representative.jpg / wide-representative.jpg: 同じ青い椅子が四列に並んで点いたままの順番表に向く待合ホールと、手前のバリケードの列が読める。"
+      },
+      "V02_themeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "ミントのタイル、緑白の灯り、ベッドとカーテンの同じ病室、殺菌灯、非常口から、閉鎖された病院と読める。血や荒廃の表現は無い。"
+      },
+      "V03_routeReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "ホールから西か東のサービス通路を回って手術室へ。貫通廊下は塞がれ、塞がれた側は手術室から入れる。"
+      },
+      "V04_decorationSemanticCoherence": {
+        "status": "SELF_QA_PASS",
+        "note": "椅子はホール、ベッドと点滴は病室、器具は検査室と手術室、危険標識はバリケードの前に限る。"
+      },
+      "V05_density": {
+        "status": "SELF_QA_PASS",
+        "note": "病室と通路は中程度、ホールは椅子の列で密、サービス通路は疎。"
+      },
+      "V06_collisionReadability": {
+        "status": "SELF_QA_PASS",
+        "note": "バリケード、ベッド、器具は障害物で、通路と病室の入口は歩ける。見た目と衝突に重大なズレなし。"
+      },
+      "V07_screenshotDistinctiveness": {
+        "status": "SELF_QA_PASS",
+        "note": "緑白と四列の椅子、塞がれた廊下の構図は、他の地図と異なる。"
+      },
+      "V08_compositionIntent": {
+        "status": "SELF_QA_PASS",
+        "note": "Fragmented + Hub：直進できない廊下を回り道する構造が、閉鎖の意味を空間に写している。"
+      }
+    },
+    "intendedEnclosures": []
+  },
+  "terrain": [
+    "ÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑ",
+    "ÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑ",
+    "ÑÑÑÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÑÑ",
+    "ÑÑÑÔÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓööìöööìöööìöììììììììööìöööìöööìöÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÔÑÑ",
+    "ÑÑÑÔÓOOOOOOÓOOOOOOÓOOOOOOÓKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLÓÓEEEEEEEEEEÓGGGGGGGGGÓÔÑÑ",
+    "ÑÑÑÔÓOOOOOOÓOOOOOOÓOOOOOOÓKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLÓÓEEEEEEEEEEÓGGGGGGGGGÓÔÑÑ",
+    "ÑÑÑÔÓOOOOOOÓOOOOOOÓOOOOOOÓLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKÓÓEEEEEEEEEEÓGGGGGGGGGÓÔÑÑ",
+    "ÑÑÑÔÓOOOOOOÓOOOOOOÓOOOOOOÓLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKÓÓEEEEEEEEEEÓGGGGGGGGGÓÔÑÑ",
+    "ÑÑÑÔÓOOOOOOÓOOOOOOÓOOOOOOÓKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLÓÓEEEEEEEEEEÓGGGGGGGGGÓÔÑÑ",
+    "ÔÔÔÔÓOOOOOOÓOOOOOOÓOOOOOOÓKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLÓÓEEEEEEEEEEÓGGGGGGGGGÓÔÔÔ",
+    "ÓÓÓÓÓOOOOOOÓOOOOOOÓOOOOOOÓLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKÓÓEEEEEEEEEEÓGGGGGGGGGÓÓÓÓ",
+    "ÓMNNMMOOOONNMOOOOMNNOOOOMMLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKNNMMEEEENNMMNNMGGGGMNNMMNÓ",
+    "ÓNMMMNMMNNMMNNMMNNMMNNMMNNKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLMMNNMMNNMMNNMMNNMMNNMMNNMÓ",
+    "ÓNMMMNMMNNMMNNMMNNMMNNMMNNKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLMMNNMMNNMMNNMMNNMMNNMMNNMÓ",
+    "ÓMNNMMNNMMNNMMNNMMNNMMNNMMLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKNNMMNNMMNNMMNNMMNNMMNNMMNÓ",
+    "ÓMNNMMNNMMNNMMNNMMNNMMNNMMLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKNNMMNNMMNNMMNNMMNNMMNNMMNÓ",
+    "ÓNMMMNOOOOMMNOOOONMMOOOONNKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLMMNNEEEEMMNNMMNddddNMMNNMÓ",
+    "ÓNMMÓOOOOOOÓOOOOOOÓOOOOOOÓKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLÓÓEEEEEEEEEEÓdddddddddNNMÓ",
+    "ÓMNNÓOOOOOOÓOOOOOOÓOOOOOOÓLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKÓÓEEEEEEEEEEÓdddddddddMMNÓ",
+    "ÓMNNÓOOOOOOÓOOOOOOÓOOOOOOÓLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKÓÓEEEEEEEEEEÓdddddddddMMNÓ",
+    "ÓNMMÓOOOOOOÓOOOOOOÓOOOOOOÓKKLLKKLLKKLLKKLLKKLLKKLLKKLLKKLLÓÓEEEEEEEEEEÓdddddddddNNMÓ",
+    "ÓNMMÓOOOOOOÓOOOOOOÓOOOOOOÓÓÓÓÓÓÓÓÓÓÓÓÓiMNNMMNiÓÓÓÓÓÓÓÓÓÓÓÓÓÓEEEEEEEEEEÓdddddddddNNMÓ",
+    "ÓMNNÓOOOOOOÓOOOOOOÓOOOOOOÓÔÔÔÔÔÔÔÔÔÔÔÓiNMMNNMiÓÔÔÔÔÔÔÔÔÔÔÔÔÓEEEEEEEEEEÓdddddddddMMNÓ",
+    "ÓMNNÓOOOOOOÓOOOOOOÓOOOOOOÓÔÑÑÑÑÑÑÑÑÑÔÓiNMMNNMiÓÔÑÑÑÑÑÑÑÑÑÑÔÓEEEEEEEEEEÓdddddddddMMNÓ",
+    "ÓNMMÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÔÑÑÑÑÑÑÑÑÑÔÓiMNNMMNiÓÔÑÑÑÑÑÑÑÑÑÑÔÓEEEEEEEEEEÓdddddddddNNMÓ",
+    "ÓNMMÓÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÑÑÑÑÑÑÑÑÑÔÓiMNNMMNiÓÔÑÑÑÑÑÑÑÑÑÑÔÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓNNMÓ",
+    "ÓMNNÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓiNMMNNMiÓÔÑÑÑÑÑÑÑÑÑÑÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÓMMNÓ",
+    "ÓMNNÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓiNMMNNMiÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓMMNÓ",
+    "ÓNMMÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓiMNNMMNiÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓNNMÓ",
+    "ÓNMMÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓiMNNMMNiÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓNNMÓ",
+    "ÓMNNÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓiNMMNNMiÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓMMNÓ",
+    "ÓMNNÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓiNMMNNMiÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓMMNÓ",
+    "ÓNMMÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓiMNNMMNiÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓNNMÓ",
+    "ÓNMMÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓiMNNMMNiÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓNNMÓ",
+    "ÓMNNÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓiNMMNNMiÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓMMNÓ",
+    "ÓMNNÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓiNMMNNMiÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓMMNÓ",
+    "ÓNMMÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓiMNNMMNiÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓNNMÓ",
+    "ÓNMMÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓiMNNMMNiÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓNNMÓ",
+    "ÓMNNÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓiNMMNNMiÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓMMNÓ",
+    "ÓMNNÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓiNMMNNMiÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓMMNÓ",
+    "ÓNMMÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓiMNNMMNiÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓNNMÓ",
+    "ÓNMMÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓiMNNMMNiÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓNNMÓ",
+    "ÓMNNÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓiNMMNNMiÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓMMNÓ",
+    "ÓMNNÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓiNMMNNMiÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓMMNÓ",
+    "ÓNMMÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÔÔÔÔÔÔÔÔÓiMNNMMNiÓÔÔÔÔÔÔÔÔÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓNNMÓ",
+    "ÓNMMÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓÓÓÓÓÓÓÓÓiMNNMMNiÓÓÓÓÓÓÓÓÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓNNMÓ",
+    "ÓMNNÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓGGEEGGEEGGEEGGEEGGEEGGEEÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓMMNÓ",
+    "ÓMNNÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓGGEEGGEEGGEEGGEEGGEEGGEEÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓMMNÓ",
+    "ÓNMMÓÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÓEEGGEEGGEEGGEEGGEEGGEEGGÓÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÓNNMÓ",
+    "ÓNMMÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓEEGGEEGGEEGGEEGGEEGGEEGGÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓNNMÓ",
+    "ÓMNNMMNNMMNNMMNNMMNNMMNNMMNNMEGGEEGGEEGGEEGGEEGGEEGGEEENMMNNMMNNMMNNMMNNMMNNMMNNMMNÓ",
+    "ÓMNNMMNNMMNNMMNNMMNNMMNNMMNNMEGGEEGGEEGGEEGGEEGGEEGGEEENMMNNMMNNMMNNMMNNMMNNMMNNMMNÓ",
+    "ÓNMMNNMMNNMMNNMMNNMMNNMMNNMMNEEEGGEEGGEEGGEEGGEEGGEEGGEMNNMMNNMMNNMMNNMMNNMMNNMMNNMÓ",
+    "ÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓEEGGEEGGEEGGEEGGEEGGEEGGÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓ",
+    "ÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÓGGEEGGEEGGEEGGEEGGEEGGEEÓÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔ",
+    "ÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓGGEEGGEEGGEEGGEEGGEEGGEEÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑ",
+    "ÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓEEGGEEGGEEGGEEGGEEGGEEGGÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑ",
+    "ÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑ",
+    "ÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÔÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑ",
+    "ÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑ"
+  ],
+  "objects": [
+    "....................................................................................",
+    "....................................................................................",
+    "....................................................................................",
+    "....................................................................................",
+    "..........D......D......D...........................................................",
+    "......k..k...k..k...k..k...6............................6....l.l.l.l.p...m...m......",
+    "....................................................................................",
+    "........W......W......W.....b.b.b...................................................",
+    "...........................................................................k........",
+    "..................................U.U.U.U.U.U.U.U.U.U.......oo......................",
+    "....................................................................................",
+    "..................................U.U.U.U.U.U.U.U.U.U...............................",
+    "....................................................................................",
+    "............................w.....U.U.U.U.U.U.U.U.U.U...............................",
+    "..Q..............................................................................Q..",
+    "..................................U.U.U.U.U.U.U.U.U.U...............................",
+    "....................................................................................",
+    ".......................................................k............................",
+    "........................................................................>.<..<......",
+    "...........................6............................6....b.b.b.b................",
+    "..^.....W......W......W..........................................................^..",
+    "...........................................................................>........",
+    "......k..k...k..k...k..k.................................................=....>.....",
+    "..........D......D......D...........................................................",
+    "............................................................eeeeeeeeee..............",
+    "....................................................................................",
+    "....................................................................................",
+    "....................................................................................",
+    "..^..............................................................................^..",
+    "....................................................................................",
+    "....................................................................................",
+    "....................................................................................",
+    "....................................................................................",
+    "......................................22222222......................................",
+    "....................................................................................",
+    "....................................................................................",
+    "..^..............................................................................^..",
+    "....................................................................................",
+    "....................................................................................",
+    "....................................................................................",
+    "....................................................................................",
+    "....................................................................................",
+    "....................................................................................",
+    "....................................................................................",
+    "..^..............................................................................^..",
+    "....................................................................................",
+    "....................................................................................",
+    "...............................l..l..l..l..l..l..l..l...............................",
+    "....................................................................................",
+    "....................................................................................",
+    "....................................................................................",
+    "....................................k..........k....................................",
+    "...................................n.n........n.n...................................",
+    "....................................................................................",
+    ".........................................m.m........................................",
+    "....................................................................................",
+    "...............................oo..................oo...............................",
+    "....................................................................................",
+    "....................................................................................",
+    "...................................................................................."
+  ],
+  "decorations": [
+    "....................................................................................",
+    "....................................................................................",
+    "....................................................................................",
+    "....................................................................................",
+    "....................................................................................",
+    "....................................H..........H....................................",
+    "............................................U...Z.............k.m.k.m.....V...:.....",
+    ".......4..j...4..j...4..j...........................................................",
+    "............................mWWmqn....................VVV...........................",
+    ".......V......V......V...............................Z..................t...m.......",
+    "..............................Z.......................VVV...........................",
+    "....................................................................................",
+    "...J....J.....UJ......J....J..........................VVJ...U...................J...",
+    "......R.....R.....R.....R...........................................................",
+    ".L................................................................................L.",
+    "........H......H......H...........................................U.................",
+    "....................................................................................",
+    "...............................Z...R...R...R...R...R................................",
+    "....................................................................................",
+    "..........................................................................3.........",
+    ".......4..j...4..j...4..j....................................r.j.r.j....S.....3.....",
+    ".........................................J..........................................",
+    ".......V......V......V..............................................................",
+    "............................................................................S.......",
+    ".L................................................................................L.",
+    "....................................................................................",
+    "....................................................................................",
+    "....................................................................................",
+    ".........................................k..........................................",
+    ".......................................e..e.e.......................................",
+    "....................................................................................",
+    "....................................................................................",
+    ".L....................................uuuuuuuu....................................L.",
+    "....................................................................................",
+    "....................................................................................",
+    "......................................tttttttt......................................",
+    "....................................................................................",
+    "....................................................................................",
+    "........................................j...........................................",
+    "....................................................................................",
+    ".L................................................................................L.",
+    "........................................w...........................................",
+    "...........................................3........................................",
+    "....................................................................................",
+    ".........................................l..........................................",
+    "....................................................................................",
+    "....................................................................................",
+    "....................................................................................",
+    ".L.......................................tt.......................................L.",
+    "..............................J.....................J...............................",
+    "..................................k....k....k....k..................................",
+    "..T.......T.........T.......................................T...........T........e..",
+    "...J............................................................................J...",
+    ".................................j....j......j....j.................................",
+    "...................................V.............V..................................",
+    "....................................................................................",
+    "....................................................................................",
+    "....................................................................................",
+    "....................................................................................",
+    "...................................................................................."
+  ]
+}

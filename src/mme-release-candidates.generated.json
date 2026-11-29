@@ -1,0 +1,5073 @@
+{
+  "schemaVersion": "mme-r0-release-candidates-v1",
+  "source": {
+    "mainHead": "7a1435c492c0bf6f17f20268e3ddc3d4862430ee",
+    "distributionConfig": "tools/mme-g16/distribution.v1.json",
+    "distributionConfigSha256": "44e0a3051bb4b2c7f7a465fcce1b0749c34ea67ef52cfa60867d3b1a252b431f",
+    "releaseId": "824d928f01f3acf6286a0d6277b4e6947aa276d8800e3ef4e9c5088365e6d31b",
+    "catalogSha256": "be51e1984d2a0c3b586456d421f2d341b051a6565ff788b67c833ae9b9b917eb",
+    "retentionManifest": "reports/mme/g24b/integration-20261113/actual141-to144/phase2/retention-v1.json",
+    "retentionManifestSha256": "6112a3a993e1b24193a8bcc5674f5240ff83afb8cccee3bb6bfdb89daa3b1ca7",
+    "runtimeBuildId": "f6b23847c70965aa8186bf5fb57185da07563ac81bdd807ddcdc5d19b4f1b143"
+  },
+  "selectionPolicy": {
+    "purpose": "R1 implementation candidates, not owner acceptance or final-release certification",
+    "rarityDefault": 1,
+    "rarityReason": "Equal explicit positive integer weights; no per-World rarity authority exists in the adopted profiles.",
+    "geographyFamily": "Existing authoring geography preset ID (G01..G36); no runtime geography synthesis.",
+    "acceptanceFilter": false,
+    "depthSource": "Each compiled World runLifecycle; never a global three-Floor constant.",
+    "defaultExcludedCostTiers": [
+      "heavy",
+      "experimental"
+    ]
+  },
+  "worlds": [
+    {
+      "logicalWorldId": "mme-01-01",
+      "category": "T01",
+      "categoryNameJa": "自然",
+      "name": {
+        "en": "Windward Meadows",
+        "ja": "風衝樹林の開地群"
+      },
+      "geographyFamily": "G02",
+      "geographyPresetRef": "G02",
+      "worldGeographyRef": "mega-mega-expansion-t01:nature-w01-world",
+      "packageId": "mega-mega-expansion-t01",
+      "packageVersion": "11.14.1",
+      "packageSha256": "6b562c34cf31bdd3eaf0c93f2e8dbaf110871837d7736f9f929e8567884f5e50",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t01",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "9c3327250f6413ccb9aac74fa43ba2fbe3abc347165c0152a919ca4d180f9256",
+      "generationIdentity": null,
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-01-02",
+      "category": "T01",
+      "categoryNameJa": "自然",
+      "name": {
+        "en": "Mistdrop Headwaters",
+        "ja": "霧滴の源流林"
+      },
+      "geographyFamily": "G13",
+      "geographyPresetRef": "G13",
+      "worldGeographyRef": "mega-mega-expansion-t01:nature-w02-world",
+      "packageId": "mega-mega-expansion-t01",
+      "packageVersion": "11.14.1",
+      "packageSha256": "6b562c34cf31bdd3eaf0c93f2e8dbaf110871837d7736f9f929e8567884f5e50",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t01",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "64e2af31d485b3a104c53727fbdda91cfad1098551e008edf042db9f12e0fa8a",
+      "generationIdentity": null,
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-01-03",
+      "category": "T01",
+      "categoryNameJa": "自然",
+      "name": {
+        "en": "Burn Scar and Sapling Mosaic",
+        "ja": "火跡と若木のモザイク"
+      },
+      "geographyFamily": "G02",
+      "geographyPresetRef": "G02",
+      "worldGeographyRef": "mega-mega-expansion-t01:nature-w03-world",
+      "packageId": "mega-mega-expansion-t01",
+      "packageVersion": "11.14.1",
+      "packageSha256": "6b562c34cf31bdd3eaf0c93f2e8dbaf110871837d7736f9f929e8567884f5e50",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t01",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "ac379a5cfbef49bfd2a95c9f9dda771a11532e998a5402abc21935a0726d3e20",
+      "generationIdentity": null,
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-01-04",
+      "category": "T01",
+      "categoryNameJa": "自然",
+      "name": {
+        "en": "Old Forest of Limestone Hollows",
+        "ja": "石灰穴の古森林"
+      },
+      "geographyFamily": "G02",
+      "geographyPresetRef": "G02",
+      "worldGeographyRef": "mega-mega-expansion-t01:nature-w04-world",
+      "packageId": "mega-mega-expansion-t01",
+      "packageVersion": "11.14.1",
+      "packageSha256": "6b562c34cf31bdd3eaf0c93f2e8dbaf110871837d7736f9f929e8567884f5e50",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t01",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "a539af4ab771c4c2228e9bc83c59ac1b2b468aceea3ae4f0b13608bf13a4469e",
+      "generationIdentity": null,
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-01-05",
+      "category": "T01",
+      "categoryNameJa": "自然",
+      "name": {
+        "en": "Mycelial Floodplain",
+        "ja": "菌糸の氾濫原"
+      },
+      "geographyFamily": "G02",
+      "geographyPresetRef": "G02",
+      "worldGeographyRef": "mega-mega-expansion-t01:nature-w05-world",
+      "packageId": "mega-mega-expansion-t01",
+      "packageVersion": "11.14.1",
+      "packageSha256": "6b562c34cf31bdd3eaf0c93f2e8dbaf110871837d7736f9f929e8567884f5e50",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t01",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "7881c333cf5f352959a95f0dd4d0814b73bd01a3bac878c2ec93679ad8840461",
+      "generationIdentity": null,
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-01-06",
+      "category": "T01",
+      "categoryNameJa": "自然",
+      "name": {
+        "en": "Valley of Hidden Seeds",
+        "ja": "隔絶した種子の谷"
+      },
+      "geographyFamily": "G02",
+      "geographyPresetRef": "G02",
+      "worldGeographyRef": "mega-mega-expansion-t01:nature-w06-world",
+      "packageId": "mega-mega-expansion-t01",
+      "packageVersion": "11.14.1",
+      "packageSha256": "6b562c34cf31bdd3eaf0c93f2e8dbaf110871837d7736f9f929e8567884f5e50",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t01",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "dd34119554543c8530b8f9aa785445ef1b7f0cc6171c96cc7d3eb3c232484625",
+      "generationIdentity": null,
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-02-01",
+      "category": "T02",
+      "categoryNameJa": "世界樹・巨大自然",
+      "name": {
+        "en": "Pilgrimage Plain of Giant Roots",
+        "ja": "巨大根の巡礼平原"
+      },
+      "geographyFamily": "G25",
+      "geographyPresetRef": "G25",
+      "worldGeographyRef": "mega-mega-expansion-t02:tree-w01-world",
+      "packageId": "mega-mega-expansion-t02",
+      "packageVersion": "0.1.0",
+      "packageSha256": "c0272f5986d557a2429f3e7393688ed6074abfc4ebdbe6f76c12b273ed0fe7a1",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t02",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "fb5058e877aa7e1c209b29446af8ea937f057b580b6a8747280b8868090a0113",
+      "generationIdentity": null,
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-02-02",
+      "category": "T02",
+      "categoryNameJa": "世界樹・巨大自然",
+      "name": {
+        "en": "Realm of Underground Roots and Aquifers",
+        "ja": "地下根と水脈の界"
+      },
+      "geographyFamily": "G24",
+      "geographyPresetRef": "G24",
+      "worldGeographyRef": "mega-mega-expansion-t02:tree-w02-world",
+      "packageId": "mega-mega-expansion-t02",
+      "packageVersion": "0.1.0",
+      "packageSha256": "c0272f5986d557a2429f3e7393688ed6074abfc4ebdbe6f76c12b273ed0fe7a1",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t02",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "7e637c2af1b1bde20c7f62694454e545363c668d007d005f6dda8419481aee8c",
+      "generationIdentity": null,
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-02-03",
+      "category": "T02",
+      "categoryNameJa": "世界樹・巨大自然",
+      "name": {
+        "en": "Sap Caves and the Hollow City",
+        "ja": "樹液洞と樹洞都市"
+      },
+      "geographyFamily": "G29",
+      "geographyPresetRef": "G29",
+      "worldGeographyRef": "mega-mega-expansion-t02:tree-w03-world",
+      "packageId": "mega-mega-expansion-t02",
+      "packageVersion": "0.1.0",
+      "packageSha256": "c0272f5986d557a2429f3e7393688ed6074abfc4ebdbe6f76c12b273ed0fe7a1",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t02",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "643660ca30576df74a4fd081e67cf7662b6aa2194f0d98b7d304c52cc6a8db8b",
+      "generationIdentity": null,
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-02-04",
+      "category": "T02",
+      "categoryNameJa": "世界樹・巨大自然",
+      "name": {
+        "en": "Watershed Corridors of the Boughs",
+        "ja": "枝の分水回廊"
+      },
+      "geographyFamily": "G26",
+      "geographyPresetRef": "G26",
+      "worldGeographyRef": "mega-mega-expansion-t02:tree-w04-world",
+      "packageId": "mega-mega-expansion-t02",
+      "packageVersion": "0.1.0",
+      "packageSha256": "c0272f5986d557a2429f3e7393688ed6074abfc4ebdbe6f76c12b273ed0fe7a1",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t02",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "946c6ddc5d518a50e7b48dd8bd12f90f5460b2851005d3d72904a91c13e1950a",
+      "generationIdentity": null,
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-02-05",
+      "category": "T02",
+      "categoryNameJa": "世界樹・巨大自然",
+      "name": {
+        "en": "Flower Crown and the Cloud Lake",
+        "ja": "花冠と雲上湖"
+      },
+      "geographyFamily": "G27",
+      "geographyPresetRef": "G27",
+      "worldGeographyRef": "mega-mega-expansion-t02:tree-w05-world",
+      "packageId": "mega-mega-expansion-t02",
+      "packageVersion": "0.1.0",
+      "packageSha256": "c0272f5986d557a2429f3e7393688ed6074abfc4ebdbe6f76c12b273ed0fe7a1",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t02",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "707c433555fc78ef01afe2c9a61d773e4a2289b8f8ed750bedda3deb1bc27b30",
+      "generationIdentity": null,
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-02-06",
+      "category": "T02",
+      "categoryNameJa": "世界樹・巨大自然",
+      "name": {
+        "en": "The Dead Husk and Seed Heart",
+        "ja": "枯死層と種子中枢"
+      },
+      "geographyFamily": "G26",
+      "geographyPresetRef": "G26",
+      "worldGeographyRef": "mega-mega-expansion-t02:tree-w06-world",
+      "packageId": "mega-mega-expansion-t02",
+      "packageVersion": "0.1.0",
+      "packageSha256": "c0272f5986d557a2429f3e7393688ed6074abfc4ebdbe6f76c12b273ed0fe7a1",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t02",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "6234e03d4d1d8bb34fab1befefa64bca8a2ef171c43a2779b0a05bfa98c9cb6e",
+      "generationIdentity": null,
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-03-01",
+      "category": "T03",
+      "categoryNameJa": "神話・伝承",
+      "name": {
+        "en": "Rune Stones and Misty Fjords",
+        "ja": "ルーン石と霧のフィヨルド"
+      },
+      "geographyFamily": "G15",
+      "geographyPresetRef": "G15",
+      "worldGeographyRef": "mega-mega-expansion-t03:myth-w01-world",
+      "packageId": "mega-mega-expansion-t03",
+      "packageVersion": "0.1.0",
+      "packageSha256": "e43a4905b6f35a378af2ec899738bc4e98e7ebc2eaf6d3fab7517a68cc3d5873",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t03",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "73f1f96dad06588a963e480f3b317ccd82b15edb50a8b76ba6e1ebe64b09f4c6",
+      "generationIdentity": "d42b983251add7f652a239e016e75e634ab6e736bb0b98a58da288c383c50cef",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-03-02",
+      "category": "T03",
+      "categoryNameJa": "神話・伝承",
+      "name": {
+        "en": "The Giants’ Old Mountain Pass",
+        "ja": "巨人の古い峠道"
+      },
+      "geographyFamily": "G16",
+      "geographyPresetRef": "G16",
+      "worldGeographyRef": "mega-mega-expansion-t03:myth-w02-world",
+      "packageId": "mega-mega-expansion-t03",
+      "packageVersion": "0.1.0",
+      "packageSha256": "e43a4905b6f35a378af2ec899738bc4e98e7ebc2eaf6d3fab7517a68cc3d5873",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t03",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "849ad605bcd06249fb49de0f34d51c991c663f0949245eb775211305c7993a40",
+      "generationIdentity": "819321f3b888cce47636fa0c177299740937001b30575738f517f3f341bd00a3",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-03-03",
+      "category": "T03",
+      "categoryNameJa": "神話・伝承",
+      "name": {
+        "en": "The Stargazers’ Pilgrimage Ring",
+        "ja": "星見の巡礼円環"
+      },
+      "geographyFamily": "G28",
+      "geographyPresetRef": "G28",
+      "worldGeographyRef": "mega-mega-expansion-t03:myth-w03-world",
+      "packageId": "mega-mega-expansion-t03",
+      "packageVersion": "0.1.0",
+      "packageSha256": "e43a4905b6f35a378af2ec899738bc4e98e7ebc2eaf6d3fab7517a68cc3d5873",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t03",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "39bb4cd6c0237fc96017e83325ad7938f27e5ca2cf99bdd8af703f299b37301e",
+      "generationIdentity": "d2ce39d55091da79198490d88200b95d4d1492bf009bb6cc00127f80a1f58ecb",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-03-04",
+      "category": "T03",
+      "categoryNameJa": "神話・伝承",
+      "name": {
+        "en": "The Threshold Grove and Mirror Pool",
+        "ja": "境界の社叢と鏡池"
+      },
+      "geographyFamily": "G10",
+      "geographyPresetRef": "G10",
+      "worldGeographyRef": "mega-mega-expansion-t03:myth-w04-world",
+      "packageId": "mega-mega-expansion-t03",
+      "packageVersion": "0.1.0",
+      "packageSha256": "e43a4905b6f35a378af2ec899738bc4e98e7ebc2eaf6d3fab7517a68cc3d5873",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t03",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "9c434abf1d2b69c23e8b8e0139d10f15be74bff1d334037ac674dbfda4d6a800",
+      "generationIdentity": "bd5e760f8f86bc3ae38dac8584750c41c19ce0fad2a9cb21c97b46b75a2d59af",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-03-05",
+      "category": "T03",
+      "categoryNameJa": "神話・伝承",
+      "name": {
+        "en": "The Canyon Divide of Fire and Ice",
+        "ja": "炎と氷の分界峡谷"
+      },
+      "geographyFamily": "G19",
+      "geographyPresetRef": "G19",
+      "worldGeographyRef": "mega-mega-expansion-t03:myth-w05-world",
+      "packageId": "mega-mega-expansion-t03",
+      "packageVersion": "0.1.0",
+      "packageSha256": "e43a4905b6f35a378af2ec899738bc4e98e7ebc2eaf6d3fab7517a68cc3d5873",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t03",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "906c8ea1672563274633ddfc976f65b0e3d2162af260c727216bf897d27a00c5",
+      "generationIdentity": "5a769a9cf4b72ad3a64535779c549af60d5413192fae1e815a4190d0162d12eb",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-03-06",
+      "category": "T03",
+      "categoryNameJa": "神話・伝承",
+      "name": {
+        "en": "The Quiet Old Road of the Underworld",
+        "ja": "冥界の静かな古道"
+      },
+      "geographyFamily": "G30",
+      "geographyPresetRef": "G30",
+      "worldGeographyRef": "mega-mega-expansion-t03:myth-w06-world",
+      "packageId": "mega-mega-expansion-t03",
+      "packageVersion": "0.1.0",
+      "packageSha256": "e43a4905b6f35a378af2ec899738bc4e98e7ebc2eaf6d3fab7517a68cc3d5873",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t03",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "13c0d750dfe5771c450cb725df0677c7dd2e1c4274383a8c028c2c1f7067ed22",
+      "generationIdentity": "a71521c0fd5779a103161e2f6c0005064b88189a304a109aa015259102ac9d71",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-04-01",
+      "category": "T04",
+      "categoryNameJa": "童話・玩具",
+      "name": {
+        "en": "Lost Paths of the Candy Trees",
+        "ja": "お菓子樹の迷子道"
+      },
+      "geographyFamily": "G01",
+      "geographyPresetRef": "G01",
+      "worldGeographyRef": "mega-mega-expansion-t04:sugar-w01-world",
+      "packageId": "mega-mega-expansion-t04",
+      "packageVersion": "0.4.0",
+      "packageSha256": "96ab8473f3035cce4b90ca41e5c9059cbde4c5dd85ea30e7a1c240089c531a14",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t04",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "363e4221899edf2e667c381148034532c5f03c49800c385bb4dae286bd5d4856",
+      "generationIdentity": "f960cf2680acd5e91b756e768786f62bd8620f9b7cb0557b3cc37985cbbe3c2c",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-04-02",
+      "category": "T04",
+      "categoryNameJa": "童話・玩具",
+      "name": {
+        "en": "Corridors of the Glass Gardens",
+        "ja": "ガラス庭園の回廊"
+      },
+      "geographyFamily": "G29",
+      "geographyPresetRef": "G29",
+      "worldGeographyRef": "mega-mega-expansion-t04:glass-w02-world",
+      "packageId": "mega-mega-expansion-t04",
+      "packageVersion": "0.4.0",
+      "packageSha256": "96ab8473f3035cce4b90ca41e5c9059cbde4c5dd85ea30e7a1c240089c531a14",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t04",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "618928f989fc61df20302e869bd7ad1d9887453e2b6c69494815eaadbb30c438",
+      "generationIdentity": "f75cbe1dac36b77257a25e28f7a4b23a65ec4d5bffcaab36ac49f6b5af23e7a5",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-04-03",
+      "category": "T04",
+      "categoryNameJa": "童話・玩具",
+      "name": {
+        "en": "Little Kingdom of Toy Canals",
+        "ja": "玩具運河の小王国"
+      },
+      "geographyFamily": "G14",
+      "geographyPresetRef": "G14",
+      "worldGeographyRef": "mega-mega-expansion-t04:toy-w03-world",
+      "packageId": "mega-mega-expansion-t04",
+      "packageVersion": "0.4.0",
+      "packageSha256": "96ab8473f3035cce4b90ca41e5c9059cbde4c5dd85ea30e7a1c240089c531a14",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t04",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "f4820df2d3d8ae8fe78dff45ce78df7155766d9081be169f4a8170a0178c6a42",
+      "generationIdentity": "e881baf84aa88e3c4196ff53b9e830dea067fe1e804f95b6aabd86fc2579a4bb",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-04-04",
+      "category": "T04",
+      "categoryNameJa": "童話・玩具",
+      "name": {
+        "en": "Origami Blossom Islands",
+        "ja": "折り紙の花島"
+      },
+      "geographyFamily": "G04",
+      "geographyPresetRef": "G04",
+      "worldGeographyRef": "mega-mega-expansion-t04:paper-w04-world",
+      "packageId": "mega-mega-expansion-t04",
+      "packageVersion": "0.4.0",
+      "packageSha256": "96ab8473f3035cce4b90ca41e5c9059cbde4c5dd85ea30e7a1c240089c531a14",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t04",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "b39b36a3c5c2129abd6bb4475adb0e235cbfe9230b26e11a6d62074a41a20d1e",
+      "generationIdentity": "f72ac2c9da99a96d46d4263d08fbb8b233db7eb81914afc059999fb266e35935",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-04-05",
+      "category": "T04",
+      "categoryNameJa": "童話・玩具",
+      "name": {
+        "en": "Castle of the Sleeping Orchard",
+        "ja": "眠れる果樹園の城"
+      },
+      "geographyFamily": "G10",
+      "geographyPresetRef": "G10",
+      "worldGeographyRef": "mega-mega-expansion-t04:orchard-w05-world",
+      "packageId": "mega-mega-expansion-t04",
+      "packageVersion": "0.4.0",
+      "packageSha256": "96ab8473f3035cce4b90ca41e5c9059cbde4c5dd85ea30e7a1c240089c531a14",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t04",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "9b9b2a9bcf974a0ff5f7d4b09613463ba0a4a7c706578d060bad7af8fca8550e",
+      "generationIdentity": "48fcf9b31b2a03b7f75e2dcdff68949078d0eacc96041b6623a002b91fa4c552",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-04-06",
+      "category": "T04",
+      "categoryNameJa": "童話・玩具",
+      "name": {
+        "en": "Clockwork Grove",
+        "ja": "時計仕掛けの木立"
+      },
+      "geographyFamily": "G31",
+      "geographyPresetRef": "G31",
+      "worldGeographyRef": "mega-mega-expansion-t04:clockwork-w06-world",
+      "packageId": "mega-mega-expansion-t04",
+      "packageVersion": "0.4.0",
+      "packageSha256": "96ab8473f3035cce4b90ca41e5c9059cbde4c5dd85ea30e7a1c240089c531a14",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t04",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "eaa5d1e81210518840e6438f06f03e0a45ab8bc7a513fcfd03d688460f30d6c5",
+      "generationIdentity": "1cdc5fa45bc3c90e0f63283ae3a7a08ea0744fdffe1b1406b69259f5a3b8a174",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-05-01",
+      "category": "T05",
+      "categoryNameJa": "日本の生活地理",
+      "name": {
+        "en": "Rice Terraces and Irrigation Channels",
+        "ja": "水田と用水の段丘"
+      },
+      "geographyFamily": "G13",
+      "geographyPresetRef": "G13",
+      "worldGeographyRef": "mega-mega-expansion-t05:japan-w01-world",
+      "packageId": "mega-mega-expansion-t05",
+      "packageVersion": "0.3.0",
+      "packageSha256": "7250c3cced5676aa477663a446066636fecc8fa88f7903d449f0bf6677c974c8",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t05",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "4324c5da497c56cae6270bacf37c133ab41e36f5ff051939830ad94bcd569039",
+      "generationIdentity": "cce98d1b8d17c652cace91552ebab65a7d8e3f7383637c0e7e9c112bff92351b",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-05-02",
+      "category": "T05",
+      "categoryNameJa": "日本の生活地理",
+      "name": {
+        "en": "Mountain Road through Tea Hills",
+        "ja": "茶畑の山間街道"
+      },
+      "geographyFamily": "G17",
+      "geographyPresetRef": "G17",
+      "worldGeographyRef": "mega-mega-expansion-t05:japan-w02-world",
+      "packageId": "mega-mega-expansion-t05",
+      "packageVersion": "0.3.0",
+      "packageSha256": "7250c3cced5676aa477663a446066636fecc8fa88f7903d449f0bf6677c974c8",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t05",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "d2c469c4bb53c359a5059bd1fd763ba975f9878f7cfa44488455ad26ad40a0a2",
+      "generationIdentity": "5dc7591756e44bee747fc100b4ac5039679962e29a971773420d9f8af30020d5",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-05-03",
+      "category": "T05",
+      "categoryNameJa": "日本の生活地理",
+      "name": {
+        "en": "Cove Fishing Lanes",
+        "ja": "入江の漁村路地"
+      },
+      "geographyFamily": "G08",
+      "geographyPresetRef": "G08",
+      "worldGeographyRef": "mega-mega-expansion-t05:japan-w03-world",
+      "packageId": "mega-mega-expansion-t05",
+      "packageVersion": "0.3.0",
+      "packageSha256": "7250c3cced5676aa477663a446066636fecc8fa88f7903d449f0bf6677c974c8",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t05",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "f90f1696ff27f651d2414af2e057a38de8d98eb3b3545c3095f07941c088a497",
+      "generationIdentity": "2b61f5dda589780e3d806021fa75acb5fe76f287b06b1e57002e057c61c90032",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-05-04",
+      "category": "T05",
+      "categoryNameJa": "日本の生活地理",
+      "name": {
+        "en": "Hot Spring Valley Post Road",
+        "ja": "温泉谷の宿場道"
+      },
+      "geographyFamily": "G19",
+      "geographyPresetRef": "G19",
+      "worldGeographyRef": "mega-mega-expansion-t05:japan-w04-world",
+      "packageId": "mega-mega-expansion-t05",
+      "packageVersion": "0.3.0",
+      "packageSha256": "7250c3cced5676aa477663a446066636fecc8fa88f7903d449f0bf6677c974c8",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t05",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "b61313cd030b3fb3448ad3bb5d1c96f6fd47f5ebf87e02f2e04c9c718a111834",
+      "generationIdentity": "0224e817bc58c3332580b0c20230429bd9437a2999c0fee1bf3eb0bbfbb1ff9c",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-05-05",
+      "category": "T05",
+      "categoryNameJa": "日本の生活地理",
+      "name": {
+        "en": "Market Streets and Back Gardens",
+        "ja": "商店街と裏庭の町"
+      },
+      "geographyFamily": "G34",
+      "geographyPresetRef": "G34",
+      "worldGeographyRef": "mega-mega-expansion-t05:japan-w05-world",
+      "packageId": "mega-mega-expansion-t05",
+      "packageVersion": "0.3.0",
+      "packageSha256": "7250c3cced5676aa477663a446066636fecc8fa88f7903d449f0bf6677c974c8",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t05",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "b7fd5bef73f8e60b067cd60367da1264bf3f485f79a70d376cb52451dd857e45",
+      "generationIdentity": "5366acf4a825f434605a8fa2c5fddd7b10500c3bc1601c92d8bcece24648be25",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-05-06",
+      "category": "T05",
+      "categoryNameJa": "日本の生活地理",
+      "name": {
+        "en": "Coastal Factory and Seawall Walk",
+        "ja": "臨海工場と防潮路"
+      },
+      "geographyFamily": "G32",
+      "geographyPresetRef": "G32",
+      "worldGeographyRef": "mega-mega-expansion-t05:japan-w06-world",
+      "packageId": "mega-mega-expansion-t05",
+      "packageVersion": "0.3.0",
+      "packageSha256": "7250c3cced5676aa477663a446066636fecc8fa88f7903d449f0bf6677c974c8",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t05",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "bebf35cb6604c4696cd6638f6fd701e26b17492f59fcb6f52af003fff2eba607",
+      "generationIdentity": "fd8f4b7c2b7ff883a9410ebf0fda14295e65fae4c76757ecec965158d8edf4c6",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-06-01",
+      "category": "T06",
+      "categoryNameJa": "地域文化の生活景観",
+      "name": {
+        "en": "Bridges and Courtyards of the Water Town",
+        "ja": "水郷の橋と中庭"
+      },
+      "geographyFamily": "G14",
+      "geographyPresetRef": "G14",
+      "worldGeographyRef": "mega-mega-expansion-t06:water-w01-world",
+      "packageId": "mega-mega-expansion-t06",
+      "packageVersion": "0.16.0",
+      "packageSha256": "f18a39ba488a5811d5cdb029df12012ce22386cb356cd08fe5c12b3bfabed6c6",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t06",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "a2c4e0247a91674a08f1ec891773161cf30a2c8c80def12ee227deb7e793ae7c",
+      "generationIdentity": "dee024b5ab71521c85580f70b615d6aec8b090ef620574b24818c034746183f2",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-06-02",
+      "category": "T06",
+      "categoryNameJa": "地域文化の生活景観",
+      "name": {
+        "en": "Irrigation Gardens of the Dry Basin",
+        "ja": "乾燥地の水路庭園"
+      },
+      "geographyFamily": "G21",
+      "geographyPresetRef": "G21",
+      "worldGeographyRef": "mega-mega-expansion-t06:garden-w02-world",
+      "packageId": "mega-mega-expansion-t06",
+      "packageVersion": "0.16.0",
+      "packageSha256": "f18a39ba488a5811d5cdb029df12012ce22386cb356cd08fe5c12b3bfabed6c6",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t06",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "7fe7f272b4f6765d6534f843b4effd2953f53437c19b50902004e5455381a26a",
+      "generationIdentity": "899dcdba84104cd9f0bd4ea1fe54b9339043362b7c4a3ef7a87849020941f2b9",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-06-03",
+      "category": "T06",
+      "categoryNameJa": "地域文化の生活景観",
+      "name": {
+        "en": "Settlement of Mountain Terraces",
+        "ja": "山岳段畑の集落"
+      },
+      "geographyFamily": "G17",
+      "geographyPresetRef": "G17",
+      "worldGeographyRef": "mega-mega-expansion-t06:terrace-w03-world",
+      "packageId": "mega-mega-expansion-t06",
+      "packageVersion": "0.16.0",
+      "packageSha256": "f18a39ba488a5811d5cdb029df12012ce22386cb356cd08fe5c12b3bfabed6c6",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t06",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "7b40c87c1c54632725a655cd2edf4099e8993199ee21ebc193c5228e16974ea1",
+      "generationIdentity": "0780c932e1b4a740fc62ecb7a6de02e3a8e5480c4329060889e362446dacc71d",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-06-04",
+      "category": "T06",
+      "categoryNameJa": "地域文化の生活景観",
+      "name": {
+        "en": "Mediterranean Hillside Port",
+        "ja": "地中海風の斜面港"
+      },
+      "geographyFamily": "G08",
+      "geographyPresetRef": "G08",
+      "worldGeographyRef": "mega-mega-expansion-t06:harbor-w04-world",
+      "packageId": "mega-mega-expansion-t06",
+      "packageVersion": "0.16.0",
+      "packageSha256": "f18a39ba488a5811d5cdb029df12012ce22386cb356cd08fe5c12b3bfabed6c6",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t06",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "c93d47d8c9476211284fc84aaba1e4620813aeabc3a6b42a6d60fe551dc7d689",
+      "generationIdentity": "568b5feceb358213a15c409cd997026040d2f4d6dcc8ceaab6d38a2fabe62255",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-06-05",
+      "category": "T06",
+      "categoryNameJa": "地域文化の生活景観",
+      "name": {
+        "en": "Atoll Shared Water Ground",
+        "ja": "環礁の共同水場"
+      },
+      "geographyFamily": "G06",
+      "geographyPresetRef": "G06",
+      "worldGeographyRef": "mega-mega-expansion-t06:atoll-w05-world",
+      "packageId": "mega-mega-expansion-t06",
+      "packageVersion": "0.16.0",
+      "packageSha256": "f18a39ba488a5811d5cdb029df12012ce22386cb356cd08fe5c12b3bfabed6c6",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t06",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "93e22adc6104aebc8cbf752627a8ae61d0d9abc0338c46af90b372c11ec92d45",
+      "generationIdentity": "9b323b6acef22148fbfe27685a5edf0ad047012d53f2c894f08d5d1840ab4b71",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-06-06",
+      "category": "T06",
+      "categoryNameJa": "地域文化の生活景観",
+      "name": {
+        "en": "Sahel Earthen Lanes",
+        "ja": "サヘルの土壁路地"
+      },
+      "geographyFamily": "G21",
+      "geographyPresetRef": "G21",
+      "worldGeographyRef": "mega-mega-expansion-t06:earthen-w06-world",
+      "packageId": "mega-mega-expansion-t06",
+      "packageVersion": "0.16.0",
+      "packageSha256": "f18a39ba488a5811d5cdb029df12012ce22386cb356cd08fe5c12b3bfabed6c6",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t06",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "ab78de1d63500fb1be6191f4fe48f4de0b17ccaf12fc16274bab3e95cdcb1f9d",
+      "generationIdentity": "d330b40d70779d6a603e0d20730c6be189cae938d0deeaaef328227db94549ce",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-07-01",
+      "category": "T07",
+      "categoryNameJa": "歴史的景観",
+      "name": {
+        "en": "Old Capital on the River Plain",
+        "ja": "河川平野の古都"
+      },
+      "geographyFamily": "G13",
+      "geographyPresetRef": "G13",
+      "worldGeographyRef": "mega-mega-expansion-t07:t07-w01-world",
+      "packageId": "mega-mega-expansion-t07",
+      "packageVersion": "0.6.0",
+      "packageSha256": "e9495fb1bf09cce86b1978acc8903e24e0c72a8ce31fd3c3585ce9c57de12b2d",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t07",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "36d70dfc5422e4f8a920660b89a392d89fdc115c7412a55091767c72e60f7b55",
+      "generationIdentity": "47a86e3db7d3fc7e5f35d6bef204a05c3536172f03c95f81bfe22d9e9bf2d2ae",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-07-02",
+      "category": "T07",
+      "categoryNameJa": "歴史的景観",
+      "name": {
+        "en": "Walls and Outer Farmland",
+        "ja": "城壁と外郭農地"
+      },
+      "geographyFamily": "G28",
+      "geographyPresetRef": "G28",
+      "worldGeographyRef": "mega-mega-expansion-t07:t07-w02-world",
+      "packageId": "mega-mega-expansion-t07",
+      "packageVersion": "0.6.0",
+      "packageSha256": "e9495fb1bf09cce86b1978acc8903e24e0c72a8ce31fd3c3585ce9c57de12b2d",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t07",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "269444b9da78b87e1598d588d8546e828bc83b6e30a22e7a542488adcf29784d",
+      "generationIdentity": "5b54559fad188941d8c0941630de8954114f4fb183113f9f7c0b9dfd3859c38d",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-07-03",
+      "category": "T07",
+      "categoryNameJa": "歴史的景観",
+      "name": {
+        "en": "Pilgrim Inns and Stone Bridge Road",
+        "ja": "巡礼宿と石橋街道"
+      },
+      "geographyFamily": "G26",
+      "geographyPresetRef": "G26",
+      "worldGeographyRef": "mega-mega-expansion-t07:t07-w03-world",
+      "packageId": "mega-mega-expansion-t07",
+      "packageVersion": "0.6.0",
+      "packageSha256": "e9495fb1bf09cce86b1978acc8903e24e0c72a8ce31fd3c3585ce9c57de12b2d",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t07",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "cd413cd1dd6f509afe157902fea86d069dcf580ac304305111493ed22f4a2dc5",
+      "generationIdentity": "a605f5cdbc09e8ddfdb522ca5e5a82d54703f6cb5f2bac22045d8362208ffff0",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-07-04",
+      "category": "T07",
+      "categoryNameJa": "歴史的景観",
+      "name": {
+        "en": "Canals and the Early Industrial City",
+        "ja": "運河と初期工業都市"
+      },
+      "geographyFamily": "G14",
+      "geographyPresetRef": "G14",
+      "worldGeographyRef": "mega-mega-expansion-t07:t07-w04-world",
+      "packageId": "mega-mega-expansion-t07",
+      "packageVersion": "0.6.0",
+      "packageSha256": "e9495fb1bf09cce86b1978acc8903e24e0c72a8ce31fd3c3585ce9c57de12b2d",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t07",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "c86188781e474ea64f27f6242ef1cf02bd3865633890a74f4b2de39d961443fe",
+      "generationIdentity": "ad2ea5f0f3b29f30a15fe040cee24d6b719683f87770f797edc5c2b2327a16a2",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-07-05",
+      "category": "T07",
+      "categoryNameJa": "歴史的景観",
+      "name": {
+        "en": "Rail Lines and Brick Workshops",
+        "ja": "鉄路と煉瓦工房"
+      },
+      "geographyFamily": "G33",
+      "geographyPresetRef": "G33",
+      "worldGeographyRef": "mega-mega-expansion-t07:t07-w05-world",
+      "packageId": "mega-mega-expansion-t07",
+      "packageVersion": "0.6.0",
+      "packageSha256": "e9495fb1bf09cce86b1978acc8903e24e0c72a8ce31fd3c3585ce9c57de12b2d",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t07",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "55849df1b59adb96c4a89af74125986191a99f3a420da507425c2dddd54b5beb",
+      "generationIdentity": "ca71252dc04202973807b5754a017d2fc1233375fb2d261006b1541b072bb887",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-07-06",
+      "category": "T07",
+      "categoryNameJa": "歴史的景観",
+      "name": {
+        "en": "Abandoned Trading Waterways",
+        "ja": "放棄された交易水路"
+      },
+      "geographyFamily": "G07",
+      "geographyPresetRef": "G07",
+      "worldGeographyRef": "mega-mega-expansion-t07:t07-w06-world",
+      "packageId": "mega-mega-expansion-t07",
+      "packageVersion": "0.6.0",
+      "packageSha256": "e9495fb1bf09cce86b1978acc8903e24e0c72a8ce31fd3c3585ce9c57de12b2d",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t07",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "2b972c33fbb31bf03cb08c839ca5b1e3de034cb11625a767823a24332c7d56a8",
+      "generationIdentity": "7a5471349d325074e257e0b8a28c7382d940c05b610e00f6bdc328b7b55d6249",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-08-01",
+      "category": "T08",
+      "categoryNameJa": "現代都市",
+      "name": {
+        "en": "Residential Lanes and Pocket Parks",
+        "ja": "路地と小公園の住宅街"
+      },
+      "geographyFamily": "G34",
+      "geographyPresetRef": "G34",
+      "worldGeographyRef": "mega-mega-expansion-t08:modern-w01-world",
+      "packageId": "mega-mega-expansion-t08",
+      "packageVersion": "0.7.0",
+      "packageSha256": "4281d8ac285cc5404e551332679b28c7031e392eccf4e57eb43502b4d801c16e",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t08",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "17af17cb171c926138a4567624cd8e20a30594116e1893c36229b89803bd74a6",
+      "generationIdentity": "786d890d19de7cce8236d21cf1ef798e848bb414e2abde72c78380a770434814",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-08-02",
+      "category": "T08",
+      "categoryNameJa": "現代都市",
+      "name": {
+        "en": "Housing Estates and Separated Walkways",
+        "ja": "団地と歩車分離帯"
+      },
+      "geographyFamily": "G33",
+      "geographyPresetRef": "G33",
+      "worldGeographyRef": "mega-mega-expansion-t08:modern-w02-world",
+      "packageId": "mega-mega-expansion-t08",
+      "packageVersion": "0.7.0",
+      "packageSha256": "4281d8ac285cc5404e551332679b28c7031e392eccf4e57eb43502b4d801c16e",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t08",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "5dced72d248ea5ace14e369a86143e587cb662a17edb9542b12c798bdb16094a",
+      "generationIdentity": "4097fe5887391032413bb82a90e3b785a9cd84dc8e69ad93f384f264d7ee8c3f",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-08-03",
+      "category": "T08",
+      "categoryNameJa": "現代都市",
+      "name": {
+        "en": "Station Plaza to Backstreets",
+        "ja": "駅前から裏通りへ"
+      },
+      "geographyFamily": "G31",
+      "geographyPresetRef": "G31",
+      "worldGeographyRef": "mega-mega-expansion-t08:modern-w03-world",
+      "packageId": "mega-mega-expansion-t08",
+      "packageVersion": "0.7.0",
+      "packageSha256": "4281d8ac285cc5404e551332679b28c7031e392eccf4e57eb43502b4d801c16e",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t08",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "7318ecabde0d9fb3a980dd765a38a5cf1dd9460225d945b4085144ec9b2e8d46",
+      "generationIdentity": "9a4b79e0b98a4ffd36c50f57a855c0cac14f13efbdd2efc0930b120ef9c78d5b",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-08-04",
+      "category": "T08",
+      "categoryNameJa": "現代都市",
+      "name": {
+        "en": "Riverside Office Quarter",
+        "ja": "河岸オフィス地区"
+      },
+      "geographyFamily": "G13",
+      "geographyPresetRef": "G13",
+      "worldGeographyRef": "mega-mega-expansion-t08:modern-w04-world",
+      "packageId": "mega-mega-expansion-t08",
+      "packageVersion": "0.7.0",
+      "packageSha256": "4281d8ac285cc5404e551332679b28c7031e392eccf4e57eb43502b4d801c16e",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t08",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "07899baa069fec6e919911d9e2795852fc15b3ef76bbbafd2046ff9c0ef2ddee",
+      "generationIdentity": "1c53da9c1fb7d40a61f808f8ecee7c96089fbf92901cbbbe4cc795133abc0632",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-08-05",
+      "category": "T08",
+      "categoryNameJa": "現代都市",
+      "name": {
+        "en": "Bay Warehouses and Underpass",
+        "ja": "湾岸倉庫と高架下"
+      },
+      "geographyFamily": "G32",
+      "geographyPresetRef": "G32",
+      "worldGeographyRef": "mega-mega-expansion-t08:modern-w05-world",
+      "packageId": "mega-mega-expansion-t08",
+      "packageVersion": "0.7.0",
+      "packageSha256": "4281d8ac285cc5404e551332679b28c7031e392eccf4e57eb43502b4d801c16e",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t08",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "ea21224dbb60c03c61d2c01e19ec27fdc54c10ed46cfaa602537aa614c1acbf1",
+      "generationIdentity": "a7e0743cc13948044198e75a79adeb832cd5e8c8b49fcc8462d1f76f6603a107",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-08-06",
+      "category": "T08",
+      "categoryNameJa": "現代都市",
+      "name": {
+        "en": "New Town Greenway Network",
+        "ja": "ニュータウンの緑道網"
+      },
+      "geographyFamily": "G34",
+      "geographyPresetRef": "G34",
+      "worldGeographyRef": "mega-mega-expansion-t08:modern-w06-world",
+      "packageId": "mega-mega-expansion-t08",
+      "packageVersion": "0.7.0",
+      "packageSha256": "4281d8ac285cc5404e551332679b28c7031e392eccf4e57eb43502b4d801c16e",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t08",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "12701d2a3c14ffdc20fabbb7858d0e45ae8b97cd9fa47485cd29c0053a117474",
+      "generationIdentity": "acc198776c821f3bff911fa9fb0f3690ba32af4e007e203ec3bbe04e2400dd5b",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-09-01",
+      "category": "T09",
+      "categoryNameJa": "現代施設内部",
+      "name": {
+        "en": "School Around a Courtyard",
+        "ja": "中庭を持つ学校"
+      },
+      "geographyFamily": "G29",
+      "geographyPresetRef": "G29",
+      "worldGeographyRef": "mega-mega-expansion-t09:facility-w01-world",
+      "packageId": "mega-mega-expansion-t09",
+      "packageVersion": "0.7.0",
+      "packageSha256": "7116a124e1cb0cbca7aece343c0a6674e1fc49ea8028c790f7b23d026df0d2f9",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t09",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "7f9363524bfb4c1916352b1bbe2dd4ce3bfa32f0d1361328d8cceedb8797eaa8",
+      "generationIdentity": "d857c54904ba25c27bda8aa3b7b9877391ef6b5a1d9a9f219748b7a1bb3a1998",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-09-02",
+      "category": "T09",
+      "categoryNameJa": "現代施設内部",
+      "name": {
+        "en": "Wards and Connecting Corridors",
+        "ja": "病棟と連絡廊下"
+      },
+      "geographyFamily": "G31",
+      "geographyPresetRef": "G31",
+      "worldGeographyRef": "mega-mega-expansion-t09:facility-w02-world",
+      "packageId": "mega-mega-expansion-t09",
+      "packageVersion": "0.7.0",
+      "packageSha256": "7116a124e1cb0cbca7aece343c0a6674e1fc49ea8028c790f7b23d026df0d2f9",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t09",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "e018d8380a5eb21f31e65e388cd76d4ddda2430ba71b31e7c01129e96612d2ee",
+      "generationIdentity": "7db021f1ac5a69ffa75cc573e21ec514840b3344ad6e28ab0a6c349c29a26715",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-09-03",
+      "category": "T09",
+      "categoryNameJa": "現代施設内部",
+      "name": {
+        "en": "Hotel Guest-Room Ring",
+        "ja": "ホテルの客室環"
+      },
+      "geographyFamily": "G28",
+      "geographyPresetRef": "G28",
+      "worldGeographyRef": "mega-mega-expansion-t09:facility-w03-world",
+      "packageId": "mega-mega-expansion-t09",
+      "packageVersion": "0.7.0",
+      "packageSha256": "7116a124e1cb0cbca7aece343c0a6674e1fc49ea8028c790f7b23d026df0d2f9",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t09",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "3572369b3251885f42ffd890b00762200a4d96ec948cbf94ad101da3ac61b2e2",
+      "generationIdentity": "f1a6e0049f064453bb39847020a4220e57f194135717197edef6dd128f0c9ab7",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-09-04",
+      "category": "T09",
+      "categoryNameJa": "現代施設内部",
+      "name": {
+        "en": "Airport Public and Maintenance Routes",
+        "ja": "空港の旅客・保守動線"
+      },
+      "geographyFamily": "G26",
+      "geographyPresetRef": "G26",
+      "worldGeographyRef": "mega-mega-expansion-t09:facility-w04-world",
+      "packageId": "mega-mega-expansion-t09",
+      "packageVersion": "0.7.0",
+      "packageSha256": "7116a124e1cb0cbca7aece343c0a6674e1fc49ea8028c790f7b23d026df0d2f9",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t09",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "a655492265e4a0ba159ad1e092dee19fa9b8a3ba53d579bc8f73fb3c7743ffd5",
+      "generationIdentity": "bf90cc5669d342832b8838a68484d54e86b131488ac9c922a769e0bb2ca3e605",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-09-05",
+      "category": "T09",
+      "categoryNameJa": "現代施設内部",
+      "name": {
+        "en": "University Research Building Clusters",
+        "ja": "大学の研究棟群"
+      },
+      "geographyFamily": "G34",
+      "geographyPresetRef": "G34",
+      "worldGeographyRef": "mega-mega-expansion-t09:facility-w05-world",
+      "packageId": "mega-mega-expansion-t09",
+      "packageVersion": "0.7.0",
+      "packageSha256": "7116a124e1cb0cbca7aece343c0a6674e1fc49ea8028c790f7b23d026df0d2f9",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t09",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "bd1d1f7bd7ca207af2b088c340280c6d61a6cc2c8d86b30204f5f6986ed5c9eb",
+      "generationIdentity": "cd83c93492141d3583f5bd4db0d0380e226fd9d47fc12f6f7f50dba700103c7d",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-09-06",
+      "category": "T09",
+      "categoryNameJa": "現代施設内部",
+      "name": {
+        "en": "Cold Logistics Center",
+        "ja": "冷えた物流センター"
+      },
+      "geographyFamily": "G33",
+      "geographyPresetRef": "G33",
+      "worldGeographyRef": "mega-mega-expansion-t09:facility-w06-world",
+      "packageId": "mega-mega-expansion-t09",
+      "packageVersion": "0.7.0",
+      "packageSha256": "7116a124e1cb0cbca7aece343c0a6674e1fc49ea8028c790f7b23d026df0d2f9",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t09",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "da6f99db6a9a65c8c501b8b933bdd5a0ac8a171d55b298553e1e4007158a326b",
+      "generationIdentity": "0de1ad60593aa685dd0b75745138351094257e14108bcd25a20ca24914563aa0",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-10-01",
+      "category": "T10",
+      "categoryNameJa": "大規模インフラ",
+      "name": {
+        "en": "Dam and Intake Channels",
+        "ja": "ダムと取水路"
+      },
+      "geographyFamily": "G13",
+      "geographyPresetRef": "G13",
+      "worldGeographyRef": "mega-mega-expansion-t10:infrastructure-w01-world",
+      "packageId": "mega-mega-expansion-t10",
+      "packageVersion": "0.6.0",
+      "packageSha256": "18af5dbe76fdc7e1078076bf4d0656df023c30841a14bcfd43f1632010cae6ab",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t10",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "16dcc6804b44e9b97be1dfe24d7f74eac734ef3b5e49e29c3b2aaeaaa331fe95",
+      "generationIdentity": "077a0408ab81d587927ed85968a58a3c3fd6b3fd674f22fbeb0558c17bb856e3",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-10-02",
+      "category": "T10",
+      "categoryNameJa": "大規模インフラ",
+      "name": {
+        "en": "Underground Reservoir Colonnade",
+        "ja": "地下貯水池の柱廊"
+      },
+      "geographyFamily": "G24",
+      "geographyPresetRef": "G24",
+      "worldGeographyRef": "mega-mega-expansion-t10:infrastructure-w02-world",
+      "packageId": "mega-mega-expansion-t10",
+      "packageVersion": "0.6.0",
+      "packageSha256": "18af5dbe76fdc7e1078076bf4d0656df023c30841a14bcfd43f1632010cae6ab",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t10",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "c711a49ae5719f0edd2d82406376c5a5158c82a7eefdf9ee334d49abbd25a57e",
+      "generationIdentity": "d7fbf0ad8fc7769a8fe2a845ca9fd63e379682c21b054fedfaa3385ec821a7d5",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-10-03",
+      "category": "T10",
+      "categoryNameJa": "大規模インフラ",
+      "name": {
+        "en": "Branching Railway Marshalling Yard",
+        "ja": "鉄道操車場の分岐"
+      },
+      "geographyFamily": "G31",
+      "geographyPresetRef": "G31",
+      "worldGeographyRef": "mega-mega-expansion-t10:infrastructure-w03-world",
+      "packageId": "mega-mega-expansion-t10",
+      "packageVersion": "0.6.0",
+      "packageSha256": "18af5dbe76fdc7e1078076bf4d0656df023c30841a14bcfd43f1632010cae6ab",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t10",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "b6a8d630ad6bbd5cde9b0d4219c637657b3960270e7047bb2397e6672b2efefd",
+      "generationIdentity": "8db809ea9642b266357cacb8be076d2955f6a0b8e7894337f8861c6623f88aa5",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-10-04",
+      "category": "T10",
+      "categoryNameJa": "大規模インフラ",
+      "name": {
+        "en": "Substation Isolation Grid",
+        "ja": "変電所の区画網"
+      },
+      "geographyFamily": "G33",
+      "geographyPresetRef": "G33",
+      "worldGeographyRef": "mega-mega-expansion-t10:infrastructure-w04-world",
+      "packageId": "mega-mega-expansion-t10",
+      "packageVersion": "0.6.0",
+      "packageSha256": "18af5dbe76fdc7e1078076bf4d0656df023c30841a14bcfd43f1632010cae6ab",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t10",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "d214d15e4374e688a683b832d645c5d9521e04a93c871c7e1205cd271dec3009",
+      "generationIdentity": "a11071d3308129bf40b67297c01d5c5f2ba2e2bdf272964aec45a19c10164d91",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-10-05",
+      "category": "T10",
+      "categoryNameJa": "大規模インフラ",
+      "name": {
+        "en": "Pipe Aggregation Facility",
+        "ja": "配管の集約施設"
+      },
+      "geographyFamily": "G31",
+      "geographyPresetRef": "G31",
+      "worldGeographyRef": "mega-mega-expansion-t10:infrastructure-w05-world",
+      "packageId": "mega-mega-expansion-t10",
+      "packageVersion": "0.6.0",
+      "packageSha256": "18af5dbe76fdc7e1078076bf4d0656df023c30841a14bcfd43f1632010cae6ab",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t10",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "6402fadd51a81fe3eee0c8958d3ce16ae74ac786029b1b2447d8668b5bc28b10",
+      "generationIdentity": "938c32ff1db0c343d8b4f91a46cc50449f6561ed1608487ce37500f71dab4080",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-10-06",
+      "category": "T10",
+      "categoryNameJa": "大規模インフラ",
+      "name": {
+        "en": "Quarry Haul Terraces",
+        "ja": "採石場の運搬段丘"
+      },
+      "geographyFamily": "G17",
+      "geographyPresetRef": "G17",
+      "worldGeographyRef": "mega-mega-expansion-t10:infrastructure-w06-world",
+      "packageId": "mega-mega-expansion-t10",
+      "packageVersion": "0.6.0",
+      "packageSha256": "18af5dbe76fdc7e1078076bf4d0656df023c30841a14bcfd43f1632010cae6ab",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t10",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "5f75784e7065fcd20e0dd479f65c42efc8141442c4d6b71f5b6e7bbf3500b45f",
+      "generationIdentity": "d38cb59c7b41e3a0d8652354b3fdf17bde26d04c139ec1a31add651c546f2f74",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-11-01",
+      "category": "T11",
+      "categoryNameJa": "海洋・海底",
+      "name": {
+        "en": "Channels of the Coral Atoll",
+        "ja": "珊瑚環礁の水路"
+      },
+      "geographyFamily": "G06",
+      "geographyPresetRef": "G06",
+      "worldGeographyRef": "mega-mega-expansion-t11:ocean-w01-world",
+      "packageId": "mega-mega-expansion-t11",
+      "packageVersion": "0.1.6",
+      "packageSha256": "d6df31804e9babcb9eb2f3b531902de9110012d2d6299607a20b72194d586b95",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t11",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "52e971a83cacffab79b1409c70c5c11f67b0b062c1b8e17fbe0053908b673ed9",
+      "generationIdentity": "5879923de5743b1871eda923d0896c8a8d77ec55eacbce31be97cd61aa3c28e0",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-11-02",
+      "category": "T11",
+      "categoryNameJa": "海洋・海底",
+      "name": {
+        "en": "Sand Paths in the Kelp Forest",
+        "ja": "海藻林の砂道"
+      },
+      "geographyFamily": "G23",
+      "geographyPresetRef": "G23",
+      "worldGeographyRef": "mega-mega-expansion-t11:ocean-w02-world",
+      "packageId": "mega-mega-expansion-t11",
+      "packageVersion": "0.1.6",
+      "packageSha256": "d6df31804e9babcb9eb2f3b531902de9110012d2d6299607a20b72194d586b95",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t11",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "74c75a43c25f7c865f51a65810b269b97eb4c8e63bda4529955b5c7a959d2480",
+      "generationIdentity": "c4abe91a7fe2484e3db76e6a779875d9164f21a7b6da4c35931ef2952d9bbca4",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-11-03",
+      "category": "T11",
+      "categoryNameJa": "海洋・海底",
+      "name": {
+        "en": "Graveyard of Sunken Ships",
+        "ja": "沈没船の墓場"
+      },
+      "geographyFamily": "G23",
+      "geographyPresetRef": "G23",
+      "worldGeographyRef": "mega-mega-expansion-t11:ocean-w03-world",
+      "packageId": "mega-mega-expansion-t11",
+      "packageVersion": "0.1.6",
+      "packageSha256": "d6df31804e9babcb9eb2f3b531902de9110012d2d6299607a20b72194d586b95",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t11",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "8a261d4d8f43088c2854500e119a28d8c33e2113142d9bef1a864aad0afa4444",
+      "generationIdentity": "b77cb52bf9b027d917ba1ce2eafd8b9f926eff8a847826d626215076ddce0511",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-11-04",
+      "category": "T11",
+      "categoryNameJa": "海洋・海底",
+      "name": {
+        "en": "Mineral Garden of the Thermal Sea",
+        "ja": "熱水域の鉱物庭"
+      },
+      "geographyFamily": "G11",
+      "geographyPresetRef": "G11",
+      "worldGeographyRef": "mega-mega-expansion-t11:ocean-w04-world",
+      "packageId": "mega-mega-expansion-t11",
+      "packageVersion": "0.1.6",
+      "packageSha256": "d6df31804e9babcb9eb2f3b531902de9110012d2d6299607a20b72194d586b95",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t11",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "5987c34cc87a82789d00bf534a8047989ff785f1fc8cc64370d46f71952cfacb",
+      "generationIdentity": "38f1835a5f91f7be476ef6cacba1be8a2bbdcf8191a45985896e453c41fd751c",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-11-05",
+      "category": "T11",
+      "categoryNameJa": "海洋・海底",
+      "name": {
+        "en": "Observation Corridors at the Trench Edge",
+        "ja": "海溝縁の観測回廊"
+      },
+      "geographyFamily": "G19",
+      "geographyPresetRef": "G19",
+      "worldGeographyRef": "mega-mega-expansion-t11:ocean-w05-world",
+      "packageId": "mega-mega-expansion-t11",
+      "packageVersion": "0.1.6",
+      "packageSha256": "d6df31804e9babcb9eb2f3b531902de9110012d2d6299607a20b72194d586b95",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t11",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "57048d23f891957898a3b11235da3efd1a2d1401fc6b929f63b312c0f49f1db9",
+      "generationIdentity": "6c8af4be9c212c289f07306c07207b518cd1313f3b16ff7b2bfcaa5fc4d8e4d4",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-11-06",
+      "category": "T11",
+      "categoryNameJa": "海洋・海底",
+      "name": {
+        "en": "Old Boulevard of the Drowned City",
+        "ja": "水没都市の旧大通り"
+      },
+      "geographyFamily": "G33",
+      "geographyPresetRef": "G33",
+      "worldGeographyRef": "mega-mega-expansion-t11:ocean-w06-world",
+      "packageId": "mega-mega-expansion-t11",
+      "packageVersion": "0.1.6",
+      "packageSha256": "d6df31804e9babcb9eb2f3b531902de9110012d2d6299607a20b72194d586b95",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t11",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "48d4d3e260007d1b42272d9386d4974b1d36501dba4fff89c81252fc2f7ac151",
+      "generationIdentity": "e64553fe433d2dcbe12ba759fa544500720376335b96ad2e5c5f268e21676cf9",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-12-01",
+      "category": "T12",
+      "categoryNameJa": "地下",
+      "name": {
+        "en": "The Great Dripstone Cavern",
+        "ja": "鍾乳大空洞"
+      },
+      "geographyFamily": "G18",
+      "geographyPresetRef": "G18",
+      "worldGeographyRef": "mega-mega-expansion-t12:t12-w01-world",
+      "packageId": "mega-mega-expansion-t12",
+      "packageVersion": "0.2.0",
+      "packageSha256": "191070871ee5b08f46c42ff2dd78fc1ada584040cdb33cf9b972ef67bca3ed38",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t12",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "91e94cf1257d58baa5856f377de9cb070b5d98113a6371605b826487f5975203",
+      "generationIdentity": "80e22b02be7912c427c2ac6b13bd2e0bf631d8bd1e6dc4bc77d964a87626c82c",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-12-02",
+      "category": "T12",
+      "categoryNameJa": "地下",
+      "name": {
+        "en": "Cavern Shores of the Underground Sea",
+        "ja": "地下海の洞岸"
+      },
+      "geographyFamily": "G24",
+      "geographyPresetRef": "G24",
+      "worldGeographyRef": "mega-mega-expansion-t12:t12-w02-world",
+      "packageId": "mega-mega-expansion-t12",
+      "packageVersion": "0.2.0",
+      "packageSha256": "191070871ee5b08f46c42ff2dd78fc1ada584040cdb33cf9b972ef67bca3ed38",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t12",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "595132445c022c18bb1455a1e4a72fd79d28eebd5600480386d762336d522473",
+      "generationIdentity": "85e9e2d5a7c5b966416b44bfbc016b751959f2e6dbf116a780076b9531c5736a",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-12-03",
+      "category": "T12",
+      "categoryNameJa": "地下",
+      "name": {
+        "en": "Ore Veins and Abandoned Workings",
+        "ja": "鉱脈と採掘跡"
+      },
+      "geographyFamily": "G09",
+      "geographyPresetRef": "G09",
+      "worldGeographyRef": "mega-mega-expansion-t12:t12-w03-world",
+      "packageId": "mega-mega-expansion-t12",
+      "packageVersion": "0.2.0",
+      "packageSha256": "191070871ee5b08f46c42ff2dd78fc1ada584040cdb33cf9b972ef67bca3ed38",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t12",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "7cf9e7b4a009d902fde3ed117b01504f10d8062f1eac698309dfff03099cfa5b",
+      "generationIdentity": "936d2ee58d2249d145a8f1eb2cecb194c79068607468fb410a10eb7b2f4e1902",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-12-04",
+      "category": "T12",
+      "categoryNameJa": "地下",
+      "name": {
+        "en": "Branching Aquifer Caverns",
+        "ja": "地下水脈の分岐洞"
+      },
+      "geographyFamily": "G13",
+      "geographyPresetRef": "G13",
+      "worldGeographyRef": "mega-mega-expansion-t12:t12-w04-world",
+      "packageId": "mega-mega-expansion-t12",
+      "packageVersion": "0.2.0",
+      "packageSha256": "191070871ee5b08f46c42ff2dd78fc1ada584040cdb33cf9b972ef67bca3ed38",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t12",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "77a3f8e6bbc0258b970c7c41b9bb6e20cc5b8634a5f8aca8c320b04a33dee02c",
+      "generationIdentity": "fe9478c4e4a1d51049ed8dbb65d6dfe12c8524bad240184aa28adf8d34c329e1",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-12-05",
+      "category": "T12",
+      "categoryNameJa": "地下",
+      "name": {
+        "en": "Cooling Paths of the Lava Cave",
+        "ja": "溶岩洞の冷却路"
+      },
+      "geographyFamily": "G19",
+      "geographyPresetRef": "G19",
+      "worldGeographyRef": "mega-mega-expansion-t12:t12-w05-world",
+      "packageId": "mega-mega-expansion-t12",
+      "packageVersion": "0.2.0",
+      "packageSha256": "191070871ee5b08f46c42ff2dd78fc1ada584040cdb33cf9b972ef67bca3ed38",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t12",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "1c141b198f9c2885a3d08faaae9ba9ad98b122f964d308642917f7097e430008",
+      "generationIdentity": "0c6ae590dd2b8d5466f1f4d8891c5ec5de8d5bc7b7db16a38ae36a144b1d6a32",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-12-06",
+      "category": "T12",
+      "categoryNameJa": "地下",
+      "name": {
+        "en": "Stratal Boundary of the Buried City",
+        "ja": "埋没都市の層境"
+      },
+      "geographyFamily": "G29",
+      "geographyPresetRef": "G29",
+      "worldGeographyRef": "mega-mega-expansion-t12:t12-w06-world",
+      "packageId": "mega-mega-expansion-t12",
+      "packageVersion": "0.2.0",
+      "packageSha256": "191070871ee5b08f46c42ff2dd78fc1ada584040cdb33cf9b972ef67bca3ed38",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t12",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "430cbab16c0baf826a2dc2a103ea4410e83e775f73d3bc416abcd467f7b2fd94",
+      "generationIdentity": "84244ccb28c1ae1b6b910689e481351eba91e4e384fd8a361e0a4472c064fe94",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-13-01",
+      "category": "T13",
+      "categoryNameJa": "空・雲上",
+      "name": {
+        "en": "Cloud-sea Relay Islands",
+        "ja": "雲海の連絡浮島"
+      },
+      "geographyFamily": "G27",
+      "geographyPresetRef": "G27",
+      "worldGeographyRef": "mega-mega-expansion-t13:t13-w01-world",
+      "packageId": "mega-mega-expansion-t13",
+      "packageVersion": "0.1.11",
+      "packageSha256": "8a696bc803126e9b25c961aae54be35125eae128f85904a4d4a490d3e149e4aa",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t13",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "2b112ab6ca6bf18da785c010fb5bd70c0452c7f078cd63be0c3a0ce0bf8f7b36",
+      "generationIdentity": "a94bdf41bfe4b275c0646039d673e7de8f4879ef33881083c73d36bdd2dec61f",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-13-02",
+      "category": "T13",
+      "categoryNameJa": "空・雲上",
+      "name": {
+        "en": "Sky Temple Pilgrimage",
+        "ja": "天空神殿の巡礼線"
+      },
+      "geographyFamily": "G26",
+      "geographyPresetRef": "G26",
+      "worldGeographyRef": "mega-mega-expansion-t13:t13-w02-world",
+      "packageId": "mega-mega-expansion-t13",
+      "packageVersion": "0.1.11",
+      "packageSha256": "8a696bc803126e9b25c961aae54be35125eae128f85904a4d4a490d3e149e4aa",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t13",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "1cf2d941cd51ccb5d4401146ef503142e65084a5b591bb511c83e54d55421638",
+      "generationIdentity": "9d4820c1f4a962f61b8877fb0c77b0f53c2396f9834d246e323a8259cbc3b68e",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-13-03",
+      "category": "T13",
+      "categoryNameJa": "空・雲上",
+      "name": {
+        "en": "Clearings of the Giant Canopy",
+        "ja": "巨大樹冠の空地"
+      },
+      "geographyFamily": "G25",
+      "geographyPresetRef": "G25",
+      "worldGeographyRef": "mega-mega-expansion-t13:t13-w03-world",
+      "packageId": "mega-mega-expansion-t13",
+      "packageVersion": "0.1.11",
+      "packageSha256": "8a696bc803126e9b25c961aae54be35125eae128f85904a4d4a490d3e149e4aa",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t13",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "3b62bf78fbed5322da57eef3ba7c44238c92b4406d0267bcb77a05024689ec52",
+      "generationIdentity": "7142f11f56943fe75bb535540239bb0c40514eca5a8138bdc14249fcb5c1d006",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-13-04",
+      "category": "T13",
+      "categoryNameJa": "空・雲上",
+      "name": {
+        "en": "The Storm Rim Corridors",
+        "ja": "嵐の外縁回廊"
+      },
+      "geographyFamily": "G28",
+      "geographyPresetRef": "G28",
+      "worldGeographyRef": "mega-mega-expansion-t13:t13-w04-world",
+      "packageId": "mega-mega-expansion-t13",
+      "packageVersion": "0.1.11",
+      "packageSha256": "8a696bc803126e9b25c961aae54be35125eae128f85904a4d4a490d3e149e4aa",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t13",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "01df756faa854509eb9863e70edd8e1a3266057839f5aef4c3d72a5db6aaad24",
+      "generationIdentity": "c0a29264bf4ad72c604e6f6c6ba2c98fe949ad4927b5449e112f337e87903309",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-13-05",
+      "category": "T13",
+      "categoryNameJa": "空・雲上",
+      "name": {
+        "en": "Island Gardens of the Sky Lake",
+        "ja": "雲上湖の島庭"
+      },
+      "geographyFamily": "G04",
+      "geographyPresetRef": "G04",
+      "worldGeographyRef": "mega-mega-expansion-t13:t13-w05-world",
+      "packageId": "mega-mega-expansion-t13",
+      "packageVersion": "0.1.11",
+      "packageSha256": "8a696bc803126e9b25c961aae54be35125eae128f85904a4d4a490d3e149e4aa",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t13",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "fada2edd9ddbf8f2a1f34929d3ff142b8b98b3df46271187f9ff632dcc4e7f08",
+      "generationIdentity": "cc9e13af1960655f58a27311fdbb34aea5cd0b72ce9826fc31933f816da55466",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-13-06",
+      "category": "T13",
+      "categoryNameJa": "空・雲上",
+      "name": {
+        "en": "The Aerial Waterway Settlement",
+        "ja": "空中水路の集落"
+      },
+      "geographyFamily": "G14",
+      "geographyPresetRef": "G14",
+      "worldGeographyRef": "mega-mega-expansion-t13:t13-w06-world",
+      "packageId": "mega-mega-expansion-t13",
+      "packageVersion": "0.1.11",
+      "packageSha256": "8a696bc803126e9b25c961aae54be35125eae128f85904a4d4a490d3e149e4aa",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t13",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "b4d967e05759bea3e55d455665dcf0dfa7407fc6f3d6f9aae25c4033f4b5aaee",
+      "generationIdentity": "a0afa6ff99c2c556d1084cdff05bf3ec1cf20a0c0eb524ab115650c7fa26aaf3",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-14-01",
+      "category": "T14",
+      "categoryNameJa": "極端地形",
+      "name": {
+        "en": "Great Canyon Crossing",
+        "ja": "巨大峡谷の横断路"
+      },
+      "geographyFamily": "G19",
+      "geographyPresetRef": "G19",
+      "worldGeographyRef": "mega-mega-expansion-t14:extreme-w01-world",
+      "packageId": "mega-mega-expansion-t14",
+      "packageVersion": "0.6.2",
+      "packageSha256": "2258e6b32fe3887b3859cdcb98a93853fdfc7ea245dfaa9ea0e64a846fd6a79b",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t14",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "cda5cc0a5ce1498a9ac1fe4b22d7238a34d7dbca6c5ad1d31acf95a4f7b7389e",
+      "generationIdentity": "37416cc179aaa759e777f162bbd134bbed94a37957d9b55a90ed535f3943eb4e",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-14-02",
+      "category": "T14",
+      "categoryNameJa": "極端地形",
+      "name": {
+        "en": "Rock Islands of the Salt Pan",
+        "ja": "塩原の孤立岩島"
+      },
+      "geographyFamily": "G10",
+      "geographyPresetRef": "G10",
+      "worldGeographyRef": "mega-mega-expansion-t14:extreme-w02-world",
+      "packageId": "mega-mega-expansion-t14",
+      "packageVersion": "0.6.2",
+      "packageSha256": "2258e6b32fe3887b3859cdcb98a93853fdfc7ea245dfaa9ea0e64a846fd6a79b",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t14",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "c9c3e771e9d80b85d786d2f7bfd56a3dc1a6495afd8d04c6cc608a49ce9b30d1",
+      "generationIdentity": "2f638c5e573781580c7138037c74a124a9777f2033aa36e40a1992d5928bbb31",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-14-03",
+      "category": "T14",
+      "categoryNameJa": "極端地形",
+      "name": {
+        "en": "Karst Collapse Basins",
+        "ja": "カルストの陥没群"
+      },
+      "geographyFamily": "G18",
+      "geographyPresetRef": "G18",
+      "worldGeographyRef": "mega-mega-expansion-t14:extreme-w03-world",
+      "packageId": "mega-mega-expansion-t14",
+      "packageVersion": "0.6.2",
+      "packageSha256": "2258e6b32fe3887b3859cdcb98a93853fdfc7ea245dfaa9ea0e64a846fd6a79b",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t14",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "793124d1d44c366b606291393b2c9daa94ee3484570b8a24cf5f0e36849d44ac",
+      "generationIdentity": "4e4749035d8dc62acb8ee10942a57d9e572b09285fe73c357dca6014bbe214a6",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-14-04",
+      "category": "T14",
+      "categoryNameJa": "極端地形",
+      "name": {
+        "en": "Glacier Margins and Crevasses",
+        "ja": "氷河の縁と割れ目"
+      },
+      "geographyFamily": "G20",
+      "geographyPresetRef": "G20",
+      "worldGeographyRef": "mega-mega-expansion-t14:extreme-w04-world",
+      "packageId": "mega-mega-expansion-t14",
+      "packageVersion": "0.6.2",
+      "packageSha256": "2258e6b32fe3887b3859cdcb98a93853fdfc7ea245dfaa9ea0e64a846fd6a79b",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t14",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "cf5978871d666b28992033e898b6c3a14b1a8a0055b9b31d63e975dc4d6eb0c4",
+      "generationIdentity": "9bb6784e9f9ed5dd5e427dd3af0d6595a11656d21cdbb1669176accabee563b3",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-14-05",
+      "category": "T14",
+      "categoryNameJa": "極端地形",
+      "name": {
+        "en": "Obsidian Caldera",
+        "ja": "黒曜石カルデラ"
+      },
+      "geographyFamily": "G11",
+      "geographyPresetRef": "G11",
+      "worldGeographyRef": "mega-mega-expansion-t14:extreme-w05-world",
+      "packageId": "mega-mega-expansion-t14",
+      "packageVersion": "0.6.2",
+      "packageSha256": "2258e6b32fe3887b3859cdcb98a93853fdfc7ea245dfaa9ea0e64a846fd6a79b",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t14",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "c7827fdc17373e0531e302d365cdd03d0f3c5cd92c8a33b414f17f0ef833f521",
+      "generationIdentity": "516fd7c398f76247e233311bfb2a9c797062170bfffc3fa16cde9bd527aec8ae",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-14-06",
+      "category": "T14",
+      "categoryNameJa": "極端地形",
+      "name": {
+        "en": "Rock Springs of the Dune Sea",
+        "ja": "砂丘海の岩窟泉"
+      },
+      "geographyFamily": "G21",
+      "geographyPresetRef": "G21",
+      "worldGeographyRef": "mme-g14-w06-coast-v2:extreme-w06-world",
+      "packageId": "mega-mega-expansion-t14",
+      "packageVersion": "0.6.2",
+      "packageSha256": "2258e6b32fe3887b3859cdcb98a93853fdfc7ea245dfaa9ea0e64a846fd6a79b",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t14",
+        "mme-g14-w06-coast-v2",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "8e3c884d3a2320a9d453cc9305aec79eca79a0acfc0005f1e1ecfd0f6e61bdfc",
+      "generationIdentity": "d851aa1f8d880c12e064500cac982c9d870f09f695dc5dbfab72756397252226",
+      "acceptanceStatus": "ACCEPTED"
+    },
+    {
+      "logicalWorldId": "mme-15-01",
+      "category": "T15",
+      "categoryNameJa": "天候・環境現象",
+      "name": {
+        "en": "Paths Through the Evermist Marsh",
+        "ja": "永久霧の湿原路"
+      },
+      "geographyFamily": "G22",
+      "geographyPresetRef": "G22",
+      "worldGeographyRef": "mega-mega-expansion-t15:weather-w01-world",
+      "packageId": "mega-mega-expansion-t15",
+      "packageVersion": "0.2.2",
+      "packageSha256": "1242586b066202e9e669d0ad106bfb2f6d5511dcb2a6c9ddcc323578b2de3bcb",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t15",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "bd9fa520a8593089b110726c62c361bcd214425b0762006d39f8ac4bfb9afb65",
+      "generationIdentity": "b76e5cde3797d4cf7b2ee952d39fee7bb42c7a3b8530ad17e2a5ed51fecc05a2",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-15-02",
+      "category": "T15",
+      "categoryNameJa": "天候・環境現象",
+      "name": {
+        "en": "Ridges Under Thunderclouds",
+        "ja": "雷雲下の稜線"
+      },
+      "geographyFamily": "G16",
+      "geographyPresetRef": "G16",
+      "worldGeographyRef": "mega-mega-expansion-t15:weather-w02-world",
+      "packageId": "mega-mega-expansion-t15",
+      "packageVersion": "0.2.2",
+      "packageSha256": "1242586b066202e9e669d0ad106bfb2f6d5511dcb2a6c9ddcc323578b2de3bcb",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t15",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "7f2e031b9932940cf5bc200d96551bfbaa5bf7ac969472a616dbb1fb3b290e0a",
+      "generationIdentity": "c6fdf8b08945f68cbf7815dc46dbd3c0211a80c29dd8021216df3e80d6480ab8",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-15-03",
+      "category": "T15",
+      "categoryNameJa": "天候・環境現象",
+      "name": {
+        "en": "Ashfall at the Volcanic Foothills",
+        "ja": "灰雨の火山麓"
+      },
+      "geographyFamily": "G05",
+      "geographyPresetRef": "G05",
+      "worldGeographyRef": "mega-mega-expansion-t15:weather-w03-world",
+      "packageId": "mega-mega-expansion-t15",
+      "packageVersion": "0.2.2",
+      "packageSha256": "1242586b066202e9e669d0ad106bfb2f6d5511dcb2a6c9ddcc323578b2de3bcb",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t15",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "ff1002db633926ac3e6279f9d59ecd528a01c0fdefd7d7eb02fa60b036db1fec",
+      "generationIdentity": "b102d5a6578707942ff2d9be71ac1aeaffacbd76a69fb3420be1b53b05c80b05",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-15-04",
+      "category": "T15",
+      "categoryNameJa": "天候・環境現象",
+      "name": {
+        "en": "Blizzard Lee Basins",
+        "ja": "吹雪の風陰盆地"
+      },
+      "geographyFamily": "G20",
+      "geographyPresetRef": "G20",
+      "worldGeographyRef": "mega-mega-expansion-t15:weather-w04-world",
+      "packageId": "mega-mega-expansion-t15",
+      "packageVersion": "0.2.2",
+      "packageSha256": "1242586b066202e9e669d0ad106bfb2f6d5511dcb2a6c9ddcc323578b2de3bcb",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t15",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "8064c5f1551071d16fa5e3a2f59bc31df5f66e230bc726aa5b7359388fa8e211",
+      "generationIdentity": "eca69277874fd6bfb638c3272529fe6e754687be427e76477db1610ba858ebc8",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-15-05",
+      "category": "T15",
+      "categoryNameJa": "天候・環境現象",
+      "name": {
+        "en": "Petal Winds in the Canyon",
+        "ja": "花びら風の渓谷"
+      },
+      "geographyFamily": "G19",
+      "geographyPresetRef": "G19",
+      "worldGeographyRef": "mega-mega-expansion-t15:weather-w05-world",
+      "packageId": "mega-mega-expansion-t15",
+      "packageVersion": "0.2.2",
+      "packageSha256": "1242586b066202e9e669d0ad106bfb2f6d5511dcb2a6c9ddcc323578b2de3bcb",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t15",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "941f363b0275d5fda19e04077743567f8fb46ed91fcc504c85bc6a54c0169f07",
+      "generationIdentity": "bb67b0645e0fd51b8cc57c7c8b1f72c3c7e8e5c00b25e45797685bad49ae8d74",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-15-06",
+      "category": "T15",
+      "categoryNameJa": "天候・環境現象",
+      "name": {
+        "en": "The Long Midnight Sun Coast",
+        "ja": "白夜の長い海岸"
+      },
+      "geographyFamily": "G32",
+      "geographyPresetRef": "G32",
+      "worldGeographyRef": "mega-mega-expansion-t15:weather-w06-world",
+      "packageId": "mega-mega-expansion-t15",
+      "packageVersion": "0.2.2",
+      "packageSha256": "1242586b066202e9e669d0ad106bfb2f6d5511dcb2a6c9ddcc323578b2de3bcb",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t15",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "eb7e15859343cadfaa5f72486c6d0b02965f26ac76acf857efd7e98f859c50d8",
+      "generationIdentity": "5ac8c65bae70b50326b602a629d6a3e5a78fc40ca1aa5920b541a365a4a5c403",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-16-01",
+      "category": "T16",
+      "categoryNameJa": "崩壊後・放棄景観",
+      "name": {
+        "en": "Root-split Boulevard",
+        "ja": "根に割られた大通り"
+      },
+      "geographyFamily": "G33",
+      "geographyPresetRef": "G33",
+      "worldGeographyRef": "mega-mega-expansion-t16:t16-w01-world",
+      "packageId": "mega-mega-expansion-t16",
+      "packageVersion": "0.6.2",
+      "packageSha256": "85ca5ec22cdedd4887d52833e04e119629f5ebb4bc531ef9a5e34fad67105105",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t16",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "aa30c3cbc5219ac57205effa22e67e12ee6a69c348d426cf077e03a9742c80ac",
+      "generationIdentity": "9c4a3051959ef8f45e4cf8dc21828142bee75a1034094d9ba2df726e4c738184",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-16-02",
+      "category": "T16",
+      "categoryNameJa": "崩壊後・放棄景観",
+      "name": {
+        "en": "Sand-buried City",
+        "ja": "砂に埋もれる都市"
+      },
+      "geographyFamily": "G21",
+      "geographyPresetRef": "G21",
+      "worldGeographyRef": "mega-mega-expansion-t16:t16-w02-world",
+      "packageId": "mega-mega-expansion-t16",
+      "packageVersion": "0.6.2",
+      "packageSha256": "85ca5ec22cdedd4887d52833e04e119629f5ebb4bc531ef9a5e34fad67105105",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t16",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "72a90c6c9fe08f56cebc40cd01636791e645c400ccd4678c1fdb4f0df3370003",
+      "generationIdentity": "41b8ed1a90a1eaae61b4dbf2246c9e6b414230cad6322ec7d652c744ebdc04e6",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-16-03",
+      "category": "T16",
+      "categoryNameJa": "崩壊後・放棄景観",
+      "name": {
+        "en": "Flooded Underground Arcades",
+        "ja": "浸水した地下街"
+      },
+      "geographyFamily": "G24",
+      "geographyPresetRef": "G24",
+      "worldGeographyRef": "mega-mega-expansion-t16:t16-w03-world",
+      "packageId": "mega-mega-expansion-t16",
+      "packageVersion": "0.6.2",
+      "packageSha256": "85ca5ec22cdedd4887d52833e04e119629f5ebb4bc531ef9a5e34fad67105105",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t16",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "b68f4a7144867fde0484d034b93664ed8fe55a31ae2fd0264527bb131558538c",
+      "generationIdentity": "d4786e96278dc86fffbafd9f0092d43c3f7ff3fc3b7406aae7502bfec985c32b",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-16-04",
+      "category": "T16",
+      "categoryNameJa": "崩壊後・放棄景観",
+      "name": {
+        "en": "Frozen Harbor",
+        "ja": "凍結した港湾"
+      },
+      "geographyFamily": "G32",
+      "geographyPresetRef": "G32",
+      "worldGeographyRef": "mega-mega-expansion-t16:t16-w04-world",
+      "packageId": "mega-mega-expansion-t16",
+      "packageVersion": "0.6.2",
+      "packageSha256": "85ca5ec22cdedd4887d52833e04e119629f5ebb4bc531ef9a5e34fad67105105",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t16",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "2dd7604b526b4e15fee92c9874e916a442b7be31f5f7e2887f8990f20bf52cf3",
+      "generationIdentity": "772895fd1f5cfb5f95b3de861147738d069114ab26d44a271bb4667b0543efea",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-16-05",
+      "category": "T16",
+      "categoryNameJa": "崩壊後・放棄景観",
+      "name": {
+        "en": "Broken Ring Highway",
+        "ja": "崩れた環状高速路"
+      },
+      "geographyFamily": "G28",
+      "geographyPresetRef": "G28",
+      "worldGeographyRef": "mega-mega-expansion-t16:t16-w05-world",
+      "packageId": "mega-mega-expansion-t16",
+      "packageVersion": "0.6.2",
+      "packageSha256": "85ca5ec22cdedd4887d52833e04e119629f5ebb4bc531ef9a5e34fad67105105",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t16",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "fb5d969aefe41c9fb2cb8a33e561fdf5be531bf9589da024bdb2406fcee93dd9",
+      "generationIdentity": "8e2fc2f2192ad6598cc88be00bd122dda1c17f9d63d8143e3f810416a7f3255f",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-16-06",
+      "category": "T16",
+      "categoryNameJa": "崩壊後・放棄景観",
+      "name": {
+        "en": "Meadows of an Abandoned Airport",
+        "ja": "放棄空港の草地群"
+      },
+      "geographyFamily": "G34",
+      "geographyPresetRef": "G34",
+      "worldGeographyRef": "mega-mega-expansion-t16:t16-w06-world",
+      "packageId": "mega-mega-expansion-t16",
+      "packageVersion": "0.6.2",
+      "packageSha256": "85ca5ec22cdedd4887d52833e04e119629f5ebb4bc531ef9a5e34fad67105105",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t16",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "a191b095c3a450b75bb728d8b76e06cd816f6a3b2c6e5cbbfdd36e840bf8260c",
+      "generationIdentity": "7f5f03d6a9991d667b50e126ed3a44d63ad2078acb932a3278c2a7b109d05c96",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-17-01",
+      "category": "T17",
+      "categoryNameJa": "惑星・宇宙",
+      "name": {
+        "en": "Lunar Crater Base",
+        "ja": "月面クレーター基地"
+      },
+      "geographyFamily": "G11",
+      "geographyPresetRef": "G11",
+      "worldGeographyRef": "mega-mega-expansion-t17:t17-w01-world",
+      "packageId": "mega-mega-expansion-t17",
+      "packageVersion": "0.14.0",
+      "packageSha256": "e1875e7f79bddb671e7989c30c895ce6096ce93065175463c1d8e345658b9f68",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t17",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "823f4d62f8647e4598a39044f9e84a68ed7c59de08e7da7c652c534a379777af",
+      "generationIdentity": "beb05275567d1d727686c1a15f44520d9bbf9107b6f565f591b2713897b23aba",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-17-02",
+      "category": "T17",
+      "categoryNameJa": "惑星・宇宙",
+      "name": {
+        "en": "Martian Fault Plain",
+        "ja": "火星風の断層平原"
+      },
+      "geographyFamily": "G09",
+      "geographyPresetRef": "G09",
+      "worldGeographyRef": "mega-mega-expansion-t17:t17-w02-world",
+      "packageId": "mega-mega-expansion-t17",
+      "packageVersion": "0.14.0",
+      "packageSha256": "e1875e7f79bddb671e7989c30c895ce6096ce93065175463c1d8e345658b9f68",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t17",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "c4694fa48ce031ba27293d4d103804666afcb6d5f1fd924a0c2238f1a2747642",
+      "generationIdentity": "b0b98ce9530326373dc3a0083943b9e3ef643e3aec91e4312b76b76bd7271515",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-17-03",
+      "category": "T17",
+      "categoryNameJa": "惑星・宇宙",
+      "name": {
+        "en": "Alien Fungal Basin",
+        "ja": "異星菌類の盆地"
+      },
+      "geographyFamily": "G10",
+      "geographyPresetRef": "G10",
+      "worldGeographyRef": "mega-mega-expansion-t17:t17-w03-world",
+      "packageId": "mega-mega-expansion-t17",
+      "packageVersion": "0.14.0",
+      "packageSha256": "e1875e7f79bddb671e7989c30c895ce6096ce93065175463c1d8e345658b9f68",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t17",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "8ea511316a0408cb8d0c7091006bb301b2f09be0d5d0151451402e02c88b8155",
+      "generationIdentity": "4e5deebb493ff832d7db4e09786bfafb2c83c900cb0bbec9df9c0431abaf445f",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-17-04",
+      "category": "T17",
+      "categoryNameJa": "惑星・宇宙",
+      "name": {
+        "en": "Ice Moon Fissure Outpost",
+        "ja": "氷衛星の亀裂拠点"
+      },
+      "geographyFamily": "G20",
+      "geographyPresetRef": "G20",
+      "worldGeographyRef": "mega-mega-expansion-t17:t17-w04-world",
+      "packageId": "mega-mega-expansion-t17",
+      "packageVersion": "0.14.0",
+      "packageSha256": "e1875e7f79bddb671e7989c30c895ce6096ce93065175463c1d8e345658b9f68",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t17",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "c2b68aa7c931a57bff47057931833f4cd5c29b292c17074fb987efa85a1e8a5e",
+      "generationIdentity": "0826f70a33eefd3181cc1c3c108bf8a830cedb5fad67d16f73f70e34615aafe3",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-17-05",
+      "category": "T17",
+      "categoryNameJa": "惑星・宇宙",
+      "name": {
+        "en": "Asteroid Extraction Trails",
+        "ja": "小惑星の採掘路"
+      },
+      "geographyFamily": "G12",
+      "geographyPresetRef": "G12",
+      "worldGeographyRef": "mega-mega-expansion-t17:t17-w05-world",
+      "packageId": "mega-mega-expansion-t17",
+      "packageVersion": "0.14.0",
+      "packageSha256": "e1875e7f79bddb671e7989c30c895ce6096ce93065175463c1d8e345658b9f68",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t17",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "3be0d57036fa3f968b2faace45067f2f7e1deb8f5f46959d673b7599034a5d9b",
+      "generationIdentity": "e3c27d0fe97b78f569f01d83b011afa2b35ec17bcf676e566e7278d5a99518f2",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-17-06",
+      "category": "T17",
+      "categoryNameJa": "惑星・宇宙",
+      "name": {
+        "en": "Terraforming Trial Frontiers",
+        "ja": "テラフォーミング境界"
+      },
+      "geographyFamily": "G01",
+      "geographyPresetRef": "G01",
+      "worldGeographyRef": "mega-mega-expansion-t17:t17-w06-world",
+      "packageId": "mega-mega-expansion-t17",
+      "packageVersion": "0.14.0",
+      "packageSha256": "e1875e7f79bddb671e7989c30c895ce6096ce93065175463c1d8e345658b9f68",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t17",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "f28d2f9f68249d9fb03438f655421c9edd676e6df42202b022552e06b5b9568b",
+      "generationIdentity": "000c87bd0dac3a0576ad31969370866eb145d9ab3c203e26852bda8b1e5dee6e",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-18-01",
+      "category": "T18",
+      "categoryNameJa": "巨大人工構造",
+      "name": {
+        "en": "Ring Habitat Maintenance Ways",
+        "ja": "環状居住区の保守道"
+      },
+      "geographyFamily": "G28",
+      "geographyPresetRef": "G28",
+      "worldGeographyRef": "mega-mega-expansion-t18:t18-w01-world",
+      "packageId": "mega-mega-expansion-t18",
+      "packageVersion": "0.6.0",
+      "packageSha256": "28b1aacbd747bc942478a20070162e86ec0f6b9ac19c3368578d3339e2eeb318",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t18",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "b376661ed8c2dcc55a83cbb37e1c1c79ceabf8846b1089483fb84c74eabac3d5",
+      "generationIdentity": "76dd60e69c2c73285ac5afb93d01f108b78360c47ef7a3132e99adbc8a55dad5",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-18-02",
+      "category": "T18",
+      "categoryNameJa": "巨大人工構造",
+      "name": {
+        "en": "Generation Ship Habitation and Cultivation Axis",
+        "ja": "世代船の居住・栽培軸"
+      },
+      "geographyFamily": "G26",
+      "geographyPresetRef": "G26",
+      "worldGeographyRef": "mega-mega-expansion-t18:t18-w02-world",
+      "packageId": "mega-mega-expansion-t18",
+      "packageVersion": "0.6.0",
+      "packageSha256": "28b1aacbd747bc942478a20070162e86ec0f6b9ac19c3368578d3339e2eeb318",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t18",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "1450c7d002223d591bbc998283113cc8791ec4a5f7bb73b23d9b0411772815a2",
+      "generationIdentity": "17cfa820e66d9de7dc7d788a568c3c9b53926323060c982e2c284dcee75c971e",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-18-03",
+      "category": "T18",
+      "categoryNameJa": "巨大人工構造",
+      "name": {
+        "en": "Core of the Stopped Machine",
+        "ja": "停止機械の中枢"
+      },
+      "geographyFamily": "G31",
+      "geographyPresetRef": "G31",
+      "worldGeographyRef": "mega-mega-expansion-t18:t18-w03-world",
+      "packageId": "mega-mega-expansion-t18",
+      "packageVersion": "0.6.0",
+      "packageSha256": "28b1aacbd747bc942478a20070162e86ec0f6b9ac19c3368578d3339e2eeb318",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t18",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "514f6dba7e1c4ac052770e289d7092cc51fb6016c74112994e1bce6f30024cee",
+      "generationIdentity": "1e10ade8e3741b4a485bca2c2dbf9dfebc91c6be9173d26ecb772edda81d574f",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-18-04",
+      "category": "T18",
+      "categoryNameJa": "巨大人工構造",
+      "name": {
+        "en": "Layered Gardens of the Giant Conservatory",
+        "ja": "巨大温室の層庭"
+      },
+      "geographyFamily": "G29",
+      "geographyPresetRef": "G29",
+      "worldGeographyRef": "mega-mega-expansion-t18:t18-w04-world",
+      "packageId": "mega-mega-expansion-t18",
+      "packageVersion": "0.6.0",
+      "packageSha256": "28b1aacbd747bc942478a20070162e86ec0f6b9ac19c3368578d3339e2eeb318",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t18",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "c25e3c0ff3e804230ed5aba3f87e8c82c2fd07134bd772a53526a010c39f72bd",
+      "generationIdentity": "06ce99b8e1f5c414a9b692321292168a518c7d4d76ca03008b191cd4b9ed3e1a",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-18-05",
+      "category": "T18",
+      "categoryNameJa": "巨大人工構造",
+      "name": {
+        "en": "Embankment Corridors of the Artificial Sea",
+        "ja": "人工海の堤体回廊"
+      },
+      "geographyFamily": "G07",
+      "geographyPresetRef": "G07",
+      "worldGeographyRef": "mega-mega-expansion-t18:t18-w05-world",
+      "packageId": "mega-mega-expansion-t18",
+      "packageVersion": "0.6.0",
+      "packageSha256": "28b1aacbd747bc942478a20070162e86ec0f6b9ac19c3368578d3339e2eeb318",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t18",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "a2fca36fdc156947bac1ee773f9f8300a7e1a838b5ab7fc3ada9fc724b4afad3",
+      "generationIdentity": "effe4288c90cf274e7beb8ea012eb2139a89dfe6c106c3b9c2ceda272dafb84d",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-18-06",
+      "category": "T18",
+      "categoryNameJa": "巨大人工構造",
+      "name": {
+        "en": "Radial Districts of the Orbital Facility",
+        "ja": "軌道施設の放射区画"
+      },
+      "geographyFamily": "G25",
+      "geographyPresetRef": "G25",
+      "worldGeographyRef": "mega-mega-expansion-t18:t18-w06-world",
+      "packageId": "mega-mega-expansion-t18",
+      "packageVersion": "0.6.0",
+      "packageSha256": "28b1aacbd747bc942478a20070162e86ec0f6b9ac19c3368578d3339e2eeb318",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t18",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "b82e24868a1ce9035ff838945d23b9dfeaf721486a9877150001afaaf2446413",
+      "generationIdentity": "e9be78d7a4819d1a9e6a733531be1656ee227706d1394bdd82d356d8e1d31129",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-19-01",
+      "category": "T19",
+      "categoryNameJa": "Cyber・Digital",
+      "name": {
+        "en": "Data-river Confluence City",
+        "ja": "データ河川の合流市"
+      },
+      "geographyFamily": "G14",
+      "geographyPresetRef": "G14",
+      "worldGeographyRef": "mega-mega-expansion-t19:t19-w01-world",
+      "packageId": "mega-mega-expansion-t19",
+      "packageVersion": "0.6.0",
+      "packageSha256": "03cae0a0cf9ae726a06cdb3ef7806cf433cf976ba7555a34d09786ea44d300be",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t19",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "2fd2a7d5d4e77f9a54cc044bb1779b42c57897e0516449597ef3ce1e31a2db6d",
+      "generationIdentity": "542a890c87c9a728e44eb86f44ac8f6a142d5c274c7af176ddae8061ad58f169",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-19-02",
+      "category": "T19",
+      "categoryNameJa": "Cyber・Digital",
+      "name": {
+        "en": "Circuit Board Maintenance Labyrinth",
+        "ja": "回路基板の保守迷路"
+      },
+      "geographyFamily": "G33",
+      "geographyPresetRef": "G33",
+      "worldGeographyRef": "mega-mega-expansion-t19:t19-w02-world",
+      "packageId": "mega-mega-expansion-t19",
+      "packageVersion": "0.6.0",
+      "packageSha256": "03cae0a0cf9ae726a06cdb3ef7806cf433cf976ba7555a34d09786ea44d300be",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t19",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "e6d882dd07a737729c4c719a8991a4681e7ef1c5c06235861dc75cb029a6ce04",
+      "generationIdentity": "48ed3211a6359c3508725dd4e69778b77bbe2b813f7f6139e24361e7c1c5c9c3",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-19-03",
+      "category": "T19",
+      "categoryNameJa": "Cyber・Digital",
+      "name": {
+        "en": "Server Cooling Canyon",
+        "ja": "サーバーの冷却谷"
+      },
+      "geographyFamily": "G19",
+      "geographyPresetRef": "G19",
+      "worldGeographyRef": "mega-mega-expansion-t19:t19-w03-world",
+      "packageId": "mega-mega-expansion-t19",
+      "packageVersion": "0.6.0",
+      "packageSha256": "03cae0a0cf9ae726a06cdb3ef7806cf433cf976ba7555a34d09786ea44d300be",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t19",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "baa52c216cc6e2d0c0c3b253a8af0adadbe39a6f5c14a4dcde41236caec7193f",
+      "generationIdentity": "6d0d63dd5e47714dd5d50de86538f9b70725f01c8419c104b80fcda1b95480c9",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-19-04",
+      "category": "T19",
+      "categoryNameJa": "Cyber・Digital",
+      "name": {
+        "en": "Fragmented File Garden",
+        "ja": "断片化ファイル庭園"
+      },
+      "geographyFamily": "G35",
+      "geographyPresetRef": "G35",
+      "worldGeographyRef": "mega-mega-expansion-t19:t19-w04-world",
+      "packageId": "mega-mega-expansion-t19",
+      "packageVersion": "0.6.0",
+      "packageSha256": "03cae0a0cf9ae726a06cdb3ef7806cf433cf976ba7555a34d09786ea44d300be",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t19",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "cd2b7d9299877801b2547b7a868e16a090ad0a2ee1766ab8f07d0f09fb6f3925",
+      "generationIdentity": "a8222a352563fe177b4ae8afa159883af4c43cc6417242aebaa23862a7165f02",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-19-05",
+      "category": "T19",
+      "categoryNameJa": "Cyber・Digital",
+      "name": {
+        "en": "Concentric Compute Core",
+        "ja": "演算中枢の同心環"
+      },
+      "geographyFamily": "G28",
+      "geographyPresetRef": "G28",
+      "worldGeographyRef": "mega-mega-expansion-t19:t19-w05-world",
+      "packageId": "mega-mega-expansion-t19",
+      "packageVersion": "0.6.0",
+      "packageSha256": "03cae0a0cf9ae726a06cdb3ef7806cf433cf976ba7555a34d09786ea44d300be",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t19",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "81b66187bc8fd14626502990e3d607ed9da02df0ae49a90d5edf644bbb637f0c",
+      "generationIdentity": "6494845681e7fc449004abfb3641a07c541038273fdc0ee2e80e5d606f7a22cb",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-19-06",
+      "category": "T19",
+      "categoryNameJa": "Cyber・Digital",
+      "name": {
+        "en": "Boundary Layers of the Virtual City",
+        "ja": "仮想都市の境界層"
+      },
+      "geographyFamily": "G34",
+      "geographyPresetRef": "G34",
+      "worldGeographyRef": "mega-mega-expansion-t19:t19-w06-world",
+      "packageId": "mega-mega-expansion-t19",
+      "packageVersion": "0.6.0",
+      "packageSha256": "03cae0a0cf9ae726a06cdb3ef7806cf433cf976ba7555a34d09786ea44d300be",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t19",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "91da9dcf35627a4336b8ffd6b33d0556ea3385fc3e757e9ab4e903cf2d8e20d7",
+      "generationIdentity": "d052b0342e2ec9c19ada6cbc42bb8f741249a8d61efb9385b4c34a06abda9a6f",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-20-01",
+      "category": "T20",
+      "categoryNameJa": "Liminal・Dream",
+      "name": {
+        "en": "The Hotel without an Ending",
+        "ja": "終わりを感じさせないホテル"
+      },
+      "geographyFamily": "G29",
+      "geographyPresetRef": "G29",
+      "worldGeographyRef": "mega-mega-expansion-t20:dream-w01-world",
+      "packageId": "mega-mega-expansion-t20",
+      "packageVersion": "0.6.4",
+      "packageSha256": "6dcbdbfc7acba1b88bd2767f90256e69a056418e675c64c40f5c11768195aa3b",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t20",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "17491e5bda5a7e27923573ee8291e451b63622fef7e49c1a7576ad6e193eef68",
+      "generationIdentity": "67f49186c775c60f228ad399faf65e433a4504a605f78f6d7d7eb67ff3247f21",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-20-02",
+      "category": "T20",
+      "categoryNameJa": "Liminal・Dream",
+      "name": {
+        "en": "Courtyards of the Unattended School",
+        "ja": "無人学校の中庭群"
+      },
+      "geographyFamily": "G34",
+      "geographyPresetRef": "G34",
+      "worldGeographyRef": "mega-mega-expansion-t20:dream-w02-world",
+      "packageId": "mega-mega-expansion-t20",
+      "packageVersion": "0.6.4",
+      "packageSha256": "6dcbdbfc7acba1b88bd2767f90256e69a056418e675c64c40f5c11768195aa3b",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t20",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "b380ea6da7d86882ac71b16b453bde81b1874225bcadbcb9e39f1a05bafd2af1",
+      "generationIdentity": "bc0e0911e16d4a0dee8d2dfcca45618c7c73061d50936c0a63d94bad74191c99",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-20-03",
+      "category": "T20",
+      "categoryNameJa": "Liminal・Dream",
+      "name": {
+        "en": "The Endless Connecting Galleries",
+        "ja": "永遠の渡り廊下"
+      },
+      "geographyFamily": "G26",
+      "geographyPresetRef": "G26",
+      "worldGeographyRef": "mega-mega-expansion-t20:dream-w03-world",
+      "packageId": "mega-mega-expansion-t20",
+      "packageVersion": "0.6.4",
+      "packageSha256": "6dcbdbfc7acba1b88bd2767f90256e69a056418e675c64c40f5c11768195aa3b",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t20",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "714eb9922db9b2f8c089930cb9fb7544de69d26faf9b8df17ee3b3e1e7303971",
+      "generationIdentity": "d2c34548c396855496ab182470074de92a97ee8f6d040af9470148357d734b5d",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-20-04",
+      "category": "T20",
+      "categoryNameJa": "Liminal・Dream",
+      "name": {
+        "en": "The Neighborhood Missing from Memory",
+        "ja": "記憶が欠けた住宅街"
+      },
+      "geographyFamily": "G35",
+      "geographyPresetRef": "G35",
+      "worldGeographyRef": "mega-mega-expansion-t20:dream-w04-world",
+      "packageId": "mega-mega-expansion-t20",
+      "packageVersion": "0.6.4",
+      "packageSha256": "6dcbdbfc7acba1b88bd2767f90256e69a056418e675c64c40f5c11768195aa3b",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t20",
+        "mme-g20-w04-source-v1",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "af635cd17ffc39669dd54eb752f2faaea8da46341ff8411317e8a3c127b3b692",
+      "generationIdentity": "5bc22c552d46b721296cd444cb428229428b076b17dcfa9d55cde01829b0cf97",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-20-05",
+      "category": "T20",
+      "categoryNameJa": "Liminal・Dream",
+      "name": {
+        "en": "The Garden of Repeating Windows and Walls",
+        "ja": "窓と壁の反復庭"
+      },
+      "geographyFamily": "G36",
+      "geographyPresetRef": "G36",
+      "worldGeographyRef": "mega-mega-expansion-t20:dream-w05-world",
+      "packageId": "mega-mega-expansion-t20",
+      "packageVersion": "0.6.4",
+      "packageSha256": "6dcbdbfc7acba1b88bd2767f90256e69a056418e675c64c40f5c11768195aa3b",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t20",
+        "mme-g20-w04-source-v1",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "a5a1283f908b0611d021b6846a3b12ac636c86f301d62af3f97a57f6972c71a5",
+      "generationIdentity": "5384468863bf4d1c2385cb0cc7811dcd88ae7e612acf8d78d3bd9e63e4634a2c",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-20-06",
+      "category": "T20",
+      "categoryNameJa": "Liminal・Dream",
+      "name": {
+        "en": "The Indoor Swimming Place without Water",
+        "ja": "水のない屋内遊泳場"
+      },
+      "geographyFamily": "G10",
+      "geographyPresetRef": "G10",
+      "worldGeographyRef": "mme-g20-w06-geography-v1:dream-w06-world",
+      "packageId": "mega-mega-expansion-t20",
+      "packageVersion": "0.6.4",
+      "packageSha256": "6dcbdbfc7acba1b88bd2767f90256e69a056418e675c64c40f5c11768195aa3b",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t20",
+        "mme-g20-w04-source-v1",
+        "mme-g20-w06-geography-v1",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "622085cb311a2fca55e06d8cf3475eb93fee97699ff78c2901aa140d50e42e7d",
+      "generationIdentity": "51f16234c2c84ea34fd4dc2eaeb817339c889ca92df3666f2938c166b636bc94",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-21-01",
+      "category": "T21",
+      "categoryNameJa": "美術・媒体",
+      "name": {
+        "en": "Ink Mountains and Unpainted Margins",
+        "ja": "墨の山水と余白道"
+      },
+      "geographyFamily": "G16",
+      "geographyPresetRef": "G16",
+      "worldGeographyRef": "mega-mega-expansion-t21:art-w01-world",
+      "packageId": "mega-mega-expansion-t21",
+      "packageVersion": "0.6.0",
+      "packageSha256": "343d4e8bb34f048889c7f09e48c31a7421b3a1b2cd35ba1a5fa4fd4a29619259",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t21",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "a4e88f5c7ad3d2fee839e6db74f2e60c10b963e57a65fa1e102f95a12fc0918f",
+      "generationIdentity": "eae96968f07b9e42adefd2fdb270ae1c585ea8177a9b26651e336e772e8222a3",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-21-02",
+      "category": "T21",
+      "categoryNameJa": "美術・媒体",
+      "name": {
+        "en": "Islands of Overlapping Paper Cuts",
+        "ja": "切り絵の重なる島"
+      },
+      "geographyFamily": "G04",
+      "geographyPresetRef": "G04",
+      "worldGeographyRef": "mega-mega-expansion-t21:art-w02-world",
+      "packageId": "mega-mega-expansion-t21",
+      "packageVersion": "0.6.0",
+      "packageSha256": "343d4e8bb34f048889c7f09e48c31a7421b3a1b2cd35ba1a5fa4fd4a29619259",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t21",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "debaa7df5e973c64927b23bd42bdf91c895ece47e6baea668242953577bf9b9d",
+      "generationIdentity": "ddb58d660804a256ac0879065d6ebbc0a345f936b0274e2d27503a54e4dae83e",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-21-03",
+      "category": "T21",
+      "categoryNameJa": "美術・媒体",
+      "name": {
+        "en": "Garden of Stained Glass",
+        "ja": "ステンドグラスの庭"
+      },
+      "geographyFamily": "G34",
+      "geographyPresetRef": "G34",
+      "worldGeographyRef": "mega-mega-expansion-t21:art-w03-world",
+      "packageId": "mega-mega-expansion-t21",
+      "packageVersion": "0.6.0",
+      "packageSha256": "343d4e8bb34f048889c7f09e48c31a7421b3a1b2cd35ba1a5fa4fd4a29619259",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t21",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "ebacc041e3afd338e290e11e89d0fe0ebcd5377abb91a4e39c0425831d5fca48",
+      "generationIdentity": "a267650ea760aa6f9697f107465ca8809a4dd512f134e0407d691eab2ab7b852",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-21-04",
+      "category": "T21",
+      "categoryNameJa": "美術・媒体",
+      "name": {
+        "en": "Industrial Corridors of a Blueprint",
+        "ja": "青写真の工業回廊"
+      },
+      "geographyFamily": "G31",
+      "geographyPresetRef": "G31",
+      "worldGeographyRef": "mega-mega-expansion-t21:art-w04-world",
+      "packageId": "mega-mega-expansion-t21",
+      "packageVersion": "0.6.0",
+      "packageSha256": "343d4e8bb34f048889c7f09e48c31a7421b3a1b2cd35ba1a5fa4fd4a29619259",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t21",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "2d5f62688383fd04c92c8922c30c0f0a34344157907f98221d5a044c70b52865",
+      "generationIdentity": "8cdbdaa196f9ba58859a88805057fdb3061194ba56f7a01d3e87ff5aa2be5b33",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-21-05",
+      "category": "T21",
+      "categoryNameJa": "美術・媒体",
+      "name": {
+        "en": "Canyon of Pencil Lines",
+        "ja": "鉛筆線の峡谷"
+      },
+      "geographyFamily": "G19",
+      "geographyPresetRef": "G19",
+      "worldGeographyRef": "mega-mega-expansion-t21:art-w05-world",
+      "packageId": "mega-mega-expansion-t21",
+      "packageVersion": "0.6.0",
+      "packageSha256": "343d4e8bb34f048889c7f09e48c31a7421b3a1b2cd35ba1a5fa4fd4a29619259",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t21",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "2f22c1ffdbdd6582cfab50d06a33196d0b0b8e5a5816a60f850242eb811c88a9",
+      "generationIdentity": "19c46e550f433bb561a14915e50847aae018a945bc8595afb80b2ce7730318df",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-21-06",
+      "category": "T21",
+      "categoryNameJa": "美術・媒体",
+      "name": {
+        "en": "Nested Town of Paper Layers",
+        "ja": "紙層の入れ子街"
+      },
+      "geographyFamily": "G36",
+      "geographyPresetRef": "G36",
+      "worldGeographyRef": "mega-mega-expansion-t21:art-w06-world",
+      "packageId": "mega-mega-expansion-t21",
+      "packageVersion": "0.6.0",
+      "packageSha256": "343d4e8bb34f048889c7f09e48c31a7421b3a1b2cd35ba1a5fa4fd4a29619259",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t21",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "15309d7c4187765d9864367772cad35e6b0f535f26042b7ff901e85772c10d7b",
+      "generationIdentity": "27370f4174cd6671a59a8bf1e4e6b5839c1cbcfcf07d2923e1adeeb16d24f237",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-22-01",
+      "category": "T22",
+      "categoryNameJa": "微小・内部世界",
+      "name": {
+        "en": "Membrane Chambers and Passages",
+        "ja": "細胞膜の房と通路"
+      },
+      "geographyFamily": "G34",
+      "geographyPresetRef": "G34",
+      "worldGeographyRef": "mega-mega-expansion-t22:micro-w01-world",
+      "packageId": "mega-mega-expansion-t22",
+      "packageVersion": "0.6.0",
+      "packageSha256": "b34f42ff146ab57515cc138e6050cd53b1de2e311688b0b9ea5324e2c38e4518",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t22",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "ce4ffbfba3b4a7d5ef8ce0f600728713e1fd716238b190cd86b01ef506d4b4d0",
+      "generationIdentity": "1002bd210bc59f63ba86b7640e87c9d69f57ea9d1c5119ca1e328ee17fb1b487",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-22-02",
+      "category": "T22",
+      "categoryNameJa": "微小・内部世界",
+      "name": {
+        "en": "Hyphal Web and Spore Interstices",
+        "ja": "菌糸と胞子の網"
+      },
+      "geographyFamily": "G25",
+      "geographyPresetRef": "G25",
+      "worldGeographyRef": "mega-mega-expansion-t22:micro-w02-world",
+      "packageId": "mega-mega-expansion-t22",
+      "packageVersion": "0.6.0",
+      "packageSha256": "b34f42ff146ab57515cc138e6050cd53b1de2e311688b0b9ea5324e2c38e4518",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t22",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "482da45a1484a01098bb3f08826fa448557aa33e46fcb3555098972964775bf4",
+      "generationIdentity": "d7d34e2c397bb92222c896ccab16d3b9a4437477894a7867128277fb2028bc4b",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-22-03",
+      "category": "T22",
+      "categoryNameJa": "微小・内部世界",
+      "name": {
+        "en": "Flow Between Fibre Bundles",
+        "ja": "繊維束の流路"
+      },
+      "geographyFamily": "G26",
+      "geographyPresetRef": "G26",
+      "worldGeographyRef": "mega-mega-expansion-t22:micro-w03-world",
+      "packageId": "mega-mega-expansion-t22",
+      "packageVersion": "0.6.0",
+      "packageSha256": "b34f42ff146ab57515cc138e6050cd53b1de2e311688b0b9ea5324e2c38e4518",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t22",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "d65f7a2c7921d01606582f8fae03f07311fecff4a5bd5e8bb4bd894772f07d1c",
+      "generationIdentity": "ec7994fb03bfa04261e5e0cd0b944b73b51c21281af3d9c7278d72ca6dceb4e3",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-22-04",
+      "category": "T22",
+      "categoryNameJa": "微小・内部世界",
+      "name": {
+        "en": "Corridors of Crystal Grain Boundaries",
+        "ja": "結晶粒界の回廊"
+      },
+      "geographyFamily": "G34",
+      "geographyPresetRef": "G34",
+      "worldGeographyRef": "mega-mega-expansion-t22:micro-w04-world",
+      "packageId": "mega-mega-expansion-t22",
+      "packageVersion": "0.6.0",
+      "packageSha256": "b34f42ff146ab57515cc138e6050cd53b1de2e311688b0b9ea5324e2c38e4518",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t22",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "de203f2eebf345e99a4903fc89b1283d4eae51c31d89668ac5561494132bd47e",
+      "generationIdentity": "23bc3069a846b64152d563df09c5e1a4a9c8ba626047c375e0fa196390737854",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-22-05",
+      "category": "T22",
+      "categoryNameJa": "微小・内部世界",
+      "name": {
+        "en": "Maintenance Paths Inside a Clock",
+        "ja": "時計内部の整備路"
+      },
+      "geographyFamily": "G28",
+      "geographyPresetRef": "G28",
+      "worldGeographyRef": "mega-mega-expansion-t22:micro-w05-world",
+      "packageId": "mega-mega-expansion-t22",
+      "packageVersion": "0.6.0",
+      "packageSha256": "b34f42ff146ab57515cc138e6050cd53b1de2e311688b0b9ea5324e2c38e4518",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t22",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "2976e2fc0fa1afd2b636ab35f57f41b9434bf9ca8b102d8b323359344a82ab2f",
+      "generationIdentity": "7c4a8d83013995acb015f06c4c52e26b0256a1bfbd159ecac3d4c8ae1518bd93",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-22-06",
+      "category": "T22",
+      "categoryNameJa": "微小・内部世界",
+      "name": {
+        "en": "Storage Chambers Inside a Seed",
+        "ja": "種子内部の貯蔵房"
+      },
+      "geographyFamily": "G29",
+      "geographyPresetRef": "G29",
+      "worldGeographyRef": "mega-mega-expansion-t22:micro-w06-world",
+      "packageId": "mega-mega-expansion-t22",
+      "packageVersion": "0.6.0",
+      "packageSha256": "b34f42ff146ab57515cc138e6050cd53b1de2e311688b0b9ea5324e2c38e4518",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t22",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "f44a4feeba29b7fbe396f0aaa2de7d44a840434a693af3b89177f30ae7fb049d",
+      "generationIdentity": "30ea557e8f30bff256d16631f09ffe0dc22d11ac889f761f62b65ab6dfecaa5c",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-23-01",
+      "category": "T23",
+      "categoryNameJa": "数学・抽象",
+      "name": {
+        "en": "Wandering Hexagonal Boundaries",
+        "ja": "六角領域の境界巡り"
+      },
+      "geographyFamily": "G34",
+      "geographyPresetRef": "G34",
+      "worldGeographyRef": "mega-mega-expansion-t23:t23-w01-world",
+      "packageId": "mega-mega-expansion-t23",
+      "packageVersion": "0.7.0",
+      "packageSha256": "197884e7f545b0b7043c0554e837b446c2894d07be6a0f7880397407590d33ba",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t23",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "8525daea10f5ad38c321c03cfd97359fa7b4d2cae7e7dd6dbc24bcf836c154f9",
+      "generationIdentity": "2616c950806dd8dd5e8bfb5997afc6775b940a57d722ad5c386abe916e747888",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-23-02",
+      "category": "T23",
+      "categoryNameJa": "数学・抽象",
+      "name": {
+        "en": "Plains of the Directional Maze",
+        "ja": "方向性迷路の平原"
+      },
+      "geographyFamily": "G33",
+      "geographyPresetRef": "G33",
+      "worldGeographyRef": "mega-mega-expansion-t23:t23-w02-world",
+      "packageId": "mega-mega-expansion-t23",
+      "packageVersion": "0.7.0",
+      "packageSha256": "197884e7f545b0b7043c0554e837b446c2894d07be6a0f7880397407590d33ba",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t23",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "5ce841a1020dddbfd1e701f491e3fa7f994ad6ac52cd8c409647423dbc4c2511",
+      "generationIdentity": "0a346809983f0d98adeb84bbe62c306dc17536a6fc13e9f4730fa6a57065c730",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-23-03",
+      "category": "T23",
+      "categoryNameJa": "数学・抽象",
+      "name": {
+        "en": "Garden of Finite Recursion",
+        "ja": "有限再帰の庭"
+      },
+      "geographyFamily": "G36",
+      "geographyPresetRef": "G36",
+      "worldGeographyRef": "mega-mega-expansion-t23:t23-w03-world",
+      "packageId": "mega-mega-expansion-t23",
+      "packageVersion": "0.7.0",
+      "packageSha256": "197884e7f545b0b7043c0554e837b446c2894d07be6a0f7880397407590d33ba",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t23",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "87d6c3b07504b53ad1eff4b65c4162273b5ae4fa9db958ec881b9707f85f6161",
+      "generationIdentity": "0e19df6b2ae47dd6226394056f5d3b5adae3d13f098218880c14bfe887de052a",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-23-04",
+      "category": "T23",
+      "categoryNameJa": "数学・抽象",
+      "name": {
+        "en": "The Sparse and Dense Graph City",
+        "ja": "Graph都市の疎密"
+      },
+      "geographyFamily": "G31",
+      "geographyPresetRef": "G31",
+      "worldGeographyRef": "mega-mega-expansion-t23:t23-w04-world",
+      "packageId": "mega-mega-expansion-t23",
+      "packageVersion": "0.7.0",
+      "packageSha256": "197884e7f545b0b7043c0554e837b446c2894d07be6a0f7880397407590d33ba",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t23",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "2c293e6f9de14da26f95ea9e983bfa22e45824013b6e2bb628acbdd0e607a908",
+      "generationIdentity": "39a1e207e0b6985fe5e382534776941117d66c2f5ee5e666cd5c4602b397e3d3",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-23-05",
+      "category": "T23",
+      "categoryNameJa": "数学・抽象",
+      "name": {
+        "en": "The Straight Gallery Inside the Spiral",
+        "ja": "螺旋の中の直進路"
+      },
+      "geographyFamily": "G30",
+      "geographyPresetRef": "G30",
+      "worldGeographyRef": "mega-mega-expansion-t23:t23-w05-world",
+      "packageId": "mega-mega-expansion-t23",
+      "packageVersion": "0.7.0",
+      "packageSha256": "197884e7f545b0b7043c0554e837b446c2894d07be6a0f7880397407590d33ba",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t23",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "d11cb1dbb2177e53851dbd268e1f322f4cf115e165eb9a7d3ce4f7b89bf59dec",
+      "generationIdentity": "6cb1e7de9331d76132b7be53ffadaddc221e1b0c8d1462208b053d9da4ce43c3",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-23-06",
+      "category": "T23",
+      "categoryNameJa": "数学・抽象",
+      "name": {
+        "en": "Concentric Layers and Fracture Gates",
+        "ja": "同心層と断裂門"
+      },
+      "geographyFamily": "G29",
+      "geographyPresetRef": "G29",
+      "worldGeographyRef": "mega-mega-expansion-t23:t23-w06-world",
+      "packageId": "mega-mega-expansion-t23",
+      "packageVersion": "0.7.0",
+      "packageSha256": "197884e7f545b0b7043c0554e837b446c2894d07be6a0f7880397407590d33ba",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t23",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "db993abfbc1fb167edd25e521f8b17099b73d9e341844522550f5730c9b72dee",
+      "generationIdentity": "bf79ef1449e2ba4484106ae11f8c48acdaa17930a157bd1ffac225e9a8ea430e",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-24-01",
+      "category": "T24",
+      "categoryNameJa": "再生・境界文明",
+      "name": {
+        "en": "Polders Returning to Wetland",
+        "ja": "湿地へ戻る干拓地"
+      },
+      "geographyFamily": "G22",
+      "geographyPresetRef": "G22",
+      "worldGeographyRef": "mega-mega-expansion-t24:reclamation-w01-world",
+      "packageId": "mega-mega-expansion-t24",
+      "packageVersion": "0.2.6",
+      "packageSha256": "c22e9d9940fed9323bc8b25abc47bf2bf9c0cd4822dc25d53a5e6e1e3da186d6",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t24",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "c0b55bcfe73b1af69f747781e2e4e0193e4554ece3ccdbdd6a2efa85aa00d716",
+      "generationIdentity": "5d50f372ed7fc4bf17bfb499f7f34650dd75132ab15fba3a91f394b79506f023",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-24-02",
+      "category": "T24",
+      "categoryNameJa": "再生・境界文明",
+      "name": {
+        "en": "Quarry of Stone Islands and Sheltered Gardens",
+        "ja": "庭園化した採石場"
+      },
+      "geographyFamily": "G17",
+      "geographyPresetRef": "G17",
+      "worldGeographyRef": "mega-mega-expansion-t24:reclamation-w02-world",
+      "packageId": "mega-mega-expansion-t24",
+      "packageVersion": "0.2.6",
+      "packageSha256": "c22e9d9940fed9323bc8b25abc47bf2bf9c0cd4822dc25d53a5e6e1e3da186d6",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t24",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "3bf53584cdfa8bdc40de61a69a549ed74aec650a3a061241cefec4807364702b",
+      "generationIdentity": "8b4704f42095e51e20bc78a079df6bfe6b6afaf272d7aecc923c848a0c6c5203",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-24-03",
+      "category": "T24",
+      "categoryNameJa": "再生・境界文明",
+      "name": {
+        "en": "Shelter Forest and the Old Harbor",
+        "ja": "海岸防護林と旧港"
+      },
+      "geographyFamily": "G32",
+      "geographyPresetRef": "G32",
+      "worldGeographyRef": "mega-mega-expansion-t24:reclamation-w03-world",
+      "packageId": "mega-mega-expansion-t24",
+      "packageVersion": "0.2.6",
+      "packageSha256": "c22e9d9940fed9323bc8b25abc47bf2bf9c0cd4822dc25d53a5e6e1e3da186d6",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t24",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "af8258f945f029ff195b8d38ca63b386d4ec48f68f6cb71708ee11b4f52371f7",
+      "generationIdentity": "a2a87c000be730f0527c63d72c59a57d2a11acdda3a93180792392623e0b577e",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-24-04",
+      "category": "T24",
+      "categoryNameJa": "再生・境界文明",
+      "name": {
+        "en": "The Ruined City of Reused Canals",
+        "ja": "水路を再利用した遺都"
+      },
+      "geographyFamily": "G13",
+      "geographyPresetRef": "G13",
+      "worldGeographyRef": "mega-mega-expansion-t24:reclamation-w04-world",
+      "packageId": "mega-mega-expansion-t24",
+      "packageVersion": "0.2.6",
+      "packageSha256": "c22e9d9940fed9323bc8b25abc47bf2bf9c0cd4822dc25d53a5e6e1e3da186d6",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t24",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "bca629350633b17c2612c339e737f66f8ee52891cb3c23bd141db2d500e89d1a",
+      "generationIdentity": "6dad5d03167af9bf5e02ecfe93d07c94c3c14e4a614ce4a48d0dae156f60df53",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-24-05",
+      "category": "T24",
+      "categoryNameJa": "再生・境界文明",
+      "name": {
+        "en": "The Border of Glasshouses and Idle Machines",
+        "ja": "温室と廃機械の境"
+      },
+      "geographyFamily": "G29",
+      "geographyPresetRef": "G29",
+      "worldGeographyRef": "mega-mega-expansion-t24:reclamation-w05-world",
+      "packageId": "mega-mega-expansion-t24",
+      "packageVersion": "0.2.6",
+      "packageSha256": "c22e9d9940fed9323bc8b25abc47bf2bf9c0cd4822dc25d53a5e6e1e3da186d6",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t24",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "3953e7b91d9377037cb4230140eaad435c341083dbeb3378c5ea51354b5e7b1b",
+      "generationIdentity": "f87dc37ccf621a5baf92b3c9b7fbf8d930f326db1e48b67afea247cc810d97ff",
+      "acceptanceStatus": "RECORD_PENDING"
+    },
+    {
+      "logicalWorldId": "mme-24-06",
+      "category": "T24",
+      "categoryNameJa": "再生・境界文明",
+      "name": {
+        "en": "Vegetation Corridors Across the Sand",
+        "ja": "砂地を繋ぐ植生回廊"
+      },
+      "geographyFamily": "G21",
+      "geographyPresetRef": "G21",
+      "worldGeographyRef": "mega-mega-expansion-t24:reclamation-w06-world",
+      "packageId": "mega-mega-expansion-t24",
+      "packageVersion": "0.2.6",
+      "packageSha256": "c22e9d9940fed9323bc8b25abc47bf2bf9c0cd4822dc25d53a5e6e1e3da186d6",
+      "requiredPackIds": [
+        "mega-mega-expansion-core",
+        "mega-mega-expansion-t24",
+        "worldgen-biomes",
+        "worldgen-research-algorithms",
+        "worldgen45-showcase",
+        "yu-standard-tiles"
+      ],
+      "costTier": "medium",
+      "rarityWeight": 1,
+      "runLifecycle": {
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "unsupportedFloor": "reject"
+      },
+      "compiledDescriptorSha256": "c8b8c040f6155f7c483ac0220d3be1f014c8c6a1d138c2301606eb38f0452558",
+      "generationIdentity": "b537d626a5a3a282375e22d9f189667374a2fc13be832c52529dd1f5ba82b3e9",
+      "acceptanceStatus": "RECORD_PENDING"
+    }
+  ],
+  "catalogHash": "012d9f565961f8de4ba773d7ea13b150b92d47ada9714af08e46cc6844016236"
+}

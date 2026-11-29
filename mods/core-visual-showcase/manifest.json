@@ -1,0 +1,39 @@
+{
+  "api": "3.0",
+  "minimumRuntime": "3.1.0",
+  "kind": "map-visual",
+  "id": "core-visual-showcase",
+  "name": "WorldGen Core Visual Showcase",
+  "version": "1.0.0",
+  "author": "Yu Sokai Action",
+  "description": "Image-free WorldGen 3.0 showcase for Standard Tiles 1.1 and Core Procedural Assets.",
+  "features": [
+    "indexed-map-output-v1",
+    "semantic-material-bindings-v1",
+    "core-procedural-assets-v1"
+  ],
+  "imports": [
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    }
+  ],
+  "content": {
+    "generators": "generators/showcase.json",
+    "visualScenes": "visuals/scenes.json"
+  },
+  "exports": {
+    "generator": [
+      "showcase"
+    ],
+    "visualScene": [
+      "showcase-neon",
+      "showcase-geometry"
+    ]
+  },
+  "defaultVisualScene": "showcase-neon"
+}

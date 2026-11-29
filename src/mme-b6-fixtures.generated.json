@@ -1,0 +1,1297 @@
+{
+  "schemaVersion": "mme-b6-runtime-fixtures-v1",
+  "authoringCatalog": {
+    "schemaVersion": "mme-b6-fixture-catalog-v1",
+    "namespace": "mme-fixture-b6",
+    "releaseEligible": false,
+    "officialCatalog": "authoring/mme/content-catalog.v1.json",
+    "worldCount": 3,
+    "worlds": [
+      {
+        "schemaVersion": "mme-logical-world-authoring-v1",
+        "logicalWorldId": "mme-fixture-b6-natural",
+        "name": {
+          "ja": "B6 試遊：川辺の森と遷移帯",
+          "en": "B6 Natural Ecology Slice"
+        },
+        "category": {
+          "id": "T01",
+          "nameJa": "自然"
+        },
+        "ownershipGate": "G01A",
+        "authoringPresetRefs": {
+          "geography": "G01",
+          "primaryPipeline": "PL04",
+          "auxiliaryPipelines": []
+        },
+        "worldGeographyRef": "worldgen45-showcase:world-03-moisture-gradient",
+        "localSourceBindings": [
+          {
+            "bindingId": "b6-forest-glade",
+            "scope": {
+              "bounds": {
+                "x": 0,
+                "y": -25,
+                "width": 12,
+                "height": 12
+              }
+            },
+            "sourceType": "generator",
+            "sourceRef": "worldgen-biomes:forest-glades",
+            "patchPolicy": {
+              "collisionAuthority": "local-source",
+              "maxPatchCells": 144
+            }
+          }
+        ],
+        "pipelineBindings": [],
+        "landmarkPolicy": {
+          "schemaVersion": "mme-landmark-policy-v1",
+          "landmarks": [
+            {
+              "id": "canopy-stone",
+              "class": "primary",
+              "requiredness": "required",
+              "candidatePolicy": "nearest-reachable",
+              "placementPolicy": "passable-object-marker",
+              "approachCellRule": "cardinal-adjacent-walkable",
+              "collisionExclusion": {
+                "protectedRoute": true,
+                "blockingObjects": true,
+                "existingLandmarks": true,
+                "semanticOwners": [
+                  "K1",
+                  "K2"
+                ]
+              },
+              "minimumRouteRelation": "same-spawn-reachable-component",
+              "evidenceIdentity": "b6-natural-canopy-stone"
+            },
+            {
+              "id": "river-herbarium",
+              "class": "secondary",
+              "requiredness": "optional",
+              "candidatePolicy": "seeded-reachable",
+              "placementPolicy": "passable-object-marker",
+              "approachCellRule": "cardinal-adjacent-walkable",
+              "collisionExclusion": {
+                "protectedRoute": true,
+                "blockingObjects": true,
+                "existingLandmarks": true,
+                "semanticOwners": [
+                  "K1",
+                  "K2"
+                ]
+              },
+              "minimumRouteRelation": "spawn-reachable",
+              "evidenceIdentity": "b6-natural-river-herbarium"
+            }
+          ]
+        },
+        "visualSceneRef": "worldgen-biomes:forest",
+        "atmosphereRef": null,
+        "audioSceneRef": null,
+        "explorationProfile": {
+          "schemaVersion": "mme-exploration-profile-v1",
+          "profileId": "b6-natural-exploration",
+          "archetypeId": "ecology-river-glade",
+          "routeRequirements": {
+            "minimumReachableProtectedRouteCells": 1,
+            "minimumProtectedRouteComponents": 1,
+            "minimumProtectedRouteBranchPoints": 0
+          },
+          "requiredLandmarkIds": [
+            "canopy-stone"
+          ]
+        },
+        "depthProfile": {
+          "schemaVersion": "mme-depth-profile-v1",
+          "profileId": "b6-natural-depth",
+          "modelId": "ecology-descent",
+          "floorProgression": [
+            {
+              "floorIndex": 1,
+              "routeMilestoneId": "river-entry",
+              "requiredLandmarkIds": [
+                "canopy-stone"
+              ]
+            },
+            {
+              "floorIndex": 2,
+              "routeMilestoneId": "glade-crossing",
+              "requiredLandmarkIds": [
+                "canopy-stone"
+              ]
+            },
+            {
+              "floorIndex": 3,
+              "routeMilestoneId": "old-growth-heart",
+              "requiredLandmarkIds": [
+                "canopy-stone"
+              ]
+            }
+          ],
+          "b4Metadata": {
+            "progressionKey": "b6-natural-descent",
+            "floorIndexBase": 1,
+            "carriesLandmarkEvidence": true,
+            "carriesProtectedRouteEvidence": true
+          }
+        },
+        "experienceRequirements": {
+          "profile": "gate-w-frozen",
+          "overrideAllowed": false
+        },
+        "costTier": "medium",
+        "packageId": "mega-mega-expansion-core",
+        "novelty": {
+          "rationale": "B6-only ecology fixture combining a moisture-gradient Geography, forest-glade local source, and reachable landmark.",
+          "nearestExistingMatch": null
+        },
+        "provenance": {
+          "definitionHash": null,
+          "compiledResourceRefs": [
+            "worldgen-biomes:forest",
+            "worldgen-biomes:forest-glades",
+            "worldgen45-showcase:world-03-moisture-gradient"
+          ],
+          "algorithmRefs": []
+        },
+        "status": "AUTHORED",
+        "decision": "UNASSESSED",
+        "evidence": [],
+        "rejectionReason": null
+      },
+      {
+        "schemaVersion": "mme-logical-world-authoring-v1",
+        "logicalWorldId": "mme-fixture-b6-facility",
+        "name": {
+          "ja": "B6 試遊：根に侵食された石造施設",
+          "en": "B6 Overgrown Stone Facility Slice"
+        },
+        "category": {
+          "id": "T09",
+          "nameJa": "施設内部"
+        },
+        "ownershipGate": "G09A",
+        "authoringPresetRefs": {
+          "geography": "G25",
+          "primaryPipeline": "PL25",
+          "auxiliaryPipelines": []
+        },
+        "worldGeographyRef": "worldgen45-showcase:world-06-patch-mosaic",
+        "localSourceBindings": [
+          {
+            "bindingId": "b6-facility-root-intrusions",
+            "scope": {
+              "bounds": {
+                "x": -1,
+                "y": -5,
+                "width": 14,
+                "height": 14
+              }
+            },
+            "sourceType": "generator",
+            "sourceRef": "worldgen-biomes:rootbound-thicket",
+            "patchPolicy": {
+              "collisionAuthority": "local-source",
+              "maxPatchCells": 196
+            }
+          },
+          {
+            "bindingId": "b6-stone-facility",
+            "scope": {
+              "bounds": {
+                "x": 13,
+                "y": -13,
+                "width": 14,
+                "height": 14
+              }
+            },
+            "sourceType": "generator",
+            "sourceRef": "worldgen-biomes:stone-dungeon-rooms",
+            "patchPolicy": {
+              "collisionAuthority": "local-source",
+              "maxPatchCells": 196
+            }
+          }
+        ],
+        "pipelineBindings": [],
+        "landmarkPolicy": {
+          "schemaVersion": "mme-landmark-policy-v1",
+          "landmarks": [
+            {
+              "id": "central-relay",
+              "class": "primary",
+              "requiredness": "required",
+              "candidatePolicy": "nearest-reachable",
+              "placementPolicy": "passable-object-marker",
+              "approachCellRule": "cardinal-adjacent-walkable",
+              "collisionExclusion": {
+                "protectedRoute": true,
+                "blockingObjects": true,
+                "existingLandmarks": true,
+                "semanticOwners": [
+                  "K1",
+                  "K2"
+                ]
+              },
+              "minimumRouteRelation": "same-spawn-reachable-component",
+              "evidenceIdentity": "b6-facility-central-relay"
+            },
+            {
+              "id": "service-vault",
+              "class": "secondary",
+              "requiredness": "optional",
+              "candidatePolicy": "seeded-reachable",
+              "placementPolicy": "passable-object-marker",
+              "approachCellRule": "cardinal-adjacent-walkable",
+              "collisionExclusion": {
+                "protectedRoute": true,
+                "blockingObjects": true,
+                "existingLandmarks": true,
+                "semanticOwners": [
+                  "K1",
+                  "K2"
+                ]
+              },
+              "minimumRouteRelation": "spawn-reachable",
+              "evidenceIdentity": "b6-facility-service-vault"
+            }
+          ]
+        },
+        "visualSceneRef": "worldgen-biomes:structure",
+        "atmosphereRef": null,
+        "audioSceneRef": null,
+        "explorationProfile": {
+          "schemaVersion": "mme-exploration-profile-v1",
+          "profileId": "b6-facility-exploration",
+          "archetypeId": "facility-section-corridors",
+          "routeRequirements": {
+            "minimumReachableProtectedRouteCells": 5,
+            "minimumProtectedRouteComponents": 1,
+            "minimumProtectedRouteBranchPoints": 0
+          },
+          "requiredLandmarkIds": [
+            "central-relay"
+          ]
+        },
+        "depthProfile": {
+          "schemaVersion": "mme-depth-profile-v1",
+          "profileId": "b6-facility-depth",
+          "modelId": "facility-descent",
+          "floorProgression": [
+            {
+              "floorIndex": 1,
+              "routeMilestoneId": "outer-entrance",
+              "requiredLandmarkIds": [
+                "central-relay"
+              ]
+            },
+            {
+              "floorIndex": 2,
+              "routeMilestoneId": "service-corridor",
+              "requiredLandmarkIds": [
+                "central-relay"
+              ]
+            },
+            {
+              "floorIndex": 3,
+              "routeMilestoneId": "control-chamber",
+              "requiredLandmarkIds": [
+                "central-relay"
+              ]
+            }
+          ],
+          "b4Metadata": {
+            "progressionKey": "b6-facility-descent",
+            "floorIndexBase": 1,
+            "carriesLandmarkEvidence": true,
+            "carriesProtectedRouteEvidence": true
+          }
+        },
+        "experienceRequirements": {
+          "profile": "gate-w-frozen",
+          "overrideAllowed": false
+        },
+        "costTier": "medium",
+        "packageId": "mega-mega-expansion-core",
+        "novelty": {
+          "rationale": "B6-only overgrown facility slice combining patch-mosaic Geography, a bounded stone-room layout for connected sections and corridors, and colliding root-cluster intrusions.",
+          "nearestExistingMatch": null
+        },
+        "provenance": {
+          "definitionHash": null,
+          "compiledResourceRefs": [
+            "worldgen-biomes:rootbound-thicket",
+            "worldgen-biomes:stone-dungeon-rooms",
+            "worldgen-biomes:structure",
+            "worldgen45-showcase:world-06-patch-mosaic"
+          ],
+          "algorithmRefs": []
+        },
+        "status": "AUTHORED",
+        "decision": "UNASSESSED",
+        "evidence": [],
+        "rejectionReason": null
+      },
+      {
+        "schemaVersion": "mme-logical-world-authoring-v1",
+        "logicalWorldId": "mme-fixture-b6-island",
+        "name": {
+          "ja": "B6 試遊：干潮の群島と灯台",
+          "en": "B6 Fragmented Island Route Slice"
+        },
+        "category": {
+          "id": "T11",
+          "nameJa": "海洋"
+        },
+        "ownershipGate": "G11A",
+        "authoringPresetRefs": {
+          "geography": "G31",
+          "primaryPipeline": "PL20",
+          "auxiliaryPipelines": []
+        },
+        "worldGeographyRef": "worldgen45-showcase:world-11-island-zonation",
+        "localSourceBindings": [
+          {
+            "bindingId": "b6-coral-island",
+            "scope": {
+              "bounds": {
+                "x": -3,
+                "y": -18,
+                "width": 12,
+                "height": 12
+              }
+            },
+            "sourceType": "generator",
+            "sourceRef": "worldgen-biomes:coral-islands",
+            "patchPolicy": {
+              "collisionAuthority": "local-source",
+              "maxPatchCells": 144
+            }
+          }
+        ],
+        "pipelineBindings": [],
+        "landmarkPolicy": {
+          "schemaVersion": "mme-landmark-policy-v1",
+          "landmarks": [
+            {
+              "id": "tide-beacon",
+              "class": "primary",
+              "requiredness": "required",
+              "candidatePolicy": "nearest-reachable",
+              "placementPolicy": "passable-object-marker",
+              "approachCellRule": "cardinal-adjacent-walkable",
+              "collisionExclusion": {
+                "protectedRoute": true,
+                "blockingObjects": true,
+                "existingLandmarks": true,
+                "semanticOwners": [
+                  "K1",
+                  "K2"
+                ]
+              },
+              "minimumRouteRelation": "same-spawn-reachable-component",
+              "evidenceIdentity": "b6-island-tide-beacon"
+            },
+            {
+              "id": "reef-cache",
+              "class": "secondary",
+              "requiredness": "optional",
+              "candidatePolicy": "seeded-reachable",
+              "placementPolicy": "passable-object-marker",
+              "approachCellRule": "cardinal-adjacent-walkable",
+              "collisionExclusion": {
+                "protectedRoute": true,
+                "blockingObjects": true,
+                "existingLandmarks": true,
+                "semanticOwners": [
+                  "K1",
+                  "K2"
+                ]
+              },
+              "minimumRouteRelation": "spawn-reachable",
+              "evidenceIdentity": "b6-island-reef-cache"
+            }
+          ]
+        },
+        "visualSceneRef": "worldgen-biomes:wetland",
+        "atmosphereRef": null,
+        "audioSceneRef": null,
+        "explorationProfile": {
+          "schemaVersion": "mme-exploration-profile-v1",
+          "profileId": "b6-island-exploration",
+          "archetypeId": "fragmented-island-route",
+          "routeRequirements": {
+            "minimumReachableProtectedRouteCells": 4,
+            "minimumProtectedRouteComponents": 1,
+            "minimumProtectedRouteBranchPoints": 0
+          },
+          "requiredLandmarkIds": [
+            "tide-beacon"
+          ]
+        },
+        "depthProfile": {
+          "schemaVersion": "mme-depth-profile-v1",
+          "profileId": "b6-island-depth",
+          "modelId": "island-hopping-descent",
+          "floorProgression": [
+            {
+              "floorIndex": 1,
+              "routeMilestoneId": "shore-landing",
+              "requiredLandmarkIds": [
+                "tide-beacon"
+              ]
+            },
+            {
+              "floorIndex": 2,
+              "routeMilestoneId": "reef-crossing",
+              "requiredLandmarkIds": [
+                "tide-beacon"
+              ]
+            },
+            {
+              "floorIndex": 3,
+              "routeMilestoneId": "outer-beacon",
+              "requiredLandmarkIds": [
+                "tide-beacon"
+              ]
+            }
+          ],
+          "b4Metadata": {
+            "progressionKey": "b6-island-descent",
+            "floorIndexBase": 1,
+            "carriesLandmarkEvidence": true,
+            "carriesProtectedRouteEvidence": true
+          }
+        },
+        "experienceRequirements": {
+          "profile": "gate-w-frozen",
+          "overrideAllowed": false
+        },
+        "costTier": "medium",
+        "packageId": "mega-mega-expansion-core",
+        "novelty": {
+          "rationale": "B6-only island fixture combining zoned island Geography, coral-island local source, water separation, and a reachable beacon.",
+          "nearestExistingMatch": null
+        },
+        "provenance": {
+          "definitionHash": null,
+          "compiledResourceRefs": [
+            "worldgen-biomes:coral-islands",
+            "worldgen-biomes:wetland",
+            "worldgen45-showcase:world-11-island-zonation"
+          ],
+          "algorithmRefs": []
+        },
+        "status": "AUTHORED",
+        "decision": "UNASSESSED",
+        "evidence": [],
+        "rejectionReason": null
+      }
+    ]
+  },
+  "compiledCatalog": {
+    "schemaVersion": "mme-b6-fixture-artifacts-v1",
+    "sourceCatalog": "authoring/mme/fixtures/b6-fixtures.v1.json",
+    "sourceCatalogVersion": 1,
+    "seed": 240725,
+    "fixtures": [
+      {
+        "logicalWorldId": "mme-fixture-b6-natural",
+        "artifact": {
+          "descriptor": {
+            "schemaVersion": "mme-compiled-world-v1",
+            "logicalWorldId": "mme-fixture-b6-natural",
+            "packageId": "mega-mega-expansion-core",
+            "generation": {
+              "kind": "world-composition",
+              "catalogResourceKind": "worldGeography",
+              "catalogResourceId": "worldgen45-showcase:world-03-moisture-gradient"
+            },
+            "worldGeographyRef": "worldgen45-showcase:world-03-moisture-gradient",
+            "bindings": {
+              "localSources": [
+                {
+                  "bindingId": "b6-forest-glade",
+                  "scope": {
+                    "bounds": {
+                      "x": 0,
+                      "y": -25,
+                      "width": 12,
+                      "height": 12
+                    }
+                  },
+                  "sourceType": "generator",
+                  "sourceRef": "worldgen-biomes:forest-glades",
+                  "patchPolicy": {
+                    "collisionAuthority": "local-source",
+                    "maxPatchCells": 144
+                  }
+                }
+              ],
+              "pipelines": [],
+              "landmarkPolicy": {
+                "schemaVersion": "mme-landmark-policy-v1",
+                "landmarks": [
+                  {
+                    "id": "canopy-stone",
+                    "class": "primary",
+                    "requiredness": "required",
+                    "candidatePolicy": "nearest-reachable",
+                    "placementPolicy": "passable-object-marker",
+                    "approachCellRule": "cardinal-adjacent-walkable",
+                    "collisionExclusion": {
+                      "protectedRoute": true,
+                      "blockingObjects": true,
+                      "existingLandmarks": true,
+                      "semanticOwners": [
+                        "K1",
+                        "K2"
+                      ]
+                    },
+                    "minimumRouteRelation": "same-spawn-reachable-component",
+                    "evidenceIdentity": "b6-natural-canopy-stone"
+                  },
+                  {
+                    "id": "river-herbarium",
+                    "class": "secondary",
+                    "requiredness": "optional",
+                    "candidatePolicy": "seeded-reachable",
+                    "placementPolicy": "passable-object-marker",
+                    "approachCellRule": "cardinal-adjacent-walkable",
+                    "collisionExclusion": {
+                      "protectedRoute": true,
+                      "blockingObjects": true,
+                      "existingLandmarks": true,
+                      "semanticOwners": [
+                        "K1",
+                        "K2"
+                      ]
+                    },
+                    "minimumRouteRelation": "spawn-reachable",
+                    "evidenceIdentity": "b6-natural-river-herbarium"
+                  }
+                ]
+              },
+              "visualSceneRef": "worldgen-biomes:forest",
+              "atmosphereProfileId": null,
+              "audioSceneRef": null,
+              "explorationProfile": {
+                "schemaVersion": "mme-exploration-profile-v1",
+                "profileId": "b6-natural-exploration",
+                "archetypeId": "ecology-river-glade",
+                "routeRequirements": {
+                  "minimumReachableProtectedRouteCells": 1,
+                  "minimumProtectedRouteComponents": 1,
+                  "minimumProtectedRouteBranchPoints": 0
+                },
+                "requiredLandmarkIds": [
+                  "canopy-stone"
+                ]
+              },
+              "depthProfile": {
+                "schemaVersion": "mme-depth-profile-v1",
+                "profileId": "b6-natural-depth",
+                "modelId": "ecology-descent",
+                "floorProgression": [
+                  {
+                    "floorIndex": 1,
+                    "routeMilestoneId": "river-entry",
+                    "requiredLandmarkIds": [
+                      "canopy-stone"
+                    ]
+                  },
+                  {
+                    "floorIndex": 2,
+                    "routeMilestoneId": "glade-crossing",
+                    "requiredLandmarkIds": [
+                      "canopy-stone"
+                    ]
+                  },
+                  {
+                    "floorIndex": 3,
+                    "routeMilestoneId": "old-growth-heart",
+                    "requiredLandmarkIds": [
+                      "canopy-stone"
+                    ]
+                  }
+                ],
+                "b4Metadata": {
+                  "progressionKey": "b6-natural-descent",
+                  "floorIndexBase": 1,
+                  "carriesLandmarkEvidence": true,
+                  "carriesProtectedRouteEvidence": true
+                }
+              },
+              "costTier": "medium"
+            },
+            "experienceProfile": "gate-w-frozen",
+            "identity": {
+              "logicalWorldId": "mme-fixture-b6-natural",
+              "authoringDefinitionHash": "daf4d9e558a57497b7c5a8817cbcc0af571d5e5b0ed8d102d4200ac7c9f0f29c"
+            },
+            "provenance": {
+              "compilerVersion": "mme-compiler-v1",
+              "sourceCatalogVersion": 1,
+              "worldGeographyDefinitionHash": "469821db05f94a27f8ab730ea26976655fdc06dd9a8d2e3a573a8183efc6cb5f",
+              "algorithmRefs": []
+            }
+          },
+          "serializedDescriptor": "{\"bindings\":{\"atmosphereProfileId\":null,\"audioSceneRef\":null,\"costTier\":\"medium\",\"depthProfile\":{\"b4Metadata\":{\"carriesLandmarkEvidence\":true,\"carriesProtectedRouteEvidence\":true,\"floorIndexBase\":1,\"progressionKey\":\"b6-natural-descent\"},\"floorProgression\":[{\"floorIndex\":1,\"requiredLandmarkIds\":[\"canopy-stone\"],\"routeMilestoneId\":\"river-entry\"},{\"floorIndex\":2,\"requiredLandmarkIds\":[\"canopy-stone\"],\"routeMilestoneId\":\"glade-crossing\"},{\"floorIndex\":3,\"requiredLandmarkIds\":[\"canopy-stone\"],\"routeMilestoneId\":\"old-growth-heart\"}],\"modelId\":\"ecology-descent\",\"profileId\":\"b6-natural-depth\",\"schemaVersion\":\"mme-depth-profile-v1\"},\"explorationProfile\":{\"archetypeId\":\"ecology-river-glade\",\"profileId\":\"b6-natural-exploration\",\"requiredLandmarkIds\":[\"canopy-stone\"],\"routeRequirements\":{\"minimumProtectedRouteBranchPoints\":0,\"minimumProtectedRouteComponents\":1,\"minimumReachableProtectedRouteCells\":1},\"schemaVersion\":\"mme-exploration-profile-v1\"},\"landmarkPolicy\":{\"landmarks\":[{\"approachCellRule\":\"cardinal-adjacent-walkable\",\"candidatePolicy\":\"nearest-reachable\",\"class\":\"primary\",\"collisionExclusion\":{\"blockingObjects\":true,\"existingLandmarks\":true,\"protectedRoute\":true,\"semanticOwners\":[\"K1\",\"K2\"]},\"evidenceIdentity\":\"b6-natural-canopy-stone\",\"id\":\"canopy-stone\",\"minimumRouteRelation\":\"same-spawn-reachable-component\",\"placementPolicy\":\"passable-object-marker\",\"requiredness\":\"required\"},{\"approachCellRule\":\"cardinal-adjacent-walkable\",\"candidatePolicy\":\"seeded-reachable\",\"class\":\"secondary\",\"collisionExclusion\":{\"blockingObjects\":true,\"existingLandmarks\":true,\"protectedRoute\":true,\"semanticOwners\":[\"K1\",\"K2\"]},\"evidenceIdentity\":\"b6-natural-river-herbarium\",\"id\":\"river-herbarium\",\"minimumRouteRelation\":\"spawn-reachable\",\"placementPolicy\":\"passable-object-marker\",\"requiredness\":\"optional\"}],\"schemaVersion\":\"mme-landmark-policy-v1\"},\"localSources\":[{\"bindingId\":\"b6-forest-glade\",\"patchPolicy\":{\"collisionAuthority\":\"local-source\",\"maxPatchCells\":144},\"scope\":{\"bounds\":{\"height\":12,\"width\":12,\"x\":0,\"y\":-25}},\"sourceRef\":\"worldgen-biomes:forest-glades\",\"sourceType\":\"generator\"}],\"pipelines\":[],\"visualSceneRef\":\"worldgen-biomes:forest\"},\"experienceProfile\":\"gate-w-frozen\",\"generation\":{\"catalogResourceId\":\"worldgen45-showcase:world-03-moisture-gradient\",\"catalogResourceKind\":\"worldGeography\",\"kind\":\"world-composition\"},\"identity\":{\"authoringDefinitionHash\":\"daf4d9e558a57497b7c5a8817cbcc0af571d5e5b0ed8d102d4200ac7c9f0f29c\",\"logicalWorldId\":\"mme-fixture-b6-natural\"},\"logicalWorldId\":\"mme-fixture-b6-natural\",\"packageId\":\"mega-mega-expansion-core\",\"provenance\":{\"algorithmRefs\":[],\"compilerVersion\":\"mme-compiler-v1\",\"sourceCatalogVersion\":1,\"worldGeographyDefinitionHash\":\"469821db05f94a27f8ab730ea26976655fdc06dd9a8d2e3a573a8183efc6cb5f\"},\"schemaVersion\":\"mme-compiled-world-v1\",\"worldGeographyRef\":\"worldgen45-showcase:world-03-moisture-gradient\"}",
+          "provenance": {
+            "schemaVersion": "mme-build-provenance-v1",
+            "compilerVersion": "mme-compiler-v1",
+            "authoringDefinitionSha256": "daf4d9e558a57497b7c5a8817cbcc0af571d5e5b0ed8d102d4200ac7c9f0f29c",
+            "compiledDescriptorSha256": "6fda9e866888c5b62e68d75dd5beba4d5b390b0f16798c8c28e923bc3b5e2fc1",
+            "worldGeographyDefinitionHash": "469821db05f94a27f8ab730ea26976655fdc06dd9a8d2e3a573a8183efc6cb5f",
+            "dependencyVersions": [
+              {
+                "packId": "mega-mega-expansion-core",
+                "version": "1.0.0",
+                "integrity": "4d3e7e55f8f5a102d66c9fde7fe102d95385170bd57f8a3acb60a60102eca525"
+              },
+              {
+                "packId": "worldgen-biomes",
+                "version": "0.3.0",
+                "integrity": "0268d86aa4b30b84e52d9cd13cbee83b9de9fc6be3163a3946403e58d58464d2"
+              },
+              {
+                "packId": "worldgen-research-algorithms",
+                "version": "1.0.0",
+                "integrity": "078665d6bffa84a35b075a9f809ad55041be79f2d13a07f2f0d15d61176f9855"
+              },
+              {
+                "packId": "worldgen45-showcase",
+                "version": "1.0.0",
+                "integrity": "4992472ad7f167ecfc8b6fdee6324c45d34f989aafc2e0782f9c41e8a6f33152"
+              },
+              {
+                "packId": "yu-standard-tiles",
+                "version": "1.1.0",
+                "integrity": "aa6a5c76c6c639c593db04cbbccdc703feea556390f0f62ad9a709be0e59a899"
+              }
+            ],
+            "resources": [
+              {
+                "resourceType": "generator",
+                "resourceId": "worldgen-biomes:forest-glades",
+                "packId": "worldgen-biomes",
+                "packVersion": "0.3.0",
+                "definitionHash": null,
+                "canonicalSha256": "bc54363422ef6f64ea5e139fd26ff1826b937055e0d834b56cdf812a78dc1195",
+                "hashAuthority": "mme-build-canonical-resource-sha256"
+              },
+              {
+                "resourceType": "visualScene",
+                "resourceId": "worldgen-biomes:forest",
+                "packId": "worldgen-biomes",
+                "packVersion": "0.3.0",
+                "definitionHash": null,
+                "canonicalSha256": "dd22ceb8b42b00b22b836ced590b1d788f5f583eb4ab3b97d5a0ae966dc9f033",
+                "hashAuthority": "mme-build-canonical-resource-sha256"
+              },
+              {
+                "resourceType": "worldGeography",
+                "resourceId": "worldgen45-showcase:world-03-moisture-gradient",
+                "packId": "worldgen45-showcase",
+                "packVersion": "1.0.0",
+                "definitionHash": "469821db05f94a27f8ab730ea26976655fdc06dd9a8d2e3a573a8183efc6cb5f",
+                "canonicalSha256": null,
+                "hashAuthority": "worldgen45-host-definitionHash"
+              }
+            ]
+          }
+        },
+        "selectionPlan": {
+          "schemaVersion": "mme-local-source-selection-v1",
+          "logicalWorldId": "mme-fixture-b6-natural",
+          "authoringDefinitionHash": "daf4d9e558a57497b7c5a8817cbcc0af571d5e5b0ed8d102d4200ac7c9f0f29c",
+          "seed": 240725,
+          "bounds": {
+            "x": -9,
+            "y": -32,
+            "width": 31,
+            "height": 31
+          },
+          "worldGeographyRef": "worldgen45-showcase:world-03-moisture-gradient",
+          "worldGeographyDefinitionHash": "469821db05f94a27f8ab730ea26976655fdc06dd9a8d2e3a573a8183efc6cb5f",
+          "candidates": [
+            {
+              "bindingId": "b6-forest-glade",
+              "sourceType": "generator",
+              "sourceRef": "worldgen-biomes:forest-glades"
+            }
+          ],
+          "sourceResourceHashes": [
+            {
+              "resourceType": "generator",
+              "resourceId": "worldgen-biomes:forest-glades",
+              "packVersion": "0.3.0",
+              "definitionHash": null,
+              "canonicalSha256": "bc54363422ef6f64ea5e139fd26ff1826b937055e0d834b56cdf812a78dc1195"
+            },
+            {
+              "resourceType": "visualScene",
+              "resourceId": "worldgen-biomes:forest",
+              "packVersion": "0.3.0",
+              "definitionHash": null,
+              "canonicalSha256": "dd22ceb8b42b00b22b836ced590b1d788f5f583eb4ab3b97d5a0ae966dc9f033"
+            },
+            {
+              "resourceType": "worldGeography",
+              "resourceId": "worldgen45-showcase:world-03-moisture-gradient",
+              "packVersion": "1.0.0",
+              "definitionHash": "469821db05f94a27f8ab730ea26976655fdc06dd9a8d2e3a573a8183efc6cb5f",
+              "canonicalSha256": null
+            }
+          ],
+          "selectionKey": "11683f06f2affb575458d5d80b39c0e723ceefd5e091880ab912d2b902eb520b"
+        }
+      },
+      {
+        "logicalWorldId": "mme-fixture-b6-facility",
+        "artifact": {
+          "descriptor": {
+            "schemaVersion": "mme-compiled-world-v1",
+            "logicalWorldId": "mme-fixture-b6-facility",
+            "packageId": "mega-mega-expansion-core",
+            "generation": {
+              "kind": "world-composition",
+              "catalogResourceKind": "worldGeography",
+              "catalogResourceId": "worldgen45-showcase:world-06-patch-mosaic"
+            },
+            "worldGeographyRef": "worldgen45-showcase:world-06-patch-mosaic",
+            "bindings": {
+              "localSources": [
+                {
+                  "bindingId": "b6-facility-root-intrusions",
+                  "scope": {
+                    "bounds": {
+                      "x": -1,
+                      "y": -5,
+                      "width": 14,
+                      "height": 14
+                    }
+                  },
+                  "sourceType": "generator",
+                  "sourceRef": "worldgen-biomes:rootbound-thicket",
+                  "patchPolicy": {
+                    "collisionAuthority": "local-source",
+                    "maxPatchCells": 196
+                  }
+                },
+                {
+                  "bindingId": "b6-stone-facility",
+                  "scope": {
+                    "bounds": {
+                      "x": 13,
+                      "y": -13,
+                      "width": 14,
+                      "height": 14
+                    }
+                  },
+                  "sourceType": "generator",
+                  "sourceRef": "worldgen-biomes:stone-dungeon-rooms",
+                  "patchPolicy": {
+                    "collisionAuthority": "local-source",
+                    "maxPatchCells": 196
+                  }
+                }
+              ],
+              "pipelines": [],
+              "landmarkPolicy": {
+                "schemaVersion": "mme-landmark-policy-v1",
+                "landmarks": [
+                  {
+                    "id": "central-relay",
+                    "class": "primary",
+                    "requiredness": "required",
+                    "candidatePolicy": "nearest-reachable",
+                    "placementPolicy": "passable-object-marker",
+                    "approachCellRule": "cardinal-adjacent-walkable",
+                    "collisionExclusion": {
+                      "protectedRoute": true,
+                      "blockingObjects": true,
+                      "existingLandmarks": true,
+                      "semanticOwners": [
+                        "K1",
+                        "K2"
+                      ]
+                    },
+                    "minimumRouteRelation": "same-spawn-reachable-component",
+                    "evidenceIdentity": "b6-facility-central-relay"
+                  },
+                  {
+                    "id": "service-vault",
+                    "class": "secondary",
+                    "requiredness": "optional",
+                    "candidatePolicy": "seeded-reachable",
+                    "placementPolicy": "passable-object-marker",
+                    "approachCellRule": "cardinal-adjacent-walkable",
+                    "collisionExclusion": {
+                      "protectedRoute": true,
+                      "blockingObjects": true,
+                      "existingLandmarks": true,
+                      "semanticOwners": [
+                        "K1",
+                        "K2"
+                      ]
+                    },
+                    "minimumRouteRelation": "spawn-reachable",
+                    "evidenceIdentity": "b6-facility-service-vault"
+                  }
+                ]
+              },
+              "visualSceneRef": "worldgen-biomes:structure",
+              "atmosphereProfileId": null,
+              "audioSceneRef": null,
+              "explorationProfile": {
+                "schemaVersion": "mme-exploration-profile-v1",
+                "profileId": "b6-facility-exploration",
+                "archetypeId": "facility-section-corridors",
+                "routeRequirements": {
+                  "minimumReachableProtectedRouteCells": 5,
+                  "minimumProtectedRouteComponents": 1,
+                  "minimumProtectedRouteBranchPoints": 0
+                },
+                "requiredLandmarkIds": [
+                  "central-relay"
+                ]
+              },
+              "depthProfile": {
+                "schemaVersion": "mme-depth-profile-v1",
+                "profileId": "b6-facility-depth",
+                "modelId": "facility-descent",
+                "floorProgression": [
+                  {
+                    "floorIndex": 1,
+                    "routeMilestoneId": "outer-entrance",
+                    "requiredLandmarkIds": [
+                      "central-relay"
+                    ]
+                  },
+                  {
+                    "floorIndex": 2,
+                    "routeMilestoneId": "service-corridor",
+                    "requiredLandmarkIds": [
+                      "central-relay"
+                    ]
+                  },
+                  {
+                    "floorIndex": 3,
+                    "routeMilestoneId": "control-chamber",
+                    "requiredLandmarkIds": [
+                      "central-relay"
+                    ]
+                  }
+                ],
+                "b4Metadata": {
+                  "progressionKey": "b6-facility-descent",
+                  "floorIndexBase": 1,
+                  "carriesLandmarkEvidence": true,
+                  "carriesProtectedRouteEvidence": true
+                }
+              },
+              "costTier": "medium"
+            },
+            "experienceProfile": "gate-w-frozen",
+            "identity": {
+              "logicalWorldId": "mme-fixture-b6-facility",
+              "authoringDefinitionHash": "34906eb1f479d4866d777803eb72b4f1ccbffdc401ee883e3177fe9f999dac1b"
+            },
+            "provenance": {
+              "compilerVersion": "mme-compiler-v1",
+              "sourceCatalogVersion": 1,
+              "worldGeographyDefinitionHash": "c1ff717270f6f57b8664b313083614d411768ac0652f7b3963f5aa3929bfc60a",
+              "algorithmRefs": []
+            }
+          },
+          "serializedDescriptor": "{\"bindings\":{\"atmosphereProfileId\":null,\"audioSceneRef\":null,\"costTier\":\"medium\",\"depthProfile\":{\"b4Metadata\":{\"carriesLandmarkEvidence\":true,\"carriesProtectedRouteEvidence\":true,\"floorIndexBase\":1,\"progressionKey\":\"b6-facility-descent\"},\"floorProgression\":[{\"floorIndex\":1,\"requiredLandmarkIds\":[\"central-relay\"],\"routeMilestoneId\":\"outer-entrance\"},{\"floorIndex\":2,\"requiredLandmarkIds\":[\"central-relay\"],\"routeMilestoneId\":\"service-corridor\"},{\"floorIndex\":3,\"requiredLandmarkIds\":[\"central-relay\"],\"routeMilestoneId\":\"control-chamber\"}],\"modelId\":\"facility-descent\",\"profileId\":\"b6-facility-depth\",\"schemaVersion\":\"mme-depth-profile-v1\"},\"explorationProfile\":{\"archetypeId\":\"facility-section-corridors\",\"profileId\":\"b6-facility-exploration\",\"requiredLandmarkIds\":[\"central-relay\"],\"routeRequirements\":{\"minimumProtectedRouteBranchPoints\":0,\"minimumProtectedRouteComponents\":1,\"minimumReachableProtectedRouteCells\":5},\"schemaVersion\":\"mme-exploration-profile-v1\"},\"landmarkPolicy\":{\"landmarks\":[{\"approachCellRule\":\"cardinal-adjacent-walkable\",\"candidatePolicy\":\"nearest-reachable\",\"class\":\"primary\",\"collisionExclusion\":{\"blockingObjects\":true,\"existingLandmarks\":true,\"protectedRoute\":true,\"semanticOwners\":[\"K1\",\"K2\"]},\"evidenceIdentity\":\"b6-facility-central-relay\",\"id\":\"central-relay\",\"minimumRouteRelation\":\"same-spawn-reachable-component\",\"placementPolicy\":\"passable-object-marker\",\"requiredness\":\"required\"},{\"approachCellRule\":\"cardinal-adjacent-walkable\",\"candidatePolicy\":\"seeded-reachable\",\"class\":\"secondary\",\"collisionExclusion\":{\"blockingObjects\":true,\"existingLandmarks\":true,\"protectedRoute\":true,\"semanticOwners\":[\"K1\",\"K2\"]},\"evidenceIdentity\":\"b6-facility-service-vault\",\"id\":\"service-vault\",\"minimumRouteRelation\":\"spawn-reachable\",\"placementPolicy\":\"passable-object-marker\",\"requiredness\":\"optional\"}],\"schemaVersion\":\"mme-landmark-policy-v1\"},\"localSources\":[{\"bindingId\":\"b6-facility-root-intrusions\",\"patchPolicy\":{\"collisionAuthority\":\"local-source\",\"maxPatchCells\":196},\"scope\":{\"bounds\":{\"height\":14,\"width\":14,\"x\":-1,\"y\":-5}},\"sourceRef\":\"worldgen-biomes:rootbound-thicket\",\"sourceType\":\"generator\"},{\"bindingId\":\"b6-stone-facility\",\"patchPolicy\":{\"collisionAuthority\":\"local-source\",\"maxPatchCells\":196},\"scope\":{\"bounds\":{\"height\":14,\"width\":14,\"x\":13,\"y\":-13}},\"sourceRef\":\"worldgen-biomes:stone-dungeon-rooms\",\"sourceType\":\"generator\"}],\"pipelines\":[],\"visualSceneRef\":\"worldgen-biomes:structure\"},\"experienceProfile\":\"gate-w-frozen\",\"generation\":{\"catalogResourceId\":\"worldgen45-showcase:world-06-patch-mosaic\",\"catalogResourceKind\":\"worldGeography\",\"kind\":\"world-composition\"},\"identity\":{\"authoringDefinitionHash\":\"34906eb1f479d4866d777803eb72b4f1ccbffdc401ee883e3177fe9f999dac1b\",\"logicalWorldId\":\"mme-fixture-b6-facility\"},\"logicalWorldId\":\"mme-fixture-b6-facility\",\"packageId\":\"mega-mega-expansion-core\",\"provenance\":{\"algorithmRefs\":[],\"compilerVersion\":\"mme-compiler-v1\",\"sourceCatalogVersion\":1,\"worldGeographyDefinitionHash\":\"c1ff717270f6f57b8664b313083614d411768ac0652f7b3963f5aa3929bfc60a\"},\"schemaVersion\":\"mme-compiled-world-v1\",\"worldGeographyRef\":\"worldgen45-showcase:world-06-patch-mosaic\"}",
+          "provenance": {
+            "schemaVersion": "mme-build-provenance-v1",
+            "compilerVersion": "mme-compiler-v1",
+            "authoringDefinitionSha256": "34906eb1f479d4866d777803eb72b4f1ccbffdc401ee883e3177fe9f999dac1b",
+            "compiledDescriptorSha256": "a895779e3013aea1ed8bc7ab7c792ec3abc2e6373749afe4b62812a0c48e2690",
+            "worldGeographyDefinitionHash": "c1ff717270f6f57b8664b313083614d411768ac0652f7b3963f5aa3929bfc60a",
+            "dependencyVersions": [
+              {
+                "packId": "mega-mega-expansion-core",
+                "version": "1.0.0",
+                "integrity": "4d3e7e55f8f5a102d66c9fde7fe102d95385170bd57f8a3acb60a60102eca525"
+              },
+              {
+                "packId": "worldgen-biomes",
+                "version": "0.3.0",
+                "integrity": "0268d86aa4b30b84e52d9cd13cbee83b9de9fc6be3163a3946403e58d58464d2"
+              },
+              {
+                "packId": "worldgen-research-algorithms",
+                "version": "1.0.0",
+                "integrity": "078665d6bffa84a35b075a9f809ad55041be79f2d13a07f2f0d15d61176f9855"
+              },
+              {
+                "packId": "worldgen45-showcase",
+                "version": "1.0.0",
+                "integrity": "4992472ad7f167ecfc8b6fdee6324c45d34f989aafc2e0782f9c41e8a6f33152"
+              },
+              {
+                "packId": "yu-standard-tiles",
+                "version": "1.1.0",
+                "integrity": "aa6a5c76c6c639c593db04cbbccdc703feea556390f0f62ad9a709be0e59a899"
+              }
+            ],
+            "resources": [
+              {
+                "resourceType": "generator",
+                "resourceId": "worldgen-biomes:rootbound-thicket",
+                "packId": "worldgen-biomes",
+                "packVersion": "0.3.0",
+                "definitionHash": null,
+                "canonicalSha256": "11d0b42a93b94219a4be45e26df3b690c74b733a8fa084c729fbcdd3c529f65c",
+                "hashAuthority": "mme-build-canonical-resource-sha256"
+              },
+              {
+                "resourceType": "generator",
+                "resourceId": "worldgen-biomes:stone-dungeon-rooms",
+                "packId": "worldgen-biomes",
+                "packVersion": "0.3.0",
+                "definitionHash": null,
+                "canonicalSha256": "ff20d8af3c6d77398978a124864f7147baae3cf543e60e0aeeff8c8b98a36183",
+                "hashAuthority": "mme-build-canonical-resource-sha256"
+              },
+              {
+                "resourceType": "visualScene",
+                "resourceId": "worldgen-biomes:structure",
+                "packId": "worldgen-biomes",
+                "packVersion": "0.3.0",
+                "definitionHash": null,
+                "canonicalSha256": "4f8508f41d7bfb53494f96df61764a7b558cd3d9e01ebdfa776181ded067c8e2",
+                "hashAuthority": "mme-build-canonical-resource-sha256"
+              },
+              {
+                "resourceType": "worldGeography",
+                "resourceId": "worldgen45-showcase:world-06-patch-mosaic",
+                "packId": "worldgen45-showcase",
+                "packVersion": "1.0.0",
+                "definitionHash": "c1ff717270f6f57b8664b313083614d411768ac0652f7b3963f5aa3929bfc60a",
+                "canonicalSha256": null,
+                "hashAuthority": "worldgen45-host-definitionHash"
+              }
+            ]
+          }
+        },
+        "selectionPlan": {
+          "schemaVersion": "mme-local-source-selection-v1",
+          "logicalWorldId": "mme-fixture-b6-facility",
+          "authoringDefinitionHash": "34906eb1f479d4866d777803eb72b4f1ccbffdc401ee883e3177fe9f999dac1b",
+          "seed": 5,
+          "bounds": {
+            "x": -1,
+            "y": -15,
+            "width": 31,
+            "height": 31
+          },
+          "worldGeographyRef": "worldgen45-showcase:world-06-patch-mosaic",
+          "worldGeographyDefinitionHash": "c1ff717270f6f57b8664b313083614d411768ac0652f7b3963f5aa3929bfc60a",
+          "candidates": [
+            {
+              "bindingId": "b6-facility-root-intrusions",
+              "sourceType": "generator",
+              "sourceRef": "worldgen-biomes:rootbound-thicket"
+            },
+            {
+              "bindingId": "b6-stone-facility",
+              "sourceType": "generator",
+              "sourceRef": "worldgen-biomes:stone-dungeon-rooms"
+            }
+          ],
+          "sourceResourceHashes": [
+            {
+              "resourceType": "generator",
+              "resourceId": "worldgen-biomes:rootbound-thicket",
+              "packVersion": "0.3.0",
+              "definitionHash": null,
+              "canonicalSha256": "11d0b42a93b94219a4be45e26df3b690c74b733a8fa084c729fbcdd3c529f65c"
+            },
+            {
+              "resourceType": "generator",
+              "resourceId": "worldgen-biomes:stone-dungeon-rooms",
+              "packVersion": "0.3.0",
+              "definitionHash": null,
+              "canonicalSha256": "ff20d8af3c6d77398978a124864f7147baae3cf543e60e0aeeff8c8b98a36183"
+            },
+            {
+              "resourceType": "visualScene",
+              "resourceId": "worldgen-biomes:structure",
+              "packVersion": "0.3.0",
+              "definitionHash": null,
+              "canonicalSha256": "4f8508f41d7bfb53494f96df61764a7b558cd3d9e01ebdfa776181ded067c8e2"
+            },
+            {
+              "resourceType": "worldGeography",
+              "resourceId": "worldgen45-showcase:world-06-patch-mosaic",
+              "packVersion": "1.0.0",
+              "definitionHash": "c1ff717270f6f57b8664b313083614d411768ac0652f7b3963f5aa3929bfc60a",
+              "canonicalSha256": null
+            }
+          ],
+          "selectionKey": "fdc61bc55b9baa32c319dd9503b67d352cda83120be05426041e8f5a0eb477e6"
+        }
+      },
+      {
+        "logicalWorldId": "mme-fixture-b6-island",
+        "artifact": {
+          "descriptor": {
+            "schemaVersion": "mme-compiled-world-v1",
+            "logicalWorldId": "mme-fixture-b6-island",
+            "packageId": "mega-mega-expansion-core",
+            "generation": {
+              "kind": "world-composition",
+              "catalogResourceKind": "worldGeography",
+              "catalogResourceId": "worldgen45-showcase:world-11-island-zonation"
+            },
+            "worldGeographyRef": "worldgen45-showcase:world-11-island-zonation",
+            "bindings": {
+              "localSources": [
+                {
+                  "bindingId": "b6-coral-island",
+                  "scope": {
+                    "bounds": {
+                      "x": -3,
+                      "y": -18,
+                      "width": 12,
+                      "height": 12
+                    }
+                  },
+                  "sourceType": "generator",
+                  "sourceRef": "worldgen-biomes:coral-islands",
+                  "patchPolicy": {
+                    "collisionAuthority": "local-source",
+                    "maxPatchCells": 144
+                  }
+                }
+              ],
+              "pipelines": [],
+              "landmarkPolicy": {
+                "schemaVersion": "mme-landmark-policy-v1",
+                "landmarks": [
+                  {
+                    "id": "tide-beacon",
+                    "class": "primary",
+                    "requiredness": "required",
+                    "candidatePolicy": "nearest-reachable",
+                    "placementPolicy": "passable-object-marker",
+                    "approachCellRule": "cardinal-adjacent-walkable",
+                    "collisionExclusion": {
+                      "protectedRoute": true,
+                      "blockingObjects": true,
+                      "existingLandmarks": true,
+                      "semanticOwners": [
+                        "K1",
+                        "K2"
+                      ]
+                    },
+                    "minimumRouteRelation": "same-spawn-reachable-component",
+                    "evidenceIdentity": "b6-island-tide-beacon"
+                  },
+                  {
+                    "id": "reef-cache",
+                    "class": "secondary",
+                    "requiredness": "optional",
+                    "candidatePolicy": "seeded-reachable",
+                    "placementPolicy": "passable-object-marker",
+                    "approachCellRule": "cardinal-adjacent-walkable",
+                    "collisionExclusion": {
+                      "protectedRoute": true,
+                      "blockingObjects": true,
+                      "existingLandmarks": true,
+                      "semanticOwners": [
+                        "K1",
+                        "K2"
+                      ]
+                    },
+                    "minimumRouteRelation": "spawn-reachable",
+                    "evidenceIdentity": "b6-island-reef-cache"
+                  }
+                ]
+              },
+              "visualSceneRef": "worldgen-biomes:wetland",
+              "atmosphereProfileId": null,
+              "audioSceneRef": null,
+              "explorationProfile": {
+                "schemaVersion": "mme-exploration-profile-v1",
+                "profileId": "b6-island-exploration",
+                "archetypeId": "fragmented-island-route",
+                "routeRequirements": {
+                  "minimumReachableProtectedRouteCells": 4,
+                  "minimumProtectedRouteComponents": 1,
+                  "minimumProtectedRouteBranchPoints": 0
+                },
+                "requiredLandmarkIds": [
+                  "tide-beacon"
+                ]
+              },
+              "depthProfile": {
+                "schemaVersion": "mme-depth-profile-v1",
+                "profileId": "b6-island-depth",
+                "modelId": "island-hopping-descent",
+                "floorProgression": [
+                  {
+                    "floorIndex": 1,
+                    "routeMilestoneId": "shore-landing",
+                    "requiredLandmarkIds": [
+                      "tide-beacon"
+                    ]
+                  },
+                  {
+                    "floorIndex": 2,
+                    "routeMilestoneId": "reef-crossing",
+                    "requiredLandmarkIds": [
+                      "tide-beacon"
+                    ]
+                  },
+                  {
+                    "floorIndex": 3,
+                    "routeMilestoneId": "outer-beacon",
+                    "requiredLandmarkIds": [
+                      "tide-beacon"
+                    ]
+                  }
+                ],
+                "b4Metadata": {
+                  "progressionKey": "b6-island-descent",
+                  "floorIndexBase": 1,
+                  "carriesLandmarkEvidence": true,
+                  "carriesProtectedRouteEvidence": true
+                }
+              },
+              "costTier": "medium"
+            },
+            "experienceProfile": "gate-w-frozen",
+            "identity": {
+              "logicalWorldId": "mme-fixture-b6-island",
+              "authoringDefinitionHash": "73ef6bd0931945c977108c5eac913d9b7f1912f6f5611758802b003a1713853f"
+            },
+            "provenance": {
+              "compilerVersion": "mme-compiler-v1",
+              "sourceCatalogVersion": 1,
+              "worldGeographyDefinitionHash": "c471e72523e1e30666bba72dbe01d3e02125ba4a3b562d9f57c5c7432d0c3886",
+              "algorithmRefs": []
+            }
+          },
+          "serializedDescriptor": "{\"bindings\":{\"atmosphereProfileId\":null,\"audioSceneRef\":null,\"costTier\":\"medium\",\"depthProfile\":{\"b4Metadata\":{\"carriesLandmarkEvidence\":true,\"carriesProtectedRouteEvidence\":true,\"floorIndexBase\":1,\"progressionKey\":\"b6-island-descent\"},\"floorProgression\":[{\"floorIndex\":1,\"requiredLandmarkIds\":[\"tide-beacon\"],\"routeMilestoneId\":\"shore-landing\"},{\"floorIndex\":2,\"requiredLandmarkIds\":[\"tide-beacon\"],\"routeMilestoneId\":\"reef-crossing\"},{\"floorIndex\":3,\"requiredLandmarkIds\":[\"tide-beacon\"],\"routeMilestoneId\":\"outer-beacon\"}],\"modelId\":\"island-hopping-descent\",\"profileId\":\"b6-island-depth\",\"schemaVersion\":\"mme-depth-profile-v1\"},\"explorationProfile\":{\"archetypeId\":\"fragmented-island-route\",\"profileId\":\"b6-island-exploration\",\"requiredLandmarkIds\":[\"tide-beacon\"],\"routeRequirements\":{\"minimumProtectedRouteBranchPoints\":0,\"minimumProtectedRouteComponents\":1,\"minimumReachableProtectedRouteCells\":4},\"schemaVersion\":\"mme-exploration-profile-v1\"},\"landmarkPolicy\":{\"landmarks\":[{\"approachCellRule\":\"cardinal-adjacent-walkable\",\"candidatePolicy\":\"nearest-reachable\",\"class\":\"primary\",\"collisionExclusion\":{\"blockingObjects\":true,\"existingLandmarks\":true,\"protectedRoute\":true,\"semanticOwners\":[\"K1\",\"K2\"]},\"evidenceIdentity\":\"b6-island-tide-beacon\",\"id\":\"tide-beacon\",\"minimumRouteRelation\":\"same-spawn-reachable-component\",\"placementPolicy\":\"passable-object-marker\",\"requiredness\":\"required\"},{\"approachCellRule\":\"cardinal-adjacent-walkable\",\"candidatePolicy\":\"seeded-reachable\",\"class\":\"secondary\",\"collisionExclusion\":{\"blockingObjects\":true,\"existingLandmarks\":true,\"protectedRoute\":true,\"semanticOwners\":[\"K1\",\"K2\"]},\"evidenceIdentity\":\"b6-island-reef-cache\",\"id\":\"reef-cache\",\"minimumRouteRelation\":\"spawn-reachable\",\"placementPolicy\":\"passable-object-marker\",\"requiredness\":\"optional\"}],\"schemaVersion\":\"mme-landmark-policy-v1\"},\"localSources\":[{\"bindingId\":\"b6-coral-island\",\"patchPolicy\":{\"collisionAuthority\":\"local-source\",\"maxPatchCells\":144},\"scope\":{\"bounds\":{\"height\":12,\"width\":12,\"x\":-3,\"y\":-18}},\"sourceRef\":\"worldgen-biomes:coral-islands\",\"sourceType\":\"generator\"}],\"pipelines\":[],\"visualSceneRef\":\"worldgen-biomes:wetland\"},\"experienceProfile\":\"gate-w-frozen\",\"generation\":{\"catalogResourceId\":\"worldgen45-showcase:world-11-island-zonation\",\"catalogResourceKind\":\"worldGeography\",\"kind\":\"world-composition\"},\"identity\":{\"authoringDefinitionHash\":\"73ef6bd0931945c977108c5eac913d9b7f1912f6f5611758802b003a1713853f\",\"logicalWorldId\":\"mme-fixture-b6-island\"},\"logicalWorldId\":\"mme-fixture-b6-island\",\"packageId\":\"mega-mega-expansion-core\",\"provenance\":{\"algorithmRefs\":[],\"compilerVersion\":\"mme-compiler-v1\",\"sourceCatalogVersion\":1,\"worldGeographyDefinitionHash\":\"c471e72523e1e30666bba72dbe01d3e02125ba4a3b562d9f57c5c7432d0c3886\"},\"schemaVersion\":\"mme-compiled-world-v1\",\"worldGeographyRef\":\"worldgen45-showcase:world-11-island-zonation\"}",
+          "provenance": {
+            "schemaVersion": "mme-build-provenance-v1",
+            "compilerVersion": "mme-compiler-v1",
+            "authoringDefinitionSha256": "73ef6bd0931945c977108c5eac913d9b7f1912f6f5611758802b003a1713853f",
+            "compiledDescriptorSha256": "ce946fc553de72755c7b2b20f355b1190d2ddd34f979b21225b61d37589a2d77",
+            "worldGeographyDefinitionHash": "c471e72523e1e30666bba72dbe01d3e02125ba4a3b562d9f57c5c7432d0c3886",
+            "dependencyVersions": [
+              {
+                "packId": "mega-mega-expansion-core",
+                "version": "1.0.0",
+                "integrity": "4d3e7e55f8f5a102d66c9fde7fe102d95385170bd57f8a3acb60a60102eca525"
+              },
+              {
+                "packId": "worldgen-biomes",
+                "version": "0.3.0",
+                "integrity": "0268d86aa4b30b84e52d9cd13cbee83b9de9fc6be3163a3946403e58d58464d2"
+              },
+              {
+                "packId": "worldgen-research-algorithms",
+                "version": "1.0.0",
+                "integrity": "078665d6bffa84a35b075a9f809ad55041be79f2d13a07f2f0d15d61176f9855"
+              },
+              {
+                "packId": "worldgen45-showcase",
+                "version": "1.0.0",
+                "integrity": "4992472ad7f167ecfc8b6fdee6324c45d34f989aafc2e0782f9c41e8a6f33152"
+              },
+              {
+                "packId": "yu-standard-tiles",
+                "version": "1.1.0",
+                "integrity": "aa6a5c76c6c639c593db04cbbccdc703feea556390f0f62ad9a709be0e59a899"
+              }
+            ],
+            "resources": [
+              {
+                "resourceType": "generator",
+                "resourceId": "worldgen-biomes:coral-islands",
+                "packId": "worldgen-biomes",
+                "packVersion": "0.3.0",
+                "definitionHash": null,
+                "canonicalSha256": "8227334976e491839353c726c09dbfc1ceb1fc24362413d1fd2c8ded5cc31436",
+                "hashAuthority": "mme-build-canonical-resource-sha256"
+              },
+              {
+                "resourceType": "visualScene",
+                "resourceId": "worldgen-biomes:wetland",
+                "packId": "worldgen-biomes",
+                "packVersion": "0.3.0",
+                "definitionHash": null,
+                "canonicalSha256": "1613f92933afc6fda009a95413eca3fe8d0f5a29c1e842e48310c4d7171465c7",
+                "hashAuthority": "mme-build-canonical-resource-sha256"
+              },
+              {
+                "resourceType": "worldGeography",
+                "resourceId": "worldgen45-showcase:world-11-island-zonation",
+                "packId": "worldgen45-showcase",
+                "packVersion": "1.0.0",
+                "definitionHash": "c471e72523e1e30666bba72dbe01d3e02125ba4a3b562d9f57c5c7432d0c3886",
+                "canonicalSha256": null,
+                "hashAuthority": "worldgen45-host-definitionHash"
+              }
+            ]
+          }
+        },
+        "selectionPlan": {
+          "schemaVersion": "mme-local-source-selection-v1",
+          "logicalWorldId": "mme-fixture-b6-island",
+          "authoringDefinitionHash": "73ef6bd0931945c977108c5eac913d9b7f1912f6f5611758802b003a1713853f",
+          "seed": 240725,
+          "bounds": {
+            "x": -9,
+            "y": -32,
+            "width": 31,
+            "height": 31
+          },
+          "worldGeographyRef": "worldgen45-showcase:world-11-island-zonation",
+          "worldGeographyDefinitionHash": "c471e72523e1e30666bba72dbe01d3e02125ba4a3b562d9f57c5c7432d0c3886",
+          "candidates": [
+            {
+              "bindingId": "b6-coral-island",
+              "sourceType": "generator",
+              "sourceRef": "worldgen-biomes:coral-islands"
+            }
+          ],
+          "sourceResourceHashes": [
+            {
+              "resourceType": "generator",
+              "resourceId": "worldgen-biomes:coral-islands",
+              "packVersion": "0.3.0",
+              "definitionHash": null,
+              "canonicalSha256": "8227334976e491839353c726c09dbfc1ceb1fc24362413d1fd2c8ded5cc31436"
+            },
+            {
+              "resourceType": "visualScene",
+              "resourceId": "worldgen-biomes:wetland",
+              "packVersion": "0.3.0",
+              "definitionHash": null,
+              "canonicalSha256": "1613f92933afc6fda009a95413eca3fe8d0f5a29c1e842e48310c4d7171465c7"
+            },
+            {
+              "resourceType": "worldGeography",
+              "resourceId": "worldgen45-showcase:world-11-island-zonation",
+              "packVersion": "1.0.0",
+              "definitionHash": "c471e72523e1e30666bba72dbe01d3e02125ba4a3b562d9f57c5c7432d0c3886",
+              "canonicalSha256": null
+            }
+          ],
+          "selectionKey": "a5d1850f609ec8acb5a398ef6b29fe1a6c9c6eb9c078b6af414936a1db4c8ed6"
+        }
+      }
+    ]
+  }
+}

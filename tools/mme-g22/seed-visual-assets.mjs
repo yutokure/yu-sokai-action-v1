@@ -1,0 +1,11 @@
+import fs from'node:fs/promises';import{createHash}from'node:crypto';
+export const SEED_ATLAS_SHA256='dcb961020fd74f98626d5053a9c59306b90f03d8033c4986f2e99ca91a7a05eb';
+export async function materializeSeedVisualAssets(doc,model,{readFile=fs.readFile}={}){
+ const scene=doc.categoryVisuals?.visualScenes?.find(s=>s.id==='t22-w06-seed-storage-v1');if(!scene)return;const fail=m=>{const e=Error('T22 seed atlas: '+m);e.code='E_MICROSCOPIC_ASSET';throw e;};
+ if(doc.categoryId!=='T22'||!doc.worlds.some(w=>w.logicalWorldId==='mme-22-06'&&w.microscopicContent?.world==='W06'))fail('actual World06 owner required');
+ const source='authoring/mme/content/assets/t22-world06/seed-surfaces-v1.png',packagePath='assets/mme/t22/seed-surfaces-v1.png',sets=doc.categoryVisuals.surfaceTreatmentSets.filter(s=>scene.surfaceTreatmentSets.includes(s.id)),sprites=sets.flatMap(s=>s.entries.map(e=>e.sprite)),expected=['core:wall-organic-rib-wall','core:wall-biotech-wall','core:floor-organic-rib','core:floor-bio-circuit','core:floor-biotech-membrane'];
+ if(sets.length!==5||sprites.some((s,i)=>s?.asset!==packagePath||s.frameWidth!==64||s.frameHeight!==64||s.frame!==i)||sets.some((s,i)=>JSON.stringify(s.filters)!==JSON.stringify({[i<2?'wallMaterials':'floorMaterials']:[expected[i]]})))fail('exact frames and qualified material filters required');
+ const bytes=await readFile(source),sha=createHash('sha256').update(bytes).digest('hex'),meta=JSON.parse(await readFile('authoring/mme/content/assets/t22-world06/atlas-v1.json','utf8'));
+ if(sha!==SEED_ATLAS_SHA256||bytes.length>32768||bytes.subarray(0,8).toString('hex')!=='89504e470d0a1a0a'||bytes.readUInt32BE(16)!==320||bytes.readUInt32BE(20)!==64||meta.sha256!==sha||meta.source!==source||meta.packagePath!==packagePath||meta.frameCount!==5)fail('bounded original SHA/dimensions/provenance differ');
+ if(model.files.some(([p])=>p===packagePath))fail('asset path collision');model.files.push([packagePath,bytes]);model.files.sort((a,b)=>a[0].localeCompare(b[0]));model.manifest.description+=' Original World06 seed atlas '+sha+'; '+meta.license+'.';model.files.find(([p])=>p==='manifest.json')[1]=JSON.stringify(model.manifest,null,2)+'\n';model.seedAtlas={source,path:packagePath,sha256:sha,bytes:bytes.length,frameCount:5};
+}

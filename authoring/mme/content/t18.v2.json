@@ -1,0 +1,3058 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T18",
+  "categoryNameJa": "巨大人工構造",
+  "packageId": "mega-mega-expansion-t18",
+  "version": "0.6.0",
+  "activeGates": [
+    "G18A",
+    "G18B"
+  ],
+  "visualBundleCategory": "T18",
+  "audioSceneId": "as-t18",
+  "atmosphereProfileId": "at-t18",
+  "biomes": [
+    {
+      "id": "t18-habitation",
+      "name": "住戸と共同デッキ",
+      "description": "住戸と共同デッキ",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t18:t18-w01-ring-habitat",
+      "tags": [
+        "mme",
+        "t18",
+        "habitation"
+      ]
+    },
+    {
+      "id": "t18-maintenance",
+      "name": "保守路と機械隔壁",
+      "description": "保守路と機械隔壁",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t18:t18-w01-ring-habitat",
+      "tags": [
+        "mme",
+        "t18",
+        "maintenance"
+      ]
+    },
+    {
+      "id": "t18-observation",
+      "name": "観測縁と中央空白",
+      "description": "観測縁と中央空白",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t18:t18-w01-ring-habitat",
+      "tags": [
+        "mme",
+        "t18",
+        "observation"
+      ]
+    },
+    {
+      "id": "t18-cultivation",
+      "name": "栽培・環境調整区",
+      "description": "栽培・環境調整区",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t18:t18-w01-ring-habitat",
+      "tags": [
+        "mme",
+        "t18",
+        "cultivation"
+      ]
+    },
+    {
+      "id": "t18-retention",
+      "name": "水と隔離堤の区",
+      "description": "水と隔離堤の区",
+      "generator": "worldgen-biomes:empty-plaza-network",
+      "visualScene": "mega-mega-expansion-t18:t18-w01-ring-habitat",
+      "tags": [
+        "mme",
+        "t18",
+        "retention"
+      ]
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "functional-control-core",
+      "class": "primary",
+      "nameJa": "機能を持つ中枢",
+      "intent": "A real reachable purpose-bearing control core within the generated structure."
+    },
+    {
+      "id": "use-transition",
+      "class": "secondary",
+      "nameJa": "用途の接点",
+      "intent": "Conditional edges between living, maintenance and environmental zones."
+    },
+    {
+      "id": "quiet-service-trace",
+      "class": "minor",
+      "nameJa": "静かな保守の痕",
+      "intent": "Optional use-conditioned equipment and observation traces, no per-seed scenic quota."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL11",
+      "resourceId": "pl11-ship-wards",
+      "gate": "G18A",
+      "contractVersion": "mme-pipeline-library-v2",
+      "reason": "Actual Runtime weighted-BSP and exact width-two room-corridor define ecological ship wards; original typed room endpoints are independently read back.",
+      "outputs": {
+        "rooms": {
+          "node": "bsp",
+          "port": "rooms",
+          "type": "room-set"
+        }
+      }
+    },
+    {
+      "plId": "PL19",
+      "resourceId": "pl19-stopped-machine",
+      "gate": "G18A",
+      "contractVersion": "mme-pipeline-library-v2",
+      "reason": "Actual Runtime weighted-BSP partitions, centroids and Gabriel paths constrain whole stopped housings, open inspection floor and quiet halls; original five-node Raw execution is independently reconstructed.",
+      "outputs": {
+        "rooms": {
+          "node": "wbsp",
+          "port": "rooms",
+          "type": "room-set"
+        },
+        "points": {
+          "node": "centroids",
+          "port": "points",
+          "type": "point-set"
+        },
+        "graph": {
+          "node": "gabriel",
+          "port": "graph",
+          "type": "graph"
+        },
+        "paths": {
+          "node": "paths",
+          "port": "paths",
+          "type": "path-set"
+        }
+      }
+    }
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-18-01",
+      "slug": "t18-w01",
+      "gate": "G18A",
+      "name": {
+        "ja": "環状居住区の保守道",
+        "en": "Ring Habitat Maintenance Ways"
+      },
+      "geography": {
+        "preset": "G28",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL25",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "coast-gradient",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "habitation",
+            "biome": "t18-habitation",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "maintenance",
+            "biome": "t18-maintenance",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          },
+          {
+            "id": "observation",
+            "biome": "t18-observation",
+            "share": 0.3333333333333333,
+            "weight": 0.3333333333333333
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "habitat-pressure-hub",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t18-w01-exploration",
+        "archetypeId": "annular-habitat-maintenance",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t18-w01-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t18-w01-habitation-service-pressure",
+        "floors": [
+          {
+            "milestone": "public-habitation-decks",
+            "requiredLandmarkIds": [
+              "habitat-pressure-hub"
+            ]
+          },
+          {
+            "milestone": "service-compartment-belt",
+            "requiredLandmarkIds": [
+              "habitat-pressure-hub"
+            ]
+          },
+          {
+            "milestone": "quiet-observation-lips",
+            "requiredLandmarkIds": [
+              "habitat-pressure-hub"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t18-w01-ring-habitat",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-16-05",
+        "rationale": "Actual formal G28 ring/medial partitions and PL25 rewritten-MST maintenance branches host source-connected open residences and service alcoves. This inhabitable double belt retains long annular walks and a large central exclusion; unlike broken-highway PL26 ruptures, there are no collapse detours, wrecks or invasion. Unlike T09 hotel guest-room loops, junction-use alcoves and a nonlinear source network vary topology, attachment, openings and courts across seeds."
+      },
+      "card": {
+        "summary": "Walk a quiet inhabited ring where public alcoves give way to maintenance compartments and observation lips.",
+        "summaryJa": "大きな中央空白を回り、住戸の開いた前庭から保守隔壁へ入り、窓際の静かな縁へ出る。",
+        "hooks": [
+          {
+            "ja": "中央を横切れない長い環状歩行",
+            "en": "A long inhabited circuit around a genuine central exclusion"
+          },
+          {
+            "ja": "枝状保守幹線と住戸の前庭",
+            "en": "Rewritten-tree service branches meet residential courts"
+          },
+          {
+            "ja": "用途の変わる隔壁と静かな観測窓",
+            "en": "Compartment uses and observation windows change with depth"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "habitat-pressure-hub"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t18-w01-stage-1",
+          "geographyPreset": "G28",
+          "generatorVariant": "t18-w01-physical-1",
+          "physicalPredicate": "T18-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t18:t18-w01-ring-habitat"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t18-w01-stage-2",
+          "geographyPreset": "G28",
+          "generatorVariant": "t18-w01-physical-2",
+          "physicalPredicate": "T18-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t18:t18-w01-ring-habitat"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t18-w01-stage-3",
+          "geographyPreset": "G28",
+          "generatorVariant": "t18-w01-physical-3",
+          "physicalPredicate": "T18-W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t18:t18-w01-ring-habitat"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "megastructureContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "megastructureContent": {
+        "schemaVersion": "t18-megastructure-content-v1",
+        "world": "W01",
+        "geographyPreset": "G28",
+        "chapters": [
+          "住戸の開いた前庭",
+          "保守区画と隔壁の帯",
+          "観測窓と静かな住区端"
+        ],
+        "destinationLandmarkId": "habitat-pressure-hub",
+        "landmarkAsset": "core:obstacle-bulkhead-console",
+        "places": [
+          {
+            "id": "habitat-pressure-hub",
+            "nameJa": "住区の気密制御所",
+            "asset": "core:obstacle-bulkhead-console"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL25",
+          "file": "authoring/mme/content/sources/t18-ring-pl25.v1.json",
+          "fileSha256": "2a396070965bd8a954a1ff56b441ee369e1f0077fcfaa77a40a01340294641fd",
+          "projectionRevision": "pl25-ring-maintenance-v1",
+          "poolId": "t18-ring-pl25-v1",
+          "poolSha256": "24c440243d91c075bbb06812f6fd6dcdd0a8d23329c985c09cbb155835d25094"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-18-02",
+      "slug": "t18-w02",
+      "gate": "G18A",
+      "name": {
+        "ja": "世代船の居住・栽培軸",
+        "en": "Generation Ship Habitation and Cultivation Axis"
+      },
+      "geography": {
+        "preset": "G26",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL11",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "linear-succession",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "habitation",
+            "biome": "t18-habitation",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "maintenance",
+            "biome": "t18-maintenance",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "cultivation",
+            "biome": "t18-cultivation",
+            "share": 0.35,
+            "weight": 0.35
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "ship-life-support",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t18-w02-exploration",
+        "archetypeId": "longitudinal-ecological-wards",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t18-w02-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t18-w02-cultivation-habitation-service",
+        "floors": [
+          {
+            "milestone": "habitation-and-nurseries",
+            "requiredLandmarkIds": [
+              "ship-life-support"
+            ]
+          },
+          {
+            "milestone": "agricultural-lung",
+            "requiredLandmarkIds": [
+              "ship-life-support"
+            ]
+          },
+          {
+            "milestone": "reserve-and-life-support",
+            "requiredLandmarkIds": [
+              "ship-life-support"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t18-w02-generation-ship",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-09-04",
+        "rationale": "The authentic G26 journey supports longitudinal ecological wards. Genuine PL11 unequal rooms and width-two galleries host whole hydroponic bed bodies, cryogenic habitation and short garden screens. Crop bodies physically force local detours, changing by seed and Floor. Unlike airport public/baggage/service partitions, no wholesale raw-wall subdivision or passenger infrastructure is built; unlike W01 no annular grammar is projected."
+      },
+      "card": {
+        "summary": "Walk the ship's long ecological axis between sleeping wards, cultivation lung and life-support galleries.",
+        "summaryJa": "眠る住区を抜け、不均等な栽培床の間を歩き、船の長い環境維持軸へ出る。",
+        "hooks": [
+          {
+            "ja": "栽培床がつくる脇道と迂回",
+            "en": "Living beds shape walking detours"
+          },
+          {
+            "ja": "長い軸と脇にひらく住区",
+            "en": "Habitation wards open beside a long ship axis"
+          },
+          {
+            "ja": "深層で変わる栽培・休眠・保守",
+            "en": "Cultivation and reserve uses change with Depth"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "ship-life-support"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t18-w02-stage-1",
+          "geographyPreset": "G26",
+          "generatorVariant": "t18-w02-physical-1",
+          "physicalPredicate": "T18-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t18:t18-w02-generation-ship"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t18-w02-stage-2",
+          "geographyPreset": "G26",
+          "generatorVariant": "t18-w02-physical-2",
+          "physicalPredicate": "T18-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t18:t18-w02-generation-ship"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t18-w02-stage-3",
+          "geographyPreset": "G26",
+          "generatorVariant": "t18-w02-physical-3",
+          "physicalPredicate": "T18-W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t18:t18-w02-generation-ship"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "megastructureContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "megastructureContent": {
+        "schemaVersion": "t18-megastructure-content-v1",
+        "world": "W02",
+        "geographyPreset": "G26",
+        "chapters": [
+          "住区と育苗の間",
+          "長い栽培肺と保守路",
+          "休眠区と環境維持中枢"
+        ],
+        "destinationLandmarkId": "ship-life-support",
+        "landmarkAsset": "core:obstacle-life-support-unit",
+        "places": [
+          {
+            "id": "ship-life-support",
+            "nameJa": "世代船の生命維持ユニット",
+            "asset": "core:obstacle-life-support-unit"
+          }
+        ],
+        "source": {
+          "kind": "runtime-preserve-raw",
+          "pipelineId": "PL11",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w02-ship-wards",
+          "resourceRef": "mega-mega-expansion-t18:pl11-ship-wards",
+          "projectionRevision": "pl11-generation-ship-v2"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w02-ship-wards",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-18-03",
+      "slug": "t18-w03",
+      "gate": "G18A",
+      "name": {
+        "ja": "停止機械の中枢",
+        "en": "Core of the Stopped Machine"
+      },
+      "geography": {
+        "preset": "G31",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL19",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "watershed-mosaic",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "maintenance",
+            "biome": "t18-maintenance",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "observation",
+            "biome": "t18-observation",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "retention",
+            "biome": "t18-retention",
+            "share": 0.3,
+            "weight": 0.3
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "stopped-machine-core",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t18-w03-exploration",
+        "archetypeId": "dormant-machine-halls",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t18-w03-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t18-w03-housings-inspection-isolation",
+        "floors": [
+          {
+            "milestone": "stopped-housings",
+            "requiredLandmarkIds": [
+              "stopped-machine-core"
+            ]
+          },
+          {
+            "milestone": "open-service-courts",
+            "requiredLandmarkIds": [
+              "stopped-machine-core"
+            ]
+          },
+          {
+            "milestone": "isolated-generator-core",
+            "requiredLandmarkIds": [
+              "stopped-machine-core"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t18-w03-stopped-machine",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-10-05",
+        "rationale": "Authentic G31 collection/distribution terrain carries unequal actual PL19 rooms, centroid/Gabriel inspection paths and whole multi-cell stopped machine housings. The source raster remains walkable; unoccupied rooms become quiet halls. Unlike T10 pipe aggregation there is no blocking pipe network, storage-tank chain or hydraulic works; unlike W01 no ring and unlike W02 no cultivation axis. Actual machine mass forces local detours, with independent service-width/equipment Depth."
+      },
+      "card": {
+        "summary": "Enter the unequal halls of a stopped machine; follow inspection floors around silent housings and water-isolation margins.",
+        "summaryJa": "停止した巨大機械の外殻を回り、検査溝から無人の広間と隔離縁を発見する。",
+        "hooks": [
+          {
+            "ja": "機械の塊の向こうにひらく無人ホール",
+            "en": "Empty halls open beyond whole machine housings"
+          },
+          {
+            "ja": "集約と分配をつなぐ検査網",
+            "en": "A real inspection graph joins collection and distribution"
+          },
+          {
+            "ja": "開かれた保守面から封じた中枢へ",
+            "en": "Service housings give way to sealed generator cores"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "stopped-machine-core"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t18-w03-stage-1",
+          "geographyPreset": "G31",
+          "generatorVariant": "t18-w03-physical-1",
+          "physicalPredicate": "T18-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t18:t18-w03-stopped-machine"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t18-w03-stage-2",
+          "geographyPreset": "G31",
+          "generatorVariant": "t18-w03-physical-2",
+          "physicalPredicate": "T18-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t18:t18-w03-stopped-machine"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t18-w03-stage-3",
+          "geographyPreset": "G31",
+          "generatorVariant": "t18-w03-physical-3",
+          "physicalPredicate": "T18-W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t18:t18-w03-stopped-machine"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "megastructureContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "megastructureContent": {
+        "schemaVersion": "t18-megastructure-content-v1",
+        "world": "W03",
+        "geographyPreset": "G31",
+        "chapters": [
+          "停止外殻と無人の広間",
+          "開かれた保守面と検査溝",
+          "隔離された発電機の中枢"
+        ],
+        "destinationLandmarkId": "stopped-machine-core",
+        "landmarkAsset": "core:obstacle-reactor-core",
+        "places": [
+          {
+            "id": "stopped-machine-core",
+            "nameJa": "停止機械の中枢",
+            "asset": "core:obstacle-reactor-core"
+          }
+        ],
+        "source": {
+          "kind": "runtime-preserve-raw",
+          "pipelineId": "PL19",
+          "file": "authoring/mme/pipelines/pipeline-library.v1.json",
+          "fileSha256": "a53146167f22e43f02cbaec630f5a0c6d9314f10cb944473a8bd1231817bfc4c",
+          "bindingId": "w03-stopped-machine",
+          "resourceRef": "mega-mega-expansion-t18:pl19-stopped-machine",
+          "projectionRevision": "pl19-stopped-machine-v2"
+        }
+      },
+      "sourceContracts": [
+        {
+          "bindingId": "w03-stopped-machine",
+          "executionContract": {
+            "schemaVersion": "pipeline-execution-contract-v1",
+            "purpose": "preserve-raw"
+          }
+        }
+      ]
+    },
+    {
+      "logicalWorldId": "mme-18-04",
+      "slug": "t18-w04",
+      "gate": "G18B",
+      "name": {
+        "ja": "巨大温室の層庭",
+        "en": "Layered Gardens of the Giant Conservatory"
+      },
+      "geography": {
+        "preset": "G29",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL33",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "settlement-gradient",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "observation",
+            "biome": "t18-observation",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "maintenance",
+            "biome": "t18-maintenance",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "cultivation",
+            "biome": "t18-cultivation",
+            "share": 0.4,
+            "weight": 0.4
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "greenhouse-growth-control",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t18-w04-exploration",
+        "archetypeId": "nested-growing-islands",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t18-w04-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t18-w04-spines-canopy-seedbank",
+        "floors": [
+          {
+            "milestone": "growing-spines",
+            "requiredLandmarkIds": [
+              "greenhouse-growth-control"
+            ]
+          },
+          {
+            "milestone": "merged-canopies",
+            "requiredLandmarkIds": [
+              "greenhouse-growth-control"
+            ]
+          },
+          {
+            "milestone": "seed-bank-islands",
+            "requiredLandmarkIds": [
+              "greenhouse-growth-control"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t18-w04-layer-garden",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-09-05",
+        "rationale": "The same genuine PL33 five-state solver is read as solid growing islands and canopy, glass service lanes, wet plots and empty clearings under unmodified G29 nested shells. There are no campus rooms or doors, no ship wards and no fixed tour. Continentality carries outer public entry, maintenance and inner cultivation; complete source footprints and blocking plants create seed-dependent detours."
+      },
+      "card": {
+        "summary": "Pass through nested containment gates into grown islands, glass maintenance lanes and quiet clearings.",
+        "summaryJa": "入れ子の隔壁を抜け、植物の島とガラス歩道、静かな空地の奥へ進む。",
+        "hooks": [
+          {
+            "ja": "生育塊のすき間にひらく見通し",
+            "en": "Sightlines open between whole growing masses"
+          },
+          {
+            "ja": "外庭から保守層、内側の生育中枢へ",
+            "en": "Outer grounds, service layer and inner growth control"
+          },
+          {
+            "ja": "生育骨格から樹冠、種子保存の島へ",
+            "en": "Growth spines give way to canopy and seed-bank islands"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "greenhouse-growth-control"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t18-w04-stage-1",
+          "geographyPreset": "G29",
+          "generatorVariant": "t18-w04-physical-1",
+          "physicalPredicate": "T18-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t18:t18-w04-layer-garden"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t18-w04-stage-2",
+          "geographyPreset": "G29",
+          "generatorVariant": "t18-w04-physical-2",
+          "physicalPredicate": "T18-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t18:t18-w04-layer-garden"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t18-w04-stage-3",
+          "geographyPreset": "G29",
+          "generatorVariant": "t18-w04-physical-3",
+          "physicalPredicate": "T18-W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t18:t18-w04-layer-garden"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "megastructureContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "megastructureContent": {
+        "schemaVersion": "t18-megastructure-content-v1",
+        "world": "W04",
+        "geographyPreset": "G29",
+        "chapters": [
+          "植物骨格と外庭の空白",
+          "保守歩道と重なる樹冠",
+          "内庭の種子保存島"
+        ],
+        "destinationLandmarkId": "greenhouse-growth-control",
+        "landmarkAsset": "core:obstacle-life-support-unit",
+        "places": [
+          {
+            "id": "greenhouse-growth-control",
+            "nameJa": "内庭の生育管理装置",
+            "asset": "core:obstacle-life-support-unit"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL33",
+          "file": "authoring/mme/content/sources/t18-greenhouse-pl33.v1.json",
+          "fileSha256": "078487963a2c41db074cfec13f8f4e7461497fbea894d0b0f7eaa51fda40c8ca",
+          "projectionRevision": "pl33-layer-garden-v1",
+          "poolId": "t18-greenhouse-pl33-v1",
+          "poolSha256": "5ea4e50327f2a99b9425928394de543d4c462de58dd49c170190274d67c3323c"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-18-05",
+      "slug": "t18-w05",
+      "gate": "G18B",
+      "name": {
+        "ja": "人工海の堤体回廊",
+        "en": "Embankment Corridors of the Artificial Sea"
+      },
+      "geography": {
+        "preset": "G07",
+        "size": 128,
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL26",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "patch-mosaic",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "observation",
+            "biome": "t18-observation",
+            "share": 0.34,
+            "weight": 0.34
+          },
+          {
+            "id": "maintenance",
+            "biome": "t18-maintenance",
+            "share": 0.33,
+            "weight": 0.33
+          },
+          {
+            "id": "retention",
+            "biome": "t18-retention",
+            "share": 0.33,
+            "weight": 0.33
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [
+        {
+          "id": "outer-service-entry",
+          "dx": -18,
+          "dy": 18,
+          "role": "entrance",
+          "weight": 1
+        },
+        {
+          "id": "sea-control-intent",
+          "dx": -19,
+          "dy": -14,
+          "role": "core",
+          "weight": 2
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "sea-pressure-control",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t18-w05-exploration",
+        "archetypeId": "shore-bank-branching",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t18-w05-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t18-w05-parapet-buttress-pressure-gallery",
+        "floors": [
+          {
+            "milestone": "sea-facing-parapets",
+            "requiredLandmarkIds": [
+              "sea-pressure-control"
+            ]
+          },
+          {
+            "milestone": "buttress-service",
+            "requiredLandmarkIds": [
+              "sea-pressure-control"
+            ]
+          },
+          {
+            "milestone": "pressure-galleries",
+            "requiredLandmarkIds": [
+              "sea-pressure-control"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t18-w05-sea-embankment",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-10-01",
+        "rationale": "A genuine enclosed G07 inland sea remains the orientation anchor. Whole PL26 quarter-paths form branching inspection ribbons, while complete original graph edges receive sea-facing concrete parapets, thick buttresses or double-face galleries. No river dam, tank/rail yard, polar ring mapping, highway breaks, fixed loop or water filling. Outer aprons, source-derived bank faces and real source-bank pressure control/inner-shore access have different physical uses."
+      },
+      "card": {
+        "summary": "Follow branching inspection ribbons between quiet concrete banks and an enclosed artificial sea.",
+        "summaryJa": "人工海を望む堤体の表裏で、分かれる保守歩廊と静かな前庭をたどる。",
+        "hooks": [
+          {
+            "ja": "内海の水面を残して伸びる控え壁",
+            "en": "Buttress faces keep the enclosed sea intact"
+          },
+          {
+            "ja": "分岐する点検歩廊と空の前庭",
+            "en": "Branched inspection ribbons and empty forecourts"
+          },
+          {
+            "ja": "冠頂の隔壁から調圧設備の裏道へ",
+            "en": "Parapets give way to buttress service and pressure galleries"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "sea-pressure-control"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t18-w05-stage-1",
+          "geographyPreset": "G07",
+          "generatorVariant": "t18-w05-physical-1",
+          "physicalPredicate": "T18-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t18:t18-w05-sea-embankment"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t18-w05-stage-2",
+          "geographyPreset": "G07",
+          "generatorVariant": "t18-w05-physical-2",
+          "physicalPredicate": "T18-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t18:t18-w05-sea-embankment"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t18-w05-stage-3",
+          "geographyPreset": "G07",
+          "generatorVariant": "t18-w05-physical-3",
+          "physicalPredicate": "T18-W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t18:t18-w05-sea-embankment"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "megastructureContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "megastructureContent": {
+        "schemaVersion": "t18-megastructure-content-v1",
+        "world": "W05",
+        "geographyPreset": "G07",
+        "chapters": [
+          "海面を望む冠頂の前庭",
+          "控え壁の裏の保守歩廊",
+          "内海の調圧ギャラリー"
+        ],
+        "destinationLandmarkId": "sea-pressure-control",
+        "landmarkAsset": "core:obstacle-valve-station",
+        "places": [
+          {
+            "id": "sea-pressure-control",
+            "nameJa": "堤体の海圧制御弁",
+            "asset": "core:obstacle-valve-station"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL26",
+          "file": "authoring/mme/content/sources/t18-seawall-pl26.v1.json",
+          "fileSha256": "d278dc247f73c426d4f1b94fd3d93d51c28befb8d512e6d84d65b3dbe7cb61b4",
+          "projectionRevision": "pl26-sea-embankment-v1",
+          "poolId": "t18-seawall-pl26-v1",
+          "poolSha256": "8b7f9eea4eefffbb05022622b27514eef578c44f2fbe4e3bd404744fbf1d7708"
+        }
+      }
+    },
+    {
+      "logicalWorldId": "mme-18-06",
+      "slug": "t18-w06",
+      "gate": "G18B",
+      "name": {
+        "ja": "軌道施設の放射区画",
+        "en": "Radial Districts of the Orbital Facility"
+      },
+      "geography": {
+        "preset": "G25",
+        "size": 64,
+        "structuralMode": "formal",
+        "noiseABI": "mme-noise-v2"
+      },
+      "pipeline": {
+        "primary": "PL34",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "settlement-gradient",
+        "fields": [
+          "elevation",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "observation",
+            "biome": "t18-observation",
+            "share": 0.4,
+            "weight": 0.4
+          },
+          {
+            "id": "maintenance",
+            "biome": "t18-maintenance",
+            "share": 0.35,
+            "weight": 0.35
+          },
+          {
+            "id": "habitation",
+            "biome": "t18-habitation",
+            "share": 0.25,
+            "weight": 0.25
+          }
+        ]
+      },
+      "ecotones": [],
+      "anchors": [],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "orbital-telemetry-control",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t18-w06-exploration",
+        "archetypeId": "radial-instrument-courts",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 1,
+          "minimumProtectedRouteComponents": 1,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t18-w06-depth",
+        "modelId": "d1-periphery-to-core",
+        "progressionKey": "t18-w06-plinths-casings-baffles",
+        "floors": [
+          {
+            "milestone": "instrument-plinths",
+            "requiredLandmarkIds": [
+              "orbital-telemetry-control"
+            ]
+          },
+          {
+            "milestone": "entered-service-casings",
+            "requiredLandmarkIds": [
+              "orbital-telemetry-control"
+            ]
+          },
+          {
+            "milestone": "side-entry-shields",
+            "requiredLandmarkIds": [
+              "orbital-telemetry-control"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t18-w06-orbital-courts",
+      "costTier": "medium",
+      "novelty": {
+        "nearestExistingMatch": "mme-13-03",
+        "rationale": "Original formal G25 arms and void bays remain; whole positioned MIR assignments become distinct instrument courts, open yards and shielding. No living bough topology, annular housing, ship wards or water banks. Every finite variable/constraint and real body is independently read back; seed changes admitted models, size classes, position, orientation and circumvention."
+      },
+      "card": {
+        "summary": "Follow radial observation decks through independent instrument courts and quiet bays.",
+        "summaryJa": "放射する観測deckから、独立した計器区画と静かな空隙を歩く。",
+        "hooks": [
+          {
+            "ja": "腕の先から空白を望む",
+            "en": "Look across voids from the ends of the arms"
+          },
+          {
+            "ja": "独立した計器courtのすき間と保守入口",
+            "en": "Discover gaps and service entries between instrument courts"
+          },
+          {
+            "ja": "配置容量に従う機器群と遮蔽の変化",
+            "en": "Feasible capacities shape bodies and changing shields"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "orbital-telemetry-control"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "t18-w06-stage-1",
+          "geographyPreset": "G25",
+          "generatorVariant": "t18-w06-physical-1",
+          "physicalPredicate": "T18-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t18:t18-w06-orbital-courts"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "t18-w06-stage-2",
+          "geographyPreset": "G25",
+          "generatorVariant": "t18-w06-physical-2",
+          "physicalPredicate": "T18-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t18:t18-w06-orbital-courts"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "t18-w06-stage-3",
+          "geographyPreset": "G25",
+          "generatorVariant": "t18-w06-physical-3",
+          "physicalPredicate": "T18-W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t18:t18-w06-orbital-courts"
+        }
+      ],
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "goalBinding",
+        "goalRegions",
+        "floorStages",
+        "runLifecycle",
+        "megastructureContent"
+      ],
+      "foundationContract": {
+        "schemaVersion": "mme-foundation-v1",
+        "generationVersion": "mme-generation-v2"
+      },
+      "megastructureContent": {
+        "schemaVersion": "t18-megastructure-content-v1",
+        "world": "W06",
+        "geographyPreset": "G25",
+        "chapters": [
+          "外部観測deckと独立した計器台",
+          "計器筐体の保守入口",
+          "横開口の遮蔽区画と通信中枢"
+        ],
+        "destinationLandmarkId": "orbital-telemetry-control",
+        "landmarkAsset": "core:obstacle-bulkhead-console",
+        "places": [
+          {
+            "id": "orbital-telemetry-control",
+            "nameJa": "計器区画のtelemetry制御盤",
+            "asset": "core:obstacle-bulkhead-console"
+          }
+        ],
+        "source": {
+          "kind": "sealed-build-time",
+          "pipelineId": "PL34",
+          "file": "authoring/mme/content/sources/t18-orbital-pl34.v1.json",
+          "fileSha256": "09d59b0d68706077496c702346945ac3b870304460d119a87ff5691a4b6647dc",
+          "projectionRevision": "pl34-orbital-courts-v1",
+          "poolId": "t18-orbital-pl34-v1",
+          "poolSha256": "6b759e69fbb52677adb85c1d93b3e527db6b9025a22204e4962cb3b3679709e9"
+        }
+      }
+    }
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "id": "t18-w01-ring-habitat",
+        "name": "環状住区の保守道 / Ring Habitat",
+        "description": "Pressure-residence alcoves and cable branches line a huge finite ring. The inherited central exclusion stays nontraversable; quiet decks and sparse windows show scale. Existing shaft-depth/hull treatments and a floor-material-filtered deck face make retained formal carrier cells read as an artificial structure without changing collision or source ownership. W01 carrier faces use density4 so existing light/standard quality scaling still covers their material-filtered cells; opaque nonliquid hull and liquid-shaft faces conceal the inherited atlas/neighbor underlay without changing it.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "backgrounds": [
+          {
+            "type": "solid",
+            "color": "#10151e",
+            "opacity": 1
+          }
+        ],
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#c7d5cd",
+            "strength": 0.06
+          },
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "coreStyle": {
+          "theme": "core:scene-space-hologram",
+          "decorationDensity": 0,
+          "palette": {
+            "base": "#9faea9",
+            "secondary": "#d6d9ca",
+            "line": "#2e4145",
+            "outline": "#101b22",
+            "accent": "#cba76a",
+            "emissive": "#b7e1d8"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#e4eceb",
+          "ambientIntensity": 1
+        },
+        "decorationSets": [],
+        "surfaceTreatmentSets": [
+          "t18-w01-shaft-face",
+          "t18-w01-hull-face",
+          "t18-w01-hull-ribs",
+          "st-t18-guard-rail",
+          "t18-w01-existing-deck-facing"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t18",
+        "tags": [
+          "mme",
+          "t18",
+          "ring-habitat",
+          "maintenance",
+          "quiet-residences"
+        ]
+      },
+      {
+        "id": "t18-w02-generation-ship",
+        "name": "世代船の居住・栽培軸 / Generation Ship",
+        "description": "Unequal hydroponic wards and sleeping-pod galleries follow a long finite G26 axis. World-owned material-scoped opaque hull faces show preserved carrier boundaries without a natural coast underlay.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "backgrounds": [
+          {
+            "type": "solid",
+            "color": "#10151e",
+            "opacity": 1
+          }
+        ],
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#c7d5cd",
+            "strength": 0.06
+          },
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "coreStyle": {
+          "theme": "core:scene-space-hologram",
+          "decorationDensity": 0,
+          "palette": {
+            "base": "#a2b4aa",
+            "secondary": "#d1ddbf",
+            "line": "#2e4145",
+            "outline": "#101b22",
+            "accent": "#c9b76f",
+            "emissive": "#b2d6ad"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#e4eceb",
+          "ambientIntensity": 1
+        },
+        "decorationSets": [],
+        "surfaceTreatmentSets": [
+          "t18-w02-shaft-face",
+          "t18-w02-hull-face",
+          "t18-w02-hull-ribs",
+          "t18-w02-existing-deck-facing"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t18",
+        "tags": [
+          "mme",
+          "t18",
+          "ship-axis",
+          "cultivation",
+          "habitation"
+        ]
+      },
+      {
+        "id": "t18-w03-stopped-machine",
+        "name": "停止機械の中枢 / Stopped Machine",
+        "description": "Unequal whole machine housings and quiet unoccupied halls on real G31 collection/distribution terrain. Actual PL19 inspection paths stay open; World-owned opaque carrier faces conceal natural underlay without changing terrain or collision.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "backgrounds": [
+          {
+            "type": "solid",
+            "color": "#10151e",
+            "opacity": 1
+          }
+        ],
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#9ba8b9",
+            "strength": 0.06
+          },
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "coreStyle": {
+          "theme": "core:scene-industrial-factory",
+          "decorationDensity": 0,
+          "palette": {
+            "base": "#90949e",
+            "secondary": "#c0c4c6",
+            "line": "#323c4c",
+            "outline": "#101723",
+            "accent": "#b98c63",
+            "emissive": "#90afb0"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#e4eceb",
+          "ambientIntensity": 1
+        },
+        "decorationSets": [],
+        "surfaceTreatmentSets": [
+          "t18-w03-shaft-face",
+          "t18-w03-hull-face",
+          "t18-w03-hull-ribs",
+          "t18-w03-existing-deck-facing"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t18",
+        "tags": [
+          "mme",
+          "t18",
+          "stopped-machine",
+          "inspection",
+          "quiet-halls"
+        ]
+      },
+      {
+        "id": "t18-w04-layer-garden",
+        "name": "巨大温室の層庭 / Layer Gardens",
+        "description": "Whole actual Model Synthesis growing islands, glass maintenance lanes, moist plots and quiet clearings inside genuine nested G29 containment shells. Floor changes real plant geometry and canopy ecology. No vertical movement, rainfall or greenhouse climate simulation.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "backgrounds": [
+          {
+            "type": "solid",
+            "color": "#101d19",
+            "opacity": 1
+          }
+        ],
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#d4e5bc",
+            "strength": 0.06
+          },
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "coreStyle": {
+          "theme": "core:scene-solarpunk-eco-future",
+          "decorationDensity": 0,
+          "palette": {
+            "base": "#80a078",
+            "secondary": "#c7dab0",
+            "line": "#3c6353",
+            "outline": "#153b30",
+            "accent": "#d5c581",
+            "emissive": "#c3e3b0"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#e7efdc",
+          "ambientIntensity": 1
+        },
+        "decorationSets": [],
+        "surfaceTreatmentSets": [
+          "t18-w04-shaft-face",
+          "t18-w04-hull-face",
+          "t18-w04-hull-ribs"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t18",
+        "tags": [
+          "mme",
+          "t18",
+          "greenhouse",
+          "nested-gardens",
+          "whole-zoning"
+        ]
+      },
+      {
+        "id": "t18-w05-sea-embankment",
+        "name": "人工海の堤体回廊 / Sea Embankment",
+        "description": "Genuine enclosed sea and canonical coast under whole PL26 branched service ribbons and concrete retaining faces. Real pressure-control equipment and land access; no flood/pressure simulation or changed water.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "backgrounds": [
+          {
+            "type": "solid",
+            "color": "#102c3b",
+            "opacity": 1
+          }
+        ],
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#b9d8de",
+            "strength": 0.035
+          },
+          {
+            "type": "vignette",
+            "strength": 0.09
+          }
+        ],
+        "coreStyle": {
+          "theme": "core:scene-industrial-factory",
+          "decorationDensity": 0,
+          "palette": {
+            "base": "#9ca9a9",
+            "secondary": "#c7cdc3",
+            "line": "#586b74",
+            "outline": "#243d4e",
+            "accent": "#d6ad61",
+            "emissive": "#90c5ca"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#e1eeee",
+          "ambientIntensity": 1
+        },
+        "decorationSets": [],
+        "surfaceTreatmentSets": [
+          "t18-w05-sea-face",
+          "t18-w05-bank-face",
+          "t18-w05-carrier-deck"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t18",
+        "tags": [
+          "mme",
+          "t18",
+          "artificial-sea",
+          "branched-banks",
+          "pressure-service"
+        ]
+      },
+      {
+        "id": "t18-w06-orbital-courts",
+        "name": "軌道施設の放射区画 / Orbital Courts",
+        "description": "Radial decks and real MIR-sized instrument courts preserve formal G25. Original unwalkable water bays are presented as dark structural voids, without claiming flight or vacuum simulation. Independent courts and open inspection grounds alternate with quiet observation arms.",
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "backgrounds": [
+          {
+            "type": "solid",
+            "color": "#10151e",
+            "opacity": 1
+          }
+        ],
+        "colorGrading": [
+          {
+            "type": "color-tint",
+            "color": "#c7d5cd",
+            "strength": 0.06
+          },
+          {
+            "type": "vignette",
+            "strength": 0.1
+          }
+        ],
+        "coreStyle": {
+          "theme": "core:scene-space-hologram",
+          "decorationDensity": 0,
+          "palette": {
+            "base": "#9baabd",
+            "secondary": "#d9e3e5",
+            "line": "#40526c",
+            "outline": "#10182e",
+            "accent": "#e4c87b",
+            "emissive": "#88c8f1"
+          }
+        },
+        "lighting": {
+          "ambientColor": "#e4eceb",
+          "ambientIntensity": 1
+        },
+        "decorationSets": [],
+        "surfaceTreatmentSets": [
+          "t18-w06-existing-deck-facing",
+          "t18-w06-shaft-face",
+          "t18-w06-hull-face",
+          "t18-w06-hull-ribs"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t18",
+        "tags": [
+          "mme",
+          "t18",
+          "orbital-facility",
+          "radial-observation",
+          "instrument-courts"
+        ]
+      }
+    ],
+    "surfaceTreatmentSets": [
+      {
+        "id": "t18-w01-existing-deck-facing",
+        "name": "環状住区・既存支持床の金属面",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "filters": {
+          "floorMaterials": [
+            "surface-grass",
+            "surface-sand",
+            "surface-dirt",
+            "surface-gravel",
+            "surface-moss",
+            "surface-trail",
+            "surface-riverbank",
+            "surface-forest-floor",
+            "surface-rough-rock",
+            "surface-paved-road",
+            "surface-barren-ground"
+          ]
+        },
+        "entries": [
+          {
+            "id": "pressure-deck-facing",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "proceduralAsset": "core:floor-pressure-deck"
+          }
+        ],
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "t18",
+          "w01",
+          "existing-ground-presentation"
+        ],
+        "decorationDensity": 4
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "entries": [
+          {
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#08101c"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "surface-deep-water-as-wall",
+            "surface-shallow-water-as-wall",
+            "surface-river-as-wall",
+            "surface-swamp-as-wall",
+            "surface-lava-as-wall"
+          ]
+        },
+        "id": "t18-w01-shaft-face",
+        "name": "t18-w01-shaft-face",
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t18",
+          "role-wall"
+        ],
+        "target": "wall"
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "entries": [
+          {
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#4a525c"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "wall-cliff-rock",
+            "wall-cave-rock",
+            "wall-earth-bank",
+            "wall-sandstone",
+            "wall-root",
+            "wall-ice",
+            "wall-volcanic",
+            "wall-mine",
+            "wall-ore",
+            "wall-crystal",
+            "wall-stone",
+            "wall-brick",
+            "wall-wood",
+            "wall-concrete",
+            "wall-metal",
+            "wall-canal",
+            "wall-coral",
+            "wall-ruin",
+            "surface-cliff-as-wall",
+            "surface-rough-rock-as-wall",
+            "surface-snow-as-wall",
+            "surface-ice-as-wall",
+            "surface-sand-as-wall",
+            "surface-dirt-as-wall",
+            "surface-grass-as-wall",
+            "surface-forest-floor-as-wall",
+            "surface-dense-forest-as-wall",
+            "surface-moss-as-wall",
+            "surface-mud-as-wall",
+            "surface-gravel-as-wall",
+            "surface-barren-ground-as-wall",
+            "surface-ash-as-wall",
+            "surface-riverbank-as-wall",
+            "surface-trail-as-wall",
+            "surface-paved-road-as-wall",
+            "surface-farmland-as-wall",
+            "surface-cobblestone-as-wall",
+            "surface-brick-as-wall",
+            "surface-concrete-as-wall",
+            "surface-asphalt-as-wall",
+            "surface-metal-floor-as-wall",
+            "surface-wood-floor-as-wall",
+            "surface-polished-stone-as-wall"
+          ]
+        },
+        "id": "t18-w01-hull-face",
+        "name": "t18-w01-hull-face",
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t18",
+          "role-wall"
+        ],
+        "target": "wall"
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "entries": [
+          {
+            "id": "hull-brace",
+            "minimumQuality": "light",
+            "opacity": 0.6,
+            "proceduralAsset": "core:wall-hull-brace"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "wall-cliff-rock",
+            "wall-cave-rock",
+            "wall-earth-bank",
+            "wall-sandstone",
+            "wall-root",
+            "wall-ice",
+            "wall-volcanic",
+            "wall-mine",
+            "wall-ore",
+            "wall-crystal",
+            "wall-stone",
+            "wall-brick",
+            "wall-wood",
+            "wall-concrete",
+            "wall-metal",
+            "wall-canal",
+            "wall-coral",
+            "wall-ruin",
+            "surface-cliff-as-wall",
+            "surface-rough-rock-as-wall",
+            "surface-snow-as-wall",
+            "surface-ice-as-wall",
+            "surface-sand-as-wall",
+            "surface-dirt-as-wall",
+            "surface-grass-as-wall",
+            "surface-forest-floor-as-wall",
+            "surface-dense-forest-as-wall",
+            "surface-moss-as-wall",
+            "surface-mud-as-wall",
+            "surface-gravel-as-wall",
+            "surface-barren-ground-as-wall",
+            "surface-ash-as-wall",
+            "surface-riverbank-as-wall",
+            "surface-trail-as-wall",
+            "surface-paved-road-as-wall",
+            "surface-farmland-as-wall",
+            "surface-cobblestone-as-wall",
+            "surface-brick-as-wall",
+            "surface-concrete-as-wall",
+            "surface-asphalt-as-wall",
+            "surface-metal-floor-as-wall",
+            "surface-wood-floor-as-wall",
+            "surface-polished-stone-as-wall"
+          ]
+        },
+        "id": "t18-w01-hull-ribs",
+        "name": "t18-w01-hull-ribs",
+        "placement": {
+          "axis": "x",
+          "density": 1,
+          "mode": "repeated-line",
+          "period": 6,
+          "width": 1
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t18",
+          "role-wall"
+        ],
+        "target": "wall"
+      },
+      {
+        "id": "t18-w02-existing-deck-facing",
+        "name": "世代船・既存支持床の金属面",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "filters": {
+          "floorMaterials": [
+            "surface-grass",
+            "surface-sand",
+            "surface-dirt",
+            "surface-gravel",
+            "surface-moss",
+            "surface-trail",
+            "surface-riverbank",
+            "surface-forest-floor",
+            "surface-rough-rock",
+            "surface-paved-road",
+            "surface-barren-ground"
+          ]
+        },
+        "entries": [
+          {
+            "id": "pressure-deck-facing",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "proceduralAsset": "core:floor-pressure-deck"
+          }
+        ],
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "t18",
+          "w02",
+          "existing-ground-presentation"
+        ],
+        "decorationDensity": 4
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "entries": [
+          {
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#08101c"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "surface-deep-water-as-wall",
+            "surface-shallow-water-as-wall",
+            "surface-river-as-wall",
+            "surface-swamp-as-wall",
+            "surface-lava-as-wall"
+          ]
+        },
+        "id": "t18-w02-shaft-face",
+        "name": "t18-w02-shaft-face",
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t18",
+          "role-wall"
+        ],
+        "target": "wall"
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "entries": [
+          {
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#4a525c"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "wall-cliff-rock",
+            "wall-cave-rock",
+            "wall-earth-bank",
+            "wall-sandstone",
+            "wall-root",
+            "wall-ice",
+            "wall-volcanic",
+            "wall-mine",
+            "wall-ore",
+            "wall-crystal",
+            "wall-stone",
+            "wall-brick",
+            "wall-wood",
+            "wall-concrete",
+            "wall-metal",
+            "wall-canal",
+            "wall-coral",
+            "wall-ruin",
+            "surface-cliff-as-wall",
+            "surface-rough-rock-as-wall",
+            "surface-snow-as-wall",
+            "surface-ice-as-wall",
+            "surface-sand-as-wall",
+            "surface-dirt-as-wall",
+            "surface-grass-as-wall",
+            "surface-forest-floor-as-wall",
+            "surface-dense-forest-as-wall",
+            "surface-moss-as-wall",
+            "surface-mud-as-wall",
+            "surface-gravel-as-wall",
+            "surface-barren-ground-as-wall",
+            "surface-ash-as-wall",
+            "surface-riverbank-as-wall",
+            "surface-trail-as-wall",
+            "surface-paved-road-as-wall",
+            "surface-farmland-as-wall",
+            "surface-cobblestone-as-wall",
+            "surface-brick-as-wall",
+            "surface-concrete-as-wall",
+            "surface-asphalt-as-wall",
+            "surface-metal-floor-as-wall",
+            "surface-wood-floor-as-wall",
+            "surface-polished-stone-as-wall"
+          ]
+        },
+        "id": "t18-w02-hull-face",
+        "name": "t18-w02-hull-face",
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t18",
+          "role-wall"
+        ],
+        "target": "wall"
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "entries": [
+          {
+            "id": "hull-brace",
+            "minimumQuality": "light",
+            "opacity": 0.6,
+            "proceduralAsset": "core:wall-hull-brace"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "wall-cliff-rock",
+            "wall-cave-rock",
+            "wall-earth-bank",
+            "wall-sandstone",
+            "wall-root",
+            "wall-ice",
+            "wall-volcanic",
+            "wall-mine",
+            "wall-ore",
+            "wall-crystal",
+            "wall-stone",
+            "wall-brick",
+            "wall-wood",
+            "wall-concrete",
+            "wall-metal",
+            "wall-canal",
+            "wall-coral",
+            "wall-ruin",
+            "surface-cliff-as-wall",
+            "surface-rough-rock-as-wall",
+            "surface-snow-as-wall",
+            "surface-ice-as-wall",
+            "surface-sand-as-wall",
+            "surface-dirt-as-wall",
+            "surface-grass-as-wall",
+            "surface-forest-floor-as-wall",
+            "surface-dense-forest-as-wall",
+            "surface-moss-as-wall",
+            "surface-mud-as-wall",
+            "surface-gravel-as-wall",
+            "surface-barren-ground-as-wall",
+            "surface-ash-as-wall",
+            "surface-riverbank-as-wall",
+            "surface-trail-as-wall",
+            "surface-paved-road-as-wall",
+            "surface-farmland-as-wall",
+            "surface-cobblestone-as-wall",
+            "surface-brick-as-wall",
+            "surface-concrete-as-wall",
+            "surface-asphalt-as-wall",
+            "surface-metal-floor-as-wall",
+            "surface-wood-floor-as-wall",
+            "surface-polished-stone-as-wall"
+          ]
+        },
+        "id": "t18-w02-hull-ribs",
+        "name": "t18-w02-hull-ribs",
+        "placement": {
+          "axis": "x",
+          "density": 1,
+          "mode": "repeated-line",
+          "period": 6,
+          "width": 1
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t18",
+          "role-wall"
+        ],
+        "target": "wall"
+      },
+      {
+        "id": "t18-w03-existing-deck-facing",
+        "name": "停止機械・既存支持床の金属面",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "filters": {
+          "floorMaterials": [
+            "surface-grass",
+            "surface-sand",
+            "surface-dirt",
+            "surface-gravel",
+            "surface-moss",
+            "surface-trail",
+            "surface-riverbank",
+            "surface-forest-floor",
+            "surface-rough-rock",
+            "surface-paved-road",
+            "surface-barren-ground"
+          ]
+        },
+        "entries": [
+          {
+            "id": "pressure-deck-facing",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "proceduralAsset": "core:floor-pressure-deck"
+          }
+        ],
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "t18",
+          "w03",
+          "existing-ground-presentation"
+        ],
+        "decorationDensity": 4
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "entries": [
+          {
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#070d16"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "surface-deep-water-as-wall",
+            "surface-shallow-water-as-wall",
+            "surface-river-as-wall",
+            "surface-swamp-as-wall",
+            "surface-lava-as-wall"
+          ]
+        },
+        "id": "t18-w03-shaft-face",
+        "name": "t18-w03-shaft-face",
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t18",
+          "role-wall"
+        ],
+        "target": "wall"
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "entries": [
+          {
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#4a525c"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "wall-cliff-rock",
+            "wall-cave-rock",
+            "wall-earth-bank",
+            "wall-sandstone",
+            "wall-root",
+            "wall-ice",
+            "wall-volcanic",
+            "wall-mine",
+            "wall-ore",
+            "wall-crystal",
+            "wall-stone",
+            "wall-brick",
+            "wall-wood",
+            "wall-concrete",
+            "wall-metal",
+            "wall-canal",
+            "wall-coral",
+            "wall-ruin",
+            "surface-cliff-as-wall",
+            "surface-rough-rock-as-wall",
+            "surface-snow-as-wall",
+            "surface-ice-as-wall",
+            "surface-sand-as-wall",
+            "surface-dirt-as-wall",
+            "surface-grass-as-wall",
+            "surface-forest-floor-as-wall",
+            "surface-dense-forest-as-wall",
+            "surface-moss-as-wall",
+            "surface-mud-as-wall",
+            "surface-gravel-as-wall",
+            "surface-barren-ground-as-wall",
+            "surface-ash-as-wall",
+            "surface-riverbank-as-wall",
+            "surface-trail-as-wall",
+            "surface-paved-road-as-wall",
+            "surface-farmland-as-wall",
+            "surface-cobblestone-as-wall",
+            "surface-brick-as-wall",
+            "surface-concrete-as-wall",
+            "surface-asphalt-as-wall",
+            "surface-metal-floor-as-wall",
+            "surface-wood-floor-as-wall",
+            "surface-polished-stone-as-wall"
+          ]
+        },
+        "id": "t18-w03-hull-face",
+        "name": "t18-w03-hull-face",
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t18",
+          "role-wall"
+        ],
+        "target": "wall"
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "entries": [
+          {
+            "id": "hull-brace",
+            "minimumQuality": "light",
+            "opacity": 0.6,
+            "proceduralAsset": "core:wall-hull-brace"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "wall-cliff-rock",
+            "wall-cave-rock",
+            "wall-earth-bank",
+            "wall-sandstone",
+            "wall-root",
+            "wall-ice",
+            "wall-volcanic",
+            "wall-mine",
+            "wall-ore",
+            "wall-crystal",
+            "wall-stone",
+            "wall-brick",
+            "wall-wood",
+            "wall-concrete",
+            "wall-metal",
+            "wall-canal",
+            "wall-coral",
+            "wall-ruin",
+            "surface-cliff-as-wall",
+            "surface-rough-rock-as-wall",
+            "surface-snow-as-wall",
+            "surface-ice-as-wall",
+            "surface-sand-as-wall",
+            "surface-dirt-as-wall",
+            "surface-grass-as-wall",
+            "surface-forest-floor-as-wall",
+            "surface-dense-forest-as-wall",
+            "surface-moss-as-wall",
+            "surface-mud-as-wall",
+            "surface-gravel-as-wall",
+            "surface-barren-ground-as-wall",
+            "surface-ash-as-wall",
+            "surface-riverbank-as-wall",
+            "surface-trail-as-wall",
+            "surface-paved-road-as-wall",
+            "surface-farmland-as-wall",
+            "surface-cobblestone-as-wall",
+            "surface-brick-as-wall",
+            "surface-concrete-as-wall",
+            "surface-asphalt-as-wall",
+            "surface-metal-floor-as-wall",
+            "surface-wood-floor-as-wall",
+            "surface-polished-stone-as-wall"
+          ]
+        },
+        "id": "t18-w03-hull-ribs",
+        "name": "t18-w03-hull-ribs",
+        "placement": {
+          "axis": "x",
+          "density": 1,
+          "mode": "repeated-line",
+          "period": 6,
+          "width": 1
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t18",
+          "role-wall"
+        ],
+        "target": "wall"
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "entries": [
+          {
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#122b28"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "surface-deep-water-as-wall",
+            "surface-shallow-water-as-wall",
+            "surface-river-as-wall",
+            "surface-swamp-as-wall",
+            "surface-lava-as-wall"
+          ]
+        },
+        "id": "t18-w04-shaft-face",
+        "name": "t18-w04-shaft-face",
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t18",
+          "role-wall"
+        ],
+        "target": "wall"
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "entries": [
+          {
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#769689"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "wall-cliff-rock",
+            "wall-cave-rock",
+            "wall-earth-bank",
+            "wall-sandstone",
+            "wall-root",
+            "wall-ice",
+            "wall-volcanic",
+            "wall-mine",
+            "wall-ore",
+            "wall-crystal",
+            "wall-stone",
+            "wall-brick",
+            "wall-wood",
+            "wall-concrete",
+            "wall-metal",
+            "wall-canal",
+            "wall-coral",
+            "wall-ruin",
+            "surface-cliff-as-wall",
+            "surface-rough-rock-as-wall",
+            "surface-snow-as-wall",
+            "surface-ice-as-wall",
+            "surface-sand-as-wall",
+            "surface-dirt-as-wall",
+            "surface-grass-as-wall",
+            "surface-forest-floor-as-wall",
+            "surface-dense-forest-as-wall",
+            "surface-moss-as-wall",
+            "surface-mud-as-wall",
+            "surface-gravel-as-wall",
+            "surface-barren-ground-as-wall",
+            "surface-ash-as-wall",
+            "surface-riverbank-as-wall",
+            "surface-trail-as-wall",
+            "surface-paved-road-as-wall",
+            "surface-farmland-as-wall",
+            "surface-cobblestone-as-wall",
+            "surface-brick-as-wall",
+            "surface-concrete-as-wall",
+            "surface-asphalt-as-wall",
+            "surface-metal-floor-as-wall",
+            "surface-wood-floor-as-wall",
+            "surface-polished-stone-as-wall"
+          ]
+        },
+        "id": "t18-w04-hull-face",
+        "name": "t18-w04-hull-face",
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t18",
+          "role-wall"
+        ],
+        "target": "wall"
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "entries": [
+          {
+            "id": "hull-brace",
+            "minimumQuality": "light",
+            "opacity": 0.6,
+            "proceduralAsset": "core:wall-hull-brace"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "wall-cliff-rock",
+            "wall-cave-rock",
+            "wall-earth-bank",
+            "wall-sandstone",
+            "wall-root",
+            "wall-ice",
+            "wall-volcanic",
+            "wall-mine",
+            "wall-ore",
+            "wall-crystal",
+            "wall-stone",
+            "wall-brick",
+            "wall-wood",
+            "wall-concrete",
+            "wall-metal",
+            "wall-canal",
+            "wall-coral",
+            "wall-ruin",
+            "surface-cliff-as-wall",
+            "surface-rough-rock-as-wall",
+            "surface-snow-as-wall",
+            "surface-ice-as-wall",
+            "surface-sand-as-wall",
+            "surface-dirt-as-wall",
+            "surface-grass-as-wall",
+            "surface-forest-floor-as-wall",
+            "surface-dense-forest-as-wall",
+            "surface-moss-as-wall",
+            "surface-mud-as-wall",
+            "surface-gravel-as-wall",
+            "surface-barren-ground-as-wall",
+            "surface-ash-as-wall",
+            "surface-riverbank-as-wall",
+            "surface-trail-as-wall",
+            "surface-paved-road-as-wall",
+            "surface-farmland-as-wall",
+            "surface-cobblestone-as-wall",
+            "surface-brick-as-wall",
+            "surface-concrete-as-wall",
+            "surface-asphalt-as-wall",
+            "surface-metal-floor-as-wall",
+            "surface-wood-floor-as-wall",
+            "surface-polished-stone-as-wall"
+          ]
+        },
+        "id": "t18-w04-hull-ribs",
+        "name": "t18-w04-hull-ribs",
+        "placement": {
+          "axis": "x",
+          "density": 1,
+          "mode": "repeated-line",
+          "period": 6,
+          "width": 1
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "f-track",
+          "t18",
+          "role-wall"
+        ],
+        "target": "wall"
+      },
+      {
+        "id": "t18-w05-sea-face",
+        "name": "t18-w05-sea-face",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "entries": [
+          {
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#173b50"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "surface-deep-water-as-wall",
+            "surface-shallow-water-as-wall",
+            "surface-river-as-wall"
+          ]
+        },
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "t18",
+          "role-wall"
+        ]
+      },
+      {
+        "id": "t18-w05-bank-face",
+        "name": "t18-w05-bank-face",
+        "target": "wall",
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "entries": [
+          {
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#929f9e"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "wall-concrete"
+          ]
+        },
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "t18",
+          "role-wall"
+        ]
+      },
+      {
+        "id": "t18-w05-carrier-deck",
+        "name": "t18-w05-carrier-deck",
+        "target": "floor",
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "entries": [
+          {
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#a2aaa6"
+          }
+        ],
+        "filters": {
+          "floorMaterials": [
+            "surface-grass",
+            "surface-dirt",
+            "surface-forest-floor",
+            "surface-trail",
+            "surface-riverbank",
+            "surface-sand",
+            "surface-mud",
+            "surface-moss"
+          ]
+        },
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "t18",
+          "role-floor"
+        ]
+      },
+      {
+        "id": "t18-w06-existing-deck-facing",
+        "name": "t18-w06-existing-deck-facing",
+        "target": "floor",
+        "criticalCellExclusion": false,
+        "filters": {
+          "floorMaterials": [
+            "surface-grass",
+            "surface-sand",
+            "surface-dirt",
+            "surface-gravel",
+            "surface-moss",
+            "surface-trail",
+            "surface-riverbank",
+            "surface-forest-floor",
+            "surface-rough-rock",
+            "surface-paved-road",
+            "surface-barren-ground"
+          ]
+        },
+        "entries": [
+          {
+            "id": "pressure-deck-facing",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "proceduralAsset": "core:floor-pressure-deck"
+          }
+        ],
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "t18",
+          "w06",
+          "existing-carrier-presentation"
+        ],
+        "decorationDensity": 4
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "entries": [
+          {
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#050b19"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "surface-deep-water-as-wall",
+            "surface-shallow-water-as-wall",
+            "surface-river-as-wall",
+            "surface-swamp-as-wall",
+            "surface-lava-as-wall"
+          ]
+        },
+        "id": "t18-w06-shaft-face",
+        "name": "t18-w06-shaft-face",
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "t18",
+          "w06",
+          "existing-carrier-presentation"
+        ],
+        "target": "wall"
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "entries": [
+          {
+            "id": "tint-0",
+            "minimumQuality": "light",
+            "opacity": 1,
+            "tint": "#657890"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "wall-cliff-rock",
+            "wall-cave-rock",
+            "wall-earth-bank",
+            "wall-sandstone",
+            "wall-root",
+            "wall-ice",
+            "wall-volcanic",
+            "wall-mine",
+            "wall-ore",
+            "wall-crystal",
+            "wall-stone",
+            "wall-brick",
+            "wall-wood",
+            "wall-concrete",
+            "wall-metal",
+            "wall-canal",
+            "wall-coral",
+            "wall-ruin",
+            "surface-cliff-as-wall",
+            "surface-rough-rock-as-wall",
+            "surface-snow-as-wall",
+            "surface-ice-as-wall",
+            "surface-sand-as-wall",
+            "surface-dirt-as-wall",
+            "surface-grass-as-wall",
+            "surface-forest-floor-as-wall",
+            "surface-dense-forest-as-wall",
+            "surface-moss-as-wall",
+            "surface-mud-as-wall",
+            "surface-gravel-as-wall",
+            "surface-barren-ground-as-wall",
+            "surface-ash-as-wall",
+            "surface-riverbank-as-wall",
+            "surface-trail-as-wall",
+            "surface-paved-road-as-wall",
+            "surface-farmland-as-wall",
+            "surface-cobblestone-as-wall",
+            "surface-brick-as-wall",
+            "surface-concrete-as-wall",
+            "surface-asphalt-as-wall",
+            "surface-metal-floor-as-wall",
+            "surface-wood-floor-as-wall",
+            "surface-polished-stone-as-wall"
+          ]
+        },
+        "id": "t18-w06-hull-face",
+        "name": "t18-w06-hull-face",
+        "placement": {
+          "density": 1,
+          "mode": "random"
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "t18",
+          "w06",
+          "existing-carrier-presentation"
+        ],
+        "target": "wall"
+      },
+      {
+        "criticalCellExclusion": true,
+        "decorationDensity": 4,
+        "entries": [
+          {
+            "id": "hull-brace",
+            "minimumQuality": "light",
+            "opacity": 0.6,
+            "proceduralAsset": "core:wall-hull-brace"
+          }
+        ],
+        "filters": {
+          "wallMaterials": [
+            "wall-cliff-rock",
+            "wall-cave-rock",
+            "wall-earth-bank",
+            "wall-sandstone",
+            "wall-root",
+            "wall-ice",
+            "wall-volcanic",
+            "wall-mine",
+            "wall-ore",
+            "wall-crystal",
+            "wall-stone",
+            "wall-brick",
+            "wall-wood",
+            "wall-concrete",
+            "wall-metal",
+            "wall-canal",
+            "wall-coral",
+            "wall-ruin",
+            "surface-cliff-as-wall",
+            "surface-rough-rock-as-wall",
+            "surface-snow-as-wall",
+            "surface-ice-as-wall",
+            "surface-sand-as-wall",
+            "surface-dirt-as-wall",
+            "surface-grass-as-wall",
+            "surface-forest-floor-as-wall",
+            "surface-dense-forest-as-wall",
+            "surface-moss-as-wall",
+            "surface-mud-as-wall",
+            "surface-gravel-as-wall",
+            "surface-barren-ground-as-wall",
+            "surface-ash-as-wall",
+            "surface-riverbank-as-wall",
+            "surface-trail-as-wall",
+            "surface-paved-road-as-wall",
+            "surface-farmland-as-wall",
+            "surface-cobblestone-as-wall",
+            "surface-brick-as-wall",
+            "surface-concrete-as-wall",
+            "surface-asphalt-as-wall",
+            "surface-metal-floor-as-wall",
+            "surface-wood-floor-as-wall",
+            "surface-polished-stone-as-wall"
+          ]
+        },
+        "id": "t18-w06-hull-ribs",
+        "name": "t18-w06-hull-ribs",
+        "placement": {
+          "axis": "x",
+          "density": 1,
+          "mode": "repeated-line",
+          "period": 6,
+          "width": 1
+        },
+        "selectionMode": "one-of",
+        "tags": [
+          "mme",
+          "t18",
+          "w06",
+          "existing-carrier-presentation"
+        ],
+        "target": "wall"
+      }
+    ]
+  },
+  "notes": [
+    "Only completed W01 is authored here. Later slots remain unimplemented until their dedicated author starts.",
+    "Formal G28 uses its genuine coast-gradient zoning carrier; the World consumer creates nested functional residence/service/observation bands. This disclosed scope takes priority over interpreting the master-plan T18 architecture suggestion as an extra runtime override. No old formal contract or thresholds are weakened."
+  ]
+}

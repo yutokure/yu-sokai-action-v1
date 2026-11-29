@@ -1,0 +1,998 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM22-07",
+  "id": "fm22-07",
+  "name": "軌道エレベーター駅",
+  "description": "東西に延びる乗降軸の東端に、天へ伸びる昇降ケージ。中央の大コンコース、北の待合、南の貨物側線、西の到着ホールが一本の軸でつながる。",
+  "tags": [
+    "fixed-map-200",
+    "fm22",
+    "space",
+    "sci-fi"
+  ],
+  "visualScene": "fm22-07-atmosphere",
+  "audioScene": "fm22-07-quiet-mix",
+  "legend": {
+    "floor": {
+      "a": {
+        "asset": "core:floor-sterile-seam",
+        "appearance": {
+          "palette": {
+            "metal": "#555d66",
+            "secondary": "#68717a",
+            "panel": "#68717a",
+            "light": "#c8a860",
+            "warning": "#ffe8a8",
+            "emissive": "#ffe8a8",
+            "outline": "#222830"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:floor-orbital-platform",
+        "appearance": {
+          "palette": {
+            "base": "#3a4452",
+            "secondary": "#4a5666",
+            "line": "#7a7a62",
+            "accent": "#d8b868",
+            "emissive": "#fff0b8",
+            "outline": "#161c24"
+          }
+        }
+      },
+      "c": {
+        "asset": "core:floor-hangar-guideline",
+        "appearance": {
+          "palette": {
+            "base": "#2c3440",
+            "secondary": "#3a4452",
+            "line": "#8a7a4a",
+            "accent": "#f0c050",
+            "emissive": "#fff0a0",
+            "outline": "#12161c"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:floor-pressure-deck",
+        "appearance": {
+          "palette": {
+            "base": "#334452",
+            "secondary": "#415464",
+            "line": "#5a7488",
+            "accent": "#8cb4c8",
+            "emissive": "#c8ecf8",
+            "outline": "#141e26"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:floor-cargo-rail",
+        "appearance": {
+          "palette": {
+            "base": "#3a3632",
+            "secondary": "#4a4640",
+            "line": "#6c6252",
+            "accent": "#d89a40",
+            "emissive": "#ffc878",
+            "outline": "#1a1816"
+          }
+        }
+      },
+      "f": {
+        "asset": "core:floor-spaceship-panel",
+        "appearance": {
+          "palette": {
+            "base": "#46505a",
+            "secondary": "#58646e",
+            "line": "#7c8890",
+            "accent": "#aec0c8",
+            "emissive": "#e4f2f6",
+            "outline": "#1c222a"
+          }
+        }
+      },
+      "g": {
+        "asset": "core:floor-docking-ring",
+        "appearance": {
+          "palette": {
+            "base": "#3c3624",
+            "secondary": "#52482e",
+            "line": "#a08840",
+            "accent": "#e8c860",
+            "emissive": "#fff2b0",
+            "outline": "#1a160c"
+          }
+        }
+      },
+      "h": {
+        "asset": "core:floor-glass-deck",
+        "appearance": {
+          "palette": {
+            "base": "#241e14",
+            "secondary": "#34301c",
+            "line": "#c8a850",
+            "accent": "#ffe08a",
+            "emissive": "#fffbd0",
+            "outline": "#100c06"
+          }
+        }
+      },
+      "i": {
+        "asset": "core:floor-docking-ring",
+        "appearance": {
+          "palette": {
+            "base": "#46505a",
+            "secondary": "#58646e",
+            "line": "#5a9a94",
+            "accent": "#7ccac0",
+            "emissive": "#e4f2f6",
+            "outline": "#1c222a"
+          }
+        }
+      }
+    },
+    "wall": {
+      "j": {
+        "asset": "core:wall-void-frame",
+        "appearance": {
+          "palette": {
+            "base": "#050916",
+            "secondary": "#070d1a",
+            "line": "#0d192c",
+            "accent": "#142035",
+            "emissive": "#162739",
+            "outline": "#02040b"
+          }
+        }
+      },
+      "k": {
+        "asset": "core:wall-bulkhead-panel",
+        "appearance": {
+          "palette": {
+            "base": "#2a323f",
+            "secondary": "#394352",
+            "line": "#6a6a58",
+            "accent": "#a89860",
+            "emissive": "#d8c888",
+            "outline": "#10141b"
+          }
+        }
+      },
+      "m": {
+        "asset": "core:wall-hull-brace",
+        "appearance": {
+          "palette": {
+            "base": "#2a323f",
+            "secondary": "#394352",
+            "line": "#6a6a58",
+            "accent": "#a89860",
+            "emissive": "#d8c888",
+            "outline": "#10141b"
+          }
+        }
+      },
+      "n": {
+        "asset": "core:wall-airlock-wall",
+        "appearance": {
+          "palette": {
+            "base": "#2a323f",
+            "secondary": "#394352",
+            "line": "#a89040",
+            "accent": "#e0c060",
+            "emissive": "#d8c888",
+            "outline": "#10141b"
+          }
+        }
+      },
+      "o": {
+        "asset": "core:wall-reactor-field",
+        "appearance": {
+          "palette": {
+            "metal": "#6a5a2a",
+            "secondary": "#a08838",
+            "panel": "#a08838",
+            "light": "#fff2b8",
+            "warning": "#ffffff",
+            "emissive": "#ffffff",
+            "outline": "#2a200a"
+          }
+        }
+      }
+    },
+    "object": {
+      "a": {
+        "asset": "core:obstacle-bench",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#4a5666",
+            "surface": "#3a4452",
+            "trim": "#4a5666",
+            "metal": "#4a5666",
+            "fabric": "#4a5666",
+            "emissive": "#e8f8ff",
+            "outline": "#141a22"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:obstacle-bus-shelter",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#4a5666",
+            "surface": "#3a4452",
+            "trim": "#4a5666",
+            "metal": "#4a5666",
+            "fabric": "#4a5666",
+            "emissive": "#e8f8ff",
+            "outline": "#141a22"
+          }
+        }
+      },
+      "c": {
+        "asset": "core:obstacle-street-kiosk",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#7a6a40",
+            "leaf": "#7a6a40",
+            "stem": "#7a6a40",
+            "petal": "#7a6a40",
+            "flowerCenter": "#7a6a40",
+            "thorn": "#7a6a40",
+            "outline": "#2a2210",
+            "surface": "#9a8650",
+            "trim": "#7a6a40",
+            "metal": "#7a6a40",
+            "fabric": "#7a6a40"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:obstacle-vending-machine",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "metal": "#4a5666",
+            "secondary": "#3a4452",
+            "panel": "#6a7a8c",
+            "light": "#c8e8f8",
+            "warning": "#e0a850",
+            "emissive": "#e8f8ff",
+            "outline": "#141a22"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:obstacle-hydroponic-planter",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#4a5666",
+            "leaf": "#4a5666",
+            "stem": "#4a5666",
+            "petal": "#4a5666",
+            "flowerCenter": "#4a5666",
+            "thorn": "#4a5666",
+            "outline": "#141a22"
+          }
+        }
+      },
+      "f": {
+        "asset": "core:obstacle-office-desk",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#7a6a40",
+            "surface": "#9a8650",
+            "trim": "#7a6a40",
+            "metal": "#7a6a40",
+            "fabric": "#7a6a40",
+            "emissive": "#fff4c8",
+            "outline": "#2a2210"
+          }
+        }
+      },
+      "g": {
+        "asset": "core:obstacle-locker-bank",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#4a5666",
+            "surface": "#3a4452",
+            "trim": "#4a5666",
+            "metal": "#4a5666",
+            "fabric": "#4a5666",
+            "emissive": "#e8f8ff",
+            "outline": "#141a22"
+          }
+        }
+      },
+      "h": {
+        "asset": "core:obstacle-cargo-container",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#6a4a28",
+            "surface": "#a89040",
+            "trim": "#6a4a28",
+            "metal": "#6a4a28",
+            "fabric": "#6a4a28",
+            "emissive": "#fffbd8",
+            "outline": "#2a2408"
+          }
+        }
+      },
+      "i": {
+        "asset": "core:obstacle-cargo-container",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#4a5666",
+            "surface": "#3a4452",
+            "trim": "#4a5666",
+            "metal": "#4a5666",
+            "fabric": "#4a5666",
+            "emissive": "#e8f8ff",
+            "outline": "#141a22"
+          }
+        }
+      },
+      "j": {
+        "asset": "core:obstacle-conveyor-machine",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "metal": "#4a5666",
+            "secondary": "#3a4452",
+            "panel": "#6a7a8c",
+            "light": "#c8e8f8",
+            "warning": "#e0a850",
+            "emissive": "#e8f8ff",
+            "outline": "#141a22"
+          }
+        }
+      },
+      "k": {
+        "asset": "core:obstacle-crane-base",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "metal": "#8a7430",
+            "secondary": "#a89040",
+            "panel": "#d8c068",
+            "light": "#fff0a8",
+            "warning": "#ffd860",
+            "emissive": "#fffbd8",
+            "outline": "#2a2408"
+          }
+        }
+      },
+      "l": {
+        "asset": "core:obstacle-pallet-stack",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "metal": "#4a5666",
+            "secondary": "#3a4452",
+            "panel": "#6a7a8c",
+            "light": "#c8e8f8",
+            "warning": "#e0a850",
+            "emissive": "#e8f8ff",
+            "outline": "#141a22"
+          }
+        }
+      },
+      "m": {
+        "asset": "core:obstacle-forcefield-emitter",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8a7430",
+            "surface": "#a89040",
+            "trim": "#8a7430",
+            "metal": "#8a7430",
+            "fabric": "#8a7430",
+            "emissive": "#fffbd8",
+            "outline": "#2a2408"
+          }
+        }
+      },
+      "n": {
+        "asset": "core:obstacle-airlock-frame",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#8a7430",
+            "surface": "#a89040",
+            "trim": "#8a7430",
+            "metal": "#8a7430",
+            "fabric": "#8a7430",
+            "emissive": "#fffbd8",
+            "outline": "#2a2408"
+          }
+        }
+      },
+      "o": {
+        "asset": "core:obstacle-hologram-obelisk",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "metal": "#8a7430",
+            "secondary": "#a89040",
+            "panel": "#d8c068",
+            "light": "#fff0a8",
+            "warning": "#ffd860",
+            "emissive": "#fffbd8",
+            "outline": "#2a2408"
+          }
+        }
+      },
+      "p": {
+        "asset": "core:obstacle-data-pillar",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "metal": "#8a7430",
+            "secondary": "#a89040",
+            "panel": "#d8c068",
+            "light": "#fff0a8",
+            "warning": "#ffd860",
+            "emissive": "#fffbd8",
+            "outline": "#2a2408"
+          }
+        }
+      },
+      "r": {
+        "asset": "core:obstacle-life-support-unit",
+        "collision": "blocking",
+        "appearance": {
+          "palette": {
+            "body": "#4a5666",
+            "surface": "#3a4452",
+            "trim": "#4a5666",
+            "metal": "#4a5666",
+            "fabric": "#4a5666",
+            "emissive": "#e8f8ff",
+            "outline": "#141a22"
+          }
+        }
+      }
+    },
+    "decoration": {
+      "a": {
+        "asset": "core:decor-holo-screen",
+        "appearance": {
+          "palette": {
+            "base": "#7a6a40",
+            "secondary": "#9a8650",
+            "line": "#c0aa66",
+            "accent": "#ffe8a0",
+            "emissive": "#fff4c8",
+            "outline": "#2a2210"
+          }
+        }
+      },
+      "b": {
+        "asset": "core:decor-floor-guidance",
+        "appearance": {
+          "palette": {
+            "base": "#8a7430",
+            "secondary": "#a89040",
+            "line": "#d8c068",
+            "accent": "#fff0a8",
+            "emissive": "#fffbd8",
+            "outline": "#2a2408"
+          }
+        }
+      },
+      "c": {
+        "asset": "core:decor-gravity-arrows",
+        "appearance": {
+          "palette": {
+            "base": "#8a7430",
+            "secondary": "#a89040",
+            "line": "#d8c068",
+            "accent": "#fff0a8",
+            "emissive": "#fffbd8",
+            "outline": "#2a2408"
+          }
+        }
+      },
+      "d": {
+        "asset": "core:decor-cargo-label",
+        "appearance": {
+          "palette": {
+            "base": "#8a7430",
+            "secondary": "#a89040",
+            "line": "#d8c068",
+            "accent": "#fff0a8",
+            "emissive": "#fffbd8",
+            "outline": "#2a2408"
+          }
+        }
+      },
+      "e": {
+        "asset": "core:decor-warning-stripe",
+        "appearance": {
+          "palette": {
+            "metal": "#8a7430",
+            "secondary": "#a89040",
+            "panel": "#d8c068",
+            "light": "#fff0a8",
+            "warning": "#ffd860",
+            "emissive": "#fffbd8",
+            "outline": "#2a2408"
+          }
+        }
+      },
+      "f": {
+        "asset": "core:decor-airlock-marking",
+        "appearance": {
+          "palette": {
+            "base": "#8a7430",
+            "secondary": "#a89040",
+            "line": "#d8c068",
+            "accent": "#fff0a8",
+            "emissive": "#fffbd8",
+            "outline": "#2a2408"
+          }
+        }
+      },
+      "g": {
+        "asset": "core:decor-tool-case",
+        "appearance": {
+          "palette": {
+            "base": "#4a5666",
+            "secondary": "#3a4452",
+            "line": "#6a7a8c",
+            "accent": "#c8e8f8",
+            "emissive": "#e8f8ff",
+            "outline": "#141a22"
+          }
+        }
+      },
+      "h": {
+        "asset": "core:decor-monitor-screen",
+        "appearance": {
+          "palette": {
+            "base": "#4a5666",
+            "secondary": "#3a4452",
+            "line": "#6a7a8c",
+            "accent": "#c8e8f8",
+            "emissive": "#e8f8ff",
+            "outline": "#141a22"
+          }
+        }
+      },
+      "j": {
+        "asset": "core:decor-planter-box",
+        "appearance": {
+          "palette": {
+            "body": "#4a5666",
+            "leaf": "#4a5666",
+            "stem": "#4a5666",
+            "petal": "#4a5666",
+            "flowerCenter": "#4a5666",
+            "thorn": "#4a5666",
+            "outline": "#141a22"
+          }
+        }
+      },
+      "l": {
+        "asset": "core:decor-poster",
+        "appearance": {
+          "palette": {
+            "base": "#7a6a40",
+            "secondary": "#9a8650",
+            "line": "#c0aa66",
+            "accent": "#ffe8a0",
+            "emissive": "#fff4c8",
+            "outline": "#2a2210"
+          }
+        }
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm22",
+    "version": "1.0.0",
+    "name": "Fixed Map 200 — FM-22 Space / Sci-Fi",
+    "author": "Fixed Map 200"
+  },
+  "scene": {
+    "id": "fm22-07-atmosphere",
+    "name": "軌道エレベーター駅 — 遠くに光る昇降ケージへ、柱廊を抜けて歩く",
+    "coreStyle": {
+      "theme": "core:scene-space-hologram",
+      "decorationDensity": 0,
+      "palette": {
+        "base": "#555d66",
+        "secondary": "#68717a",
+        "line": "#9a8250",
+        "accent": "#c8a860",
+        "emissive": "#ffe8a8",
+        "outline": "#222830"
+      }
+    },
+    "lighting": {
+      "ambientColor": "#7a7a8a",
+      "ambientIntensity": 0.88,
+      "lights": [
+        {
+          "x": 8.5,
+          "y": 20.5,
+          "radius": 5.5,
+          "color": "#fff0c8",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 16.5,
+          "y": 20.5,
+          "radius": 5.5,
+          "color": "#fff0c8",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 24.5,
+          "y": 20.5,
+          "radius": 5.5,
+          "color": "#fff0c8",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 30.5,
+          "y": 20.5,
+          "radius": 5.5,
+          "color": "#fff0c8",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 36.5,
+          "y": 20.5,
+          "radius": 5.5,
+          "color": "#fff0c8",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 42.5,
+          "y": 20.5,
+          "radius": 5.5,
+          "color": "#fff0c8",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 48.5,
+          "y": 20.5,
+          "radius": 5.5,
+          "color": "#fff0c8",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 53.5,
+          "y": 20.5,
+          "radius": 5.5,
+          "color": "#fff0c8",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 61.5,
+          "y": 20.5,
+          "radius": 15,
+          "color": "#ffd060",
+          "intensity": 0.52,
+          "falloff": "smooth"
+        },
+        {
+          "x": 61.5,
+          "y": 20.5,
+          "radius": 6,
+          "color": "#fffbe0",
+          "intensity": 0.5,
+          "falloff": "smooth"
+        },
+        {
+          "x": 34.5,
+          "y": 8,
+          "radius": 6,
+          "color": "#a8e8ff",
+          "intensity": 0.3,
+          "falloff": "smooth"
+        },
+        {
+          "x": 48,
+          "y": 12.5,
+          "radius": 7,
+          "color": "#8cc4e0",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        },
+        {
+          "x": 48,
+          "y": 28,
+          "radius": 7,
+          "color": "#ffb860",
+          "intensity": 0.2,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "colorGrading": [
+      {
+        "type": "vignette",
+        "strength": 0.18
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "L",
+    "spatialStructure": [
+      "Axis",
+      "Symmetry",
+      "Reveal"
+    ],
+    "densityClass": "Medium",
+    "primaryLandmark": {
+      "name": "長い乗降軸の先の軌道昇降ケージ",
+      "type": "elevator-terminal",
+      "viewOnly": true,
+      "accessPoint": [
+        59,
+        20
+      ]
+    },
+    "secondaryLandmark": {
+      "name": "中央コンコース(出発ホログラム)",
+      "at": [
+        34,
+        12
+      ]
+    },
+    "themeStatement": "東西に延びる乗降軸の東端に、天へ伸びる昇降ケージ。中央の大コンコース、北の待合、南の貨物側線、西の到着ホールが一本の軸でつながる。",
+    "firstView": "大コンコースの中心。金色の航路灯が東西へ延び、東の端に黄金色の光がにじむ。",
+    "sightline": "柱廊の列が東へ遠近を作り、その先にケージの金色の円と、天へ昇る光の柱。",
+    "movementSpace": "乗降軸は幅5、柱廊の隙間から待合・貨物へ回り込める。ケージ入口は幅3。",
+    "decorationLanguage": "出発ホログラム=コンコース、ベンチと自販機=待合、ラベルとコンテナ=貨物、改札のエミッタ=西の到着ホール。",
+    "tileLanguage": "場所ごとに異なる床・壁・パレット。発光する誘導床は機能上必要な箇所に限定。真空は通行不能のvoid wall。",
+    "lightingIntent": "白金の天井灯が軸に沿って等間隔の光だまりを作り、ケージだけが金色に燃える",
+    "mainDesignHook": "遠くに光る昇降ケージへ、柱廊を抜けて歩く",
+    "differenceFromOtherMaps": "唯一の「大きな駅」。横長の軸と柱廊で距離を、金と白の色で他のSF施設と区別する。",
+    "journey": "大コンコース(スポーン)→柱廊を東へ歩く→金色の光がケージの円に→ケージの扉を抜ける",
+    "anchors": {
+      "entry": {
+        "x": 34,
+        "y": 20,
+        "note": "実Runtimeの開始地点。マップ中心から最寄りの通行可能セル。審査用到着点と同一。"
+      },
+      "primaryLandmarkAccess": {
+        "x": 59,
+        "y": 20,
+        "note": "主景に近接して見渡せる歩行可能点"
+      },
+      "exit": {
+        "x": 7,
+        "y": 20,
+        "note": "内側の帰還／移行予定点。境界の開口ではない。"
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "secondary",
+          "x": 34,
+          "y": 12,
+          "note": "中央コンコース(出発ホログラム)"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "activity",
+          "x": 34,
+          "y": 26,
+          "note": "移動・戦闘余地を残す機能空間"
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "quiet",
+          "x": 48,
+          "y": 13,
+          "note": "主景との密度差を作る休止地点"
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "exit"
+      ],
+      [
+        "entry",
+        "secondary"
+      ],
+      [
+        "entry",
+        "activity"
+      ],
+      [
+        "entry",
+        "quiet"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "main-route",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "minWidth": 3,
+        "waypoints": [
+          [
+            34,
+            20
+          ],
+          [
+            59,
+            20
+          ]
+        ]
+      }
+    ],
+    "intendedEnclosures": [],
+    "shots": {
+      "representative": [
+        50,
+        20,
+        0.85
+      ],
+      "secondary": [
+        34,
+        10,
+        1
+      ],
+      "dense": [
+        14,
+        20,
+        1
+      ]
+    }
+  },
+  "terrain": [
+    "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+    "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+    "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+    "jjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkjjjjj",
+    "jjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkjjjj",
+    "jjjkkkkkkkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaakkkkkkkkkkkkkkkkkkkkkkkjjj",
+    "jjkkkkkkkkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaakkkkkkkkkkkkkkkkkkkkkkkkjj",
+    "jjkkkkkkkkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaakkkkkkkkkkkkkkkkkkkkkkkkjj",
+    "jjkkkkkkkkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaakkkkkkkkkkkkkkkkkkkkkkkkjj",
+    "jjkkkffffffffffffffffffffffaaaaaaaaaaaaaaakdddddddddddddkkkkkkkkkkjj",
+    "jjkkkffffffffffffffffffffffaaaaaaaaaaaaaaakdddddddddddddkkkkkkkkkkjj",
+    "jjkkkffffffffffffffffffffffaaaaaaaaaaaaaaakdddddddddddddkkkkkkkkkkjj",
+    "jjkkkffffffffffffffffffffffaaaaaaaaaaaaaaakdddddddddddddkkkkkkkkkkjj",
+    "jjkkkffffffffffffffffffffffaaaaaaaaaaaaaaakdddddddddddddkkkgggggkkjj",
+    "jjkkkffffffffffffffffffffffaaaaaaaaaaaaaaakdddddddddddddkgggggggggjj",
+    "jjkkkffffffffffffffffffffffaaaaaaaaaaaaaaakdddddddddddddgggggggggggj",
+    "jjkkkfffmfffmfffmfffmfffmffaaaaaaaaaaaaaaaccmcccmcccmccggggnnnnngggj",
+    "jjkkkffiiifffffffffffffffffaaaaaaaaaaaaaaacccccccccccccgggnhhhhhnggj",
+    "jjkkbbiiiiibbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbggbghhhhhhhngj",
+    "jjkkbiiiiiiibbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbggbghhgoohhngj",
+    "jjkkbiiiiiiibbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbggbghhgoohhngj",
+    "jjkkbiiiiiiibbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbggbghhgoohhngj",
+    "jjkkbbiiiiibbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbggbghhhhhhhngj",
+    "jjkkkffiiifffffffffffffffffaaaaaaaaaaaaaaacccccccccccccgggnhhhhhnggj",
+    "jjkkkfffmfffmfffmfffmfffmffaaaaaaaaaaaaaaaccmcccmcccmccggggnnnnngggj",
+    "jjkkkffffffffffffffffffffffaaaaaaaaaaaaaaakeeeeeeeeeeeeegggggggggggj",
+    "jjkkkffffffffffffffffffffffaaaaaaaaaaaaaaakeeeeeeeeeeeeekgggggggggjj",
+    "jjkkkffffffffffffffffffffffaaaaaaaaaaaaaaakeeeeeeeeeeeeekkkgggggkkjj",
+    "jjkkkffffffffffffffffffffffaaaaaaaaaaaaaaakeeeeeeeeeeeeekkkkkkkkkkjj",
+    "jjkkkffffffffffffffffffffffaaaaaaaaaaaaaaakeeeeeeeeeeeeekkkkkkkkkkjj",
+    "jjkkkffffffffffffffffffffffaaaaaaaaaaaaaaakeeeeeeeeeeeeekkkkkkkkkkjj",
+    "jjkkkffffffffffffffffffffffaaaaaaaaaaaaaaakeeeeeeeeeeeeekkkkkkkkkkjj",
+    "jjkkkkkkkkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaakeeeeeeeeeeeeekkkkkkkkkkjj",
+    "jjkkkkkkkkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaakkkkkkkkkkkkkkkkkkkkkkkkjj",
+    "jjjkkkkkkkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaakkkkkkkkkkkkkkkkkkkkkkkjjj",
+    "jjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkjjjj",
+    "jjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkjjjjj",
+    "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+    "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+    "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj"
+  ],
+  "objects": [
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "...............................p..o..p..............................",
+    "....................................................................",
+    "......................................................b.............",
+    "..............m..f.....c.....b.........b....a..a..a..a..............",
+    "..........a.........a...............................................",
+    "......g.......m..f......r.....................e.....e.d.............",
+    "..........a.........a........c........c.....a.....a...n.............",
+    "..............m.....................................................",
+    "....................................................................",
+    "......d..................e..........................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "......d..................e...e.........e............................",
+    "....................................................................",
+    "..............m.......................................n.............",
+    "......g...a.........a........a..a...a..a....h...h....i..............",
+    "..............m..f.....c............................................",
+    "..........a.........a.......................h.......h...............",
+    "..............m..f......r...d...........d.........k.................",
+    "..............................a...a...a....g..j.......l.............",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "...................................................................."
+  ],
+  "decorations": [
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    ".................................a.a................................",
+    "....................................................................",
+    "................h............................a..a..a................",
+    ".......l............................................................",
+    "................h...................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "...........................................f...........f............",
+    ".....f..............................................................",
+    "....................................................................",
+    "..........c.......c...c.......b.b.....c.c...........................",
+    "....................................................................",
+    ".....f..............................................................",
+    "...........................................f...........f............",
+    "............................j...........j...........................",
+    "....................................................................",
+    "...........................................e........e...............",
+    "....................................................................",
+    "................h............................d...d....d.............",
+    ".......l............................................................",
+    "................h..............................g....................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "....................................................................",
+    "...................................................................."
+  ]
+}

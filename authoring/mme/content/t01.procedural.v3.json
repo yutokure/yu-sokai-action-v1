@@ -1,0 +1,3560 @@
+{
+  "schemaVersion": "mme-category-content-v2",
+  "categoryId": "T01",
+  "categoryNameJa": "自然",
+  "packageId": "mega-mega-expansion-t01",
+  "version": "11.14.1",
+  "activeGates": [
+    "G01A",
+    "G01B"
+  ],
+  "visualBundleCategory": "T01",
+  "audioSceneId": "as-t01",
+  "atmosphereProfileId": "AP-T01",
+  "biomes": [
+    {
+      "id": "t01-wind-prairie",
+      "name": "T01 Wind Prairie",
+      "description": "Exposed prairie that the wind keeps low and open.",
+      "tags": [
+        "mme",
+        "t01",
+        "open"
+      ],
+      "generator": "worldgen-biomes:prairie-windbreaks",
+      "visualScene": "mega-mega-expansion-t01:vs-t01-a"
+    },
+    {
+      "id": "t01-canopy-forest",
+      "name": "T01 Canopy Forest",
+      "description": "Closed, shaded forest: groves, fog-drip stands and old growth.",
+      "tags": [
+        "mme",
+        "t01",
+        "forest"
+      ],
+      "generator": "worldgen-biomes:forest-glades",
+      "visualScene": "mega-mega-expansion-t01:vs-t01-b"
+    },
+    {
+      "id": "t01-spring-wetland",
+      "name": "T01 Spring Wetland",
+      "description": "Saturated ground around springs, hollows and floodwater.",
+      "tags": [
+        "mme",
+        "t01",
+        "wet"
+      ],
+      "generator": "worldgen-biomes:spring-fed-channels",
+      "visualScene": "mega-mega-expansion-t01:vs-t01-b"
+    },
+    {
+      "id": "t01-burn-scar-badlands",
+      "name": "T01 Burn Scar",
+      "description": "Ash ground that disturbance has stripped back to pioneers.",
+      "tags": [
+        "mme",
+        "t01",
+        "disturbed"
+      ],
+      "generator": "worldgen-biomes:rocky-badlands",
+      "visualScene": "mega-mega-expansion-t01:vs-t01-c"
+    },
+    {
+      "id": "t01-lichen-rock-heath",
+      "name": "T01 Lichen Rock Heath",
+      "description": "Exposed rock, scree and lichen heath above or beside the forest.",
+      "tags": [
+        "mme",
+        "t01",
+        "rock"
+      ],
+      "generator": "worldgen-biomes:scree-passes",
+      "visualScene": "mega-mega-expansion-t01:vs-t01-a"
+    }
+  ],
+  "landmarkArchetypes": [
+    {
+      "id": "lone-sentinel",
+      "class": "primary",
+      "nameJa": "孤立する歩哨木",
+      "intent": "A single standing tree or stone that reads from far away across open ground and fixes the World's main destination."
+    },
+    {
+      "id": "seep-lantern",
+      "class": "secondary",
+      "nameJa": "湧き口の灯石",
+      "intent": "A small marker at a spring, hollow or ember bed: a reason to leave the straight line."
+    },
+    {
+      "id": "lichen-cairn",
+      "class": "minor",
+      "nameJa": "地衣の積み石",
+      "intent": "Waymark cairns that confirm a route is a trail, not an accident."
+    }
+  ],
+  "pipelines": [
+    {
+      "plId": "PL41",
+      "resourceId": "pl41-windbreak-groves",
+      "gate": "G01A",
+      "reason": "Measured 3000-seed local-patch reliability (reports/mme/g01-pipeline-reliability.json): eligible = no kernel failure and no mask with fewer than 12 interior wall cells. PL04 (sparse simplex groves) composes a wall-free mask on 2/3000 seeds and thin masks on 51/3000; PL03 belts are thin on 170/3000. PL41 (Worley cells -> threshold -> growth) is 0/3000 and its cell clumps read as groves."
+    },
+    {
+      "plId": "PL08",
+      "resourceId": "pl08-headwater-outcrops",
+      "gate": "G01A",
+      "reason": "Measured 3000-seed local-patch reliability (reports/mme/g01-pipeline-reliability.json): eligible = no kernel failure and no mask with fewer than 12 interior wall cells. PL01 and PL02 (fixed-threshold value-noise masks) compose a wall-free mask on 78/3000 and 991/3000 seeds, PL22 is thin on 5/3000. PL08 (drunkard's walk -> morphological growth) is 0/3000 and gives meandering stone outcrops."
+    },
+    {
+      "plId": "PL05",
+      "resourceId": "pl05-scar-hollows",
+      "gate": "G01A",
+      "reason": "Measured 3000-seed local-patch reliability (reports/mme/g01-pipeline-reliability.json): eligible = no kernel failure and no mask with fewer than 12 interior wall cells. PL06 composes a wall-free mask on 8/3000 seeds and a thin one on 105/3000. PL05 (cave-CA -> morphological growth) is 0/3000 and gives the same organic hollows."
+    },
+    {
+      "plId": "PL09",
+      "resourceId": "pl09-sinkhole-passages",
+      "gate": "G01B",
+      "reason": "Measured 3000-seed local-patch reliability (reports/mme/g01-pipeline-reliability.json): eligible = no kernel failure and no mask with fewer than 12 interior wall cells. PL07 throws (Delaunay with no points) on 4/3000 seeds, a hard generation failure, and is playable only under some resource ids. PL09 (multi-walker -> mask-difference) is 0/3000 and carves passages through a slab."
+    },
+    {
+      "plId": "PL16",
+      "resourceId": "pl16-seed-trails",
+      "gate": "G01B"
+    }
+  ],
+  "worlds": [
+    {
+      "logicalWorldId": "mme-01-01",
+      "slug": "nature-w01",
+      "gate": "G01A",
+      "name": {
+        "ja": "風衝樹林の開地群",
+        "en": "Windward Meadows"
+      },
+      "geography": {
+        "preset": "G02",
+        "size": 128
+      },
+      "pipeline": {
+        "primary": "PL41",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "climate-grid",
+        "fields": [
+          "temperature",
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "heath",
+            "biome": "t01-lichen-rock-heath",
+            "share": 0.15,
+            "weight": 0.3323
+          },
+          {
+            "id": "grove",
+            "biome": "t01-canopy-forest",
+            "share": 0.3,
+            "weight": 0.0205
+          },
+          {
+            "id": "prairie",
+            "biome": "t01-wind-prairie",
+            "share": 0.45,
+            "weight": 0.0505
+          },
+          {
+            "id": "hollow",
+            "biome": "t01-spring-wetland",
+            "share": 0.1,
+            "weight": 0.5967
+          }
+        ],
+        "calibration": {
+          "method": "selector CDF over the Gameplay window on land: coarse 8-bin pass, then 8 bins over the occupied selector range; authored shares inverted through the CDF",
+          "seeds": [
+            240725,
+            4511,
+            1,
+            77,
+            9001,
+            31337,
+            2026,
+            65537,
+            3,
+            5,
+            8,
+            13
+          ],
+          "measuredCuts": [
+            0.3323,
+            0.3528,
+            0.4033
+          ],
+          "measuredFineShares": [
+            0,
+            0.0008,
+            0.139,
+            0.5607,
+            0.2289,
+            0.0567,
+            0.0135,
+            0.0004
+          ]
+        }
+      },
+      "ecotones": [
+        {
+          "id": "windbreak-edge",
+          "biomes": [
+            "t01-wind-prairie",
+            "t01-canopy-forest"
+          ],
+          "profile": "TR-T01-C",
+          "type": "continuous",
+          "width": 5,
+          "curve": "smooth",
+          "density": {
+            "min": 0.3,
+            "max": 0.8,
+            "curve": "smooth"
+          },
+          "boundaryNoise": {
+            "kind": "value-noise",
+            "scale": 0.12,
+            "amplitude": 0.45,
+            "seedPolicy": "world-definition"
+          }
+        }
+      ],
+      "anchors": [
+        {
+          "id": "lee-heart",
+          "dx": 0,
+          "dy": 0,
+          "role": "lee-hollow",
+          "weight": 2
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "lee-sentinel-tree",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t01-w01-exploration",
+        "archetypeId": "open-exploration",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t01-w01-depth",
+        "modelId": "d3-lowland-to-upland",
+        "progressionKey": "t01-w01-descent",
+        "floors": [
+          {
+            "milestone": "lee-hollow",
+            "requiredLandmarkIds": [
+              "lee-sentinel-tree"
+            ]
+          },
+          {
+            "milestone": "grove-belt",
+            "requiredLandmarkIds": [
+              "lee-sentinel-tree"
+            ]
+          },
+          {
+            "milestone": "windward-upland",
+            "requiredLandmarkIds": [
+              "lee-sentinel-tree"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t01-a",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Open meadow, wet swale and sheltered tree destination.",
+        "nearestExistingMatch": "worldgen45-showcase:world-01-climate-grid"
+      },
+      "card": {
+        "summary": "Open meadow, wet swale and sheltered tree destination.",
+        "summaryJa": "草原を見渡し、湿った窪みを越えて風下の樹林へ入る。",
+        "hooks": [
+          {
+            "ja": "草原を渡る歩哨木",
+            "en": "草原を渡る歩哨木"
+          },
+          {
+            "ja": "湿った林縁の避風地",
+            "en": "湿った林縁の避風地"
+          },
+          {
+            "ja": "風上高地の樹林内部",
+            "en": "風上高地の樹林内部"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "lee-sentinel-tree"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "w01-stage-1",
+          "geographyPreset": "G02",
+          "generatorVariant": "w01-physical-1",
+          "physicalPredicate": "W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t01:vs-t01-a"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "w01-stage-2",
+          "geographyPreset": "G02",
+          "generatorVariant": "w01-physical-2",
+          "physicalPredicate": "W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t01:vs-t01-a"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "w01-stage-3",
+          "geographyPreset": "G02",
+          "generatorVariant": "w01-physical-3",
+          "physicalPredicate": "W01-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t01:vs-t01-a"
+        }
+      ],
+      "experiencePredicates": {
+        "schemaVersion": "mex112-experience-v1",
+        "metricProfile": "W01-v1"
+      },
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "experiencePredicates",
+        "floorStages",
+        "goalBinding",
+        "goalRegions",
+        "runLifecycle",
+        "natureContent"
+      ],
+      "natureContent": {
+        "schemaVersion": "t01-nature-content-v2",
+        "world": "W01",
+        "chapters": [
+          "草原を渡る歩哨木",
+          "湿った林縁の避風地",
+          "風上高地の樹林内部"
+        ],
+        "destinationLandmarkId": "lee-sentinel-tree",
+        "landmarkAsset": "core:obstacle-broadleaf-tree"
+      }
+    },
+    {
+      "logicalWorldId": "mme-01-02",
+      "slug": "nature-w02",
+      "gate": "G01A",
+      "name": {
+        "ja": "霧滴の源流林",
+        "en": "Mistdrop Headwaters"
+      },
+      "geography": {
+        "preset": "G13",
+        "size": 64,
+        "k1": {
+          "river": {
+            "riverSourceThreshold": 1
+          }
+        }
+      },
+      "pipeline": {
+        "primary": "PL08",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "river-corridor",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "bank",
+            "biome": "t01-spring-wetland",
+            "share": 0.3,
+            "weight": 0.3555
+          },
+          {
+            "id": "gallery",
+            "biome": "t01-canopy-forest",
+            "share": 0.45,
+            "weight": 0.3652
+          },
+          {
+            "id": "slope",
+            "biome": "t01-lichen-rock-heath",
+            "share": 0.25,
+            "weight": 0.2793
+          }
+        ],
+        "calibration": {
+          "method": "selector CDF over the Gameplay window on land: coarse 8-bin pass, then 8 bins over the occupied selector range; authored shares inverted through the CDF",
+          "seeds": [
+            240725,
+            4511,
+            1,
+            77,
+            9001,
+            31337,
+            2026,
+            65537,
+            3,
+            5,
+            8,
+            13
+          ],
+          "measuredCuts": [
+            0.3555,
+            0.7207
+          ],
+          "measuredFineShares": [
+            0.1169,
+            0,
+            0.1692,
+            0.1502,
+            0.2417,
+            0.1577,
+            0.137,
+            0.0273
+          ]
+        }
+      },
+      "ecotones": [
+        {
+          "id": "wet-margin",
+          "biomes": [
+            "t01-spring-wetland",
+            "t01-canopy-forest"
+          ],
+          "profile": "TR-T01-G",
+          "type": "geographic-threshold",
+          "width": 2,
+          "curve": "ease-in",
+          "density": {
+            "min": 0.25,
+            "max": 0.75,
+            "curve": "linear"
+          },
+          "boundaryNoise": {
+            "kind": "value-noise",
+            "scale": 0.35,
+            "amplitude": 0.12,
+            "seedPolicy": "world-definition"
+          }
+        }
+      ],
+      "anchors": [
+        {
+          "id": "lake-shore",
+          "dx": 0,
+          "dy": 0,
+          "role": "lake-shore",
+          "weight": 2
+        },
+        {
+          "id": "headwater",
+          "dx": -18,
+          "dy": -14,
+          "role": "headwater",
+          "weight": 1
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "headwater-sentinel",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t01-w02-exploration",
+        "archetypeId": "river-following",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t01-w02-depth",
+        "modelId": "d2-downstream-to-upstream",
+        "progressionKey": "t01-w02-descent",
+        "floors": [
+          {
+            "milestone": "lake-shore",
+            "requiredLandmarkIds": [
+              "headwater-sentinel"
+            ]
+          },
+          {
+            "milestone": "gallery-forest",
+            "requiredLandmarkIds": [
+              "headwater-sentinel"
+            ]
+          },
+          {
+            "milestone": "headwater-source",
+            "requiredLandmarkIds": [
+              "headwater-sentinel"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t01-b",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Follow the actual generated river from its downstream bank to its true source.",
+        "nearestExistingMatch": "worldgen45-showcase:world-09-river-corridor"
+      },
+      "card": {
+        "summary": "Follow the actual generated river from its downstream bank to its true source.",
+        "summaryJa": "実際の川の下流岸から水筋をたどり、本物の源流へ進む。",
+        "hooks": [
+          {
+            "ja": "広い湿潤河岸",
+            "en": "広い湿潤河岸"
+          },
+          {
+            "ja": "川筋を包む霧滴林",
+            "en": "川筋を包む霧滴林"
+          },
+          {
+            "ja": "岩根に湧く源頭",
+            "en": "岩根に湧く源頭"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "k1-bank-path-offset",
+          "minimumDownstreamPathEdges": 24,
+          "canonicalFeatureSelector": "longest-river-then-canonical-id"
+        },
+        "target": {
+          "kind": "k1-terminal",
+          "terminal": "source",
+          "canonicalFeatureSelector": "longest-river-then-canonical-id",
+          "bank": "nearest-cardinal-passable",
+          "requireFullSource": true
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "w02-stage-1",
+          "geographyPreset": "G13",
+          "generatorVariant": "w02-physical-1",
+          "physicalPredicate": "W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t01:vs-t01-b"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "w02-stage-2",
+          "geographyPreset": "G13",
+          "generatorVariant": "w02-physical-2",
+          "physicalPredicate": "W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t01:vs-t01-b"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "w02-stage-3",
+          "geographyPreset": "G13",
+          "generatorVariant": "w02-physical-3",
+          "physicalPredicate": "W02-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t01:vs-t01-b"
+        }
+      ],
+      "experiencePredicates": {
+        "schemaVersion": "mex112-experience-v1",
+        "metricProfile": "W02-v1"
+      },
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "experiencePredicates",
+        "floorStages",
+        "goalBinding",
+        "goalRegions",
+        "runLifecycle",
+        "natureContent"
+      ],
+      "natureContent": {
+        "schemaVersion": "t01-nature-content-v2",
+        "world": "W02",
+        "chapters": [
+          "広い湿潤河岸",
+          "川筋を包む霧滴林",
+          "岩根に湧く源頭"
+        ],
+        "destinationLandmarkId": "spring-sentinel",
+        "landmarkAsset": "core:obstacle-standing-stone"
+      }
+    },
+    {
+      "logicalWorldId": "mme-01-03",
+      "slug": "nature-w03",
+      "gate": "G01A",
+      "name": {
+        "ja": "火跡と若木のモザイク",
+        "en": "Burn Scar and Sapling Mosaic"
+      },
+      "geography": {
+        "preset": "G02",
+        "size": 128
+      },
+      "pipeline": {
+        "primary": "PL05",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "linear-succession",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "survivor",
+            "biome": "t01-canopy-forest",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "pioneer",
+            "biome": "t01-wind-prairie",
+            "share": 0.3,
+            "weight": 0.3
+          },
+          {
+            "id": "scar",
+            "biome": "t01-burn-scar-badlands",
+            "share": 0.4,
+            "weight": 0.4
+          }
+        ]
+      },
+      "ecotones": [
+        {
+          "id": "firebreak",
+          "biomes": [
+            "t01-burn-scar-badlands",
+            "t01-canopy-forest"
+          ],
+          "profile": "TR-T01-A",
+          "type": "artificial-abrupt",
+          "width": 1,
+          "curve": "linear",
+          "density": {
+            "min": 0.1,
+            "max": 0.9,
+            "curve": "step"
+          }
+        }
+      ],
+      "anchors": [
+        {
+          "id": "ember-bed",
+          "dx": 0,
+          "dy": 0,
+          "role": "ember-bed",
+          "weight": 2
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "survivor-sentinel",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t01-w03-exploration",
+        "archetypeId": "patch-discovery",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t01-w03-depth",
+        "modelId": "d1-scar-core-to-edge",
+        "progressionKey": "t01-w03-descent",
+        "floors": [
+          {
+            "milestone": "ember-bed",
+            "requiredLandmarkIds": [
+              "survivor-sentinel"
+            ]
+          },
+          {
+            "milestone": "pioneer-mosaic",
+            "requiredLandmarkIds": [
+              "survivor-sentinel"
+            ]
+          },
+          {
+            "milestone": "survivor-stand",
+            "requiredLandmarkIds": [
+              "survivor-sentinel"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t01-c",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "A retreating burn front, expanding pioneer belt and living survivor tree.",
+        "nearestExistingMatch": "worldgen45-showcase:world-06-patch-mosaic"
+      },
+      "card": {
+        "summary": "A retreating burn front, expanding pioneer belt and living survivor tree.",
+        "summaryJa": "固定した焼失前線が後退し、若木の帯から生存林へ進む。",
+        "hooks": [
+          {
+            "ja": "火跡に残る生存林",
+            "en": "火跡に残る生存林"
+          },
+          {
+            "ja": "先駆植物がつなぐ再生地",
+            "en": "先駆植物がつなぐ再生地"
+          },
+          {
+            "ja": "若木に戻る森の縁",
+            "en": "若木に戻る森の縁"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "survivor-sentinel"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "w03-stage-1",
+          "geographyPreset": "G02",
+          "generatorVariant": "w03-physical-1",
+          "physicalPredicate": "W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t01:vs-t01-c"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "w03-stage-2",
+          "geographyPreset": "G02",
+          "generatorVariant": "w03-physical-2",
+          "physicalPredicate": "W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t01:vs-t01-a"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "w03-stage-3",
+          "geographyPreset": "G02",
+          "generatorVariant": "w03-physical-3",
+          "physicalPredicate": "W03-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t01:vs-t01-b"
+        }
+      ],
+      "experiencePredicates": {
+        "schemaVersion": "mex11-nature-experience-v1",
+        "metricProfile": "W03-recovery-v1"
+      },
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "experiencePredicates",
+        "floorStages",
+        "goalBinding",
+        "goalRegions",
+        "runLifecycle",
+        "natureContent"
+      ],
+      "natureContent": {
+        "schemaVersion": "t01-nature-content-v2",
+        "world": "W03",
+        "chapters": [
+          "火跡に残る生存林",
+          "先駆植物がつなぐ再生地",
+          "若木に戻る森の縁"
+        ],
+        "destinationLandmarkId": "survivor-sentinel",
+        "landmarkAsset": "core:obstacle-broadleaf-tree"
+      }
+    },
+    {
+      "logicalWorldId": "mme-01-04",
+      "slug": "nature-w04",
+      "gate": "G01B",
+      "name": {
+        "ja": "石灰穴の古森林",
+        "en": "Old Forest of Limestone Hollows"
+      },
+      "geography": {
+        "preset": "G02",
+        "size": 128
+      },
+      "pipeline": {
+        "primary": "PL09",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "altitude-bands",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "doline",
+            "biome": "t01-spring-wetland",
+            "share": 0.2,
+            "weight": 0.3275
+          },
+          {
+            "id": "old-wood",
+            "biome": "t01-canopy-forest",
+            "share": 0.5,
+            "weight": 0.0774
+          },
+          {
+            "id": "pavement",
+            "biome": "t01-lichen-rock-heath",
+            "share": 0.3,
+            "weight": 0.5951
+          }
+        ],
+        "calibration": {
+          "method": "selector CDF over the Gameplay window on land: coarse 8-bin pass, then 8 bins over the occupied selector range; authored shares inverted through the CDF",
+          "seeds": [
+            240725,
+            4511,
+            1,
+            77,
+            9001,
+            31337,
+            2026,
+            65537,
+            3,
+            5,
+            8,
+            13
+          ],
+          "measuredCuts": [
+            0.3275,
+            0.4049
+          ],
+          "measuredFineShares": [
+            0,
+            0.1998,
+            0.4753,
+            0.2551,
+            0.0149,
+            0.0107,
+            0.01,
+            0.0342
+          ]
+        }
+      },
+      "ecotones": [
+        {
+          "id": "karst-edge",
+          "biomes": [
+            "t01-canopy-forest",
+            "t01-lichen-rock-heath"
+          ],
+          "profile": "TR-T01-C",
+          "type": "continuous",
+          "width": 2,
+          "curve": "linear",
+          "density": {
+            "min": 0.2,
+            "max": 0.8,
+            "curve": "linear"
+          }
+        }
+      ],
+      "anchors": [
+        {
+          "id": "doline-heart",
+          "dx": 0,
+          "dy": 0,
+          "role": "doline-heart",
+          "weight": 2
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "rim-sentinel",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t01-w04-exploration",
+        "archetypeId": "basin-hopping",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t01-w04-depth",
+        "modelId": "d4-canopy-to-doline",
+        "progressionKey": "t01-w04-descent",
+        "floors": [
+          {
+            "milestone": "old-canopy",
+            "requiredLandmarkIds": [
+              "rim-sentinel"
+            ]
+          },
+          {
+            "milestone": "pavement-edge",
+            "requiredLandmarkIds": [
+              "rim-sentinel"
+            ]
+          },
+          {
+            "milestone": "doline-floor",
+            "requiredLandmarkIds": [
+              "rim-sentinel"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t01-limestone-forest",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Limestone necks and dolines open into an interior old-forest chamber.",
+        "nearestExistingMatch": "worldgen45-showcase:world-02-altitude-bands"
+      },
+      "card": {
+        "summary": "Limestone necks and dolines open into an interior old-forest chamber.",
+        "summaryJa": "石灰岩の細い岩廊と窪地を抜け、奥の広い古森林へ入る。",
+        "hooks": [
+          {
+            "ja": "林床から石灰穴へ",
+            "en": "林床から石灰穴へ"
+          },
+          {
+            "ja": "窪地を縫う細い岩廊",
+            "en": "窪地を縫う細い岩廊"
+          },
+          {
+            "ja": "奥の光が開く古森林",
+            "en": "奥の光が開く古森林"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "rim-sentinel"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "w04-stage-1",
+          "geographyPreset": "G02",
+          "generatorVariant": "w04-physical-1",
+          "physicalPredicate": "W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t01:t01-limestone-forest"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "w04-stage-2",
+          "geographyPreset": "G02",
+          "generatorVariant": "w04-physical-2",
+          "physicalPredicate": "W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t01:t01-limestone-forest"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "w04-stage-3",
+          "geographyPreset": "G02",
+          "generatorVariant": "w04-physical-3",
+          "physicalPredicate": "W04-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t01:t01-limestone-forest"
+        }
+      ],
+      "experiencePredicates": {
+        "schemaVersion": "mex11-nature-experience-v1",
+        "metricProfile": "W04-karst-v1"
+      },
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "experiencePredicates",
+        "floorStages",
+        "goalBinding",
+        "goalRegions",
+        "runLifecycle",
+        "natureContent"
+      ],
+      "natureContent": {
+        "schemaVersion": "t01-nature-content-v2",
+        "world": "W04",
+        "chapters": [
+          "林床から石灰穴へ",
+          "窪地を縫う細い岩廊",
+          "奥の光が開く古森林"
+        ],
+        "destinationLandmarkId": "rim-sentinel",
+        "landmarkAsset": "core:obstacle-standing-stone"
+      }
+    },
+    {
+      "logicalWorldId": "mme-01-05",
+      "slug": "nature-w05",
+      "gate": "G01B",
+      "name": {
+        "ja": "菌糸の氾濫原",
+        "en": "Mycelial Floodplain"
+      },
+      "geography": {
+        "preset": "G02",
+        "size": 128
+      },
+      "pipeline": {
+        "primary": "PL20",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "voronoi-ecology",
+        "fields": [
+          "moisture"
+        ],
+        "archetypes": [
+          {
+            "id": "flood",
+            "biome": "t01-spring-wetland",
+            "share": 0.38,
+            "weight": 0.3584
+          },
+          {
+            "id": "fungal-wood",
+            "biome": "t01-canopy-forest",
+            "share": 0.3,
+            "weight": 0.2065
+          },
+          {
+            "id": "levee",
+            "biome": "t01-wind-prairie",
+            "share": 0.2,
+            "weight": 0.1593
+          },
+          {
+            "id": "scar",
+            "biome": "t01-lichen-rock-heath",
+            "share": 0.12,
+            "weight": 0.2758
+          }
+        ]
+      },
+      "ecotones": [
+        {
+          "id": "colony-seam",
+          "biomes": [
+            "t01-spring-wetland",
+            "t01-canopy-forest"
+          ],
+          "profile": "TR-T01-G",
+          "type": "continuous",
+          "width": 3,
+          "curve": "ease-in",
+          "density": {
+            "min": 0.2,
+            "max": 0.8,
+            "curve": "linear"
+          }
+        }
+      ],
+      "anchors": [
+        {
+          "id": "flood-heart",
+          "dx": 0,
+          "dy": 16,
+          "role": "flood-heart",
+          "weight": 2
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [
+        {
+          "id": "assembly-floor",
+          "source": {
+            "type": "generator",
+            "ref": "mega-mega-expansion-t01:m112-fungal-v2-source"
+          },
+          "bounds": {
+            "x": 4,
+            "y": -20,
+            "width": 16,
+            "height": 16
+          },
+          "editMask": {
+            "schemaVersion": "mme-local-edit-mask-v1",
+            "collision": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "material": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "object": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "decoration": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "destination",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t01-w05-exploration",
+        "archetypeId": "territory-hopping",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t01-w05-depth",
+        "modelId": "d5-levee-to-colony-heart",
+        "progressionKey": "t01-w05-descent",
+        "floors": [
+          {
+            "milestone": "levee",
+            "requiredLandmarkIds": [
+              "destination"
+            ]
+          },
+          {
+            "milestone": "flood-seam",
+            "requiredLandmarkIds": [
+              "destination"
+            ]
+          },
+          {
+            "milestone": "colony-heart",
+            "requiredLandmarkIds": [
+              "destination"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "t01-fungal-floodplain",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Organic floodplain branches, dry gaps and an authentic enclosing circuit around the core.",
+        "nearestExistingMatch": "worldgen45-showcase:world-07-voronoi-ecology"
+      },
+      "card": {
+        "summary": "Organic floodplain branches, dry gaps and an authentic enclosing circuit around the core.",
+        "summaryJa": "有機的に広がる菌糸の縁を回り、周回路から群落の核へ進む。",
+        "hooks": [
+          {
+            "ja": "未侵食の堤から菌糸の縁へ",
+            "en": "未侵食の堤から菌糸の縁へ"
+          },
+          {
+            "ja": "枝をたどる群落の内側",
+            "en": "枝をたどる群落の内側"
+          },
+          {
+            "ja": "網を周回して見つける核",
+            "en": "網を周回して見つける核"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "refuge",
+          "regionId": "colony-exit",
+          "landmarkId": null
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "w05-stage-1",
+          "geographyPreset": "G02",
+          "generatorVariant": "w05-physical-1",
+          "physicalPredicate": "W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t01:t01-fungal-floodplain"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "w05-stage-2",
+          "geographyPreset": "G02",
+          "generatorVariant": "w05-physical-2",
+          "physicalPredicate": "W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t01:t01-fungal-floodplain"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "w05-stage-3",
+          "geographyPreset": "G02",
+          "generatorVariant": "w05-physical-3",
+          "physicalPredicate": "W05-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t01:t01-fungal-floodplain"
+        }
+      ],
+      "experiencePredicates": {
+        "schemaVersion": "mex112-experience-v1",
+        "metricProfile": "W05-v1"
+      },
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "colony-exit",
+          "kind": "assembly-exit-approach",
+          "sourceBindingId": "assembly-floor",
+          "outsideTissue": true,
+          "minimumCycleClearanceCells": 2,
+          "selection": "nearest-final-passable-cell-then-y-x",
+          "requiresReachableFromCoreApproach": true
+        }
+      ],
+      "spatialIntent": {
+        "schemaVersion": "mme-spatial-intent-v2",
+        "anchors": [
+          {
+            "id": "protected-access",
+            "kind": "protected-route-v1",
+            "regionId": null
+          },
+          {
+            "id": "core-anchor",
+            "kind": "region-v1",
+            "regionId": "core"
+          }
+        ],
+        "regions": [
+          {
+            "id": "core",
+            "authority": {
+              "kind": "biome-v1",
+              "ref": "mega-mega-expansion-t01:t01-canopy-forest"
+            },
+            "selector": {
+              "kind": "stable-seeded",
+              "anchorId": null,
+              "maxDistance": null
+            },
+            "tags": [
+              "riparian-forest-glade"
+            ],
+            "relations": [],
+            "exclude": [],
+            "order": 0,
+            "budget": {
+              "cells": 1
+            },
+            "ownership": "exclusive-decoration",
+            "consumer": {
+              "kind": "local-source-decoration-v2",
+              "bindingId": "assembly-floor"
+            }
+          }
+        ],
+        "budget": {
+          "maxRegions": 2,
+          "maxCells": 8
+        }
+      },
+      "landmarkPolicyV2": {
+        "schemaVersion": "mme-landmark-policy-v2",
+        "landmarks": [
+          {
+            "id": "destination",
+            "class": "primary",
+            "requiredness": "required",
+            "candidatePolicy": "stable-geographic",
+            "placementPolicy": "passable-object-marker",
+            "approachCellRule": "cardinal-adjacent-walkable",
+            "collisionExclusion": {
+              "protectedRoute": true,
+              "blockingObjects": true,
+              "existingLandmarks": true,
+              "semanticOwners": [
+                "K1",
+                "K2"
+              ]
+            },
+            "minimumRouteRelation": "spawn-reachable",
+            "evidenceIdentity": "mex09-mycelium-heart",
+            "asset": {
+              "kind": "core-object-binding-v1",
+              "binding": {
+                "asset": "core:obstacle-organic-console",
+                "collision": "passable"
+              }
+            },
+            "constraints": {
+              "regionId": "core",
+              "biomeRef": null,
+              "spawnDistance": {
+                "min": 24,
+                "max": 120
+              },
+              "protectedRouteDistance": null,
+              "spacing": {
+                "min": 2,
+                "max": 4096
+              },
+              "terrain": "walkable-floor-v1",
+              "footprint": "asset-footprint-v1",
+              "approach": "clear-cardinal-v1",
+              "ownership": "unowned-or-region-source-v1"
+            }
+          }
+        ]
+      },
+      "compositeRecipes": {
+        "schemaVersion": "mme-composite-recipes-v1",
+        "coreCatalogSha256": "269c9ebb2f4523de18bfd197a54120fe16377ab62acf79304143c652c3a7f4ff",
+        "recipes": [
+          {
+            "recipeId": "mycelium-heart",
+            "version": 1,
+            "kind": "mycelium-heart",
+            "landmarkId": "destination",
+            "anchorId": "core-anchor",
+            "bounds": {
+              "x": -4,
+              "y": -5,
+              "width": 9,
+              "height": 9
+            },
+            "direction": "south",
+            "terrain": "formal-land-v1",
+            "ownership": "exclusive-four-channel-v1",
+            "approach": {
+              "x": 0,
+              "y": 1
+            },
+            "terrainEdits": [
+              {
+                "x": -1,
+                "y": -3,
+                "terrain": "wall",
+                "role": "primary",
+                "binding": {
+                  "asset": "core:wall-mycelial-wall"
+                }
+              },
+              {
+                "x": 0,
+                "y": -3,
+                "terrain": "wall",
+                "role": "primary",
+                "binding": {
+                  "asset": "core:wall-mycelial-wall"
+                }
+              },
+              {
+                "x": 1,
+                "y": -3,
+                "terrain": "wall",
+                "role": "primary",
+                "binding": {
+                  "asset": "core:wall-mycelial-wall"
+                }
+              },
+              {
+                "x": -1,
+                "y": -2,
+                "terrain": "wall",
+                "role": "primary",
+                "binding": {
+                  "asset": "core:wall-mycelial-wall"
+                }
+              },
+              {
+                "x": 0,
+                "y": -2,
+                "terrain": "wall",
+                "role": "primary",
+                "binding": {
+                  "asset": "core:wall-mycelial-wall"
+                }
+              },
+              {
+                "x": 0,
+                "y": -1,
+                "terrain": "wall",
+                "role": "primary",
+                "binding": {
+                  "asset": "core:wall-mycelial-wall"
+                }
+              },
+              {
+                "x": -3,
+                "y": -4,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "materialSet": "yu-standard-tiles:standard-materials",
+                  "material": "surface-moss"
+                }
+              },
+              {
+                "x": -2,
+                "y": -4,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "materialSet": "yu-standard-tiles:standard-materials",
+                  "material": "surface-moss"
+                }
+              },
+              {
+                "x": -1,
+                "y": -4,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "materialSet": "yu-standard-tiles:standard-materials",
+                  "material": "surface-moss"
+                }
+              },
+              {
+                "x": 0,
+                "y": -4,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "asset": "core:floor-mycelial-web"
+                }
+              },
+              {
+                "x": 1,
+                "y": -4,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "asset": "core:floor-mycelial-web"
+                }
+              },
+              {
+                "x": 2,
+                "y": -4,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "materialSet": "yu-standard-tiles:standard-materials",
+                  "material": "surface-moss"
+                }
+              },
+              {
+                "x": 3,
+                "y": -4,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "materialSet": "yu-standard-tiles:standard-materials",
+                  "material": "surface-moss"
+                }
+              },
+              {
+                "x": -2,
+                "y": -3,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "asset": "core:floor-mycelial-web"
+                }
+              },
+              {
+                "x": 2,
+                "y": -3,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "materialSet": "yu-standard-tiles:standard-materials",
+                  "material": "surface-moss"
+                }
+              },
+              {
+                "x": -2,
+                "y": -2,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "materialSet": "yu-standard-tiles:standard-materials",
+                  "material": "surface-moss"
+                }
+              },
+              {
+                "x": 2,
+                "y": -2,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "asset": "core:floor-mycelial-web"
+                }
+              },
+              {
+                "x": -2,
+                "y": -1,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "asset": "core:floor-mycelial-web"
+                }
+              },
+              {
+                "x": 2,
+                "y": -1,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "materialSet": "yu-standard-tiles:standard-materials",
+                  "material": "surface-moss"
+                }
+              },
+              {
+                "x": -3,
+                "y": 0,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "asset": "core:floor-mycelial-web"
+                }
+              },
+              {
+                "x": -2,
+                "y": 0,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "materialSet": "yu-standard-tiles:standard-materials",
+                  "material": "surface-moss"
+                }
+              },
+              {
+                "x": -1,
+                "y": 0,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "materialSet": "yu-standard-tiles:standard-materials",
+                  "material": "surface-moss"
+                }
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "materialSet": "yu-standard-tiles:standard-materials",
+                  "material": "surface-moss"
+                }
+              },
+              {
+                "x": 1,
+                "y": 0,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "asset": "core:floor-mycelial-web"
+                }
+              },
+              {
+                "x": 2,
+                "y": 0,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "materialSet": "yu-standard-tiles:standard-materials",
+                  "material": "surface-moss"
+                }
+              },
+              {
+                "x": 3,
+                "y": 0,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "materialSet": "yu-standard-tiles:standard-materials",
+                  "material": "surface-moss"
+                }
+              },
+              {
+                "x": -2,
+                "y": 1,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "materialSet": "yu-standard-tiles:standard-materials",
+                  "material": "surface-moss"
+                }
+              },
+              {
+                "x": 2,
+                "y": 1,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "asset": "core:floor-mycelial-web"
+                }
+              },
+              {
+                "x": -3,
+                "y": -3,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "asset": "core:floor-mycelial-web"
+                }
+              },
+              {
+                "x": 3,
+                "y": -2,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "asset": "core:floor-mycelial-web"
+                }
+              },
+              {
+                "x": 0,
+                "y": 1,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "asset": "core:floor-mycelial-web"
+                }
+              },
+              {
+                "x": 0,
+                "y": 2,
+                "terrain": "floor",
+                "role": "secondary",
+                "binding": {
+                  "asset": "core:floor-mycelial-web"
+                }
+              }
+            ],
+            "objects": [
+              {
+                "id": "spore-west",
+                "x": -3,
+                "y": -2,
+                "role": "secondary",
+                "binding": {
+                  "asset": "core:obstacle-spore-tower",
+                  "collision": "blocking"
+                }
+              },
+              {
+                "id": "spore-east",
+                "x": 3,
+                "y": -3,
+                "role": "secondary",
+                "binding": {
+                  "asset": "core:obstacle-spore-tower",
+                  "collision": "blocking"
+                }
+              },
+              {
+                "id": "root-finger",
+                "x": -3,
+                "y": 1,
+                "role": "secondary",
+                "binding": {
+                  "asset": "core:obstacle-tentacle-root",
+                  "collision": "blocking"
+                }
+              }
+            ],
+            "decorations": [
+              {
+                "id": "mushroom-west",
+                "x": -1,
+                "y": 1,
+                "role": "minor",
+                "binding": {
+                  "asset": "core:decor-small-mushroom"
+                }
+              },
+              {
+                "id": "mushroom-east",
+                "x": 3,
+                "y": 1,
+                "role": "minor",
+                "binding": {
+                  "asset": "core:decor-small-mushroom"
+                }
+              },
+              {
+                "id": "root-tip",
+                "x": 1,
+                "y": -1,
+                "role": "minor",
+                "binding": {
+                  "asset": "core:decor-root-sprout"
+                }
+              }
+            ],
+            "accessCells": [
+              {
+                "x": -2,
+                "y": -4
+              },
+              {
+                "x": 2,
+                "y": -4
+              },
+              {
+                "x": -2,
+                "y": -3
+              },
+              {
+                "x": 2,
+                "y": -3
+              },
+              {
+                "x": -2,
+                "y": -2
+              },
+              {
+                "x": 2,
+                "y": -2
+              },
+              {
+                "x": -2,
+                "y": -1
+              },
+              {
+                "x": 2,
+                "y": -1
+              },
+              {
+                "x": -2,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": -1,
+                "y": -4
+              },
+              {
+                "x": 0,
+                "y": -4
+              },
+              {
+                "x": 1,
+                "y": -4
+              },
+              {
+                "x": -1,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              }
+            ],
+            "dependencies": [
+              {
+                "resourceType": "materialSet",
+                "resourceId": "yu-standard-tiles:standard-materials"
+              }
+            ],
+            "budget": {
+              "maxCells": 81,
+              "maxObjects": 8,
+              "maxDecorations": 12
+            },
+            "fx": null
+          }
+        ]
+      },
+      "fungalContract": {
+        "schemaVersion": "mme-fungal-contract-v2",
+        "producerRef": "bounded-fungal-v2",
+        "organismId": "selected-colony",
+        "bodyRole": "fungal-body",
+        "branchRole": "fungal-arm",
+        "gapRole": "nonfungal-hole",
+        "nucleusRecipeId": "mycelium-heart",
+        "cycleEvidence": "mme-fungal-cycle-candidates-v1",
+        "verificationProfile": "mex112-metrics-v1/W05",
+        "nativeTraceRequired": true
+      },
+      "requiredCapabilities": [
+        "compositeRecipes",
+        "editMask",
+        "experiencePredicates",
+        "floorStages",
+        "fungalContract",
+        "fungalProducer",
+        "goalBinding",
+        "goalRegions",
+        "landmarkPolicyV2",
+        "runLifecycle",
+        "spatialIntent",
+        "natureContent"
+      ],
+      "fungalProducer": {
+        "schemaVersion": "mme-fungal-producer-v4",
+        "recipeId": "bounded-fungal-v2",
+        "sourceBindingId": "assembly-floor",
+        "placementRegionId": "core",
+        "compositeRecipeId": "mycelium-heart",
+        "contractRef": "w05-producer.json",
+        "localProofClass": "full-finalmap-native",
+        "contractSha256": "a4cfba9fff3342f7bd5e4001dcee55e7cac32b6a07f42c3f2b4995dab4f0bbc4",
+        "siteSelection": {
+          "schemaVersion": "mme-fungal-site-selection-v3",
+          "searchDomain": {
+            "xMin": -32,
+            "xMax": 16,
+            "yMin": -32,
+            "yMax": 16
+          },
+          "order": "manhattan-to-reference-then-y-then-x",
+          "memberBiomePolicy": {
+            "kind": "role-allowlist-v1",
+            "groups": {
+              "core": [
+                "mega-mega-expansion-t01:t01-burn-scar-badlands",
+                "mega-mega-expansion-t01:t01-canopy-forest",
+                "mega-mega-expansion-t01:t01-lichen-rock-heath",
+                "mega-mega-expansion-t01:t01-spring-wetland",
+                "mega-mega-expansion-t01:t01-wind-prairie"
+              ],
+              "terrainFloor": [
+                "mega-mega-expansion-t01:t01-burn-scar-badlands",
+                "mega-mega-expansion-t01:t01-canopy-forest",
+                "mega-mega-expansion-t01:t01-lichen-rock-heath",
+                "mega-mega-expansion-t01:t01-spring-wetland",
+                "mega-mega-expansion-t01:t01-wind-prairie"
+              ],
+              "terrainWall": [
+                "mega-mega-expansion-t01:t01-burn-scar-badlands",
+                "mega-mega-expansion-t01:t01-canopy-forest",
+                "mega-mega-expansion-t01:t01-lichen-rock-heath",
+                "mega-mega-expansion-t01:t01-spring-wetland",
+                "mega-mega-expansion-t01:t01-wind-prairie"
+              ],
+              "object": [
+                "mega-mega-expansion-t01:t01-burn-scar-badlands",
+                "mega-mega-expansion-t01:t01-canopy-forest",
+                "mega-mega-expansion-t01:t01-lichen-rock-heath",
+                "mega-mega-expansion-t01:t01-spring-wetland",
+                "mega-mega-expansion-t01:t01-wind-prairie"
+              ],
+              "decoration": [
+                "mega-mega-expansion-t01:t01-burn-scar-badlands",
+                "mega-mega-expansion-t01:t01-canopy-forest",
+                "mega-mega-expansion-t01:t01-lichen-rock-heath",
+                "mega-mega-expansion-t01:t01-spring-wetland",
+                "mega-mega-expansion-t01:t01-wind-prairie"
+              ],
+              "access": [
+                "mega-mega-expansion-t01:t01-burn-scar-badlands",
+                "mega-mega-expansion-t01:t01-canopy-forest",
+                "mega-mega-expansion-t01:t01-lichen-rock-heath",
+                "mega-mega-expansion-t01:t01-spring-wetland",
+                "mega-mega-expansion-t01:t01-wind-prairie"
+              ]
+            }
+          },
+          "organismBiomePolicy": {
+            "kind": "formal-biome-composition-v1",
+            "allowedBiomes": [
+              "mega-mega-expansion-t01:t01-burn-scar-badlands",
+              "mega-mega-expansion-t01:t01-canopy-forest",
+              "mega-mega-expansion-t01:t01-lichen-rock-heath",
+              "mega-mega-expansion-t01:t01-spring-wetland",
+              "mega-mega-expansion-t01:t01-wind-prairie"
+            ]
+          },
+          "decorationReservation": "exact-recipe-members-before-projection",
+          "maxExecutedCandidates": 8
+        }
+      },
+      "natureContent": {
+        "schemaVersion": "t01-nature-content-v2",
+        "world": "W05",
+        "chapters": [
+          "未侵食の堤から菌糸の縁へ",
+          "枝をたどる群落の内側",
+          "網を周回して見つける核"
+        ],
+        "destinationLandmarkId": "destination",
+        "landmarkAsset": "core:obstacle-organic-console"
+      }
+    },
+    {
+      "logicalWorldId": "mme-01-06",
+      "slug": "nature-w06",
+      "gate": "G01B",
+      "name": {
+        "ja": "隔絶した種子の谷",
+        "en": "Valley of Hidden Seeds"
+      },
+      "geography": {
+        "preset": "G02",
+        "size": 128
+      },
+      "pipeline": {
+        "primary": "PL09",
+        "auxiliary": []
+      },
+      "ecology": {
+        "strategy": "altitude-bands",
+        "fields": [
+          "elevation"
+        ],
+        "archetypes": [
+          {
+            "id": "damp-valley",
+            "biome": "t01-spring-wetland",
+            "share": 0.2,
+            "weight": 0.3275
+          },
+          {
+            "id": "seed-woodland",
+            "biome": "t01-canopy-forest",
+            "share": 0.5,
+            "weight": 0.0774
+          },
+          {
+            "id": "valley-ridge",
+            "biome": "t01-lichen-rock-heath",
+            "share": 0.3,
+            "weight": 0.5951
+          }
+        ],
+        "calibration": {
+          "method": "selector CDF over the Gameplay window on land: coarse 8-bin pass, then 8 bins over the occupied selector range; authored shares inverted through the CDF",
+          "seeds": [
+            240725,
+            4511,
+            1,
+            77,
+            9001,
+            31337,
+            2026,
+            65537,
+            3,
+            5,
+            8,
+            13
+          ],
+          "measuredCuts": [
+            0.3275,
+            0.4049
+          ],
+          "measuredFineShares": [
+            0,
+            0.1998,
+            0.4753,
+            0.2551,
+            0.0149,
+            0.0107,
+            0.01,
+            0.0342
+          ]
+        }
+      },
+      "ecotones": [
+        {
+          "id": "karst-edge",
+          "biomes": [
+            "t01-canopy-forest",
+            "t01-lichen-rock-heath"
+          ],
+          "profile": "TR-T01-C",
+          "type": "continuous",
+          "width": 2,
+          "curve": "linear",
+          "density": {
+            "min": 0.2,
+            "max": 0.8,
+            "curve": "linear"
+          }
+        }
+      ],
+      "anchors": [
+        {
+          "id": "seed-heart",
+          "dx": 0,
+          "dy": 0,
+          "role": "seed-heart",
+          "weight": 2
+        }
+      ],
+      "window": {
+        "x": -32,
+        "y": -32,
+        "width": 64,
+        "height": 64
+      },
+      "selectionSeed": 240725,
+      "patches": [],
+      "landmarks": [
+        {
+          "id": "seed-sanctuary",
+          "class": "primary",
+          "requiredness": "required",
+          "candidatePolicy": "seeded-reachable",
+          "minimumRouteRelation": "spawn-reachable"
+        }
+      ],
+      "exploration": {
+        "profileId": "t01-w06-exploration",
+        "archetypeId": "hidden-valley",
+        "routeRequirements": {
+          "minimumReachableProtectedRouteCells": 0,
+          "minimumProtectedRouteComponents": 0,
+          "minimumProtectedRouteBranchPoints": 0
+        }
+      },
+      "depth": {
+        "profileId": "t01-w06-depth",
+        "modelId": "d6-hidden-seed-valley",
+        "progressionKey": "t01-w06-seed-valley",
+        "floors": [
+          {
+            "milestone": "old-canopy",
+            "requiredLandmarkIds": [
+              "seed-sanctuary"
+            ]
+          },
+          {
+            "milestone": "pavement-edge",
+            "requiredLandmarkIds": [
+              "seed-sanctuary"
+            ]
+          },
+          {
+            "milestone": "doline-floor",
+            "requiredLandmarkIds": [
+              "seed-sanctuary"
+            ]
+          }
+        ]
+      },
+      "visualSceneId": "vs-t01-a",
+      "costTier": "medium",
+      "novelty": {
+        "rationale": "Enter an occluded valley; two routes reunite before a hidden seed sanctuary.",
+        "nearestExistingMatch": "worldgen45-showcase:world-02-altitude-bands"
+      },
+      "card": {
+        "summary": "Enter an occluded valley; two routes reunite before a hidden seed sanctuary.",
+        "summaryJa": "尾根に隠れた谷へ入り、二つの道が再合流する種子の盆地を発見する。",
+        "hooks": [
+          {
+            "ja": "尾根に隠れた谷口",
+            "en": "尾根に隠れた谷口"
+          },
+          {
+            "ja": "乾いた上道と湿った下道",
+            "en": "乾いた上道と湿った下道"
+          },
+          {
+            "ja": "種子を守る奥の再合流",
+            "en": "種子を守る奥の再合流"
+          }
+        ]
+      },
+      "goalBinding": {
+        "schemaVersion": "mme-goal-binding-v1",
+        "entry": {
+          "kind": "region-cell",
+          "regionId": "entry",
+          "selector": "row-major-first-passable"
+        },
+        "target": {
+          "kind": "landmark-approach",
+          "regionId": "destination",
+          "landmarkId": "seed-sanctuary"
+        },
+        "stairs": {
+          "placement": "target-cardinal-approach",
+          "maxDistanceCells": 1,
+          "fallback": "reject"
+        },
+        "modePolicy": "existing-exploration-combat-v1"
+      },
+      "runLifecycle": {
+        "schemaVersion": "mme-run-lifecycle-v1",
+        "firstFloor": 1,
+        "lastFloor": 3,
+        "onTerminal": "existing-clear-behavior",
+        "unsupportedFloor": "reject"
+      },
+      "floorStages": [
+        {
+          "floorIndex": 1,
+          "stageId": "w06-stage-1",
+          "geographyPreset": "G02",
+          "generatorVariant": "w06-physical-1",
+          "physicalPredicate": "W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t01:vs-t01-a"
+        },
+        {
+          "floorIndex": 2,
+          "stageId": "w06-stage-2",
+          "geographyPreset": "G02",
+          "generatorVariant": "w06-physical-2",
+          "physicalPredicate": "W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t01:vs-t01-a"
+        },
+        {
+          "floorIndex": 3,
+          "stageId": "w06-stage-3",
+          "geographyPreset": "G02",
+          "generatorVariant": "w06-physical-3",
+          "physicalPredicate": "W06-ADJACENT-v1",
+          "sceneRef": "mega-mega-expansion-t01:vs-t01-a"
+        }
+      ],
+      "experiencePredicates": {
+        "schemaVersion": "mex11-nature-experience-v1",
+        "metricProfile": "W06-hidden-valley-v1"
+      },
+      "goalRegions": [
+        {
+          "id": "entry",
+          "kind": "route-end",
+          "end": "start"
+        },
+        {
+          "id": "destination",
+          "kind": "route-end",
+          "end": "goal",
+          "interiorRequired": false
+        }
+      ],
+      "requiredCapabilities": [
+        "experiencePredicates",
+        "floorStages",
+        "goalBinding",
+        "goalRegions",
+        "runLifecycle",
+        "natureContent"
+      ],
+      "natureContent": {
+        "schemaVersion": "t01-nature-content-v2",
+        "world": "W06",
+        "chapters": [
+          "尾根に隠れた谷口",
+          "乾いた上道と湿った下道",
+          "種子を守る奥の再合流"
+        ],
+        "destinationLandmarkId": "seed-sanctuary",
+        "landmarkAsset": "core:obstacle-giant-stump"
+      }
+    }
+  ],
+  "notes": [
+    "MEX-11 G01 production candidate; independent review and MEX-14 human acceptance pending."
+  ],
+  "categoryVisuals": {
+    "visualScenes": [
+      {
+        "colorGrading": [
+          {
+            "color": "#6fa58a",
+            "strength": 0.3,
+            "type": "color-tint"
+          },
+          {
+            "strength": 0.25,
+            "type": "vignette"
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.8,
+          "palette": {
+            "accent": "#c8b060",
+            "base": "#3e5a40",
+            "body": "#3f7044",
+            "emissive": "#d8f0c0",
+            "leaf": "#4e8a4e",
+            "line": "#1e2e22",
+            "outline": "#0e1a12",
+            "petal": "#d8c8a8",
+            "secondary": "#5f7f52",
+            "stem": "#3a4a2a",
+            "thorn": "#2a3a22"
+          },
+          "theme": "core:scene-wetland-fungal"
+        },
+        "decorationSets": [
+          "t01-fruiting-clusters"
+        ],
+        "description": "Hyphal walls and fruiting fringes divide wet territories around a small offset remnant pool.",
+        "fog": {
+          "color": "#d4e6da",
+          "mode": "low-ground",
+          "opacity": 0.12,
+          "scale": 1,
+          "speed": 0.05
+        },
+        "id": "t01-fungal-floodplain",
+        "lighting": {
+          "ambientColor": "#d8f0e0",
+          "ambientIntensity": 0.86
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "菌糸の氾濫原 / Hyphal Floodplain",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [
+          "worldgen-biomes:identity-floor-puddles"
+        ],
+        "tags": [
+          "mme",
+          "t01",
+          "fungal-floodplain"
+        ],
+        "audioScene": "mega-mega-expansion-core:as-t01"
+      },
+      {
+        "colorGrading": [
+          {
+            "type": "vignette",
+            "strength": 0.12
+          }
+        ],
+        "coreStyle": {
+          "decorationDensity": 0.25,
+          "palette": {
+            "accent": "#c8b060",
+            "base": "#b8b9ac",
+            "body": "#a5a69c",
+            "emissive": "#d8f0c0",
+            "leaf": "#647754",
+            "line": "#73776a",
+            "outline": "#484b43",
+            "petal": "#d8c8a8",
+            "secondary": "#c9c7b4",
+            "stem": "#3a4a2a",
+            "thorn": "#2a3a22"
+          },
+          "theme": "core:scene-wetland-fungal"
+        },
+        "decorationSets": [
+          "ds-t01-forest-litter"
+        ],
+        "description": "Pale limestone walls, gravel necks and mossy doline openings in old woodland.",
+        "fog": {
+          "color": "#c4c7b9",
+          "mode": "low-ground",
+          "opacity": 0.06,
+          "scale": 1,
+          "speed": 0.05
+        },
+        "id": "t01-limestone-forest",
+        "lighting": {
+          "ambientColor": "#eee9d8",
+          "ambientIntensity": 0.94
+        },
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "name": "石灰穴の古森林",
+        "particleEmitters": [],
+        "surfaceTreatmentSets": [],
+        "tags": [
+          "mme",
+          "f-track",
+          "t01",
+          "vs-t01-b",
+          "openness-enclosed",
+          "density-medium",
+          "register-natural",
+          "mood-hushed",
+          "scale-human",
+          "light-dim-green"
+        ]
+      }
+    ],
+    "decorationSets": [
+      {
+        "id": "t01-fruiting-clusters",
+        "name": "Fruiting mushrooms",
+        "selectionMode": "all",
+        "criticalCellExclusion": true,
+        "placement": {
+          "mode": "clustered",
+          "density": 0.18,
+          "minSpacing": 3
+        },
+        "entries": [
+          {
+            "id": "small-mushroom",
+            "proceduralAsset": "core:decor-small-mushroom",
+            "renderLayer": "lower-decoration",
+            "blocking": false,
+            "passable": true,
+            "randomAmbientEligible": false,
+            "allowedLayers": [
+              "floor"
+            ],
+            "placementRole": "ground-scatter",
+            "salience": "low",
+            "selectionWeight": 1,
+            "visualFamily": "fungal-fruiting"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yu-sokai-action.local/schemas/tile-atlas-authoring.schema.json",
+  "title": "Yu-sokai Tile Atlas Authoring Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "atlas", "families"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "atlas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "realm", "output", "width", "height", "tileWidth", "tileHeight", "stride", "columns"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "realm": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+        "output": { "type": "string", "minLength": 1 },
+        "width": { "const": 2048 },
+        "height": { "const": 2048 },
+        "tileWidth": { "const": 48 },
+        "tileHeight": { "const": 48 },
+        "stride": { "const": 50 },
+        "columns": { "const": 40 }
+      }
+    },
+    "families": {
+      "type": "array",
+      "minItems": 40,
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "runtimeId", "kind", "slot", "name", "description", "material", "localeRoles", "connectGroup", "source", "review"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]+$" },
+          "runtimeId": { "type": "string", "pattern": "^(?:floor|wall)-[0-9]{2}$" },
+          "kind": { "enum": ["floor", "wall"] },
+          "slot": { "type": "integer", "minimum": 0, "maximum": 23 },
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 8 },
+          "material": { "type": "string", "minLength": 1 },
+          "localeRoles": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+          "connectGroup": { "type": "string", "minLength": 1 },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "path", "tool", "mode", "generatedAt", "sha256", "prompt", "crop", "version"],
+            "properties": {
+              "id": { "type": "string" },
+              "path": { "type": "string" },
+              "tool": { "const": "OpenAI ImageGen" },
+              "mode": { "const": "built-in" },
+              "generatedAt": { "type": "string" },
+              "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+              "prompt": { "type": "string", "minLength": 80 },
+              "crop": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x", "y", "width", "height"],
+                "properties": {
+                  "x": { "type": "integer", "minimum": 0 },
+                  "y": { "type": "integer", "minimum": 0 },
+                  "width": { "type": "integer", "minimum": 48 },
+                  "height": { "type": "integer", "minimum": 48 }
+                }
+              },
+              "version": { "type": "integer", "minimum": 1 }
+            }
+          },
+          "review": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status", "reviewer", "reviewedAt", "sourceSha256", "checks", "notes"],
+            "properties": {
+              "status": { "enum": ["pending", "rejected", "accepted"] },
+              "reviewer": { "type": "string" },
+              "reviewedAt": { "type": "string" },
+              "sourceSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+              "checks": { "type": "object", "additionalProperties": { "type": "boolean" } },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

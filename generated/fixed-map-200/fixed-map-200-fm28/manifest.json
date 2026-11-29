@@ -1,0 +1,71 @@
+{
+  "api": "3.0",
+  "kind": "map-visual",
+  "id": "fixed-map-200-fm28",
+  "name": "Fixed Map 200 FM28 — Liminal / Uneasy",
+  "version": "1.0.0",
+  "author": "Yu Sokai Action Project",
+  "description": "FM-28 Liminal / Uneasy theme pack: ten authored fixed-tile maps of everyday public places with the people taken out — a night mall, a yellow underground passage, an empty hotel, a closed hospital, a school at night, a subway platform with a waiting train, an old municipal pool, a vast car park, an endless office and a suburb where only the rain falls.",
+  "mediaProfile": "normal",
+  "features": [
+    "core-procedural-assets-v1"
+  ],
+  "usePolicy": "allow-list",
+  "imports": [
+    {
+      "pack": "yu-standard-tiles",
+      "version": "^1.1.0",
+      "required": true,
+      "allow": [
+        "materialSet:standard-materials"
+      ]
+    }
+  ],
+  "content": {
+    "fixedMaps": [
+      "maps/fm28-01.json",
+      "maps/fm28-02.json",
+      "maps/fm28-03.json",
+      "maps/fm28-04.json",
+      "maps/fm28-05.json",
+      "maps/fm28-06.json",
+      "maps/fm28-07.json",
+      "maps/fm28-08.json",
+      "maps/fm28-09.json",
+      "maps/fm28-10.json"
+    ],
+    "visualScenes": "visuals/scenes.json",
+    "particleEmitters": "visuals/particles.json"
+  },
+  "exports": {
+    "fixedMap": [
+      "fm28-01",
+      "fm28-02",
+      "fm28-03",
+      "fm28-04",
+      "fm28-05",
+      "fm28-06",
+      "fm28-07",
+      "fm28-08",
+      "fm28-09",
+      "fm28-10"
+    ],
+    "visualScene": [
+      "fm28-01-night-mall",
+      "fm28-02-sodium-yellow",
+      "fm28-03-night-desk",
+      "fm28-04-told-to-stop",
+      "fm28-05-moon-floor",
+      "fm28-06-last-train",
+      "fm28-07-still-water",
+      "fm28-08-level-b3",
+      "fm28-09-all-on",
+      "fm28-10-rain-only"
+    ],
+    "particleEmitter": [
+      "fm28-rain-drop-near",
+      "fm28-rain-drop-far",
+      "fm28-rain-splash"
+    ]
+  }
+}

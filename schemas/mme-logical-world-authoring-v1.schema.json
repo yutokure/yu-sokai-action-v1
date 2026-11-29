@@ -1,0 +1,620 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:yu-sokai-action:mme:logical-world-authoring:v1",
+  "title": "Mega Mega Expansion Logical World Authoring Profile v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "logicalWorldId",
+    "name",
+    "category",
+    "ownershipGate",
+    "authoringPresetRefs",
+    "worldGeographyRef",
+    "localSourceBindings",
+    "pipelineBindings",
+    "landmarkPolicy",
+    "visualSceneRef",
+    "atmosphereRef",
+    "audioSceneRef",
+    "explorationProfile",
+    "depthProfile",
+    "experienceRequirements",
+    "costTier",
+    "packageId",
+    "novelty",
+    "provenance",
+    "status",
+    "decision",
+    "evidence",
+    "rejectionReason"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "mme-logical-world-authoring-v1"
+    },
+    "logicalWorldId": {
+      "type": "string",
+      "pattern": "^mme-(?:(?:0[1-9]|1[0-9]|2[0-4])-0[1-6]|fixture-b6-(?:natural|facility|island))$"
+    },
+    "name": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ja",
+        "en"
+      ],
+      "properties": {
+        "ja": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "en": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 160
+        }
+      }
+    },
+    "category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nameJa"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^T(0[1-9]|1[0-9]|2[0-4])$"
+        },
+        "nameJa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        }
+      }
+    },
+    "ownershipGate": {
+      "type": "string",
+      "pattern": "^G(0[1-9]|1[0-9]|2[0-4])[AB]$"
+    },
+    "authoringPresetRefs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "geography",
+        "primaryPipeline",
+        "auxiliaryPipelines"
+      ],
+      "properties": {
+        "geography": {
+          "type": "string",
+          "pattern": "^G(0[1-9]|[12][0-9]|3[0-6])$"
+        },
+        "primaryPipeline": {
+          "type": "string",
+          "pattern": "^PL(0[1-9]|[1-3][0-9]|4[0-8])$"
+        },
+        "auxiliaryPipelines": {
+          "type": "array",
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^PL(0[1-9]|[1-3][0-9]|4[0-8])$"
+          }
+        }
+      }
+    },
+    "worldGeographyRef": {
+      "$ref": "#/$defs/nullableQualifiedRef"
+    },
+    "localSourceBindings": {
+      "type": "array",
+      "description": "Maximum 16 local sources. The compiler enforces at most 8 patch sources, at most 256 cells per patch, at most 2048 aggregate patch cells, and source-only Pipeline use.",
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/localSourceBinding"
+      }
+    },
+    "pipelineBindings": {
+      "type": "array",
+      "description": "Source-only Pipeline execution uses selection bounds limited to 4096 cells; this dynamic limit is enforced when the B1 selection plan is created.",
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/pipelineBinding"
+      }
+    },
+    "landmarkPolicy": {
+      "anyOf": [
+        { "$ref": "#/$defs/landmarkPolicy" },
+        { "type": "null" }
+      ]
+    },
+    "visualSceneRef": {
+      "$ref": "#/$defs/nullableQualifiedRef"
+    },
+    "atmosphereRef": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 160
+    },
+    "audioSceneRef": {
+      "$ref": "#/$defs/nullableQualifiedRef"
+    },
+    "explorationProfile": {
+      "anyOf": [
+        { "$ref": "#/$defs/explorationProfile" },
+        { "type": "null" }
+      ]
+    },
+    "depthProfile": {
+      "anyOf": [
+        { "$ref": "#/$defs/depthProfile" },
+        { "type": "null" }
+      ]
+    },
+    "experienceRequirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "overrideAllowed"
+      ],
+      "properties": {
+        "profile": {
+          "const": "gate-w-frozen"
+        },
+        "overrideAllowed": {
+          "const": false
+        }
+      }
+    },
+    "costTier": {
+      "enum": [
+        null,
+        "light",
+        "medium",
+        "heavy"
+      ]
+    },
+    "packageId": {
+      "type": "string",
+      "pattern": "^mega-mega-expansion-(core|t(0[1-9]|1[0-9]|2[0-4]))$"
+    },
+    "novelty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rationale",
+        "nearestExistingMatch"
+      ],
+      "properties": {
+        "rationale": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "nearestExistingMatch": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 240
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "definitionHash",
+        "compiledResourceRefs",
+        "algorithmRefs"
+      ],
+      "properties": {
+        "definitionHash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "compiledResourceRefs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/qualifiedRef"
+          }
+        },
+        "algorithmRefs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "version",
+              "definitionHash"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "definitionHash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "PLANNED",
+        "AUTHORED",
+        "COMPILED",
+        "ACCEPTED",
+        "REJECTED"
+      ]
+    },
+    "decision": {
+      "enum": [
+        "UNASSESSED",
+        "ACCEPT",
+        "REJECT"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      }
+    },
+    "rejectionReason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2000
+    }
+  },
+  "$defs": {
+    "patchBounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 },
+        "y": { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 },
+        "width": { "type": "integer", "minimum": 3, "maximum": 256 },
+        "height": { "type": "integer", "minimum": 3, "maximum": 256 }
+      }
+    },
+    "qualifiedRef": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9-]*$"
+    },
+    "nullableQualifiedRef": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/qualifiedRef"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "localSourceBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bindingId",
+        "scope",
+        "sourceType",
+        "sourceRef",
+        "patchPolicy"
+      ],
+      "properties": {
+        "bindingId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "scope": {
+          "description": "Patch sources require exact absolute bounds. Only a Pipeline consumed as a typed input source may use the empty source-only form.",
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["bounds"],
+              "properties": {
+                "bounds": { "$ref": "#/$defs/patchBounds" }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false
+            }
+          ]
+        },
+        "sourceType": {
+          "enum": [
+            "generator",
+            "catalogRecipe",
+            "algorithmPipeline",
+            "materializedStamp"
+          ]
+        },
+        "sourceRef": {
+          "$ref": "#/$defs/qualifiedRef"
+        },
+        "patchPolicy": {
+          "description": "A patch requires collisionAuthority and a maxPatchCells bound no larger than 256. A PL20 source may declare owner-safe cooperativePlacement v2; its floor-underlay-v2 strategy may transfer only unprotected passable worldgen-biomes floor to the final PL20 body writer. Source-only Pipelines use an empty object.",
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["collisionAuthority", "maxPatchCells"],
+              "properties": {
+                "collisionAuthority": { "enum": ["geography", "local-source"] },
+                "maxPatchCells": { "type": "integer", "minimum": 1, "maximum": 256 },
+                "editMask": {"type": "object", "additionalProperties": false, "required": ["schemaVersion", "collision", "material", "object", "decoration"], "properties": {"schemaVersion": {"const": "mme-local-edit-mask-v1"}, "collision": {"type": "array", "minItems": 9, "maxItems": 256, "items": {"type": "integer", "enum": [0, 1]}}, "material": {"type": "array", "minItems": 9, "maxItems": 256, "items": {"type": "integer", "enum": [0, 1]}}, "object": {"type": "array", "minItems": 9, "maxItems": 256, "items": {"type": "integer", "enum": [0, 1]}}, "decoration": {"type": "array", "minItems": 9, "maxItems": 256, "items": {"type": "integer", "enum": [0, 1]}}}},
+                "cooperativePlacement": {"type":"object","additionalProperties":false,"required":["schemaVersion","strategy","groupId","placementRole","originRegion","minimumGroupSeparationX","maxTranslationManhattan","maxSearchVisits"],"properties":{"schemaVersion":{"const":"mme-cooperative-placement-v2"},"strategy":{"enum":["owner-safe-rigid-translation-v1","owner-safe-rigid-translation-v2-floor-underlay"]},"groupId":{"type":"string","minLength":1,"maxLength":64,"pattern":"^[a-z0-9][a-z0-9._-]{0,63}$"},"originRegion":{"type":"object","additionalProperties":false,"required":["x","y","width","height"],"properties":{"x":{"type":"integer","minimum":-9007199254740991,"maximum":9007199254740991},"y":{"type":"integer","minimum":-9007199254740991,"maximum":9007199254740991},"width":{"type":"integer","minimum":1,"maximum":64},"height":{"type":"integer","minimum":1,"maximum":64}}},"maxTranslationManhattan":{"type":"integer","minimum":0,"maximum":64},"maxSearchVisits":{"type":"integer","minimum":1,"maximum":100000},"placementRole":{"type":"string","enum":["west","east","unconstrained"]},"minimumGroupSeparationX":{"type":"integer","minimum":0,"maximum":256}}}
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false
+            }
+          ]
+        },
+        "materializedStamp": {
+          "description": "WG45-PSC (worldgen45-psc-v1): required for, and only allowed on, sourceType materializedStamp. Pin of a build-step materialized stamp artifact (resolved and embedded by the B1 compiler) and its translation-only placement inside scope.bounds.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "artifactId",
+            "contentHash",
+            "sourcePipelineDefinitionHash",
+            "placement"
+          ],
+          "properties": {
+            "artifactId": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "contentHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "sourcePipelineDefinitionHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "placement": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "policy",
+                "anchor"
+              ],
+              "properties": {
+                "policy": {
+                  "const": "worldgen45-psc-translate-v1"
+                },
+                "anchor": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pipelineBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pipelineRef",
+        "inputBindings"
+      ],
+      "properties": {
+        "pipelineRef": {
+          "$ref": "#/$defs/qualifiedRef"
+        },
+        "inputBindings": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,63}(\\.[a-z0-9][a-z0-9_-]{0,63})?$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "source"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*\\.[a-z0-9][a-z0-9_-]{0,63}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "stableProfileId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._:-]{0,159}$"
+    },
+    "landmarkCollisionExclusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protectedRoute", "blockingObjects", "existingLandmarks", "semanticOwners"],
+      "properties": {
+        "protectedRoute": { "const": true },
+        "blockingObjects": { "const": true },
+        "existingLandmarks": { "const": true },
+        "semanticOwners": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": { "enum": ["K1", "K2"] }
+        }
+      }
+    },
+    "landmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "class", "requiredness", "candidatePolicy", "placementPolicy", "approachCellRule",
+        "collisionExclusion", "minimumRouteRelation", "evidenceIdentity"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/stableProfileId" },
+        "class": { "enum": ["primary", "secondary", "minor"] },
+        "requiredness": { "enum": ["required", "optional"] },
+        "candidatePolicy": { "enum": ["nearest-reachable", "seeded-reachable", "route-adjacent-reachable"] },
+        "placementPolicy": { "const": "passable-object-marker" },
+        "approachCellRule": { "const": "cardinal-adjacent-walkable" },
+        "collisionExclusion": { "$ref": "#/$defs/landmarkCollisionExclusion" },
+        "minimumRouteRelation": {
+          "enum": [
+            "spawn-reachable", "approach-on-protected-route", "landmark-adjacent-to-protected-route",
+            "same-spawn-reachable-component"
+          ]
+        },
+        "evidenceIdentity": { "$ref": "#/$defs/stableProfileId" }
+      }
+    },
+    "landmarkPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "landmarks"],
+      "properties": {
+        "schemaVersion": { "const": "mme-landmark-policy-v1" },
+        "landmarks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 72,
+          "items": { "$ref": "#/$defs/landmark" }
+        }
+      }
+    },
+    "routeRequirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimumReachableProtectedRouteCells", "minimumProtectedRouteComponents", "minimumProtectedRouteBranchPoints"
+      ],
+      "properties": {
+        "minimumReachableProtectedRouteCells": { "type": "integer", "minimum": 0, "maximum": 16384 },
+        "minimumProtectedRouteComponents": { "type": "integer", "minimum": 0, "maximum": 16384 },
+        "minimumProtectedRouteBranchPoints": { "type": "integer", "minimum": 0, "maximum": 16384 }
+      }
+    },
+    "explorationProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "profileId", "archetypeId", "routeRequirements", "requiredLandmarkIds"],
+      "properties": {
+        "schemaVersion": { "const": "mme-exploration-profile-v1" },
+        "profileId": { "$ref": "#/$defs/stableProfileId" },
+        "archetypeId": { "$ref": "#/$defs/stableProfileId" },
+        "routeRequirements": { "$ref": "#/$defs/routeRequirements" },
+        "requiredLandmarkIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 72,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/stableProfileId" }
+        }
+      }
+    },
+    "depthFloorProgression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["floorIndex", "routeMilestoneId", "requiredLandmarkIds"],
+      "properties": {
+        "floorIndex": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "routeMilestoneId": { "$ref": "#/$defs/stableProfileId" },
+        "requiredLandmarkIds": {
+          "type": "array",
+          "maxItems": 72,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/stableProfileId" }
+        }
+      }
+    },
+    "depthProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "profileId", "modelId", "floorProgression", "b4Metadata"],
+      "properties": {
+        "schemaVersion": { "const": "mme-depth-profile-v1" },
+        "profileId": { "$ref": "#/$defs/stableProfileId" },
+        "modelId": { "$ref": "#/$defs/stableProfileId" },
+        "floorProgression": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/depthFloorProgression" }
+        },
+        "b4Metadata": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["progressionKey", "floorIndexBase", "carriesLandmarkEvidence", "carriesProtectedRouteEvidence"],
+          "properties": {
+            "progressionKey": { "$ref": "#/$defs/stableProfileId" },
+            "floorIndexBase": { "const": 1 },
+            "carriesLandmarkEvidence": { "const": true },
+            "carriesProtectedRouteEvidence": { "const": true }
+          }
+        }
+      }
+    }
+  }
+}

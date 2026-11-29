@@ -1,0 +1,68 @@
+[
+  {
+    "id": "t07-w01-world",
+    "name": "Old Capital on the River Plain",
+    "description": "Old Capital on the River Plain",
+    "landmass": "t07-w01-landmass",
+    "fields": [
+      {
+        "type": "environmentalField",
+        "resource": "t07-w01-elevation"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "t07-w01-temperature"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "t07-w01-moisture"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "t07-w01-continentality"
+      },
+      {
+        "type": "environmentalField",
+        "resource": "t07-w01-roughness"
+      }
+    ],
+    "architecture": "worldgen-biomes:continental",
+    "biomeArchitecture": "t07-w01-ecology",
+    "networks": [
+      "t07-w01-k1-river",
+      "t07-w01-k1-watershed"
+    ],
+    "ecotones": [],
+    "backend": {
+      "mode": "fixed",
+      "cacheLimit": 3
+    },
+    "settlementIntent": {
+      "type": "settlement-intent",
+      "bounds": {
+        "x": -31,
+        "y": -31,
+        "width": 62,
+        "height": 62
+      },
+      "anchors": [
+        {
+          "id": "civic-heart",
+          "x": 11,
+          "y": 0,
+          "role": "civic",
+          "weight": 2
+        },
+        {
+          "id": "river-gate",
+          "x": -9,
+          "y": -14,
+          "role": "entrance",
+          "weight": 1
+        }
+      ],
+      "definitionHash": "t07-w01-intent",
+      "settlementIntentHash": "t07-w01-intent-hash"
+    }
+  }
+]

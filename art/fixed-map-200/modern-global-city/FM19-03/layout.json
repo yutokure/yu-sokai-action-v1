@@ -1,0 +1,536 @@
+{
+  "format": "fixed-map-200-layout-v1",
+  "canonicalId": "FM19-03",
+  "id": "fm19-03",
+  "name": "高層ビル街",
+  "description": "高層ビルの足元を縫う歩行者専用の谷。青い舗装帯が折れ、白い楕円形の彫刻広場へ導く。高低差は舗装の構図として表現する。",
+  "tags": [
+    "fixed-map-200",
+    "fm-19",
+    "modern-global-city",
+    "outdoor"
+  ],
+  "visualScene": "fm19-03-light",
+  "legend": {
+    "floor": {
+      "s": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#ddd9c6"
+        }
+      },
+      "i": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-concrete",
+        "appearance": {
+          "tint": "#f1eee0"
+        }
+      },
+      "g": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#d6b968"
+        }
+      },
+      "u": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "surface-polished-stone",
+        "appearance": {
+          "tint": "#6a9fa9"
+        }
+      }
+    },
+    "wall": {
+      "#": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-concrete",
+        "appearance": {
+          "tint": "#657285"
+        }
+      },
+      "G": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-metal",
+        "appearance": {
+          "tint": "#6393aa"
+        }
+      },
+      "X": {
+        "materialSet": "yu-standard-tiles:standard-materials",
+        "material": "wall-metal",
+        "appearance": {
+          "tint": "#303d56"
+        }
+      }
+    },
+    "object": {
+      "A": {
+        "asset": "core:obstacle-park-bench",
+        "collision": "blocking"
+      },
+      "G": {
+        "asset": "core:obstacle-street-kiosk",
+        "collision": "blocking"
+      },
+      "H": {
+        "asset": "core:obstacle-hydroponic-planter",
+        "collision": "blocking"
+      },
+      "J": {
+        "asset": "core:obstacle-polygon-sculpture",
+        "collision": "blocking"
+      },
+      "L": {
+        "asset": "core:obstacle-broadleaf-tree",
+        "collision": "blocking"
+      }
+    },
+    "decoration": {
+      "A": {
+        "asset": "core:decor-street-lamp"
+      },
+      "F": {
+        "asset": "core:decor-security-camera"
+      },
+      "Q": {
+        "asset": "core:decor-floor-guidance"
+      }
+    }
+  },
+  "package": {
+    "id": "fixed-map-200-fm19",
+    "name": "Fixed Map 200 — Modern Global City",
+    "version": "0.1.0",
+    "author": "Yu Sokai Action Project",
+    "description": "FM-19 isolated content candidate; ten overseas public spaces. Production certification blocked by FM-07.",
+    "features": [
+      "core-procedural-assets-v1"
+    ],
+    "imports": [
+      {
+        "pack": "yu-standard-tiles",
+        "version": "^1.1.0",
+        "required": true,
+        "allow": [
+          "materialSet:standard-materials"
+        ]
+      }
+    ]
+  },
+  "scene": {
+    "id": "fm19-03-light",
+    "name": "高層ビル街 — atmosphere",
+    "coreStyle": {
+      "theme": "core:scene-modern-metropolis",
+      "decorationDensity": 0
+    },
+    "lighting": {
+      "ambientColor": "#e2edf5",
+      "ambientIntensity": 0.88,
+      "lights": [
+        {
+          "x": 21.5,
+          "y": 23.5,
+          "radius": 5,
+          "color": "#d8efff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 34.5,
+          "y": 19.5,
+          "radius": 5,
+          "color": "#d8efff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 21.5,
+          "y": 43.5,
+          "radius": 5,
+          "color": "#d8efff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 35.5,
+          "y": 37.5,
+          "radius": 5,
+          "color": "#d8efff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 26.5,
+          "y": 54.5,
+          "radius": 5,
+          "color": "#d8efff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        },
+        {
+          "x": 37.5,
+          "y": 49.5,
+          "radius": 5,
+          "color": "#d8efff",
+          "intensity": 0.36,
+          "falloff": "smooth"
+        }
+      ]
+    },
+    "colorGrading": [
+      {
+        "type": "contrast",
+        "strength": 0.1
+      },
+      {
+        "type": "light-bloom",
+        "strength": 0.04,
+        "blur": 1
+      },
+      {
+        "type": "vignette",
+        "strength": 0.12
+      }
+    ]
+  },
+  "review": {
+    "sizeTier": "L",
+    "spatialStructure": [
+      "Layered",
+      "Landmark Chain"
+    ],
+    "densityClass": "low",
+    "primaryLandmark": "Sunken-looking oval sculpture court between staggered tower footprints (single-level paving)",
+    "themeStatement": "高層ビルの足元を縫う歩行者専用の谷。青い舗装帯が折れ、白い楕円形の彫刻広場へ導く。高低差は舗装の構図として表現する。",
+    "firstView": "ビルの暗い基壇の間に細い青色の歩行帯。",
+    "sightline": "Staggered masses alternately hide and reveal the white oval court.",
+    "mainRoute": "South pedestrian canyon → oval court → dogleg → north exit.",
+    "gameplayMovementSpace": "A broad court links two offset avenues; clear lateral detours around the sculpture.",
+    "decorationPlan": "Security camera at tower service edge; floor guidance only at the bend, lamps on court perimeter.",
+    "materialLanguage": "Blue-gray glass walls, pale stone ground, blue route ribbon and a gold sculptural plinth.",
+    "lightingIntent": "Cool daylight and warm pedestrian-scale route lamps.",
+    "distinctiveVisualHook": "White oval breathing space inside a vertical dark urban canyon.",
+    "distinctionFromOtherNine": "Tall narrow footprint, offset axes, quiet corporate open space.",
+    "primaryLandmarkBounds": [
+      19,
+      34,
+      37,
+      48
+    ],
+    "anchors": {
+      "entry": {
+        "x": 31,
+        "y": 57,
+        "label": "Authored arrival / interior transition staging"
+      },
+      "primaryLandmarkAccess": {
+        "x": 28,
+        "y": 43,
+        "label": "Primary landmark approach"
+      },
+      "exit": {
+        "x": 26,
+        "y": 4,
+        "label": "Return/transition staging (not a new runtime portal)"
+      },
+      "secondaryLandmarks": [
+        {
+          "id": "secondary",
+          "x": 46,
+          "y": 19,
+          "label": "Supporting landmark approach"
+        }
+      ],
+      "activityZones": [
+        {
+          "id": "runtime-spawn",
+          "x": 29,
+          "y": 31,
+          "label": "Expected centre-nearest runtime spawn"
+        }
+      ],
+      "quietZones": [
+        {
+          "id": "quiet",
+          "x": 24,
+          "y": 51,
+          "label": "Quiet public-space pocket"
+        }
+      ]
+    },
+    "requiredConnections": [
+      [
+        "entry",
+        "primaryLandmarkAccess"
+      ],
+      [
+        "primaryLandmarkAccess",
+        "exit"
+      ],
+      [
+        "entry",
+        "secondary"
+      ],
+      [
+        "entry",
+        "quiet"
+      ],
+      [
+        "runtime-spawn",
+        "entry"
+      ]
+    ],
+    "protectedRoutes": [
+      {
+        "id": "entry-to-primaryLandmarkAccess",
+        "from": "entry",
+        "to": "primaryLandmarkAccess",
+        "waypoints": [
+          [
+            31,
+            57
+          ],
+          [
+            28,
+            57
+          ],
+          [
+            28,
+            43
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "South pedestrian canyon → oval court → dogleg → north exit."
+      },
+      {
+        "id": "primaryLandmarkAccess-to-exit",
+        "from": "primaryLandmarkAccess",
+        "to": "exit",
+        "waypoints": [
+          [
+            28,
+            43
+          ],
+          [
+            27,
+            43
+          ],
+          [
+            27,
+            38
+          ],
+          [
+            26,
+            38
+          ],
+          [
+            26,
+            4
+          ]
+        ],
+        "minWidth": 2,
+        "purpose": "South pedestrian canyon → oval court → dogleg → north exit."
+      }
+    ],
+    "intendedEnclosures": [],
+    "audioIntent": {
+      "binding": null,
+      "reason": "No modern-city audio export in declared dependency; retain host music policy. No invented audio ID or duplicate media."
+    }
+  },
+  "terrain": [
+    "##########################################################",
+    "#ssssssssssssssssssssssuuuuuuuussssssssssssssssssssssssss#",
+    "#sXXXXXXXXXXXXXXXXXXXssuuuuuuuusssssGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXXXXXXXXXXXXXXXXXXXssuuuuuuuusssssGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXGGGGGGGGGGGGGGGGGXssuuuuuuuusssssGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXXXXXXXXXXXXXXXXXXXssuuuuuuuusssssGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXXXXXXXXXXXXXXXXXXXssuuuuuuuusssssGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXXXXXXXXXXXXXXXXXXXssuuuuuuuusssssGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXXXXXXXXXXXXXXXXXXXssuuuuuuuusssssGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXGGGGGGGGGGGGGGGGGXssuuuuuuuusssssGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXXXXXXXXXXXXXXXXXXXssuuuuuuuusssssGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXXXXXXXXXXXXXXXXXXXssuuuuuuuusssssGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXXXXXXXXXXXXXXXXXXXssuuuuuuuusssssGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXXXXXXXXXXXXXXXXXXXssuuuuuuuusssssGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXGGGGGGGGGGGGGGGGGXssuuuuuuuusssssGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXXXXXXXXXXXXXXXXXXXssuuuuuuuussssssssssssssssssssssssss#",
+    "#sXXXXXXXXXXXXXXXXXXXssuuuuuuuussssssssssssssssssssssssss#",
+    "#sXXXXXXXXXXXXXXXXXXXssuuuuuuuussssssssssssssssssssssssss#",
+    "#sXXXXXXXXXXXXXXXXXXXssuuuuuuuussssssssssssssssssssssssss#",
+    "#sXGGGGGGGGGGGGGGGGGXssuuuuuuuussssssssssssssssssssssssss#",
+    "#sXGGXGGXGGXGGXGGXGGXssuuuuuuuussssssssssssssssssssssssss#",
+    "#ssssssssssssssssssssssuuuuuuuussssssssssssssssssssssssss#",
+    "#ssssssssssssssssssssssuuuuuuuussssssssssssssssssssssssss#",
+    "#ssssssssssssssssssssssuuuuuuuussssssssXXXXXXXXXXXXXXXXXs#",
+    "#ssssssssssssssssssssssuuuuuuuussssssssXXXXXXXXXXXXXXXXXs#",
+    "#ssssssssssssssssssssssuuuuuuuuuuuuusssXGGGGGGGGGGGGGGGXs#",
+    "#sGGGGGGGGGGGGGGGssssssuuuuuuuuuuuuusssXXXXXXXXXXXXXXXXXs#",
+    "#sGGGGGGGGGGGGGGGssssssuuuuuuuuuuuuusssXXXXXXXXXXXXXXXXXs#",
+    "#sGGGGGGGGGGGGGGGssssssuuuuuuuuuuuuusssXXXXXXXXXXXXXXXXXs#",
+    "#sGGGGGGGGGGGGGGGsssssssuuuuuuuuuuuusssXXXXXXXXXXXXXXXXXs#",
+    "#sGGGGGGGGGGGGGGGsssssssuuuuuuuuuuuusssXGGGGGGGGGGGGGGGXs#",
+    "#sGGGGGGGGGGGGGGGsssssssuuuuuuuuuuuusssXXXXXXXXXXXXXXXXXs#",
+    "#sGGGGGGGGGGGGGGGsssssssssssuuuuuuuusssXXXXXXXXXXXXXXXXXs#",
+    "#sGGGGGGGGGGGGGGGsssssssssssuuuuuuuusssXXXXXXXXXXXXXXXXXs#",
+    "#sGGGGGGGGGGGGGGGssssssssiiiiiiuuuuusssXXXXXXXXXXXXXXXXXs#",
+    "#sGGGGGGGGGGGGGGGsssssiiiiiiiiiiiiuusssXGGGGGGGGGGGGGGGXs#",
+    "#sGGGGGGGGGGGGGGGssssiiiiiiiiiiiiiiusssXXXXXXXXXXXXXXXXXs#",
+    "#sGGGGGGGGGGGGGGGsssiiiiiiggggiiiiiisssXXXXXXXXXXXXXXXXXs#",
+    "#sGGGGGGGGGGGGGGGsssiiiiggggggggiiiisssXXXXXXXXXXXXXXXXXs#",
+    "#sGGGGGGGGGGGGGGGssiiiiggggggggggiiiissXXXXXXXXXXXXXXXXXs#",
+    "#sGGGGGGGGGGGGGGGssiiiiggggggggggiiiissXGGGGGGGGGGGGGGGXs#",
+    "#sGGGGGGGGGGGGGGGssiiiiggggggggggiiiissXXXXXXXXXXXXXXXXXs#",
+    "#ssssssssssssssssssiiiiggggggggggiiiissXXXXXXXXXXXXXXXXXs#",
+    "#sssssssssssssssssssiiiiggggggggiiiisssXXXXXXXXXXXXXXXXXs#",
+    "#sssssssssssssssssssiiiiiiggggiiiiiisssXXXXXXXXXXXXXXXXXs#",
+    "#ssssssssssssssssssssiiiiiiiiiiiiiiusssXGGGGGGGGGGGGGGGXs#",
+    "#sssssssssssssssssssssiiiiiiiiiiiiuusssXGGXGGXGGXGGXGGXXs#",
+    "#ssssssssssssssssssssssssiiiiiiuuuuusssssssssssssssssssss#",
+    "#sXXXXXXXXXXXXXXXXXXXsssssssuuuuuuuusssssssssssssssssssss#",
+    "#sXXXXXXXXXXXXXXXXXXXsssssssuuuuuuuusssssssssssssssssssss#",
+    "#sXGGGGGGGGGGGGGGGGGXsssssssuuuuuuuusssssssssssssssssssss#",
+    "#sXXXXXXXXXXXXXXXXXXXsssssssuuuuuuuusssssssssssssssssssss#",
+    "#sXXXXXXXXXXXXXXXXXXXsssssssuuuuuuuuGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXXXXXXXXXXXXXXXXXXXsssssssuuuuuuuuGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXXXXXXXXXXXXXXXXXXXsssssssuuuuuuuuGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXGGGGGGGGGGGGGGGGGXsssssssuuuuuuuuGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXXXXXXXXXXXXXXXXXXXsssssssuuuuuuuuGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXXXXXXXXXXXXXXXXXXXsssssssuuuuuuuuGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXXXXXXXXXXXXXXXXXXXsssssssuuuuuuuuGGGGGGGGGGGGGGGGGGGGs#",
+    "#sXGGXGGXGGXGGXGGXGGXsssssssuuuuuuuuGGGGGGGGGGGGGGGGGGGGs#",
+    "#sssssssssssssssssssssssssssuuuuuuuusssssssssssssssssssss#",
+    "##########################################################"
+  ],
+  "objects": [
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "...............................................G..........",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "...................H......................................",
+    "..........................................................",
+    "..............................A...........................",
+    "..........................................................",
+    "..........................................................",
+    "..........................J...............................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    ".......................A..................................",
+    "...................................H......................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    ".....................L....................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    ".........................................................."
+  ],
+  "decorations": [
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..................................A.......................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    ".....................A....................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    ".....................................F....................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "...................................A......................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    ".....................A....................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "...............................Q..........................",
+    ".....................................A....................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................A...............................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    "..........................................................",
+    ".........................................................."
+  ]
+}

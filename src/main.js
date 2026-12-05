@@ -88,7 +88,7 @@ import { guideArticleLink } from "./guide/runtime-catalog.js";
 import {
   playerLabel, visibleWorldName, floorChapterLabel, generationDisplayName, generationDisplayAliases, generationDisplayGroup, generationDisplayDescription, setModDisplayPackLookup
 } from './ui-display-names.js';
-import { musicPlayerLayout, hitMusicPlayer, musicMenuTarget, restoreMusicListIndex, musicControlDisabled, paintMusicRows, musicSoundDetails, musicTransportAction, musicAnalysisProgressView, musicSelectedAnalysisText } from "./audio3/music-player-view.js";
+import { musicPlayerLayout, hitMusicPlayer, musicMenuTarget, restoreMusicListIndex, musicControlDisabled, paintMusicRows, musicSoundDetails, musicTransportAction, musicAnalysisProgressView, musicSelectedAnalysisText, musicFailureView } from "./audio3/music-player-view.js";
 import { assertMod3PackCount, MOD3_PACK_ID_PATTERN } from './mods3/pack-identity.js';
 import { createMMEEntryUI } from './mme-entry-ui.js';
 import { isMMELogicalWorldEntry } from './mme-catalog-marker.js';
@@ -631,10 +631,19 @@ import { createWorkshopColorDialog } from "./workshop/color-dialog.js";
 import { drawPopitIcon } from "./workshop/popit-icons.js";
 import "./localization/ja-workshop-stairs.js";
 import { handleDialogPad, newRunImpact, requestNewRun, requestSaveDecision } from "./menu-dialog.js";
-import { RESULT_RETURN, RECOVERY_RETURN, SETTINGS_CATEGORIES, NUMERIC_BUTTONS, numericDigitAt,
+import { RESULT_RETURN, RECOVERY_RETURN, SETTINGS_CATEGORIES, SETTINGS_PANEL, NUMERIC_BUTTONS, numericDigitAt,
   settingsPageIndices as menuSettingsPageIndices } from "./support-screen-layout.js";
 import { acceptMenuAction, drawMenuPlate as paintMenuPlate, drawMenuMarker, drawMenuTab as paintMenuTab } from "./menu-ui.js";
 import { createSettingsView, drawResultScreen, drawSettingsScreen } from "./support-screen-view.js";
+import {
+  DEFAULT_GUIDE_GAP,
+  guideButtonCssPlacement,
+  guideButtonReserve,
+  guideButtonViewSize,
+  placeGuideButton,
+  topInsetForReserve
+} from "./guide-button-layout.js";
+import { applyMenuScroll, menuRects as workshopMenuLayout, menuScrollStride } from "./workshop-menu-layout.js";
 import { confirmRunResult, presentRunResult } from "./result-presentation.js";
 import {
   addRunExperience,
@@ -12413,6 +12422,9 @@ function activateMusicControl(id, direction = 0, operationId = null) {
   if (blocked) {
     if (id === "play") state.musicMessage = t("music-display.enable-to-play");
     if (id === "unlink") state.musicMessage = t("music-display.no-folder-to-unlink");
+    // DSR-05/06: a blocked retry still explains what the user can do instead of
+    // silently doing nothing (the failure view owns the guidance text).
+    if (id === "retry") state.musicMessage = musicFailureView(transport)?.guidance || t("music.failure.guidance-unknown");
     return Promise.resolve(false);
   }
   return userMenuAction(() => runMusicControl(id, direction, operationId));
@@ -12459,6 +12471,17 @@ async function runMusicControl(id, direction, operationId) {
     }
     if (!musicReadViewSnapshot("activeAudio")?.playing) clearMusicBypassForExplicitAction();
     await musicPlayer.togglePlayback();
+  }
+  else if (id === "retry") {
+    // DSR-05/06: explicit same-track retry. The runtime owns the attempt identity:
+    // it cancels and awaits the superseded attempt, allocates a new attempt id and
+    // keeps the permanent quarantine (SourceHealth) intact, so this path only has
+    // to name the failed track and report the guidance the failure view exposes.
+    const failure = musicFailureView(musicReadViewSnapshot("transport"));
+    clearMusicBypassForExplicitAction();
+    state.musicMessage = t("music.failure.retry-started");
+    const retried = await musicPlayer.retryFailedTrack(failure?.trackId ?? null).catch(() => false);
+    if (!retried) state.musicMessage = failure?.guidance || t("music.failure.guidance-unknown");
   }
   else if (id === "next") {
     clearMusicBypassForExplicitAction();
@@ -14027,6 +14050,10 @@ modeGuideButton.addEventListener("click", () => {
 });
 let modeGuideView = {};
 canvas.after(modeGuideButton);
+// Viewport, safe-area and orientation changes invalidate the measured guide box.
+addEventListener("resize", resetModeGuideGeometry);
+addEventListener("orientationchange", resetModeGuideGeometry);
+globalThis.visualViewport?.addEventListener?.("resize", resetModeGuideGeometry);
 let challengeRun = null;
 let challengePayload = readChallengeSave();
 let challengeSelection = CHALLENGE_FIRST_DUNGEON;
@@ -14433,10 +14460,199 @@ function openContextualGuide(options) {
   return userMenuAction(() => openPlayerGuide(mode.articleId, anchor, options));
 }
 
+// ---------------------------------------------------------------------------
+// Player's-guide shortcut placement (DSR-03 / issue #4).
+//
+// The guide button is DOM layered over the 1280x720 canvas. Its CSS size is a
+// fixed 44 CSS px touch target, so on Android/small viewports it covers far more
+// canvas than the old fixed top-right slot assumed. The canvas screens own their
+// own layouts, so:
+//   - the reserve box is measured from the real button and kept per screen,
+//   - settings and the My World menus reserve their top band (their layout
+//     functions read `modeGuideLayoutInset()`),
+//   - every other canvas screen reports its interactive rectangles and the box
+//     takes the first free corner (no blanket fixed margin anywhere),
+//   - screens with a DOM header (MME hub / BlockDim) keep the header ownership
+//     and no inline placement is applied.
+// The reserve is dropped as soon as the button hides or changes owner, so a
+// screen transition never leaves stale reserved space behind.
+const MODE_GUIDE_VIEW = Object.freeze({ width: VIEW_WIDTH, height: VIEW_HEIGHT });
+let modeGuideGeometry = null;
+let modeGuideReserveBox = null;
+let modeGuidePlacementKey = "";
+
+function resetModeGuideGeometry() {
+  modeGuideGeometry = null;
+  modeGuideReserveBox = null;
+  modeGuidePlacementKey = "";
+  modeGuideView = {};
+}
+
+function modeGuideCanvasGeometry() {
+  const bounds = canvas.getBoundingClientRect();
+  if (!(bounds.width > 0 && bounds.height > 0)) return null;
+  if (modeGuideGeometry && modeGuideGeometry.width === bounds.width && modeGuideGeometry.height === bounds.height) {
+    return modeGuideGeometry;
+  }
+  const style = getComputedStyle(document.documentElement);
+  const cssValue = name => {
+    const parsed = Number.parseFloat(style.getPropertyValue(name));
+    return Number.isFinite(parsed) ? parsed : 0;
+  };
+  const scaleX = VIEW_WIDTH / bounds.width;
+  const scaleY = VIEW_HEIGHT / bounds.height;
+  modeGuideGeometry = {
+    width: bounds.width,
+    height: bounds.height,
+    safe: {
+      top: cssValue("--safe-top") * scaleY,
+      right: cssValue("--safe-right") * scaleX,
+      bottom: cssValue("--safe-bottom") * scaleY,
+      left: cssValue("--safe-left") * scaleX
+    }
+  };
+  return modeGuideGeometry;
+}
+
+function modeGuideButtonSize() {
+  const geometry = modeGuideCanvasGeometry();
+  if (!geometry || modeGuideButton.hidden) return null;
+  // Measuring is the only DOM read on the hot path; redo it only when the label
+  // changed (locale / input method) or the viewport was reset on resize.
+  if (!geometry.measured || geometry.measured.text !== modeGuideButton.textContent) {
+    const rect = modeGuideButton.getBoundingClientRect();
+    geometry.measured = { text: modeGuideButton.textContent, width: rect.width, height: rect.height };
+  }
+  const size = guideButtonViewSize({
+    width: geometry.measured.width, height: geometry.measured.height,
+    shellWidth: geometry.width, shellHeight: geometry.height,
+    viewWidth: VIEW_WIDTH, viewHeight: VIEW_HEIGHT
+  });
+  if (!size) return null;
+  return { ...size, safe: geometry.safe, shellWidth: geometry.width, shellHeight: geometry.height };
+}
+
+/** Reserved canvas band for the guide button, or 0 when it is absent. */
+function modeGuideLayoutInset(contentX, contentWidth) {
+  if (!modeGuideReserveBox) return 0;
+  return topInsetForReserve({
+    reserve: modeGuideReserveBox,
+    contentX,
+    contentWidth,
+    view: MODE_GUIDE_VIEW,
+    gap: DEFAULT_GUIDE_GAP
+  });
+}
+
+function modeGuideOccupiedRects() {
+  try {
+    if (state.screen === "settings") {
+      const view = currentSettingsView();
+      return [view.tabs, view.rows, [view.returnButton], [view.previous, view.next]].flat().filter(Boolean);
+    }
+    if (state.screen === "workshop") {
+      if (!workshop) return [];
+      const rows = workshopRows();
+      return [
+        ...workshopHudButtons(),
+        ...(workshop.panel ? workshopMenuRects(rows) : []),
+        workshopPanelCompletion(), workshopPanelBackButton(), WORKSHOP_TRANSITION_CANCEL
+      ].filter(Boolean);
+    }
+    if (Object.hasOwn(playerMenuTitles, state.screen)) return playerMenuRects(playerMenuItems());
+    if (state.screen === "detail") {
+      return [...DETAIL_TABS_RECTS, DETAIL_BACK, DETAIL_TYPE_SOURCE, DETAIL_DESCRIPTION_OPEN, DETAIL_SOLO_TYPE];
+    }
+    if (activePackageScreen()) {
+      const shift = state.screen === "mod-manager" ? -TITLE_MENU_OFFSET : 0;
+      const packages = mod3PackageManager.snapshot({ includeRestoreOnly: false }).packages;
+      const menu = currentModMenu();
+      const buttons = packageMenuControls(packages[menu.modManagerIndex], state.screen === "sandbox");
+      return [
+        ...buttons.map(button => ({ ...button, x: button.x + shift })),
+        ...packageListRects(packages.length, menu.modManagerIndex).map(row => ({ ...row, x: row.x + shift }))
+      ];
+    }
+    if (state.screen === "music-player") {
+      const layout = currentMusicPlayerLayout();
+      return [layout.header, layout.tabs, [layout.back], layout.controls, layout.tracks, layout.folders].flat().filter(Boolean);
+    }
+    if (isMusicEffectPage(state.screen)) {
+      const layout = musicEffectLayout();
+      return [{ x: 98, y: 20, w: 1103, h: 90 }, [layout.previous, layout.next], layout.visible].flat().filter(Boolean);
+    }
+  } catch {
+    // A placement helper must never break a frame; fall back to "nothing known".
+    return [];
+  }
+  return [];
+}
+
+function applyModeGuidePlacement(placement, size) {
+  if (!placement) return;
+  const css = guideButtonCssPlacement({
+    placement,
+    view: MODE_GUIDE_VIEW,
+    shellWidth: size.shellWidth,
+    shellHeight: size.shellHeight
+  });
+  if (!css) return;
+  modeGuideButton.style.top = `${css.top.toFixed(2)}px`;
+  if (css.anchor === "right") {
+    modeGuideButton.style.right = `${css.side.toFixed(2)}px`;
+    modeGuideButton.style.left = "auto";
+  } else {
+    modeGuideButton.style.left = `${css.side.toFixed(2)}px`;
+    modeGuideButton.style.right = "auto";
+  }
+  modeGuideButton.dataset.guidePlacement = placement.overlaps?.length ? "overlap" : "free";
+}
+
+function clearModeGuidePlacement() {
+  modeGuideButton.style.top = "";
+  modeGuideButton.style.left = "";
+  modeGuideButton.style.right = "";
+  delete modeGuideButton.dataset.guidePlacement;
+  modeGuideReserveBox = null;
+  modeGuidePlacementKey = "";
+}
+
+function syncModeGuidePlacement(available) {
+  if (!available || modeGuideButton.hidden || modeGuideButton.parentElement !== canvas.parentElement) {
+    clearModeGuidePlacement();
+    return;
+  }
+  const size = modeGuideButtonSize();
+  if (!size) return;
+  const reserve = guideButtonReserve({ view: MODE_GUIDE_VIEW, size, safe: size.safe });
+  if (!reserve) return;
+  // Layout owners read this while drawing, so it must be current even when the
+  // placement itself is unchanged.
+  modeGuideReserveBox = reserve;
+  const key = [
+    state.screen, workshop?.panel ?? "", workshop?.focus ?? "", state.settingsPage, state.settingsFocus,
+    state.lastInput, workspaceMenuSignature(), Math.round(size.w), Math.round(size.h)
+  ].join("|");
+  if (key === modeGuidePlacementKey) return;
+  modeGuidePlacementKey = key;
+  const placement = placeGuideButton({
+    reserve, view: MODE_GUIDE_VIEW, safe: size.safe, occupied: modeGuideOccupiedRects(), gap: DEFAULT_GUIDE_GAP
+  });
+  applyModeGuidePlacement(placement, size);
+}
+
+function workspaceMenuSignature() {
+  if (state.screen === "music-player") return `${state.musicPage}:${state.musicTrackIndex}:${state.musicFolderIndex}`;
+  if (Object.hasOwn(playerMenuTitles, state.screen)) return playerMenuItems().length;
+  if (activePackageScreen()) return currentModMenu().modManagerIndex;
+  return "";
+}
+
 function syncModeGuideButton(nativePanel) {
   const mode = currentModeGuide();
   if (!mode) {
     if (modeGuideButton.isConnected && !modeGuideButton.hidden) modeGuideButton.hidden = true;
+    clearModeGuidePlacement();
     return;
   }
   const host = nativePanel?.querySelector("header") ?? canvas.parentElement;
@@ -14445,16 +14661,25 @@ function syncModeGuideButton(nativePanel) {
     : state.lastInput === "touch" ? null : "F1";
   if (modeGuideView.host === host && modeGuideView.mode === mode && modeGuideView.locale === locale
       && modeGuideView.shortcut === shortcut) {
-    if (!modeGuideView.available || !modeGuideButton.hidden) return;
-    modeGuideButton.hidden = false;
+    if (!modeGuideView.available) {
+      if (!modeGuideButton.hidden) modeGuideButton.hidden = true;
+      clearModeGuidePlacement();
+      return;
+    }
+    if (modeGuideButton.hidden) modeGuideButton.hidden = false;
+    syncModeGuidePlacement(true);
     return;
   }
   const available = guideArticleLink(mode.articleId, null, locale);
   modeGuideView = { host, mode, locale, shortcut, available };
   modeGuideButton.hidden = !available;
-  if (!available) return;
+  if (!available) {
+    clearModeGuidePlacement();
+    return;
+  }
   if (modeGuideButton.parentElement !== host) host.insertBefore(modeGuideButton, nativePanel?.querySelector(".tutorial-mode-notice") ?? null);
   modeGuideButton.textContent = shortcut ? t("tutorial.mode.guide-shortcut", { shortcut }) : t("tutorial.menu.guide");
+  syncModeGuidePlacement(true);
 }
 
 function drawWorkshopTutorialObjective() {
@@ -17971,6 +18196,7 @@ function setWorkshopPanel(panel) {
     }
   }
   if (!owner.panel && ["popit", "properties"].includes(panel)) owner.focus = 0;
+  if (owner.panel !== panel || owner.focusPanelKey !== key) owner.menuScroll = null;
   owner.panel = panel;
   syncWorkshopTextField();
   return true;
@@ -20250,33 +20476,50 @@ function updateWorkshopClock(dt) {
   }
 }
 
-function workshopCatalogRects(rows) {
-  const pane = { x: VIEW_WIDTH - 530, width: 500, y: 109 };
-  const columns = 2;
-  const controlCount = 4;
+// My World menus are drawn and hit-tested from one pure layout module. The
+// visible window is focus-anchored for keyboard/gamepad/wheel and scroll-anchored
+// while a touch drag owns the menu; `guideTopForWorkshopMenu()` keeps the rows
+// below the reserved player's-guide box when the DOM shortcut is on screen.
+function guideTopForWorkshopMenu(panel) {
+  const base = panel === "catalog" ? 109 : panel === "characters" ? 122 : 112;
   const touch = workshopUsesTouchLayout();
-  const visibleCount = touch ? 6 : 8;
-  const controlHeight = touch ? 82 : 51;
-  const controlGap = touch ? 5 : 4;
-  const selected = Math.max(0, workshop.focus - controlCount);
-  const first = Math.min(Math.floor(Math.max(0, rows.length - controlCount - visibleCount + 1) / columns) * columns,
-    Math.max(0, Math.floor((selected - visibleCount + columns) / columns) * columns));
-  const result = [];
-  const add = (row, index, rect) => {
-    if (!row) return;
-    const [label, action, asset] = row;
-    result.push({ label, action, asset, index, ...rect });
-  };
-  const width = (pane.width - 9) / columns;
-  for (let index = 0; index < controlCount; index++) {
-    add(rows[index], index, { x: pane.x + index % columns * (width + 9), y: pane.y + Math.floor(index / columns) * (controlHeight + controlGap), w: width, h: controlHeight });
+  let contentX;
+  let contentWidth;
+  if (panel === "catalog") {
+    contentX = VIEW_WIDTH - 530;
+    contentWidth = 500;
+  } else if (panel === "characters") {
+    contentX = (VIEW_WIDTH - 5 * (90 + 8) + 8) / 2;
+    contentWidth = 5 * (90 + 8) - 8;
+  } else if (workshop.editor && !["pause", "result"].includes(panel)) {
+    contentWidth = touch ? 422 : 320;
+    contentX = VIEW_WIDTH - contentWidth - 28;
+  } else {
+    contentX = (VIEW_WIDTH - 520) / 2;
+    contentWidth = 520;
   }
-  for (let i = 0; i < visibleCount; i++) {
-    const index = controlCount + first + i;
-    add(rows[index], index, { x: pane.x + i % columns * (width + 9), y: pane.y + 2 * (controlHeight + controlGap) + 2 + Math.floor(i / columns) * 94,
-      w: width, h: 86, card: true });
-  }
-  return result;
+  return Math.max(base, modeGuideLayoutInset(contentX, contentWidth));
+}
+
+function workshopMenuScrollStart(count) {
+  const scroll = workshop?.menuScroll;
+  if (!scroll || scroll.panel !== workshop.panel || scroll.count !== count || scroll.focus !== workshop.focus) return null;
+  return scroll.start;
+}
+
+function workshopStickerFlipsMenuLeft() {
+  if (!workshop.editor || ["pause", "result"].includes(workshop.panel)) return false;
+  if (!workshopStickerPickerActive()) return false;
+  const width = workshopUsesTouchLayout() ? 422 : 320;
+  const left = VIEW_WIDTH - width - 28;
+  return workshopStickerMarkers(workshopStickerTarget()).some(marker => marker.x >= left - 17);
+}
+
+function workshopCatalogRects(rows) {
+  return workshopMenuLayout({
+    panel: "catalog", rows, focus: workshop.focus, touch: workshopUsesTouchLayout(),
+    scrollStart: workshopMenuScrollStart(rows.length), top: guideTopForWorkshopMenu("catalog")
+  });
 }
 
 function workshopUsesTouchLayout() {
@@ -20284,34 +20527,36 @@ function workshopUsesTouchLayout() {
 }
 
 function workshopCharacterRects(rows) {
-  const columns = 5;
-  const visibleCount = columns * 5;
-  const start = Math.min(Math.ceil(Math.max(0, rows.length - visibleCount) / columns) * columns,
-    Math.max(0, Math.floor((workshop.focus - visibleCount + columns) / columns) * columns));
-  const width = 90;
-  const gap = 8;
-  const height = workshopUsesTouchLayout() ? 82 : 78;
-  const left = (VIEW_WIDTH - columns * (width + gap) + gap) / 2;
-  return rows.slice(start, start + visibleCount).map(([label, action], offset) => ({
-    label, action, index: start + offset, x: left + offset % columns * (width + gap),
-    y: 122 + Math.floor(offset / columns) * 85, w: width, h: height, character: label.length === 1
-  }));
+  return workshopMenuLayout({
+    panel: "characters", rows, focus: workshop.focus, touch: workshopUsesTouchLayout(),
+    scrollStart: workshopMenuScrollStart(rows.length), top: guideTopForWorkshopMenu("characters")
+  });
 }
 
 function workshopMenuRects(rows) {
-  if (workshop.panel === "characters") return workshopCharacterRects(rows);
-  if (workshop.panel === "catalog") return workshopCatalogRects(rows);
-  const side = workshop.editor && !["pause", "result"].includes(workshop.panel);
+  return workshopMenuLayout({
+    panel: workshop.panel, rows, focus: workshop.focus, touch: workshopUsesTouchLayout(),
+    scrollStart: workshopMenuScrollStart(rows.length), top: guideTopForWorkshopMenu(workshop.panel),
+    side: Boolean(workshop.editor) && !["pause", "result"].includes(workshop.panel),
+    stickerLeft: workshopStickerFlipsMenuLeft()
+  });
+}
+
+// Touch scrolling owns the visible window; the selected row is only pushed when
+// it would leave the window. Returns false at either end so callers can stop.
+function workshopScrollMenuWindow(direction) {
+  const rows = workshopRows();
+  const count = rows.length;
+  if (!count) return false;
   const touch = workshopUsesTouchLayout();
-  const width = side ? (touch ? 422 : 320) : 520;
-  let left = side ? VIEW_WIDTH - width - 28 : (VIEW_WIDTH - width) / 2;
-  if (side && workshopStickerPickerActive() && workshopStickerMarkers(workshopStickerTarget()).some(marker => marker.x >= left - 17)) {
-    left = 28;
-  }
-  const maximum = Math.min(touch ? 6 : 9, rows.length);
-  const start = clamp(workshop.focus - maximum + 1, 0, Math.max(0, rows.length - maximum));
-  return rows.slice(start, start + maximum).map(([label, action, asset], offset) =>
-    ({ label, action, asset, index: start + offset, x: left, y: 112 + offset * (touch ? 87 : 53), w: width, h: touch ? 82 : 49 }));
+  const result = applyMenuScroll({
+    panel: workshop.panel, focus: workshop.focus, count, touch,
+    scrollStart: workshopMenuScrollStart(count), direction
+  });
+  if (!result?.moved) return false;
+  workshop.focus = result.focus;
+  workshop.menuScroll = { panel: workshop.panel, count, focus: result.focus, start: result.start };
+  return true;
 }
 
 function workshopHudButtons() {
@@ -20320,13 +20565,16 @@ function workshopHudButtons() {
   const god = editor.mode === "god" && !workshop.formal;
   const pause = [t("workshop-flow.pause"), pauseGame];
   const touch = workshopUsesTouchLayout();
+  // The DOM player's-guide shortcut overlays the HUD row on small viewports; the
+  // row is pushed below the reserved box instead of being covered (0 on desktop).
+  const hudTop = modeGuideLayoutInset(16, VIEW_WIDTH - 32);
   if (!god) {
     const entries = workshop.formal ? [pause] : [[t("workshop-flow.return-to-god"), endWorkshopLive], pause];
     const width = 156, gap = 10;
     const left = (VIEW_WIDTH - entries.length * width - (entries.length - 1) * gap) / 2;
     // The boss bar owns the row above these buttons. Leave its space in all fights.
     return entries.map(([label, action], index) => ({ label, action,
-      x: left + index * (width + gap), y: 98, w: width, h: touch ? 84 : 47 }));
+      x: left + index * (width + gap), y: Math.max(98, hudTop), w: width, h: touch ? 84 : 47 }));
   }
   const entries = [
     [t("workshop-edit.popit"), () => { editor.beginProduction(); return setWorkshopPanel(editor.selected ? "properties" : "popit"); }],
@@ -20338,7 +20586,7 @@ function workshopHudButtons() {
     ...(editor.production ? [[t("workshop-edit.finish-button"), workshopProductionComplete]] : []),
     pause
   ];
-  return entries.map(([label, action], index) => ({ label, action, x: 16 + index * 162, y: 57, w: 156, h: touch ? 84 : 47 }));
+  return entries.map(([label, action], index) => ({ label, action, x: 16 + index * 162, y: Math.max(57, hudTop), w: 156, h: touch ? 84 : 47 }));
 }
 
 function workshopCanComplete() {
@@ -20723,12 +20971,23 @@ function workshopPointerMove(event, position) {
   const oldPosition = drag.previous;
   if (Math.hypot(position.x - drag.origin.x, position.y - drag.origin.y) >= 10) drag.moved = true;
   if (drag.scroll && drag.moved) {
+    // A touch drag scrolls the drawn window, not the focus marker: swiping up
+    // (decreasing screenY) moves the rows up and reveals later entries, swiping
+    // down moves them down and reveals earlier ones. The step is one row band of
+    // the current panel and the residual stays accumulated so short events don't
+    // invert or lose distance. Keyboard/gamepad/wheel never take this path.
+    const stride = menuScrollStride(owner.panel, workshopUsesTouchLayout());
     drag.scrollOffset = (drag.scrollOffset ?? 0) + oldPosition.y - position.y;
-    if (Math.abs(drag.scrollOffset) >= 30) {
-      const length = workshopRows().length;
-      const rowStep = owner.panel === "catalog" ? 2 : owner.panel === "characters" ? 5 : 1;
-      owner.focus = clamp(owner.focus + Math.sign(drag.scrollOffset) * rowStep, 0, Math.max(0, length - 1));
-      drag.scrollOffset = 0;
+    let applied = 0;
+    while (Math.abs(drag.scrollOffset) >= stride && applied++ < 64) {
+      const direction = Math.sign(drag.scrollOffset);
+      if (!workshopScrollMenuWindow(direction)) {
+        // Already at the first/last row: drop the residual so the list neither
+        // reverses nor jumps when the finger turns around.
+        drag.scrollOffset = 0;
+        break;
+      }
+      drag.scrollOffset -= direction * stride;
     }
   }
   drag.previous = position;
@@ -28561,7 +28820,14 @@ function drawMusicPlayer() {
     : transport.resume?.status === "WAITING_FOR_USER"
       ? musicControlOutcomeMessage("WAITING_FOR_USER")
     : "";
-  text((transport.resume?.status === "WAITING_FOR_RESOURCE" ? resumeStatus : loadingStatus || resumeStatus) || (transport.hostOutcome === "FAILED" && transport.lastError) || state.musicMessage || transport.lastError || t("music-display.keyboard-navigation"), 640, 668, 12, transport.lastError && !loadingStatus && !resumeStatus ? "#ff9ea8" : "#e5c77e", "center");
+  // DSR-05/06: a failed load keeps the track identity and its reason in the
+  // transport view; show what the user can actually do about it and let the
+  // retry control (or the play control, which turns into retry) repeat the
+  // same track. The message is derived, never stored, so a late failure cannot
+  // leave stale advice behind.
+  const failureView = musicFailureView(transport);
+  const failureStatus = failureView ? `${failureView.message}：${failureView.guidance}` : "";
+  text((transport.resume?.status === "WAITING_FOR_RESOURCE" ? resumeStatus : loadingStatus || resumeStatus) || failureStatus || (transport.hostOutcome === "FAILED" && transport.lastError) || state.musicMessage || transport.lastError || t("music-display.keyboard-navigation"), 640, 668, 12, (failureStatus || transport.lastError) && !loadingStatus && !resumeStatus ? "#ff9ea8" : "#e5c77e", "center");
 }
 
 function musicEqResponseForUi() {
@@ -28718,6 +28984,9 @@ function currentSettingsView() {
     entries, page: state.settingsPage, focus: state.settingsFocus, tabFocus: state.settingsTabFocus,
     scrollStart: state.settingsPagePositions[state.settingsPage]?.top, isSmartphone: state.isSmartphone,
     uiSize: state.settings.uiSize,
+    // The DOM player's-guide shortcut overlays this screen; keep the tab row below
+    // its measured box (0 when the button is absent or desktop geometry is ample).
+    headerReserve: modeGuideLayoutInset(SETTINGS_PANEL.x, SETTINGS_PANEL.w),
     guide, measure: measureMenuText, resolveTextSize: resolvedTextSize
   });
 }
@@ -29882,6 +30151,13 @@ function renderUnsafe() {
   mmeEntryUI.sync();
   setFrameStage("render", { screen: state.screen });
   consumeInjectedFrameFault("render");
+  // Resolve the player's-guide box before the screen draws so the layout owners
+  // (settings tabs, My World HUD/menus) reserve the same frame they paint in.
+  if (state.screen !== "diagnostic-safe") {
+    const earlyPanelId = state.screen === "mme-hub" ? "mme-entry-panel" : state.screen === "blockdim" ? "blockdim-panel" : null;
+    const earlyPanel = earlyPanelId && document.getElementById(earlyPanelId);
+    syncModeGuideButton(earlyPanel && !earlyPanel.hidden ? earlyPanel : null);
+  }
   if (state.screen !== "detail" && !detailSearchInput.hidden) {
     detailSearchInput.blur();
     detailSearchInput.hidden = true;

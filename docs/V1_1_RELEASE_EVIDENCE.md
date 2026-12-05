@@ -118,7 +118,7 @@ PERF-02 のメモ化による性能改善を**正式採用**し、DSR-12 の性�
 
 **検証.**
 
-- 新規 `tests/android-ui-dsr03-guide-layout-cache.test.mjs` **15/15**。旧キー相当の依存表では **11/15 失敗**（UI/文字サイズ、music-effect の詳細/ページ、music-player のフォルダ/件数/スケール、MOD revision/records、workshop panelKey、main.js 配線が無効化されないことを再現）。実レイアウト（`settingsLayout`・`effectMenuLayout`・`musicPlayerLayout`・`packageMenuButtons`/`packageListRects`・`menuRects`）とキーを突き合わせ、依存状態の変更で矩形が変わること／非依存状態では変わらないことを固定。
+- 新規 `tests/android-ui-dsr03-guide-layout-cache.test.mjs` **15/15**。旧キー相当の依存表では **11/15 失敗**（UI/文字サイズ、music-effect の詳細/ページ、music-player のフォルダ/件数/スケール、MOD revision/records、workshop panelKey、main.js 配線が無効化されないことを再現。赤確認の11件にはテストヘルパー側の不備1件も含まれ、同時に修正した）。実レイアウト（`settingsLayout`・`effectMenuLayout`・`musicPlayerLayout`・`packageMenuButtons`/`packageListRects`・`menuRects`）とキーを突き合わせ、依存状態の変更で矩形が変わること／非依存状態では変わらないことを固定。
 - 既存 `android-ui-dsr03-guide-button-layout` **25/25** 維持（通常配置・予約配置・dock・deferred・描画/ヒットテスト共通矩形）。
 - 対象13スイート **291/291**。
 - 実Chrome/CDP **25/25**: settings の UI/文字サイズ・ページ、music-player のフォルダ切替と選択行の再利用、music-effect の詳細/ページ/同一ページ内フォーカス、settings↔detail の画面遷移、MOD管理のベースライン。すべて `passes<=2`・衝突0・DOM/計画矩形差0・画面外操作0。ヘッドレス環境では音声ホストが ready にならないため、music 画面は入力ハンドラが変更するのと同じレイアウト状態を直接駆動し、実レイアウトモジュールで矩形を生成した（`work/dsr/review4/p201-cdp.txt`）。
@@ -300,7 +300,7 @@ PERF-02 のメモ化による性能改善を**正式採用**し、DSR-12 の性�
 
 - 実行: 正式EXEを `UseShellExecute=false` で直接起動し、`APPDATA`/`LOCALAPPDATA`/`TEMP` を `work/dsr/review4/smoke*` に隔離。実ユーザーの `%APPDATA%\com.yutokure.yusokaiaction`・`%LOCALAPPDATA%\com.yutokure.yusokaiaction` は前後で最終更新時刻・ファイル数・バイト数が不変（保存データ未使用・未変更）。起動後はプロセスを停止し、残留なしを確認。
 - 結果: **プロセス起動は PASS**（イベントループ用の Tao ウィンドウ生成、プロセス応答あり、即時終了・クラッシュなし）。**アプリ本体ウィンドウ/WebView2 の生成は、この実行セッションでは観測できなかった**（16×16 の Tao イベントターゲットのみ、WebView2 子プロセスなし）。シェル経由の起動は SmartScreen に阻まれた。
-- 対照: **旧正式EXE（`c01afa6`）でも同一挙動**（Tao ウィンドウのみ、WebView2なし）。したがって本候補固有の起動回帰ではなく、エージェント実行セッションのGUI/WebView2制約と判断する。一度だけシェル起動でタイトル付き応答ウィンドウが観測されたが再現しなかったため、PASSの根拠にはしない。
+- 対照: **旧正式EXE（`c01afa6`）でも同一挙動**（Tao ウィンドウのみ、WebView2なし）。したがって本候補固有の起動回帰ではなく、エージェント実行セッションのGUI/WebView2制約と判断する。直接起動の1回だけタイトル付き応答ウィンドウが観測されたが再現しなかったため、PASSの根拠にはしない。
 - **ゲーム操作・実機プレイ・受け入れ検証は行っていない。** この項目を PASS とは記録せず、オーナーのWindows実機確認（§11）に残す。
 
 ## 9. 実管理サーバー回帰ゲート（P2-04）— 最新候補で 12/12 PASS

@@ -1,4 +1,4 @@
-const RUNTIME_BUILD_ID = "de7600b6121def2414aff5871dea2aaad061a936e4443f1ce205636e12a71187";
+const RUNTIME_BUILD_ID = "9ab0b7bba0819f7301006cab34bbf4fa9db261426fde0e2f8fe64160b2396b67";
 const CACHE_VERSION = `yu-sokai-action-runtime-${RUNTIME_BUILD_ID}`;
 const RUNTIME_FILES = [
   {
@@ -903,7 +903,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/audio3/music-player.js",
-    "sha256": "9c4a32a9da0e2ab23aa08a65f8f7a9bff16fdd33ed27411fa5cac468011e5f22",
+    "sha256": "444c9f9819ed7a57d2f25f034c5800bfd224b7194e6846abb8f291b1b9b8ab5d",
     "precache": true
   },
   {
@@ -1223,7 +1223,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/guide-button-layout.js",
-    "sha256": "ac3fe6264f459ef6763a48e28096be6660f489de90f0acbabc550f67855e8584",
+    "sha256": "9a92e8f3227ca7d96820244f686de8cd8f06a9783eeedb3f15a640cc60edabc9",
     "precache": true
   },
   {
@@ -2208,7 +2208,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/main.js",
-    "sha256": "5072c0972046ad0adc99032e3a129528501af42e8cfd01e4e1a4815ca97c0795",
+    "sha256": "39e17ebdb34686a4783d0b1879551e175c04983feb2b336bbcd5c0bba7131a11",
     "precache": true
   },
   {
@@ -2873,7 +2873,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/workshop-menu-layout.js",
-    "sha256": "f2ffa673cc57f092df585cc9382f50bebf37cfff3a8272da54128eec11e9bb48",
+    "sha256": "975e217c86946090aa15c5b2504c971030c4e5aa8b9bf46378e0a3fc8d198064",
     "precache": true
   },
   {
@@ -3063,7 +3063,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/worldgen3/node-registry.js",
-    "sha256": "a044a188ec7cd4d46bb5ac87216702496df8965c40b6184881c3222e1b495fdc",
+    "sha256": "12cdac754e27be0fa9598271eccfdf58a59e24aa42c67988295e6136637840aa",
     "precache": true
   },
   {
@@ -3079,6 +3079,11 @@ const RUNTIME_FILES = [
   {
     "path": "./src/worldgen3/recipe-exploration.js",
     "sha256": "7b2e38a288a539b17a7e78a433f0c7bbda72f67e0693f4893ddf970b1c978f1c",
+    "precache": true
+  },
+  {
+    "path": "./src/worldgen3/sampling-hash.js",
+    "sha256": "270714e33fd5120139dea9e9d84ff23d399fe5b8f5ff309d07086b931bb46a98",
     "precache": true
   },
   {
@@ -4848,7 +4853,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/runtime-release.generated.js",
-    "sha256": "822c08d0ff2bb1e57bec27d27650d716c093c6207218075b3896d6acf9b689a4",
+    "sha256": "46dd55f2e1a2a37b1401151a550426e6d79a87c0caa98fe76e77976a6496d526",
     "precache": true
   }
 ];

@@ -165,30 +165,58 @@ export function packageFileBasename(manifestPath) {
 // requires the shipped configuration and manifest to be the bytes committed at
 // HEAD ("Committed authentic distribution configuration/manifest required").
 // The restore re-implements the hash/path half of the contract, so it has to
-// keep the Git half as well or a locally edited pin could be restored. A
-// checkout without git (or a fixture root) cannot be compared; that is reported
-// instead of silently treated as verified.
+// keep the Git half as well or a locally edited pin could be restored.
+//
+// P2-05: the official distribution path and the isolated test fixture path are
+// deliberately different contracts. The official path (the default) must fail
+// closed unless the Git comparison actually succeeded; a deployment without
+// Git can never silently pass as authenticated. Only an explicit fixture flag
+// on a root outside this module may skip that comparison, and the flag is never
+// accepted for the repository root itself, so production cannot opt in by
+// accident.
+let moduleRootRealPromise = null;
+function moduleRootReal() {
+  moduleRootRealPromise ??= fs.realpath(MODULE_ROOT);
+  return moduleRootRealPromise;
+}
+
+async function assertIsolatedFixtureRoot(root) {
+  const moduleRoot = await moduleRootReal();
+  const relative = path.relative(moduleRoot, root);
+  const outside = relative !== "" && (relative === ".." || relative.startsWith(".." + path.sep) || path.isAbsolute(relative));
+  assert.ok(outside, `Managed restore fixture mode is only allowed for an isolated root outside the repository: ${root}`);
+}
+
 async function committedBytes(root, relative) {
   return new Promise(resolve => {
     execFile("git", ["show", `HEAD:${relative}`], { cwd: root, encoding: "buffer", maxBuffer: 8 * 1024 * 1024 }, (error, stdout) => {
-      resolve(error ? null : Buffer.from(stdout));
+      if (!error) return resolve({ bytes: Buffer.from(stdout), reason: null, detail: null });
+      const reason = error.code === "ENOENT" ? "git-unavailable" : "git-command-failed";
+      resolve({ bytes: null, reason, detail: String(error.message || error) });
     });
   });
 }
 
-export async function verifyCommittedManagedInputs({ root, configBytes, manifestBytes, config, manifest }) {
-  const committedConfig = await committedBytes(root, MANAGED_CONFIG_PATH);
-  const committedManifest = await committedBytes(root, safeRelative(config.manifest || MANAGED_MANIFEST_PATH));
-  if (!committedConfig || !committedManifest) return { verified: false, reason: "git-unavailable" };
-  assert.equal(sha256Hex(committedConfig), sha256Hex(configBytes),
+export async function verifyCommittedManagedInputs({ root, configBytes, manifestBytes, config, manifest, gitShow = committedBytes }) {
+  const committedConfig = await gitShow(root, MANAGED_CONFIG_PATH);
+  const committedManifest = await gitShow(root, safeRelative(config.manifest || MANAGED_MANIFEST_PATH));
+  if (!committedConfig?.bytes || !committedManifest?.bytes) {
+    return {
+      verified: false,
+      reason: committedConfig?.reason || committedManifest?.reason || "git-unavailable",
+      detail: committedConfig?.detail || committedManifest?.detail || null
+    };
+  }
+  assert.equal(sha256Hex(committedConfig.bytes), sha256Hex(configBytes),
     "Managed distribution configuration differs from the committed authentic file");
-  assert.equal(sha256Hex(committedManifest), sha256Hex(manifestBytes),
+  assert.equal(sha256Hex(committedManifest.bytes), sha256Hex(manifestBytes),
     "Managed distribution manifest differs from the committed authentic file");
   return { verified: true, configSha256: sha256Hex(configBytes), manifestSha256: sha256Hex(manifestBytes) };
 }
 
-export async function authenticateManagedPackageSet({ root = MODULE_ROOT } = {}) {
+export async function authenticateManagedPackageSet({ root = MODULE_ROOT, fixture = false } = {}) {
   root = await fs.realpath(root);
+  if (fixture) await assertIsolatedFixtureRoot(root);
   const { bytes: configBytes, json: config } = await readJsonSafe(root, MANAGED_CONFIG_PATH, "Managed distribution configuration");
   assert.equal(config.schemaVersion, "mme-g16-managed-distribution-v1", "Unexpected managed distribution schema");
   assert.match(String(config.manifestSha256 || ""), hashPattern, "Managed manifest sha256 is malformed");
@@ -200,7 +228,14 @@ export async function authenticateManagedPackageSet({ root = MODULE_ROOT } = {})
   const manifest = JSON.parse(manifestBytes.toString("utf8"));
   assert.equal(manifest.releaseId, config.releaseId, "Managed manifest release ID differs from the pinned configuration");
   assert.ok(Array.isArray(manifest.files) && manifest.files.length, "Managed manifest files[] is required");
-  const committed = await verifyCommittedManagedInputs({ root, configBytes, manifestBytes, config, manifest });
+  const committed = fixture
+    ? { verified: false, reason: "isolated-fixture", detail: "Git comparison intentionally skipped for an isolated fixture root" }
+    : await verifyCommittedManagedInputs({ root, configBytes, manifestBytes, config, manifest });
+  if (!fixture && committed.verified !== true) {
+    throw new Error("Managed distribution Git verification is required for the official distribution path"
+      + ` (reason: ${committed.reason}${committed.detail ? `: ${committed.detail}` : ""});`
+      + " use the explicit, isolated fixture mode only for test fixtures outside the repository");
+  }
   const files = new Map();
   for (const row of manifest.files) files.set(safeRelative(row.path), row);
   assert.equal(files.size, manifest.files.length, "Managed manifest has duplicate file paths");
@@ -240,6 +275,7 @@ export async function authenticateManagedPackageSet({ root = MODULE_ROOT } = {})
   return {
     root, config, configSha256: sha256Hex(configBytes), manifest, manifestSha256: config.manifestSha256,
     committedGitVerification: committed,
+    fixtureMode: fixture === true,
     releaseIndex, files, packages, pins, restorable, host
   };
 }
@@ -305,6 +341,104 @@ export async function verifyHostDuplicatePacks({ root, contract }) {
 }
 
 /**
+ * Narrow, single-archive restore used by the server's directly-servable dist
+ * path (P1-01). A directly fetchable `dist/.../*.yuactionmod` may be missing or
+ * invalid even when the expanded resource cache is complete; this helper
+ * restores exactly that one archive from its authenticated gzip original.
+ *
+ * - The path must name one file below RESTORE_DIST_DIRECTORY, so a caller can
+ *   never redirect the restore to another dist generation or directory.
+ * - The packaged catalog identity (sha256/bytes/id/version) must agree with the
+ *   authenticated managed original; a disagreement is a generation mismatch and
+ *   fails instead of falling back to an older or unverified archive.
+ * - A destination that already matches is not rewritten.
+ * - The managed-host packages are builder outputs and are never written here;
+ *   they are reported as not restorable so the official builder path can
+ *   regenerate them.
+ * Returns { restored, managed, restorable, ... }. Non-managed archives return
+ * { restored:false, managed:false } and are left to the official builder path.
+ */
+export async function restoreManagedPackageArchive({
+  root = MODULE_ROOT,
+  relative,
+  expectedSha256 = null,
+  expectedBytes = null,
+  packageId = null,
+  packageVersion = null,
+  fixture = false,
+  contract = null
+} = {}) {
+  const normalized = safeRelative(relative);
+  const prefix = RESTORE_DIST_DIRECTORY + "/";
+  assert.ok(normalized.startsWith(prefix),
+    `Managed archive restore must stay inside ${RESTORE_DIST_DIRECTORY}: ${relative}`);
+  const name = normalized.slice(prefix.length);
+  assert.ok(name && !name.includes("/") && !name.startsWith("."),
+    `Managed archive restore must name exactly one package file: ${relative}`);
+  const packageName = packageFileBasename(name);
+  const managed = contract || await authenticateManagedPackageSet({ root, fixture });
+  const packageRoot = managed.root;
+  const byName = candidate => packageFileBasename(candidate.path) === packageName;
+  const pkg = managed.restorable.find(byName);
+  if (!pkg) {
+    const managedHost = managed.host.some(byName);
+    return {
+      restored: false, managed: managedHost, restorable: false,
+      reason: managedHost ? "managed-host-package-is-an-official-builder-output" : "not-a-managed-package",
+      file: normalized
+    };
+  }
+  const expected = expectedSha256 === null ? pkg.sha256 : String(expectedSha256).toLowerCase();
+  assert.match(expected, hashPattern, `Bundled archive identity is malformed: ${normalized}`);
+  assert.equal(expected, pkg.sha256,
+    `Bundled archive identity differs from the authenticated managed original (generation mismatch): ${normalized}`);
+  if (expectedBytes !== null && expectedBytes !== undefined) {
+    assert.equal(Number(expectedBytes), pkg.manifestRow.bytes,
+      `Bundled archive size differs from the authenticated managed original (generation mismatch): ${normalized}`);
+  }
+  if (packageId !== null && packageId !== undefined) {
+    assert.equal(String(packageId), pkg.id,
+      `Bundled archive package id differs from the authenticated managed original (generation mismatch): ${normalized}`);
+  }
+  if (packageVersion !== null && packageVersion !== undefined) {
+    assert.equal(String(packageVersion), pkg.version,
+      `Bundled archive package version differs from the authenticated managed original (generation mismatch): ${normalized}`);
+  }
+  const target = path.join(packageRoot, ...normalized.split("/"));
+  try {
+    const info = await fs.lstat(target);
+    assert.ok(info.isFile() && !info.isSymbolicLink(), `Managed archive destination must be a real file: ${normalized}`);
+    const existing = await fs.readFile(target);
+    if (existing.length === pkg.manifestRow.bytes && sha256Hex(existing) === pkg.sha256) {
+      return {
+        restored: false, alreadyValid: true, managed: true, restorable: true,
+        file: normalized, id: pkg.id, version: pkg.version,
+        bytes: existing.length, sha256: pkg.sha256
+      };
+    }
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+  const raw = await readAuthenticatedOriginal(packageRoot, pkg.manifestRow);
+  const manifest = await readPackageManifest(raw, packageName);
+  assert.equal(manifest.id, pkg.id, `Managed package manifest id differs: ${pkg.path}`);
+  assert.equal(manifest.version, pkg.version, `Managed package manifest version differs: ${pkg.path}`);
+  await ensureRealDirectory(packageRoot, "dist");
+  const directory = await ensureRealDirectory(packageRoot, RESTORE_DIST_DIRECTORY);
+  const written = await writePackageAtomic(directory, packageName, raw);
+  const after = await fs.readFile(written);
+  assert.equal(after.length, raw.length, `Restored package size changed on disk: ${packageName}`);
+  assert.equal(after.length, pkg.manifestRow.bytes, `Restored package size differs from the authenticated original: ${packageName}`);
+  assert.equal(sha256Hex(after), pkg.sha256, `Restored package content differs from the authenticated original: ${packageName}`);
+  return {
+    restored: true, managed: true, restorable: true,
+    file: normalized, id: pkg.id, version: pkg.version,
+    bytes: after.length, sha256: pkg.sha256,
+    gzipSha256: pkg.manifestRow.source.sha256
+  };
+}
+
+/**
  * Restore the managed MME packages into the owned dist output directory.
  *
  * - Reads only the pinned managed configuration/manifest and the gzip
@@ -317,9 +451,9 @@ export async function verifyHostDuplicatePacks({ root, contract }) {
  *   runtime cache, so it cannot depend on the catalog/Runtime it feeds.
  */
 export async function restoreBundledManagedPackages({
-  root = MODULE_ROOT, log = () => {}, enforceManagedShape = true, compareHostDuplicates = true
+  root = MODULE_ROOT, log = () => {}, enforceManagedShape = true, compareHostDuplicates = true, fixture = false
 } = {}) {
-  const contract = await authenticateManagedPackageSet({ root });
+  const contract = await authenticateManagedPackageSet({ root, fixture });
   root = contract.root;
   if (enforceManagedShape) {
     assert.equal(contract.restorable.length, MANAGED_RESTORE_PACKAGE_COUNT,
@@ -365,6 +499,12 @@ export async function restoreBundledManagedPackages({
     hostDuplicates,
     allManagedCompressedInputsVerified: true,
     committedConfigurationVerified: contract.committedGitVerification?.verified === true,
+    fixtureMode: contract.fixtureMode === true,
+    gitVerification: {
+      mode: contract.fixtureMode === true ? "isolated-fixture" : "committed",
+      verified: contract.committedGitVerification?.verified === true,
+      reason: contract.committedGitVerification?.reason || null
+    },
     prepareManagedDistributionCalled: false
   };
 }

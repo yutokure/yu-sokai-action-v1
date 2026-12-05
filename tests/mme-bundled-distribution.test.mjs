@@ -358,7 +358,7 @@ test("DSR-01 the restore authenticates the pinned originals and writes atomicall
   const fixture = await managedRestoreFixture(t);
   await fixture.writeHostDist(fixture.hostPackage.bytes);
   const logs = [];
-  const result = await restoreBundledManagedPackages({ root: fixture.root, log: message => logs.push(message), enforceManagedShape: false });
+  const result = await restoreBundledManagedPackages({ root: fixture.root, log: message => logs.push(message), enforceManagedShape: false, fixture: true });
   assert.equal(result.restoredCount, 2);
   assert.equal(result.prepareManagedDistributionCalled, false);
   assert.equal(result.allManagedCompressedInputsVerified, true);
@@ -373,7 +373,7 @@ test("DSR-01 the restore authenticates the pinned originals and writes atomicall
   }
   const leftovers = (await readdir(path.join(fixture.root, "dist", "mega-mega-expansion"))).filter(name => name.endsWith(".tmp"));
   assert.deepEqual(leftovers, []);
-  const contract = await authenticateManagedPackageSet({ root: fixture.root });
+  const contract = await authenticateManagedPackageSet({ root: fixture.root, fixture: true });
   assert.equal(contract.restorable.length, 2);
   assert.equal(contract.host.length, 1);
 });
@@ -387,7 +387,7 @@ test("DSR-01 the restore fails closed on corrupt or mismatched originals", async
   // A tampered gzip original never reaches dist/.
   const original = await readFile(archive);
   await writeFile(archive, Buffer.concat([original, Buffer.from([0])]));
-  await assert.rejects(() => restoreBundledManagedPackages({ root: fixture.root, enforceManagedShape: false }), /compressed original changed|gzip original is corrupt/u);
+  await assert.rejects(() => restoreBundledManagedPackages({ root: fixture.root, enforceManagedShape: false, fixture: true }), /compressed original changed|gzip original is corrupt/u);
   await writeFile(archive, original);
   await assert.rejects(() => stat(path.join(fixture.root, "dist", "mega-mega-expansion", pkg.name)), /ENOENT/u);
 
@@ -398,14 +398,14 @@ test("DSR-01 the restore fails closed on corrupt or mismatched originals", async
   await fixture.rewriteManifest(manifest => {
     manifest.files.find(row => row.path === pkg.path).source.sha256 = sha256(differentGzip);
   });
-  await assert.rejects(() => restoreBundledManagedPackages({ root: fixture.root, enforceManagedShape: false }), /expanded size changed|expanded content changed/u);
+  await assert.rejects(() => restoreBundledManagedPackages({ root: fixture.root, enforceManagedShape: false, fixture: true }), /expanded size changed|expanded content changed/u);
   await writeFile(archive, original);
   await fixture.persist();
 
   // A manifest that does not match its pinned sha256 fails before reading payloads.
   const manifestPath = path.join(fixture.root, "distribution", "mme", "manifest.json");
   await writeFile(manifestPath, jsonBytes({ ...fixture.manifest, releaseId: "c".repeat(64) }));
-  await assert.rejects(() => authenticateManagedPackageSet({ root: fixture.root }), /does not match the pinned manifestSha256/u);
+  await assert.rejects(() => authenticateManagedPackageSet({ root: fixture.root, fixture: true }), /does not match the pinned manifestSha256/u);
   await fixture.persist();
 
   // A release index whose package hash differs from the pin fails closed.
@@ -413,7 +413,7 @@ test("DSR-01 the restore fails closed on corrupt or mismatched originals", async
   patched.packages.find(row => row.id === pkg.id).sha256 = "d".repeat(64);
   fixture.payloads.set("index.json", jsonBytes(patched));
   await fixture.persist();
-  await assert.rejects(() => authenticateManagedPackageSet({ root: fixture.root }), /pin differs from the release index|Manifest expanded sha256 differs/u);
+  await assert.rejects(() => authenticateManagedPackageSet({ root: fixture.root, fixture: true }), /pin differs from the release index|Manifest expanded sha256 differs/u);
 });
 
 test("DSR-01 a package manifest whose id/version differs from the release index is rejected", async t => {
@@ -428,7 +428,7 @@ test("DSR-01 a package manifest whose id/version differs from the release index 
   fixture.config.packages.find(row => row.id === pkg.id).sha256 = pkg.sha256;
   await fixture.rebuildIndex();
   await fixture.persist();
-  await assert.rejects(() => restoreBundledManagedPackages({ root: fixture.root, enforceManagedShape: false }), /manifest id differs|manifest version differs/u);
+  await assert.rejects(() => restoreBundledManagedPackages({ root: fixture.root, enforceManagedShape: false, fixture: true }), /manifest id differs|manifest version differs/u);
 });
 
 test("DSR-01 a differing managed host duplicate is reported and never overwritten", async t => {
@@ -436,7 +436,7 @@ test("DSR-01 a differing managed host duplicate is reported and never overwritte
   const differing = Buffer.concat([fixture.hostPackage.bytes, Buffer.from([0])]);
   const distPath = await fixture.writeHostDist(differing);
   await assert.rejects(
-    () => restoreBundledManagedPackages({ root: fixture.root, enforceManagedShape: false }),
+    () => restoreBundledManagedPackages({ root: fixture.root, enforceManagedShape: false, fixture: true }),
     error => /refusing to overwrite/u.test(error.message)
       && error.message.includes(fixture.hostPackage.id)
       && error.message.includes(sha256(fixture.hostPackage.bytes))
@@ -453,7 +453,7 @@ test("DSR-01 a symlinked restore output directory is rejected", async t => {
   await mkdir(path.join(fixture.root, "dist"), { recursive: true });
   try { await symlink(outside, path.join(fixture.root, "dist", "mega-mega-expansion"), "junction"); }
   catch (error) { t.skip("symlink creation is not permitted on this platform: " + error.code); return; }
-  await assert.rejects(() => restoreBundledManagedPackages({ root: fixture.root, enforceManagedShape: false }), /must be a real directory|must not be a link or junction/u);
+  await assert.rejects(() => restoreBundledManagedPackages({ root: fixture.root, enforceManagedShape: false, fixture: true }), /must be a real directory|must not be a link or junction/u);
   assert.deepEqual(await readdir(outside), []);
 });
 
@@ -487,7 +487,7 @@ async function browserFixture(root, { name = "browser-pack", version = "1.0.0", 
   return { bytes, distRelative, target, entry, index, indexBytes: Buffer.from(JSON.stringify(index)) };
 }
 
-test("DSR-01 browser runtime: cache present with dist missing never rebuilds and still serves verified bytes", async t => {
+test("DSR-01 browser runtime: cache present with dist missing repairs the directly servable archive", async t => {
   const sourceRoot = await mkdtemp(path.join(os.tmpdir(), "yu-sokai-browser-runtime-"));
   t.after(() => rm(sourceRoot, { recursive: true, force: true }));
   const fixture = await browserFixture(sourceRoot);
@@ -496,12 +496,26 @@ test("DSR-01 browser runtime: cache present with dist missing never rebuilds and
   });
   assert.equal(JSON.parse((await first("bundled-mods/browser-pack/1.0.0/manifest.json")).toString("utf8")).id, "browser-pack");
 
+  // The expanded resource cache is complete, but the directly servable
+  // archive is gone: caching alone is not distribution completeness (P1-01).
+  // This fixture pack is not part of the managed distribution, so the official
+  // builder path owns it and the valid cache must not be rebuilt.
+  const tree = path.join(sourceRoot, "work", "browser-bundled-runtime", sha256(fixture.indexBytes));
+  const sentinel = path.join(tree, "cache-sentinel.txt");
+  await writeFile(sentinel, "keep");
   await rm(fixture.target);
-  let rebuilds = 0;
+  let builds = 0;
   const second = await prepareBrowserBundledRuntime({
-    sourceRoot, indexBytes: fixture.indexBytes, buildMissingArtifacts: async () => { rebuilds += 1; }
+    sourceRoot, indexBytes: fixture.indexBytes,
+    buildMissingArtifacts: async () => {
+      builds += 1;
+      await mkdir(path.dirname(fixture.target), { recursive: true });
+      await writeFile(fixture.target, fixture.bytes);
+    }
   });
-  assert.equal(rebuilds, 0, "an existing expansion cache must not rebuild missing dist artifacts");
+  assert.equal(builds, 1, "a missing directly servable archive must be repaired, never ignored because the cache exists");
+  assert.equal(sha256(await readFile(fixture.target)), fixture.entry.sha256, "the repaired archive must match the catalog identity");
+  assert.equal(await readFile(sentinel, "utf8"), "keep", "a valid expansion cache must not be regenerated");
   assert.equal(JSON.parse((await second("bundled-mods/browser-pack/1.0.0/manifest.json")).toString("utf8")).id, "browser-pack");
 });
 

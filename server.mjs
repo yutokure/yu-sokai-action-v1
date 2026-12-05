@@ -52,12 +52,14 @@ void check();
 </script></html>`;
 }
 
-export async function startServer({ root = ROOT, port = Number(process.env.PORT || 4173), host = '127.0.0.1', managed = resolve(root) === resolve(ROOT), distribution = null, candidateLaunch = false } = {}) {
+export async function startServer({ root = ROOT, port = Number(process.env.PORT || 4173), host = '127.0.0.1', managed = resolve(root) === resolve(ROOT), distribution = null, candidateLaunch = false, bundledRuntime = null } = {}) {
   const sourceRoot = resolve(root);
+  if (bundledRuntime !== null && typeof bundledRuntime !== 'function') throw new Error('Explicit bundled runtime must be a reader function');
   // Pin once for this server's lifetime. Later activations and source checkouts
   // cannot mix its catalog, ESM identity, assets, or worker with another view.
   const prepared = managed ? await (await import('./tools/mme-g16/prepare-distribution.mjs')).prepareManagedDistribution({ root: sourceRoot }) : null;
   if (prepared && distribution) throw new Error('Choose managed preparation or an explicit frozen distribution');
+  if (prepared && bundledRuntime) throw new Error('Choose managed preparation or an explicit bundled runtime');
   const servingRoot = prepared?.runtimeDirectory || sourceRoot;
   let runtimeBuildId;
   try { ({ buildId: runtimeBuildId } = await assertRuntimeReleaseFresh({ root: servingRoot })); }
@@ -76,12 +78,34 @@ export async function startServer({ root = ROOT, port = Number(process.env.PORT 
   const packages = new Map();
   const bundledIndexBytes = await readManagedFile(servingRoot, 'assets/bundled-mods-index.json');
   const index = JSON.parse(bundledIndexBytes);
-  const readBundle = prepared && index.packs.length
+  // prepared mode always builds its own frozen runtime; `bundledRuntime` is the
+  // explicit fixture injection point so a small root can start the real HTTP
+  // server without the heavy managed preparation.
+  const readBundle = bundledRuntime || (prepared && index.packs.length
     ? await (await import('./tools/browser-bundled-runtime.mjs')).prepareBrowserBundledRuntime({
       sourceRoot, indexBytes: bundledIndexBytes,
       buildMissingArtifacts: async () => (await import('./tools/prepare-tauri-build.mjs')).buildModPackages()
-    }) : null;
+    }) : null);
   for (const pack of index.packs) packages.set(pack.file, pack.sha256 || pack.integrity);
+
+  // The directly servable package path: keep the request-time hash check, but
+  // when a pinned archive is missing or changed and the prepared bundled runtime
+  // can recover it from its authenticated original, restore and re-verify.
+  // Anything unrecoverable stays a 404 (never unverified bytes).
+  async function readPinnedPackage(relative, expectedHash) {
+    try {
+      const body = await readManagedFile(sourceRoot, relative);
+      if (sha256(body) === expectedHash) return body;
+    } catch { /* recovery below */ }
+    if (typeof readBundle?.restoreArtifact === 'function') {
+      const restored = await readBundle.restoreArtifact(relative).catch(() => false);
+      if (restored) {
+        const body = await readManagedFile(sourceRoot, relative);
+        if (sha256(body) === expectedHash) return body;
+      }
+    }
+    throw new Error('Runtime resource changed since activation');
+  }
 
   const server = createServer(async (request, response) => {
     try {
@@ -126,7 +150,9 @@ export async function startServer({ root = ROOT, port = Number(process.env.PORT 
       if (!hash) throw new Error('Not a runtime resource');
       // The only source-tree fallback is a package path explicitly pinned by
       // the sealed bundled index. Arbitrary work/.git/reports are unreachable.
-      const body = await readManagedFile(allowed.has(relative) ? servingRoot : sourceRoot, relative);
+      const body = allowed.has(relative)
+        ? await readManagedFile(servingRoot, relative)
+        : await readPinnedPackage(relative, hash);
       if (sha256(body) !== hash) throw new Error('Runtime resource changed since activation');
       response.writeHead(200, { 'Content-Type': types[extname(relative).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
       response.end(request.method === 'HEAD' ? undefined : body);

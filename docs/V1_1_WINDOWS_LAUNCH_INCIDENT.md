@@ -343,3 +343,21 @@ SMOKE_RESULT=FAIL
 - マージ・タグ・Release公開・Issueクローズ・Yuto Lab更新: **未実施**
 - 同梱MOD契約: **68現行 + 14復元専用版を維持**（資産・カタログ・Runtime入力は無変更）
 - 一時的に作成したタスクスケジューラ登録（`YsaLaunchProbe` / `YsaSmoke`）は**すべて削除済み**
+
+---
+
+## 14. 後片付けとディスク
+
+- 診断用に起動した候補EXEのプロセスは、調査終了時に**すべて停止**した（停止前に実行パスを確認し、
+  `dist\frp\` 配下の候補EXEのみを対象とした。インストール済み版には触れていない）。
+- ユーザーデータは不変: `EBWebView` は **2026-11-29 22:09:14** のまま、`.persisted-scope*` は
+  **2026-11-29 21:58:14** のまま。本番プロファイルへの書き込みは発生していない。
+- 一時ファイル（`%TEMP%\ysa-probe`・`ysa-launch-smoke-*`）は実質0MB。
+- **ディスク影響**: `cargo check` / `cargo test` により共有の `CARGO_TARGET_DIR`
+  （`C:\Users\youmi\.cargo-target`）へ debug 成果物が追加され、空き容量は
+  **41.9GB → 31.2GB**。キャッシュは再利用可能な状態で残している（無条件削除はしない）。
+  release側は 12.4GB で、次回の正式ビルド（前回実績 約2GB 増）には十分な空きがある。
+  不要になった debug 成果物を消す場合は、オーナー判断で
+  `cargo clean --profile dev`（`CARGO_TARGET_DIR` 指定）を実行する。
+- 旧成果物・同梱MOD資産・署名鍵は**変更も削除もしていない**。
+

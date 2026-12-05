@@ -50,6 +50,25 @@
 | 10 | Rust テスト | `CARGO_PROFILE_DEV_DEBUG=0 cargo test --offline --locked --manifest-path src-tauri/Cargo.toml --target-dir <共有target>` | PASS（lib 89 + 統合1 + 空2、すべて ok）。`npm test` の `test:tauri` と同一マニフェスト・同一テスト集合。`src-tauri/target` 実行時は環境のページング不足（OS error 1455）で rustc が停止したため、共有 target dir と debuginfo 無効で実行（§8-4） |
 | 11 | Windows 正式ビルド前提 | `.\build-all.ps1 -WindowsOnly -Preflight -CandidateSha <SHA>` | PASS |
 | 12 | Windows 正式ビルド | `.\build-all.ps1 -WindowsOnly -CandidateSha <SHA>` | §7 |
+| 13 | サーバー回帰ゲート（レビュー P1-1） | 管理サーバーを起動し HTTP で検証（下記） | **PASS 9/9** |
+
+### サーバー回帰ゲートの内容（PASS 9/9）
+
+管理サーバー（`server.mjs` の `startServer()`）を実起動し、認証済み Runtime・カタログ・同梱パック・配布アーカイブを HTTP 越しに検証した。
+
+| 検証 | 結果 |
+|---|---|
+| 配信 Runtime が固定管理 buildId と一致 | PASS（served = pin = `4d7f2f20…`、`work/g16-managed-runtime/current.json` とも一致） |
+| アプリシェル配信 | PASS（`GET /` 200、12,049 bytes） |
+| 配信カタログが 68 active + 14 restore-only | PASS（records 82 / active 68 / restoreOnly 14） |
+| 同一IDの二重表示なし | PASS（active 68 / unique 68） |
+| 同梱 MME パックの実取得（sha256 照合） | PASS（`dist/mega-mega-expansion/Mega-Mega-Expansion-Core-1.210.0.yuactionmod` 200、17,445,344 bytes、sha `101b0570…` 一致） |
+| 展開済み同梱リソース（ブラウザー Runtime 経路） | PASS（`bundled-mods/mega-mega-expansion-core/1.210.0/mod3-package.json` 200、key 一致） |
+| 管理配布ドキュメント | PASS（`/__distribution` 200、32 packages） |
+| 管理配布アーカイブの実取得（sha256 照合） | PASS（200、192,595 bytes、sha `078665d6…` 一致） |
+| 配布アーカイブ一覧の完全性 | PASS（32 packages / 32 unique path） |
+
+補足（マスタープラン第3節 (a)〜(g) との対応）: 展開キャッシュあり/dist 欠落・dist あり/キャッシュ欠落・キャッシュ改ざんの fail-closed は `tests/mme-bundled-distribution.test.mjs`（11/11）、旧 v1.0 保存済みMOD構成からの更新は `tests/v11-save-compatibility.test.mjs`（4/4）と `tests/bundled-mods-migration-r-c.test.mjs` が担う。MME 代表ワールドの出撃・保存・再開はブラウザー/実機操作が必要なため §6 のオーナー確認項目に含めた（自動では未確認）。
 
 `npm test` は GitHub CI 廃止方針のためローカルでのみ実行し、SHA・入力・コマンド・結果をここに記録する。
 

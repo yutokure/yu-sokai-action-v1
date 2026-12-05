@@ -137,6 +137,157 @@ export function applyMenuScroll({ panel = null, focus = 0, count = 0, touch = fa
   return { start, focus: nextFocus, moved: true, stride: window.stride, step: window.step, visible: window.visible };
 }
 
+// ---------------------------------------------------------------------------
+// Input ownership of the drawn window.
+//
+// The menus share one pointer handler for touch, mouse, pen, the gamepad, the
+// keyboard and the wheel, so the responsibility of each input is pinned here:
+//   - touch: owns the drawn window (`scrollStart`) through `menuSwipeEvent`.
+//     The first row step only needs the historical 30 view px, further steps
+//     need one full row pitch, the residual survives events, a direction change
+//     starts a fresh leg and the ends never invert.
+//   - mouse / pen: keep the historical focus step (accumulate 30 view px, move
+//     the focus by ±rowStep, reset the accumulator). The window follows the
+//     focus again; the touch window is dropped.
+//   - keyboard / gamepad / wheel: unchanged, they move the focus and the window
+//     stays focus-anchored.
+//   - god-mode camera/grab/brush/sticker gestures never take this path at all.
+export const MENU_LEGACY_SCROLL_STEP = 30;
+export const MENU_SWIPE_FIRST_STRIDE = 30;
+export const MENU_SCROLL_INPUT_TOUCH = "touch";
+export const MENU_SCROLL_INPUT_LEGACY = "legacy";
+const MENU_SWIPE_MAX_STEPS = 64;
+
+/** Which input owns a drag: touch scrolls the window, everything else keeps the legacy focus step. */
+export function menuScrollInputMode(pointerType) {
+  return pointerType === "touch" ? MENU_SCROLL_INPUT_TOUCH : MENU_SCROLL_INPUT_LEGACY;
+}
+
+/** Historical mouse/pen focus step: one card row of two, one character row of five, else one row. */
+export function legacyMenuScrollStep(panel) {
+  if (panel === "catalog") return CATALOG_GEOMETRY.columns;
+  if (panel === "characters") return CHARACTER_GEOMETRY.columns;
+  return 1;
+}
+
+/**
+ * Historical mouse/pen scroll: accumulate the vertical travel and, once it
+ * reaches 30 view px, move the focus by one row step and reset the accumulator.
+ * The focus stays clamped to the list; the accumulator is still reset when the
+ * focus cannot move further (the historical behavior).
+ */
+export function legacyMenuScroll({ panel = null, focus = 0, count = 0, offset = 0, deltaY = 0 } = {}) {
+  const total = Math.max(0, Math.trunc(Number(count) || 0));
+  const current = Number.isFinite(focus) ? focus : 0;
+  let next = Number.isFinite(offset) ? offset : 0;
+  if (!total) return { offset: next, focus: current, moved: false, count: total };
+  next += Number.isFinite(deltaY) ? deltaY : 0;
+  if (Math.abs(next) < MENU_LEGACY_SCROLL_STEP) return { offset: next, focus: current, moved: false, count: total };
+  const step = legacyMenuScrollStep(panel);
+  const direction = Math.sign(next);
+  const target = clamp(current + direction * step, 0, total - 1);
+  return { offset: 0, focus: target, moved: true, step, direction, count: total };
+}
+
+/** Distance the finger must travel for the next touch row step. */
+export function menuSwipeThreshold({ panel = null, touch = false, steps = 0 } = {}) {
+  const stride = menuScrollStride(panel, touch);
+  return steps > 0 ? stride : Math.min(MENU_SWIPE_FIRST_STRIDE, stride);
+}
+
+/**
+ * Apply one touch pointermove to the swipe accumulator.
+ *
+ * `previousY`/`y` are canvas view coordinates; a finger moving up the screen
+ * (screenY decreasing) produces a positive travel that reveals later items.
+ * Returns the new residual and leg step count, plus the new window when at least
+ * one row moved. The residual is never discarded silently except at a list end
+ * or on a direction change, where dropping it is what keeps a reversal from
+ * spending the previous direction's leftover.
+ */
+export function menuSwipeEvent({
+  panel = null, touch = false, count = 0, focus = 0, scrollStart = null,
+  offset = 0, steps = 0, direction: lastDirection = 0,
+  previousY = 0, y = 0, maxSteps = MENU_SWIPE_MAX_STEPS
+} = {}) {
+  const total = Math.max(0, Math.trunc(Number(count) || 0));
+  const state = {
+    count: total,
+    focus: Number.isFinite(focus) ? focus : 0,
+    start: Number.isInteger(scrollStart) ? scrollStart : null,
+    offset: Number.isFinite(offset) ? offset : 0,
+    steps: Math.max(0, Math.trunc(Number(steps) || 0)),
+    direction: Number.isFinite(lastDirection) ? Math.sign(lastDirection) : 0,
+    applied: 0,
+    moved: false
+  };
+  const travel = Number(previousY) - Number(y);
+  if (!total || !Number.isFinite(travel) || travel === 0) return state;
+  const direction = Math.sign(travel);
+  // A direction change starts a fresh leg: the leftover distance was travelled
+  // towards the other direction, so it is not owed to the new one, and the first
+  // step of the new leg is the cheap one again.
+  if ((state.direction && state.direction !== direction) || (state.offset && Math.sign(state.offset) !== direction)) {
+    state.offset = 0;
+    state.steps = 0;
+  }
+  state.direction = direction;
+  state.offset += travel;
+  const limit = Number.isFinite(maxSteps) ? Math.max(1, Math.trunc(maxSteps)) : MENU_SWIPE_MAX_STEPS;
+  let applied = 0;
+  while (applied < limit) {
+    const threshold = menuSwipeThreshold({ panel, touch, steps: state.steps });
+    if (Math.abs(state.offset) < threshold) break;
+    const result = applyMenuScroll({
+      panel, focus: state.focus, count: total, touch, scrollStart: state.start, direction
+    });
+    if (!result) {
+      // First/last row: drop the distance so the list neither reverses nor jumps
+      // and turning the finger around moves immediately.
+      state.offset = 0;
+      state.steps = 0;
+      break;
+    }
+    state.focus = result.focus;
+    state.start = result.start;
+    state.offset -= direction * threshold;
+    state.steps += 1;
+    applied += 1;
+  }
+  state.moved = applied > 0;
+  state.applied = applied;
+  return state;
+}
+
+/**
+ * Whether a stored touch window still belongs to the current menu state. The
+ * window is only valid for the same panel, content key, row count, focused row,
+ * touch layout and while touch still owns the input; otherwise the drawing must
+ * fall back to the historical focus-anchored window (`scrollStart: null`).
+ */
+export function menuScrollStillValid({
+  scroll = null, panel = null, key = null, count = 0, focus = 0,
+  mode = MENU_SCROLL_INPUT_TOUCH, touch = false
+} = {}) {
+  if (!scroll) return false;
+  if (scroll.mode !== mode) return false;
+  if (scroll.panel !== panel || scroll.key !== key) return false;
+  if (scroll.count !== Math.max(0, Math.trunc(Number(count) || 0))) return false;
+  if (scroll.focus !== focus) return false;
+  if (scroll.touch !== Boolean(touch)) return false;
+  return Number.isInteger(scroll.start);
+}
+
+/**
+ * Whether `setWorkshopPanel` must drop the stored window. The panel identity or
+ * the content key changing means the rows have a different meaning (catalog
+ * category/sticker/palette, text label, character set, ...), so a same-count
+ * window must never be reused for the new content.
+ */
+export function menuScrollNeedsReset({ previousPanel = null, previousKey = null, panel = null, key = null } = {}) {
+  return previousPanel !== panel || previousKey !== key;
+}
+
 function listRects({ rows, focus, touch, scrollStart, top, side, stickerLeft }) {
   const geometry = listGeometry(touch);
   const window = menuWindow({ panel: null, focus, count: rows.length, touch, scrollStart });

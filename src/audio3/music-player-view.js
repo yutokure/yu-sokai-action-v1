@@ -10,7 +10,7 @@ import { ANALYSIS_PHASE_LABELS } from "./music-analysis-work.js";
 import { normalizeTrackAdvance, TRACK_ADVANCE_LABELS } from "./music-navigation-policy.js";
 
 const controlRows = {
-  player: [["enabled"], ["previous", "play", "stop", "next"], ["mode", "volume"]],
+  player: [["enabled"], ["previous", "play", "stop", "next"], ["retry", "mode", "volume"]],
   sound: [["eq"], ["deesser"], ["loudness"]],
   library: [["files", "link"], ["list", "unlink"], ["up", "down"], ["remove", "clear"], ["stairs"]]
 };
@@ -120,12 +120,61 @@ export function restoreMusicListIndex(items, id, index) {
   return found >= 0 ? found : Math.max(0, Math.min(items.length - 1, index));
 }
 
+const failureGuidanceKeys = Object.freeze({
+  permission: "music.failure.guidance-permission",
+  missing: "music.failure.guidance-missing",
+  unsupported: "music.failure.guidance-unsupported",
+  decode: "music.failure.guidance-decode",
+  network: "music.failure.guidance-network",
+  timeout: "music.failure.guidance-timeout",
+  io: "music.failure.guidance-io",
+  stuck: "music.failure.guidance-stuck",
+  unknown: "music.failure.guidance-unknown"
+});
+
+/**
+ * One failure description for the player UI. The failed track is kept
+ * separate from the selected/playing track, and a recoverable attempt still
+ * exposes an explicit retry instead of looking like a permanent load.
+ */
+export function musicFailureView(transport = {}) {
+  const loading = transport?.loading;
+  if (loading?.state === "recoverable") {
+    return {
+      trackId: loading.trackId ?? null,
+      trackName: loading.trackName ?? null,
+      message: t("music.failure.recoverable"),
+      guidance: t("music.failure.guidance-recoverable"),
+      reason: loading.waitingReason || loading.errorClassification || null,
+      attemptId: loading.requestId ?? null,
+      retryable: true,
+      stuckIo: false
+    };
+  }
+  const failure = transport?.failure;
+  if (!failure) return null;
+  const kind = failure.stuckIo ? "stuck" : failure.kind;
+  return {
+    trackId: failure.trackId ?? null,
+    trackName: failure.trackName ?? null,
+    message: t("music.failure.title"),
+    guidance: t(failureGuidanceKeys[kind] ?? failureGuidanceKeys.unknown),
+    reason: failure.reason || null,
+    attemptId: failure.attemptId ?? null,
+    retryable: failure.retryable !== false,
+    stuckIo: Boolean(failure.stuckIo)
+  };
+}
+
 export function musicTransportAction(transport) {
   const action = (label, status) => ({ label: t("music.action." + label), status: t("music.status." + status) });
   if (!transport.intentEnabled && !transport.desiredEnabled) return action("play", "disabled");
   if (transport.stopLatch) return action("play", "stopped");
   if (transport.userPaused) return action("resume", "paused");
+  const failure = musicFailureView(transport);
+  if (failure && transport.loading?.state === "recoverable") return action("retry", "failed");
   if (transport.loading) return action("loading", "loading");
+  if (failure) return action(failure.retryable ? "retry" : "play", "failed");
   if (transport.playing) return action("pause", "playing");
   return action("play", transport.activeTrackId != null ? "waiting" : "stopped");
 }
@@ -152,6 +201,7 @@ function musicControlLabels(transport, state) {
     enabled: t("music.controls.enabled", { state: t(transport.intentEnabled ? "settings.value.on"
       : transport.desiredEnabled ? "music.status.preparing" : "settings.value.off") }),
     previous: t("music.controls.previous"), next: t("music.controls.next"), play: musicTransportAction(transport).label, stop: t("music.controls.stop"),
+    retry: t("music.controls.retry"),
     mode: transport.mode === "shuffle" ? t("music.controls.shuffle") : t("music.controls.sequence"),
     volume: t("music.controls.volume", { volume: String(Math.round(volume * 100)) }),
     files: t("music.controls.files"), link: state.musicLinkBusy ? t("music.controls.link-busy") : t("music.controls.link-folder"),
@@ -247,7 +297,11 @@ export function musicAnalysisProgressView(analysis = {}) {
 const destructiveControls = new Set(["remove", "unlink", "clear"]);
 export function musicControlDisabled(id, state, tracks, transport) {
   const track = tracks[state.musicTrackIndex];
+  const failure = musicFailureView(transport);
+  const retryUnavailable = !failure?.retryable
+    || (Boolean(transport?.loading) && transport.loading.state !== "recoverable");
   return (id === "play" && !transport?.intentEnabled)
+    || (id === "retry" && retryUnavailable)
     || ((id === "previous" || id === "next") && !tracks.length)
     || (id === "link" && Boolean(state.musicLinkBusy))
     || (["remove", "up", "down"].includes(id) && !track)
@@ -265,12 +319,15 @@ export function paintMusicRows(layout, {
     hovered: hovered?.row === row,
     ...options
   });
+  const failedTrackIds = new Set((transport.failedTrackIds || []).map(String));
+  if (transport.failure?.trackId != null) failedTrackIds.add(String(transport.failure.trackId));
   for (const row of layout.tracks) {
     const track = catalog.tracks[row.index];
     const selected = track.id === transport.selectedTrackId;
     const playback = track.id === transport.pendingTrackId ? "◌" : track.id === active.ownerTrackId ? (active.playing ? "▶" : "Ⅱ") : "";
+    const failed = failedTrackIds.has(String(track.id));
     const label = fitMusicLabel(track.relativePath || track.name, 30);
-    paint(row, [selected ? "◆" : "", playback, label, musicTime(track.duration)].filter(Boolean).join("　"), "tracks", state.musicTrackIndex,
+    paint(row, [selected ? "◆" : "", playback, failed ? "⚠" : "", label, musicTime(track.duration)].filter(Boolean).join("　"), "tracks", state.musicTrackIndex,
       { primary: selected, fontSize: 16 });
   }
   for (const row of layout.folders) {

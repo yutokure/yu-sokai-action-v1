@@ -349,6 +349,25 @@ export function classifyMusicPlaybackError(error, source = null) {
   return "track";
 }
 
+/**
+ * Stable failure category for the player UI. The category only selects the
+ * guidance text; the retry decision itself stays in the playback runtime.
+ */
+export function musicPlaybackFailureKind(decision = null, { stuckIo = false } = {}) {
+  if (stuckIo) return "stuck";
+  const code = String(decision?.code || "").toUpperCase();
+  const kind = String(decision?.kind || "");
+  if (kind === "permission" || code.includes("PERMISSION") || code === "MUSIC-PERMISSION-DENIED") return "permission";
+  if (code === "NATIVE_NOT_FOUND" || code === "ANALYSIS-SOURCE-MISSING" || code === "HTTP-404" || code === "HTTP-410") return "missing";
+  if (code === "NATIVE_UNSUPPORTED_FORMAT" || code === "NATIVE_UNKNOWN_FORMAT"
+    || code === "MEDIA_SOURCE_UNSUPPORTED" || code === "UNSUPPORTED_FORMAT") return "unsupported";
+  if (code === "MEDIA_DECODE" || code === "DECODE") return "decode";
+  if (code === "MEDIA_NETWORK") return "network";
+  if (code === "NATIVE_TIMED_OUT" || code === "TIMEOUT" || code === "TIMED-OUT") return "timeout";
+  if (code === "NATIVE_BUSY" || code === "NATIVE_IO") return "io";
+  return "unknown";
+}
+
 const TERMINAL_ANALYSIS_CODES = new Set([
   "audio-decode-size-limit",
   "analysis-unrecognized-format",
@@ -683,6 +702,14 @@ export class MusicPlayerRuntime {
     this.onPlaybackStateChange = null;
     this.onHostAudioPolicyChange = null;
     this.lastError = null;
+    // DSR-05/06: keep the failed track identity and reason separate from the
+    // selected track, the active track and the pending request. The UI reads
+    // this record to offer an explicit retry and never has to infer the cause
+    // from `lastError` alone.
+    this.lastFailure = null;
+    // At most one user-triggered retry may own the attempt; repeated taps join
+    // that promise instead of starting overlapping physical attempts.
+    this.explicitRetry = null;
     this.trackNormalizationGainDb = 0;
     this.desiredNormalizationGainDb = 0;
     this.activeSourceLease = null;
@@ -1166,6 +1193,58 @@ export class MusicPlayerRuntime {
   activeTrack() { return this.trackById.get(String(this.activeTrackId ?? "")) || null; }
   pendingTrack() { return this.trackById.get(String(this.pendingPlayback?.trackId ?? "")) || null; }
 
+  /**
+   * A failed load must stay attributable to one track and one attempt. This
+   * snapshot never contains an absolute path: the catalog already exposes the
+   * user-visible name, and diagnostics only need the track identity plus the
+   * classified reason.
+   */
+  failureReadModelSnapshot(pending = this.pendingPlayback) {
+    // A recoverable attempt still owns the request; the UI gets its guidance
+    // from `loading.state === "recoverable"` instead of a terminal record.
+    if (pending?.state === "recoverable") return null;
+    const failure = this.lastFailure;
+    if (!failure) return null;
+    const stuckIo = Boolean(this.ioArbiter?.hasTimedOutIo);
+    return {
+      trackId: failure.trackId ?? null,
+      trackName: failure.trackName ?? null,
+      code: failure.code || "UNKNOWN",
+      kind: stuckIo ? "stuck" : failure.kind || "unknown",
+      reason: failure.reason || this.lastError || null,
+      attemptId: failure.attemptId ?? null,
+      transport: failure.transport || null,
+      // A user retry may force a terminally quarantined track; the permanent
+      // health record is kept, so automatic plans still refuse it.
+      retryable: !stuckIo,
+      stuckIo
+    };
+  }
+
+  recordPlaybackFailure({ pending = null, track = null, decision = null, classification = null, attemptId = null } = {}) {
+    if (!track) return null;
+    const stuckIo = Boolean(this.ioArbiter?.hasTimedOutIo);
+    const failure = Object.freeze({
+      trackId: String(track.id),
+      trackName: track.relativePath || track.name || null,
+      code: String(decision?.code || classification || "UNKNOWN"),
+      kind: musicPlaybackFailureKind(decision, { stuckIo }),
+      reason: this.lastError || null,
+      attemptId: attemptId ?? pending?.id ?? null,
+      transport: musicSourceTransport(pending?.resolved || pending?.resolvedSource) || null
+    });
+    this.lastFailure = failure;
+    return failure;
+  }
+
+  clearPlaybackFailure(trackId = null) {
+    if (trackId != null && this.lastFailure?.trackId != null
+      && String(this.lastFailure.trackId) !== String(trackId)) return false;
+    const changed = this.lastFailure != null;
+    this.lastFailure = null;
+    return changed;
+  }
+
   transportReadModelSnapshot() {
     const pending = this.pendingPlayback;
     const pendingTrack = pending ? this.pendingTrack() : null;
@@ -1209,7 +1288,10 @@ export class MusicPlayerRuntime {
       volume: Number(this.settings.volume) || 0,
       limiterIntentEnabled: Boolean(this.settings.limiter?.enabled),
       previewMode: Boolean(this.previewMode),
-      lastError: this.lastError || null
+      lastError: this.lastError || null,
+      failure: this.failureReadModelSnapshot(pending),
+      failedTrackIds: [...this.failedTrackIds],
+      retryInFlightTrackId: this.explicitRetry?.trackId ?? null
     };
   }
 
@@ -1495,6 +1577,13 @@ export class MusicPlayerRuntime {
     this.ioArbiter.quarantineTimedOutIo(pending.scope && pending.workPromises.size ? cleanup : null);
     this.lastError = this.ioArbiter.hasTimedOutIo ? t("music-runtime.io-stalled")
       : this.lastError || t("music-runtime.source-timed-out");
+    this.recordPlaybackFailure({
+      pending,
+      track: this.trackById.get(String(pending.trackId ?? "")) || null,
+      decision: { code: this.ioArbiter.hasTimedOutIo ? "STUCK_IO" : "TIMEOUT", kind: "transient", retryable: true },
+      classification: "timeout",
+      attemptId: pending.id
+    });
     this.availability = "unavailable";
     this.registerForegroundCleanup(cleanup, () => {
       this.releasePlaybackDrainReservation(pending);
@@ -3407,6 +3496,7 @@ export class MusicPlayerRuntime {
       const demand = this.setPlaybackDemand("explicit-enable", { explicit: true, clearStopLatch: true });
       this.setUserPaused(false, { reconcile: false });
       this.failedTrackIds.clear();
+      this.clearPlaybackFailure();
       this.shuffleBag = [];
       this.desiredEnabled = true;
       const changed = !this.settings.enabled;
@@ -4698,16 +4788,29 @@ export class MusicPlayerRuntime {
         return;
       }
       this.settleAttempt(pending, scope, "FAILED", { reason: earlyTerminal?.reason || classification });
+      const healthError = earlyTerminal
+        ? Object.assign(new Error(t("music-runtime.playback-handle-error")), { code: "MUSIC-TRACK-ERROR" })
+        : error;
       const healthFailure = this.recoveryPlanner.recordFailure({
         rootId: track.folderId,
         trackId: track.id,
         sourceRevision: track.sourceRevision,
-        error: earlyTerminal ? Object.assign(new Error(t("music-runtime.playback-handle-error")), { code: "MUSIC-TRACK-ERROR" }) : error,
+        error: healthError,
         transport: musicSourceTransport(resolved),
         now: this.monotonicNow()
       });
       if (healthFailure.decision.kind === "terminal") this.failedTrackIds.add(track.id);
       else this.failedTrackIds.delete(track.id);
+      // Keep the failed track and the failed attempt distinct from the next
+      // selection. The record is cleared by a successful commit, an explicit
+      // retry of the same track, or a new explicit selection.
+      this.recordPlaybackFailure({
+        pending,
+        track,
+        decision: healthFailure.decision,
+        classification,
+        attemptId: pending.id
+      });
       this.reconcileNavigationCandidates();
       this.availability = "recovering";
       this.performanceDiagnostics.cancel(pending.performanceTrace);
@@ -4867,6 +4970,7 @@ export class MusicPlayerRuntime {
     this.reconcileNavigationCandidates();
     this.performanceDiagnostics.mark(pending.performanceTrace, "commitPlayback");
     this.lastError = null;
+    this.clearPlaybackFailure(track.id);
     this.failedTrackIds.delete(track.id);
     this.pendingPlayback = null;
     pending.hostOutcome = initialReady ? "COMMITTED" : "WAITING";
@@ -4946,6 +5050,91 @@ export class MusicPlayerRuntime {
     pending.earlyHandleTerminal = null;
     this.startForegroundPlaybackAttempt(pending);
     return pending.promise;
+  }
+
+  /**
+   * User-initiated retry of one failed track (DSR-05/06).
+   *
+   * Deliberately not an automatic recovery entry point:
+   * - only a user action reaches it (retry control, explicit play),
+   * - one invocation starts at most one attempt and rapid taps join it,
+   * - a permanently quarantined track is retried with explicit force while
+   *   its SourceHealth record stays in place, so automatic plans keep
+   *   refusing it until the source itself changes or a load succeeds,
+   * - any older pending attempt is cancelled and its ownership cleanup is
+   *   awaited before playCurrent() allocates the new attempt id.
+   */
+  retryFailedTrack(trackId = null) {
+    if (this.disposed) return Promise.resolve(false);
+    const id = trackId ?? this.lastFailure?.trackId ?? this.settings.currentTrackId;
+    const track = id == null ? null : this.trackById.get(String(id));
+    if (!track) return Promise.resolve(false);
+    if (this.explicitRetry?.trackId === String(track.id)) return this.explicitRetry.promise;
+    // A platform read that has not settled cannot be abandoned safely; the
+    // STUCK_IO fence stays in force until it settles or the app restarts.
+    if (this.ioArbiter.hasTimedOutIo) {
+      this.rejectTimedOutIo();
+      this.publishReadModel("transport");
+      return Promise.resolve(false);
+    }
+    if (!(this.settings.enabled || this.desiredEnabled)) return Promise.resolve(false);
+    const retry = { trackId: String(track.id), promise: null };
+    retry.promise = this.performExplicitTrackRetry(track).finally(() => {
+      if (this.explicitRetry === retry) this.explicitRetry = null;
+    });
+    this.explicitRetry = retry;
+    this.publishReadModel("transport");
+    return retry.promise;
+  }
+
+  async performExplicitTrackRetry(track) {
+    const pending = this.pendingPlayback;
+    if (pending && String(pending.trackId) === String(track.id) && pending.state === "recoverable") {
+      return this.retryPendingPlayback();
+    }
+    if (pending) {
+      await this.cancelPendingPlayback({
+        reason: "explicit-retry",
+        preserveForeground: Boolean(this._handle),
+        suppressIdle: true
+      });
+      // Wait for the old resolver/backend ownership to settle (or its bounded
+      // cleanup window) so a late completion cannot be adopted by the retry.
+      await this.waitForForegroundCleanup();
+    }
+    if (this.disposed) return false;
+    if (!this.evaluatePlaybackAuthority({
+      purpose: "explicit-enable",
+      source: "explicit-retry",
+      explicit: true
+    })) return false;
+    this.userSelectionRevision += 1;
+    this.setUserPaused(false, { reconcile: false });
+    const demand = this.setPlaybackDemand("explicit-retry", { explicit: true, clearStopLatch: true });
+    const previous = this.settings.currentTrackId;
+    if (String(previous) !== String(track.id) && previous != null) this.playlistNavigator.recordHistory(previous);
+    this.settings.currentTrackId = track.id;
+    this.playlistNavigator.select(track.id);
+    // Clear only the user-visible transient marker for the target track. The
+    // SourceHealth record is intentionally kept: a failed retry re-records it
+    // and automatic recovery must not resume the track without another
+    // explicit action.
+    this.failedTrackIds.delete(track.id);
+    this.clearPlaybackFailure(track.id);
+    this.reconcileNavigationCandidates();
+    this.publishReadModel("transport", "selectedAnalysis");
+    this.persistSettingsInBackground();
+    this.cancelBackgroundWorkForPlayback();
+    return this.playCurrent({
+      source: "explicit-retry",
+      modal: false,
+      userInitiated: true,
+      plannedCandidate: true,
+      force: true,
+      explicitAction: true,
+      demandId: demand.id,
+      retainForegroundOnFailure: true
+    });
   }
 
   planRecovery({ selectedTrackId = this.settings.currentTrackId, trigger = "recovery", includeSelected = false, forceTrackIds = [] } = {}) {
@@ -6579,7 +6768,13 @@ export class MusicPlayerRuntime {
     }
     this.settings.currentTrackId = id;
     const performanceTrace = this.performanceDiagnostics.begin({ source, trackId: id, requireCommit: true });
-    if (userInitiated) this.failedTrackIds.delete(id);
+    if (userInitiated) {
+      this.failedTrackIds.delete(id);
+      // An explicit selection of another track ends the retry offer for the
+      // previous failure; the per-track failure marker is kept in
+      // `failedTrackIds` so the row still shows why it is quarantined.
+      this.clearPlaybackFailure();
+    }
     if (id === this.activeTrackId && this.handle) {
       const pendingCancellation = this.pendingPlayback
         ? this.cancelPendingPlayback({ reason: "active-track-reselected" })
@@ -6858,6 +7053,10 @@ export class MusicPlayerRuntime {
     });
     if (failedId && healthFailure.decision.kind === "terminal") this.failedTrackIds.add(failedId);
     else if (failedId) this.failedTrackIds.delete(failedId);
+    if (failedTrack && failedId) {
+      this.recordPlaybackFailure({ track: failedTrack, decision: healthFailure.decision, classification: "track" });
+      this.publishReadModel("transport");
+    }
     this.reconcileNavigationCandidates();
     this.availability = "recovering";
     if (this.pendingPlayback) {
@@ -7109,13 +7308,26 @@ export class MusicPlayerRuntime {
 
   togglePlayback() {
     if (this.disposed) return Promise.resolve(false);
-    if (this.pendingPlayback) return this.pendingPlayback.promise;
+    if (this.pendingPlayback) {
+      // A recoverable attempt keeps its owner but its caller already settled
+      // as INTERRUPTED. Returning that settled promise made the player's Play
+      // control a no-op (the UI still displayed "loading"). An explicit Play
+      // now owns a fresh attempt for the same request.
+      if (this.pendingPlayback.state === "recoverable") return this.retryPendingPlayback();
+      return this.pendingPlayback.promise;
+    }
     const handle = this.handle;
     if (handle && this.resumeOperation?.handle === handle && !this.resumeOperation.cancelled
       && this.resumeOperation.handleGeneration === this.activeHandleGeneration
       && this.resumeOperation.pauseRevision === this.pauseRevision
       && this.resumeOperation.demandId === (this.playbackDemand?.id ?? null)) return this.resumeOperation.promise;
     if (!handle?.element) {
+      // Explicit Play on the track that just failed is the same user intent as
+      // the retry control, so route it through the deduplicated retry owner.
+      if (this.lastFailure?.trackId != null
+        && String(this.lastFailure.trackId) === String(this.settings.currentTrackId)) {
+        return this.retryFailedTrack(this.lastFailure.trackId);
+      }
       const demand = this.setPlaybackDemand("explicit-play", { explicit: true, clearStopLatch: true });
       this.setUserPaused(false);
       return this.recoverFromHost({ trigger: "resume", gesture: true, explicitPlay: true, demandId: demand.id });
@@ -7188,6 +7400,7 @@ export class MusicPlayerRuntime {
       previewMode: this.previewMode,
       lastFloorKey: this.lastFloorKey,
       lastError: this.lastError,
+      failure: this.failureReadModelSnapshot(),
       deEsserReduction: this.backend.deEsserReduction?.() || 0,
       trackNormalizationGainDb: this.trackNormalizationGainDb,
       currentTrackAnalysis: current?.loudnessAnalysis ? { ...current.loudnessAnalysis } : null,

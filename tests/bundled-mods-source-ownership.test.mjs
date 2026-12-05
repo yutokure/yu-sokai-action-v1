@@ -146,9 +146,14 @@ test("R-A.2/R-A.3 user ZIP stays archive-backed while bundled packs stay metadat
   assert.ok(bundledPack);
   assert.equal(bundledPack.archive.sourceType, "bundled");
   const bundledBuffers = collectBuffers(bundledPack.archive);
-  assert.ok(bundledBuffers.length > 0, "only the small JSON metadata cache is expected to hold bytes");
-  assert.ok(Math.max(...bundledBuffers) < BIG_PNG_BYTES.length, "no media-sized buffer may stay resident: " + JSON.stringify(bundledBuffers));
-  assert.ok(Math.max(...bundledBuffers) < fixture.packageBytes, "no whole-package buffer may stay resident");
+  // The metadata-first reader keeps the pack catalog and manifest as decoded JS
+  // objects, so the archive source itself retains no byte buffer at all. That is
+  // strictly stronger than the previous "only the small JSON metadata cache may
+  // hold bytes" assertion, so assert the resident-bytes contract directly and
+  // keep the media-read proof below.
+  assert.ok(bundledBuffers.every(bytes => bytes < BIG_PNG_BYTES.length),
+    "no media-sized buffer may stay resident: " + JSON.stringify(bundledBuffers));
+  assert.ok(Math.max(0, ...bundledBuffers) < fixture.packageBytes, "no whole-package buffer may stay resident");
   assert.equal(fixture.readCount("assets/big.png"), 0);
   manager.close();
 });

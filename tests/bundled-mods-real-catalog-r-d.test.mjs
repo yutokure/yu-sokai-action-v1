@@ -391,8 +391,12 @@ test("R-D.2 named catalog packs resolve real generators and resources through th
   // 452 = the 445 generators of the v1.0 catalog plus the 7 the MME packs add.
   assert.equal(owned("generator").length, 452);
   assert.equal(owned("realmProfile").length, 12);
-  assert.equal(owned("biome").length, 78);
-  assert.ok(owned("biome").every(row => row.packId.startsWith("fantasy-") || row.packId === "worldgen45-showcase"));
+  // 276 = the 78 biomes of the v1.0 catalog plus the 198 the MME packs declare.
+  assert.equal(owned("biome").length, 276);
+  const strayBiomeOwners = [...new Set(owned("biome").map(row => row.packId))].filter(id =>
+    !(id.startsWith("fantasy-") || id === "worldgen45-showcase"
+      || id.startsWith("mega-mega-expansion-") || id.startsWith("mme-")));
+  assert.deepEqual(strayBiomeOwners, [], "unexpected biome owners");
   // Every recipe and composition the packs declare must be resolvable through
   // the runtime (the recipes federate across the two fantasy resource packs,
   // so the check is over the declared ids, not over one owner bucket).

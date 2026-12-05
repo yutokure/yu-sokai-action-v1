@@ -44,7 +44,8 @@ test("bundled index is a complete source of truth", async () => {
   assert.ok(Array.isArray(index.packs));
   // Recorded catalog size. If the shipped set intentionally changes, rebuild
   // the index with tools/bundled-mjs build and update this snapshot together.
-  assert.equal(index.packs.filter(pack => pack.defaultEnabled).length, 40, "default bundled catalog");
+  // v1.1 DSR-01/02: 40 bundled + the 28 authenticated managed MME packages.
+  assert.equal(index.packs.filter(pack => pack.defaultEnabled).length, 68, "default bundled catalog");
   const predecessorRows = rows => rows.map(({ id, version, bytes, sha256, file }) => ({ id, version, bytes, sha256, file }))
     .sort((left, right) => left.id.localeCompare(right.id) || left.version.localeCompare(right.version));
   assert.deepEqual(predecessorRows(index.packs.filter(pack => pack.restoreOnly)), predecessorRows(FANTASY_BUNDLED_PREDECESSORS),

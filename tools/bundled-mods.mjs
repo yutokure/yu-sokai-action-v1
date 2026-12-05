@@ -10,7 +10,7 @@
 // Runtime gameplay, migration/coexistence and loader changes are out of scope.
 import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
-import { readdir, readFile, stat, writeFile } from "node:fs/promises";
+import { lstat, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { bundledManifestPath, bundledResourceRoot } from "../src/mods3/bundled-resources.js";
@@ -125,12 +125,46 @@ async function withPngShim(fn) {
   }
 }
 
+// Read the checked-out commit without spawning a process. This is the same
+// value `git rev-parse HEAD` reports: HEAD either holds the object id (detached)
+// or names a ref that holds it. It is only a fallback for environments where
+// spawning git is denied (sandboxes, transient EPERM); the recorded provenance
+// stays the real commit, never "unknown", whenever the repository is readable.
+async function readCommitFromGitDir(root) {
+  const readHead = async gitDir => {
+    const head = (await readFile(path.join(gitDir, "HEAD"), "utf8")).trim();
+    if (/^[0-9a-f]{40}([0-9a-f]{24})?$/i.test(head)) return head;
+    const match = /^ref:\s*(\S+)$/.exec(head);
+    if (!match) throw new Error("unrecognized .git/HEAD");
+    return (await readFile(path.join(gitDir, ...match[1].split("/")), "utf8")).trim();
+  };
+  const dotGit = path.join(root, ".git");
+  let info;
+  try { info = await lstat(dotGit); } catch { return "unknown"; }
+  if (info.isFile()) {
+    const pointer = (await readFile(dotGit, "utf8")).trim();
+    const match = /^gitdir:\s*(.+)$/.exec(pointer);
+    if (!match) return "unknown";
+    const gitDir = path.resolve(root, match[1]);
+    return readHead(gitDir);
+  }
+  return readHead(dotGit);
+}
+
 async function currentCommit(root = ROOT) {
-  return new Promise((resolve) => {
-    execFile("git", ["rev-parse", "HEAD"], { cwd: root }, (err, stdout) => {
-      resolve(err ? "unknown" : String(stdout).trim());
+  let viaGit = "unknown";
+  try {
+    viaGit = await new Promise((resolve) => {
+      execFile("git", ["rev-parse", "HEAD"], { cwd: root }, (err, stdout) => {
+        resolve(err ? "unknown" : String(stdout).trim());
+      });
     });
-  });
+  } catch {
+    viaGit = "unknown";
+  }
+  if (/^[0-9a-f]{40,64}$/i.test(viaGit)) return viaGit;
+  try { return await readCommitFromGitDir(root); }
+  catch { return "unknown"; }
 }
 
 export async function scanBundledDist({ root = ROOT, rootDirs = BUNDLED_DIST_OUTPUT_DIRS } = {}) {

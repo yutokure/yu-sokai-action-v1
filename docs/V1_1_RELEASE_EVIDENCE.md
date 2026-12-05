@@ -133,7 +133,7 @@ Android 端末と Windows 実機、および（任意で）サーバー版ブラ
 
 | 対象 | 状態 | 備考 |
 |---|---|---|
-| Windows 正式ビルド | **PASS** | `build-all.ps1 -WindowsOnly -CandidateSha 03edc07…`（2026-12-05T07:53:09Z〜08:13:30Z）。成果物は `dist/frp/v1.1.0/03edc07…/windows/` に `build.json` と `SHA256SUMS.txt` とともに保存。製品版 1.1.0、runtime buildId `de7600b6…`、bundled index sha256 `1b9aac4d…` |
+| Windows 正式ビルド | **PASS** | `build-all.ps1 -WindowsOnly -CandidateSha c01afa6…`（2026-12-05T08:14:36Z〜08:26:18Z）。成果物は `dist/frp/v1.1.0/c01afa6…/windows/` に `build.json` と `SHA256SUMS.txt` とともに保存。製品版 1.1.0、runtime buildId `de7600b6…`、bundled index sha256 `1b9aac4d…` |
 | Android 正式ビルド | **BLOCKED（オーナー作業）** | `build-all.ps1 -AndroidOnly -Preflight -CandidateSha 03edc07…` は前提チェックの最後で停止: `Set all four YU_ANDROID_RELEASE signing environment variables.` それ以前のチェック（製品版 1.1.0、SDK/NDK、JDK 17、4 Rust ターゲット、開発者モード、versionCode 1010000）は通過済み。adb 接続端末 0 台 |
 | Android versionCode | 1010000 | 既存 1000000 から単調増加。アプリID `com.yutokure.yusokaiaction` と署名は v1.0.0 から不変 |
 | 電子説明書 ZIP | 生成済み | `node tools/render-player-manual.mjs --html --release` → `Yu-Sokai-Action-v1.1.0-manual.zip`（1,079 files / 4,516,699 bytes / SHA-256 `ec488509…`） |
@@ -143,11 +143,11 @@ Android 端末と Windows 実機、および（任意で）サーバー版ブラ
 
 | ファイル | bytes | SHA-256 |
 |---|---:|---|
-| `Yu-Sokai-Action-v1.1.0-windows-x64.exe` | 414,967,808 | `2cd9da7ea9a2f2d3f516b5d53ea1c1c5b707187a09acdda73c871740c4714e15` |
-| `Yu-Sokai-Action-v1.1.0-windows-x64-setup.exe` | 403,198,636 | `708bc04f756fcf485525c87fcb8cc5f0e1cfb73d760a4a148d06659f74faff31` |
+| `Yu-Sokai-Action-v1.1.0-windows-x64.exe` | 414,967,808 | `7609f44998749c479449477e3627798ec0ecc9ffec5161d4957c0cf42fcdaa5e` |
+| `Yu-Sokai-Action-v1.1.0-windows-x64-setup.exe` | 403,200,978 | `9d9537a3b457c2a401f79f0f85ad40fa946409311e0c27294a8f7140459987a9` |
 | `Yu-Sokai-Action-v1.1.0-manual.zip`（電子説明書） | 4,516,699 | `ec4885090d07921b3d44d006d499ec357102423d4386762940a89f74e0bf0e62` |
 
-正式ビルドは Windows のみ実行（1 回目で成功、再ビルドなし）。Android は署名資格情報が無いため未実行（上表 BLOCKED）。
+正式ビルドの実行回数: **Windows 2 回**（予算は初回＋再1）。1回目は `03edc07`、続く文書コミットで候補SHAが `c01afa6` へ進んだため、**最終成果物のSHAを候補SHAに一致させる安全条件**を優先して同一手順で再ビルドした（計画第7節の「候補SHA変更時は最終成果物のSHA一致を優先」）。アプリは検証用に候補SHA（`YU_BUILD_SHA`）を埋め込むため、2回の成果物ハッシュは一致しない（サイズも数KB異なる）。Android は署名資格情報が無いため未実行（上表 BLOCKED）。
 
 ## 8. 既知の差分・残件
 

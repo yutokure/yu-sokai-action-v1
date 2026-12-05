@@ -5062,7 +5062,11 @@ export class MusicPlayerRuntime {
    *   its SourceHealth record stays in place, so automatic plans keep
    *   refusing it until the source itself changes or a load succeeds,
    * - any older pending attempt is cancelled and its ownership cleanup is
-   *   awaited before playCurrent() allocates the new attempt id.
+   *   awaited before playCurrent() allocates the new attempt id,
+   * - the cleanup wait is an async window: the ownership captured before it
+   *   is re-validated after every yield, so a Stop, another selection, a
+   *   disable, a deletion, a new app run or a newer retry that happened in
+   *   between always wins and the stale retry aborts without side effects.
    */
   retryFailedTrack(trackId = null) {
     if (this.disposed) return Promise.resolve(false);
@@ -5079,28 +5083,113 @@ export class MusicPlayerRuntime {
     }
     if (!(this.settings.enabled || this.desiredEnabled)) return Promise.resolve(false);
     const retry = { trackId: String(track.id), promise: null };
-    retry.promise = this.performExplicitTrackRetry(track).finally(() => {
-      if (this.explicitRetry === retry) this.explicitRetry = null;
+    retry.promise = this.performExplicitTrackRetry(track, retry).finally(() => {
+      if (this.explicitRetry !== retry) return;
+      this.explicitRetry = null;
+      // The retry marker is part of the transport read model. An aborted retry
+      // can settle without any other transport event, so publish the cleared
+      // marker explicitly instead of leaving the UI stuck on "retrying".
+      this.publishReadModel("transport");
     });
     this.explicitRetry = retry;
     this.publishReadModel("transport");
     return retry.promise;
   }
 
-  async performExplicitTrackRetry(track) {
+  /**
+   * Review P1-02: the explicit retry yields while the superseded attempt is
+   * cancelled and its ownership is released. Snapshot the existing Audio3
+   * ownership/revision fields that authorize the user's intent so the retry
+   * can prove after every yield that nothing newer happened. No new state
+   * machine is introduced: these are the same fields pendingOwnerIsLive(),
+   * floorNavigationReservationIsLive() and captureReplacementPlaybackOwner()
+   * already use for playback ownership.
+   */
+  captureExplicitRetryOwner(track, retryToken = null) {
+    const facts = this.hostFacts || {};
+    const current = track == null ? null : this.trackById.get(String(track.id)) || track;
+    return Object.freeze({
+      retryToken,
+      trackId: String(track.id),
+      folderId: current?.folderId ?? null,
+      sourceRevision: Math.max(0, Number(current?.sourceRevision) || 0),
+      cacheEpoch: Math.max(0, Number(current?.cacheEpoch) || 0),
+      catalogRevision: this.catalogRevision,
+      lifecycleEpoch: this.lifecycleEpoch,
+      runEpoch: facts.runEpoch ?? null,
+      transitionId: facts.transitionId ?? null,
+      selectionRevision: this.userSelectionRevision,
+      demandId: this.playbackDemand?.id ?? null,
+      playGeneration: this.playGeneration,
+      operationEpoch: this.operationEpoch,
+      selectedTrackId: this.settings.currentTrackId == null ? null : String(this.settings.currentTrackId),
+      stopLatch: Boolean(this.stopLatch),
+      userPaused: Boolean(this.userPaused),
+      settingsEnabled: Boolean(this.settings.enabled),
+      desiredEnabled: Boolean(this.desiredEnabled)
+    });
+  }
+
+  explicitRetryOwnerIsLive(owner) {
+    if (!owner || this.disposed) return false;
+    if (owner.retryToken != null && this.explicitRetry !== owner.retryToken) return false;
+    const facts = this.hostFacts || {};
+    if (this.lifecycleEpoch !== owner.lifecycleEpoch) return false;
+    if ((facts.runEpoch ?? null) !== owner.runEpoch) return false;
+    if ((facts.transitionId ?? null) !== owner.transitionId) return false;
+    if (this.userSelectionRevision !== owner.selectionRevision) return false;
+    if ((this.playbackDemand?.id ?? null) !== owner.demandId) return false;
+    if (this.playGeneration !== owner.playGeneration) return false;
+    if (this.operationEpoch !== owner.operationEpoch) return false;
+    if ((this.settings.currentTrackId == null
+      ? null
+      : String(this.settings.currentTrackId)) !== owner.selectedTrackId) return false;
+    if (Boolean(this.stopLatch) !== owner.stopLatch) return false;
+    if (Boolean(this.userPaused) !== owner.userPaused) return false;
+    if (Boolean(this.settings.enabled) !== owner.settingsEnabled) return false;
+    if (Boolean(this.desiredEnabled) !== owner.desiredEnabled) return false;
+    if (this.catalogRevision !== owner.catalogRevision) return false;
+    // A new pending owner (another selection, an automatic advance or a newer
+    // retry) was created while this retry was supposed to only be waiting.
+    if (this.pendingPlayback) return false;
+    // A platform read that timed out during the wait must keep the STUCK_IO
+    // fence: no new attempt may start around it.
+    if (this.ioArbiter?.hasTimedOutIo) return false;
+    const track = this.trackById.get(owner.trackId);
+    if (!track || track.deleted === true || track.tombstoneAt != null) return false;
+    if ((track.folderId ?? null) !== owner.folderId) return false;
+    if (Math.max(0, Number(track.sourceRevision) || 0) !== owner.sourceRevision) return false;
+    if (Math.max(0, Number(track.cacheEpoch) || 0) !== owner.cacheEpoch) return false;
+    // Existing Audio3 authority contract: terminal host phases, bypass,
+    // disabled output and the stop latch with automatic purposes still refuse.
+    if (!this.evaluatePlaybackAuthority({
+      purpose: "explicit-enable",
+      source: "explicit-retry",
+      explicit: true
+    })) return false;
+    return true;
+  }
+
+  async performExplicitTrackRetry(track, retryToken = null) {
     const pending = this.pendingPlayback;
     if (pending && String(pending.trackId) === String(track.id) && pending.state === "recoverable") {
       return this.retryPendingPlayback();
     }
+    // Capture the user's ownership before yielding. cancelPendingPlayback() and
+    // the foreground cleanup wait are the only awaits here; every one of them
+    // is a window for a newer user action or an app run/lifecycle change.
+    const owner = this.captureExplicitRetryOwner(track, retryToken);
     if (pending) {
       await this.cancelPendingPlayback({
         reason: "explicit-retry",
         preserveForeground: Boolean(this._handle),
         suppressIdle: true
       });
+      if (!this.explicitRetryOwnerIsLive(owner)) return false;
       // Wait for the old resolver/backend ownership to settle (or its bounded
       // cleanup window) so a late completion cannot be adopted by the retry.
       await this.waitForForegroundCleanup();
+      if (!this.explicitRetryOwnerIsLive(owner)) return false;
     }
     if (this.disposed) return false;
     if (!this.evaluatePlaybackAuthority({

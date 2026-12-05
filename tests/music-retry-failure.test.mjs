@@ -57,6 +57,49 @@ const flush = async (count = 20) => {
 };
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
+function deferred() {
+  let resolve;
+  const promise = new Promise(resolvePromise => { resolve = resolvePromise; });
+  return { promise, resolve };
+}
+
+// Holds the first physical backend start open. The explicit retry cancels that
+// owner and then awaits its cleanup, so every ownership window named by review
+// P1-02 can be raced deterministically and the late old handle can be delivered
+// on demand.
+function gateFirstBackendPlay(backend) {
+  const gate = deferred();
+  const calls = [];
+  let count = 0;
+  backend.playImplementation = (url, options) => {
+    count += 1;
+    calls.push(url);
+    if (count === 1) return gate.promise.then(() => handleFor(url, options));
+    const handle = handleFor(url, options);
+    backend.plays.push(handle);
+    return handle;
+  };
+  return { release: () => gate.resolve(), calls, callsCount: () => count };
+}
+
+async function startGatedAttempt(player, backend) {
+  const gate = gateFirstBackendPlay(backend);
+  const initial = player.playCurrent();
+  await flush();
+  assert.ok(player.pendingPlayback, "the first attempt is loading behind the controlled backend start");
+  return { initial, gate };
+}
+
+function expectNewerStopWins(player, backend, gate) {
+  assert.equal(player.stopLatch, true, "the newer Stop stays latched");
+  assert.equal(player.playbackDemand, null, "the stale retry never allocates a playback demand");
+  assert.equal(player.activeTrackId, null, "no track becomes active after the newer Stop");
+  assert.equal(player.handle, null);
+  assert.equal(player.pendingPlayback, null);
+  assert.equal(backend.plays.length, 0, "the stale retry never reaches the backend");
+  assert.equal(gate.callsCount(), 1, "only the superseded initial attempt ever called the backend");
+}
+
 async function setup({ tracks = [record("a")], resolver = null, settings = {} } = {}) {
   const repository = new MemoryMusicLibraryRepository();
   await repository.addTracks(tracks);
@@ -300,4 +343,279 @@ test("a retained failure from an auto-advanced track never turns Play into retry
   assert.deepEqual(stale.failedTrackIds, ["3"]);
   // Once playback stops, the retained failure is the actionable state again.
   assert.deepEqual(musicTransportAction({ ...stale, playing: false }), { label: "再試行", status: "読込失敗" });
+});
+
+// ---------------------------------------------------------------------------
+// DSR-05/06 review P1-02: the explicit retry awaited the cancellation of an
+// older pending attempt and then mutated playback state unconditionally. A
+// Stop / different selection / disable / deletion / new app run that happened
+// inside those waits was overwritten by the stale retry (including
+// `clearStopLatch`). The tests below inject the newer action inside the
+// pre-new-pending wait window; after the fix the stale retry must settle false
+// with no side effects, and every user action that happened later must win.
+// ---------------------------------------------------------------------------
+
+test("P1-02: a Stop during explicit-retry cancellation keeps the newer Stop authoritative", async () => {
+  const { player, backend } = await setup({ tracks: [record("a")] });
+  const { initial, gate } = await startGatedAttempt(player, backend);
+  const revisionBefore = player.userSelectionRevision;
+  const transportEvents = [];
+  const unsubscribe = player.readModel.subscribe("transport", snapshot => {
+    transportEvents.push(snapshot.retryInFlightTrackId);
+  });
+
+  const retry = player.retryFailedTrack("a");
+  // The retry is suspended on cancelPendingPlayback() here: the Stop below is
+  // the user's newer action and owns the resulting state.
+  const stopped = player.stopAll({ reason: "test-stop-during-cancel" });
+  await stopped;
+  gate.release();
+
+  assert.equal(await retry, false, "the retry superseded during cancellation must settle false");
+  await flush();
+  assert.equal(await initial, false, "the superseded initial attempt settles without committing");
+  expectNewerStopWins(player, backend, gate);
+  assert.equal(player.settings.currentTrackId, "a", "the Stop keeps the selection unchanged");
+  assert.equal(player.userSelectionRevision, revisionBefore, "the stale retry never bumps the selection revision");
+  assert.equal(transportEvents.at(-1), null, "the retry-in-flight marker is cleared in the read model");
+  unsubscribe();
+  await player.dispose();
+});
+
+test("P1-02: a Stop while the cancelled attempt releases ownership wins and its late handle is not adopted", async () => {
+  const { player, backend } = await setup({ tracks: [record("a")] });
+  const { initial, gate } = await startGatedAttempt(player, backend);
+  const revisionBefore = player.userSelectionRevision;
+
+  const retry = player.retryFailedTrack("a");
+  await flush();
+  assert.equal(player.pendingPlayback, null, "the retry detaches the superseded attempt before waiting");
+  assert.ok(player.foregroundCleanupOwners.size > 0, "the retry is parked waiting for the old ownership to release");
+
+  assert.equal(await player.stopAll({ reason: "test-stop-during-release-wait" }), true);
+  gate.release();
+
+  assert.equal(await retry, false, "the retry must not resurrect playback after the newer Stop");
+  await flush();
+  assert.equal(await initial, false);
+  expectNewerStopWins(player, backend, gate);
+  assert.equal(player.userSelectionRevision, revisionBefore);
+  assert.equal(backend.stops.length, 1, "the delayed old handle is torn down exactly once");
+  assert.equal(backend.stops[0].ended, true, "the delayed old handle never becomes the active playback");
+  await player.dispose();
+});
+
+test("P1-02: a different track selected while the retry waits keeps that newer selection", async () => {
+  const { player, backend } = await setup({ tracks: [record("a", 0), record("b", 1)] });
+  const { initial, gate } = await startGatedAttempt(player, backend);
+
+  const retry = player.retryFailedTrack("a");
+  await flush();
+  assert.equal(player.pendingPlayback, null);
+  assert.equal(await player.select("b", { userInitiated: true, modal: false }), true);
+  assert.equal(player.activeTrackId, "b", "the newer selection starts before the old owner settles");
+
+  gate.release();
+  assert.equal(await retry, false, "the stale retry must not override the newer selection");
+  await flush();
+  assert.equal(await initial, false);
+  assert.equal(player.trackById.has("a"), true);
+  assert.equal(player.settings.currentTrackId, "b");
+  assert.equal(player.activeTrackId, "b");
+  assert.equal(player.playbackDemand?.reason, "manual-select", "the newer selection keeps its demand");
+  assert.equal(player.pendingPlayback, null);
+  assert.equal(backend.plays.length, 1, "only the newer selection started a physical attempt");
+  assert.equal(backend.stops.length, 1, "the delayed handle from the superseded attempt is stopped once");
+  assert.equal(backend.plays[0].ended, false, "the newer handle keeps playing");
+  assert.equal(gate.callsCount(), 2);
+  await player.dispose();
+});
+
+test("P1-02: disabling the player while the retry waits keeps it disabled and side-effect free", async () => {
+  const { player, backend } = await setup({ tracks: [record("a")] });
+  const { initial, gate } = await startGatedAttempt(player, backend);
+
+  const retry = player.retryFailedTrack("a");
+  await flush();
+  assert.equal(player.pendingPlayback, null);
+  const demandBefore = player.playbackDemand;
+  const revisionBefore = player.userSelectionRevision;
+  await player.enable(false);
+  assert.equal(player.settings.enabled, false);
+
+  gate.release();
+  assert.equal(await retry, false, "the retry must not re-enable or restart playback after Disable");
+  await flush();
+  await initial;
+  assert.equal(player.settings.enabled, false);
+  assert.equal(player.desiredEnabled, false);
+  assert.equal(player.playbackDemand, demandBefore, "the stale retry never replaces the playback demand");
+  assert.equal(player.userSelectionRevision, revisionBefore, "the stale retry never bumps the selection revision");
+  assert.equal(player.settings.currentTrackId, "a");
+  assert.equal(player.activeTrackId, null);
+  assert.equal(player.pendingPlayback, null);
+  assert.equal(backend.plays.length, 0, "a disabled player never starts a physical attempt");
+  assert.equal(gate.callsCount(), 1);
+  await player.dispose();
+});
+
+test("P1-02: deleting the retry target while it waits leaves the catalog replacement in charge", async () => {
+  const { player, backend } = await setup({ tracks: [record("a", 0), record("b", 1)] });
+  const { initial, gate } = await startGatedAttempt(player, backend);
+
+  const retry = player.retryFailedTrack("a");
+  await flush();
+  assert.equal(player.pendingPlayback, null);
+  assert.equal(await player.removeTrack("a"), true);
+  assert.equal(player.trackById.has("a"), false);
+  assert.equal(player.settings.currentTrackId, "b");
+
+  gate.release();
+  assert.equal(await retry, false, "the retry must not select a track that was deleted meanwhile");
+  await flush();
+  assert.equal(await initial, false);
+  assert.equal(player.trackById.has("a"), false);
+  assert.equal(player.settings.currentTrackId, "b");
+  assert.equal(player.activeTrackId, "b");
+  assert.notEqual(player.playbackDemand?.reason, "explicit-retry");
+  assert.equal(player.pendingPlayback, null);
+  assert.equal(backend.plays.length, 1, "only the replacement playback started a physical attempt");
+  assert.equal(gate.callsCount(), 2);
+  await player.dispose();
+});
+
+test("P1-02: deleting the retry target's folder while it waits leaves the replacement in charge", async () => {
+  const { player, backend } = await setup({
+    tracks: [
+      { ...record("a", 0), folderId: "f1" },
+      { ...record("b", 1), folderId: "f2" }
+    ]
+  });
+  const { initial, gate } = await startGatedAttempt(player, backend);
+
+  const retry = player.retryFailedTrack("a");
+  await flush();
+  assert.equal(player.pendingPlayback, null);
+  assert.equal(await player.removeFolder("f1"), true);
+  assert.equal(player.trackById.has("a"), false);
+  assert.equal(player.settings.currentTrackId, "b");
+
+  gate.release();
+  assert.equal(await retry, false, "the retry must not resurrect a track whose folder was deleted");
+  await flush();
+  assert.equal(await initial, false);
+  assert.equal(player.trackById.has("a"), false);
+  assert.equal(player.settings.currentTrackId, "b");
+  assert.equal(player.activeTrackId, "b");
+  assert.notEqual(player.playbackDemand?.reason, "explicit-retry");
+  assert.equal(player.pendingPlayback, null);
+  assert.equal(backend.plays.length, 1);
+  assert.equal(gate.callsCount(), 2);
+  await player.dispose();
+});
+
+test("P1-02: an app run ending during the retry wait supersedes the stale retry", async () => {
+  const { player, backend } = await setup({ tracks: [record("a")] });
+  const { initial, gate } = await startGatedAttempt(player, backend);
+  const revisionBefore = player.userSelectionRevision;
+
+  const retry = player.retryFailedTrack("a");
+  await flush();
+  assert.equal(player.pendingPlayback, null);
+  player.beginRun(7);
+  assert.equal(player.hostFacts.runEpoch, 7);
+
+  gate.release();
+  assert.equal(await retry, false, "a retry started in the previous app run must not resume it");
+  await flush();
+  await initial;
+  assert.equal(player.hostFacts.runEpoch, 7);
+  assert.equal(player.playbackDemand?.reason, "run-started", "the newer run keeps its playback demand");
+  assert.equal(player.userSelectionRevision, revisionBefore);
+  assert.equal(player.activeTrackId, null);
+  assert.equal(player.pendingPlayback, null);
+  assert.equal(backend.plays.length, 0);
+  assert.equal(gate.callsCount(), 1);
+  await player.dispose();
+});
+
+test("P1-02: rapid retry taps coalesce per track and the newest tap always wins", async () => {
+  const { player, backend } = await setup({ tracks: [record("a", 0), record("b", 1)] });
+  const { initial, gate } = await startGatedAttempt(player, backend);
+
+  const retryA = player.retryFailedTrack("a");
+  const retryA2 = player.retryFailedTrack("a");
+  assert.equal(retryA2, retryA, "same-track taps join the one in-flight retry");
+  await flush();
+
+  const retryB = player.retryFailedTrack("b");
+  const retryB2 = player.retryFailedTrack("b");
+  assert.equal(retryB2, retryB, "the newest track's taps join that retry");
+  assert.equal(await retryB, true);
+  assert.equal(player.activeTrackId, "b");
+
+  gate.release();
+  assert.equal(await retryA, false, "the older retry loses ownership to the newest tap");
+  await flush();
+  await initial;
+  assert.equal(player.settings.currentTrackId, "b");
+  assert.equal(player.activeTrackId, "b");
+  assert.equal(player.playbackDemand?.reason, "explicit-retry");
+  assert.equal(player.pendingPlayback, null);
+  assert.equal(backend.plays.length, 1, "only the newest retry started a physical attempt");
+  assert.equal(gate.callsCount(), 2);
+  await player.dispose();
+});
+
+test("P1-02: a quarantined timed-out I/O during the retry wait keeps the retry refused and side-effect free", async () => {
+  const { player, backend } = await setup({ tracks: [record("a")] });
+  const { initial, gate } = await startGatedAttempt(player, backend);
+
+  const retry = player.retryFailedTrack("a");
+  await flush();
+  assert.equal(player.pendingPlayback, null);
+  const demandBefore = player.playbackDemand;
+  const revisionBefore = player.userSelectionRevision;
+  player.ioArbiter.quarantineTimedOutIo(new Promise(() => {}));
+  assert.equal(player.ioArbiter.hasTimedOutIo, true);
+
+  gate.release();
+  assert.equal(await retry, false, "the stale retry must not bypass the STUCK_IO fence");
+  await flush();
+  await initial;
+  assert.equal(player.playbackDemand, demandBefore, "the stale retry never replaces the demand");
+  assert.equal(player.userSelectionRevision, revisionBefore);
+  assert.equal(player.settings.currentTrackId, "a");
+  assert.equal(player.activeTrackId, null);
+  assert.equal(player.pendingPlayback, null);
+  assert.equal(backend.plays.length, 0, "a quarantined player never starts a physical attempt");
+  assert.equal(await player.retryFailedTrack("a"), false, "the existing STUCK_IO contract still refuses a retry");
+  assert.equal(backend.plays.length, 0);
+  await player.dispose();
+});
+
+test("P1-02: a Stop during the bounded ownership-cleanup wait is never undone by a late retry", async () => {
+  const { player, backend } = await setup({ tracks: [record("a")] });
+  const { initial, gate } = await startGatedAttempt(player, backend);
+
+  const retry = player.retryFailedTrack("a");
+  await flush();
+  assert.ok(player.foregroundCleanupOwners.size > 0, "the retry is parked in the bounded cleanup wait");
+  await player.stopAll({ reason: "test-stop-before-bounded-cleanup-timeout" });
+
+  // The retry resumes only from the bounded cleanup timeout. Even with the old
+  // async work still unresolved, the newer Stop must win.
+  assert.equal(await retry, false, "the retry resumed from the bounded cleanup timeout only to abort");
+  assert.equal(player.activeTrackId, null);
+  assert.equal(player.pendingPlayback, null);
+  assert.equal(backend.plays.length, 0);
+
+  gate.release();
+  await flush();
+  assert.equal(await initial, false);
+  assert.equal(player.stopLatch, true);
+  assert.equal(player.playbackDemand, null);
+  assert.equal(backend.plays.length, 0, "the delayed old handle never becomes a new playback attempt");
+  assert.equal(backend.stops.length, 1, "the delayed old handle is torn down exactly once");
+  await player.dispose();
 });

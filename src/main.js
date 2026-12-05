@@ -638,12 +638,13 @@ import { createSettingsView, drawResultScreen, drawSettingsScreen } from "./supp
 import {
   DEFAULT_GUIDE_GAP,
   guideButtonCssPlacement,
+  guideButtonDockSize,
   guideButtonReserve,
   guideButtonViewSize,
   musicEffectGuideControls,
   musicEffectHeadingControls,
   musicPlayerGuideControls,
-  placeGuideButton,
+  planGuidePlacement,
   topInsetForReserve
 } from "./guide-button-layout.js";
 import {
@@ -13234,8 +13235,15 @@ function playerMenuRects(rows) {
   const perColumn = Math.ceil(rows.length / columns);
   const width = columns > 1 ? 528 : title ? 710 : 840;
   const x = title ? 440 : columns > 1 ? 104 : 220;
+  const contentWidth = columns > 1 ? width * 2 + 16 : width;
+  const baseTop = title ? 248 : 166;
+  // Shared fallback reserve: only moves the rows when the free-slot search
+  // failed, and never far enough to push the last row off the screen. The rows
+  // are drawn and hit-tested from this one function, so both agree.
+  const maxTop = Math.max(baseTop, VIEW_HEIGHT - 8 - 60 - Math.max(0, perColumn - 1) * 73);
+  const top = Math.max(baseTop, Math.min(modeGuideReserveInset(x, contentWidth), maxTop));
   return Array.from({ length: columns }, (_, column) => menuRowRects(rows,
-    { x: x + column * (width + 16), y: title ? 248 : 166, w: width, h: 60, gap: 13 },
+    { x: x + column * (width + 16), y: top, w: width, h: 60, gap: 13 },
     column * perColumn, perColumn)).flat();
 }
 
@@ -14488,20 +14496,28 @@ function openContextualGuide(options) {
 }
 
 // ---------------------------------------------------------------------------
-// Player's-guide shortcut placement (DSR-03 / issue #4).
+// Player's-guide shortcut placement (DSR-03 / issue #4, review #2 P2-02).
 //
 // The guide button is DOM layered over the 1280x720 canvas. Its CSS size is a
 // fixed 44 CSS px touch target, so on Android/small viewports it covers far more
 // canvas than the old fixed top-right slot assumed. The canvas screens own their
 // own layouts, so:
 //   - the reserve box is measured from the real button and kept per screen,
-//   - settings and the My World menus reserve their top band (their layout
-//     functions read `modeGuideLayoutInset()`); the music-effect pages slide
-//     their APPLY/BACK heading pair clear of the corner instead (that screen owns
-//     its heading row, so no blanket margin is added),
+//   - settings, the My World menus and the music-effect heading own their top
+//     band: their layouts read `modeGuideLayoutInset()` and keep clear of it,
 //   - every other canvas screen reports its *hit-tested* interactive rectangles
 //     and the solver takes the first collision-free slot, searching the whole
-//     safe area instead of only the four corners,
+//     safe area instead of only the four corners. Only when that search fails
+//     does the shared fallback reserve engage: the same screen layouts are asked
+//     for their rectangles again with `modeGuideReserveInset()` applied (the
+//     same `topInsetForReserve` contract as the owning layouts), the drawn and
+//     hit-tested rectangles are re-collected and re-searched. The plan is capped
+//     at two layout passes per state and cached, so no state ever repeats the
+//     search every frame; if a toolbar genuinely cannot move, the icon-sized
+//     dock (>= 44 CSS px) is the documented common alternative, and a physically
+//     impossible state settles deterministically on `deferred` (overlay
+//     suppressed; F1 / gamepad dash / the pause-hub guide row stay available)
+//     instead of drawing a colliding button.
 //   - screens with a DOM header (MME hub / BlockDim) keep the header ownership
 //     and no inline placement is applied.
 // The reserve is dropped as soon as the button hides or changes owner, so a
@@ -14511,12 +14527,28 @@ let modeGuideGeometry = null;
 let modeGuideReserveBox = null;
 let modeGuidePlacementKey = "";
 let modeGuidePlacementResolved = true;
+let modeGuidePlan = null;
+let modeGuidePlanShell = null;
+let modeGuideFallbackReserve = false;
+let modeGuideFallbackOverride = null;
+let modeGuideDock = false;
+let modeGuideAppliedCss = null;
 
-function resetModeGuideGeometry() {
-  modeGuideGeometry = null;
-  modeGuideReserveBox = null;
+function resetModeGuidePlan() {
   modeGuidePlacementKey = "";
   modeGuidePlacementResolved = true;
+  modeGuidePlan = null;
+  modeGuidePlanShell = null;
+  modeGuideFallbackReserve = false;
+  modeGuideFallbackOverride = null;
+  modeGuideAppliedCss = null;
+}
+
+function resetModeGuideGeometry() {
+  resetModeGuidePlan();
+  modeGuideGeometry = null;
+  modeGuideReserveBox = null;
+  setModeGuideDock(false);
   musicEffectHeadingShift = null;
   modeGuideView = {};
 }
@@ -14577,6 +14609,31 @@ function modeGuideLayoutInset(contentX, contentWidth) {
   });
 }
 
+/**
+ * The shared fallback reserve: the top y below which the remaining canvas
+ * screens keep their controls once the free-slot search failed. It reports the
+ * same contract as `modeGuideLayoutInset` but stays 0 until the plan engages the
+ * fallback for the current state, so a screen whose free slot was found keeps
+ * its historical geometry (no blanket margin).
+ */
+function modeGuideReserveInset(contentX, contentWidth) {
+  if (!modeGuideReserveBox) return 0;
+  const engaged = modeGuideFallbackOverride ?? modeGuideFallbackReserve;
+  if (!engaged) return 0;
+  return modeGuideLayoutInset(contentX, contentWidth);
+}
+
+/** Collect the drawn / hit-tested rectangles for one layout pass of the plan. */
+function collectModeGuideOccupiedRects(reserved) {
+  const previous = modeGuideFallbackOverride;
+  modeGuideFallbackOverride = Boolean(reserved);
+  try {
+    return modeGuideOccupiedRects();
+  } finally {
+    modeGuideFallbackOverride = previous;
+  }
+}
+
 function modeGuideOccupiedRects() {
   try {
     if (state.screen === "settings") {
@@ -14600,10 +14657,11 @@ function modeGuideOccupiedRects() {
       const shift = state.screen === "mod-manager" ? -TITLE_MENU_OFFSET : 0;
       const packages = mod3PackageManager.snapshot({ includeRestoreOnly: false }).packages;
       const menu = currentModMenu();
-      const buttons = packageMenuControls(packages[menu.modManagerIndex], state.screen === "sandbox");
+      const inset = packageGuideInset();
+      const buttons = packageMenuControls(packages[menu.modManagerIndex], state.screen === "sandbox", inset);
       return [
         ...buttons.map(button => ({ ...button, x: button.x + shift })),
-        ...packageListRects(packages.length, menu.modManagerIndex).map(row => ({ ...row, x: row.x + shift }))
+        ...packageListRects(packages.length, menu.modManagerIndex, inset).map(row => ({ ...row, x: row.x + shift }))
       ];
     }
     if (state.screen === "music-player") return musicPlayerGuideControls(currentMusicPlayerLayout());
@@ -14618,8 +14676,55 @@ function modeGuideOccupiedRects() {
   return [];
 }
 
-function applyModeGuidePlacement(placement, size) {
+/**
+ * The common icon-sized dock: the documented fallback when the screen cannot
+ * vacate a full-size slot. The DOM button becomes a 44 CSS px square (the
+ * minimum touch target) with the full label as its accessible name, so the
+ * shortcut stays tappable without covering whatever free gap the dock uses.
+ */
+function setModeGuideDock(dock) {
+  if (dock === modeGuideDock) return;
+  modeGuideDock = dock;
+  const label = modeGuideButton.dataset.guideLabel ?? modeGuideButton.textContent;
+  if (dock) {
+    modeGuideButton.dataset.guideDock = "true";
+    modeGuideButton.textContent = "？";
+    modeGuideButton.setAttribute("aria-label", label);
+    modeGuideButton.style.boxSizing = "border-box";
+    modeGuideButton.style.width = "44px";
+    modeGuideButton.style.minWidth = "44px";
+    modeGuideButton.style.height = "44px";
+    modeGuideButton.style.minHeight = "44px";
+    modeGuideButton.style.padding = "0";
+    modeGuideButton.style.fontSize = "20px";
+    modeGuideButton.style.lineHeight = "1";
+    modeGuideButton.style.textAlign = "center";
+  } else {
+    delete modeGuideButton.dataset.guideDock;
+    if (label) modeGuideButton.textContent = label;
+    modeGuideButton.removeAttribute("aria-label");
+    for (const property of ["boxSizing", "width", "minWidth", "height", "minHeight", "padding", "fontSize", "lineHeight", "textAlign"]) {
+      modeGuideButton.style[property] = "";
+    }
+  }
+  modeGuideAppliedCss = null;
+}
+
+function applyModeGuidePlacement(placement, size, plan = null) {
   if (!placement) return;
+  if (plan?.terminal === "deferred") {
+    // Physically impossible state (no free 44 CSS px rectangle at all): settle
+    // deterministically instead of drawing a colliding overlay or re-searching
+    // every frame. The guide stays reachable through the existing alternate
+    // access (F1, gamepad dash, the pause-hub guide row); a screen transition
+    // removes the suppression immediately.
+    setModeGuideDock(false);
+    modeGuideButton.hidden = true;
+    modeGuideButton.dataset.guidePlacement = "deferred";
+    modeGuideAppliedCss = null;
+    return;
+  }
+  setModeGuideDock(Boolean(plan?.dock));
   const css = guideButtonCssPlacement({
     placement,
     view: MODE_GUIDE_VIEW,
@@ -14627,16 +14732,22 @@ function applyModeGuidePlacement(placement, size) {
     shellHeight: size.shellHeight
   });
   if (!css) return;
-  modeGuideButton.style.top = `${css.top.toFixed(2)}px`;
-  if (css.anchor === "right") {
-    modeGuideButton.style.right = `${css.side.toFixed(2)}px`;
-    modeGuideButton.style.left = "auto";
-  } else {
-    modeGuideButton.style.left = `${css.side.toFixed(2)}px`;
-    modeGuideButton.style.right = "auto";
+  modeGuideButton.hidden = false;
+  const top = `${css.top.toFixed(2)}px`;
+  const side = `${css.side.toFixed(2)}px`;
+  if (!modeGuideAppliedCss || modeGuideAppliedCss.top !== top
+      || modeGuideAppliedCss.anchor !== css.anchor || modeGuideAppliedCss.side !== side) {
+    modeGuideButton.style.top = top;
+    if (css.anchor === "right") {
+      modeGuideButton.style.right = side;
+      modeGuideButton.style.left = "auto";
+    } else {
+      modeGuideButton.style.left = side;
+      modeGuideButton.style.right = "auto";
+    }
+    modeGuideAppliedCss = { top, side, anchor: css.anchor };
   }
-  modeGuideButton.dataset.guidePlacement = placement.resolved === "free"
-    ? (placement.flush ? "flush" : "free") : "reserved";
+  modeGuideButton.dataset.guidePlacement = plan?.dock ? "dock" : placement.flush ? "flush" : "free";
 }
 
 function clearModeGuidePlacement() {
@@ -14644,10 +14755,22 @@ function clearModeGuidePlacement() {
   modeGuideButton.style.left = "";
   modeGuideButton.style.right = "";
   delete modeGuideButton.dataset.guidePlacement;
+  setModeGuideDock(false);
   modeGuideReserveBox = null;
-  modeGuidePlacementKey = "";
-  modeGuidePlacementResolved = true;
   musicEffectHeadingShift = null;
+  resetModeGuidePlan();
+}
+
+/**
+ * The cache key covers everything the plan depends on besides the measured shell
+ * geometry and the label (which are checked separately). A state is planned once;
+ * the cached plan is re-applied on later frames without measuring or searching.
+ */
+function modeGuideStateKey() {
+  return [
+    state.screen, workshop?.panel ?? "", workshop?.focus ?? "", state.settingsPage, state.settingsFocus,
+    state.lastInput, workspaceMenuSignature()
+  ].join("|");
 }
 
 function syncModeGuidePlacement(available) {
@@ -14655,6 +14778,25 @@ function syncModeGuidePlacement(available) {
     clearModeGuidePlacement();
     return;
   }
+  const bounds = canvas.getBoundingClientRect();
+  if (!(bounds.width > 0 && bounds.height > 0)) return;
+  const label = modeGuideButton.dataset.guideLabel ?? modeGuideButton.textContent;
+  const stateKey = modeGuideStateKey();
+  // A resolved plan is cached for exactly the state it was computed for, so the
+  // layout is collected and searched at most twice per state (review #2 P2-02 B:
+  // no per-frame re-search). The reserve box is re-published for the layout
+  // owners before they draw.
+  if (modeGuidePlacementResolved && modeGuidePlan && stateKey === modeGuidePlacementKey
+      && modeGuidePlanShell && modeGuidePlanShell.width === bounds.width
+      && modeGuidePlanShell.height === bounds.height && modeGuidePlanShell.label === label) {
+    modeGuideReserveBox = modeGuidePlan.reserve;
+    musicEffectHeadingShift = modeGuidePlan.headingShift;
+    applyModeGuidePlacement(modeGuidePlan.placement, modeGuidePlan.size, modeGuidePlan);
+    return;
+  }
+  // Re-plan from the natural (non-dock) button so the measured box is the real
+  // text target, not the icon fallback applied by the previous state.
+  setModeGuideDock(false);
   const size = modeGuideButtonSize();
   if (!size) return;
   const reserve = guideButtonReserve({ view: MODE_GUIDE_VIEW, size, safe: size.safe });
@@ -14670,21 +14812,21 @@ function syncModeGuidePlacement(available) {
       view: MODE_GUIDE_VIEW, safe: size.safe, leftLimit: 55
     }) : null;
   if (musicEffectHeadingShift && !musicEffectHeadingShift.shifted) musicEffectHeadingShift = null;
-  const key = [
-    state.screen, workshop?.panel ?? "", workshop?.focus ?? "", state.settingsPage, state.settingsFocus,
-    state.lastInput, workspaceMenuSignature(), Math.round(size.w), Math.round(size.h),
-    musicEffectHeadingShift?.shift ?? ""
-  ].join("|");
-  if (key === modeGuidePlacementKey && modeGuidePlacementResolved) return;
-  modeGuidePlacementKey = key;
-  const placement = placeGuideButton({
-    reserve, view: MODE_GUIDE_VIEW, safe: size.safe, occupied: modeGuideOccupiedRects(), gap: DEFAULT_GUIDE_GAP
+  const dock = guideButtonDockSize({
+    shellWidth: size.shellWidth, shellHeight: size.shellHeight,
+    viewWidth: VIEW_WIDTH, viewHeight: VIEW_HEIGHT
   });
-  // A reserved placement means the screen left no free rectangle: keep trying
-  // while the owning layout applies its reserve (the reserve box is already set
-  // above, so reserve-capable layouts clear the band on their next draw).
-  modeGuidePlacementResolved = placement?.resolved === "free";
-  applyModeGuidePlacement(placement, size);
+  const plan = planGuidePlacement({
+    reserve, view: MODE_GUIDE_VIEW, safe: size.safe, gap: DEFAULT_GUIDE_GAP, dock,
+    collectOccupied: reserved => collectModeGuideOccupiedRects(reserved)
+  });
+  if (!plan) return;
+  modeGuidePlacementKey = stateKey;
+  modeGuidePlanShell = { width: bounds.width, height: bounds.height, label };
+  modeGuidePlacementResolved = true;
+  modeGuideFallbackReserve = Boolean(plan.inset);
+  modeGuidePlan = { ...plan, reserve, size, headingShift: musicEffectHeadingShift };
+  applyModeGuidePlacement(plan.placement, size, plan);
 }
 
 function workspaceMenuSignature() {
@@ -14725,6 +14867,8 @@ function syncModeGuideButton(nativePanel) {
   }
   if (modeGuideButton.parentElement !== host) host.insertBefore(modeGuideButton, nativePanel?.querySelector(".tutorial-mode-notice") ?? null);
   modeGuideButton.textContent = shortcut ? t("tutorial.mode.guide-shortcut", { shortcut }) : t("tutorial.menu.guide");
+  modeGuideButton.dataset.guideLabel = modeGuideButton.textContent;
+  setModeGuideDock(false);
   syncModeGuidePlacement(true);
 }
 
@@ -21966,11 +22110,21 @@ function playableModEntries(record) {
   return record?.enabled ? state.gameplayGenerationCatalog.filter(entry => entry.sourcePackId === record.id) : [];
 }
 
-function packageMenuControls(record, sandbox) {
+/**
+ * The shared fallback reserve for the package screens (title MOD manager and the
+ * Sandbox's MOD panel). Their toolbar/list layout reads it so the top row and the
+ * list move together; 0 unless the free-slot search failed for this state.
+ */
+function packageGuideInset() {
+  const x = state.screen === "sandbox" ? 285 : 285 - TITLE_MENU_OFFSET;
+  return modeGuideReserveInset(x, 970);
+}
+
+function packageMenuControls(record, sandbox, topInset = 0) {
   const targetCount = (sandbox ? mod3PreviewTargets(record) : playableModEntries(record)).length;
   const busy = Boolean(mod3ManagementQueueBusy || mod3PackageManager.managementOperation);
   const pending = mod3PackageManager.profile?.pendingStartup;
-  return packageMenuButtons(record, sandbox).map(button => ({
+  return packageMenuButtons(record, sandbox, topInset).map(button => ({
     ...button,
     label: button.action === "startup" && pending ? t(pending.status === "approved" ? "mod-bulk.startup-pending" : "mod-bulk.startup-review",
       { mode: t(`mod-bulk.startup.${pending.action}`) })
@@ -22006,7 +22160,8 @@ function updateModManagerInput(sandbox) {
 
   const menu = currentModMenu();
   const packages = mod3PackageManager.snapshot({ includeRestoreOnly: false }).packages;
-  const controls = packageMenuControls(selectedMod3Record(packages), sandbox);
+  const topInset = packageGuideInset();
+  const controls = packageMenuControls(selectedMod3Record(packages), sandbox, topInset);
   const availableRows = mod3ManagementQueueBusy || mod3PackageManager.managementOperation ? 0 : packages.length;
   if (toggleArea) {
     if (availableRows) menu.modToolsFocused = !menu.modToolsFocused;
@@ -22016,7 +22171,7 @@ function updateModManagerInput(sandbox) {
   const focused = packageMenuFocus(menu, sandbox, controls, availableRows);
   if (step || horizontal) {
     const next = packageMenuDirection(availableRows, menu.modManagerIndex, controls, focused,
-      step ? "v" : "h", step || horizontal);
+      step ? "v" : "h", step || horizontal, topInset);
     if (typeof next === "number") {
       menu.modToolsFocused = false;
       if (next !== menu.modManagerIndex) updatePackageSelection(menu, next, packages);
@@ -22033,7 +22188,7 @@ function updateModManagerInput(sandbox) {
 function activatePackageMenuAction(action, sandbox) {
   if (action == null) return false;
   const record = selectedMod3Record();
-  if (typeof action === "string" && !packageMenuControls(record, sandbox).some(button => button.action === action && button.enabled)) {
+  if (typeof action === "string" && !packageMenuControls(record, sandbox, packageGuideInset()).some(button => button.action === action && button.enabled)) {
     if (mod3ManagementQueueBusy || mod3PackageManager.managementOperation) return false;
     if (action === "launch") currentModMenu().message = t("mod-bulk.no-playable-world");
     if (action === "remove" && record?.source === "bundled") currentModMenu().message = t("mod-bulk.cannot-delete-bundled");
@@ -28849,7 +29004,10 @@ function currentMusicPlayerLayout() {
     tracks: musicReadViewSnapshot("catalog")?.tracks || [],
     folders: state.musicFolders, trackIndex: state.musicTrackIndex, folderIndex: state.musicFolderIndex,
     page: state.musicPage, showFolders: state.musicShowFolders, large: state.isCoarse || window.innerWidth < 900,
-    scale: uiSizeScale()
+    scale: uiSizeScale(),
+    // Shared fallback reserve: the tab/BACK row moves below the reserved band
+    // only when the free-slot search failed (0 otherwise).
+    topInset: modeGuideReserveInset(65, 1150)
   });
 }
 
@@ -29784,7 +29942,8 @@ function drawMod3Manager() {
   const sandbox = state.screen === "sandbox";
   const snapshot = mod3PackageManager.snapshot({ includeRestoreOnly: false });
   const selected = selectedMod3Record(snapshot.packages);
-  const buttons = packageMenuControls(selected, sandbox);
+  const topInset = packageGuideInset();
+  const buttons = packageMenuControls(selected, sandbox, topInset);
   const focused = packageMenuFocus(menu, sandbox, buttons, snapshot.packages.length);
   panel(285, 82, 970, 574, 0.98);
   drawFittedText(t("mod-manager.title"), 315, 110, 380, 23, 14, "#ffe29a");
@@ -29807,7 +29966,7 @@ function drawMod3Manager() {
       mod3BundledBoot.status === BUNDLED_BOOT_WEB_FALLBACK ? "#e8ca7b" : "#ff9eaa", "right");
   }
   panel(310, 160, 600, sandbox ? 390 : 355, 0.9);
-  for (const row of packageListRects(snapshot.packages.length, menu.modManagerIndex)) {
+  for (const row of packageListRects(snapshot.packages.length, menu.modManagerIndex, topInset)) {
     const record = snapshot.packages[row.index];
     const y = row.y + row.h / 2;
     const selected = row.index === menu.modManagerIndex;
@@ -31178,7 +31337,7 @@ function packageActionAt(position) {
   const packages = mod3PackageManager.snapshot({ includeRestoreOnly: false }).packages;
   selectedMod3Record(packages);
   return packageMenuPointer(packages, menu.modManagerIndex, sandbox,
-    position.x + (sandbox ? 0 : TITLE_MENU_OFFSET), position.y);
+    position.x + (sandbox ? 0 : TITLE_MENU_OFFSET), position.y, packageGuideInset());
 }
 
 canvas.addEventListener("pointermove", event => {
@@ -31404,7 +31563,7 @@ canvas.addEventListener("pointerup", event => {
         && selectedMod3Record()?.key === tap.key && packageActionAt(end) === tap.action) {
       const sandbox = state.screen === "sandbox";
       if (typeof tap.action === "string") {
-        const items = packageMenuControls(selectedMod3Record(), sandbox);
+        const items = packageMenuControls(selectedMod3Record(), sandbox, packageGuideInset());
         if (items.some(item => item.id === tap.action && item.enabled)) {
           currentModMenu().modToolsFocused = true;
           pauseSetFocus(menuNavigation, sandbox ? "sandbox-package-tools" : "package-tools", tap.action);
@@ -33978,6 +34137,34 @@ window.__yuDebug = {
       ...coreAudioProvider.metrics(),
       backend: mod3AudioBackend.metrics(),
       music: musicPlayer.snapshot()
+    };
+  },
+  // DSR-03 review evidence: the resolved guide-shortcut state in view units plus
+  // the real DOM box mapped back onto the canvas, so the browser harness can
+  // assert that the drawn button never overlaps a hit-tested control.
+  get guideShortcut() {
+    const shell = canvas.getBoundingClientRect();
+    const scaleX = shell.width > 0 ? VIEW_WIDTH / shell.width : 0;
+    const scaleY = shell.height > 0 ? VIEW_HEIGHT / shell.height : 0;
+    const rect = modeGuideButton.getBoundingClientRect();
+    const plan = modeGuidePlan;
+    const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+    const occupied = plan ? plan.occupied.map(row => ({ x: row.x, y: row.y, w: row.w, h: row.h })) : [];
+    return {
+      hidden: modeGuideButton.hidden,
+      placement: modeGuideButton.dataset.guidePlacement ?? null,
+      dock: Boolean(modeGuideButton.dataset.guideDock),
+      label: modeGuideButton.dataset.guideLabel ?? null,
+      viewBox: plan?.placement ? { x: plan.placement.x, y: plan.placement.y, w: plan.placement.w, h: plan.placement.h } : null,
+      domBox: {
+        x: (rect.left - shell.left) * scaleX, y: (rect.top - shell.top) * scaleY,
+        w: rect.width * scaleX, h: rect.height * scaleY
+      },
+      plan: plan ? { passes: plan.passes, inset: Boolean(plan.inset), dock: Boolean(plan.dock), terminal: plan.terminal ?? null } : null,
+      occupied,
+      collides: plan ? plan.occupied.some(row => overlaps(plan.placement, row)) : null,
+      offScreenControls: plan ? plan.occupied.filter(row => row.x < 0 || row.y < 0
+        || row.x + row.w > VIEW_WIDTH || row.y + row.h > VIEW_HEIGHT).length : null
     };
   },
   get audioSceneOwnership() { return getMod3AudioOwnershipSnapshot(); },

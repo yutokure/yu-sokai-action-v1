@@ -27,7 +27,7 @@ const controlsColumn = Object.freeze({ x: 666, y: 168, w: 535, h: 434 });
 const listColumn = Object.freeze({ x: 98, y: 198, w: 542, h: 416 });
 
 export function musicPlayerLayout({
-  page = "player", tracks, folders, trackIndex = 0, folderIndex = 0, showFolders, large, scale = 1
+  page = "player", tracks, folders, trackIndex = 0, folderIndex = 0, showFolders, large, scale = 1, topInset = 0
 }) {
   const rows = controlRows[page];
   const uiScale = Math.max(1, Math.min(1.3, Number(scale) || 1));
@@ -50,11 +50,23 @@ export function musicPlayerLayout({
       return rect;
     });
   }).map((rect, index) => ({ ...rect, index }));
+  // The shared player's-guide fallback reserve pushes the header row (tabs and
+  // BACK) below the reserved band through the same topInsetForReserve contract as
+  // the settings/My World layouts. The row only moves as far as a full-height
+  // touch target still fits above the control column; a squeezed row would shrink
+  // the tab targets, so the icon-dock fallback owns that case instead.
+  const headerTop = frame.header.y;
+  const headerHeight = Math.min(frame.header.h, h);
+  const requested = Math.max(0, Number(topInset) || 0);
+  // Never above the control column: the row keeps its full touch height.
+  const headerInset = Math.min(requested, controlsColumn.y - headerHeight);
+  const tabTop = Math.max(headerTop, headerInset);
   const tabs = pages.map((id, index) => ({
-    id, label: t("music.tab." + id), tab: true, index: controls.length + index, x: 454 + 190 * index, y: frame.header.y, w: 180, h: Math.min(frame.header.h, h)
+    id, label: t("music.tab." + id), tab: true, index: controls.length + index,
+    x: 454 + 190 * index, y: tabTop, w: 180, h: headerHeight
   }));
   controls.push(...tabs);
-  const back = { id: "back", index: controls.length, x: 1025, y: frame.header.y, w: 176, h: Math.min(frame.header.h, h) };
+  const back = { id: "back", index: controls.length, x: 1025, y: tabTop, w: 176, h: headerHeight };
   controls.push(back);
 
   const listHeight = Math.floor((large ? 76 : 50) * uiScale);

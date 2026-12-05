@@ -167,13 +167,33 @@ export function effectRowPatch(row, settings, bandIndex, direction, mode) {
   return effectValuePatch(row, settings, index, next);
 }
 
-export function effectMenuLayout(page, items, focus, cssHeight) {
-  const top = page === "music-eq" ? 341 : page === "music-loudness" ? 204 : 178;
-  const available = 571 - top;
+function effectMenuTop(page) {
+  return page === "music-eq" ? 341 : page === "music-loudness" ? 204 : 178;
+}
+
+function effectMenuRowHeight(page, cssHeight) {
+  const available = 571 - effectMenuTop(page);
   const target = Math.max(52, Math.ceil(44 * 720 / Math.max(1, cssHeight)));
-  const height = Math.min(available, target);
+  return Math.min(available, target);
+}
+
+/**
+ * First item index of the visible page for a focus row. The guide placement cache
+ * keys on this derived value instead of the raw focus: moving the focus inside one
+ * page draws the same rectangles, so it must not re-search the placement.
+ */
+export function effectMenuPageStart(page, focus, cssHeight) {
+  const available = 571 - effectMenuTop(page);
+  const pageSize = Math.max(1, Math.floor((available + 5) / (effectMenuRowHeight(page, cssHeight) + 5)));
+  return Math.floor(focus / pageSize) * pageSize;
+}
+
+export function effectMenuLayout(page, items, focus, cssHeight) {
+  const top = effectMenuTop(page);
+  const available = 571 - top;
+  const height = effectMenuRowHeight(page, cssHeight);
   const pageSize = Math.max(1, Math.floor((available + 5) / (height + 5)));
-  const start = Math.floor(focus / pageSize) * pageSize;
+  const start = effectMenuPageStart(page, focus, cssHeight);
   const visible = items.slice(start, start + pageSize).map((row, i) => ({
     ...row, index: start + i, x: 105, y: top + i * (height + 5), w: 1070, h: height
   }));

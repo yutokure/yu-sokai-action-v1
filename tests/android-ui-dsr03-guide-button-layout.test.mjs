@@ -621,9 +621,12 @@ test("main.js wires measurement, per-screen reservation and the finite plan", ()
   assert.match(mainSource, /packageListRects\(snapshot\.packages\.length, menu\.modManagerIndex, topInset\)/);
   assert.match(mainSource, /const layout = currentMusicPlayerLayout\(\);[\s\S]*?hitMusicPlayer\(layout, input\.pointerX, input\.pointerY\)/);
   // Screen transitions / resizes reset the placement key, the fallback reserve
-  // and the cached plan.
-  assert.match(mainSource, /function modeGuideStateKey\(\)/);
-  assert.match(mainSource, /state\.screen, workshop\?\.panel \?\? "", workshop\?\.focus \?\? "", state\.settingsPage, state\.settingsFocus,/);
+  // and the cached plan. The key itself is built from the per-screen dependency
+  // table (review #3 P2-01; see android-ui-dsr03-guide-layout-cache.test.mjs).
+  assert.match(mainSource, /function modeGuideStateKey\(\) \{/);
+  assert.match(mainSource, /guidePlanStateKey\(\{ screen: state\.screen, kind, values: modeGuideLayoutValues\(kind\) \}\)/);
+  assert.match(mainSource, /function modeGuideLayoutKind\(\) \{/);
+  assert.match(mainSource, /function modeGuideLayoutValues\(kind\) \{/);
   assert.match(mainSource, /function clearModeGuidePlacement\(\) \{[\s\S]*?resetModeGuidePlan\(\);/);
   assert.match(mainSource, /function resetModeGuidePlan\(\) \{[\s\S]*?modeGuideFallbackReserve = false;/);
   assert.match(mainSource, /addEventListener\("resize", resetModeGuideGeometry\)/);

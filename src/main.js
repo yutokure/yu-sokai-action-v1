@@ -505,7 +505,7 @@ import {
   buildEqFrequencyResponse,
   calculateAutoHeadroom
 } from "./audio3/music-effects-config.js";
-import { effectMenuLayout, effectMenuRows, effectNumericField, effectRowPatch, effectRowValue } from "./audio3/music-effects-menu.js";
+import { effectMenuLayout, effectMenuRows, effectMenuPageStart, effectNumericField, effectRowPatch, effectRowValue } from "./audio3/music-effects-menu.js";
 import { CoreAudioProvider } from "./audio3/core-audio.js";
 import { awaitWithAbort } from "./audio3/abortable.js";
 import {
@@ -647,6 +647,7 @@ import {
   planGuidePlacement,
   topInsetForReserve
 } from "./guide-button-layout.js";
+import { guidePlanStateKey } from "./guide-layout-state.js";
 import {
   MENU_SCROLL_INPUT_TOUCH,
   legacyMenuScroll,
@@ -14762,15 +14763,90 @@ function clearModeGuidePlacement() {
 }
 
 /**
- * The cache key covers everything the plan depends on besides the measured shell
- * geometry and the label (which are checked separately). A state is planned once;
- * the cached plan is re-applied on later frames without measuring or searching.
+ * The plan cache key covers the screen and exactly the layout inputs that can
+ * move a hit-tested control of that screen (see guide-layout-state.js). Shell
+ * geometry and the button label are compared separately below; state that cannot
+ * move a rectangle (another screen's page/focus, the selected music row, ...)
+ * leaves the key alone, so a resolved plan is re-applied without searching.
  */
+function modeGuideLayoutKind() {
+  if (state.screen === "settings") return "settings";
+  if (state.screen === "workshop") return "workshop";
+  if (state.screen === "music-player") return "music-player";
+  if (isMusicEffectPage(state.screen)) return "music-effects";
+  if (activePackageScreen()) return "package";
+  if (Object.hasOwn(playerMenuTitles, state.screen)) return "player-menu";
+  if (state.screen === "detail") return "detail";
+  return "none";
+}
+
+/** Cheap O(1) reads of the inputs the current screen's layout is built from. */
+function modeGuideLayoutValues(kind) {
+  switch (kind) {
+    case "settings":
+      return {
+        page: state.settingsPage,
+        focus: state.settingsFocus,
+        scrollStart: state.settingsPagePositions[state.settingsPage]?.top ?? 0,
+        uiSize: state.settings.uiSize,
+        textSize: state.settings.textSize,
+        smartphone: state.isSmartphone,
+        locale: applicationLocalization.locale,
+        input: state.lastInput
+      };
+    case "workshop":
+      return {
+        panel: workshop?.panel ?? "",
+        panelKey: workshop ? workshopPanelFocusKey(workshop, workshop.panel) : "",
+        focus: workshop?.focus ?? 0,
+        touch: workshopUsesTouchLayout(),
+        input: state.lastInput,
+        mode: workshop?.editor?.mode ?? "",
+        formal: Boolean(workshop?.formal),
+        production: Boolean(workshop?.editor?.production),
+        rows: workshop?.rows?.length ?? 0
+      };
+    case "music-player":
+      // The selected row/folder is deliberately absent: menuRowRects() places the
+      // visible rows on the same fixed pitch regardless of the selection, so a
+      // track/folder change must not repeat the placement search.
+      return {
+        page: state.musicPage,
+        showFolders: state.musicShowFolders,
+        trackCount: musicReadViewSnapshot("catalog")?.tracks?.length ?? 0,
+        folderCount: state.musicFolders?.length ?? 0,
+        large: Boolean(state.isCoarse || window.innerWidth < 900),
+        scale: uiSizeScale()
+      };
+    case "music-effects":
+      return {
+        page: state.screen,
+        detailed: musicEffectDetailed,
+        pageStart: effectMenuPageStart(state.screen, musicEffectFocus, musicEffectCssHeight),
+        height: musicEffectCssHeight
+      };
+    case "package": {
+      const menu = currentModMenu();
+      // revision/records cover install, remove, enable/disable and bundled
+      // counterpart changes; the selected key covers the per-record toolbar.
+      return {
+        screen: state.screen,
+        index: menu?.modManagerIndex ?? 0,
+        key: menu?.modManagerKey ?? "",
+        revision: mod3PackageManager.profile?.revision ?? 0,
+        records: mod3PackageManager.records?.size ?? 0
+      };
+    }
+    case "player-menu":
+      return { rows: playerMenuItems().length };
+    default:
+      return {};
+  }
+}
+
 function modeGuideStateKey() {
-  return [
-    state.screen, workshop?.panel ?? "", workshop?.focus ?? "", state.settingsPage, state.settingsFocus,
-    state.lastInput, workspaceMenuSignature()
-  ].join("|");
+  const kind = modeGuideLayoutKind();
+  return guidePlanStateKey({ screen: state.screen, kind, values: modeGuideLayoutValues(kind) });
 }
 
 function syncModeGuidePlacement(available) {
@@ -14827,13 +14903,6 @@ function syncModeGuidePlacement(available) {
   modeGuideFallbackReserve = Boolean(plan.inset);
   modeGuidePlan = { ...plan, reserve, size, headingShift: musicEffectHeadingShift };
   applyModeGuidePlacement(plan.placement, size, plan);
-}
-
-function workspaceMenuSignature() {
-  if (state.screen === "music-player") return `${state.musicPage}:${state.musicTrackIndex}:${state.musicFolderIndex}`;
-  if (Object.hasOwn(playerMenuTitles, state.screen)) return playerMenuItems().length;
-  if (activePackageScreen()) return currentModMenu().modManagerIndex;
-  return "";
 }
 
 function syncModeGuideButton(nativePanel) {
@@ -34119,6 +34188,15 @@ window.__yuDebug = {
   getRuntimeBuildInfo() { return readRuntimeBuildInfo(); },
   get state() { return state; },
   toggleSetting(index) { toggleSetting(Number(index)); return state.settings; },
+  // DSR-03 review evidence: drive the music-effect layout state without depending
+  // on a ready audio host (headless Chrome has no audio device). Only the state the
+  // placement key must follow is touched.
+  setMusicEffectLayoutState({ detailed, focus } = {}) {
+    if (typeof detailed === "boolean") musicEffectDetailed = detailed;
+    if (Number.isInteger(focus)) musicEffectFocus = Math.max(0, focus);
+    musicEffectReset = null;
+    return { detailed: musicEffectDetailed, focus: musicEffectFocus };
+  },
   diagnoseVisualCell,
   compareVisualCellCache(x, y) {
     return diagnoseVisualCell(x, y).pixelEvidence;
@@ -34155,6 +34233,18 @@ window.__yuDebug = {
       placement: modeGuideButton.dataset.guidePlacement ?? null,
       dock: Boolean(modeGuideButton.dataset.guideDock),
       label: modeGuideButton.dataset.guideLabel ?? null,
+      // Review #3 P2-01 evidence: which dependency-aware key the cached plan was
+      // resolved for, and the screen-owned layout it was collected from.
+      planKey: modeGuidePlacementKey,
+      layoutKind: modeGuideLayoutKind(),
+      musicEffectLayout: isMusicEffectPage(state.screen)
+        ? {
+          detailed: musicEffectDetailed,
+          focus: musicEffectFocus,
+          pageStart: effectMenuPageStart(state.screen, musicEffectFocus, musicEffectCssHeight),
+          cssHeight: musicEffectCssHeight
+        }
+        : null,
       viewBox: plan?.placement ? { x: plan.placement.x, y: plan.placement.y, w: plan.placement.w, h: plan.placement.h } : null,
       domBox: {
         x: (rect.left - shell.left) * scaleX, y: (rect.top - shell.top) * scaleY,
@@ -34191,6 +34281,9 @@ window.__yuDebug = {
   analyzeAllMusic() { return musicPlayer.analyzeAllTracks(); },
   stopMusic() { return musicPlayer.stopCurrent(); },
   openMusicPlayer,
+  openMusicEq,
+  openMusicDeEsser,
+  openMusicLoudness,
   nextMusicAutomatic() {
     if (!musicHostAdapter.canRecover({ floor: state.floor })) return { outcome: "CANCELLED", reason: "host-not-playable" };
     return musicPlayer.next({ source: "auto-next", modal: false, userInitiated: false });

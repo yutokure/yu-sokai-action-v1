@@ -133,11 +133,21 @@ Android 端末と Windows 実機、および（任意で）サーバー版ブラ
 
 | 対象 | 状態 | 備考 |
 |---|---|---|
-| Windows 正式ビルド | 本書の候補 SHA で実行 | 成果物 SHA-256 は PR 本文と配布用 `SHA256SUMS.txt` に記載 |
-| Android 正式ビルド | **BLOCKED（オーナー作業）** | 署名4変数（`YU_ANDROID_RELEASE_STORE_FILE` / `_STORE_PASSWORD` / `_KEY_ALIAS` / `_KEY_PASSWORD`）が未設定で、`build-all.ps1` の前提チェックが停止する。SDK/NDK/4 Rust ターゲット/開発者モードは充足済み。adb 接続端末 0 台 |
+| Windows 正式ビルド | **PASS** | `build-all.ps1 -WindowsOnly -CandidateSha 03edc07…`（2026-12-05T07:53:09Z〜08:13:30Z）。成果物は `dist/frp/v1.1.0/03edc07…/windows/` に `build.json` と `SHA256SUMS.txt` とともに保存。製品版 1.1.0、runtime buildId `de7600b6…`、bundled index sha256 `1b9aac4d…` |
+| Android 正式ビルド | **BLOCKED（オーナー作業）** | `build-all.ps1 -AndroidOnly -Preflight -CandidateSha 03edc07…` は前提チェックの最後で停止: `Set all four YU_ANDROID_RELEASE signing environment variables.` それ以前のチェック（製品版 1.1.0、SDK/NDK、JDK 17、4 Rust ターゲット、開発者モード、versionCode 1010000）は通過済み。adb 接続端末 0 台 |
 | Android versionCode | 1010000 | 既存 1000000 から単調増加。アプリID `com.yutokure.yusokaiaction` と署名は v1.0.0 から不変 |
-| 電子説明書 ZIP | 生成手順あり | `node tools/render-player-manual.mjs --html --release` |
+| 電子説明書 ZIP | 生成済み | `node tools/render-player-manual.mjs --html --release` → `Yu-Sokai-Action-v1.1.0-manual.zip`（1,079 files / 4,516,699 bytes / SHA-256 `ec488509…`） |
 | 公開（タグ・Release・ストア） | **未実施（オーナー承認待ち）** | 承認前にタグ作成・Release 公開を行わない |
+
+### Windows 成果物 SHA-256
+
+| ファイル | bytes | SHA-256 |
+|---|---:|---|
+| `Yu-Sokai-Action-v1.1.0-windows-x64.exe` | 414,967,808 | `2cd9da7ea9a2f2d3f516b5d53ea1c1c5b707187a09acdda73c871740c4714e15` |
+| `Yu-Sokai-Action-v1.1.0-windows-x64-setup.exe` | 403,198,636 | `708bc04f756fcf485525c87fcb8cc5f0e1cfb73d760a4a148d06659f74faff31` |
+| `Yu-Sokai-Action-v1.1.0-manual.zip`（電子説明書） | 4,516,699 | `ec4885090d07921b3d44d006d499ec357102423d4386762940a89f74e0bf0e62` |
+
+正式ビルドは Windows のみ実行（1 回目で成功、再ビルドなし）。Android は署名資格情報が無いため未実行（上表 BLOCKED）。
 
 ## 8. 既知の差分・残件
 
@@ -147,3 +157,26 @@ Android 端末と Windows 実機、および（任意で）サーバー版ブラ
 4. 音楽の最初の失敗を起こす引き金の特定（実機ログ）。
 5. `node --test` の一部は、実行環境が子プロセスのパイプ起動を拒否する場合に `--test-isolation=none` が必要（本作業の環境では通常実行で PASS）。
 6. 翻訳: 追加した音楽の失敗案内・再試行の文言は日本語のみ。他言語では日本語へフォールバックする（翻訳開発中の既存方針どおり）。
+
+## 9. 独立レビュー
+
+実装担当とは別のレビュー担当（実装に不関与）が、正本・Issue・差分・検証証拠から独立に評価した。レビュー記録の全文は `reports/v1.1-dsr/REVIEW-1.md`（作業用・未追跡）にあり、本節はその要旨。
+
+- 対象候補: `3ce32bf`（その後、レビュー指摘の修正を反映した最終候補は PR 本文の SHA）
+- 総合判定: **APPROVE WITH CHANGES**（P0 0件 / P1 1件 / P2 8件 / P3 8件）
+- 判定根拠: 保存破壊・配布不整合・検証の全面無効化の証拠なし。P1は「必須サーバー回帰ゲートの証拠欠落」でありコード欠陥ではない。
+
+| 指摘 | 分類 | 対応 |
+|---|---|---|
+| サーバー回帰ゲートの実施証拠が無い | P1 | **対応済み**。管理サーバーを実起動し HTTP で 9/9 PASS（§3 の表）。 |
+| 自動復帰後も失敗案内が残り、Play 表示と実動作が食い違う | P2-2 | **対応済み**。`musicTransportAction()` は `playing` を優先し、再生中は失敗案内を抑制。view テスト追加。 |
+| R-A.2 の「保持バイト0」が未固定で主張が不正確 | P2-1 | **対応済み**。`assert.equal(bundledBuffers.length, 0)` に固定。 |
+| 台帳の記載不備（`runtime:check:source` の内包誤記、候補SHAの自己参照、件数未記載） | P2-3 | **対応済み**。本書を修正。 |
+| Issue #1 の引き金未確定（asset protocol 仮説） | P2-4 | **記録済み**（KNOWN_ISSUES と §8）。実機ログ待ち。 |
+| 管理復元が `prepareManagedDistribution` の Git 照合を持たない | P2-5 | **対応済み**。`distribution.v1.json` と管理マニフェストが HEAD のコミット内容と一致することを検証（git 不在時は verified=false を記録）。 |
+| `main.js` 統合テストが文字列マッチのみ（DOM/Canvas） | P2-6 | 未対応（実機依存として §6 に集約）。 |
+| v1.0 プロファイル×実カタログのチェックポイント継続テストが無い | P2-7 | レビュー担当が実データで同一ハッシュを実測（v1.0相当40 active のハッシュ `f52c3184…` が v1.1 カタログ＋既存プロファイルで一致、新28件 `enabled=0`）。`tests/v11-save-compatibility.test.mjs` は合成カタログで同じ契約を固定しており、実カタログでの自動テスト化は次回。 |
+| CHANGELOG/RELEASE_NOTES が未実機検証の挙動を断定 | P2-8 | **対応済み**。両文書に「自動テストで検証済み。実機の最終確認は公開前」と明記。 |
+| P3 8件 | P3 | 低コストで解決できるものは反映済み。残りは既知の範囲（次回）。 |
+
+レビュー担当は独立に次を再現した: `node tools/bundled-mods.mjs audit` が `ok:true, errors:[]`、canonical index と `dist/` の 82/82 bytes・sha256 一致、`tauri-resources` と index のバイト同一、`sw.js` の 82 パック一致、managed/source 両 buildId の再計算一致（固定ID assert 有効）、新規4スイート 31/31・mme 11/11・R-C 16/16・tauri-resources 12/12・R-D 8/8。

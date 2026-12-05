@@ -28,8 +28,10 @@ export async function makePackage(fileName, id, version) {
 }
 
 // Write one real .yuactionmod and the canonical index entry that records it at
-// a directly servable dist path.
-export async function createBundledPack(root, { id, version, fileName, distDirectory }) {
+// a directly servable dist path. `restoreOnly` marks the Fantasy Realms
+// predecessor records: they are part of the same 82-record integrity contract
+// even though they are not default enabled.
+export async function createBundledPack(root, { id, version, fileName, distDirectory, restoreOnly = false }) {
   const file = storedZip([["manifest.json", minimalPackManifest(id, version)]], fileName);
   const inspected = await inspectYuActionMod3(file, { allowLarge: true, deviceSupportsLargeImages: true });
   const bytes = Buffer.from(await file.arrayBuffer());
@@ -52,12 +54,22 @@ export async function createBundledPack(root, { id, version, fileName, distDirec
     integrity: inspected.integrity,
     mediaProfile: inspected.mediaProfile,
     resourceCatalogSha256: sha256(catalogBytes),
-    defaultEnabled: true,
+    defaultEnabled: !restoreOnly,
+    ...(restoreOnly ? { restoreOnly: true } : {}),
     source: "bundled",
     dependencies: [],
     warnings: []
   };
-  return { id, version, fileName, distRelative, distDirectory, target, bytes, entry, catalogBytes, resourceRoot };
+  return { id, version, fileName, distRelative, distDirectory, target, bytes, entry, catalogBytes, resourceRoot, restoreOnly };
+}
+
+// Flip one byte in the middle without changing the length. This is the exact
+// state a size-only startup check cannot see (P2-01): the archive still has the
+// catalog bytes, only the content identity differs.
+export function corruptSameSize(bytes) {
+  const copy = Buffer.from(bytes);
+  copy[Math.floor(copy.length / 2)] ^= 0xff;
+  return copy;
 }
 
 export function bundledIndexFor(packs) {
@@ -122,8 +134,10 @@ export async function makeTempRoot(t, prefix = "yu-sokai-bundled-runtime-") {
 
 // One managed MME-style pack below dist/mega-mega-expansion (restorable from the
 // authenticated originals) and one ordinary bundled builder pack below
-// dist/builder-pack (only the official builder can produce it).
-export async function managedRuntimeFixture(t, { managedPack = true, builderPack = true } = {}) {
+// dist/builder-pack (only the official builder can produce it). `restoreOnly`
+// adds a non-managed, non-default-enabled predecessor record so the restore-only
+// half of the 82-record integrity contract is covered too.
+export async function managedRuntimeFixture(t, { managedPack = true, builderPack = true, restoreOnlyPack = false } = {}) {
   const root = await makeTempRoot(t);
   const packs = [];
   const managedPackages = [];
@@ -142,11 +156,30 @@ export async function managedRuntimeFixture(t, { managedPack = true, builderPack
     });
     packs.push(pack);
   }
+  if (restoreOnlyPack) {
+    // The real index carries each restore-only record next to its newer active
+    // counterpart, and normalizeBundledIndex enforces exactly that pairing.
+    const active = await createBundledPack(root, {
+      id: "fantasy-arcane", version: "1.2.0", fileName: "fantasy-arcane.yuactionmod",
+      distDirectory: "fantasy-realms"
+    });
+    packs.push(active);
+    const predecessor = await createBundledPack(root, {
+      id: "fantasy-arcane", version: "1.1.0", fileName: "Fantasy-Arcane-1.1.0.yuactionmod",
+      distDirectory: "fantasy-realms/compatibility", restoreOnly: true
+    });
+    packs.push(predecessor);
+  }
   const distribution = managedPackages.length ? await writeManagedDistribution(root, { packages: managedPackages }) : null;
   const { indexBytes, index } = bundledIndexFor(packs);
   const managed = packs.find(pack => pack.distDirectory === "mega-mega-expansion") || null;
   const builder = packs.find(pack => pack.distDirectory === "builder-pack") || null;
-  return { root, packs, managed, builder, managedPackages, distribution, indexBytes, index };
+  const restoreOnly = packs.find(pack => pack.restoreOnly === true) || null;
+  const restoreOnlyActive = packs.find(pack => pack.id === "fantasy-arcane" && !pack.restoreOnly) || null;
+  return {
+    root, packs, managed, builder, restoreOnly, restoreOnlyActive,
+    managedPackages, distribution, indexBytes, index
+  };
 }
 
 export async function cacheTreeFor(root, indexBytes) {

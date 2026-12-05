@@ -14,6 +14,19 @@
 //  (7) generation mismatch                 -> fails closed, no old-generation
 //                                            fallback
 //  (8) authenticated original missing      -> fails closed, no regeneration
+//
+// P2-01 adds the second half of the archive contract: startup verifies the
+// catalog size AND SHA-256 of every record, including the 54 archives the
+// managed distribution does not own (40 active + 14 restore-only):
+//
+//  (9) same-size corrupted non-managed     -> repaired through the official
+//                                            builder exactly once
+// (10) non-managed size mismatch / missing -> repaired the same way
+// (11) restore-only record                 -> content-verified too
+// (12) unrepairable non-managed            -> explicit fail-closed startup
+// (13) HTTP after repair                   -> only catalog-verified bytes 200
+// (14) managed restore + builder repair    -> independent repairs coexist
+// (15) everything valid                    -> no rewrite, no builder call
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
@@ -25,6 +38,7 @@ import { prepareBrowserBundledRuntime } from "../tools/browser-bundled-runtime.m
 import { authenticateManagedPackageSet } from "../tools/mme-g16/restore-bundled-packages.mjs";
 import {
   cacheTreeFor,
+  corruptSameSize,
   managedRuntimeFixture,
   readExpandedCatalog,
   sha256,
@@ -35,6 +49,32 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
 
 const noBuild = () => { throw new Error("the official builder must not run in this state"); };
+
+// Official-builder stand-in: writes exactly the catalog bytes of the given
+// fixture packs and counts how often it ran. A test can therefore prove both
+// "the builder ran once" and "the bytes on disk are the catalog bytes".
+function repairByWriting(...packs) {
+  const state = { builds: 0 };
+  state.callback = async () => {
+    state.builds += 1;
+    for (const pack of packs) {
+      await mkdir(path.dirname(pack.target), { recursive: true });
+      await writeFile(pack.target, pack.bytes);
+    }
+  };
+  return state;
+}
+
+async function snapshotArchives(packs) {
+  const snapshot = new Map();
+  for (const pack of packs) {
+    snapshot.set(pack.fileName, {
+      hash: sha256(await readFile(pack.target)),
+      mtimeMs: (await stat(pack.target)).mtimeMs
+    });
+  }
+  return snapshot;
+}
 
 async function closeServer(server) {
   await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
@@ -334,3 +374,178 @@ test("P1-01/P2-05 the server restore path defaults to the official Git-verified 
   await assert.rejects(() => authenticateManagedPackageSet({ root: ROOT, fixture: true }),
     /isolated root outside the repository/u);
 });
+
+test("P2-01 (9) a same-size corrupted non-managed archive is detected and repaired by exactly one builder run", async t => {
+  const fixture = await managedRuntimeFixture(t);
+  // Baseline: cache present and every archive valid, so the repair below is the
+  // only reason anything may be written.
+  await prepareBrowserBundledRuntime({
+    sourceRoot: fixture.root, indexBytes: fixture.indexBytes, buildMissingArtifacts: noBuild
+  });
+  const cacheTree = await cacheTreeFor(fixture.root, fixture.indexBytes);
+  await writeFile(path.join(cacheTree, "cache-sentinel.txt"), "keep");
+  const managedBefore = { hash: await fileHash(fixture.managed.target), mtimeMs: (await stat(fixture.managed.target)).mtimeMs };
+
+  // The exact P2-01 reproduction: the size still matches, only the content
+  // identity differs. A size-only startup check accepts this archive and the
+  // direct download then 404s (or serves nothing).
+  const tampered = corruptSameSize(fixture.builder.bytes);
+  await writeFile(fixture.builder.target, tampered);
+  assert.equal(tampered.length, fixture.builder.entry.bytes, "the corruption must keep the catalog size");
+  assert.notEqual(sha256(tampered), fixture.builder.entry.sha256, "the corruption must change the content identity");
+
+  const builder = repairByWriting(fixture.builder);
+  const readBundle = await prepareBrowserBundledRuntime({
+    sourceRoot: fixture.root, indexBytes: fixture.indexBytes, buildMissingArtifacts: builder.callback
+  });
+  assert.equal(builder.builds, 1, "the non-managed archive is repaired through the official builder exactly once");
+  assert.equal(sha256(await readFile(fixture.builder.target)), fixture.builder.entry.sha256,
+    "the repaired archive must be re-read and re-verified against the catalog");
+  // The managed archive and the expanded cache are not touched by that repair.
+  assert.equal(await fileHash(fixture.managed.target), managedBefore.hash);
+  assert.equal((await stat(fixture.managed.target)).mtimeMs, managedBefore.mtimeMs);
+  assert.equal(await readFile(path.join(cacheTree, "cache-sentinel.txt"), "utf8"), "keep");
+  const manifest = await readBundle(manifestResource(fixture.managed));
+  const catalog = await readExpandedCatalog(fixture.root, fixture.indexBytes, fixture.managed);
+  assert.equal(sha256(manifest), catalog.files.find(file => file.path === "manifest.json").sha256);
+});
+
+test("P2-01 (10) a non-managed size mismatch and a missing archive are both repaired through the builder", async t => {
+  const fixture = await managedRuntimeFixture(t);
+  // Truncated: a size mismatch is detected before the content hash.
+  await writeFile(fixture.builder.target, fixture.builder.bytes.subarray(0, fixture.builder.bytes.length - 1));
+  const truncated = repairByWriting(fixture.builder);
+  await prepareBrowserBundledRuntime({
+    sourceRoot: fixture.root, indexBytes: fixture.indexBytes, buildMissingArtifacts: truncated.callback
+  });
+  assert.equal(truncated.builds, 1, "a truncated non-managed archive must be rebuilt");
+  assert.equal(sha256(await readFile(fixture.builder.target)), fixture.builder.entry.sha256);
+
+  // Missing: the official builder is the only owner of this output.
+  await rm(fixture.builder.target);
+  const missing = repairByWriting(fixture.builder);
+  await prepareBrowserBundledRuntime({
+    sourceRoot: fixture.root, indexBytes: fixture.indexBytes, buildMissingArtifacts: missing.callback
+  });
+  assert.equal(missing.builds, 1, "a missing non-managed archive must be rebuilt");
+  assert.ok((await readFile(fixture.builder.target)).equals(fixture.builder.bytes));
+});
+
+test("P2-01 (11) a restore-only record is content-verified at startup as well", async t => {
+  const fixture = await managedRuntimeFixture(t, { restoreOnlyPack: true });
+  assert.equal(fixture.restoreOnly.entry.restoreOnly, true);
+  assert.equal(fixture.restoreOnly.entry.defaultEnabled, false);
+  await writeFile(fixture.restoreOnly.target, corruptSameSize(fixture.restoreOnly.bytes));
+  const builder = repairByWriting(fixture.restoreOnly);
+  await prepareBrowserBundledRuntime({
+    sourceRoot: fixture.root, indexBytes: fixture.indexBytes, buildMissingArtifacts: builder.callback
+  });
+  assert.equal(builder.builds, 1, "a corrupted restore-only archive must not pass startup");
+  assert.equal(sha256(await readFile(fixture.restoreOnly.target)), fixture.restoreOnly.entry.sha256);
+
+  // The same record with no builder callback fails closed instead of starting
+  // with unverified restore-only bytes.
+  await writeFile(fixture.restoreOnly.target, corruptSameSize(fixture.restoreOnly.bytes));
+  await assert.rejects(() => prepareBrowserBundledRuntime({
+    sourceRoot: fixture.root, indexBytes: fixture.indexBytes
+  }), /公式ビルダーのコールバックがありません/u);
+});
+
+test("P2-01 (12) an unrepairable non-managed archive fails closed and keeps no unverified bytes", async t => {
+  const fixture = await managedRuntimeFixture(t);
+  await writeFile(fixture.builder.target, corruptSameSize(fixture.builder.bytes));
+
+  // The builder runs but does not repair the archive.
+  let builds = 0;
+  await assert.rejects(() => prepareBrowserBundledRuntime({
+    sourceRoot: fixture.root, indexBytes: fixture.indexBytes,
+    buildMissingArtifacts: async () => { builds += 1; }
+  }), /配信可能な状態にできません[\s\S]*SHA-256がカタログと一致しません/u);
+  assert.equal(builds, 1);
+  assert.notEqual(sha256(await readFile(fixture.builder.target)), fixture.builder.entry.sha256,
+    "fail closed must not bless or rewrite the archive with unverified content");
+
+  // The builder writes same-size wrong bytes: the catalogue hash still rejects.
+  const wrong = Buffer.from(fixture.builder.bytes);
+  wrong[0] ^= 0xff;
+  await assert.rejects(() => prepareBrowserBundledRuntime({
+    sourceRoot: fixture.root, indexBytes: fixture.indexBytes,
+    buildMissingArtifacts: async () => { await writeFile(fixture.builder.target, wrong); }
+  }), /配信可能な状態にできません[\s\S]*SHA-256がカタログと一致しません/u);
+
+  // No builder callback at all: an explicit fail-closed error, not a TypeError.
+  await assert.rejects(() => prepareBrowserBundledRuntime({
+    sourceRoot: fixture.root, indexBytes: fixture.indexBytes
+  }), /公式ビルダーのコールバックがありません/u);
+});
+
+test("P2-01 (13) after the startup repair a real HTTP server serves only catalog-verified bytes", async t => {
+  const fixture = await managedRuntimeFixture(t);
+  await writeFile(fixture.builder.target, corruptSameSize(fixture.builder.bytes));
+  const builder = repairByWriting(fixture.builder);
+  const readBundle = await prepareBrowserBundledRuntime({
+    sourceRoot: fixture.root, indexBytes: fixture.indexBytes, buildMissingArtifacts: builder.callback
+  });
+  const { server, origin } = await startFixtureServer(fixture, readBundle);
+  try {
+    const archive = await fetchBytes(origin, fixture.builder.distRelative);
+    assert.equal(archive.status, 200, "the repaired non-managed archive must be directly servable");
+    assert.equal(sha256(archive.bytes), fixture.builder.entry.sha256, "served bytes must match the catalog SHA-256");
+    assert.ok(archive.bytes.equals(fixture.builder.bytes));
+
+    // A later same-size tamper is still never served: no unverified bytes.
+    await writeFile(fixture.builder.target, corruptSameSize(fixture.builder.bytes));
+    const tampered = await fetchBytes(origin, fixture.builder.distRelative);
+    assert.equal(tampered.status, 404, "unverified archive bytes must never be served");
+  } finally {
+    await closeServer(server);
+  }
+});
+
+test("P2-01 (14) managed restore and official builder repair stay independent", async t => {
+  const fixture = await managedRuntimeFixture(t);
+  await writeFile(fixture.managed.target, corruptSameSize(fixture.managed.bytes));
+  await writeFile(fixture.builder.target, corruptSameSize(fixture.builder.bytes));
+  const builder = repairByWriting(fixture.builder);
+  await prepareBrowserBundledRuntime({
+    sourceRoot: fixture.root, indexBytes: fixture.indexBytes,
+    fixture: true, buildMissingArtifacts: builder.callback
+  });
+  assert.equal(builder.builds, 1, "only the non-managed archive goes through the builder");
+  assert.ok((await readFile(fixture.managed.target)).equals(fixture.managed.bytes),
+    "the managed archive is restored from its authenticated original, not built");
+  assert.equal(sha256(await readFile(fixture.builder.target)), fixture.builder.entry.sha256,
+    "the non-managed archive is repaired by the builder and re-verified");
+});
+
+test("P2-01 (15) when every archive is valid nothing is rewritten and the builder never runs", async t => {
+  const fixture = await managedRuntimeFixture(t, { restoreOnlyPack: true });
+  await prepareBrowserBundledRuntime({
+    sourceRoot: fixture.root, indexBytes: fixture.indexBytes, buildMissingArtifacts: noBuild
+  });
+  const cacheTree = await cacheTreeFor(fixture.root, fixture.indexBytes);
+  await writeFile(path.join(cacheTree, "cache-sentinel.txt"), "keep");
+  const before = await snapshotArchives(fixture.packs);
+  let builds = 0;
+  const readBundle = await prepareBrowserBundledRuntime({
+    sourceRoot: fixture.root, indexBytes: fixture.indexBytes,
+    buildMissingArtifacts: async () => { builds += 1; }
+  });
+  assert.equal(builds, 0, "valid archives must never trigger the official builder");
+  for (const pack of fixture.packs) {
+    assert.equal(sha256(await readFile(pack.target)), before.get(pack.fileName).hash,
+      "a valid archive must not be rewritten: " + pack.distRelative);
+    assert.equal((await stat(pack.target)).mtimeMs, before.get(pack.fileName).mtimeMs,
+      "a valid archive mtime must not change: " + pack.distRelative);
+  }
+  assert.equal(await readFile(path.join(cacheTree, "cache-sentinel.txt"), "utf8"), "keep",
+    "a valid expanded cache must not be regenerated");
+  // Managed, non-managed and restore-only records were all verified without
+  // touching dist: the resource still comes from the untouched cache.
+  assert.deepEqual((await readdir(path.join(fixture.root, "dist"))).sort(),
+    ["builder-pack", "fantasy-realms", "mega-mega-expansion"]);
+  const manifest = await readBundle(manifestResource(fixture.managed));
+  const catalog = await readExpandedCatalog(fixture.root, fixture.indexBytes, fixture.managed);
+  assert.equal(sha256(manifest), catalog.files.find(file => file.path === "manifest.json").sha256);
+});
+

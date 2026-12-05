@@ -17,8 +17,20 @@
 // packages, fixtures) fall back to the existing official build callback. If a
 // managed archive cannot be authenticated or restored, startup fails closed
 // instead of serving unverified content or silently using another generation.
+//
+// P2-01: every directly servable archive is content-addressed by the pinned
+// index, so all 82 records (28 managed, 40 non-managed active, 14 restore-only)
+// are verified by size AND SHA-256 at startup, not only the managed ones. The
+// set totals ~750MB with one file at ~30MB, so the digest is streamed in fixed
+// chunks one archive at a time and never buffered whole. Restore stays typed:
+// a managed archive is restored from its authenticated original, a non-managed
+// archive goes through the official builder once, and because that builder can
+// rewrite any output it owns every archive is re-verified afterwards. A
+// non-managed archive that cannot be repaired is an explicit fail-closed
+// startup error, never a serving path for unverified bytes.
 import { createHash } from "node:crypto";
-import { lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, stat } from "node:fs/promises";
+import { createReadStream } from "node:fs";
+import { lstat, mkdir, mkdtemp, realpath, rename, rm, stat } from "node:fs/promises";
 import path from "node:path";
 import { BUNDLED_CATALOG_FILE, normalizeBundledIndex } from "../src/mods3/bundled-source.js";
 import { materializeBundledResourceTree } from "./lib/bundled-resources.mjs";
@@ -59,10 +71,32 @@ function isManagedRestoreCandidate(entry) {
   return entry.file.startsWith(MANAGED_RESTORE_PREFIX);
 }
 
-// A directly servable archive is valid when its size is the catalog-recorded
-// size. Managed archives additionally get a startup sha256 check: the managed
-// set is small, and the authenticated original is what lets a same-size
-// tampering be repaired instead of being served on the packages path.
+// A directly servable archive is valid only when its content is the artifact the
+// pinned catalog recorded: the size must match AND the SHA-256 of the streamed
+// bytes must be the catalog `integrity`. Size or mtime alone is never treated as
+// content identity, including for the archives the managed distribution does not
+// own (P2-01): a same-size corruption is otherwise indistinguishable from the
+// pinned artifact.
+const STREAM_CHUNK_BYTES = 1024 * 1024;
+
+// One sha256 pass over one file, in fixed-size chunks. Callers run this
+// sequentially, so the peak allocation is one chunk, never one archive (let
+// alone the ~750MB set).
+async function hashArchiveStreaming(target) {
+  const digest = createHash("sha256");
+  let bytes = 0;
+  const stream = createReadStream(target, { highWaterMark: STREAM_CHUNK_BYTES });
+  try {
+    for await (const chunk of stream) {
+      bytes += chunk.length;
+      digest.update(chunk);
+    }
+  } finally {
+    stream.destroy();
+  }
+  return { bytes, sha256: digest.digest("hex") };
+}
+
 async function inspectArtifact(target, entry) {
   if (!Number.isSafeInteger(entry.bytes) || entry.bytes <= 0 || !sha256Pattern.test(String(entry.integrity))) {
     throw new Error("同梱MODインデックスのアーカイブ識別子が不正です: " + entry.key);
@@ -76,43 +110,76 @@ async function inspectArtifact(target, entry) {
   }
   if (!info.isFile()) return { valid: false, reason: "not-a-regular-file" };
   if (info.size !== entry.bytes) return { valid: false, reason: "size-mismatch" };
-  if (isManagedRestoreCandidate(entry)) {
-    const body = await readFile(target);
-    if (hash(body) !== entry.integrity) return { valid: false, reason: "sha256-mismatch" };
+  let digest;
+  try {
+    digest = await hashArchiveStreaming(target);
+  } catch (error) {
+    if (error.code === "ENOENT") return { valid: false, reason: "missing" };
+    throw error;
   }
+  // The streamed byte count is part of the same pass: a file that changes size
+  // while it is read is not the pinned artifact either.
+  if (digest.bytes !== entry.bytes) return { valid: false, reason: "size-mismatch" };
+  if (digest.sha256 !== entry.integrity) return { valid: false, reason: "sha256-mismatch" };
   return { valid: true };
 }
 
+// Throwing form used after a restore or a builder run. It re-reads the file with
+// the same streaming check, so a callback result is never trusted on its own.
 async function verifyArtifactContent(target, entry) {
-  const body = await readFile(target);
-  if (body.length !== entry.bytes) {
+  const status = await inspectArtifact(target, entry);
+  if (status.valid) return;
+  if (status.reason === "size-mismatch") {
     throw new Error("アーカイブのサイズがカタログと一致しません: " + entry.file);
   }
-  if (hash(body) !== entry.integrity) {
+  if (status.reason === "sha256-mismatch") {
     throw new Error("アーカイブのSHA-256がカタログと一致しません: " + entry.file);
   }
-  return body;
+  if (status.reason === "missing") {
+    const error = new Error("同梱MODアーカイブが見つかりません (ENOENT): " + entry.file);
+    error.code = "ENOENT";
+    throw error;
+  }
+  throw new Error("同梱MODアーカイブが通常のファイルではありません: " + entry.file);
 }
 
-export async function prepareBrowserBundledRuntime({
-  sourceRoot, indexBytes, buildMissingArtifacts, fixture = false, log = () => {}
-}) {
+// Read-only pass over the directly servable archive contract (P2-01). Every
+// catalog record is resolved strictly inside the source root and checked by
+// catalog size AND streamed SHA-256, one archive at a time. Nothing is written:
+// prepareBrowserBundledRuntime() uses this before deciding on any repair, and
+// the startup-cost audit measures this exact loop against a real checkout.
+export async function inspectBundledArchiveArtifacts({ sourceRoot, indexBytes }) {
   const text = indexBytes.toString("utf8");
   const index = JSON.parse(text);
   const entries = normalizeBundledIndex(index);
   const source = await realpath(sourceRoot);
-  const byRoot = new Map(index.packs.map(pack => [pack.resourceRoot, pack]));
   if (!index.packs.every(pack => /^[a-f0-9]{64}$/.test(pack.resourceCatalogSha256 ?? ""))) {
     throw new Error("同梱MODカタログに展開済みファイルの識別子がありません");
   }
-
   // Every catalog entry records the directly servable archive. Its identity is
   // verified here, independently from the expanded-resource cache below.
   if (!entries.every(entry => entry.file)) {
     throw new Error("同梱MODインデックスに配布アーカイブのパスがない項目があります");
   }
-  const artifactEntries = entries;
-  const targets = new Map(artifactEntries.map(entry => [entry.key, artifactPath(source, entry)]));
+  const targets = new Map(entries.map(entry => [entry.key, artifactPath(source, entry)]));
+  const invalid = [];
+  for (const entry of entries) {
+    const target = targets.get(entry.key);
+    const status = await inspectArtifact(target, entry);
+    if (!status.valid) invalid.push({ entry, target, reason: status.reason });
+  }
+  return { source, text, index, entries, targets, invalid };
+}
+
+export async function prepareBrowserBundledRuntime({
+  sourceRoot, indexBytes, buildMissingArtifacts, fixture = false, log = () => {}
+}) {
+  // P2-01: this verifies every archive, managed or not. A same-size corruption
+  // of a non-managed archive used to pass here unnoticed; it is the exact state
+  // that then produced a 404 on the directly servable distribution path.
+  const { source, text, index, entries: artifactEntries, targets, invalid } =
+    await inspectBundledArchiveArtifacts({ sourceRoot, indexBytes });
+  const byRoot = new Map(index.packs.map(pack => [pack.resourceRoot, pack]));
   const entryByFile = new Map(artifactEntries.map(entry => [entry.file, entry]));
 
   // Authentication of the managed originals is lazy: the normal case (all
@@ -140,11 +207,6 @@ export async function prepareBrowserBundledRuntime({
     });
   }
 
-  const invalid = [];
-  for (const entry of artifactEntries) {
-    const status = await inspectArtifact(targets.get(entry.key), entry);
-    if (!status.valid) invalid.push({ entry, target: targets.get(entry.key), reason: status.reason });
-  }
   if (invalid.length) {
     // Managed archives: restore exactly the missing/invalid files from the
     // authenticated originals. Anything the managed distribution does not own
@@ -161,6 +223,14 @@ export async function prepareBrowserBundledRuntime({
           + row.entry.key + ": " + row.entry.file + "): " + String(error?.message || error), { cause: error });
       }
       if (outcome.restored || outcome.alreadyValid) {
+        // The restored file itself is re-read from disk and re-hashed before the
+        // restore result is accepted.
+        try {
+          await verifyArtifactContent(row.target, row.entry);
+        } catch (error) {
+          throw new Error("復元した同梱MODアーカイブがカタログと一致しません ("
+            + row.entry.key + ": " + row.entry.file + "): " + String(error?.message || error), { cause: error });
+        }
         log("bundled archive restored from authenticated original: " + row.entry.key);
         continue;
       }
@@ -170,25 +240,23 @@ export async function prepareBrowserBundledRuntime({
       pendingBuild.push(row);
     }
     if (pendingBuild.length) {
+      // P2-01: a non-managed archive has no authenticated single-file original,
+      // so the only repair path is the existing official builder. Run it once,
+      // then re-verify all 82 archives: the builder owns other outputs as well
+      // and its result is never trusted without re-reading the files.
+      if (typeof buildMissingArtifacts !== "function") {
+        const row = pendingBuild[0];
+        throw new Error("同梱MODアーカイブを配信可能な状態にできません ("
+          + row.entry.key + ": " + row.entry.file + "): 公式ビルダーのコールバックがありません");
+      }
       await buildMissingArtifacts();
-      for (const row of pendingBuild) {
+      for (const entry of artifactEntries) {
         try {
-          await verifyArtifactContent(row.target, row.entry);
+          await verifyArtifactContent(targets.get(entry.key), entry);
         } catch (error) {
           throw new Error("同梱MODアーカイブを配信可能な状態にできません ("
-            + row.entry.key + ": " + row.entry.file + "): " + String(error?.message || error), { cause: error });
+            + entry.key + ": " + entry.file + "): " + String(error?.message || error), { cause: error });
         }
-      }
-    }
-    // Re-verify every repaired archive against the catalog identity; a restore
-    // or build callback result is never trusted on its own.
-    for (const row of invalid) {
-      if (pendingBuild.includes(row)) continue;
-      try {
-        await verifyArtifactContent(row.target, row.entry);
-      } catch (error) {
-        throw new Error("復元した同梱MODアーカイブがカタログと一致しません ("
-          + row.entry.key + ": " + row.entry.file + "): " + String(error?.message || error), { cause: error });
       }
     }
   }

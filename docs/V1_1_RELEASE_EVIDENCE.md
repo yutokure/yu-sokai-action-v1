@@ -4,7 +4,7 @@
 - 正本: [v1.1 マスタープラン](V1_1_MASTER_PLAN.md)
 - 対象ブランチ: `feat/v1.1-dsr`
 - 起点（設計マージ）: `438f2d0400ef132ad792e0d53e2907b51cd77ae9`（PR #5）
-- 固定候補: 本文書を同梱するコミット（PR の head）
+- 固定候補: PR 本文に記載した最終コミット（本文書はその一部として同梱されるため、SHA は PR 本文を正とする）
 - 検証環境: Windows 11 / Node.js 26.12.1 / Rust 1.97.1 (x86_64-pc-windows-msvc) / JDK 17 / Android SDK・NDK 29.0.13846066
 - 証拠の一次保存先: `reports/v1.1-dsr/`（A/B/C 実装報告・独立レビュー）と `work/dsr/`（実行ログ）。両ディレクトリは `.gitignore` 対象の作業用で、本書はその索引と判定を残す。
 
@@ -42,12 +42,12 @@
 | 2 | 認証復元 | `node tools/mme-g16/restore-bundled-packages.mjs` | PASS 28件 / 20,489,512 bytes。gzip原本→展開後→`distribution.v1.json` の32 pin 全一致。重複4 ID は bytes・sha256 完全一致（上書きせず比較のみ） |
 | 3 | MOD Schema | `npm run schema:check` | PASS（`npm test` 内） |
 | 4 | アセット検証 | `node tools/validate-assets.mjs` ほか（`npm test` 内） | PASS |
-| 5 | Runtime 整合（ソース） | `npm run runtime:check:source` | PASS（`npm test` 内） |
+| 5 | Runtime 整合（ソース） | `npm run runtime:check:source` | PASS（**`npm test` には含まれない**ため単独実行） |
 | 6 | Runtime 整合（管理配布） | `npm run runtime:check` | PASS（managed buildId `3b9c7706…`、`trackedFilesWritten: []`） |
 | 7 | 配布準備フル | `node tools/prepare-tauri-build.mjs` | PASS（clean→7ビルダー→MME認証復元→カタログ→展開82ルート/2,700ファイル/748,978,023 bytes→stage→監査、`errors: []`） |
 | 8 | 配布監査 | `node tools/bundled-mods.mjs audit` / `node tools/build-bundled-resources.mjs audit` | PASS（quarantine 0 / dependencyErrors 0 / unexpectedWarnings 0） |
-| 9 | JS 全テスト | `node --test tests/*.test.mjs` | §8 の既知差分を除き PASS（`npm test` 内） |
-| 10 | Rust テスト | `cargo test`（`npm test` 内） | PASS |
+| 9 | JS 全テスト | `node --test tests/*.test.mjs` | PASS（1240 tests / pass 1238 / fail 0 / skipped 2） |
+| 10 | Rust テスト | `CARGO_PROFILE_DEV_DEBUG=0 cargo test --offline --locked --manifest-path src-tauri/Cargo.toml --target-dir <共有target>` | PASS（lib 89 + 統合1 + 空2、すべて ok）。`npm test` の `test:tauri` と同一マニフェスト・同一テスト集合。`src-tauri/target` 実行時は環境のページング不足（OS error 1455）で rustc が停止したため、共有 target dir と debuginfo 無効で実行（§8-4） |
 | 11 | Windows 正式ビルド前提 | `.\build-all.ps1 -WindowsOnly -Preflight -CandidateSha <SHA>` | PASS |
 | 12 | Windows 正式ビルド | `.\build-all.ps1 -WindowsOnly -CandidateSha <SHA>` | §7 |
 

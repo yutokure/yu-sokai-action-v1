@@ -171,11 +171,14 @@ export function musicTransportAction(transport) {
   if (!transport.intentEnabled && !transport.desiredEnabled) return action("play", "disabled");
   if (transport.stopLatch) return action("play", "stopped");
   if (transport.userPaused) return action("resume", "paused");
+  // Playing wins over a retained failure record: after an automatic advance the
+  // previous track's failure can still be published, but the control must keep
+  // pausing the track that is actually audible (DSR-05/06 review P2-2).
+  if (transport.playing) return action("pause", "playing");
   const failure = musicFailureView(transport);
   if (failure && transport.loading?.state === "recoverable") return action("retry", "failed");
   if (transport.loading) return action("loading", "loading");
   if (failure) return action(failure.retryable ? "retry" : "play", "failed");
-  if (transport.playing) return action("pause", "playing");
   return action("play", transport.activeTrackId != null ? "waiting" : "stopped");
 }
 

@@ -278,3 +278,26 @@ test("the player view exposes failure guidance, a reachable retry control and th
   assert.equal(musicFailureView({ failure: { ...transport.failure, stuckIo: true, retryable: false } }).retryable, false);
   assert.match(musicFailureView({ failure: { ...transport.failure, stuckIo: true, retryable: false } }).guidance, /再起動/);
 });
+
+test("a retained failure from an auto-advanced track never turns Play into retry", () => {
+  // DSR-05/06 review P2-2: after an automatic advance the previous track's
+  // failure record can still be published, but the control must keep pausing the
+  // track that is actually audible instead of claiming a retry.
+  const stale = {
+    intentEnabled: true,
+    selectedTrackId: "4",
+    activeTrackId: "5",
+    failedTrackIds: ["3"],
+    loading: null,
+    playing: true,
+    failure: {
+      trackId: "3", trackName: "3.mp3", kind: "permission", code: "NATIVE_PERMISSION",
+      reason: "permission is required", attemptId: 4, retryable: true, stuckIo: false
+    }
+  };
+  assert.deepEqual(musicTransportAction(stale), { label: "一時停止", status: "再生中" });
+  // The failed row stays marked so the user can still find and retry it.
+  assert.deepEqual(stale.failedTrackIds, ["3"]);
+  // Once playback stops, the retained failure is the actionable state again.
+  assert.deepEqual(musicTransportAction({ ...stale, playing: false }), { label: "再試行", status: "読込失敗" });
+});

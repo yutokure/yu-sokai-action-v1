@@ -31,6 +31,7 @@
 // The Git-commit equality check and the Runtime generation stay in
 // prepareManagedDistribution(); nothing here weakens them.
 import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -160,6 +161,32 @@ export function packageFileBasename(manifestPath) {
 // Authenticate the pinned managed distribution without preparing any Runtime.
 // Returns the release index (the authoritative package id/version/path/sha256
 // table) plus the manifest rows needed to restore individual packages.
+// The managed-configuration authenticator in prepare-distribution.mjs also
+// requires the shipped configuration and manifest to be the bytes committed at
+// HEAD ("Committed authentic distribution configuration/manifest required").
+// The restore re-implements the hash/path half of the contract, so it has to
+// keep the Git half as well or a locally edited pin could be restored. A
+// checkout without git (or a fixture root) cannot be compared; that is reported
+// instead of silently treated as verified.
+async function committedBytes(root, relative) {
+  return new Promise(resolve => {
+    execFile("git", ["show", `HEAD:${relative}`], { cwd: root, encoding: "buffer", maxBuffer: 8 * 1024 * 1024 }, (error, stdout) => {
+      resolve(error ? null : Buffer.from(stdout));
+    });
+  });
+}
+
+export async function verifyCommittedManagedInputs({ root, configBytes, manifestBytes, config, manifest }) {
+  const committedConfig = await committedBytes(root, MANAGED_CONFIG_PATH);
+  const committedManifest = await committedBytes(root, safeRelative(config.manifest || MANAGED_MANIFEST_PATH));
+  if (!committedConfig || !committedManifest) return { verified: false, reason: "git-unavailable" };
+  assert.equal(sha256Hex(committedConfig), sha256Hex(configBytes),
+    "Managed distribution configuration differs from the committed authentic file");
+  assert.equal(sha256Hex(committedManifest), sha256Hex(manifestBytes),
+    "Managed distribution manifest differs from the committed authentic file");
+  return { verified: true, configSha256: sha256Hex(configBytes), manifestSha256: sha256Hex(manifestBytes) };
+}
+
 export async function authenticateManagedPackageSet({ root = MODULE_ROOT } = {}) {
   root = await fs.realpath(root);
   const { bytes: configBytes, json: config } = await readJsonSafe(root, MANAGED_CONFIG_PATH, "Managed distribution configuration");
@@ -173,6 +200,7 @@ export async function authenticateManagedPackageSet({ root = MODULE_ROOT } = {})
   const manifest = JSON.parse(manifestBytes.toString("utf8"));
   assert.equal(manifest.releaseId, config.releaseId, "Managed manifest release ID differs from the pinned configuration");
   assert.ok(Array.isArray(manifest.files) && manifest.files.length, "Managed manifest files[] is required");
+  const committed = await verifyCommittedManagedInputs({ root, configBytes, manifestBytes, config, manifest });
   const files = new Map();
   for (const row of manifest.files) files.set(safeRelative(row.path), row);
   assert.equal(files.size, manifest.files.length, "Managed manifest has duplicate file paths");
@@ -211,6 +239,7 @@ export async function authenticateManagedPackageSet({ root = MODULE_ROOT } = {})
   const host = [...packages.values()].filter(row => row.role === "host");
   return {
     root, config, configSha256: sha256Hex(configBytes), manifest, manifestSha256: config.manifestSha256,
+    committedGitVerification: committed,
     releaseIndex, files, packages, pins, restorable, host
   };
 }
@@ -335,6 +364,7 @@ export async function restoreBundledManagedPackages({
     hostDuplicateCount: hostDuplicates.length,
     hostDuplicates,
     allManagedCompressedInputsVerified: true,
+    committedConfigurationVerified: contract.committedGitVerification?.verified === true,
     prepareManagedDistributionCalled: false
   };
 }

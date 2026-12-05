@@ -28823,9 +28823,9 @@ function drawMusicPlayer() {
   // DSR-05/06: a failed load keeps the track identity and its reason in the
   // transport view; show what the user can actually do about it and let the
   // retry control (or the play control, which turns into retry) repeat the
-  // same track. The message is derived, never stored, so a late failure cannot
-  // leave stale advice behind.
-  const failureView = musicFailureView(transport);
+  // same track. A stale failure record from a track that already auto-advanced
+  // is not advice about the audible track, so it is suppressed while playing.
+  const failureView = transport.playing ? null : musicFailureView(transport);
   const failureStatus = failureView ? `${failureView.message}：${failureView.guidance}` : "";
   text((transport.resume?.status === "WAITING_FOR_RESOURCE" ? resumeStatus : loadingStatus || resumeStatus) || failureStatus || (transport.hostOutcome === "FAILED" && transport.lastError) || state.musicMessage || transport.lastError || t("music-display.keyboard-navigation"), 640, 668, 12, (failureStatus || transport.lastError) && !loadingStatus && !resumeStatus ? "#ff9ea8" : "#e5c77e", "center");
 }

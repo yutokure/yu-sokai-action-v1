@@ -1,4 +1,4 @@
-const RUNTIME_BUILD_ID = "9ab0b7bba0819f7301006cab34bbf4fa9db261426fde0e2f8fe64160b2396b67";
+const RUNTIME_BUILD_ID = "0809be366c56db0500e3877682353340ebbdfcb7d425dad856c8981c6bd31177";
 const CACHE_VERSION = `yu-sokai-action-runtime-${RUNTIME_BUILD_ID}`;
 const RUNTIME_FILES = [
   {
@@ -898,7 +898,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/audio3/music-player-view.js",
-    "sha256": "cf623ccd7a87c2e618d585dffeef1590d6102f46aacf53a93c21639143696286",
+    "sha256": "7e1c48bcc37e25b71c98229b000dbab599da52eecb392e8719596a676fd5a0b5",
     "precache": true
   },
   {
@@ -1168,7 +1168,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/editor3/package-menu.js",
-    "sha256": "e6971869a55f8eaf91a2cde8021ba0f797d91939229a1671441cd56f197d6b70",
+    "sha256": "841c7890f2e619115e25894cad7d45a1a970af286c858e3e6edce2c38f2bd7b1",
     "precache": true
   },
   {
@@ -1223,7 +1223,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/guide-button-layout.js",
-    "sha256": "9a92e8f3227ca7d96820244f686de8cd8f06a9783eeedb3f15a640cc60edabc9",
+    "sha256": "26a86f460633fc9c8076be8ae2eca901a39f483e23209f4cac66da546a35ff68",
     "precache": true
   },
   {
@@ -2208,7 +2208,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/main.js",
-    "sha256": "39e17ebdb34686a4783d0b1879551e175c04983feb2b336bbcd5c0bba7131a11",
+    "sha256": "3ec74e64758097788f3fc2d229eb6445d0c2a9db749b73b59710bdd356ad00f8",
     "precache": true
   },
   {
@@ -4853,7 +4853,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/runtime-release.generated.js",
-    "sha256": "46dd55f2e1a2a37b1401151a550426e6d79a87c0caa98fe76e77976a6496d526",
+    "sha256": "3be478b2ebd3a1420ed99459f2be6fbd2851f0df6ea5f91ce43506499611bb76",
     "precache": true
   }
 ];

@@ -3,37 +3,39 @@
 - 対象: Yuソーカイアクション v1.1.0（Distribution & Stability Release）
 - 正本: [v1.1 マスタープラン](V1_1_MASTER_PLAN.md)
 - 対象ブランチ: `feat/v1.1-dsr` / PR #6
-- 更新: 2026-12-05（第2回外部独立レビュー対応）
-- 検証環境: Windows 11 / Node.js 26.12.1 / Rust 1.97.1 (x86_64-pc-windows-msvc) / JDK 17 / Android SDK・NDK 29.0.13846066 / Chrome 158.0.8127.108（DSR-12 計測時のみ）
+- 更新: 2026-12-05（第3回外部独立レビュー P2-01 対応・Windows正式ビルド）
+- 検証環境: Windows 11 / Node.js 26.12.1 / Rust 1.97.1 (x86_64-pc-windows-msvc) / JDK 17 / Android SDK・NDK 29.0.13846066 / Chrome 158.0.8127.108（性能・CDP計測時のみ）
+- 最終判定: **READY FOR WINDOWS OWNER VALIDATION**（実機でしか確認できない項目は PENDING OWNER VALIDATION）
 - 証拠の一次保存先: `work/dsr/`（実行ログ・性能計測・再現スクリプト。`.gitignore` 対象の作業用）。本書はその索引と判定を残す。外部レビュー担当が GitHub 上で追えるよう、コマンド・結果・条件は本書へ直接記載する。
 
 ## 0. 候補SHAとRuntime識別子
 
 | 種類 | SHA / ID | 内容 |
 |---|---|---|
-| 第2回外部独立レビュー対象 | `3fea5633f1f2c09c64b879f1c1907e4547540fba` | CHANGES REQUESTED（P0 0 / P1 0 / P2 4 / P3 1） |
-| 本修正のコード・テスト・Runtime候補 | `4259d24`（`build(runtime): reseal ...`） | review#2 の5指摘対応 + 新規テスト + Runtime再封緘 |
-| 本台帳を含む最終HEAD | PR #6 の最新HEAD（本台帳コミット） | docs のみ。コード候補 `4259d24` から Runtime 入力を変更しない |
+| 第3回外部独立レビュー対象 | `f21559ba29d3fb9151d021c37a259a521ac182d8` | P2-01 ガイド配置キャッシュ / P2-02 高周波性能回帰 / P3-01 性能検証手続き |
+| 本修正のコード・テスト・Runtime候補 | `b73d4583ade5e4fc6a6b7b12a26f72eac34d0bb6`（`fix(ui): invalidate ... (review#3 P2-01)`） | P2-01修正 + 新規回帰テスト + Runtime再封緘 |
+| 本台帳を含む最終HEAD | PR #6 の最新HEAD（本台帳コミット） | docs のみ。コード候補 `b73d458` から Runtime 入力を変更しない |
+| 第2回レビュー対象（参照用） | `3fea5633f1f2c09c64b879f1c1907e4547540fba` | CHANGES REQUESTED（P0 0 / P1 0 / P2 4 / P3 1）。対応候補は `4259d24` |
 | 第1回レビュー対象（参照用） | `a02dbf5` | 旧候補。§4 の旧記録だけがこの SHA に属する |
-| 旧 Windows 正式成果物の対象 | `c01afa6` | 旧 Runtime `de7600b6…` 向け。最終候補の成果物ではない（§8） |
-| Windows 正式ビルド回数 | 累積 2 回（既消費） | 今回は 0 回。予算をリセットしない |
-| Android 正式ビルド | なし（BLOCKED） | 署名資格情報が無いため未実行 |
+| 旧 Windows 正式成果物の対象 | `c01afa6` | 旧 Runtime `de7600b6…` 向け。最終候補の成果物ではない（§8.1） |
+| Windows 正式ビルド回数 | **今回 1 回 / 累積 3 回** | 今回の 1 回はオーナー明示承認による最終候補向け追加ビルド |
+| Android 正式ビルド | なし（BLOCKED） | 署名資格情報が無いため未実行（今回 0 回） |
 
-| Runtime 項目 | 前回候補（3fea563） | 本候補 |
+| Runtime 項目 | 前回候補（`4259d24`） | 本候補（`b73d458`） |
 |---|---|---|
-| source Runtime buildId | `9ab0b7bb…` | `0809be366c56db0500e3877682353340ebbdfcb7d425dad856c8981c6bd31177` |
-| managed Runtime buildId | `82f24427…` | `4aaf026df104d23548978f6cb36bf8b60c2b8cdcd5b61d26eca965fc4fd60888` |
-| managed generationId | `844164bd…` | `3da3b9a0a4022578667a8df3f5bacfa354fa4fa33d7308425850f20f88ab71aa` |
+| source Runtime buildId | `0809be366c56db0500e3877682353340ebbdfcb7d425dad856c8981c6bd31177` | `77a843f9a69912c9379f0ce107ad55aa589a9ccffba76fa229510c4dc38e4542` |
+| managed Runtime buildId | `4aaf026df104d23548978f6cb36bf8b60c2b8cdcd5b61d26eca965fc4fd60888` | `128f2f9b5eada37ccf2f073b51f6a9fa4a215aaebe48f8466770601fb5a92480` |
+| managed generationId | `3da3b9a0a4022578667a8df3f5bacfa354fa4fa33d7308425850f20f88ab71aa` | `53808627176bc16272335cf449c08f377bc7c84f33ab600f1c559597a6d2d8e5` |
 | bundled index sha256 | `1b9aac4d…` | 変更なし（68 active + 14 restore-only、内容不変） |
 
-**docs-only コミットの契約（P3-01 修正）**: 証拠を記録するための docs のみのコミットは Runtime 入力（`src/`・`assets/`・`schemas/`・`legacy-dungeontypes/`）を**変更しない**。したがって台帳 HEAD が進んでも source/managed buildId と成果物は不変で、再ビルドは不要である。本台帳コミット後に `node tools/runtime-release.mjs --check` と `npm run runtime:check` が同じ buildId・`trackedFilesWritten: []` を返すことを確認している。コード候補 SHA（`4259d24`）と台帳 HEAD は区別して記録する。公開・タグ・正式成果物の対象SHAは、外部独立レビューとオーナー承認後に決定する（今回は公開操作を行わない）。
+**docs-only コミットの契約（P3-01）**: 証拠を記録するための docs のみのコミットは Runtime 入力（`src/`・`assets/`・`schemas/`・`legacy-dungeontypes/`）を**変更しない**。したがって台帳 HEAD が進んでも source/managed buildId と成果物は不変で、再ビルドは不要である。本台帳コミット後に `node tools/runtime-release.mjs --check` と `npm run runtime:check` が同じ buildId・`trackedFilesWritten: []` を返すことを確認している。コード候補 SHA（`b73d458`）と台帳 HEAD は区別して記録する。公開・タグ・正式成果物の対象SHAは、オーナーのWindows実機確認後に決定する（今回は公開操作を行わない）。
 
 ## 1. 判定サマリ（本候補・自己検証）
 
 | ID | 内容 | 区分 | 本候補の判定 | 主な証拠 |
 |---|---|---|---|---|
 | DSR-01/02 | MME配布統合・68 MOD完全性（#2） | 必須 | **PASS（自動）／実機 PENDING OWNER VALIDATION** | 全82アーカイブの size+SHA-256 検証、認証復元28件、実管理サーバー12/12、§3-P2-01・§5・§9 |
-| DSR-03 | Androidガイドボタン重なり（#4） | 必須 | **PASS（自動）／実機 PENDING OWNER VALIDATION** | 座標契約修正、有限予約フォールバック、25/25テスト（60ラウンドのランダム障害物＋対象画面マトリクス）＋CDP 10ケース、§3-P2-02 |
+| DSR-03 | Androidガイドボタン重なり（#4） | 必須 | **PASS（自動）／実機 PENDING OWNER VALIDATION** | 座標契約・有限予約フォールバックに加え、第3回 P2-01 で配置計画のキャッシュ依存を修正。`android-ui-dsr03-*` **40/40**、CDP **25/25**、§3.5-P2-01 |
 | DSR-04 | Androidマイワールドのスクロール（#3） | 必須 | **PASS（自動）／実機 PENDING OWNER VALIDATION** | `android-ui-dsr04` 18/18（前回受け入れ済み・今回変更なし） |
 | DSR-05/06 | 音楽失敗診断・同曲再試行（#1） | 必須 | **PASS（自動）／実機 PENDING OWNER VALIDATION** | 前回受け入れ済み。所有権競合10件 PASS、`music-retry-failure` 18/18 |
 | DSR-07 | 音楽とフロア遷移の同期 | 推奨 | **延期** | 前回と同じ。今回の指摘対象外 |
@@ -41,16 +43,19 @@
 | DSR-09 | v1.0→v1.1保存互換 | 必須 | **PASS（自動・実カタログ移行）／所有者別 PARTIAL・実機 PENDING OWNER VALIDATION** | §6。前回受け入れ済み |
 | DSR-10 | 固定マップ開始地点 | 条件付き | **延期** | 前回と同じ |
 | DSR-11/13 | 固定マップ全件・旧版広域互換 | 対象外 | **対象外** | マスタープランで当初から対象外 |
-| DSR-12 | 性能改善 PERF-01〜03 | 上限付き | **PERF-02 採用維持（証拠補完）／PERF-01・PERF-03 延期** | §7。試行2 / 成功1（確認測定は不算入） |
+| DSR-12 | 性能改善 PERF-01〜03 | 上限付き | **PERF-02 正式採用／探索終了／PERF-01・03 延期** | §7。試行2 / 成功1。既知の高周波回帰と手続き不備はオーナー受け入れ |
 | DSR-14 | 統合検証 | 必須 | **PASS（自動）／実機 PENDING OWNER VALIDATION** | §5・§9 |
-| DSR-15 | 正式配布・公開 | 必須 | **今回未実施／旧成果物は旧候補向け** | §8 |
-| レビュー#2 P2-01 | 全82同梱アーカイブの完全性 | 指摘 | **解決** | §3-P2-01 |
-| レビュー#2 P2-02 | ガイド配置（座標契約・実予約） | 指摘 | **解決（自動検証。物理的極小画面の終端は実機/オーナー確認）** | §3-P2-02 |
-| レビュー#2 P2-03 | 採用済み性能改善の証拠補完 | 指摘 | **解決（採用維持。事前登録の手続き不備は残件として明記）** | §3-P2-03・§7 |
-| レビュー#2 P2-04 | 実管理サーバー回帰ゲート | 指摘 | **解決（12/12 PASS）** | §3-P2-04・§9 |
-| レビュー#2 P3-01 | 台帳・PR本文の整合 | 指摘 | **解決** | §3-P3-01・本台帳・PR本文 |
+| DSR-15 | 正式配布・公開 | 必須 | **Windows正式成果物 生成済み（累積3回）／Android未実施／公開未実施** | §8 |
+| レビュー#2 P2-01 | 全82同梱アーカイブの完全性 | 指摘 | **解決（維持）** | §3-P2-01 |
+| レビュー#2 P2-02 | ガイド配置（座標契約・実予約） | 指摘 | **解決（維持。極小画面の終端は実機/オーナー確認）** | §3-P2-02 |
+| レビュー#2 P2-03 | 採用済み性能改善の証拠補完 | 指摘 | **解決（PERF-02は正式採用。事前登録の手続き不備はオーナー受け入れ）** | §3-P2-03・§7 |
+| レビュー#2 P2-04 | 実管理サーバー回帰ゲート | 指摘 | **解決（最新候補で12/12再実行）** | §3-P2-04・§9 |
+| レビュー#2 P3-01 | 台帳・PR本文の整合 | 指摘 | **解決（維持）** | §3-P3-01 |
+| レビュー#3 P2-01 | ガイド配置キャッシュの更新漏れ | 指摘 | **解決（自動検証）／実機 PENDING OWNER VALIDATION** | §3.5-P2-01 |
+| レビュー#3 P2-02 | 高周波ワールドの性能回帰 | 指摘 | **オーナー受け入れ（既知の制約として記録）** | §3.5.3・§7.5 |
+| レビュー#3 P3-01 | 性能検証の手続き・証拠不足 | 指摘 | **オーナー受け入れ（既知の制約として記録）** | §3.5.3・§7.5 |
 
-実機でしか確認できない項目は PASS ではなく **PENDING OWNER VALIDATION** と明記した。外部独立レビューの APPROVE を代行するものではない。
+実機でしか確認できない項目は PASS ではなく **PENDING OWNER VALIDATION** と明記した。外部独立レビューの APPROVE を代行するものではない。Windows正式ビルドは生成・限定的な起動確認までで、実機プレイの受け入れ検証はオーナーが行う。
 
 ## 2. 第1回外部独立レビュー（9件）の状態
 
@@ -63,7 +68,7 @@
 | P2-01 ガイドボタン衝突時の代替配置 | **再修正。** 第2回 P2-02 で座標契約と実予約を修正（§3-P2-02） |
 | P2-02 スクロール適用境界 | **受け入れ済み・変更なし。** `android-ui-dsr04` 18/18 |
 | P2-03 保存互換の検証範囲 | **受け入れ済み・変更なし。** §6 |
-| P2-04 正式成果物と候補SHA | **受け入れ済み・変更なし。** 旧成果物は保持し最終候補向けと扱わない（§8） |
+| P2-04 正式成果物と候補SHA | **受け入れ済み・変更なし。** 旧成果物は保持し最終候補向けと扱わない（§8.1） |
 | P2-05 管理原本のGit照合必須化 | **受け入れ済み・変更なし。** `mme-managed-git-verification` 6/6 |
 | P3-01 台帳・PR本文の統一 | **再修正。** 第2回 P3-01 で節番号・docs-only契約を修正（§3-P3-01） |
 | P3-02 スクロール状態初期化 | **受け入れ済み・変更なし** |
@@ -74,9 +79,55 @@
 |---|---|---|---|
 | **P2-01** 全同梱アーカイブの完全性 | `inspectArtifact()` は管理対象28件のみ size+SHA-256 を検証し、管理外54件（active 40 + restore-only 14）は size のみ。展開キャッシュが有効だと同一サイズ破損が起動検証を通過し、直接取得経路が404になっていた | 全82件を固定インデックスの size+SHA-256 で検証。SHAは `createReadStream` + `createHash` の1MiBチャンク逐次（1件ずつ、750MBをメモリに載せない）。管理対象は認証原本から個別復元→再検証、管理外は公式ビルダーを1回だけ実行→**全82件を再検証**。修復不能（またはコールバック無し）は起動時 fail closed。mtime/sizeのみでの代替なし。パス制限・世代pin・Git照合・原子的書込み・HTTPハッシュ照合は不変 | 新規7テスト＋既存で `mme-bundled-runtime-integrity` **18/18**、配布3スイート **35/35**。修正前は同一サイズ破損で起動通過・HTTP 404、修正後は復元1回＋再検証成功・HTTP 200＋catalog sha（before/after: `work/dsr/review3/a-p201-before-after.txt`）。修復不能は起動 reject。実リポジトリ82件 749,328,099 bytes invalid 0。起動検証コスト **546ms（暖機539ms、初回1,653ms）**、GC後 arrayBuffers 0.14MB |
 | **P2-02** ガイド配置の座標契約と実予約 | (A) `scanCandidates()` が正規化矩形の `left/top` を参照していたが `normalizeBox()` は `x/y/right/bottom` を返し、障害物端由来の候補が NaN で全滅。(B) `resolved:"reserve"` を実レイアウトへ反映する仕組みが settings/MyWorld/music-effect 以外になく、衝突した右上を表示したまま `modeGuidePlacementResolved=false` により毎フレーム再探索していた | (A) 矩形契約を `{x,y,w,h,left,top,right,bottom}` の1系統に統一し、探索は正規化フィールドのみ使用。非有限値を関数境界で排除。(B) `planGuidePlacement()` の有限ポリシー: ①素のレイアウト探索 → ②既存 `topInsetForReserve` 契約で画面レイアウトが予約バンドを空けた**実矩形を再収集して再探索**（全操作が画面内に残る場合のみ採用） → ③44 CSS px以上のアイコンドック → ④決定的 `deferred`（重なりを描かず、F1/パッドdash/ポーズハブのguide行で代替アクセス）。状態キーでプランをキャッシュし、解決後は測定・探索なし。画面遷移/リサイズで1回だけ再計画。player menus/MOD管理/music-player に共通 top inset、package一覧は下段ツールバーが出ないよう可視行をクリップ。描画とヒットテストは同一関数 | `android-ui-dsr03` **25/25**、影響UI 20スイート **293/293**、music系19スイート **464/464**。実Chrome/CDP 10ケースで DOM実測とプラン矩形の差 **0 view単位**・操作矩形との重なり **0**・`passes<=2`。400×225で**44×44 CSS pxの実DOM dock**を確認（`work/dsr/review3/B-cdp.txt`）。修正前は music-effect 2件・MOD長ラベル1件の衝突と無限再探索を再現 |
-| **P2-03** 採用済み性能改善の証拠補完 | PERF-02 の採用判断は測定前にノイズ許容・回帰許容値を記録していなかった。baseline2 の測定時は他エージェント試験が並行し、候補測定との条件が対称でなかった。絶対msはセッション間で再現しない | 新規の性能探索・実装は**行わない**。baseline=`945f881`（候補の親＝初期baseline）、候補=`bebf5d7` を git から実バイトで固定し、同一ブラウザ内で baseline/candidate を交互A/B（N=5、ウォームアップ1、コールド=localStorage/IndexedDBクリア+reload ignoreCache）。SW変種混入を404で遮断した凍結スナップショット（HEAD `3fea563` 相当、822ファイル）で測定。高周波・キャッシュ上限到達時の値同一性/時間/メモリも測定 | §7。Fantasy起動 generationUi **1281.6→617.1 ms（-51.8%）**、startWall **1626→964.7（-40.7%）**、操作可能まで **1486.9→814.8（-45.2%）**、mapGeneration **963.9→296.0（-69.3%）**、frame p99/max **950.9→366.9（-61.4%）**、longTask max **981→332（-66.2%）**、heap 493.7→497.5MB（+0.8%=ノイズ）。一括進入 **10.54→2.70 s（-74.4%）**。代表WorldGen3 `fantasy-crown:royal-capital` generationUi **-50.0%**。MMEは `worldgen45` が当該registryをimportせず **N/A**。固定seedダイジェスト全一致、Node参照実装との不一致0。試行台帳は 2/1 のまま（確認測定は不算入）。**採用維持** |
-| **P2-04** 実管理サーバー回帰ゲート | 前回は小規模fixtureのHTTPテストのみで、実管理配布準備を含む実リポジトリ起動経路を証明していなかった。以前の9項目は旧候補の記録 | コード候補コミット・Runtime再封緘・source/managed整合確認の後、`startServer()` の実managed経路（fixture注入なし）を起動し12項目をHTTP検証 | §9。**12/12 PASS**（起動18,297ms＝managed準備含む）。固定pin一致、アプリシェル、catalog byte-identical 68+14、二重IDなし、32パッケージの id/version/sha256 一致、管理MME・管理外パック・展開リソース（管理/管理外）・/__distribution の実取得とSHA一致、世代混在なし |
+| **P2-03** 採用済み性能改善の証拠補完 | PERF-02 の採用判断は測定前にノイズ許容・回帰許容値を記録していなかった。baseline2 の測定時は他エージェント試験が並行し、候補測定との条件が対称でなかった。絶対msはセッション間で再現しない | 新規の性能探索・実装は**行わない**。baseline=`945f881`（候補の親＝初期baseline）、候補=`bebf5d7` を git から実バイトで固定し、同一ブラウザ内で baseline/candidate を交互A/B（N=5、ウォームアップ1、コールド=localStorage/IndexedDBクリア+reload ignoreCache）。SW変種混入を404で遮断した凍結スナップショット（HEAD `3fea563` 相当、822ファイル）で測定。高周波・キャッシュ上限到達時の値同一性/時間/メモリも測定 | §7。Fantasy起動 generationUi **1281.6→617.1 ms（-51.8%）**、startWall **1626→964.7（-40.7%）**、操作可能まで **1486.9→814.8（-45.2%）**、mapGeneration **963.9→296.0（-69.3%）**、frame p99/max **950.9→366.9（-61.4%）**、longTask max **981→332（-66.2%）**、heap 493.7→497.5MB（+0.8%=ノイズ）。一括進入 **10.54→2.70 s（-74.4%）**。代表WorldGen3 `fantasy-crown:royal-capital` generationUi **-50.0%**。MMEは `worldgen45` が当該registryをimportせず **N/A**。固定seedダイジェスト全一致、Node参照実装との不一致0。試行台帳は 2/1 のまま（確認測定は不算入）。**正式採用** |
+| **P2-04** 実管理サーバー回帰ゲート | 前回は小規模fixtureのHTTPテストのみで、実管理配布準備を含む実リポジトリ起動経路を証明していなかった。以前の9項目は旧候補の記録 | コード候補コミット・Runtime再封緘・source/managed整合確認の後、`startServer()` の実managed経路（fixture注入なし）を起動し12項目をHTTP検証 | §9。**12/12 PASS**（当時の起動18,297ms＝managed準備含む。最新候補では20,500msで再実行）。固定pin一致、アプリシェル、catalog byte-identical 68+14、二重IDなし、32パッケージの id/version/sha256 一致、管理MME・管理外パック・展開リソース（管理/管理外）・/__distribution の実取得とSHA一致、世代混在なし |
 | **P3-01** 台帳とPR本文の修正 | 節参照のずれ（性能/正式ビルド/実機確認）、「docsのみのコミットがRuntime入力を変える」という誤記、コード候補SHAと台帳HEADの混同 | 本書を再構成し、§0・§1・§3・§8・§9・§10・§11 の参照を実見出しに一致。docs-onlyコミットはRuntime入力を**変更しない**（§0）と明記し、コード候補 SHA と台帳 HEAD を分離。PR本文も同じ数値・SHA・状態に統一 | 本台帳とPR本文。台帳コミット後に `runtime:check` が同一 buildId・`trackedFilesWritten: []` を返すことを確認 |
+
+## 3.5 第3回外部独立レビュー（3件）への対応
+
+### 3.5.1 オーナー判断（2026-12-05）
+
+| 指摘 | オーナー判断 |
+|---|---|
+| P2-01 ガイド配置キャッシュの更新漏れ | **今回修正する** |
+| P2-02 高周波ワールドの性能回帰 | **現状を受け入れる** |
+| P3-01 性能検証の手続き・証拠不足 | **現状を受け入れる** |
+
+PERF-02 のメモ化による性能改善を**正式採用**し、DSR-12 の性能探索はここで終了する。以下は「問題が存在しない」という意味ではなく、既知の制約を理解したうえで v1.1 への採用を承認した記録である。
+
+- 高周波のユーザー作成 graph では、サンプリング工程が約 **1.7倍**遅くなる場合がある。
+- キャッシュが頻繁にクリアされる条件では、サンプリング工程が最大約 **2.11倍**遅くなる測定結果がある。
+- 初回性能測定時の**許容ノイズ・回帰許容値の事前登録に不備**があった。
+- **p95 の測定証拠には限界**がある（小標本）。
+- **絶対的な処理時間と改善率には測定環境による変動**がある。
+
+性能工程の終了状態: PERF-01 **0試行・0成功（延期）** / PERF-02 **1試行・1成功（正式採用）** / PERF-03 **1試行・0成功（延期）** / 累積 **2試行・1成功**。新規性能改善、周波数による条件分岐の追加、追加ベンチマーク、性能候補の再選定は**禁止**。今回の限定修正で新たな重大回帰が発生した場合に限り、今回の変更だけを修正する。今回、性能目的の実装・計測は行っていない。
+
+### 3.5.2 P2-01 ガイド配置キャッシュの更新漏れ（解決）
+
+**根本原因.** `modeGuideStateKey()` は `state.screen`・workshop の panel/focus・`settingsPage`・`settingsFocus`・`state.lastInput`・`workspaceMenuSignature()` だけを連結していた。`workspaceMenuSignature()` も music player の page/track/folder index、player menu の行数、MOD の選択 index しか持たない。このため、実際の操作矩形を動かす次の状態がキーに反映されず、古い配置計画が再利用され得た。
+
+- settings: UIサイズ・文字サイズ・端末クラス・言語・**スクロール窓**（`settingsPagePositions[page].top`）。
+- music-effect: 基本/詳細トグル、表示ページ（可視範囲）、レイアウト高さ。
+- music-player: 表示対象リスト/フォルダ切替、リスト件数、表示スケール、大画面/コンパクト切替。
+- MOD管理: レコードの追加・削除・有効/無効（`profile.revision`・レコード数）による操作部品構成の変化。
+- workshop: パネルの内容キー（catalog/characters/text 等）、タッチレイアウト、HUD構成（god/formal/production）。
+- 逆に、別画面の page/focus や選択中の音楽行など、矩形を動かさない状態でも計画が破棄されていた。
+
+**修正.** `src/guide-layout-state.js` を追加し、画面所有レイアウトごとの依存表（`GUIDE_LAYOUT_DEPENDENCIES`）と純粋な直列化 `guideLayoutSignature(kind, values)`、`guidePlanStateKey({ screen, kind, values })` を定義した。`main.js` は `modeGuideLayoutKind()` / `modeGuideLayoutValues(kind)` で O(1) の状態読み取りだけを行い、キーを組み立てる。music-effect は `effectMenuPageStart()`（`effect-menu` の可視ページ先頭）を新たに export し、生の focus ではなく**表示範囲**をキーに使う（同一ページ内のフォーカス移動では再探索しない）。選択中の音楽行/フォルダと workshop のタッチスクロール位置は、実モジュールの矩形が変わらないことをテストで確認してキーから除外した。キャッシュヒット条件（同一キー・シェル幅/高さ・ラベル）と、リサイズ/orientation/visualViewport でのリセットは維持し、毎フレームの矩形再収集・再探索は行わない。
+
+**検証.**
+
+- 新規 `tests/android-ui-dsr03-guide-layout-cache.test.mjs` **15/15**。旧キー相当の依存表では **11/15 失敗**（UI/文字サイズ、music-effect の詳細/ページ、music-player のフォルダ/件数/スケール、MOD revision/records、workshop panelKey、main.js 配線が無効化されないことを再現）。実レイアウト（`settingsLayout`・`effectMenuLayout`・`musicPlayerLayout`・`packageMenuButtons`/`packageListRects`・`menuRects`）とキーを突き合わせ、依存状態の変更で矩形が変わること／非依存状態では変わらないことを固定。
+- 既存 `android-ui-dsr03-guide-button-layout` **25/25** 維持（通常配置・予約配置・dock・deferred・描画/ヒットテスト共通矩形）。
+- 対象13スイート **291/291**。
+- 実Chrome/CDP **25/25**: settings の UI/文字サイズ・ページ、music-player のフォルダ切替と選択行の再利用、music-effect の詳細/ページ/同一ページ内フォーカス、settings↔detail の画面遷移、MOD管理のベースライン。すべて `passes<=2`・衝突0・DOM/計画矩形差0・画面外操作0。ヘッドレス環境では音声ホストが ready にならないため、music 画面は入力ハンドラが変更するのと同じレイアウト状態を直接駆動し、実レイアウトモジュールで矩形を生成した（`work/dsr/review4/p201-cdp.txt`）。
+- 今回の修正による新たな重大回帰は、対象回帰・全JS・Rust・配布監査・実管理サーバーゲートの範囲では確認されていない。極小画面の `deferred` 代替アクセスは従来どおり Android 実機確認項目として残す。
+
+### 3.5.3 P2-02 / P3-01（オーナー受け入れ）
+
+- **P2-02 高周波ワールドの性能回帰**: ユーザー作成の高周波 graph でサンプリング工程が約1.7倍遅くなる場合、キャッシュスラッシング時に最大約2.11倍遅くなる測定結果を既知の制約として受け入れる。同梱コンテンツの周波数は全graph走査で0.0078〜0.085であり、出荷コンテンツではヒット率99.82〜99.93%・ハッシュ工程5.1〜5.5倍高速。**追加の性能修正・条件分岐・再計測は行わない。**
+- **P3-01 性能検証の手続き・証拠不足**: 初回採用測定でノイズ許容・回帰許容値を測定前に固定していなかった事実、p95の限界、絶対msの非再現性を記録したまま受け入れる。これは手続きが是正されたという意味ではない。**新規性能探索・再選定は行わない。**
 
 ## 4. 旧候補（a02dbf5 / 3fea563）の記録 — 参照専用
 
@@ -90,35 +141,36 @@
 | サーバー回帰ゲート | 旧9項目（fixture 9/9、旧候補記録） | fixture HTTP テスト（実管理サーバーは今回 §9 で新規実施） |
 | Windows 成果物 | `c01afa6` 向け（旧 Runtime `de7600b6…`）。最終成果物ではない | 同左（成果物は旧候補のまま） |
 
-## 5. 自動検証（本候補 `4259d24`）
+## 5. 自動検証（本候補 `b73d458`）
 
 コマンドはリポジトリルートで実行。実行日 2026-12-05（JST）。
 
 | # | 検証 | コマンド | 結果 |
 |---|---|---|---|
-| 1 | Runtime 整合（source） | `npm run runtime:check:source` | PASS（buildId `0809be36…`） |
-| 2 | Runtime 整合（managed・固定buildId） | `npm run runtime:check` | PASS（buildId `4aaf026d…` / generationId `3da3b9a0…` / `trackedFilesWritten: []`） |
-| 3 | MOD Schema | `npm run schema:check` | PASS（`errors: []`） |
-| 4 | アセット検証 | `node tools/validate-assets.mjs` / `validate-audio-assets.mjs` / `validate-tile-atlases.mjs` | PASS（0 error / 0 warning、audio 32 files 50.94MB、tile atlas `errors: []`） |
-| 5 | JS 全テスト | `node --test tests/*.test.mjs` | **PASS: 1313 tests / pass 1311 / fail 0 / skipped 2**（45.9s）。skip は opt-in heavy full-catalog（`GATE_W_FULL_CATALOG=1`）と Playwright 必須の実 IndexedDB テスト |
-| 6 | Rust テスト | `CARGO_PROFILE_DEV_DEBUG=0 cargo test --offline --locked --manifest-path src-tauri/Cargo.toml --target-dir src-tauri/target` | §5.1 |
-| 7 | 配布監査 | `node --test tests/runtime-distribution-audit.test.mjs` | PASS 5/5（`tauri-dist` を新buildIdで再stage後） |
-| 8 | 対象回帰（A/B/統括） | `node --test tests/mme-bundled-runtime-integrity.test.mjs tests/mme-bundled-distribution.test.mjs tests/mme-managed-git-verification.test.mjs tests/android-ui-dsr03-guide-button-layout.test.mjs tests/runtime-update-contract.test.mjs tests/worldgen3-sampling-hash.test.mjs` | PASS（上記個別件数の合計。全スイートは #5 に含む） |
-| 9 | 実管理サーバー回帰ゲート | `node work/dsr/review3/server-gate.mjs` | **PASS 12/12**（§9） |
-| 10 | 実リポジトリ全82アーカイブ監査 | 読み取り専用の `inspectBundledArchiveArtifacts()`（`work/dsr/review3/a-p201-*.txt`） | PASS（82/82、749,328,099 bytes、invalid 0、書込みなし） |
+| 1 | Runtime 整合（source） | `npm run runtime:check:source` | PASS（buildId `77a843f9…`、972 files） |
+| 2 | Runtime 整合（managed・固定buildId） | `npm run runtime:check` | PASS（buildId `128f2f9b…` / generationId `53808627…` / `trackedFilesWritten: []`） |
+| 3 | MOD Schema | `npm run schema:check` | PASS（`errors: []`、5 checks true） |
+| 4 | アセット検証 | `node tools/validate-assets.mjs` / `validate-audio-assets.mjs` / `validate-tile-atlases.mjs` | PASS（0 error / 0 warning、audio 32 files 50.94MB、tile atlas `errors: []`、entries 14） |
+| 5 | JS 全テスト | `node --test tests/*.test.mjs` | **PASS: 1328 tests / pass 1326 / fail 0 / skipped 2**（48.2s）。skip は opt-in heavy full-catalog（`GATE_W_FULL_CATALOG=1`）と Playwright 必須の実 IndexedDB テスト |
+| 6 | Rust テスト | `CARGO_PROFILE_DEV_DEBUG=0 cargo test --offline --locked --manifest-path src-tauri/Cargo.toml --target-dir src-tauri/target` | lib **89 passed** / 統合 **1 passed** / 0 failed（§5.1） |
+| 7 | 配布監査 | `npm run runtime:audit` | PASS（`errors: []`。frontend 975 files / 228,404,837 bytes、資源 2,699 files / 748,978,023 bytes、両stage `77a843f9…`）。`node --test tests/runtime-distribution-audit.test.mjs` も全JS #5に含めてPASS |
+| 8 | 対象回帰 | `node --test tests/android-ui-dsr03-guide-button-layout.test.mjs tests/android-ui-dsr03-guide-layout-cache.test.mjs tests/android-ui-dsr04-workshop-menu-scroll.test.mjs tests/settings.test.mjs tests/music-effects-menu.test.mjs tests/music-effects.test.mjs tests/music-effects-edit.test.mjs tests/music-player-view.test.mjs tests/music-player.test.mjs tests/music-read-model.test.mjs tests/mods3-package-store.test.mjs tests/mods3-package.test.mjs tests/mods3-stored-record-normalization.test.mjs` | **291/291 PASS**（guide 25 + cache 15 + DSR-04 18 + settings/music/MOD 233） |
+| 9 | 実管理サーバー回帰ゲート | `node work/dsr/review3/server-gate.mjs` | **PASS 12/12**（起動 20,500ms。§9） |
+| 10 | 実ブラウザー/CDP 状態遷移 | `node work/dsr/review4/p201-cdp.mjs` | **25/25 PASS**（§3.5-P2-01） |
+| 11 | Windows 正式ビルド | `.\build-all.ps1 -WindowsOnly -CandidateSha b73d458…` | PASS（Preflight成功、`tauri build --ci` 成功。§8.2） |
 
 補足:
-- Runtime 再封緘は `node tools/runtime-release.mjs --write`（source `9ab0b7bb…`→`0809be36…`）と `tools/mme-g16/distribution.v1.json` の managed pin 更新（`82f24427…`→`4aaf026d…`）で行った。固定build ID の assert は無効化していない。
-- `tauri-dist` / `tauri-dist-windows` は生成物であり、新buildIdへ `node tools/stage-tauri-dist.mjs --windows` で再stageした（正式コンパイルではない）。
-- 修正前の FAIL を先に再現してから修正している（同一サイズ破損の起動通過/404、NaN候補、無限再探索、性能の非対称測定）。
+- Runtime 再封緘は `node tools/runtime-release.mjs --write`（source `0809be36…`→`77a843f9…`、971→972 files＝新規 `src/guide-layout-state.js`）と `tools/mme-g16/distribution.v1.json` の managed pin 更新（`4aaf026d…`→`128f2f9b…`）で行った。managed build ID は `generateRuntimeRelease({ root, catalogBytes })` の実計算値と一致することを `runtime:check` で確認。固定build ID の assert は無効化していない。
+- `tauri-dist` / `tauri-dist-windows` は生成物であり、新buildIdへ `node tools/stage-tauri-dist.mjs --windows` で再stageした。正式ビルド内でも再生成・監査された。
+- 修正前の FAIL を先に再現してから修正している（P2-01 の旧キー衝突、music-effect の詳細/ページ、music-player のフォルダ切替、MOD の構成変化）。全テストの無制限な反復は行っていない。
 
 ### 5.1 Rust テスト結果
 
-`CARGO_PROFILE_DEV_DEBUG=0 cargo test --offline --locked --manifest-path src-tauri/Cargo.toml --target-dir src-tauri/target` を、`TEMP`/`TMP` をワークスペース内 `work/dsr/tmp` に向けて実行（本セッションの子プロセスが既定 `%TEMP%` に書けない環境制約のため。Rustコードは今回変更していない）。結果: lib 89 passed / integration 1 passed / 空スイート2、すべて ok（`work/dsr/review3/final-cargo-test.txt`）。
+`CARGO_PROFILE_DEV_DEBUG=0 cargo test --offline --locked --manifest-path src-tauri/Cargo.toml --target-dir src-tauri/target` を、`TEMP`/`TMP` をワークスペース内 `work/dsr/tmp` に向けて実行。結果: lib **89 passed** / integration **1 passed** / 空スイート2、すべて ok（`work/dsr/review4/cargo-test.txt`）。Rustコードは今回変更していない。
 
 ## 6. 保存所有者ごとの互換性マトリクス（P2-03 前回分・変更なし）
 
-前回の実カタログ移行検証を維持。今回の変更（配布・UI・性能）は保存形式・MOD構成に触れていない。実機所有者は PENDING OWNER VALIDATION。
+前回の実カタログ移行検証を維持。今回の変更はガイド配置のUIキャッシュキーのみで、保存形式・MOD構成・配布データに触れていない。実機所有者は PENDING OWNER VALIDATION。
 
 | 保存所有者 | 証拠 | 判定 |
 |---|---|---|
@@ -143,7 +195,7 @@
 | 初期baseline SHA | `945f881`（`test(save): prove ...`。候補 `bebf5d7` の親＝初期baseline） |
 | 採用候補 SHA | `bebf5d7`（`perf(worldgen): memoize the fantasy feature hash per field`） |
 | 親候補 SHA | `945f881`（採用済み性能候補は本件のみ。増分＝累積） |
-| Runtime | 本候補 `4259d24` で再封緘（性能コードは `bebf5d7` から不変） |
+| Runtime | 本候補 `b73d458` で再封緘（性能コードは `bebf5d7` から不変） |
 | 環境 | Windows 11 / Node 26.12.1 / Chrome 158.0.8127.108 headless（`--headless=new --disable-extensions --enable-precise-memory-info --window-size=1280,720`、dSF=1）/ 実 `src`・`assets`・`tauri-resources` を静的配信 |
 | seed / ワールド / MOD | seed `20260921` / `fantasy-arcane:mage-academy`、`fantasy-crown:royal-capital` / 68 active + 14 restore-only、既定設定 |
 | 測定回数 | N=5（ウォームアップ1/アーム/ケース） |
@@ -184,16 +236,23 @@
 - `SAMPLING_CACHE_LIMIT=65,536`: 200,704 distinct key（3回以上クリア）で**値不一致0**、GC後リークなし。スラッシング時のみサンプリング工程が最大2.11倍遅い。
 - プロファイル: hash連鎖 約36% → メモリ参照12%へ置換。新ホットスポット・GC比率増なし。
 
-### 7.4 試行台帳（新規探索なし）
+### 7.4 試行台帳（新規探索なし・探索終了）
 
 | 分野 | 試行 | 成功 | 状態 |
 |---|---|---|---|
 | PERF-01 | 0 | 0 | 延期（測定は可能。安全な単一改善なし） |
-| PERF-02 | 1 | 1 | **採用維持**（bebf5d7） |
+| PERF-02 | 1 | 1 | **正式採用**（bebf5d7） |
 | PERF-03 | 1 | 0 | 延期（memo化候補は回帰し撤回済み） |
-| 合計 | **2** | **1** | 上限15/9 |
+| 合計 | **2** | **1** | 上限15/9。**探索終了** |
 
-確認測定は新規試行・新規成功に数えない。今回は新しい性能改善仮説の探索・実装を**行っていない**。性能目的の正式ビルドも**未実施**。
+確認測定は新規試行・新規成功に数えない。今回は新しい性能改善仮説の探索・実装・計測を**行っていない**。性能を目的としたビルドも未実施（今回のWindows正式ビルドは候補確定のためであり、性能探索ではない）。
+
+### 7.5 オーナー判断（第3回レビュー P2-02 / P3-01）— 受け入れ
+
+- **PERF-02 を正式採用**し、DSR-12 の性能探索を終了する。新規性能改善、周波数による条件分岐の追加、追加ベンチマーク、性能候補の再選定は禁止。採用済み改善を理由なく変更・撤回しない。
+- **P2-02 高周波ワールドの性能回帰を受け入れ**: ユーザー作成の高周波 graph でサンプリング工程が約1.7倍遅くなる場合、キャッシュが頻繁にクリアされる条件で最大約2.11倍遅くなる測定結果を既知の制約として受け入れる。
+- **P3-01 性能検証の手続き・証拠不足を受け入れ**: 初回測定時の許容ノイズ・回帰許容値の事前登録不備、p95の限界、絶対msの非再現性を記録したまま受け入れる。手続きが是正された、という意味ではない。
+- これらの受け入れは「問題が存在しない」という意味ではなく、既知の制約を理解したうえで v1.1 への採用を承認した記録である。今回の限定修正で新たな重大回帰が発生した場合に限り、今回の変更だけを修正する。
 
 ## 8. 正式ビルド・成果物
 
@@ -207,26 +266,54 @@
 | `Yu-Sokai-Action-v1.1.0-windows-x64-setup.exe` | 403,200,978 | `9d9537a3b457c2a401f79f0f85ad40fa946409311e0c27294a8f7140459987a9` |
 | `Yu-Sokai-Action-v1.1.0-manual.zip`（旧） | 4,516,699 | `ec4885090d07921b3d44d006d499ec357102423d4386762940a89f74e0bf0e62` |
 
-- 保存場所: `dist/frp/v1.1.0/c01afa6b96fbf4aa0f34db4a205398b678c7594d/windows/`（`build.json` / `SHA256SUMS.txt` とともに保持）。
-- `build.json`: `candidateSha c01afa6…`、`runtimeBuildId de7600b6…`、`bundledIndexSha256 1b9aac4d…`。本候補の Runtime は source `0809be36…` / managed `4aaf026d…` で異なる。
+- EXE/setup の保存場所: `dist/frp/v1.1.0/c01afa6b96fbf4aa0f34db4a205398b678c7594d/windows/`（`build.json` / `SHA256SUMS.txt` とともに保持）。
+- 旧 manual は実際には `dist/frp02/Yu-Sokai-Action-v1.1.0-manual.zip` にあり、旧 candidate の windows ディレクトリには含まれていない（前回台帳の保存場所の記載をここで訂正する）。旧 manual は 2026-12-05 16:26 に生成され、その後 `docs/player/KNOWN_ISSUES.md` が更新されたため、現在の docs とは内容が一致しない。**本候補の manual としては流用しない。**
+- 旧 `build.json`: `candidateSha c01afa6…`、`runtimeBuildId de7600b6…`、`bundledIndexSha256 1b9aac4d…`。本候補の Runtime は source `77a843f9…` / managed `128f2f9b…` で異なる。
+- 旧成果物は削除・上書きしていない。2026-12-05 の監査で旧EXE/setupのサイズ・SHA-256が上表と一致することを再確認した。
 
-### 8.2 今回の正式ビルド
+### 8.2 今回の Windows 正式ビルド（1回・成功）
 
-- **Windows: 未実施（0回）。** 累積2回の予算をリセットしない。Tauri/NSIS の正式コンパイルなし。
-- **Android: 未実施（BLOCKED継続）。** 署名資格情報なし。versionCode 1010000 / アプリID・署名は v1.0.0 から不変。
-- 正式ビルドは、外部独立レビュー承認とオーナーの明示指示の後、確定したコード候補に対して行う。成果物は `build.json` に candidate SHA / Runtime buildId / bundled index sha を記録し、台帳はコード候補SHAと成果物SHAを分離する。docsのみの台帳コミットはRuntime入力を変えないため再ビルド不要（§0）。
+- 対象: コード候補 `b73d4583ade5e4fc6a6b7b12a26f72eac34d0bb6`。コミット済みで作業ツリーに未コミット変更なし（`Assert-Candidate` PASS）。
+- Preflight: `.\build-all.ps1 -WindowsOnly -Preflight -CandidateSha b73d458…` → PASS（Node/cargo/Tauri CLI/バージョン1.1.0/x86_64-pc-windows-msvc/CARGO_TARGET_DIR 絶対パス）。
+- 本ビルド: `.\build-all.ps1 -WindowsOnly -CandidateSha b73d458…` → **成功（exit 0）**。`tauri build --ci` と beforeBuildCommand `node tools/prepare-tauri-build.mjs --target=windows`。
+- 所要時間: ローカル **21:49:45 → 22:03:50（14分05秒）**。`build.json` 内部は 13分47秒。準備フェーズ 83.6秒、Rust release コンパイル 8分13秒。
+- 空き容量: C: **40.03 GB → 37.97 GB（-2.06 GB）**。Cargo/npm/展開資産/正常なMODアーカイブは再利用し、144World再生成・無条件削除は行っていない。
+- 成果物（正式ディレクトリ `dist/frp/v1.1.0/b73d4583ade5e4fc6a6b7b12a26f72eac34d0bb6/windows/`）:
 
-## 9. 実管理サーバー回帰ゲート（P2-04）— 12/12 PASS
+| ファイル | bytes | SHA-256 |
+|---|---:|---|
+| `Yu-Sokai-Action-v1.1.0-windows-x64.exe` | 414,983,168 | `86f8abbb09b5bdff83da9d42a437110b465067fdc00cb6b7147a69e845f97594` |
+| `Yu-Sokai-Action-v1.1.0-windows-x64-setup.exe` | 403,227,792 | `164ec0dd7c720243d899de53fdd9c3e7bae488948cbe0baca57b8cc95d124ccb` |
+| `Yu-Sokai-Action-v1.1.0-manual.zip`（本候補） | 4,519,659 | `1b035d124acfea68d2d82d9939b4fa7c6a7af0d97e5142b3a49e883c6cc06ed9` |
+| `build.json` | 937 | `3ffb4f16832f83e6f8a9ec727351c6b58461a92f594b9bed483f55266233da50` |
+| `SHA256SUMS.txt` | 397 | （上記4件を列挙。`Get-FileHash` で全件一致を再検証） |
 
-実行順: レビュー#2修正完了（A/B） → 統合 → Runtime再封緘 → コード候補コミット `4259d24` → source/managed整合確認 → **実管理サーバー起動** → HTTP検証。
+- 絶対パス: `C:\Users\youmi\OneDrive\ドキュメント\yu-sokai-action-v1\dist\frp\v1.1.0\b73d4583ade5e4fc6a6b7b12a26f72eac34d0bb6\windows\`
+- EXE の ProductVersion/FileVersion は **1.1.0**、ProductName は「Yuソーカイアクション」。
+- `build.json`: `candidateSha b73d458…`、`version 1.1.0`、`runtimeBuildId 77a843f9…`（source/Tauri同梱）、`bundledIndexSha256 1b9aac4d…`（68 active + 14 restore-only、内容不変）。
+- 同梱物: beforeBuildCommand の監査で `officialMods` 82 detected / 68 enabled / quarantine 0 / dependencyErrors 0 / `modSetHash 383f818d…`、resource tree 2,699 files / 748,978,023 bytes、frontend 975 files / 228,404,837 bytes、`tauri-dist-windows` 3,675 files / 978,056,779 bytes。Rust 統合テスト `embedded_frontend_serves_the_bundled_tree_byte_identical` も PASS。
+- 本候補の HTML 電子説明書は現在の docs から新規生成した（`node tools/render-player-manual.mjs --html --release --output dist/frp02/Yu-Sokai-Action-v1.1.0-manual-b73d458.zip` → 1,079 files）。coverage.json の7つの support source（INSTALL/QUICKSTART/CONTROLS/CONFIGURATION/SAVE_DATA/FAQ/KNOWN_ISSUES）が現在ファイルと SHA-256 一致することを確認し、候補ディレクトリへ `Yu-Sokai-Action-v1.1.0-manual.zip` として複製した。frp02 の旧 manual は変更していない。
+- **累積 Windows 正式ビルド回数: 3回**（今回1回）。Android 正式ビルド: 今回0回（BLOCKED継続。署名資格情報なし。versionCode 1010000 / アプリID・署名は v1.0.0 から不変）。
+- 旧成果物との分離: 旧 `c01afa6` ディレクトリと旧 manual は保持。新成果物は candidate SHA 別ディレクトリにのみ存在する。
+
+### 8.3 起動スモーク（限定・環境制約あり）
+
+- 実行: 正式EXEを `UseShellExecute=false` で直接起動し、`APPDATA`/`LOCALAPPDATA`/`TEMP` を `work/dsr/review4/smoke*` に隔離。実ユーザーの `%APPDATA%\com.yutokure.yusokaiaction`・`%LOCALAPPDATA%\com.yutokure.yusokaiaction` は前後で最終更新時刻・ファイル数・バイト数が不変（保存データ未使用・未変更）。起動後はプロセスを停止し、残留なしを確認。
+- 結果: **プロセス起動は PASS**（イベントループ用の Tao ウィンドウ生成、プロセス応答あり、即時終了・クラッシュなし）。**アプリ本体ウィンドウ/WebView2 の生成は、この実行セッションでは観測できなかった**（16×16 の Tao イベントターゲットのみ、WebView2 子プロセスなし）。シェル経由の起動は SmartScreen に阻まれた。
+- 対照: **旧正式EXE（`c01afa6`）でも同一挙動**（Tao ウィンドウのみ、WebView2なし）。したがって本候補固有の起動回帰ではなく、エージェント実行セッションのGUI/WebView2制約と判断する。一度だけシェル起動でタイトル付き応答ウィンドウが観測されたが再現しなかったため、PASSの根拠にはしない。
+- **ゲーム操作・実機プレイ・受け入れ検証は行っていない。** この項目を PASS とは記録せず、オーナーのWindows実機確認（§11）に残す。
+
+## 9. 実管理サーバー回帰ゲート（P2-04）— 最新候補で 12/12 PASS
+
+実行順: 第3回 P2-01 修正 → 対象テスト/全JS/Rust → Runtime再封緘（source `77a843f9…` / managed `128f2f9b…`） → コード候補コミット `b73d458` → source/managed整合確認 → **実管理サーバー起動** → HTTP検証。
 
 - コマンド: `node work/dsr/review3/server-gate.mjs`（`startServer()` の実managed経路。fixture注入なし）
-- 起動: **18,297 ms**（`prepareManagedDistribution` の認証・起動を含む）。`trackedFilesWritten: []`。
+- 起動: **20,500 ms**（`prepareManagedDistribution` の認証・起動を含む）。`trackedFilesWritten: []`。
 
 | # | 確認項目 | 結果 |
 |---|---|---|
 | 1 | 管理配布の正式な認証・起動経路が成功 | PASS |
-| 2 | 配信Runtime buildIdが固定pinと一致（served=release=prepared=pin `4aaf026d…`） | PASS |
+| 2 | 配信Runtime buildIdが固定pinと一致（served=release=prepared=pin `128f2f9b…`） | PASS |
 | 3 | アプリシェル取得（200、12,049 bytes） | PASS |
 | 4 | 同梱カタログが68現行＋14復元専用（82 records）かつコミット済みindexとbyte-identical（sha `1b9aac4d…`） | PASS |
 | 5 | 現行IDの二重表示・重複なし（unique 68 / active 68） | PASS |
@@ -237,6 +324,8 @@
 | 10 | 〃（管理外パック、catalog sha一致） | PASS |
 | 11 | `/__distribution` から代表アーカイブ取得（pinned sha一致） | PASS |
 | 12 | 固定世代・取得元の混在なし（runtime/release/prepared/catalog同一世代） | PASS |
+
+**12/12 PASS**（`work/dsr/review4/server-gate.txt`）。Runtime世代が `128f2f9b…` に変わったため、既存ゲートを最新候補で再実行した（新しい検証基盤は作っていない）。
 
 ### キャッシュと更新契約の整理
 
@@ -253,46 +342,62 @@
 
 ## 10. 未実施・延期・残件
 
-1. 正式ビルド（Windows/Android）と成果物ハッシュ確定（§8）。
-2. 実機確認（§11）。Androidのガイド重なり・スクロール・上書き更新、Windowsの音楽再試行、両OSの68MOD/MME出撃・保存・再開、v1.0保存移行。
-3. 実 IndexedDB の保存競合テストは本環境で Playwright 不在のため skip。実機または導入環境での再実行が必要。
-4. P2-02 の `deferred` 終端は物理的に44 CSS pxの空きが無い極小ビューポート（約400×225以下）でのみ到達し得る。重なりは描かないが、その画面ではフローティングガイドを抑制し、F1/ゲームパッドdash/ポーズハブのguide行で代替アクセスする。実機での当該極小条件は未確認。
-5. P2-02 の実機リスク: `env(safe-area-inset-*)` が0を返すWebView、長い翻訳でボタンが高くなる場合、回転直後の再測定タイミング。CDP 1x環境では未再現。
-6. DSR-12 PERF-01 / PERF-03 は延期（§7.4）。PERF-02 は採用維持だが、当初の事前登録不備（§7.1）はオーナー判断事項として残る。ユーザー作成graphの高周波領域ではサンプリング工程が最大約1.7倍遅くなり得る。
-7. DSR-07 / DSR-08 / DSR-10 は前回同様延期。
-8. 音楽の初回失敗の引き金（asset protocol仮説）は実機ログ待ち。
-9. 起動時に全82アーカイブをSHA-256検証するため 0.55〜1.7秒（低速ディスク/クラウド同期で増加）。修復不能時は起動失敗、起動後破損は再起動まで404（fail closed）。
-10. Android正式ビルドの署名環境はオーナー作業。
+1. **Windows実機確認**（§11）。正式成果物は生成済み（§8.2）。ゲーム操作・実機プレイ・受け入れ検証は未実施。
+2. **Android正式ビルドは未実施（0回・BLOCKED）**。署名資格情報が無い。署名環境の準備はオーナー作業。
+3. 実機確認（§11）。Androidのガイド重なり・スクロール・上書き更新、Windowsの音楽再試行、両OSの68MOD/MME出撃・保存・再開、v1.0保存移行。
+4. 実 IndexedDB の保存競合テストは本環境で Playwright 不在のため skip。実機または導入環境での再実行が必要。
+5. P2-02 の `deferred` 終端は物理的に44 CSS pxの空きが無い極小ビューポート（約400×225以下）でのみ到達し得る。重なりは描かないが、その画面ではフローティングガイドを抑制し、F1/ゲームパッドdash/ポーズハブのguide行で代替アクセスする。実機での当該極小条件は未確認。
+6. P2-02 の実機リスク: `env(safe-area-inset-*)` が0を返すWebView、長い翻訳でボタンが高くなる場合、回転直後の再測定タイミング。CDP 1x環境では未再現。
+7. DSR-12 は探索終了（§7.4-7.5）。PERF-01 / PERF-03 は延期、PERF-02 は正式採用。高周波graphの約1.7倍・スラッシング時の最大2.11倍のサンプリング工程遅延、事前登録不備、p95の限界、絶対msの非再現性は**オーナー受け入れ済みの既知の制約**。追加の性能探索・計測は行わない。
+8. DSR-07 / DSR-08 / DSR-10 は前回同様延期。
+9. 音楽の初回失敗の引き金（asset protocol仮説）は実機ログ待ち。
+10. 起動時に全82アーカイブをSHA-256検証するため 0.55〜1.7秒（低速ディスク/クラウド同期で増加）。修復不能時は起動失敗、起動後破損は再起動まで404（fail closed）。
+11. **Windows起動スモークの制約**: 本エージェント実行セッションでは、正式EXEのプロセス起動・Taoイベントウィンドウ生成までは確認できたが、WebView2本体ウィンドウは生成されなかった。旧正式EXEでも同一挙動のため環境制約と判断している（§8.3）。実デスクトップでの起動・初期化・プレイ確認はオーナーが行う。
+12. **HTML電子説明書**: 公式 `build-all.ps1` には manual 生成手順が含まれないため、既存ツールで候補用に新規生成し、候補ディレクトリへ複製した（§8.2）。旧 manual は保持。
 
 ## 11. オーナー実機確認チェックリスト（未確認）
 
 **PENDING OWNER VALIDATION**。AIは実機操作の結果を確認できない。
 
-1. **Issue #2**: 新規インストール直後、同梱MOD 68件。MME代表ワールドへ出撃→保存→再開（オフライン可）。
-2. **Issue #4**: 設定・マイワールドHUD・音楽プレーヤー・MOD管理・詳細で、ガイドボタンと画面内操作部品を**それぞれタップできる**。狭い画面・横画面・safe areaで重ならない（`deferred` になる極小画面ではポーズハブの「プレイヤーズガイド」行・F1・パッドdashで開けること）。
-3. **Issue #3**: ポペットのトップ/サブメニュー・素材カタログ・文字一覧・プロパティで上下スワイプ。上で後続、下で先行、端で反転せず、スワイプ直後のタップで誤発火しない。
-4. **Issue #1**: Windows実機で音楽の読み込み失敗時に案内が出て同曲再試行できる。連打・停止・曲変更・画面遷移で破綻しない。
-5. 神モードのカメラ・ピンチ・カーソル・掴み・ブラシ・ステッカー・試遊・完全プレイ（マウス/キーボード/パッド）。
-6. 通常出撃・ムゲンジゲン・BlockDim・チャレンジ・MME・マイワールド・設定・音楽の既存保存がv1.0.0からの上書き更新後に開ける（隔離バックアップ環境）。
-7. MODの一括導入/解除・バニラ復元。既存の有効/無効が変わっていない。
-8. Windows/Androidの上書き更新（同一署名・同一アプリID）が成功し、保存が残る。
-9. マウスドラッグのメニュースクロールが従来どおり。
-10. 旧Service Workerから新Runtimeへの更新が実機で案内どおり進み、保存・手動MOD・有効/無効設定が残る。
+1. **Windows正式成果物の起動**: 候補ディレクトリの `Yu-Sokai-Action-v1.1.0-windows-x64.exe` を実デスクトップで起動し、ウィンドウ・タイトル・初期化エラーなしを確認。NSIS インストーラも同様。ゲーム操作・保存・再開は下記項目で確認。
+2. **Issue #2**: 新規インストール直後、同梱MOD 68件。MME代表ワールドへ出撃→保存→再開（オフライン可）。
+3. **Issue #4 / 第3回P2-01**: 設定・マイワールドHUD・音楽プレーヤー・MOD管理・詳細で、ガイドボタンと画面内操作部品を**それぞれタップできる**。狭い画面・横画面・safe areaで重ならない。加えて次の状態変化後にガイド配置が古い矩形を避けたままにならないこと:
+   - 設定画面で**UIサイズ / 文字サイズ**を変更し、タブ・行・スクロールが動いた後。
+   - 設定画面でページ切替・スクロール後。
+   - 音楽エフェクト画面で**基本/詳細**を切り替え、ページを移動した後（APPLY/BACK・行がタップ可能）。
+   - 音楽プレーヤーで**トラック一覧/フォルダ一覧**を切り替え、リスト件数が変わった後。
+   - MOD管理でMODを**導入/削除/有効化/無効化**し、ツールバーや一覧構成が変わった後。
+   - 設定↔音楽↔MOD管理↔詳細を遷移し、前画面の予約領域が残っていないこと。
+   - `deferred` になる極小画面ではポーズハブの「プレイヤーズガイド」行・F1・パッドdashで開けること。
+4. **Issue #3**: ポペットのトップ/サブメニュー・素材カタログ・文字一覧・プロパティで上下スワイプ。上で後続、下で先行、端で反転せず、スワイプ直後のタップで誤発火しない。
+5. **Issue #1**: Windows実機で音楽の読み込み失敗時に案内が出て同曲再試行できる。連打・停止・曲変更・画面遷移で破綻しない。
+6. 神モードのカメラ・ピンチ・カーソル・掴み・ブラシ・ステッカー・試遊・完全プレイ（マウス/キーボード/パッド）。
+7. 通常出撃・ムゲンジゲン・BlockDim・チャレンジ・MME・マイワールド・設定・音楽の既存保存がv1.0.0からの上書き更新後に開ける（隔離バックアップ環境）。
+8. MODの一括導入/解除・バニラ復元。既存の有効/無効が変わっていない。
+9. Windows/Androidの上書き更新（同一署名・同一アプリID）が成功し、保存が残る。
+10. マウスドラッグのメニュースクロールが従来どおり。
+11. 旧Service Workerから新Runtimeへの更新が実機で案内どおり進み、保存・手動MOD・有効/無効設定が残る。
+12. **否定確認**: Androidのガイド極小画面・スクロール・上書き更新は今回未実施のため、Android実機で別途確認する。
 
 ## 12. 独立レビューと実行契約
 
 - 内部独立レビュー: **0回**（レビュー専用サブエージェント・内部再レビューを含め実施していない）。
 - 内部独立再レビュー: **0回**。
+- 新規性能探索: **0回**（性能目的の実装・計測なし）。
+- Windows正式ビルド: **今回1回・累積3回**（オーナー明示承認の最終候補向け追加1回）。
+- Android正式ビルド: **0回**（BLOCKED）。
+- マージ・タグ・GitHub Release公開・Issueクローズ・Yuto Lab更新: **未実施**。
 - 本書の判定は実装担当の自己検証（差分確認・対象/統合/回帰テスト・異常系・設計照合・証拠記録）に限定し、外部独立レビューの APPROVE を代行しない。
-- 第2回外部独立レビューの合否は ChatGPT が担当する。
+- 第3回外部独立レビューの指摘整理とオーナー判断は §3.5 に記録した。追加の外部独立レビュー承認を待たず、オーナーの限定修正・検証条件に従ってWindows正式ビルドまで実施した。
 
-## 13. 変更コミット（本候補）
+## 13. 変更コミット
 
 | コミット | 内容 |
 |---|---|
-| `3de25fc` | P2-01 全82同梱アーカイブの size+SHA-256 検証・類型別復元・fail closed |
-| `d5b8233` | P2-02 矩形契約修正・有限予約フォールバック・dock/deferred・対象画面の inset |
-| `173ff67` | P2-04 旧SW→新Runtime更新契約の軽量テスト |
-| `9b4d4b8` | P2-03 高性能域/キャッシュ上限の値同一性テスト（採用維持の保護） |
-| `4259d24` | Runtime再封緘（source `0809be36…` / managed `4aaf026d…`） |
+| `3de25fc` | P2-01 全82同梱アーカイブの size+SHA-256 検証・類型別復元・fail closed（review#2） |
+| `d5b8233` | P2-02 矩形契約修正・有限予約フォールバック・dock/deferred・対象画面の inset（review#2） |
+| `173ff67` | P2-04 旧SW→新Runtime更新契約の軽量テスト（review#2） |
+| `9b4d4b8` | P2-03 高性能域/キャッシュ上限の値同一性テスト（review#2） |
+| `4259d24` | Runtime再封緘（source `0809be36…` / managed `4aaf026d…`、review#2候補） |
+| `b73d458` | **第3回P2-01**: ガイド配置計画の依存表キャッシュ・music-effect可視ページ・新規回帰テスト・Runtime再封緘（source `77a843f9…` / managed `128f2f9b…`） |
 | （本台帳コミット） | 証拠台帳・PR本文の更新（docsのみ。Runtime入力は不変） |

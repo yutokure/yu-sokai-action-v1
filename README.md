@@ -4,7 +4,7 @@
 
 ## 遊び始める
 
-1. GitHub Release の「Assets」から Windows 版または Android 版を入手します。 [v1.0.0 の配布ページ](https://github.com/yutokure/yu-sokai-action-v1/releases/tag/v1.0.0)
+1. GitHub Release の「Assets」から Windows 版または Android 版を入手します。 [v1.1.0 の配布ページ](https://github.com/yutokure/yu-sokai-action-v1/releases/tag/v1.1.0)
 2. ダウンロードしたファイルを開きます。Windows のセットアップ版と Android 版は、画面の案内に沿ってインストールします。 [入手とインストール](docs/player/INSTALL.md)
 3. ゲームのタイトルで「遊び方」→「実践チュートリアル」→「基本操作の練習」を選ぶと、移動や攻撃を試せます。すぐに戦ってみたいときは、「プレイ」からチャレンジの「初心者の森」へ進めます。 [クイックスタート](docs/player/QUICKSTART.md)
 
@@ -23,10 +23,10 @@
 
 ## 説明書とサポート
 
-- ゲーム内では、タイトルの「遊び方」から「プレイヤーズガイド」を開けます。ブラウザーで読む場合は [プレイヤーマニュアル](docs/PLAYER_MANUAL.md) を、オフラインで読む場合は v1.0.0 の配布ページにある電子説明書 ZIP を使います。 [電子説明書の開き方](docs/player/INSTALL.md#電子説明書をオフラインで読む)
+- ゲーム内では、タイトルの「遊び方」から「プレイヤーズガイド」を開けます。ブラウザーで読む場合は [プレイヤーマニュアル](docs/PLAYER_MANUAL.md) を、オフラインで読む場合は v1.1.0 の配布ページにある電子説明書 ZIP を使います。 [電子説明書の開き方](docs/player/INSTALL.md#電子説明書をオフラインで読む)
 - ボタンやキーを調べる [操作一覧](docs/player/CONTROLS.md)
 - 別の端末やアプリで続きを遊ぶ [保存データを移す](docs/player/SAVE_DATA.md)
-- 起動や再開で困ったとき [FAQ](docs/player/FAQ.md) · [v1.0.0 の既知の問題と制約](docs/player/KNOWN_ISSUES.md)
+- 起動や再開で困ったとき [FAQ](docs/player/FAQ.md) · [v1.1.0 の既知の問題と制約](docs/player/KNOWN_ISSUES.md)
 - 不具合を報告する [報告に添える情報](docs/player/FAQ.md#不具合を報告したい) · [GitHub Issues](https://github.com/yutokure/yu-sokai-action-v1/issues)
 
 ## 制作と開発
@@ -39,7 +39,7 @@
 
 ネイティブ版をソースから作る場合は、ビルド機の前提と実行順を確認してください。 [Tauri 2のビルド手順](docs/DEVELOPMENT.md#デスクトップandroid-アプリtauri-2)
 
-[v1.0.0 リリースノート](RELEASE_NOTES.md) · [変更履歴](CHANGELOG.md)
+[v1.1.0 リリースノート](RELEASE_NOTES.md) · [変更履歴](CHANGELOG.md)
 
 ## ライセンス
 

@@ -1,4 +1,4 @@
-﻿<#
+<#
   build-all.ps1 - Yuソーカイアクション 一括ビルド（Windows + Android）
 
   使い方:
@@ -29,7 +29,7 @@ $buildWindows = -not $AndroidOnly
 $buildAndroid = -not $WindowsOnly
 $release = $PSBoundParameters.ContainsKey("CandidateSha")
 $strictChecks = $Preflight -or $release
-$releaseVersion = "1.0.0"
+$releaseVersion = "1.1.0"
 
 if ($WindowsOnly -and $AndroidOnly) { throw "Choose one platform." }
 if ($release -and ($buildWindows -eq $buildAndroid -or $CandidateSha -cnotmatch '^[a-f0-9]{40}$')) {

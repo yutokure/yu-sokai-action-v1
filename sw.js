@@ -1,4 +1,4 @@
-const RUNTIME_BUILD_ID = "5c8ca045bf420ca7af2fe526f737c4b08fee3b6852d08a286348edeb91d6e611";
+const RUNTIME_BUILD_ID = "0809be366c56db0500e3877682353340ebbdfcb7d425dad856c8981c6bd31177";
 const CACHE_VERSION = `yu-sokai-action-runtime-${RUNTIME_BUILD_ID}`;
 const RUNTIME_FILES = [
   {
@@ -168,7 +168,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./assets/bundled-mods-index.json",
-    "sha256": "df8dd2e6e170045fd7d15036437f5dece6d1eb2bca385ce38844ff3c408d3b56",
+    "sha256": "1b9aac4df139c45fcaff8199ce1b5b303a283e86945f8cb23ca96857dbf6b4b6",
     "precache": true
   },
   {
@@ -898,12 +898,12 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/audio3/music-player-view.js",
-    "sha256": "27b8541865168f6289b5aabd5d4357fe3e1813d0e7c8ea107fc95bc5a7c6f034",
+    "sha256": "7e1c48bcc37e25b71c98229b000dbab599da52eecb392e8719596a676fd5a0b5",
     "precache": true
   },
   {
     "path": "./src/audio3/music-player.js",
-    "sha256": "f54622094ad1b9c68096d55050e340f4a30ad8534bab91602d03ec80b6acf9b8",
+    "sha256": "444c9f9819ed7a57d2f25f034c5800bfd224b7194e6846abb8f291b1b9b8ab5d",
     "precache": true
   },
   {
@@ -1168,7 +1168,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/editor3/package-menu.js",
-    "sha256": "e6971869a55f8eaf91a2cde8021ba0f797d91939229a1671441cd56f197d6b70",
+    "sha256": "841c7890f2e619115e25894cad7d45a1a970af286c858e3e6edce2c38f2bd7b1",
     "precache": true
   },
   {
@@ -1219,6 +1219,11 @@ const RUNTIME_FILES = [
   {
     "path": "./src/generator.js",
     "sha256": "b4003d03b8cd12139a57fc39633a1eaa582865d9f6160273c9a4555970706f6c",
+    "precache": true
+  },
+  {
+    "path": "./src/guide-button-layout.js",
+    "sha256": "26a86f460633fc9c8076be8ae2eca901a39f483e23209f4cac66da546a35ff68",
     "precache": true
   },
   {
@@ -1818,7 +1823,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/localization/ja-music.js",
-    "sha256": "4fabb0b9b2df100011ba6635ceffd51c4372fccd96969c6d7345d70dcc26c99c",
+    "sha256": "e27f9653cd857408c177acbc4f645b592a4bd58815dcadc566eed60e7561cd3a",
     "precache": true
   },
   {
@@ -2203,7 +2208,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/main.js",
-    "sha256": "ba83b69cb9d8c8214e94ee96929076279d63dbe5ba07fe02ef74f9bddb0c67a2",
+    "sha256": "3ec74e64758097788f3fc2d229eb6445d0c2a9db749b73b59710bdd356ad00f8",
     "precache": true
   },
   {
@@ -2613,12 +2618,12 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/support-screen-layout.js",
-    "sha256": "d7b245d3631a948e0eb2571a9fb5f15fa16652e8f200b68d4078c917637a07a2",
+    "sha256": "96d83fe42d76163d92a89f6f17c68fd8c6894d2a1692985c0aa1fd50b3f27ae7",
     "precache": true
   },
   {
     "path": "./src/support-screen-view.js",
-    "sha256": "4f512ae7c246ee41ec135e18721cf2f381fdec2e3c7a7d82530e83e5909eb608",
+    "sha256": "0b6263e2c4422bfa0c80baadf719d7e94c191cbe2ba5289008f84696a8578aad",
     "precache": true
   },
   {
@@ -2867,6 +2872,11 @@ const RUNTIME_FILES = [
     "precache": true
   },
   {
+    "path": "./src/workshop-menu-layout.js",
+    "sha256": "975e217c86946090aa15c5b2504c971030c4e5aa8b9bf46378e0a3fc8d198064",
+    "precache": true
+  },
+  {
     "path": "./src/workshop/catalog.js",
     "sha256": "42898d30edf9534fb21fc1e1b2d88bad763fdaba415d768c83deff166e50f5eb",
     "precache": true
@@ -3053,7 +3063,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/worldgen3/node-registry.js",
-    "sha256": "a044a188ec7cd4d46bb5ac87216702496df8965c40b6184881c3222e1b495fdc",
+    "sha256": "12cdac754e27be0fa9598271eccfdf58a59e24aa42c67988295e6136637840aa",
     "precache": true
   },
   {
@@ -3069,6 +3079,11 @@ const RUNTIME_FILES = [
   {
     "path": "./src/worldgen3/recipe-exploration.js",
     "sha256": "7b2e38a288a539b17a7e78a433f0c7bbda72f67e0693f4893ddf970b1c978f1c",
+    "precache": true
+  },
+  {
+    "path": "./src/worldgen3/sampling-hash.js",
+    "sha256": "270714e33fd5120139dea9e9d84ff23d399fe5b8f5ff309d07086b931bb46a98",
     "precache": true
   },
   {
@@ -4838,7 +4853,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/runtime-release.generated.js",
-    "sha256": "3b0176d88b2eebdedb9646d4cfd8c79bd0b6f9ae675d8c2f017d30d9f2279793",
+    "sha256": "3be478b2ebd3a1420ed99459f2be6fbd2851f0df6ea5f91ce43506499611bb76",
     "precache": true
   }
 ];
@@ -5042,6 +5057,118 @@ const BUNDLED_PACKAGE_FILES = [
   {
     "path": "./dist/fixed-map-200/Fixed-Map-200-FM29-1.0.0.yuactionmod",
     "sha256": "7e550348991752388d6ae5541334b4a994bc771b5490dc31427c824505495986"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/G14B-W06-Coast-1.0.0.yuactionmod",
+    "sha256": "fe3942ce7d741f05d9aa5a232a0773a124b3af8cf87454b1917c7ccd32962183"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/G20B-W04-Raw-PL13-1.0.0.yuactionmod",
+    "sha256": "e994dd509b869976e500877d72ec5a486ab6f3d652b10ca6e3afc366dd185c75"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/G20B-W06-G10-Geography-1.1.0.yuactionmod",
+    "sha256": "3d0f9421448249ac906b95915307cb2d7e3a4f1524c78648de02a7378124c14b"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-Core-1.210.0.yuactionmod",
+    "sha256": "101b0570392b04a47910305d08d18bb70be59012bbbd7be81f30355867a14b13"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T01-11.14.1.yuactionmod",
+    "sha256": "6b562c34cf31bdd3eaf0c93f2e8dbaf110871837d7736f9f929e8567884f5e50"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T02-0.1.0.yuactionmod",
+    "sha256": "c0272f5986d557a2429f3e7393688ed6074abfc4ebdbe6f76c12b273ed0fe7a1"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T03-0.1.0.yuactionmod",
+    "sha256": "e43a4905b6f35a378af2ec899738bc4e98e7ebc2eaf6d3fab7517a68cc3d5873"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T04-0.4.0.yuactionmod",
+    "sha256": "96ab8473f3035cce4b90ca41e5c9059cbde4c5dd85ea30e7a1c240089c531a14"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T05-0.3.0.yuactionmod",
+    "sha256": "7250c3cced5676aa477663a446066636fecc8fa88f7903d449f0bf6677c974c8"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T06-0.16.0.yuactionmod",
+    "sha256": "f18a39ba488a5811d5cdb029df12012ce22386cb356cd08fe5c12b3bfabed6c6"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T07-0.6.0.yuactionmod",
+    "sha256": "e9495fb1bf09cce86b1978acc8903e24e0c72a8ce31fd3c3585ce9c57de12b2d"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T08-0.7.0.yuactionmod",
+    "sha256": "4281d8ac285cc5404e551332679b28c7031e392eccf4e57eb43502b4d801c16e"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T09-0.7.0.yuactionmod",
+    "sha256": "7116a124e1cb0cbca7aece343c0a6674e1fc49ea8028c790f7b23d026df0d2f9"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T10-0.6.0.yuactionmod",
+    "sha256": "18af5dbe76fdc7e1078076bf4d0656df023c30841a14bcfd43f1632010cae6ab"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T11-0.1.6.yuactionmod",
+    "sha256": "d6df31804e9babcb9eb2f3b531902de9110012d2d6299607a20b72194d586b95"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T12-0.2.0.yuactionmod",
+    "sha256": "191070871ee5b08f46c42ff2dd78fc1ada584040cdb33cf9b972ef67bca3ed38"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T13-0.1.11.yuactionmod",
+    "sha256": "8a696bc803126e9b25c961aae54be35125eae128f85904a4d4a490d3e149e4aa"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T14-0.6.2.yuactionmod",
+    "sha256": "2258e6b32fe3887b3859cdcb98a93853fdfc7ea245dfaa9ea0e64a846fd6a79b"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T15-0.2.2.yuactionmod",
+    "sha256": "1242586b066202e9e669d0ad106bfb2f6d5511dcb2a6c9ddcc323578b2de3bcb"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T16-0.6.2.yuactionmod",
+    "sha256": "85ca5ec22cdedd4887d52833e04e119629f5ebb4bc531ef9a5e34fad67105105"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T17-0.14.0.yuactionmod",
+    "sha256": "e1875e7f79bddb671e7989c30c895ce6096ce93065175463c1d8e345658b9f68"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T18-0.6.0.yuactionmod",
+    "sha256": "28b1aacbd747bc942478a20070162e86ec0f6b9ac19c3368578d3339e2eeb318"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T19-0.6.0.yuactionmod",
+    "sha256": "03cae0a0cf9ae726a06cdb3ef7806cf433cf976ba7555a34d09786ea44d300be"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T20-0.6.4.yuactionmod",
+    "sha256": "6dcbdbfc7acba1b88bd2767f90256e69a056418e675c64c40f5c11768195aa3b"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T21-0.6.0.yuactionmod",
+    "sha256": "343d4e8bb34f048889c7f09e48c31a7421b3a1b2cd35ba1a5fa4fd4a29619259"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T22-0.6.0.yuactionmod",
+    "sha256": "b34f42ff146ab57515cc138e6050cd53b1de2e311688b0b9ea5324e2c38e4518"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T23-0.7.0.yuactionmod",
+    "sha256": "197884e7f545b0b7043c0554e837b446c2894d07be6a0f7880397407590d33ba"
+  },
+  {
+    "path": "./dist/mega-mega-expansion/Mega-Mega-Expansion-T24-0.2.6.yuactionmod",
+    "sha256": "c22e9d9940fed9323bc8b25abc47bf2bf9c0cd4822dc25d53a5e6e1e3da186d6"
   },
   {
     "path": "./dist/worldgen-biomes/WorldGen-Biomes-0.3.0.yuactionmod",

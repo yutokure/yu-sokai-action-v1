@@ -398,7 +398,10 @@ test("R-B.4/R-B.10 the built distribution owns exactly one physical copy", async
   const report = await auditBundledResources({ root: ROOT, verifyHashes: true });
   assert.deepEqual(report.errors, []);
   assert.equal(report.ok, true);
-  assert.equal(report.resourceTree.packs, 40);
+  // The expanded tree is 1:1 with the canonical catalog, including the 14
+  // restore-only predecessors and the 28 managed MME packages (DSR-01/02).
+  const canonical = JSON.parse(await readFile(path.join(ROOT, "assets", "bundled-mods-index.json"), "utf8"));
+  assert.equal(report.resourceTree.packs, canonical.packs.length);
   assert.equal(report.resourceTree.indexedFiles, report.resourceTree.resourceFiles);
   assert.ok(report.resourceTree.verifiedBytes > 300 * 1024 * 1024, "the expanded catalog is the ~346MiB payload: " + report.resourceTree.verifiedBytes);
   assert.equal(report.frontendDist.payloadFiles, 0, "frontendDist must carry no pack payload");

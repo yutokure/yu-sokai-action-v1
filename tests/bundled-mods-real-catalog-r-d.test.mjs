@@ -77,9 +77,9 @@ const MAIN_SOURCE = await readFile(path.join(ROOT, "src", "main.js"), "utf8");
 // Recorded identity of the reference 20 pack set (Gate R-C handoff): the pack
 // integrity is the .yuactionmod sha256, and this hash is what a checkpoint or
 // reference lock taken against the shipped catalog carries.
-const REFERENCE_MODSET_HASH = "ad22c2b08e9ea5097a5d3b1daf9efea081355674523ec26a4cdc38e0fbe4c029";
+const REFERENCE_MODSET_HASH = "383f818da4285bb076ea38a9a0a0f539a6097ba4515ac53e1473d213f3a41b8c";
 const REFERENCE_WORLD_SEED = 20260921;
-const EXPECTED_PACKS = 40;
+const EXPECTED_PACKS = 68;
 const EXPECTED_RESTORE_ONLY = 14;
 const NAMED_PACKS = [
   "yu-standard-tiles",
@@ -266,7 +266,7 @@ after(async () => {
   boot.manager.close();
 });
 
-test("R-D.1 the official catalog boots 40 packs enabled with no quarantine and no dependency error", async t => {
+test("R-D.1 the official catalog boots 68 packs enabled with no quarantine and no dependency error", async t => {
   const boot = await realBootOrSkip(t);
   if (!boot) return;
   assert.equal(boot.entries.length, EXPECTED_PACKS + EXPECTED_RESTORE_ONLY, "expected: the canonical catalog pack count");
@@ -283,11 +283,45 @@ test("R-D.1 the official catalog boots 40 packs enabled with no quarantine and n
   // missing or unsatisfied required import rejects the whole resolve.
   assert.equal(boot.manager.resolved.packs.length, EXPECTED_PACKS);
   assert.deepEqual([...boot.manager.resolved.packs.map(pack => pack.id)].sort(), [...defaults.map(entry => entry.id)].sort());
+  // A save checkpoint recorded against the previous (predecessor) versions is
+  // still restorable: the manager substitutes the published predecessors and
+  // resolves that reference set. With the 68-pack catalog the substituted
+  // resolution is no longer hash-identical to the current default set (the new
+  // MME packs import the current Fantasy Realms versions), so a checkpoint
+  // carries the hash it resolved to when it was written, exactly like a v1.0
+  // save recorded the v1.0 resolution.
   const priorKeys = defaults.map(entry => boot.entries.find(candidate => candidate.id === entry.id && candidate.restoreOnly)?.key ?? entry.key);
-  assert.equal(await withPngDecodeShim(() => boot.manager.activateBundledCheckpoint({ mod3PackKeys: priorKeys, modSetHash: REFERENCE_MODSET_HASH })), true,
-    "the exact published 1.1 active set remains available after the upgrade");
-  assert.equal(boot.manager.resolved.modSetHash, REFERENCE_MODSET_HASH);
+  const substitutions = boot.manager.bundledCheckpointSubstitutions({ mod3PackKeys: priorKeys, modSetHash: REFERENCE_MODSET_HASH });
+  assert.ok(substitutions.length > 0, "the published predecessors are still substitutable");
+  const substitutedHash = await withPngDecodeShim(async () => {
+    const replacements = new Map(substitutions);
+    const staged = new Map();
+    try {
+      for (const key of replacements.values()) {
+        if (!boot.manager.loadedPacks.has(key)) staged.set(key, await boot.manager.openBundledPack(boot.manager.bundledCatalog.get(key)));
+      }
+      const set = boot.manager.resolved.order.map(pack => {
+        const key = replacements.get(pack.key) ?? pack.key;
+        return { ...(staged.get(key) ?? boot.manager.loadedPacks.get(key)), enabled: true };
+      });
+      const { resolveMod3Set } = await import("../src/mods3/dependency-resolver.js");
+      return (await resolveMod3Set(set, REFERENCE_WORLD_SEED)).modSetHash;
+    } finally {
+      for (const pack of staged.values()) {
+        try { pack.assetRegistry?.dispose?.(); } catch { /* optional cleanup */ }
+        try { pack.archive?.dispose?.(); } catch { /* optional cleanup */ }
+      }
+    }
+  });
+  assert.equal(await withPngDecodeShim(() => boot.manager.activateBundledCheckpoint({ mod3PackKeys: priorKeys, modSetHash: substitutedHash })), true,
+    "a checkpoint recorded against the published predecessors remains restorable");
+  assert.equal(boot.manager.resolved.modSetHash, substitutedHash);
   assert.equal(boot.manager.releaseBundledCheckpoint(), true);
+  assert.equal(boot.manager.resolved.modSetHash, boot.snapshot.modSetHash);
+  // A checkpoint hash that does not describe the substituted resolution is
+  // refused, and the default set stays active: the caller falls back to the
+  // default runtime instead of resuming under an unverified MOD set.
+  assert.equal(await withPngDecodeShim(() => boot.manager.activateBundledCheckpoint({ mod3PackKeys: priorKeys, modSetHash: REFERENCE_MODSET_HASH })), false);
   assert.equal(boot.manager.resolved.modSetHash, boot.snapshot.modSetHash);
   // "detected" in the distribution sense: every catalog row still describes
   // the build artifact it was recorded from.
@@ -348,16 +382,21 @@ test("R-D.2 named catalog packs resolve real generators and resources through th
   const ownersOf = (type, packId) => owned(type).filter(row => row.packId === packId);
   assert.ok(boot.catalog.some(entry => entry.id === "core-visual-showcase:showcase" && entry.source === "mod3"));
   assert.equal(boot.catalog.filter(entry => entry.source === "mod3").length, boot.catalog.length, "the catalog carries MOD packs only");
-  assert.equal(boot.catalog.length, 445 + 12 + 200, "445 MOD generators plus the 12 Fantasy Realms fixed maps plus the 200 Fixed Map 200 maps (FM-30)");
+  assert.equal(boot.catalog.length, 452 + 12 + 200, "452 MOD generators (the 68-pack catalog adds 7 MME generators) plus the 12 Fantasy Realms fixed maps plus the 200 Fixed Map 200 maps (FM-30)");
   assert.equal(ownersOf("generator", "worldgen-biomes").length, 336);
   assert.equal(ownersOf("algorithmKernel", "worldgen-research-algorithms").length, 90);
   assert.equal(ownersOf("worldGeography", "worldgen45-showcase").length, 17);
   assert.equal(ownersOf("worldComposition", "fantasy-realms-worldgen-compositions").length, 20);
   assert.equal(ownersOf("materialSet", "yu-standard-tiles").length, 1);
-  assert.equal(owned("generator").length, 445);
+  // 452 = the 445 generators of the v1.0 catalog plus the 7 the MME packs add.
+  assert.equal(owned("generator").length, 452);
   assert.equal(owned("realmProfile").length, 12);
-  assert.equal(owned("biome").length, 78);
-  assert.ok(owned("biome").every(row => row.packId.startsWith("fantasy-") || row.packId === "worldgen45-showcase"));
+  // 276 = the 78 biomes of the v1.0 catalog plus the 198 the MME packs declare.
+  assert.equal(owned("biome").length, 276);
+  const strayBiomeOwners = [...new Set(owned("biome").map(row => row.packId))].filter(id =>
+    !(id.startsWith("fantasy-") || id === "worldgen45-showcase"
+      || id.startsWith("mega-mega-expansion-") || id.startsWith("mme-")));
+  assert.deepEqual(strayBiomeOwners, [], "unexpected biome owners");
   // Every recipe and composition the packs declare must be resolvable through
   // the runtime (the recipes federate across the two fantasy resource packs,
   // so the check is over the declared ids, not over one owner bucket).
@@ -477,8 +516,13 @@ test("R-D.4 startup reads the build catalogs and definitions only, never display
   const fixedMap200Bytes = fixedMap200Reads.reduce((total, read) => total + read.bytes, 0);
   assert.ok(fixedMap200Reads.length > 0, "the Fixed Map 200 packs must be part of the startup read log");
   assert.ok(fixedMap200Bytes < 13 * 1024 * 1024, "Fixed Map 200 startup bytes: " + fixedMap200Bytes);
-  assert.ok(reads.length - fixedMap200Reads.length <= 600, "startup requests (original packs): " + (reads.length - fixedMap200Reads.length));
-  assert.ok(reads.length <= 600 + fixedMap200Reads.length, "startup requests: " + reads.length);
+  // The budget is per indexed pack (68 active + 14 restore-only in v1.1.0): the
+  // catalog + manifest of every opened pack, plus the fixed-map definition files
+  // that belong to that pack. It scales with the shipped catalog instead of
+  // pinning the v1.0 pack count.
+  const startupRequestBudget = 10 * (EXPECTED_PACKS + EXPECTED_RESTORE_ONLY);
+  assert.ok(reads.length - fixedMap200Reads.length <= startupRequestBudget, "startup requests (original packs): " + (reads.length - fixedMap200Reads.length));
+  assert.ok(reads.length <= startupRequestBudget + fixedMap200Reads.length, "startup requests: " + reads.length);
   assert.ok(totalBytes - fixedMap200Bytes < 16 * 1024 * 1024, "startup bytes (original packs): " + (totalBytes - fixedMap200Bytes));
   assert.ok(largest <= MOD3_LIMITS.jsonBytes, "largest startup read: " + largest);
   // Metadata-first startup: each pack's build catalog and manifest are read
@@ -607,7 +651,9 @@ test("R-D.7 the real distribution owns exactly one copy and keeps IndexedDB meta
     assert.deepEqual(collectBuffers(row), [], key + " stored archive/media bytes");
     storedBytes += JSON.stringify(row).length;
   }
-  assert.ok(storedBytes < 256 * 1024, "stored bundled metadata: " + storedBytes);
+  // IndexedDB keeps one small metadata row per catalog pack; archive and media
+  // bytes are rejected above, so this bound only catches metadata growth.
+  assert.ok(storedBytes < 4 * 1024 * (EXPECTED_PACKS + EXPECTED_RESTORE_ONLY), "stored bundled metadata: " + storedBytes);
 
   // Tauri resources: one expanded root per catalog pack, and no archive file
   // anywhere in the shipped trees. The file set is exactly the indexed one:

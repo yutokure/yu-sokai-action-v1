@@ -53,6 +53,7 @@ async function makeRuntimeRoot(root) {
     "assets/audio/se/se-ui-confirm.ogg": "fixture confirm sound\n",
     "assets/audio/se/se-player-death.wav": "fixture death sound\n",
     "assets/audio/se/se-footstep.wav": "fixture step sound\n",
+    "assets/audio/se/se-health-recover.wav": "fixture recover sound\n",
     "src/mods3/validation.js": "export const validationFixture = 1;\n",
     "schemas/mod3/resources.schema.json": "{\"$defs\":{}}\n",
     "legacy-dungeontypes/manifest.json.js": "export default {};\n",

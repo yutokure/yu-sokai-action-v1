@@ -1,4 +1,5 @@
 import { combineSeed, createDeterministicRng } from "../mods3/hash.js";
+import { createNearestFeatureSampler } from "./sampling-hash.js";
 import { createFantasyExplorationField } from "./fantasy-exploration.js";
 import { FANTASY_EXPLORATION_NODE, decodeFantasyExplorationProfile } from "./fantasy-exploration-config.js";
 
@@ -102,7 +103,11 @@ function fractalAt(seed, x, y, params = {}) {
   return total / Math.max(0.0001, weight);
 }
 
-function nearestFeature(seed, x, y, frequency, returnCell = false) {
+// `featureHash` is an optional scoped memo of the same hash01 formula. It has no
+// effect on the produced value (see sampling-hash.js); it only avoids recomputing
+// the same nine lattice cells for every output cell of a Voronoi/cellular field.
+function nearestFeature(seed, x, y, frequency, returnCell = false, featureHash = null) {
+  const hash = featureHash ?? ((wx, wy, salt) => hash01(seed, wx, wy, salt));
   const px = x * frequency;
   const py = y * frequency;
   const cellX = Math.floor(px);
@@ -113,12 +118,12 @@ function nearestFeature(seed, x, y, frequency, returnCell = false) {
     for (let offsetX = -1; offsetX <= 1; offsetX++) {
       const gx = cellX + offsetX;
       const gy = cellY + offsetY;
-      const fx = gx + hash01(seed, gx, gy, 1);
-      const fy = gy + hash01(seed, gx, gy, 2);
+      const fx = gx + hash(gx, gy, 1);
+      const fy = gy + hash(gx, gy, 2);
       const distance = Math.hypot(px - fx, py - fy);
       if (distance < bestDistance) {
         bestDistance = distance;
-        bestHash = hash01(seed, gx, gy, 3);
+        bestHash = hash(gx, gy, 3);
       }
     }
   }
@@ -330,7 +335,10 @@ function terrainNode(type, context, inputs, params) {
     const ly = ((y % block) + block) % block;
     return lx < width || ly < width ? 1 : 0;
   }, "mask");
-  if (type === "voronoi-city") return eachCell(context, (x, y) => nearestFeature(context.seed, x, y, Number(params.frequency) || .045) < (Number(params.roadWidth) || .12) ? 1 : 0, "mask");
+  if (type === "voronoi-city") {
+    const featureHash = createNearestFeatureSampler(context.seed);
+    return eachCell(context, (x, y) => nearestFeature(context.seed, x, y, Number(params.frequency) || .045, false, featureHash) < (Number(params.roadWidth) || .12) ? 1 : 0, "mask");
+  }
   if (type === "corridor-network") return networkPattern(context, params);
   throw new Error(`未実装の地形ノードです: ${type}`);
 }
@@ -343,8 +351,14 @@ export function createCoreNodeRegistry() {
   register("gradient-noise", (context, inputs, params) => eachCell(context, (x, y) => gradientNoiseAt(context.seed, x, y, Math.max(.0001, Number(params.frequency ?? params.scale) || .08))));
   register("fractal-noise", (context, inputs, params) => eachCell(context, (x, y) => fractalAt(context.seed, x, y, params)));
   register("ridged-noise", (context, inputs, params) => eachCell(context, (x, y) => 1 - Math.abs(fractalAt(context.seed, x, y, params) * 2 - 1)));
-  register("cellular-noise", (context, inputs, params) => eachCell(context, (x, y) => 1 - nearestFeature(context.seed, x, y, Number(params.frequency) || .08)));
-  register("voronoi", (context, inputs, params) => eachCell(context, (x, y) => nearestFeature(context.seed, x, y, Number(params.frequency) || .08, params.output === "cell")));
+  register("cellular-noise", (context, inputs, params) => {
+    const featureHash = createNearestFeatureSampler(context.seed);
+    return eachCell(context, (x, y) => 1 - nearestFeature(context.seed, x, y, Number(params.frequency) || .08, false, featureHash));
+  });
+  register("voronoi", (context, inputs, params) => {
+    const featureHash = createNearestFeatureSampler(context.seed);
+    return eachCell(context, (x, y) => nearestFeature(context.seed, x, y, Number(params.frequency) || .08, params.output === "cell", featureHash));
+  });
   register("domain-warp", (context, inputs, params) => {
     const source = sourceInput(inputs) || eachCell(context, (x, y) => fractalAt(context.seed, x, y, params));
     const amount = Math.max(0, Math.min(32, Number(params.amount) || 4));

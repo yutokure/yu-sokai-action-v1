@@ -64,7 +64,7 @@ export function settingsPageIndices(page = 0) {
 
 const SETTINGS_TYPE = Object.freeze({ title: 26, tab: 16, label: 18, value: 18, description: 16, guide: 15, control: 18 });
 
-export function settingsLayout({ page, focus, tabFocus, scrollStart = 0, isSmartphone, uiSize, entries, description, guide, measure, resolveTextSize }) {
+export function settingsLayout({ page, focus, tabFocus, scrollStart = 0, isSmartphone, uiSize, headerReserve = 0, entries, description, guide, measure, resolveTextSize }) {
   const x = SETTINGS_PANEL.x + 30;
   const width = SETTINGS_PANEL.w - 60;
   const right = x + width;
@@ -75,7 +75,11 @@ export function settingsLayout({ page, focus, tabFocus, scrollStart = 0, isSmart
   const gap = 6 + uiStep;
   const lineHeight = Object.fromEntries(Object.entries(SETTINGS_TYPE).map(([key, size]) => [key, menuLineHeight(size, resolveTextSize)]));
   const title = { x, y: SETTINGS_PANEL.y + 14 + lineHeight.title / 2 };
-  const tabTop = title.y + lineHeight.title / 2 + 9;
+  // `headerReserve` is the view-space y below which the screen content must start
+  // (0/absent = historical geometry). It carries the DOM player's-guide shortcut
+  // reservation so the tab row is never covered by the overlay.
+  const reservedTop = Number.isFinite(headerReserve) ? Math.max(0, headerReserve) : 0;
+  const tabTop = Math.max(title.y + lineHeight.title / 2 + 9, reservedTop);
   const tabPadding = 22 + 4 * uiStep;
   const tabWidths = SETTINGS_CATEGORIES.map(tab => Math.ceil(measure(tab.label, SETTINGS_TYPE.tab, "800")) + tabPadding);
   const tabSpace = width - gap * (tabWidths.length - 1);

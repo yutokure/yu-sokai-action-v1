@@ -13,7 +13,7 @@ import { officialRelease, readSupportSources, renderSupport } from "./support.mj
 import { manualZip } from "./zip.mjs";
 
 const root = new URL("../../", import.meta.url);
-export const version = "1.0.0";
+export const version = "1.1.0";
 const editions = Object.freeze({
   preview: `yu-sokai-action-manual-v${version}-preview.zip`,
   release: `Yu-Sokai-Action-v${version}-manual.zip`

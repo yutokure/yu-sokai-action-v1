@@ -320,10 +320,11 @@ test("A-T01 first departure: an explicit retry after a load failure is accepted"
     MAIN_SOURCE.indexOf("function retryMusicForHostEvent("),
     MAIN_SOURCE.indexOf("function clearMusicBypassForExplicitAction(")
   );
-  assert.ok(retryRoute.indexOf("const wait = activeFloorGenerationContext ?? challengeMusicWait") >= 0);
-  assert.ok(retryRoute.indexOf("const wait = activeFloorGenerationContext ?? challengeMusicWait")
-    < retryRoute.indexOf("musicHostAdapter.canRecover("),
-  "the live exploration wait is asked before the generic host-phase gate");
+  assert.ok(retryRoute.indexOf("decideHostMusicRecovery({") >= 0,
+    "the production recovery route is decided explicitly");
+  assert.ok(retryRoute.indexOf('recovery.route === "WAIT"') >= 0);
+  assert.ok(retryRoute.indexOf('recovery.route === "WAIT"') < retryRoute.indexOf("musicHostAdapter.canRecover("),
+    "the live exploration wait is asked before the generic host-phase gate");
   assert.doesNotMatch(retryRoute, /if \(!musicHostAdapter\.canRecover\(\{ floor: state\.floor \}\) \|\| !state\.map\) return false;/,
     "the legacy map/phase early return must be gone");
 });

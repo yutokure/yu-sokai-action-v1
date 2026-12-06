@@ -1,4 +1,4 @@
-const RUNTIME_BUILD_ID = "28566fbee6a477faf7556160e7c77c8e71b51e04b7953a5ba83acf00f0e8e070";
+const RUNTIME_BUILD_ID = "73c04ac33c23d38b2aa5329ddfa99105300c59f3bad7c0574c6ffe28aec308ed";
 const CACHE_VERSION = `yu-sokai-action-runtime-${RUNTIME_BUILD_ID}`;
 const RUNTIME_FILES = [
   {
@@ -1192,6 +1192,11 @@ const RUNTIME_FILES = [
     "precache": true
   },
   {
+    "path": "./src/exploration-lifecycle.js",
+    "sha256": "72eae1ca805f5f46e91530eb2e41b1546057e86c1c12086cdc37f9650fb2544f",
+    "precache": true
+  },
+  {
     "path": "./src/exploration-music-connection.js",
     "sha256": "dc304ee4f1d49700b4d039d935f2e11eb5d5276ebd52a97745862b2cdabe501d",
     "precache": true
@@ -2238,7 +2243,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/main.js",
-    "sha256": "1e2437fbedb4c5541ede58af3bae1f23a60b9ab4b5dba6e84c4bf03b4de3b09f",
+    "sha256": "6e0b78384eb337cb9a9ab1572da979b8968fdb29fc818b1fae8a8e0a40c1f86b",
     "precache": true
   },
   {
@@ -4883,7 +4888,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/runtime-release.generated.js",
-    "sha256": "bcda478533f4e80735348242f4683b1a4cb88fa02a9647f71eba7fc846daa44f",
+    "sha256": "f37c34bf438bfdc9809fef4bd880192ce9c555a1005d95cb6d0dd9c2c9a42b94",
     "precache": true
   }
 ];

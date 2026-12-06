@@ -26,6 +26,10 @@ import { resolveGenerationAction } from "../src/generation-actions.js";
 import {
   createChallengeFloorMusicStarter, createFloorMusicStarter, createGameExplorationMusicWait, explorationMusicWaitPolicy
 } from "../src/exploration-music-connection.js";
+import {
+  classifyMusicWaitFailure, decideHostMusicRecovery, evaluateDurableMusicSettlement,
+  planChallengeStartRecovery
+} from "../src/exploration-lifecycle.js";
 
 class HostClock {
   time = 0;
@@ -774,6 +778,227 @@ test("T22 a per-frame gate failure is recorded once and the first cause is prese
   assert.equal(first.attemptId, null, "the gate attempt is not conflated with Audio3's attempt");
   assert.equal(first.playbackAttemptId, 1, "Audio3's attempt id is still available for correlation");
   assert.ok(first.playbackRequestId > 0);
+});
+
+// E01-E14: abnormal-end production decisions ---------------------------------
+
+test("E01/E02 a current music-wait failure is routed to the existing restore path", async () => {
+  const host = await createHost({ trackCount: 2 });
+  const { wait, owner } = openWait(host, {
+    beginRun: true, floorKey: "normal:A:1:1:e01", floor: 1, finishHost: false
+  });
+  await pump(host, wait, { steps: 3 });
+  // The wait still owns the request, so an abnormal CANCELLED/stale result
+  // must restore, not be mistaken for the user's explicit cancel.
+  const classified = classifyMusicWaitFailure({
+    result: { ready: false, outcome: "CANCELLED", reason: "stale-floor-owner" },
+    cancelled: false,
+    ownsRequest: true
+  });
+  assert.equal(classified.action, "RESTORE");
+  assert.equal(host.adapter.cancelFloorPlayback(owner()), true);
+  assert.equal(host.adapter.snapshot().deferredFloor ?? null, null);
+  assert.equal(host.adapter.snapshot().committedFloorId, null);
+
+  const cancelled = classifyMusicWaitFailure({
+    result: { ready: false, outcome: "CANCELLED", reason: "request-cancelled" },
+    cancelled: false,
+    ownsRequest: true
+  });
+  assert.equal(cancelled.action, "ALREADY-RESTORED", "the explicit cancel path already restored");
+  const superseded = classifyMusicWaitFailure({
+    result: { ready: false, outcome: "CANCELLED", reason: "stale-floor-owner" },
+    cancelled: false,
+    ownsRequest: false
+  });
+  assert.equal(superseded.action, "STALE-OWNER", "an obsolete request must not restore over the new one");
+});
+
+test("E03 cancelling the uncommitted floor releases the deferred ownership and prior floor state", async () => {
+  const host = await createHost({ trackCount: 1 });
+  const first = openWait(host, { beginRun: true, floorKey: "normal:A:1:1:e03a", floor: 1 });
+  await pump(host, first.wait, { steps: 10 });
+  assert.equal((await waitForResult(host, first.wait, { steps: 3 })).ready, true);
+  const previousKey = host.adapter.snapshot().committedFloorKey;
+  const next = openWait(host, { floorKey: "normal:A:1:2:e03b", floor: 2, intent: "next-floor", finishHost: false });
+  await pump(host, next.wait, { steps: 3 });
+  assert.ok(host.adapter.snapshot().deferredFloor);
+  assert.equal(host.adapter.cancelFloorPlayback(next.owner()), true);
+  assert.equal(host.adapter.snapshot().deferredFloor ?? null, null);
+  assert.equal(host.adapter.snapshot().committedFloorKey, previousKey,
+    "the predecessor floor is restored only for the cancelled request");
+});
+
+test("E04/E05 challenge history: startup exceptions and post-owner cancellation stay bounded", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 1, source });
+  assert.throws(() => createGameExplorationMusicWait({
+    gate: host.gate,
+    startPlayback: () => { throw new Error("must not start"); },
+    initializeGameMusic: () => { throw new Error("startup failed"); }
+  }), /startup failed/,
+  "an exception before the wait context is not swallowed by the wait wrapper");
+
+  const noContext = planChallengeStartRecovery({ context: null, durableSaved: false });
+  assert.equal(noContext.cancelWait, false);
+  assert.equal(noContext.restoreUi, false, "the screen was never switched before a context exists");
+  const noOwner = planChallengeStartRecovery({
+    context: { previousGenerationState: {}, musicOwner: null }, durableSaved: false
+  });
+  assert.equal(noOwner.release, "none");
+  assert.equal(noOwner.restoreUi, true, "screen restoration is independent from a music owner");
+  const preSave = planChallengeStartRecovery({
+    context: { previousGenerationState: {}, musicOwner: { runEpoch: 1 } }, durableSaved: false
+  });
+  assert.equal(preSave.release, "cancel");
+  assert.equal(preSave.restoreUi, true);
+  const postSave = planChallengeStartRecovery({
+    context: { previousGenerationState: {}, musicOwner: { runEpoch: 1 } }, durableSaved: true
+  });
+  assert.equal(postSave.release, "abandon");
+  assert.equal(postSave.restoreUi, false);
+  assert.equal(postSave.safeReload, true);
+
+  const opened = openWait(host, {
+    beginRun: true, mode: "challenge", intent: "challenge", floorKey: "challenge:A:1:1:e05",
+    finishHost: false
+  });
+  // finishHost:false keeps the deferred ownership until the caller cancels.
+  await pump(host, opened.wait, { steps: 3 });
+  assert.ok(host.adapter.snapshot().deferredFloor);
+  assert.equal(opened.wait.cancel("challenge-error"), true);
+  assert.equal((await waitForResult(host, opened.wait, { steps: 3 })).ready, false);
+  assert.equal(host.adapter.snapshot().deferredFloor ?? null, null,
+    "the challenge owner is released after a post-owner exception/cancel");
+});
+
+test("E06 a pre-save failure cancels only the uncommitted ownership", async () => {
+  const host = await createHost({ trackCount: 1 });
+  const opened = openWait(host, {
+    beginRun: true, mode: "challenge", intent: "challenge", floorKey: "challenge:A:1:1:e06",
+    finishHost: false
+  });
+  await pump(host, opened.wait, { steps: 10 });
+  assert.equal((await waitForResult(host, opened.wait, { steps: 3 })).ready, true);
+  assert.ok(host.adapter.snapshot().deferredFloor);
+  assert.equal(host.adapter.cancelFloorPlayback(opened.owner()), true);
+  assert.equal(host.adapter.snapshot().committedFloorKey, null);
+  assert.equal(host.adapter.snapshot().deferredFloor ?? null, null);
+});
+
+test("E07/E08 unsafe or failed post-save settlements are not accepted as success", () => {
+  const adapter = {
+    snapshot: () => ({
+      committedFloorKey: "challenge:A:1:1:e07",
+      deferredFloor: null,
+      bypass: { kind: "technical-fallback" }
+    })
+  };
+  for (const result of [
+    { outcome: "RELEASE-FAILED", accepted: false, released: false },
+    { outcome: "ERROR", accepted: false, released: false },
+    { outcome: "UNAVAILABLE", accepted: false, released: false },
+    { outcome: "FLOOR-MISMATCH", accepted: false, released: true },
+    { outcome: "STALE-OWNER", accepted: false, released: false }
+  ]) {
+    const settlement = evaluateDurableMusicSettlement({
+      result, adapter, expectedFloorKey: "challenge:A:1:1:e07"
+    });
+    assert.equal(settlement.disposition, "RECOVER", `${result.outcome} must recover`);
+  }
+  const committed = evaluateDurableMusicSettlement({
+    result: { outcome: "COMMITTED", accepted: true, released: true },
+    adapter, expectedFloorKey: "challenge:A:1:1:e07"
+  });
+  assert.equal(committed.disposition, "PROCEED");
+  const mismatch = evaluateDurableMusicSettlement({
+    result: { outcome: "COMMITTED", accepted: true, released: true },
+    adapter, expectedFloorKey: "challenge:A:1:2:other"
+  });
+  assert.equal(mismatch.disposition, "RECOVER", "a saved-floor mismatch is never successful");
+});
+
+test("E09 an old owner's release never touches the newer owner", async () => {
+  const host = await createHost({ trackCount: 2 });
+  const first = openWait(host, { beginRun: true, floorKey: "normal:A:1:1:e09a", floor: 1, finishHost: false });
+  await pump(host, first.wait, { steps: 2 });
+  const second = openWait(host, { floorKey: "normal:A:1:2:e09b", floor: 2, finishHost: false });
+  await pump(host, second.wait, { steps: 2 });
+  const newerTransition = host.adapter.snapshot().deferredFloor?.transitionId;
+  assert.equal(host.adapter.cancelFloorPlayback(first.owner()), false,
+    "the old owner cannot release the newer deferred floor");
+  assert.equal(host.adapter.snapshot().deferredFloor?.transitionId, newerTransition);
+});
+
+test("E10/E11 visibility/online/resume are held once the wait grants ownership", () => {
+  const owner = Object.freeze({ runEpoch: 1, transitionId: 7, generationRequestId: 9 });
+  const held = decideHostMusicRecovery({
+    generationContext: { musicOwner: owner },
+    challengePending: null,
+    challengeWait: null
+  });
+  assert.equal(held.route, "HELD");
+  const challengeHeld = decideHostMusicRecovery({
+    generationContext: null,
+    challengePending: { waitContext: { musicOwner: owner } },
+    challengeWait: null
+  });
+  assert.equal(challengeHeld.route, "HELD");
+  const waiting = decideHostMusicRecovery({
+    generationContext: { retryMusic: () => true },
+    challengePending: null,
+    challengeWait: null
+  });
+  assert.equal(waiting.route, "WAIT");
+});
+
+test("E12 normal automatic recovery is available again after exploration starts", () => {
+  const recovery = decideHostMusicRecovery({
+    generationContext: null,
+    challengePending: null,
+    challengeWait: null
+  });
+  assert.equal(recovery.route, "LEGACY");
+});
+
+test("E13 cancel and abnormal termination are idempotent when duplicated", async () => {
+  const host = await createHost({ trackCount: 1, source: sourceFactory() });
+  const opened = openWait(host, {
+    beginRun: true, mode: "challenge", intent: "challenge", floorKey: "challenge:A:1:1:e13", finishHost: false
+  });
+  await pump(host, opened.wait, { steps: 2 });
+  assert.equal(opened.wait.cancel("user-cancel"), true);
+  assert.equal(opened.wait.cancel("abnormal-duplicate"), false);
+  assert.equal((await waitForResult(host, opened.wait, { steps: 3 })).outcome, "CANCELLED");
+  const repeated = classifyMusicWaitFailure({
+    result: { ready: false, outcome: "CANCELLED", reason: "request-cancelled" },
+    cancelled: true,
+    ownsRequest: true
+  });
+  assert.equal(repeated.action, "ALREADY-RESTORED");
+});
+
+test("E14 normal start, same-track retry and explicit bypass remain covered", async () => {
+  const ok = await createHost({ trackCount: 1 });
+  const normal = openWait(ok, { beginRun: true });
+  await pump(ok, normal.wait, { steps: 10 });
+  assert.equal((await waitForResult(ok, normal.wait, { steps: 3 })).ready, true);
+
+  const retryHost = await createHost({ failPlays: 1 });
+  const retried = openWait(retryHost, { beginRun: true });
+  await pump(retryHost, retried.wait, { steps: 8 });
+  assert.equal((await retried.wait.retry()).accepted, true);
+  await pump(retryHost, retried.wait, { steps: 12 });
+  assert.equal((await waitForResult(retryHost, retried.wait, { steps: 3 })).ready, true);
+
+  const source = sourceFactory();
+  const bypassHost = await createHost({ source });
+  const bypassed = openWait(bypassHost, { beginRun: true });
+  await pump(bypassHost, bypassed.wait, { steps: 3 });
+  await advanceThrough(bypassHost, FLOOR_MUSIC_DECISION_DELAY_MS + 100);
+  bypassed.wait.inspect();
+  assert.equal(bypassed.wait.session.bypass(), true);
+  assert.equal((await waitForResult(bypassHost, bypassed.wait, { steps: 3 })).outcome, "BYPASSED");
 });
 
 // T25 -----------------------------------------------------------------------

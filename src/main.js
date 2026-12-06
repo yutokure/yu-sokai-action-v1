@@ -526,6 +526,10 @@ import {
 import {
   createChallengeFloorMusicStarter, createFloorMusicStarter, createGameExplorationMusicWait, explorationMusicWaitPolicy
 } from "./exploration-music-connection.js";
+import {
+  classifyMusicWaitFailure, decideHostMusicRecovery, evaluateDurableMusicSettlement,
+  planChallengeStartRecovery
+} from "./exploration-lifecycle.js";
 import { resolveGenerationAction } from "./generation-actions.js";
 import { dispatchStairsGameBgmFallback } from "./audio3/music-floor-fallback.js";
 import {
@@ -937,8 +941,23 @@ function retryMusicForHostEvent(source = "visibility", gestureUnlock = null) {
   // return (`canRecover` needs an already committed host phase and `state.map`
   // is still the predecessor while a Floor is being prepared) made the retry
   // control a silent no-op exactly during the wait it is meant for.
-  const wait = activeFloorGenerationContext ?? challengeMusicWait;
-  if (wait?.retryMusic) {
+  const recovery = decideHostMusicRecovery({
+    generationContext: activeFloorGenerationContext,
+    challengePending,
+    challengeWait: challengeMusicWait
+  });
+  if (recovery.route === "HELD") {
+    // The wait has granted permission and its ownership is being held for the
+    // durable save/publication. An automatic event must not begin a new
+    // playback plan; the post-save finalisation owns the outcome.
+    return Object.freeze({
+      handled: false,
+      outcome: "REFUSED",
+      reason: "ownership-held-for-commit"
+    });
+  }
+  if (recovery.route === "WAIT") {
+    const wait = challengeMusicWait ?? activeFloorGenerationContext;
     if (automatic) return wait.retryMusic({ automatic: true, trigger: source });
     return wait.retryMusic({
       automatic: false,
@@ -7148,21 +7167,38 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
         });
       if (musicWaitResult?.ready !== true) {
         // A wait that settled without permission must not leave a deferred
-        // music owner behind. The explicit user-cancel path already released
-        // it; this is the idempotent safety net for a stale/refused bypass.
+        // music owner behind. Classify ownership before touching the map or
+        // screen: an explicit cancel already ran the existing restore path,
+        // and an obsolete request must not destroy a newer request's state.
+        const ownsRequest = activeFloorGenerationContext === generationContext
+          && state.generationUi?.requestId === requestId;
+        const failure = classifyMusicWaitFailure({
+          result: musicWaitResult,
+          cancelled: !ownsRequest || state.screen !== "generation",
+          ownsRequest
+        });
         if (generationContext.musicOwner) musicHostAdapter.cancelFloorPlayback(generationContext.musicOwner);
         recordMusicFloorDiagnostic("floor", {
           stage: "wait-not-ready",
+          action: failure.action,
           mode: state.mmeHybridActive ? "mme-hybrid" : state.entryMode === "special" ? "mugen" : "normal",
           intent,
           outcome: musicWaitResult?.outcome ?? null,
-          reason: musicWaitResult?.reason ?? null,
+          reason: musicWaitResult?.reason ?? failure.reason ?? null,
           runEpoch: musicRunEpoch,
           requestId,
           gateAttemptId: musicWaitResult?.attemptId ?? null,
           playbackRequestId: musicWaitResult?.playbackRequestId ?? null
         });
-        return null;
+        if (failure.action === "ALREADY-RESTORED" || failure.action === "STALE-OWNER") return null;
+        // This still-current request failed. Reuse the existing generation
+        // failure handler, which cancels the transition, disposes the private
+        // map, restores the predecessor, aborts the transaction and releases
+        // the UI. Do not duplicate that cleanup here.
+        throw lifecycleError(
+          "E_TRANSITION_MUSIC_WAIT_FAILED",
+          `Music readiness failed before the Floor was published (${failure.reason})`
+        );
       }
       if (cancelled()) {
         // A cancellation that arrived after readiness but before publication
@@ -7204,16 +7240,29 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
           mode: "mugen",
           onDiagnostic: record => recordMusicFloorDiagnostic("mugen", record)
         });
-        if (!musicCommit.accepted) {
+        const settlement = evaluateDurableMusicSettlement({
+          result: musicCommit,
+          adapter: musicHostAdapter,
+          expectedFloorKey: generationContext.musicFloorKey ?? canonicalFloorMusicKey()
+        });
+        if (settlement.disposition !== "PROCEED") {
           recordMusicFloorDiagnostic("mugen", {
             stage: "post-commit-music-safety",
             mode: "mugen",
             outcome: musicCommit.outcome,
-            reason: musicCommit.reason ?? null,
+            reason: settlement.reason,
             released: musicCommit.released === true,
             runEpoch: musicRunEpoch,
             transitionId: generationContext.musicOwner.transitionId ?? null
           });
+          // The save is durable but the music ownership/state is not confirmed
+          // safe. Do not start exploration on an unverified owner; use the
+          // existing safe reload path.
+          requireDurableReload(t("travel-display.hybrid-resume-after-reload"), Object.assign(
+            new Error(`Music settlement unsafe after durable save: ${settlement.reason}`),
+            { code: "E_MUSIC_POST_COMMIT_UNSAFE" }
+          ));
+          return null;
         }
       }
       hostStage = "floor-commit";
@@ -15704,6 +15753,10 @@ async function beginChallengeExplorationMusicWait(request, runtime, { deathRegen
     if (context.previousGenerationState) restoreFloorGenerationState(context.previousGenerationState);
     else state.screen = context.previousScreen;
     musicHostAdapter.setPhase(musicHostPhaseForScreen(state.screen));
+    render();
+    if (!context.cancelled && musicResult?.reason !== "request-cancelled") {
+      showSelectionToast(t("challenge.notice.failed"), 5);
+    }
     return Object.freeze({
       ready: false, skipped: false, owner: context.musicOwner, context,
       outcome: musicResult?.outcome ?? "CANCELLED", reason: musicResult?.reason ?? null
@@ -15775,7 +15828,11 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
       recordMusicFloorDiagnostic("challenge", {
         stage: "wait-error", mode: "challenge", reason: String(error?.message || error).slice(0, 80)
       });
-      musicWait = null;
+      // Do not swallow the wait failure: the outer catch owns the generation
+      // screen restoration, lock release, candidate disposal and ownership
+      // cleanup. It distinguishes a missing music owner from a missing UI
+      // restore, so an exception before startPlayback() is restored too.
+      throw error;
     }
     if (!musicWait?.ready) {
       if (musicWait?.owner) musicHostAdapter.cancelFloorPlayback(musicWait.owner);
@@ -15828,17 +15885,30 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
         mode: "challenge",
         onDiagnostic: record => recordMusicFloorDiagnostic("challenge", record)
       });
-      if (!musicCommit.accepted) {
+      const settlement = evaluateDurableMusicSettlement({
+        result: musicCommit,
+        adapter: musicHostAdapter,
+        expectedFloorKey: musicWait.context?.musicKey ?? null
+      });
+      if (settlement.disposition !== "PROCEED") {
         recordMusicFloorDiagnostic("challenge", {
           stage: "post-commit-music-safety",
           mode: "challenge",
           outcome: musicCommit.outcome,
-          reason: musicCommit.reason ?? null,
+          reason: settlement.reason,
           released: musicCommit.released === true,
           runEpoch: musicWait.owner.runEpoch,
           transitionId: musicWait.owner.transitionId ?? null,
           floor: musicWait.owner.floor ?? null
         });
+        // The Challenge save is durable. Do not install the gameplay runtime
+        // on an unconfirmed music owner; the existing safe reload screen keeps
+        // the saved checkpoint and lock semantics intact.
+        requireDurableReload(t("challenge.notice.failed"), Object.assign(
+          new Error(`Challenge music settlement unsafe after save: ${settlement.reason}`),
+          { code: "E_MUSIC_POST_COMMIT_UNSAFE" }
+        ));
+        return false;
       }
     }
     if (!active()) return false;
@@ -15888,27 +15958,38 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
     // saved Floor must not be rolled back: only the music ownership is
     // released and the host is moved to a safe phase.
     const waitContext = request.waitContext;
-    if (waitContext) {
+    const recovery = planChallengeStartRecovery({ context: waitContext, durableSaved });
+    if (recovery.cancelWait && waitContext) {
       if (challengeMusicWait === waitContext) challengeMusicWait = null;
       waitContext.cancelled = true;
       waitContext.cancelMusicWait?.("challenge-error");
     }
-    if (waitContext?.musicOwner) {
-      if (durableSaved) {
-        // The save is durable: never call cancelFloorPlayback() here (it would
-        // restore the predecessor floor). Release only the uncommitted music
-        // playback and move the host to a safe phase.
-        musicHostAdapter.abandonDeferredFloorPlayback(waitContext.musicOwner, {
-          reason: "challenge-post-save-error"
-        });
-      } else {
-        musicHostAdapter.cancelFloorPlayback(waitContext.musicOwner);
-        const previousGenerationState = waitContext.previousGenerationState;
-        if (previousGenerationState) restoreFloorGenerationState(previousGenerationState);
-        else state.screen = request.screen;
-        render();
-      }
+    if (recovery.release === "abandon" && waitContext?.musicOwner) {
+      // The save is durable: never call cancelFloorPlayback() here (it would
+      // restore the predecessor floor). Release only the uncommitted music
+      // playback and move the host to a safe phase.
+      musicHostAdapter.abandonDeferredFloorPlayback(waitContext.musicOwner, {
+        reason: recovery.reason
+      });
+    } else if (recovery.release === "cancel" && waitContext?.musicOwner) {
+      musicHostAdapter.cancelFloorPlayback(waitContext.musicOwner);
+    }
+    // UI restoration is independent from whether a music owner exists. An
+    // exception after the generation screen opened but before startPlayback()
+    // still has to return to the predecessor screen.
+    if (recovery.restoreUi && waitContext) {
+      const previousGenerationState = waitContext.previousGenerationState;
+      if (previousGenerationState) restoreFloorGenerationState(previousGenerationState);
+      else state.screen = request.screen;
       musicHostAdapter.setPhase(musicHostPhaseForScreen(state.screen));
+      render();
+    }
+    if (recovery.safeReload) {
+      // The save is already durable and the music settlement/exception is
+      // unsafe to continue. Reuse the existing safe reload screen instead of
+      // leaving the generation screen without an accepting context.
+      requireDurableReload(t("challenge.notice.failed"), error);
+      return false;
     }
     if (active()) {
       showSelectionToast(t(`challenge.notice.${error?.challengeNotice ?? "failed"}`), 5);

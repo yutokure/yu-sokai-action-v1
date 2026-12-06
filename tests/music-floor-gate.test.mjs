@@ -171,15 +171,16 @@ function beginHostRun(host) {
 /** Mirrors one exploration start in src/main.js. */
 function openFloorWait(host, {
   floorKey = "normal:A:1:1:7", floor = 1, mode = "normal", intent = "launch",
-  finishHost = true, retryable = true, isCancelled = () => false, prepare = false
+  finishHost = true, retryable = true, isCancelled = () => false, prepare = false,
+  requestId = null, generationRequestId = null, outerFloor = null, innerFloor = null
 } = {}) {
   const runEpoch = beginHostRun(host);
   let owner = null;
   const startPlayback = requestedBypass => {
     const transitionId = host.adapter.proposeFloorTransition({
-      source: intent, intent, floorKey, floor
+      source: intent, intent, floorKey, floor, generationRequestId
     })?.transitionId ?? null;
-    owner = Object.freeze({ runEpoch, transitionId });
+    owner = Object.freeze({ runEpoch, transitionId, generationRequestId });
     // The host contract here is propose -> deferred commit; source
     // preparation is an optional optimisation that the normal Floor scenario
     // and the Challenge path exercise separately.
@@ -190,12 +191,13 @@ function openFloorWait(host, {
       host.adapter.prefetchFloorTransition(transitionId, { floorKey, floor });
     }
     const commit = host.adapter.floorCommitted(floorKey, {
-      runEpoch, transitionId, floor, source: intent, modal: false, deferPlaying: true
+      runEpoch, transitionId, generationRequestId, floor, source: intent, modal: false, deferPlaying: true
     });
     return { owner, commit };
   };
   const session = host.gate.open({
     mode, intent, runEpoch, floor, startPlayback, finishHost, retryable,
+    requestId, generationRequestId, outerFloor, innerFloor,
     canStart: () => ({ status: "ready" }),
     isCancelled
   });
@@ -542,6 +544,186 @@ test("A-T08 cancel then re-departure inherits no old attempt or floor owner", as
   await flushMicrotasks();
   assert.equal(host.backend.playUrls.includes("test-audio://old-run"), false);
   assert.notEqual(host.runtime.pendingPlayback?.id, oldAttempt);
+});
+
+test("PR6: an ended floor attempt cannot inherit the initial commit's WAITING status", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ source });
+  const opened = openFloorWait(host, {
+    floor: 3, floorKey: "normal:A:1:3:7", intent: "next-floor",
+    requestId: 19, generationRequestId: 12, outerFloor: 8, innerFloor: 3
+  });
+  await pump(host, opened.session);
+  const before = opened.session.view();
+  assert.equal(before.phase, "waiting");
+  assert.equal(host.adapter.snapshot().deferredFloor.outcome, "WAITING");
+  const committedFloorId = host.adapter.snapshot().committedFloorId;
+  const reservationId = host.adapter.snapshot().deferredFloor.reservationId;
+  await host.runtime.cancelPendingPlayback({ reason: "stale-after-play" });
+  host.clock.advance(4_000);
+  const failed = opened.session.inspect();
+  assert.equal(failed.phase, "failed");
+  assert.equal(failed.readiness.outcome, "FAILED");
+  assert.equal(failed.readiness.reason, "music-start-failed");
+  assert.equal(failed.playbackRequestId, before.playbackRequestId);
+  assert.equal(failed.decisionNeeded, true);
+  const failureEvent = adapterDiagnostics(host, "failed").at(-1);
+  assert.equal(failureEvent.requestId, 19);
+  assert.equal(failureEvent.generationRequestId, 12);
+  assert.equal(failureEvent.transitionId, opened.owner().transitionId);
+  assert.equal(failureEvent.committedFloorId, committedFloorId);
+  assert.equal(failureEvent.reservationId, reservationId);
+  assert.equal(failureEvent.playbackRequestId, before.playbackRequestId);
+  assert.equal(failureEvent.gateAttemptId, 1);
+  assert.equal(failureEvent.outerFloor, 8);
+  assert.equal(failureEvent.innerFloor, 3);
+  const retry = await opened.session.retry();
+  assert.equal(retry.outcome, "STARTED");
+  assert.ok(retry.playbackRequestId > before.playbackRequestId);
+  assert.ok(retry.view.attemptDeadlineAt > before.attemptDeadlineAt);
+  assert.equal(host.adapter.snapshot().committedFloorId, committedFloorId);
+  assert.equal(host.adapter.snapshot().deferredFloor.reservationId, reservationId);
+  assert.notEqual(retry.view.readiness.reason, "music-start-failed");
+  source.requests.at(-1).resolve({ url: "test-audio://fresh-floor-attempt", needsRevoke: false });
+  assert.equal(await waitReady(host, opened.session), true);
+});
+
+test("PR6: a new committed floor cancels the older gate without cancelling the new owner", async () => {
+  const host = await createHost({ source: sourceFactory() });
+  const old = openFloorWait(host, { floor: 2, floorKey: "normal:A:1:2:7" });
+  await pump(host, old.session);
+  const oldRequest = old.session.playbackRequestId;
+  const newFloor = openFloorWait(host, { floor: 3, floorKey: "normal:A:1:3:7", intent: "next-floor" });
+  await pump(host, newFloor.session);
+  const nextFacts = host.adapter.snapshot();
+  const pending = host.runtime.pendingPlayback;
+  const stale = old.session.inspect();
+  assert.equal(stale.phase, "cancelled");
+  assert.equal(stale.readiness.requestId, null, "no identity from the new owner reaches the old wait");
+  const result = await old.session.wait();
+  assert.equal(result.outcome, "CANCELLED");
+  assert.equal(result.reason, "stale-floor-owner");
+  assert.equal(result.playbackRequestId, oldRequest);
+  assert.equal(result.transitionId, old.owner().transitionId);
+  assert.notEqual(result.floorKey, nextFacts.committedFloorKey);
+  assert.equal(old.session.bypass(), false);
+  assert.equal((await old.session.retry()).accepted, false);
+  assert.equal(host.adapter.snapshot().committedFloorId, nextFacts.committedFloorId);
+  assert.equal(host.adapter.snapshot().deferredFloor.reservationId, nextFacts.deferredFloor.reservationId);
+  assert.equal(host.runtime.pendingPlayback, pending);
+  newFloor.session.cancel();
+});
+
+test("PR6: a manual playback request is not the floor's WAITING or retry owner", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ source });
+  const opened = openFloorWait(host, { floor: 3, floorKey: "normal:A:1:3:7", intent: "next-floor" });
+  await pump(host, opened.session);
+  const floorRequestId = opened.session.playbackRequestId;
+  await host.runtime.cancelPendingPlayback({ reason: "test-release-floor-attempt" });
+  const demand = host.runtime.setPlaybackDemand("manual", { explicit: true });
+  void host.runtime.playCurrent({ source: "manual", demandId: demand.id, explicitAction: true, plannedCandidate: true });
+  await flushMicrotasks();
+  const foreign = host.runtime.pendingPlayback;
+  assert.ok(foreign && foreign.floorNavigationReservationId == null);
+  const view = opened.session.inspect();
+  assert.equal(view.readiness.reason, "foreign-attempt");
+  assert.equal(view.readiness.requestId, null);
+  assert.equal(view.playbackRequestId, floorRequestId);
+  assert.equal(host.adapter.canRetryFloorPlayback({ owner: opened.owner() }).reason, "foreign-attempt");
+  let calls = 0;
+  const retryFloorPlayback = host.runtime.retryFloorPlayback.bind(host.runtime);
+  host.runtime.retryFloorPlayback = (...args) => { calls += 1; return retryFloorPlayback(...args); };
+  assert.equal((await opened.session.retry()).reason, "foreign-attempt");
+  assert.equal((await opened.session.autoRecover()).reason, "foreign-attempt");
+  assert.equal(calls, 0);
+  assert.equal(host.runtime.pendingPlayback, foreign);
+  await host.runtime.cancelPendingPlayback({ reason: "test-cleanup" });
+  opened.session.cancel();
+});
+
+test("PR6: live floor media waiting on the current audio context stays WAITING", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ source });
+  host.backend.context = { state: "suspended" };
+  const opened = openFloorWait(host, { floor: 3, floorKey: "normal:A:1:3:7", intent: "next-floor" });
+  await pump(host, opened.session);
+  source.requests.at(-1).resolve({ url: "test-audio://floor-gesture", needsRevoke: false });
+  await pump(host, opened.session);
+  const waiting = opened.session.view();
+  assert.equal(host.runtime.pendingPlayback, null, "the media is live but is not ready without its context");
+  assert.equal(waiting.phase, "waiting", JSON.stringify({
+    reason: waiting.readiness?.reason,
+    resume: host.runtime.publicResumeOutcome(),
+    exists: Boolean(host.runtime.handle)
+  }));
+  assert.equal(waiting.readiness.reason, "WAITING_FOR_USER");
+  assert.equal(waiting.decisionNeeded, true);
+  assert.equal(opened.session.bypass(), true);
+  assert.equal((await opened.session.wait()).outcome, "BYPASSED");
+});
+
+test("PR6: a current committed floor can still bypass after a runtime-only stale retry refusal", async () => {
+  const host = await createHost({ source: sourceFactory() });
+  const opened = openFloorWait(host, { floor: 3, floorKey: "normal:A:1:3:7", intent: "next-floor" });
+  await pump(host, opened.session);
+  await host.runtime.cancelPendingPlayback({ reason: "stale-after-play" });
+  const committedFloorId = host.adapter.snapshot().committedFloorId;
+  // Model a refusal from the runtime's fence, not a change in host ownership.
+  host.runtime.retryFloorPlayback = async () => ({ outcome: "REFUSED", reason: "stale-floor-owner" });
+  const refused = await opened.session.retry();
+  assert.equal(refused.reason, "stale-floor-owner");
+  assert.equal(opened.session.finished, false);
+  assert.equal(opened.session.bypass(), true);
+  assert.equal((await opened.session.wait()).outcome, "BYPASSED");
+  assert.equal(host.adapter.snapshot().committedFloorId, committedFloorId);
+  assert.equal(host.adapter.isBypassed(3), true);
+});
+
+test("PR6: a retry reentered by synchronous gesture unlock coalesces before the adapter", async () => {
+  const owner = Object.freeze({ runEpoch: 4, transitionId: 11 });
+  let calls = 0;
+  let joinedRetry = null;
+  let gestureSeen = false;
+  const gate = createFloorMusicGate({ adapter: {
+    floorPlaybackReadiness: () => ({ ready: false, outcome: "FAILED", reason: "music-start-failed" }),
+    async retryFloorPlayback({ unlock }) {
+      calls += 1;
+      unlock?.();
+      return { accepted: true, outcome: "STARTED", attemptId: 42 };
+    }
+  } });
+  const session = gate.open({ startPlayback: () => ({ owner }) });
+  const before = session.inspect();
+  const retry = session.retry({ unlock: () => {
+    gestureSeen = true;
+    joinedRetry = session.retry();
+  } });
+  assert.equal(gestureSeen, true, "unlock must run synchronously in the gesture turn");
+  const [first, joined] = await Promise.all([retry, joinedRetry]);
+  assert.equal(calls, 1);
+  assert.equal(first.outcome, "STARTED");
+  assert.equal(joined.joined, true);
+  assert.equal(joined.playbackRequestId, first.playbackRequestId);
+  assert.equal(session.attemptId, before.attemptId + 1);
+});
+
+test("PR6: a synchronous failed or malformed retry does not advance the gate attempt", async () => {
+  const owner = Object.freeze({ runEpoch: 4, transitionId: 11 });
+  for (const response of [Object.freeze({ outcome: "FAILED", reason: "start-refused" }), { accepted: true }, null]) {
+    const gate = createFloorMusicGate({ adapter: {
+      floorPlaybackReadiness: () => ({ ready: false, outcome: "FAILED", reason: "music-start-failed" }),
+      retryFloorPlayback: async () => response
+    } });
+    const session = gate.open({ startPlayback: () => ({ owner }) });
+    const before = session.inspect();
+    const result = await session.retry();
+    assert.equal(result.accepted, false);
+    assert.equal(result.reason, "start-refused");
+    assert.equal(session.attemptId, before.attemptId);
+    assert.equal(session.view().retry.count, 0);
+    assert.equal(session.finished, false);
+  }
 });
 
 // ---------------------------------------------------------------------------

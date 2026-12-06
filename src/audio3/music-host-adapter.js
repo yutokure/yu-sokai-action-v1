@@ -914,6 +914,7 @@ export function createMusicHostAdapter({
     const outcome = result.outcome;
     if (deferredFloor?.transitionId === proposal.transitionId) {
       deferredFloor.outcome = outcome;
+      deferredFloor.reason = result.reason ?? null;
       if (selectionSuperseded) {
         deferredFloor.candidateId = runtime.settings?.currentTrackId ?? null;
         deferredFloor.reservationId = null;
@@ -1015,69 +1016,93 @@ export function createMusicHostAdapter({
     return Object.freeze({ ...result, outcome, duplicate: false, committedFloorId: id });
   }
 
-  function ownsFloorPlayback({ runEpoch: expectedRunEpoch = runEpoch, transitionId = null, generationRequestId = null } = {}) {
+  function ownsFloorPlayback({ runEpoch: expectedRunEpoch = runEpoch, transitionId = null, generationRequestId = null,
+    committedFloorId: expectedFloorId = null, floorKey = null, reservationId = null } = {}) {
     return isRunCurrent(expectedRunEpoch) && Boolean(committedFloor)
       && (transitionId == null || Number(transitionId) === committedFloor.transitionId)
-      && (generationRequestId == null || Number(generationRequestId) === committedFloor.generationRequestId);
+      && (generationRequestId == null || Number(generationRequestId) === committedFloor.generationRequestId)
+      && (expectedFloorId == null || Number(expectedFloorId) === committedFloorId)
+      && (floorKey == null || String(floorKey) === committedFloorKey)
+      && (reservationId == null || String(reservationId) === String(deferredFloor?.reservationId));
+  }
+
+  function pendingBelongsToFloor(pending, target) {
+    if (!pending || !target) return false;
+    if (target.reservationId != null) {
+      return pending.floorNavigationReservationId != null
+        && String(pending.floorNavigationReservationId) === String(target.reservationId);
+    }
+    return pending.floorNavigationReservationId == null && pending.floorTransitionId != null
+      && target.transitionId != null && pending.floorTransitionId === target.transitionId;
+  }
+
+  function floorPlaybackTarget(deferred) {
+    return runtime.floorNavigationTarget?.(deferred?.reservationId) || deferred;
+  }
+
+  function floorSourceRevisionChanged(target) {
+    return ["source-revision-mismatch", "cache-epoch-mismatch", "candidate-revision-changed"].includes(target?.reason);
+  }
+
+  function activeSourceMatchesFloor(target) {
+    const source = runtime.activeSourceLease;
+    return !target?.candidateId || Boolean(source && String(source.trackId) === String(target.candidateId)
+      && (target.sourceRevision == null || source.sourceRevision === target.sourceRevision)
+      && (target.cacheEpoch == null || source.cacheEpoch === target.cacheEpoch));
   }
 
   function floorPlaybackReadiness(owner = {}) {
+    // Never attach a newer floor or a foreign request to a stale receipt.
+    const owns = ownsFloorPlayback(owner);
+    const pending = runtime.pendingPlayback;
+    const ownedPending = owns && pendingBelongsToFloor(pending, deferredFloor) ? pending : null;
     const receipt = (ready, outcome, reason = null, media = null) => Object.freeze({
-      ready, outcome, reason, media, runEpoch, committedFloorId,
-      transitionId: committedFloor?.transitionId ?? null,
-      generationRequestId: committedFloor?.generationRequestId ?? null,
-      floorKey: committedFloorKey,
-      floor: committedFloor?.floor ?? null,
-      reservationId: deferredFloor?.reservationId ?? null,
-      candidateId: deferredFloor?.candidateId ?? null,
-      prefetchState: runtime.floorNavigationPrefetchState?.(deferredFloor?.reservationId) ?? null,
-      // The attempt identity is what the exploration-start UI and the
-      // diagnostics use to distinguish a new attempt from an old one.
-      requestId: runtime.pendingPlayback?.id ?? null,
-      attemptId: runtime.pendingPlayback?.attempt ?? null,
-      deadlineAt: runtime.pendingPlayback?.deadlineAt ?? null,
-      deadlineRemainingMs: runtime.pendingPlayback == null || !Number.isFinite(Number(runtime.pendingPlayback.deadlineAt))
+      ready, outcome, reason, media,
+      runEpoch: owns ? runEpoch : owner.runEpoch ?? null,
+      committedFloorId: owns ? committedFloorId : owner.committedFloorId ?? null,
+      transitionId: owns ? committedFloor.transitionId ?? null : owner.transitionId ?? null,
+      generationRequestId: owns ? committedFloor.generationRequestId ?? null : owner.generationRequestId ?? null,
+      floorKey: owns ? committedFloorKey : owner.floorKey ?? null,
+      floor: owns ? committedFloor.floor ?? null : null,
+      reservationId: owns ? deferredFloor?.reservationId ?? null : owner.reservationId ?? null,
+      candidateId: owns ? deferredFloor?.candidateId ?? null : null,
+      prefetchState: owns ? runtime.floorNavigationPrefetchState?.(deferredFloor?.reservationId) ?? null : null,
+      requestId: ownedPending?.id ?? null,
+      attemptId: ownedPending?.attempt ?? null,
+      deadlineAt: ownedPending?.deadlineAt ?? null,
+      deadlineRemainingMs: ownedPending?.deadlineAt == null || !Number.isFinite(Number(ownedPending.deadlineAt))
         ? null
-        : Math.max(0, Number(runtime.pendingPlayback.deadlineAt) - runtime.monotonicNow())
+        : Math.max(0, Number(ownedPending.deadlineAt) - runtime.monotonicNow())
     });
-    if (!ownsFloorPlayback(owner)) return receipt(false, "CANCELLED", "stale-floor-owner");
+    if (!owns) return receipt(false, "CANCELLED", "stale-floor-owner");
     if (isBypassed(committedFloor.floor)) return receipt(true, "BYPASSED", "floor-bypass");
     if (!(runtime.settings?.enabled || runtime.desiredEnabled)) return receipt(true, "OFF", "music-off");
     if (runtime.stopLatch) return receipt(true, "STOPPED", "user-stopped");
     if (runtime.userPaused) return receipt(true, "PAUSED", "user-paused");
     if (deferredFloor?.outcome === "selection-invalidated") return receipt(false, "FAILED", "selection-invalidated");
-    const pending = runtime.pendingPlayback;
-    // Only the request that belongs to *this* deferred Floor may hold the wait
-    // in WAITING. A manual selection or another transition's attempt must not
-    // leave the gate waiting until its own unrelated deadline expires.
-    const pendingMatches = Boolean(pending && deferredFloor) && (
-      (pending.floorNavigationReservationId != null
-        && String(pending.floorNavigationReservationId) === String(deferredFloor.reservationId))
-      || (pending.floorNavigationReservationId == null
-        && deferredFloor.reservationId == null
-        && Number(pending.floorTransitionId) === Number(deferredFloor.transitionId))
-    );
-    if (pendingMatches) {
-      return receipt(false, "WAITING", pending.waitingReason || "WAITING_FOR_SOURCE");
+    const target = floorPlaybackTarget(deferredFloor);
+    // The active handle and reservation can agree with one another while both
+    // refer to an older catalog revision. This is retryable for the same Floor,
+    // but cannot be published as ready or turn into a sticky selection refusal.
+    if (floorSourceRevisionChanged(target)) return receipt(false, "FAILED", "candidate-revision-changed");
+    if (ownedPending && ["loading", "waiting", "recoverable"].includes(ownedPending.state)) {
+      return receipt(false, "WAITING", ownedPending.waitingReason || "WAITING_FOR_SOURCE");
     }
     const media = liveUserMediaFacts();
-    const source = runtime.activeSourceLease;
-    const target = runtime.floorNavigationTarget?.(deferredFloor?.reservationId) || deferredFloor;
-    const candidateMatches = !target?.candidateId || (source && String(source.trackId) === String(target.candidateId)
-      && (target.sourceRevision == null || source.sourceRevision === target.sourceRevision)
-      && (target.cacheEpoch == null || source.cacheEpoch === target.cacheEpoch));
+    const candidateMatches = activeSourceMatchesFloor(target);
     if (media.ready && candidateMatches) return receipt(true, "COMMITTED", null, media);
+    if (pending && !ownedPending) return receipt(false, "FAILED", "foreign-attempt", media);
     const resume = runtime.publicResumeOutcome?.() || runtime.resumeOutcome;
-    if (media.alive && candidateMatches && ["WAITING_FOR_USER", "WAITING_FOR_RESOURCE", "RESUMING"].includes(resume?.status)) {
+    const resumeOwner = resume?.owner;
+    if (media.alive && candidateMatches && resumeOwner?.runEpoch === runEpoch
+      && resumeOwner.floorId === committedFloorId && resumeOwner.handleGeneration === runtime.activeHandleGeneration
+      && (resumeOwner.transitionId == null || resumeOwner.transitionId === committedFloor.transitionId)
+      && ["WAITING_FOR_USER", "WAITING_FOR_RESOURCE", "RESUMING"].includes(resume.status)) {
       return receipt(false, "WAITING", resume.status, media);
     }
-    if (pending && !pendingMatches) {
-      // A different owner is playing. It is not this Floor's attempt and it
-      // must not be treated as an in-progress wait that the user can only
-      // escape through the bypass.
-      return receipt(false, "FAILED", "foreign-attempt", media);
-    }
-    return receipt(false, "FAILED", runtime.lastError || deferredFloor?.outcome || "music-start-failed", media);
+    // Phase C's initial receipt commonly says WAITING. Once its attempt and
+    // any matching live media are gone, that receipt is not a failure reason.
+    return receipt(false, "FAILED", deferredFloor?.reason || runtime.lastError || "music-start-failed", media);
   }
 
   function finishFloorPlayback(owner = {}) {
@@ -1087,7 +1112,9 @@ export function createMusicHostAdapter({
       const { reservationId, transitionId } = deferredFloor;
       if (receipt.outcome === "COMMITTED") {
         if (runtime.finishFloorNavigationReservation?.(reservationId, { useSelection: true }) === false) {
-          deferredFloor.outcome = "selection-invalidated";
+          if (!floorSourceRevisionChanged(floorPlaybackTarget(deferredFloor))) {
+            deferredFloor.outcome = "selection-invalidated";
+          }
           return false;
         }
       } else if (receipt.outcome === "PAUSED" || receipt.outcome === "STOPPED" || receipt.outcome === "OFF") {
@@ -1384,7 +1411,7 @@ export function createMusicHostAdapter({
    * silently returning false.
    */
   function floorRetryTarget() {
-    return deferredFloor && deferredFloor.runEpoch === runEpoch ? deferredFloor : null;
+    return deferredFloor && currentProposalId == null && ownsFloorPlayback(deferredFloor) ? deferredFloor : null;
   }
 
   function canRetryFloorPlayback({ floor = null, owner = {} } = {}) {
@@ -1393,15 +1420,13 @@ export function createMusicHostAdapter({
       runEpoch, committedFloorId, transitionId: target?.transitionId ?? null });
     if (!runEpoch || isTerminal()) return refuse("host-not-playable");
     if (!target || !ownsFloorPlayback(owner)) return refuse("stale-floor-owner");
-    if (Number(runEpoch) !== Number(target.runEpoch)) return refuse("stale-floor-owner");
     if (isBypassed(committedFloor?.floor ?? floor ?? target.previousFloor?.floor ?? null)) return refuse("floor-bypass");
     if (!(runtime.settings?.enabled || runtime.desiredEnabled)) return refuse("music-off");
     if (runtime.stopLatch) return refuse("user-stopped");
     if (runtime.userPaused) return refuse("user-paused");
     if (target.outcome === "selection-invalidated") return refuse("selection-invalidated");
     const pending = runtime.pendingPlayback;
-    if (pending && pending.floorNavigationReservationId != null
-      && String(pending.floorNavigationReservationId) !== String(target.reservationId)) return refuse("foreign-attempt");
+    if (pending && !pendingBelongsToFloor(pending, target)) return refuse("foreign-attempt");
     const releasePending = runtime.releaseBlockedForRetry?.() === true
       || runtime.ioArbiter?.hasTimedOutIo === true;
     if (releasePending) return Object.freeze({
@@ -1425,28 +1450,27 @@ export function createMusicHostAdapter({
    * Explicit (user-initiated) retry of the floor playback that the
    * exploration start is waiting for.
    *
-   * The Audio3 runtime owns every attempt rule: a live request is joined, a
-   * recoverable request restarts inside its own request, an expired request
-   * is fenced and replaced by a new request id, a quarantined I/O owner or an
-   * unreleased stop refuses with a reason. This adapter method only proves
-   * that the retry still belongs to the current host owner and reports the
-   * outcome. It never clears SourceHealth and never bypasses a Stop, an OFF
-   * intent, a newer selection or a cancelled floor.
+   * Method 2: Audio3 replaces an existing attempt with a fresh request and
+   * deadline, and coalesces duplicate taps only while that retry is in flight.
+   * This adapter proves that the wait and any pending attempt belong to the
+   * current Floor; it does not override user intent or the runtime's release
+   * and source-ownership fences.
    */
   async function retryFloorPlayback({ owner = {}, floor = null, gesture = false, unlock = null, trigger = "floor-preparation-retry" } = {}) {
     const readiness = canRetryFloorPlayback({ floor, owner });
     const target = floorRetryTarget();
     if (!readiness.allowed) {
-      lastHostOutcome = readiness.reason === "music-off" ? "OFF"
-        : readiness.reason === "floor-bypass" ? "BYPASSED" : "CANCELLED";
+      const ownedPending = target && ownsFloorPlayback(owner) && pendingBelongsToFloor(runtime.pendingPlayback, target)
+        ? runtime.pendingPlayback : null;
       reportFloorDiagnostic("retry-refused", {
-        reason: readiness.reason, trigger, floor: Number.isFinite(Number(floor)) ? Number(floor) : null,
-        runEpoch, transitionId: target?.transitionId ?? null,
-        attemptId: runtime.pendingPlayback?.id ?? null
+        reason: readiness.reason, trigger, floor,
+        runEpoch: owner.runEpoch ?? runEpoch, transitionId: owner.transitionId ?? target?.transitionId ?? null,
+        playbackRequestId: ownedPending?.id ?? null,
+        playbackAttemptId: ownedPending?.attempt ?? null
       });
       return Object.freeze({
         accepted: false, outcome: "REFUSED", reason: readiness.reason,
-        attemptId: runtime.pendingPlayback?.id ?? null, joined: false
+        attemptId: ownedPending?.id ?? null, joined: false
       });
     }
     if (typeof runtime.retryFloorPlayback !== "function") {
@@ -1464,15 +1488,15 @@ export function createMusicHostAdapter({
         unlockPromise: null
       });
     } catch (error) {
-      reportFloorDiagnostic("retry-error", { trigger, runEpoch, transitionId: target.transitionId,
-        attemptId: pendingBefore, message: String(error?.message || error).slice(0, 80) });
+      reportFloorDiagnostic("retry-error", { trigger, runEpoch: target.runEpoch, transitionId: target.transitionId,
+        playbackRequestId: pendingBefore, message: String(error?.message || error).slice(0, 80) });
       return Object.freeze({ accepted: false, outcome: "REFUSED", reason: "start-refused", attemptId: pendingBefore, joined: false });
     }
     // The floor owner may have been cancelled, superseded or replaced while
     // the runtime released the old attempt. Never publish that late result.
-    if (floorRetryTarget() !== target) {
-      reportFloorDiagnostic("retry-late-rejected", { trigger, runEpoch,
-        transitionId: target.transitionId, attemptId: result?.attemptId ?? null });
+    if (floorRetryTarget() !== target || !ownsFloorPlayback(owner)) {
+      reportFloorDiagnostic("retry-late-rejected", { trigger, runEpoch: target.runEpoch,
+        transitionId: target.transitionId, playbackRequestId: result?.attemptId ?? null });
       return Object.freeze({ accepted: false, outcome: "CANCELLED", reason: "stale-floor-owner",
         attemptId: result?.attemptId ?? pendingBefore, joined: false });
     }
@@ -1480,8 +1504,9 @@ export function createMusicHostAdapter({
     lastHostOutcome = accepted ? "WAITING"
       : result?.outcome === "REFUSED" ? "FAILED" : lastHostOutcome;
     reportFloorDiagnostic(accepted ? "retry-accepted" : "retry-refused", {
-      trigger, runEpoch, transitionId: target.transitionId,
-      attemptId: result?.attemptId ?? null, previousAttemptId: pendingBefore,
+      trigger, runEpoch, transitionId: target.transitionId, generationRequestId: target.generationRequestId,
+      committedFloorId, reservationId: target.reservationId,
+      playbackRequestId: result?.attemptId ?? null, previousRequestId: pendingBefore,
       reason: result?.reason ?? null, gesture: Boolean(gesture),
       started: result?.outcome === "STARTED", joined: result?.outcome === "JOINED"
     });
@@ -1508,12 +1533,13 @@ export function createMusicHostAdapter({
    */
   async function autoRecoverFloorPlayback({ owner = {}, floor = null, trigger = "visibility" } = {}) {
     const target = floorRetryTarget();
-    const result = (handled, outcome, reason, extra = {}) => Object.freeze({
+    const pending = runtime.pendingPlayback;
+    const ownedPending = ownsFloorPlayback(owner) && pendingBelongsToFloor(pending, target) ? pending : null;
+    const result = (handled, outcome, reason) => Object.freeze({
       handled, outcome, reason, runEpoch, committedFloorId,
       transitionId: target?.transitionId ?? null,
       reservationId: target?.reservationId ?? null,
-      attemptId: runtime.pendingPlayback?.id ?? null,
-      ...extra
+      attemptId: ownedPending?.id ?? null
     });
     if (!runEpoch || isTerminal()) return result(false, "REFUSED", "host-not-playable");
     if (!target || !ownsFloorPlayback(owner)) return result(false, "REFUSED", "stale-floor-owner");
@@ -1523,11 +1549,9 @@ export function createMusicHostAdapter({
     if (!(runtime.settings?.enabled || runtime.desiredEnabled)) return result(false, "REFUSED", "music-off");
     if (runtime.stopLatch) return result(false, "REFUSED", "user-stopped");
     if (runtime.userPaused) return result(false, "REFUSED", "user-paused");
-    const pending = runtime.pendingPlayback;
+    if (target.outcome === "selection-invalidated") return result(false, "REFUSED", "selection-invalidated");
     if (pending) {
-      const pendingMatches = String(pending.floorNavigationReservationId ?? "") === String(target.reservationId ?? "")
-        || (target.transitionId != null && Number(pending.floorTransitionId) === Number(target.transitionId));
-      if (!pendingMatches) return result(false, "REFUSED", "foreign-attempt");
+      if (!ownedPending) return result(false, "REFUSED", "foreign-attempt");
       if (pending.state === "recoverable") {
         if (pending.waitingReason === "WAITING_FOR_USER") {
           return result(false, "REFUSED", "gesture-required");
@@ -1537,7 +1561,8 @@ export function createMusicHostAdapter({
         reportFloorDiagnostic(continued ? "auto-recover-continued" : "auto-recover-refused", {
           trigger, runEpoch, transitionId: target.transitionId,
           reservationId: target.reservationId == null ? null : String(target.reservationId),
-          attemptId: pending.id, reason: continued ? "recoverable" : "not-continuable"
+          playbackRequestId: pending.id, playbackAttemptId: pending.attempt,
+          reason: continued ? "recoverable" : "not-continuable"
         });
         return continued
           ? result(true, "CONTINUED", "recoverable-attempt")
@@ -1554,14 +1579,17 @@ export function createMusicHostAdapter({
     if (!handle || !runtime.isHandleAlive?.(handle)) {
       return result(false, "NOTHING_TO_RESUME", "no-live-attempt");
     }
-    if (target.candidateId != null && String(runtime.activeTrackId ?? "") !== String(target.candidateId)) {
-      return result(false, "REFUSED", "foreign-attempt");
-    }
+    const playbackTarget = floorPlaybackTarget(target);
+    if (floorSourceRevisionChanged(playbackTarget)) return result(false, "REFUSED", "candidate-revision-changed");
+    if (!activeSourceMatchesFloor(playbackTarget)) return result(false, "REFUSED", "foreign-attempt");
     let resumed = false;
     try {
-      resumed = (await runtime.resumeActiveHandle({ handle, trigger: String(trigger), gesture: false })) !== false;
+      resumed = await runtime.resumeActiveHandle({ handle, trigger: String(trigger), gesture: false }) === true;
     } catch {
       resumed = false;
+    }
+    if (floorRetryTarget() !== target || !ownsFloorPlayback(owner)) {
+      return result(false, "CANCELLED", "stale-floor-owner");
     }
     reportFloorDiagnostic(resumed ? "auto-recover-resumed" : "auto-recover-refused", {
       trigger, runEpoch, transitionId: target.transitionId,

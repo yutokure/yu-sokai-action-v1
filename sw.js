@@ -1,4 +1,4 @@
-const RUNTIME_BUILD_ID = "c3f675e44e36dfd604db24521b07efc66a9536332347c696910e28417def3906";
+const RUNTIME_BUILD_ID = "e7487ac3d24a16004ba2c97b3415b12239fdfa3fc7f57b48608cd259a1fd57db";
 const CACHE_VERSION = `yu-sokai-action-runtime-${RUNTIME_BUILD_ID}`;
 const RUNTIME_FILES = [
   {
@@ -803,7 +803,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/audio3/floor-music-gate.js",
-    "sha256": "c8ad867c4c343aba2c7bff3ee726d2f7c03334e669184cf140d3e487f6dfc94d",
+    "sha256": "58e6f5a428b63eda0c740d692c9912985e7df00fd83e1a63555f649e8a89be40",
     "precache": true
   },
   {
@@ -853,7 +853,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/audio3/music-floor-diagnostics.js",
-    "sha256": "1051e24ecf9b62d449fcdbfc9ba49842553e44d4e7aa1af84741145181ccf451",
+    "sha256": "d5c8f6cabd9158c63717fe5425a3f94682e0de92fcebd6cc1c2704b2bedeb99e",
     "precache": true
   },
   {
@@ -863,7 +863,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/audio3/music-host-adapter.js",
-    "sha256": "805af6e45ce9cecdbb42bf9eede81b4802cdc5341cc612c2aec443247d0e1e12",
+    "sha256": "8ad43b3fc3cefc4422d006dfe4e461b1001f9812c9afb50a2f364d6bf63ce299",
     "precache": true
   },
   {
@@ -913,7 +913,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/audio3/music-player.js",
-    "sha256": "1edf1ad75abadd644f341d1ec1249d121f6115f447c586855c7097866407232c",
+    "sha256": "26d9b7eadeed6ebc2761e9c2ece3af45a0b46eaa11dc1792f8938821fd89b093",
     "precache": true
   },
   {
@@ -1203,12 +1203,12 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/exploration-music-connection.js",
-    "sha256": "6f5b1c4b2f08c379566c28ea4e2970b7706905db134a85af75ae8eed844457e3",
+    "sha256": "e29cf670466db11697f879a823f1208bbded6e378f7a32d18bf56b282eb9b289",
     "precache": true
   },
   {
     "path": "./src/exploration-music-wait.js",
-    "sha256": "6eb86f87e75ecc8870187db9309cb382f3822a8480eb77aee6056b0d8e8cbe99",
+    "sha256": "45821ce0a368b91bae675ad7a3b1ff4bad852579ea4fbc569d90321627200d3d",
     "precache": true
   },
   {
@@ -2248,7 +2248,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/main.js",
-    "sha256": "e1b3ed87d6ba45867f0f9eb45417b6588511dedd3d471fba6301e693470c3bd5",
+    "sha256": "4e990c8fbede309a7cb7833ad713d928ce554fd973dc58d6f0ab5c0a94f61e60",
     "precache": true
   },
   {
@@ -4893,7 +4893,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/runtime-release.generated.js",
-    "sha256": "3f8ff1e8d89e42a9798f7365c31e66f5b83f782f9f2573c606cccf29c68a636c",
+    "sha256": "d80670aff4ea3c2f6e278eb71dedfc9b934167817f61c1bcf2ba1176442862f3",
     "precache": true
   }
 ];

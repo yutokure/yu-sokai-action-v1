@@ -20,9 +20,9 @@
  * ------------------------------------
  * - `retry()` is the user action. It always produces an observable result
  *   (`started`/`joined`/`refused`), increments the gate attempt id when a new
- *   physical attempt is started, joins an attempt that is already in flight
- *   instead of creating a parallel one, and refuses (with a reason) when the
- *   runtime cannot release or reuse an owner.
+ *   physical attempt is started, coalesces duplicate taps to the same retry
+ *   task (not to the old playback request), and refuses with a reason when
+ *   the runtime cannot release or reuse an owner.
  * - `autoRecover()` is the visibility/online/resume path. It may only
  *   continue an attempt that already exists; it never starts a new explicit
  *   attempt for a wait that is still starting or has terminally failed. It
@@ -76,6 +76,7 @@ export const FLOOR_MUSIC_RETRY_REASONS = Object.freeze([
   "foreign-attempt",
   "attempt-in-flight",
   "attempt-expired",
+  "candidate-revision-changed",
   "selection-invalidated",
   "library-unavailable",
   "not-retryable",
@@ -83,7 +84,7 @@ export const FLOOR_MUSIC_RETRY_REASONS = Object.freeze([
 ]);
 
 const RETRYABLE_REFUSALS = new Set([
-  "release-pending", "attempt-expired", "selection-invalidated", "start-refused",
+  "release-pending", "attempt-expired", "candidate-revision-changed", "selection-invalidated", "start-refused",
   "gesture-required", "foreign-attempt"
 ]);
 
@@ -157,19 +158,26 @@ export function createFloorMusicGate({
     const report = (event, detail = {}) => {
       if (typeof onDiagnostic !== "function") return;
       try {
-        // Keep the request (floor-generation request id), the gate's logical
-        // attempt and Audio3's playback request separate. Producers that report
-        // an Audio3 `attemptId` still get a distinct `gateAttemptId`.
+        // Keep the host request, world-generation request, gate attempt,
+        // and Audio3 playback identities separate.
         const { attemptId: detailGateAttemptId, ...rest } = detail;
         const enriched = {
-          requestId: request.requestId ?? null,
-          // A gate report never carries Audio3's attempt id as its own attempt.
-          // Its logical attempt, Audio3's request id and Audio3's attempt id
-          // are separate fields so a failure can be joined to the runtime.
+          ...rest,
+          requestId: rest.requestId ?? request.requestId ?? null,
+          runEpoch: rest.runEpoch ?? owner?.runEpoch ?? request.runEpoch ?? readiness?.runEpoch ?? null,
+          transitionId: rest.transitionId ?? owner?.transitionId ?? request.transitionId ?? readiness?.transitionId ?? null,
+          generationRequestId: rest.generationRequestId ?? owner?.generationRequestId ?? request.generationRequestId
+            ?? readiness?.generationRequestId ?? null,
+          committedFloorId: rest.committedFloorId ?? owner?.committedFloorId ?? request.committedFloorId
+            ?? readiness?.committedFloorId ?? null,
+          reservationId: rest.reservationId ?? owner?.reservationId ?? request.reservationId ?? readiness?.reservationId ?? null,
+          floor: rest.floor ?? request.floor ?? null,
+          outerFloor: rest.outerFloor ?? request.outerFloor ?? null,
+          innerFloor: rest.innerFloor ?? request.innerFloor ?? null,
+          // Keep the gate's logical attempt distinct from both Audio3 ids.
           gateAttemptId: detailGateAttemptId ?? attemptId,
-          playbackRequestId,
-          playbackAttemptId,
-          ...rest
+          playbackRequestId: rest.playbackRequestId ?? playbackRequestId,
+          playbackAttemptId: rest.playbackAttemptId ?? playbackAttemptId
         };
         onDiagnostic(Object.freeze({ event: String(event), at: finiteNumber(now(), 0), ...sanitizeDetail(enriched) }));
       } catch { /* diagnostics can never affect playback */ }
@@ -264,10 +272,7 @@ export function createFloorMusicGate({
     }
 
     function rejectLate(what) {
-      report("late-completion-rejected", {
-        mode, requestId: request.requestId ?? request.generationRequestId ?? null,
-        attemptId, floor: request.floor ?? null, stage: what
-      });
+      report("late-completion-rejected", { mode, attemptId, stage: what });
     }
 
     function ownerIsCurrent() {
@@ -558,8 +563,17 @@ export function createFloorMusicGate({
           });
         }
       } else if (receipt?.outcome === "CANCELLED" && receipt?.reason === "stale-floor-owner") {
-        phase = FLOOR_MUSIC_GATE_PHASES.FAILED;
+        if (commitPending) {
+          phase = FLOOR_MUSIC_GATE_PHASES.STARTING;
+          return publish({ event: "inspect" });
+        }
+        // Only the adapter's live floor receipt proves loss of host ownership.
+        // A runtime refusing one retry alone does not cancel the floor/world.
+        phase = FLOOR_MUSIC_GATE_PHASES.CANCELLED;
         blockedReason = "stale-floor-owner";
+        report("cancelled", { mode, attemptId, floor: request.floor ?? null, reason: blockedReason, hadOwner: true });
+        settle(false, "CANCELLED", blockedReason);
+        return currentView();
       } else {
         phase = FLOOR_MUSIC_GATE_PHASES.WAITING;
       }
@@ -625,11 +639,15 @@ export function createFloorMusicGate({
         rejectLate("retry");
         return refusal("cancelled");
       }
-      if (result?.accepted === false || result?.outcome === "REFUSED" || result?.outcome === "CANCELLED") {
-        return refusal(String(result?.reason || "start-refused"));
+      if (result?.accepted !== true || !["STARTED", "JOINED"].includes(result.outcome)) {
+        // A stale runtime reservation can refuse a retry while the host still
+        // owns this generated Floor. Only a stale host receipt ends the wait.
+        const refused = refusal(result?.reason || "start-refused");
+        if (refused.reason === "stale-floor-owner") inspect();
+        return refused;
       }
-      const joined = result?.joined === true || result?.outcome === "JOINED";
-      const previousAttemptId = playbackRequestId;
+      const joined = result.outcome === "JOINED";
+      const previousRequestId = playbackRequestId;
       retryCount += 1;
       if (joined) retryJoins += 1;
       else attemptId += 1;
@@ -641,7 +659,7 @@ export function createFloorMusicGate({
       phase = joined ? FLOOR_MUSIC_GATE_PHASES.WAITING : FLOOR_MUSIC_GATE_PHASES.STARTING;
       report(joined ? "retry-coalesced" : "retry-started", {
         mode, attemptId, playbackRequestId,
-        previousAttemptId: previousAttemptId ?? null,
+        previousRequestId,
         floor: request.floor ?? null, gesture: Boolean(gesture)
       });
       inspect();
@@ -657,8 +675,13 @@ export function createFloorMusicGate({
         report("retry-logical-join", { mode, attemptId, floor: request.floor ?? null });
         return retryTask.then(result => Object.freeze({ ...result, joined: true }));
       }
-      const task = performRetry({ gesture, unlock });
+      // Publish the latch before calling the adapter: the unlock callback must
+      // run in this gesture turn and can synchronously reenter retry().
+      let resolveTask;
+      let rejectTask;
+      const task = new Promise((resolve, reject) => { resolveTask = resolve; rejectTask = reject; });
       retryTask = task;
+      performRetry({ gesture, unlock }).then(resolveTask, rejectTask);
       return task.finally(() => {
         if (retryTask === task) retryTask = null;
         publish({ event: "retry-settled" });

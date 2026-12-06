@@ -109,7 +109,7 @@ import { maximumRunFloor, runFloorEncounter } from './run-floor-policy.js';
 import { MUGEN_GAMEPLAY_VERSION, mugenFloorGameplay } from './mugen-gameplay.js';
 import { MME_RELEASE_CATALOG, hashWorldCandidates, selectWorldCandidate } from './mme-selector.js';
 import { buildHybridCandidates, availableHybridPackIds, hybridCatalogHash,
-  MME_HYBRID_SCHEMA, commitHybridFloor, validateHybridSave, hybridError } from './mme-hybrid.js';
+  MME_HYBRID_SCHEMA, commitHybridFloor, validateHybridSave, hybridError, hybridOuterFloorAt } from './mme-hybrid.js';
 import { generationVersionForContract } from "./worldgen45/mme-foundation-identity.js";
 import { captureLoadedIdentity, checkpointLoadedIdentityMatches, checkpointGenerationIdentityMatchesRecordedDistribution, dependencyCheckpointCompatibility, dependencyCheckpointGenerationEntry, dependencyGeographyCompatibility, dependencyRunContext, currentPlayableRunContext } from "./worldgen45/mme-dependency-compatibility.js";
 import { fixedDecorationRows } from "./visual3/fixed-decoration-cache.js";
@@ -519,7 +519,8 @@ import {
 import { MusicPlayerRuntime } from "./audio3/music-player.js";
 import { createMusicHostAdapter, musicControlOutcome, musicControlOutcomeMessage, musicLoadingBlocksGameInput } from "./audio3/music-host-adapter.js";
 import { createFloorMusicGate, FLOOR_MUSIC_DECISION_DELAY_MS } from "./audio3/floor-music-gate.js";
-import { createMusicFloorDiagnosticLog } from "./audio3/music-floor-diagnostics.js";
+import { createMusicFloorDiagnosticLog, MUSIC_FLOOR_DIAGNOSTIC_SCHEMA_VERSION,
+  reportMusicFloorDiagnosticToConsole } from "./audio3/music-floor-diagnostics.js";
 import {
   challengeMusicRunMode, settleDurableExplorationMusic
 } from "./exploration-music-wait.js";
@@ -3618,34 +3619,19 @@ const MUSIC_FLOOR_DIAGNOSTIC_LIMIT = 96;
 // the in-game/debug readers.
 const musicFloorDiagnosticLog = createMusicFloorDiagnosticLog({
   limit: MUSIC_FLOOR_DIAGNOSTIC_LIMIT,
-  now: () => globalThis.performance?.now?.() ?? Date.now(),
-  onAlert: row => console.warn("[Yuソーカイ][music]", row)
+  buildId: RUNTIME_BUILD_ID
 });
-// Only these lifecycle milestones are mirrored to the Console. They occur a
-// bounded number of times per Floor transition; per-frame inspection rows stay
-// in the bounded log below and are never printed.
-const MUSIC_FLOOR_CONSOLE_MILESTONES = new Set([
-  "source-prefetch-start",
-  "source-prefetch-ready",
-  "source-prefetch-failed",
-  "source-prefetch-cancelled",
-  "source-prefetch-consumed",
-  "prefetch-requested",
-  "worldgen-start",
-  "worldgen-complete",
-  "worldgen-failed",
-  "playback-attempt-observed",
-  "attempt-start",
-  "attempt-timeout",
-  "attempt-failed",
-  "retry-start",
-  "retry-started",
-  "retry-refused",
-  "cancelled",
-  "late-completion-rejected",
-  "bypassed",
-  "post-commit-technical-fallback"
-]);
+// A regular generation's `floor` is the map-local ordinal. Mugen's outer
+// journey and inner World are separate coordinates, not Audio3 owner IDs.
+function generatedFloorDiagnosticCoordinates() {
+  const floor = state.floor ?? null;
+  if (state.mmeHybridActive) {
+    const session = activeHybridSession();
+    return { floor, innerFloor: session?.current ? floor : null, outerFloor: hybridOuterFloorAt(session, floor) };
+  }
+  const legacyMugen = state.entryMode === "special" && state.specialDungeonId === "mugen";
+  return { floor, outerFloor: legacyMugen ? floor : null };
+}
 function musicFloorDiagnosticSnapshot() {
   const merged = new Map();
   for (const item of [...musicFloorDiagnosticLog.firstFailures(), ...musicFloorDiagnosticLog.snapshot()]) {
@@ -3662,19 +3648,19 @@ function recordMusicFloorDiagnostic(owner = "music", record = null) {
     // Preserved first failures stay visible even after the main ring rotates.
     state.musicFloorDiagnostics = musicFloorDiagnosticSnapshot();
   } catch { /* diagnostics are advisory */ }
-  if (MUSIC_FLOOR_CONSOLE_MILESTONES.has(row.code) || MUSIC_FLOOR_CONSOLE_MILESTONES.has(row.stage)) {
-    try { console.info("[Yuソーカイ][music]", row); } catch { /* console is optional */ }
-  }
+  reportMusicFloorDiagnosticToConsole(row);
   return row;
 }
 // DevTools entry point for bug reports and MOD verification. Read-only: it
 // returns the bounded, path-free diagnostic rows and never controls playback.
 try {
   globalThis.__YU_SOKAI_DIAGNOSTICS__ = Object.freeze({
-    version: 1,
+    version: MUSIC_FLOOR_DIAGNOSTIC_SCHEMA_VERSION,
+    schemaVersion: MUSIC_FLOOR_DIAGNOSTIC_SCHEMA_VERSION,
     musicFloor: musicFloorDiagnosticSnapshot,
-    musicFloorFirstFailures: () => musicFloorDiagnosticLog.firstFailures(),
-    musicFloorStats: () => musicFloorDiagnosticLog.stats()
+    musicFloorFirstFailures: musicFloorDiagnosticLog.firstFailures,
+    musicFloorStats: musicFloorDiagnosticLog.stats,
+    musicFloorCapture: musicFloorDiagnosticLog.capture
   });
 } catch { /* a locked-down scope simply has no console helper */ }
 
@@ -6881,7 +6867,8 @@ const GENERATION_MUSIC_DECISION_DELAY_MS = FLOOR_MUSIC_DECISION_DELAY_MS;
  */
 function beginExplorationMusicWait({
   ui, context = null, startPlayback, finishHost = true, retryable = true,
-  runEpoch = null, floor = null, floorKey = null, mode = "normal", intent = "launch", requestId = null, ownsWait = null
+  runEpoch = null, floor = null, outerFloor = null, innerFloor = null, floorKey = null,
+  mode = "normal", intent = "launch", requestId = null, ownsWait = null
 } = {}) {
   // The wrapper (startup gating, UI view mapping, completion/cancel hooks) is
   // shared with the production-connection tests. Retryability is independent
@@ -6897,6 +6884,8 @@ function beginExplorationMusicWait({
     retryable,
     runEpoch,
     floor,
+    outerFloor,
+    innerFloor,
     floorKey,
     mode,
     intent,
@@ -6907,8 +6896,8 @@ function beginExplorationMusicWait({
 }
 
 function awaitGeneratedFloorMusic(ui, startPlayback, cancelled, finishHost, {
-  runEpoch = null, floor = null, floorKey = null, mode = "normal", intent = "launch", requestId = null,
-  retryable = true
+  runEpoch = null, floor = null, outerFloor = null, innerFloor = null, floorKey = null,
+  mode = "normal", intent = "launch", requestId = null, retryable = true
 } = {}) {
   const generation = activeFloorGenerationContext;
   const wait = beginExplorationMusicWait({
@@ -6919,6 +6908,8 @@ function awaitGeneratedFloorMusic(ui, startPlayback, cancelled, finishHost, {
     retryable,
     runEpoch,
     floor,
+    outerFloor,
+    innerFloor,
     floorKey,
     mode,
     intent,
@@ -7134,6 +7125,7 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
         }
         ui.phase = "generating";
         ui.generationStartedAt ??= performance.now();
+        let diagnosticCoordinates = generatedFloorDiagnosticCoordinates();
         try {
           hostStage = "floor-setup";
           if (state.frameSafety.safeState?.active) throw new Error("Frame safe state entered before floor generation");
@@ -7142,7 +7134,7 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
             stage: "worldgen-start",
             requestId,
             intent,
-            floor: state.floor,
+            ...diagnosticCoordinates,
             runEpoch: musicRunEpoch,
             mode: state.mmeHybridActive ? "mme-hybrid" : state.entryMode === "special" ? "mugen" : "normal",
             candidateTrackId: musicHandoff?.prefetch?.candidateId ?? null
@@ -7154,13 +7146,13 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
             ...(sameFloorRegeneration ? { floorGeneration: previousMap?.floorGeneration } : {})
           }, { generationRequestId: requestId, musicHandoff, onHostStage });
           generatedMap = state.map;
+          diagnosticCoordinates = generatedFloorDiagnosticCoordinates();
           recordMusicFloorDiagnostic("worldgen", {
             stage: "worldgen-complete",
             requestId,
             intent,
-            floor: state.floor,
-            runEpoch: musicRunEpoch,
-            floorKey: canonicalFloorMusicKey()
+            ...diagnosticCoordinates,
+            runEpoch: musicRunEpoch
           });
           hostStage = "visual-readiness";
           if (prepare && !await showMugenStage("visuals")) return null;
@@ -7196,15 +7188,16 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
           }
           break;
         } catch (error) {
+          if (cancelled()) return null;
           recordMusicFloorDiagnostic("worldgen", {
             stage: "worldgen-failed",
             requestId,
             intent,
-            floor: state.floor,
+            ...diagnosticCoordinates,
             runEpoch: musicRunEpoch,
-            reason: String(error?.code || error?.message || "generation-failed").slice(0, 80)
+            reason: "generation-failed",
+            failureCode: error?.code
           });
-          if (cancelled()) return null;
           if (!retryDraft?.(error, { stage: hostStage, logicalWorldId })) throw error;
           if (state.map !== previousMap) {
             await disposeMapVisualResources(state.map, { clearChunks: true });
@@ -7218,6 +7211,7 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
       }
       hostStage = "music-readiness";
       const floorMusicKey = canonicalFloorMusicKey();
+      const musicFloorCoordinates = generatedFloorDiagnosticCoordinates();
       generationContext.musicFloorKey = floorMusicKey;
       if (musicHandoff) {
         // Phase A already started before generation; refresh only the final
@@ -7248,6 +7242,8 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
         waitPolicy.finishHost, {
           runEpoch: musicRunEpoch,
           floor: musicFloorNumber,
+          outerFloor: musicFloorCoordinates.outerFloor,
+          innerFloor: musicFloorCoordinates.innerFloor,
           floorKey: floorMusicKey,
           mode: state.mmeHybridActive ? "mme-hybrid" : state.entryMode === "special" ? "mugen" : "normal",
           intent,
@@ -7274,10 +7270,14 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
           intent,
           outcome: musicWaitResult?.outcome ?? null,
           reason: musicWaitResult?.reason ?? failure.reason ?? null,
+          ...musicFloorCoordinates,
           runEpoch: musicRunEpoch,
           requestId,
+          transitionId: musicWaitResult?.transitionId ?? null,
+          committedFloorId: musicWaitResult?.committedFloorId ?? null,
           gateAttemptId: musicWaitResult?.attemptId ?? null,
-          playbackRequestId: musicWaitResult?.playbackRequestId ?? null
+          playbackRequestId: musicWaitResult?.playbackRequestId ?? null,
+          playbackAttemptId: musicWaitResult?.playbackAttemptId ?? null
         });
         if (failure.action === "ALREADY-RESTORED" || failure.action === "STALE-OWNER") return null;
         // This still-current request failed. Reuse the existing generation
@@ -7327,7 +7327,10 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
           owner: generationContext.musicOwner,
           expectedFloorKey: generationContext.musicFloorKey ?? canonicalFloorMusicKey(),
           mode: "mugen",
-          onDiagnostic: record => recordMusicFloorDiagnostic("mugen", record)
+          onDiagnostic: record => recordMusicFloorDiagnostic("mugen", {
+            ...record, ...musicFloorCoordinates, requestId, runEpoch: musicRunEpoch,
+            transitionId: generationContext.musicOwner.transitionId ?? null
+          })
         });
         const settlement = evaluateDurableMusicSettlement({
           result: musicCommit,
@@ -7341,6 +7344,8 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
             outcome: musicCommit.outcome,
             reason: settlement.reason,
             released: musicCommit.released === true,
+            ...musicFloorCoordinates,
+            requestId,
             runEpoch: musicRunEpoch,
             transitionId: generationContext.musicOwner.transitionId ?? null
           });
@@ -15845,7 +15850,9 @@ function finalizeChallengeMusicPreparation(context, runtime) {
   return context;
 }
 
-async function beginChallengeExplorationMusicWait(context, runtime, { deathRegeneration = false } = {}) {
+async function beginChallengeExplorationMusicWait(context, runtime, {
+  deathRegeneration = false, outerFloor = null, innerFloor = null
+} = {}) {
   if (!context?.pending) throw new TypeError("Challenge music wait requires its preparation context");
   const request = context.pending;
   const musicRun = context.musicRun ?? challengeMusicRunMode({
@@ -15913,6 +15920,8 @@ async function beginChallengeExplorationMusicWait(context, runtime, { deathRegen
         retryable: waitPolicy.retryable,
         runEpoch,
         floor: musicFloor,
+        outerFloor,
+        innerFloor,
         floorKey: musicKey,
         mode: "challenge",
         intent,
@@ -16049,16 +16058,29 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
     publishedMap = generated.map;
     const { runtime } = generated;
     if (!active()) return false;
+    // Challenge's slot floor is the outer visit ordinal. A mixed visit has a
+    // distinct inner World floor; a standard visit has no inner coordinate.
+    const challengeMusicCoordinates = {
+      floor: runtime.slots.floor ?? null,
+      outerFloor: payload.checkpoint.outerFloor ?? null,
+      innerFloor: payload.checkpoint.visit?.innerFloor ?? null
+    };
     // Common music ownership + readiness wait, before the durable commit so a
     // cancel here cannot advance a Floor, spend a reward or hold a lock.
     let musicWait = null;
     try {
       musicWait = await beginChallengeExplorationMusicWait(request.waitContext, runtime, {
-        deathRegeneration: Boolean(deathSequence)
+        deathRegeneration: Boolean(deathSequence),
+        outerFloor: challengeMusicCoordinates.outerFloor,
+        innerFloor: challengeMusicCoordinates.innerFloor
       });
     } catch (error) {
       recordMusicFloorDiagnostic("challenge", {
-        stage: "wait-error", mode: "challenge", reason: String(error?.message || error).slice(0, 80)
+        stage: "wait-error", mode: "challenge", reason: "challenge-wait-error", failureCode: error?.code,
+        ...challengeMusicCoordinates,
+        requestId: request.waitContext?.requestId ?? null,
+        runEpoch: request.waitContext?.musicRunEpoch ?? null,
+        transitionId: request.waitContext?.musicProposalTransitionId ?? null
       });
       // Do not swallow the wait failure: the outer catch owns the generation
       // screen restoration, lock release, candidate disposal and ownership
@@ -16120,7 +16142,12 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
         owner: musicWait.owner,
         expectedFloorKey: musicWait.context?.musicKey ?? null,
         mode: "challenge",
-        onDiagnostic: record => recordMusicFloorDiagnostic("challenge", record)
+        onDiagnostic: record => recordMusicFloorDiagnostic("challenge", {
+          ...record, ...challengeMusicCoordinates,
+          requestId: request.waitContext?.requestId ?? null,
+          runEpoch: musicWait.owner.runEpoch ?? null,
+          transitionId: musicWait.owner.transitionId ?? null
+        })
       });
       const settlement = evaluateDurableMusicSettlement({
         result: musicCommit,
@@ -16134,9 +16161,10 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
           outcome: musicCommit.outcome,
           reason: settlement.reason,
           released: musicCommit.released === true,
+          ...challengeMusicCoordinates,
+          requestId: request.waitContext?.requestId ?? null,
           runEpoch: musicWait.owner.runEpoch,
-          transitionId: musicWait.owner.transitionId ?? null,
-          floor: musicWait.owner.floor ?? null
+          transitionId: musicWait.owner.transitionId ?? null
         });
         // A newer request owns the game: this request may only release its own
         // recording. It must not force the safe-reload screen over the newer
@@ -25733,7 +25761,8 @@ function drawGeneration() {
       : reason === "library-failed" ? t("travel-display.audio-load-failed")
       : reason === "WAITING_FOR_RESOURCE" ? t("travel-display.waiting-for-audio-release")
       : ["gesture-required", "WAITING_FOR_USER"].includes(reason) ? t("travel-display.audio-permission-required")
-      : ui.musicError || (receipt?.outcome === "FAILED" ? t("travel-display.user-audio-failed") : t("travel-display.waiting-for-audio"));
+      : receipt?.outcome === "FAILED" || reason === "music-start-failed" || ui.musicError
+        ? t("travel-display.user-audio-failed") : t("travel-display.waiting-for-audio");
     drawFittedText(message, 640, 345, 770, 18, 12, "#ffe29a", "center");
     // A refused retry must say why it cannot continue instead of doing nothing.
     const retryReason = ui.musicRetry?.blockedReason;

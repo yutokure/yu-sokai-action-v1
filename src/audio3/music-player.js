@@ -1090,7 +1090,12 @@ export class MusicPlayerRuntime {
   acceptCatalogSnapshot(snapshot, { force = false, beforePublish = null } = {}) {
     const revision = Math.max(0, Number(snapshot?.revision) || 0);
     if (!force && revision < this.catalogPersistedRevision) return false;
-    if (!force && this.catalogSnapshotInitialized && revision === this.catalogPersistedRevision) return false;
+    if (!force && this.catalogSnapshotInitialized && revision === this.catalogPersistedRevision) {
+      // Another reader can publish this revision before the writer receives
+      // its successful CAS receipt. Only the writer may reconcile the lease.
+      beforePublish?.(this.catalogSnapshotTracks(snapshot), true);
+      return false;
+    }
 
     const tracks = this.catalogSnapshotTracks(snapshot);
     beforePublish?.(tracks);
@@ -1474,7 +1479,7 @@ export class MusicPlayerRuntime {
     return rejection === null;
   }
 
-  pendingOwnerRejection(pending, attemptId, scope) {
+  pendingOwnerRejection(pending, attemptId, scope, publishedSource = null) {
     if (this.disposed) return { reason: "disposed" };
     if (!pending || this.pendingPlayback !== pending) return { reason: "pending-instance-mismatch" };
     if (pending.attempt !== attemptId) return { reason: "attempt-id-mismatch", expectedId: attemptId, actualId: pending.attempt };
@@ -1488,7 +1493,7 @@ export class MusicPlayerRuntime {
     const reservation = pending.floorNavigationReservationId == null
       ? null : this.floorNavigationReservations.get(String(pending.floorNavigationReservationId));
     if (pending.floorNavigationReservationId != null) {
-      const rejection = this.floorNavigationReservationRejection(reservation, pending);
+      const rejection = this.floorNavigationReservationRejection(reservation, pending, publishedSource);
       if (rejection) return rejection;
     } else if (String(this.settings.currentTrackId) !== String(pending.trackId)) return { reason: "selection-track-mismatch" };
     if (pending.confirmedFloorKey != null && String(pending.confirmedFloorKey) !== String(this.lastFloorKey)) return { reason: "floor-key-mismatch" };
@@ -1507,7 +1512,7 @@ export class MusicPlayerRuntime {
     return this.floorNavigationReservationRejection(reservation, pending) === null;
   }
 
-  floorNavigationReservationRejection(reservation, pending = null) {
+  floorNavigationReservationRejection(reservation, pending = null, publishedSource = null) {
     if (!reservation) return { reason: "reservation-missing" };
     if (reservation.cancelled) return { reason: "reservation-cancelled" };
     if (reservation.state === "BYPASSED" || reservation.state === "DISCARDED") return { reason: "reservation-state-invalid" };
@@ -1530,8 +1535,9 @@ export class MusicPlayerRuntime {
     if (!track || track.deleted === true || track.tombstoneAt != null) return { reason: "candidate-unavailable" };
     const sourceRevision = Math.max(0, Number(track.sourceRevision) || 0);
     const cacheEpoch = Math.max(0, Number(track.cacheEpoch) || 0);
-    if (sourceRevision !== reservation.sourceRevision) return { reason: "source-revision-mismatch", expectedId: reservation.sourceRevision, actualId: sourceRevision };
-    if (cacheEpoch !== reservation.cacheEpoch) return { reason: "cache-epoch-mismatch", expectedId: reservation.cacheEpoch, actualId: cacheEpoch };
+    const expectedSource = publishedSource ?? reservation;
+    if (sourceRevision !== expectedSource.sourceRevision) return { reason: "source-revision-mismatch", expectedId: expectedSource.sourceRevision, actualId: sourceRevision };
+    if (cacheEpoch !== expectedSource.cacheEpoch) return { reason: "cache-epoch-mismatch", expectedId: expectedSource.cacheEpoch, actualId: cacheEpoch };
     return null;
   }
 
@@ -3252,15 +3258,16 @@ export class MusicPlayerRuntime {
     const fileIdentity = resolved.file ? loudnessSourceIdentityFor(track, { file: resolved.file }) : null;
     const canAdopt = reservation && (!resolved.file || (fileIdentity
       && loudnessSourceIdentitiesEqual(fileIdentity, resolved.sourceIdentity)));
-    const adopt = canAdopt ? (previous, patched, nextIdentity) => {
+    const adopt = canAdopt ? (previous, patched, nextIdentity, alreadyPublished) => {
+      const publishedSource = alreadyPublished ? patched : null;
       const published = pending.committedHandle != null && this._handle === pending.committedHandle
         && this.activeSourceLease === pending.sourceLease && this.isHandleAlive(this._handle)
         && !this.pendingPlayback && this.operationEpoch === pending.operationEpoch
         && this.playGeneration === pending.generation && this.playbackDemand?.id === pending.demandId
         && this.lastFloorKey === pending.confirmedFloorKey
-        && this.floorNavigationReservationIsLive(reservation, pending);
+        && !this.floorNavigationReservationRejection(reservation, pending, publishedSource);
       if (signal?.aborted || this.disposed || this.floorNavigationReservations.get(reservation.id) !== reservation
-        || (!published && !this.pendingOwnerIsLive(pending, attempt, scope))
+        || (!published && this.pendingOwnerRejection(pending, attempt, scope, publishedSource))
         || previous.sourceRevision !== reservation.sourceRevision || previous.cacheEpoch !== reservation.cacheEpoch
         || patched.sourceRevision !== previous.sourceRevision + 1 || patched.cacheEpoch !== previous.cacheEpoch + 1
         || (nextIdentity.known ? !loudnessSourceIdentitiesEqual(patched.sourceIdentity, nextIdentity)
@@ -3280,9 +3287,24 @@ export class MusicPlayerRuntime {
       }
       return true;
     } : null;
-    pending.trackWork(this.registerForegroundCleanup(
-      this.updateResolvedTrackMetadata(track, resolved, { signal, adopt })
-    ));
+    const update = this.updateResolvedTrackMetadata(track, resolved, { signal, adopt });
+    if (adopt) {
+      pending.sourceMetadataUpdate = update;
+      const clear = () => { if (pending.sourceMetadataUpdate === update) pending.sourceMetadataUpdate = null; };
+      update.then(clear, clear);
+    }
+    pending.trackWork(this.registerForegroundCleanup(update));
+  }
+
+  async waitForOwnSourceMetadata(pending, signal) {
+    if (!pending.sourceMetadataUpdate) return;
+    const reservation = this.floorNavigationReservations.get(String(pending.floorNavigationReservationId));
+    const reason = this.floorNavigationReservationRejection(reservation, pending)?.reason;
+    if (reason !== "source-revision-mismatch" && reason !== "cache-epoch-mismatch") return;
+    // No wait on the ordinary path; only a published source mismatch while
+    // this request's CAS is outstanding can need its transaction receipt.
+    const update = pending.sourceMetadataUpdate;
+    await this.awaitPendingPlaybackOperation(pending, () => update, signal);
   }
 
   async tracePendingNormalization(pending, track, resolved, signal) {
@@ -3339,6 +3361,7 @@ export class MusicPlayerRuntime {
       this.settings.normalization?.enabled && track?.loudnessAnalysis
     );
     pending.resolved = resolved;
+    if (pending.sourceMetadataUpdate) await this.waitForOwnSourceMetadata(pending, signal);
     const liveTrack = this.trackById.get(String(track.id)) ?? track;
     const lease = createSourceLease(liveTrack, resolved);
     pending.sourceLease = lease;
@@ -3441,9 +3464,17 @@ export class MusicPlayerRuntime {
           ? () => this.catalogPendingFieldOverlays.delete(String(current.id))
           : null,
         beforePublish: !invalidatesUnknownNativeIdentity && adopt
-          ? tracks => {
+          ? (tracks, alreadyPublished = false) => {
             const patched = tracks.find(item => String(item.id) === String(current.id));
-            if (patched) adopt(previous, patched, nextIdentity);
+            if (!patched) return;
+            const live = this.trackById.get(String(current.id));
+            // Equal global revision alone is not proof. The same track record
+            // must carry this successful transaction's per-record revisions.
+            if (alreadyPublished && (!live || !Number.isSafeInteger(patched.trackRevision)
+              || !Number.isSafeInteger(patched.catalogRevision) || live.trackRevision !== patched.trackRevision
+              || live.catalogRevision !== patched.catalogRevision || live.sourceRevision !== patched.sourceRevision
+              || live.cacheEpoch !== patched.cacheEpoch)) return;
+            adopt(previous, patched, nextIdentity, alreadyPublished);
           }
           : null
       });
@@ -4873,6 +4904,7 @@ export class MusicPlayerRuntime {
         error.code ||= "music-track-error";
         throw error;
       }
+      if (pending.sourceMetadataUpdate) await this.waitForOwnSourceMetadata(pending, controller.signal);
       if (!this.pendingOwnerIsLive(pending, attempt, scope, "post-play-owner-rejected")) {
         this.trackStaleHandleCleanup(handle, "stale-or-dead-after-play", {
           pending, url: resolved?.url, needsRevoke: Boolean(resolved?.needsRevoke), trackId: track.id, generation: pending.generation

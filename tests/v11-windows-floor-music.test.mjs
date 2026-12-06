@@ -22,7 +22,7 @@ async function waitFor(predicate, label) {
 const originalIdentity = { known: true, size: 4, lastModified: 11, kind: "native-file" };
 const currentIdentity = { known: true, size: 9, lastModified: 12, kind: "native-file" };
 
-async function fixture(t, { identity = currentIdentity, normalization = true, beforeFloorCommit = null } = {}) {
+async function fixture(t, { identity = currentIdentity, normalization = true, beforeFloorCommit = null, holdReceipt = false } = {}) {
   const repository = new MemoryMusicLibraryRepository();
   const target = "track-8eacf9c67748fc8c";
   const previous = "track-deb0dba2166d07e0";
@@ -40,12 +40,18 @@ async function fixture(t, { identity = currentIdentity, normalization = true, be
   await repository.saveSettings({ enabled: true, currentTrackId: previous, changeOnFloor: true, normalization: { enabled: normalization } });
   const persistStarted = deferred();
   const allowPersist = deferred();
+  const durable = deferred();
+  const returnReceipt = deferred();
   const allowPlay = deferred();
   const update = repository.updateTracks.bind(repository);
   repository.updateTracks = async (patches, options) => {
     if (patches.some(patch => patch.id === target && patch.sourceIdentity)) {
       persistStarted.resolve();
       await allowPersist.promise;
+      const receipt = await update(patches, options);
+      durable.resolve();
+      if (holdReceipt) await returnReceipt.promise;
+      return receipt;
     }
     return update(patches, options);
   };
@@ -73,7 +79,7 @@ async function fixture(t, { identity = currentIdentity, normalization = true, be
       }
     })
   });
-  t.after(async () => { allowPersist.resolve(); allowPlay.resolve(); await runtime.dispose(); });
+  t.after(async () => { allowPersist.resolve(); returnReceipt.resolve(); allowPlay.resolve(); await runtime.dispose(); });
   await runtime.initialize();
   const adapter = createMusicHostAdapter({ runtime });
   adapter.beginRun();
@@ -88,7 +94,7 @@ async function fixture(t, { identity = currentIdentity, normalization = true, be
     assert.equal(commit.outcome, "WAITING");
     await waitFor(() => calls.some(call => call.url.endsWith(target)), "candidate entered backend.play");
   }
-  return { runtime, adapter, repository, commit, proposal, rows, calls, target, previous, floorKey, allowPersist, allowPlay, persistStarted, update };
+  return { runtime, adapter, repository, commit, proposal, rows, calls, target, previous, floorKey, allowPersist, allowPlay, persistStarted, durable, returnReceipt, update };
 }
 
 for (const [label, options] of [
@@ -111,6 +117,23 @@ for (const [label, options] of [
     assert.equal(runtime.settings.currentTrackId, target);
   });
 }
+
+test("W11-03: a catalog refresh before the successful CAS receipt does not revoke its owner", async t => {
+  const { runtime, adapter, proposal, rows, target, floorKey, allowPersist, allowPlay, durable, returnReceipt } = await fixture(t, { holdReceipt: true });
+  const pending = runtime.pendingPlayback;
+  allowPersist.resolve();
+  await durable.promise;
+  await runtime.refreshCatalogFromRepository();
+  assert.equal(runtime.trackById.get(target).sourceRevision, 1);
+  allowPlay.resolve();
+  await waitFor(() => rows.some(row => row.stage === "media-start" && row.requestId === pending.id), "backend completed before the CAS receipt");
+  const owner = { floorKey, transitionId: proposal.transitionId, reservationId: proposal.navigationReservationId };
+  assert.equal(adapter.floorPlaybackReadiness(owner).outcome, "WAITING");
+  returnReceipt.resolve();
+  assert.equal(await pending.promise, true);
+  assert.equal(runtime.activeSourceLease.sourceRevision, 1);
+  assert.equal(adapter.finishFloorPlayback(owner), true);
+});
 
 test("W11-03: late own metadata publication preserves readiness of the committed handle", async t => {
   const { runtime, adapter, proposal, rows, target, floorKey, allowPersist, allowPlay, persistStarted } = await fixture(t);

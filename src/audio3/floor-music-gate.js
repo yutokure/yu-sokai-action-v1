@@ -511,8 +511,12 @@ export function createFloorMusicGate({
         return currentView();
       }
       readiness = receipt;
-      playbackRequestId = finiteNumber(receipt?.requestId, playbackRequestId);
-      playbackAttemptId = finiteNumber(receipt?.attemptId, playbackAttemptId);
+      const observedRequestId = finiteNumber(receipt?.requestId, null);
+      if (observedRequestId != null) {
+        if (observedRequestId !== playbackRequestId) playbackAttemptId = null;
+        playbackRequestId = observedRequestId;
+        playbackAttemptId = finiteNumber(receipt?.attemptId, playbackAttemptId);
+      }
       if (playbackRequestId != null && playbackRequestId !== lastObservedRequestId) {
         lastObservedRequestId = playbackRequestId;
         // Exactly one row per new playback attempt. The deadline belongs to
@@ -653,6 +657,7 @@ export function createFloorMusicGate({
       else attemptId += 1;
       attemptStartedAt = finiteNumber(now(), 0);
       playbackRequestId = finiteNumber(result?.attemptId, playbackRequestId);
+      if (playbackRequestId !== previousRequestId) playbackAttemptId = null;
       blockedReason = null;
       failure = null;
       lastFailureReport = null;

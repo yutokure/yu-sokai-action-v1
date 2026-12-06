@@ -1084,7 +1084,9 @@ export function createMusicHostAdapter({
     // The active handle and reservation can agree with one another while both
     // refer to an older catalog revision. This is retryable for the same Floor,
     // but cannot be published as ready or turn into a sticky selection refusal.
-    if (floorSourceRevisionChanged(target)) return receipt(false, "FAILED", "candidate-revision-changed");
+    if (floorSourceRevisionChanged(target) && !ownedPending?.sourceMetadataUpdate) {
+      return receipt(false, "FAILED", "candidate-revision-changed");
+    }
     if (ownedPending && ["loading", "waiting", "recoverable"].includes(ownedPending.state)) {
       return receipt(false, "WAITING", ownedPending.waitingReason || "WAITING_FOR_SOURCE");
     }

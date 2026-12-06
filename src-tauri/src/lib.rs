@@ -1,4 +1,5 @@
 mod bundled_mods;
+mod developer_console;
 #[cfg(windows)]
 mod fm07_attestation;
 mod music_stream;
@@ -77,6 +78,7 @@ pub fn run() {
         bundled_mods::read_bundled_mod_file,
         bundled_mods::bundled_build_info,
         bundled_mods::probe_bundled_asset,
+        developer_console::open_developer_console,
         music_stream::scan_music_folder,
         music_stream::register_music_folder,
         music_stream::cancel_music_folder_job,

@@ -38,8 +38,10 @@ export function createFloorMusicStarter({
     onOwner?.(owner);
     if (bypass) {
       adapter.setBypass(floor, { transitionId, proposed: true });
-    } else if ((!handoffTransitionId || intent === "next-world") && transitionId != null) {
-      adapter.prepareFloorTransition(transitionId, { floorKey, floor, modal: false }).catch(() => {});
+    } else if (transitionId != null) {
+      // Phase A only. This must finish before the deferred commit below; the
+      // call is synchronous and never waits for the source.
+      adapter.prefetchFloorTransition(transitionId, { floorKey, floor });
     }
     const commit = adapter.floorCommitted(floorKey, {
       ...owner, floor, source, modal: false, deferPlaying: true
@@ -55,18 +57,19 @@ export function createChallengeFloorMusicStarter({
   floor,
   requestId,
   intent = "launch",
+  handoffTransitionId = null,
   onOwner = null
 } = {}) {
   if (!adapter) throw new TypeError("Challenge floor music starter requires the host adapter");
   return bypass => {
-    const transitionId = adapter.proposeFloorTransition({
+    const transitionId = handoffTransitionId ?? adapter.proposeFloorTransition({
       source: "challenge", intent, floorKey, floor, generationRequestId: requestId
     })?.transitionId ?? null;
     const owner = Object.freeze({ runEpoch, transitionId, generationRequestId: requestId });
     onOwner?.(owner);
     if (bypass && floor != null) adapter.setBypass(floor, { transitionId, proposed: true });
     else if (transitionId != null) {
-      adapter.prepareFloorTransition(transitionId, { floorKey, floor, modal: false }).catch(() => {});
+      adapter.prefetchFloorTransition(transitionId, { floorKey, floor });
     }
     const commit = adapter.floorCommitted(floorKey, {
       ...owner, floor, source: "challenge", modal: false, deferPlaying: true

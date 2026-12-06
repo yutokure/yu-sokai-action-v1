@@ -670,33 +670,58 @@ export function createMusicHostAdapter({
     return record.publicRecord;
   }
 
-  async function prepareFloorTransition(transitionId, { floorKey = null, floor = null, modal = true } = {}) {
+  /**
+   * Phase A entry: update the proposed Floor identity and ask Audio3 to
+   * prefetch the candidate source only.
+   *
+   * This replaces the old `prepareFloorTransition` contract. It never starts a
+   * playback attempt, never starts the 60-second attempt deadline and never
+   * produces a WAITING receipt. It is safe to call before world generation.
+   */
+  function prefetchFloorTransition(transitionId, { floorKey = null, floor = null } = {}) {
     const proposal = proposals.get(Number(transitionId));
     if (!proposal || proposal.state !== "PROPOSED" || proposal.runEpoch !== runEpoch || isTerminal()) {
-      lastHostOutcome = "CANCELLED";
-      return Object.freeze({ outcome: "CANCELLED", reason: "stale-transition" });
+      return Object.freeze({ outcome: "CANCELLED", reason: "stale-transition", transitionId: Number(transitionId) || null });
     }
     updateFloorTransitionProposal(proposal.transitionId, { floorKey, floor });
-    syncRuntimeFacts();
     if (!proposal.bypassCandidate && isBypassed(proposal.proposedFloor)) proposal.bypassCandidate = true;
-    if (proposal.bypassCandidate) return Object.freeze({ outcome: "BYPASSED", transitionId: proposal.transitionId, runEpoch });
-    if (!proposal.navigationReservationId) {
-      const outcome = !runtime.settings?.enabled && !runtime.desiredEnabled ? "OFF" : "FAILED";
-      lastHostOutcome = outcome;
-      return Object.freeze({ outcome, transitionId: proposal.transitionId, runEpoch });
+    if (proposal.bypassCandidate) {
+      proposal.prefetch = Object.freeze({ outcome: "BYPASSED", reason: "floor-bypass" });
+      proposal.publicRecord = Object.freeze({ ...proposal });
+      return Object.freeze({ outcome: "BYPASSED", transitionId: proposal.transitionId, runEpoch, reservationId: proposal.navigationReservationId ?? null });
     }
-    const result = await runtime.prepareFloorNavigationReservation?.(proposal.navigationReservationId, { modal });
-    const outcome = HOST_OUTCOMES.has(String(result?.outcome || "")) ? result.outcome : "FAILED";
-    if (proposals.get(proposal.transitionId) !== proposal) return result;
-    proposal.hostOutcome = outcome;
-    proposal.sourceLeaseReady = Boolean(result?.sourceLease);
-    proposal.sourceTransport = result?.sourceLease?.transport || null;
-    proposal.preparationOwner = result?.owner || null;
+    if (!(runtime.settings?.enabled || runtime.desiredEnabled)) {
+      proposal.prefetch = Object.freeze({ outcome: "OFF", reason: "music-off" });
+      proposal.publicRecord = Object.freeze({ ...proposal });
+      return Object.freeze({ outcome: "OFF", transitionId: proposal.transitionId, runEpoch, reservationId: proposal.navigationReservationId ?? null });
+    }
+    if (!proposal.navigationReservationId) {
+      proposal.prefetch = Object.freeze({ outcome: "FAILED", reason: "missing-navigation-reservation" });
+      proposal.publicRecord = Object.freeze({ ...proposal });
+      reportFloorDiagnostic("prefetch-unavailable", {
+        transitionId: proposal.transitionId, runEpoch, reason: "missing-navigation-reservation"
+      });
+      return Object.freeze({ outcome: "FAILED", reason: "missing-navigation-reservation", transitionId: proposal.transitionId, runEpoch });
+    }
+    const prefetch = runtime.prefetchFloorNavigationSource(proposal.navigationReservationId);
+    proposal.prefetch = prefetch;
     proposal.publicRecord = Object.freeze({ ...proposal });
-    lastHostOutcome = outcome;
-    publishPolicy();
-    return Object.freeze({ ...result, outcome, transitionId: proposal.transitionId, runEpoch });
+    reportFloorDiagnostic("prefetch-requested", {
+      transitionId: proposal.transitionId,
+      runEpoch,
+      reservationId: proposal.navigationReservationId,
+      candidateTrackId: prefetch?.candidateId ?? null,
+      outcome: prefetch?.outcome ?? null
+    });
+    return Object.freeze({
+      outcome: prefetch?.outcome ?? "PREFETCHING",
+      transitionId: proposal.transitionId,
+      runEpoch,
+      reservationId: proposal.navigationReservationId,
+      candidateId: prefetch?.candidateId ?? null
+    });
   }
+
 
   function bindFloorGeneration(transitionId, generationRequestId) {
     const proposal = proposals.get(Number(transitionId));
@@ -935,10 +960,16 @@ export function createMusicHostAdapter({
       floorKey: committedFloorKey,
       floor: committedFloor?.floor ?? null,
       reservationId: deferredFloor?.reservationId ?? null,
+      candidateId: deferredFloor?.candidateId ?? null,
+      prefetchState: runtime.floorNavigationPrefetchState?.(deferredFloor?.reservationId) ?? null,
       // The attempt identity is what the exploration-start UI and the
-      // diagnostics use to distinguish a joined attempt from a new one.
+      // diagnostics use to distinguish a new attempt from an old one.
       requestId: runtime.pendingPlayback?.id ?? null,
-      attemptId: runtime.pendingPlayback?.attempt ?? null
+      attemptId: runtime.pendingPlayback?.attempt ?? null,
+      deadlineAt: runtime.pendingPlayback?.deadlineAt ?? null,
+      deadlineRemainingMs: runtime.pendingPlayback == null || !Number.isFinite(Number(runtime.pendingPlayback.deadlineAt))
+        ? null
+        : Math.max(0, Number(runtime.pendingPlayback.deadlineAt) - runtime.monotonicNow())
     });
     if (!ownsFloorPlayback(owner)) return receipt(false, "CANCELLED", "stale-floor-owner");
     if (isBypassed(committedFloor.floor)) return receipt(true, "BYPASSED", "floor-bypass");
@@ -947,7 +978,13 @@ export function createMusicHostAdapter({
     if (runtime.userPaused) return receipt(true, "PAUSED", "user-paused");
     if (deferredFloor?.outcome === "selection-invalidated") return receipt(false, "FAILED", "selection-invalidated");
     const pending = runtime.pendingPlayback;
-    if (pending && (!deferredFloor || pending.floorTransitionId === deferredFloor.transitionId)) {
+    // Only the request that belongs to *this* deferred Floor may hold the wait
+    // in WAITING. A manual selection or another transition's attempt must not
+    // leave the gate waiting until its own unrelated deadline expires.
+    const pendingMatches = Boolean(pending && deferredFloor
+      && pending.floorNavigationReservationId != null
+      && String(pending.floorNavigationReservationId) === String(deferredFloor.reservationId));
+    if (pendingMatches) {
       return receipt(false, "WAITING", pending.waitingReason || "WAITING_FOR_SOURCE");
     }
     const media = liveUserMediaFacts();
@@ -960,6 +997,12 @@ export function createMusicHostAdapter({
     const resume = runtime.publicResumeOutcome?.() || runtime.resumeOutcome;
     if (media.alive && candidateMatches && ["WAITING_FOR_USER", "WAITING_FOR_RESOURCE", "RESUMING"].includes(resume?.status)) {
       return receipt(false, "WAITING", resume.status, media);
+    }
+    if (pending && !pendingMatches) {
+      // A different owner is playing. It is not this Floor's attempt and it
+      // must not be treated as an in-progress wait that the user can only
+      // escape through the bypass.
+      return receipt(false, "FAILED", "foreign-attempt", media);
     }
     return receipt(false, "FAILED", runtime.lastError || deferredFloor?.outcome || "music-start-failed", media);
   }
@@ -1523,7 +1566,7 @@ export function createMusicHostAdapter({
     setBypass,
     clearBypassForUserAction,
     proposeFloorTransition,
-    prepareFloorTransition,
+    prefetchFloorTransition,
     bindFloorGeneration,
     updateFloorTransitionProposal,
     abortFloorTransition,

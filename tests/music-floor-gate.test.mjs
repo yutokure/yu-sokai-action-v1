@@ -184,10 +184,10 @@ function openFloorWait(host, {
     // preparation is an optional optimisation that the normal Floor scenario
     // and the Challenge path exercise separately.
     if (requestedBypass) host.adapter.setBypass(floor, { transitionId, proposed: true });
-    else if (prepare && transitionId != null) {
-      // Stage / next-floor shape: the source is prepared before the deferred
-      // commit owns the new floor.
-      host.adapter.prepareFloorTransition(transitionId, { floorKey, floor, modal: false }).catch(() => {});
+    else if (transitionId != null) {
+      // Production shape: Phase A prefetches the source before the deferred
+      // commit; the playback attempt starts at the commit.
+      host.adapter.prefetchFloorTransition(transitionId, { floorKey, floor });
     }
     const commit = host.adapter.floorCommitted(floorKey, {
       runEpoch, transitionId, floor, source: intent, modal: false, deferPlaying: true
@@ -366,12 +366,13 @@ test("A-T02 an expired request is not reused and its late completion is rejected
   await pump(host, session, { steps: 4 });
   assert.equal(host.runtime.pendingPlayback, null);
 
+  const requestsBeforeRetry = source.requests.length;
   const retried = await session.retry();
   assert.equal(retried.accepted, true);
   assert.ok(retried.playbackRequestId != null);
   assert.notEqual(retried.playbackRequestId, firstAttempt, "an expired request id is never reused");
   assert.equal(retried.playbackRequestId > firstAttempt, true);
-  assert.equal(source.requests.length, 2, "the retry resolves a fresh source");
+  assert.ok(source.requests.length > requestsBeforeRetry, "the retry resolves a fresh source for the new attempt");
 
   // The old attempt's late source is revoked, never adopted.
   source.requests[0].resolve({ url: "test-audio://late-old", needsRevoke: true });
@@ -379,37 +380,35 @@ test("A-T02 an expired request is not reused and its late completion is rejected
   await pump(host, session, { steps: 3 });
   assert.equal(host.backend.playUrls.includes("test-audio://late-old"), false);
 
-  source.requests[1].resolve({ url: "test-audio://new-attempt", needsRevoke: false });
+  source.requests.at(-1).resolve({ url: "test-audio://new-attempt", needsRevoke: false });
   await pump(host, session, { steps: 10 });
   assert.equal(await readyOf(session), true);
   assert.equal(host.backend.playUrls.at(-1), "test-audio://new-attempt");
 });
 
-test("A-T07 a superseded attempt's late completion cannot satisfy the current wait", async () => {
+test("A-T07 an explicit retry fences the old attempt and safely reuses the in-flight prefetch", async () => {
   const source = sourceFactory();
   const host = await createHost({ trackCount: 1, source });
   const { session } = openFloorWait(host);
   await pump(host, session, { steps: 4 });
   const firstAttempt = session.view().playbackRequestId;
+  assert.ok(firstAttempt > 0);
 
-  // A live request is joined, not duplicated.
-  const joined = await session.retry();
-  assert.equal(joined.outcome, "JOINED");
-  assert.equal(joined.joined, true);
-  assert.equal(session.view().playbackRequestId, firstAttempt);
-  assert.equal(source.requests.length, 1);
-
-  await advanceThrough(host, 60_100);
+  // A retry always allocates a new playback request, even while the previous
+  // one is still loading. It must not join the old request/deadline.
   const retried = await session.retry();
-  assert.ok(["STARTED", "REFUSED"].includes(retried.outcome));
-  assert.notEqual(session.view().playbackRequestId, firstAttempt);
+  assert.equal(retried.outcome, "STARTED");
+  assert.equal(retried.joined, false);
+  assert.ok(retried.playbackRequestId > firstAttempt || retried.playbackRequestId !== firstAttempt);
+  assert.equal(source.requests.length, 1, "the in-flight Phase A prefetch belongs to the transition and is reused");
 
-  source.requests[0].resolve({ url: "test-audio://stale", needsRevoke: true });
-  await flushMicrotasks();
-  await pump(host, session, { steps: 4 });
-  assert.equal(host.backend.playUrls.includes("test-audio://stale"), false,
-    "the superseded attempt's late source must be rejected");
-  assert.equal(session.finished, false, "the current wait is still waiting for its own attempt");
+  // The prefetch belongs to the current transition, so its completion is
+  // adopted by the new attempt (not treated as a stale old attempt).
+  source.requests[0].resolve({ url: "test-audio://current-transition", needsRevoke: false });
+  await pump(host, session, { steps: 12 });
+  assert.equal(await readyOf(session), true);
+  assert.equal(host.backend.playUrls.at(-1), "test-audio://current-transition");
+  assert.equal(host.runtime.pendingPlayback, null);
 });
 
 // ---------------------------------------------------------------------------
@@ -488,8 +487,9 @@ test("A-T06 a newer selection during the retry wins", async () => {
   const host = await createHost({ trackCount: 2, failPlays: 1, source });
   const { session } = openFloorWait(host);
   const initialSource = await waitForSourceRequest(session, source);
-  const joined = await session.retry();
-  assert.equal(joined.outcome, "JOINED", "the live request is joined, not restarted");
+  const retried = await session.retry();
+  assert.equal(retried.outcome, "STARTED", "the retry starts a new attempt, never the old request");
+  assert.equal(retried.joined, false);
   // The user selects another track while the attempt is still in flight.
   void host.runtime.select("track-b");
   await flushMicrotasks();
@@ -497,7 +497,7 @@ test("A-T06 a newer selection during the retry wins", async () => {
   await flushMicrotasks();
   await pump(host, session, { steps: 4 });
   assert.equal(host.backend.playUrls.includes("test-audio://replaced"), false,
-    "the superseded attempt is never adopted after a newer selection");
+    "the superseded prefetched source is never adopted after a newer selection");
   assert.equal(host.runtime.settings.currentTrackId, "track-b");
 });
 

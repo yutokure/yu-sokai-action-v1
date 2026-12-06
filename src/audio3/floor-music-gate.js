@@ -150,6 +150,7 @@ export function createFloorMusicGate({
     let disposed = false;
     let failure = null;
     let lastFailureReport = null;
+    let lastObservedRequestId = null;
     let resolveWait = null;
     const waitPromise = new Promise(resolve => { resolveWait = resolve; });
 
@@ -193,6 +194,9 @@ export function createFloorMusicGate({
         floor: finiteNumber(request.floor, null),
         attemptId,
         playbackRequestId,
+        playbackAttemptId,
+        attemptDeadlineAt: finiteNumber(readiness?.deadlineAt, null),
+        attemptDeadlineRemainingMs: finiteNumber(readiness?.deadlineRemainingMs, null),
         attemptElapsedMs: attemptElapsed(),
         elapsedMs: elapsed(),
         decisionDelayMs: decisions,
@@ -244,6 +248,9 @@ export function createFloorMusicGate({
         reason: reason == null ? null : String(reason),
         attemptId,
         playbackRequestId,
+        playbackAttemptId,
+        attemptDeadlineAt: finiteNumber(readiness?.deadlineAt, null),
+        attemptDeadlineRemainingMs: finiteNumber(readiness?.deadlineRemainingMs, null),
         runEpoch: owner?.runEpoch ?? request.runEpoch ?? null,
         transitionId: owner?.transitionId ?? request.transitionId ?? null,
         generationRequestId: owner?.generationRequestId ?? request.generationRequestId ?? null,
@@ -294,6 +301,10 @@ export function createFloorMusicGate({
             return;
           }
           commitPending = false;
+          // The formal playback attempt starts when the Floor transition
+          // commits, not when this gate was opened. The 3-second decision
+          // window therefore also starts here.
+          attemptStartedAt = finiteNumber(now(), 0);
           inspect();
         }, error => {
           commitPending = false;
@@ -497,6 +508,19 @@ export function createFloorMusicGate({
       readiness = receipt;
       playbackRequestId = finiteNumber(receipt?.requestId, playbackRequestId);
       playbackAttemptId = finiteNumber(receipt?.attemptId, playbackAttemptId);
+      if (playbackRequestId != null && playbackRequestId !== lastObservedRequestId) {
+        lastObservedRequestId = playbackRequestId;
+        // Exactly one row per new playback attempt. The deadline belongs to
+        // Audio3 and starts only after the Floor transition commits.
+        report("playback-attempt-observed", {
+          mode,
+          attemptId,
+          playbackAttemptId: receipt?.attemptId ?? null,
+          deadlineAt: finiteNumber(receipt?.deadlineAt, null),
+          deadlineRemainingMs: finiteNumber(receipt?.deadlineRemainingMs, null),
+          floor: request.floor ?? null
+        });
+      }
       if (receipt?.ready) {
         const completed = finishHost ? adapter.finishFloorPlayback(owner) : true;
         if (completed) {
@@ -605,6 +629,7 @@ export function createFloorMusicGate({
         return refusal(String(result?.reason || "start-refused"));
       }
       const joined = result?.joined === true || result?.outcome === "JOINED";
+      const previousAttemptId = playbackRequestId;
       retryCount += 1;
       if (joined) retryJoins += 1;
       else attemptId += 1;
@@ -614,8 +639,9 @@ export function createFloorMusicGate({
       failure = null;
       lastFailureReport = null;
       phase = joined ? FLOOR_MUSIC_GATE_PHASES.WAITING : FLOOR_MUSIC_GATE_PHASES.STARTING;
-      report(joined ? "retry-joined" : "retry-started", {
+      report(joined ? "retry-coalesced" : "retry-started", {
         mode, attemptId, playbackRequestId,
+        previousAttemptId: previousAttemptId ?? null,
         floor: request.floor ?? null, gesture: Boolean(gesture)
       });
       inspect();

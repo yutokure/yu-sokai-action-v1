@@ -27,7 +27,11 @@ sha2 = "0.10"
 base64 = "0.22"
 uuid = { version = "1.24", features = ["v4"] }
 log = "0.4"
-tauri = { version = "2.11.3", features = ["protocol-asset"] }
+# `devtools` is intentionally enabled in release builds: the game is open
+# source and players/MOD authors need the console for bug reports and
+# verification. It only makes the inspector available; it is never opened
+# automatically and does not change the CSP, asset scope or IPC permissions.
+tauri = { version = "2.11.3", features = ["protocol-asset", "devtools"] }
 tauri-plugin-log = "2"
 tauri-plugin-fs = "=2.5.1"
 tauri-plugin-dialog = "2"

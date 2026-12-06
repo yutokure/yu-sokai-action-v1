@@ -1,0 +1,701 @@
+/**
+ * v1.1 method 2 regression suite: source prefetch -> world generation ->
+ * playback attempt.
+ *
+ * These tests use the real Audio3 runtime, the real host adapter and the real
+ * floor-music gate. "World generation" is represented by an explicit phase
+ * boundary: Phase A may run before/while it, and the gate (and therefore any
+ * playback attempt) is opened only after the boundary. Nothing in this file
+ * mocks the production attempt/retry/ownership code.
+ *
+ * The suite is platform neutral: the browser/native distinction is represented
+ * by a source object with/without a revocable object URL, so the same contracts
+ * are exercised on every OS.
+ */
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+
+import { createFloorMusicGate, FLOOR_MUSIC_DECISION_DELAY_MS } from "../src/audio3/floor-music-gate.js";
+import { createMusicHostAdapter } from "../src/audio3/music-host-adapter.js";
+import { MemoryMusicLibraryRepository } from "../src/audio3/music-library.js";
+import { MusicPlayerRuntime, MUSIC_ATTEMPT_DEADLINE_MS, MUSIC_SOURCE_PREFETCH_DEADLINE_MS } from "../src/audio3/music-player.js";
+import {
+  createChallengeFloorMusicStarter, createFloorMusicStarter, createGameExplorationMusicWait, explorationMusicWaitPolicy
+} from "../src/exploration-music-connection.js";
+import { settleDurableExplorationMusic } from "../src/exploration-music-wait.js";
+
+class HostClock {
+  time = 0;
+  nextTimerId = 0;
+  timers = new Map();
+  now = () => this.time;
+  isVisible = () => true;
+  setTimeout = (callback, delay = 0) => {
+    const id = ++this.nextTimerId;
+    this.timers.set(id, { at: this.time + Math.max(0, Number(delay) || 0), callback });
+    return id;
+  };
+  clearTimeout = id => { this.timers.delete(id); };
+  timerPort() {
+    return Object.freeze({ now: this.now, setTimeout: this.setTimeout, clearTimeout: this.clearTimeout });
+  }
+  advance(milliseconds) {
+    const target = this.time + Math.max(0, Number(milliseconds) || 0);
+    let runs = 0;
+    while (true) {
+      let next = null;
+      for (const [id, timer] of this.timers) {
+        if (timer.at <= target && (!next || timer.at < next.timer.at)) next = { id, timer };
+      }
+      if (!next) break;
+      if (++runs > 5000) throw new Error("host clock timer loop exceeded");
+      this.time = next.timer.at;
+      this.timers.delete(next.id);
+      next.timer.callback();
+    }
+    this.time = target;
+  }
+}
+
+class Backend {
+  constructor({ failPlays = 0 } = {}) {
+    this.failPlays = failPlays;
+    this.plays = [];
+    this.playUrls = [];
+    this.stops = [];
+    this.busGains = new Map();
+  }
+  async play(url) {
+    this.playUrls.push(String(url));
+    if (this.failPlays > 0) {
+      this.failPlays -= 1;
+      const error = new Error("media source rejected");
+      error.code = "MUSIC-TRACK-ERROR";
+      throw error;
+    }
+    const element = {
+      paused: false,
+      currentTime: 0,
+      duration: 30,
+      async play() { this.paused = false; },
+      pause() { this.paused = true; }
+    };
+    const handle = { url, element, ended: false };
+    this.plays.push(handle);
+    return handle;
+  }
+  async stop(handle) { handle.ended = true; this.stops.push(handle); }
+  onEnded(handle, onEnded, onError) { handle.onEnded = onEnded; handle.onError = onError; }
+  onMediaPause(handle, callback) { handle.onMediaPause = callback; }
+  setBusGain(bus, value) { this.busGains.set(bus, value); }
+  configureUserMusicEffects() {}
+  setTrackNormalizationGain() {}
+  deEsserReduction() { return 0; }
+}
+
+function deferred() {
+  let resolve;
+  let reject;
+  const promise = new Promise((resolvePromise, rejectPromise) => {
+    resolve = resolvePromise;
+    reject = rejectPromise;
+  });
+  return { promise, resolve, reject };
+}
+
+async function flushMicrotasks(count = 80) {
+  for (let index = 0; index < count; index += 1) await Promise.resolve();
+}
+
+function records(count) {
+  return Array.from({ length: count }, (_, index) => ({
+    id: `track-${String.fromCharCode(97 + index)}`,
+    name: `Track ${String.fromCharCode(65 + index)}`,
+    relativePath: `Track ${String.fromCharCode(65 + index)}.mp3`,
+    size: 4,
+    duration: 30,
+    order: index
+  }));
+}
+
+function sourceFactory() {
+  const requests = [];
+  const factory = (track, options = {}) => {
+    const entry = deferred();
+    requests.push({ track, entry });
+    options.signal?.addEventListener?.("abort", () => {
+      entry.reject(Object.assign(new Error("source read aborted"), {
+        name: "AbortError", code: "music-aborted"
+      }));
+    });
+    return entry.promise;
+  };
+  factory.requests = requests;
+  return factory;
+}
+
+async function createHost({
+  trackCount = 2, settings = {}, source = null, failPlays = 0, clock = new HostClock()
+} = {}) {
+  const repository = new MemoryMusicLibraryRepository();
+  const tracks = records(trackCount);
+  await repository.addTracks(tracks);
+  repository.settings = {
+    enabled: true,
+    currentTrackId: tracks[0].id,
+    changeOnFloor: true,
+    ...settings
+  };
+  const backend = new Backend({ failPlays });
+  const diagnostics = [];
+  const runtime = new MusicPlayerRuntime({
+    backend,
+    repository,
+    clock,
+    resolveTrackSource: source || (async track => ({ url: `test-audio://${track.id}`, needsRevoke: false })),
+    playbackDiagnostics: record => diagnostics.push(record)
+  });
+  await runtime.initialize();
+  const adapter = createMusicHostAdapter({
+    runtime,
+    clock: clock.timerPort(),
+    onDiagnostic: record => diagnostics.push(record)
+  });
+  const gate = createFloorMusicGate({
+    adapter,
+    now: clock.now,
+    decisionDelayMs: FLOOR_MUSIC_DECISION_DELAY_MS,
+    onDiagnostic: record => diagnostics.push(record)
+  });
+  return { clock, repository, tracks, backend, runtime, adapter, gate, diagnostics };
+}
+
+let requestCounter = 0;
+
+/** Phase A: propose the transition and prefetch the source. */
+function beginPhaseA(host, {
+  floorKey = "normal:A:1:2:11", floor = 2, intent = "next-floor", beginRun = false, source = null
+} = {}) {
+  if (beginRun || !host.adapter.snapshot().runEpoch) host.adapter.beginRun();
+  const proposal = host.adapter.proposeFloorTransition({ floorKey, floor, source: "stairs", intent });
+  if (source) host.runtime.resolveTrackSource = source;
+  const prefetch = host.adapter.prefetchFloorTransition(proposal.transitionId, { floorKey, floor });
+  return { proposal, prefetch };
+}
+
+/** Phase B boundary. The optional clock advance models a long generation. */
+async function generate(host, milliseconds = 0) {
+  host.clock.advance(milliseconds);
+  await flushMicrotasks(20);
+}
+
+/** Phase C: open the gate after generation. Its starter commits then attempts. */
+function openPhaseC(host, phaseA, {
+  floorKey = "normal:A:1:2:11", floor = 2, mode = "normal", intent = "next-floor",
+  finishHost = true, retryable = true, generationRequestId = ++requestCounter, challenge = false
+} = {}) {
+  const runEpoch = host.adapter.snapshot().runEpoch;
+  const requestId = ++requestCounter;
+  const context = { musicOwner: null };
+  let owner = null;
+  host.adapter.bindFloorGeneration(phaseA.proposal.transitionId, generationRequestId);
+  const startPlayback = challenge
+    ? createChallengeFloorMusicStarter({
+      adapter: host.adapter,
+      runEpoch,
+      floorKey,
+      floor,
+      requestId: generationRequestId,
+      intent,
+      handoffTransitionId: phaseA.proposal.transitionId,
+      onOwner: value => { owner = value; context.musicOwner = value; }
+    })
+    : createFloorMusicStarter({
+      adapter: host.adapter,
+      runEpoch,
+      floorKey,
+      floor,
+      source: "stairs",
+      intent,
+      generationRequestId,
+      handoffTransitionId: phaseA.proposal.transitionId,
+      onOwner: value => { owner = value; context.musicOwner = value; }
+    });
+  const wait = createGameExplorationMusicWait({
+    gate: host.gate,
+    context,
+    startPlayback,
+    finishHost,
+    retryable,
+    runEpoch,
+    floor,
+    floorKey,
+    mode,
+    intent,
+    requestId,
+    initializeGameMusic: () => ({ status: "ready", error: null, promise: Promise.resolve() })
+  });
+  return { wait, context, owner: () => owner, requestId, runEpoch };
+}
+
+async function pump(host, wait, { steps = 10, advanceMs = 0 } = {}) {
+  for (let index = 0; index < steps; index += 1) {
+    wait.inspect();
+    await flushMicrotasks();
+    if (advanceMs) host.clock.advance(advanceMs);
+  }
+  wait.inspect();
+  await flushMicrotasks();
+}
+
+async function waitForResult(host, wait, { steps = 30, advanceMs = 0 } = {}) {
+  for (let index = 0; index < steps; index += 1) {
+    if (wait.settled()) return wait.result;
+    await pump(host, wait, { steps: 1, advanceMs });
+  }
+  throw new Error("the wait did not settle");
+}
+
+// 1 -------------------------------------------------------------------------
+test("M2-01 Phase A prefetch starts before world generation", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, source });
+  const phaseA = beginPhaseA(host, { source });
+  assert.equal(phaseA.prefetch.outcome, "PREFETCHING");
+  assert.equal(source.requests.length, 1, "the source read starts during Phase A");
+  assert.equal(host.runtime.pendingPlayback, null);
+  await generate(host);
+  assert.equal(host.runtime.pendingPlayback, null, "no formal attempt exists during generation");
+  assert.equal(host.runtime.floorNavigationPrefetchState(phaseA.proposal.navigationReservationId), "pending");
+  const events = host.diagnostics.map(record => record.stage || record.event);
+  assert.ok(events.includes("source-prefetch-start"));
+  assert.ok(!events.includes("attempt-start"), "no attempt-start diagnostic before the commit");
+});
+
+// 2 -------------------------------------------------------------------------
+test("M2-02 no formal playback attempt starts before the generation commit", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, source });
+  const phaseA = beginPhaseA(host, { source });
+  await generate(host, 5000);
+  assert.equal(host.runtime.pendingPlayback, null);
+  assert.equal(host.runtime.playing, false);
+  source.requests[0].entry.resolve({ url: "test-audio://prefetched", needsRevoke: false });
+  await flushMicrotasks();
+  assert.equal(host.runtime.floorNavigationPrefetchState(phaseA.proposal.navigationReservationId), "ready");
+  assert.equal(host.runtime.pendingPlayback, null, "a prefetched source alone never creates an attempt");
+  assert.equal(host.backend.plays.length, 0);
+});
+
+// 3 -------------------------------------------------------------------------
+test("M2-03 a 60+ second generation consumes no playback attempt deadline", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, source });
+  const phaseA = beginPhaseA(host, { source });
+  await generate(host, MUSIC_ATTEMPT_DEADLINE_MS + 5_000);
+  assert.equal(host.runtime.pendingPlayback, null, "no attempt/deadline exists before generation completes");
+  const phaseC = openPhaseC(host, phaseA, { generationRequestId: 31 });
+  await pump(host, phaseC.wait, { steps: 3 });
+  assert.ok(host.runtime.pendingPlayback, "the attempt starts at the commit");
+  const remaining = host.runtime.pendingPlayback.deadlineAt - host.clock.now();
+  assert.ok(remaining > MUSIC_ATTEMPT_DEADLINE_MS - 1000,
+    `the fresh attempt gets its full deadline (${remaining}ms)`);
+  source.requests.at(-1).entry.resolve({ url: "test-audio://after-long-generation", needsRevoke: false });
+  const result = await waitForResult(host, phaseC.wait);
+  assert.equal(result.ready, true);
+  assert.equal(host.backend.playUrls.at(-1), "test-audio://after-long-generation");
+});
+
+// 4 -------------------------------------------------------------------------
+test("M2-04 source prefetch completes before world generation", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, source });
+  const phaseA = beginPhaseA(host, { source });
+  source.requests[0].entry.resolve({ url: "test-audio://early", needsRevoke: false });
+  await flushMicrotasks();
+  await generate(host, 3000);
+  const phaseC = openPhaseC(host, phaseA, { generationRequestId: 32 });
+  const result = await waitForResult(host, phaseC.wait);
+  assert.equal(result.ready, true);
+  assert.equal(host.backend.playUrls.at(-1), "test-audio://early");
+  assert.equal(source.requests.length, 1, "the ready prefetch is reused by the attempt");
+});
+
+// 5 -------------------------------------------------------------------------
+test("M2-05 world generation completes before source prefetch", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, source });
+  const phaseA = beginPhaseA(host, { source });
+  await generate(host, 2000);
+  const phaseC = openPhaseC(host, phaseA, { generationRequestId: 33 });
+  await pump(host, phaseC.wait, { steps: 3 });
+  assert.ok(host.runtime.pendingPlayback, "the new attempt exists and is waiting for the inherited Phase A task");
+  assert.equal(host.backend.plays.length, 0, "nothing is audible before the source resolves");
+  const requestId = phaseC.wait.session.view().playbackRequestId;
+  assert.ok(requestId > 0, "the attempt request exists before its source resolves");
+  source.requests[0].entry.resolve({ url: "test-audio://late-but-current", needsRevoke: false });
+  const result = await waitForResult(host, phaseC.wait);
+  assert.equal(result.ready, true);
+  assert.equal(host.backend.playUrls.at(-1), "test-audio://late-but-current");
+});
+
+// 6 -------------------------------------------------------------------------
+test("M2-06 a failed source prefetch does not block generation and Phase C resolves again", async () => {
+  const attempts = [];
+  const host = await createHost({
+    trackCount: 2,
+    source: async track => {
+      attempts.push(track.id);
+      if (attempts.length === 1) {
+        const error = new Error("prefetch failed");
+        error.code = "music-track-error";
+        throw error;
+      }
+      return { url: `test-audio://fallback-${track.id}`, needsRevoke: false };
+    }
+  });
+  const phaseA = beginPhaseA(host);
+  await flushMicrotasks();
+  await generate(host, 4000);
+  assert.equal(host.runtime.floorNavigationPrefetchState(phaseA.proposal.navigationReservationId), "failed");
+  assert.equal(host.runtime.pendingPlayback, null, "the prefetch failure starts no attempt");
+  const phaseC = openPhaseC(host, phaseA, { generationRequestId: 34 });
+  const result = await waitForResult(host, phaseC.wait);
+  assert.equal(result.ready, true, "Phase C re-resolves after a failed prefetch");
+  assert.equal(host.backend.playUrls.at(-1), `test-audio://fallback-${host.runtime.settings.currentTrackId}`);
+});
+
+// 7 -------------------------------------------------------------------------
+test("M2-07 the post-generation attempt succeeds and publishes the deadline", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, source });
+  const phaseA = beginPhaseA(host, { source });
+  await generate(host, 1000);
+  const phaseC = openPhaseC(host, phaseA, { generationRequestId: 35 });
+  source.requests[0].entry.resolve({ url: "test-audio://success", needsRevoke: false });
+  const result = await waitForResult(host, phaseC.wait);
+  assert.equal(result.ready, true);
+  assert.ok(result.attemptId > 0);
+  assert.ok(result.playbackRequestId > 0);
+  const observed = host.diagnostics.filter(record => record.event === "playback-attempt-observed");
+  assert.ok(observed.length >= 1, "the attempt id and deadline are visible to diagnostics");
+  assert.ok(observed.at(-1).deadlineAt > 0);
+  assert.equal(observed.at(-1).playbackRequestId, result.playbackRequestId);
+});
+
+// 8 -------------------------------------------------------------------------
+test("M2-08 a failed post-generation attempt is reported and does not start exploration", async () => {
+  const host = await createHost({ trackCount: 2, failPlays: 1 });
+  const phaseA = beginPhaseA(host);
+  await generate(host, 1000);
+  const phaseC = openPhaseC(host, phaseA, { generationRequestId: 36 });
+  await pump(host, phaseC.wait, { steps: 12 });
+  assert.equal(phaseC.wait.settled(), false, "a failed attempt keeps the wait open for an explicit decision");
+  assert.equal(phaseC.wait.session.view().phase, "failed");
+  assert.equal(phaseC.wait.session.view().retry.available, true);
+  assert.equal(host.backend.plays.length, 0);
+  assert.equal(phaseC.wait.cancel("test-cleanup"), true);
+  const result = await waitForResult(host, phaseC.wait, { steps: 3 });
+  assert.equal(result.ready, false);
+  assert.equal(result.outcome, "CANCELLED");
+});
+
+// 9 -------------------------------------------------------------------------
+test("M2-09 retry allocates a new attempt id and a new deadline", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, failPlays: 1, source });
+  const phaseA = beginPhaseA(host, { source });
+  await generate(host, 500);
+  const phaseC = openPhaseC(host, phaseA, { generationRequestId: 37 });
+  // First attempt resolves its prefetched source immediately and fails in the
+  // backend, so the retry starts from a terminal attempt.
+  source.requests[0].entry.resolve({ url: "test-audio://first", needsRevoke: false });
+  await pump(host, phaseC.wait, { steps: 10 });
+  assert.equal(phaseC.wait.session.view().phase, "failed");
+  const firstRequest = phaseC.wait.session.view().playbackRequestId;
+  const firstDeadline = phaseC.wait.session.view().attemptDeadlineAt;
+  const retried = await phaseC.wait.retry();
+  assert.equal(retried.accepted, true, `retry refused: ${retried.reason}`);
+  assert.notEqual(retried.playbackRequestId, firstRequest, "the retry owns a new request id");
+  assert.ok(retried.playbackRequestId > firstRequest);
+  const secondDeadline = phaseC.wait.session.view().attemptDeadlineAt;
+  assert.ok(secondDeadline == null || firstDeadline == null || secondDeadline >= firstDeadline,
+    "a fresh deadline is issued for the new attempt");
+  source.requests.at(-1).entry.resolve({ url: "test-audio://second", needsRevoke: false });
+  const result = await waitForResult(host, phaseC.wait);
+  assert.equal(result.ready, true);
+  assert.equal(host.backend.playUrls.at(-1), "test-audio://second");
+});
+
+// 10 ------------------------------------------------------------------------
+test("M2-10 an expired attempt is fenced and never rejoined", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, source });
+  const phaseA = beginPhaseA(host, { source });
+  await generate(host, 500);
+  const phaseC = openPhaseC(host, phaseA, { generationRequestId: 38 });
+  await pump(host, phaseC.wait, { steps: 3 });
+  const firstRequest = phaseC.wait.session.view().playbackRequestId;
+  host.clock.advance(MUSIC_ATTEMPT_DEADLINE_MS + 100);
+  await pump(host, phaseC.wait, { steps: 4 });
+  assert.equal(host.runtime.pendingPlayback, null, "the expired request is fenced");
+  const retried = await phaseC.wait.retry();
+  assert.equal(retried.accepted, true);
+  assert.ok(retried.playbackRequestId > firstRequest, "the expired request id is never reused");
+  source.requests.at(-1).entry.resolve({ url: "test-audio://replacement", needsRevoke: false });
+  assert.equal((await waitForResult(host, phaseC.wait)).ready, true);
+});
+
+// 11 ------------------------------------------------------------------------
+test("M2-11 no stale WAITING state remains after a terminal attempt", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, source });
+  const phaseA = beginPhaseA(host, { source });
+  await generate(host, 800);
+  const phaseC = openPhaseC(host, phaseA, { generationRequestId: 39 });
+  await pump(host, phaseC.wait, { steps: 2 });
+  assert.equal(phaseC.wait.session.view().phase, "waiting");
+  host.clock.advance(MUSIC_ATTEMPT_DEADLINE_MS + 100);
+  await pump(host, phaseC.wait, { steps: 4 });
+  assert.equal(host.runtime.pendingPlayback, null);
+  assert.notEqual(phaseC.wait.session.view().phase, "waiting", "a stale request cannot keep the gate WAITING");
+  assert.equal(phaseC.wait.session.view().phase, "failed");
+  assert.equal(phaseC.wait.session.view().readiness.outcome, "FAILED");
+  const reservation = [...host.runtime.floorNavigationReservations.values()][0] || null;
+  assert.ok(reservation, "the committed floor stays retryable");
+  assert.equal(reservation.state, "COMMITTED");
+  assert.notEqual(reservation.prefetchState, "pending", "the expired attempt leaves no prefetch WAITING owner");
+});
+
+// 12 ------------------------------------------------------------------------
+test("M2-12 consecutive stair transitions each get their own fresh attempt", async () => {
+  const host = await createHost({ trackCount: 3 });
+  host.adapter.beginRun();
+  for (let floor = 2; floor <= 3; floor += 1) {
+    const phaseA = beginPhaseA(host, {
+      floorKey: `normal:A:1:${floor}:${floor}0`, floor, intent: "next-floor", beginRun: false
+    });
+    await generate(host, MUSIC_ATTEMPT_DEADLINE_MS + 2_000);
+    assert.equal(host.runtime.pendingPlayback, null, `floor ${floor}: no attempt before its generation commit`);
+    const phaseC = openPhaseC(host, phaseA, {
+      floorKey: `normal:A:1:${floor}:${floor}0`, floor, generationRequestId: 40 + floor
+    });
+    const result = await waitForResult(host, phaseC.wait);
+    assert.equal(result.ready, true, `floor ${floor} must begin with its own attempt`);
+    assert.equal(host.runtime.playing, true);
+    assert.equal(host.runtime.pendingPlayback, null);
+  }
+  assert.ok(host.backend.plays.length >= 2);
+});
+
+// 13 ------------------------------------------------------------------------
+test("M2-13 cancelling during a retry wins over the late source", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, failPlays: 1, source });
+  const phaseA = beginPhaseA(host, { source });
+  await generate(host, 500);
+  const phaseC = openPhaseC(host, phaseA, { generationRequestId: 44 });
+  source.requests[0].entry.resolve({ url: "test-audio://first", needsRevoke: false });
+  await pump(host, phaseC.wait, { steps: 10 });
+  assert.equal((await phaseC.wait.retry()).accepted, true);
+  assert.equal(phaseC.wait.cancel("user-cancel"), true);
+  source.requests.at(-1).entry?.resolve?.({ url: "test-audio://after-cancel", needsRevoke: true });
+  await flushMicrotasks();
+  await pump(host, phaseC.wait, { steps: 4 });
+  assert.equal(host.backend.playUrls.includes("test-audio://after-cancel"), false);
+  assert.equal(phaseC.wait.session.view().phase, "cancelled");
+});
+
+// 14 ------------------------------------------------------------------------
+test("M2-14 cancel followed by a stairs re-entry starts clean", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, source });
+  const first = beginPhaseA(host, { source, beginRun: true });
+  await generate(host, 500);
+  const firstWait = openPhaseC(host, first, { generationRequestId: 45 });
+  await pump(host, firstWait.wait, { steps: 2 });
+  assert.equal(firstWait.wait.cancel("user-cancel"), true);
+  await waitForResult(host, firstWait.wait, { steps: 3 });
+  assert.equal(host.runtime.pendingPlayback, null);
+  host.adapter.beginRun();
+  const secondSource = sourceFactory();
+  const second = beginPhaseA(host, { source: secondSource, floorKey: "normal:A:2:2:22", floor: 2 });
+  const secondWait = openPhaseC(host, second, { floorKey: "normal:A:2:2:22", floor: 2, generationRequestId: 46 });
+  secondSource.requests[0].entry.resolve({ url: "test-audio://reentry", needsRevoke: false });
+  assert.equal((await waitForResult(host, secondWait.wait)).ready, true);
+});
+
+// 15 ------------------------------------------------------------------------
+test("M2-15 a late old-run async completion cannot satisfy the current wait", async () => {
+  const oldSource = sourceFactory();
+  const host = await createHost({ trackCount: 2, source: oldSource });
+  const old = beginPhaseA(host, { source: oldSource, beginRun: true, floorKey: "normal:A:1:2:51" });
+  await generate(host, 300);
+  host.adapter.beginRun();
+  const currentSource = sourceFactory();
+  const current = beginPhaseA(host, {
+    source: currentSource, floorKey: "normal:A:1:2:52", floor: 2
+  });
+  const currentWait = openPhaseC(host, current, { floorKey: "normal:A:1:2:52", generationRequestId: 47 });
+  oldSource.requests[0].entry.resolve({ url: "test-audio://old-run", needsRevoke: true });
+  await flushMicrotasks();
+  await pump(host, currentWait.wait, { steps: 3 });
+  assert.equal(host.backend.playUrls.includes("test-audio://old-run"), false);
+  currentSource.requests[0].entry.resolve({ url: "test-audio://current-run", needsRevoke: false });
+  assert.equal((await waitForResult(host, currentWait.wait)).ready, true);
+  assert.equal(host.backend.playUrls.at(-1), "test-audio://current-run");
+});
+
+// 16 ------------------------------------------------------------------------
+test("M2-16 manual track skip remains a normal path", async () => {
+  const host = await createHost({ trackCount: 3 });
+  host.adapter.beginRun();
+  await host.adapter.floorCommitted("normal:A:1:1:61", { runEpoch: host.adapter.snapshot().runEpoch, floor: 1 });
+  assert.equal(host.runtime.playing, true);
+  const before = host.runtime.activeTrackId;
+  await host.runtime.next({ source: "manual-next", userInitiated: true, modal: false });
+  await flushMicrotasks();
+  assert.notEqual(host.runtime.activeTrackId, before);
+  assert.equal(host.runtime.pendingPlayback, null);
+  assert.equal(host.backend.plays.length, 2);
+});
+
+// 17 ------------------------------------------------------------------------
+test("M2-17 music OFF performs no prefetch and starts no attempt", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, settings: { enabled: false }, source });
+  const phaseA = beginPhaseA(host, { source });
+  assert.equal(phaseA.prefetch.outcome, "OFF");
+  assert.equal(source.requests.length, 0, "no source read for disabled music");
+  await generate(host, 1000);
+  const phaseC = openPhaseC(host, phaseA, { generationRequestId: 48 });
+  const result = await waitForResult(host, phaseC.wait);
+  assert.equal(result.ready, true);
+  assert.equal(result.outcome, "OFF");
+  assert.equal(host.runtime.pendingPlayback, null);
+  assert.equal(host.backend.plays.length, 0);
+});
+
+// 18 ------------------------------------------------------------------------
+test("M2-18 Challenge generation is not blocked by a pending prefetch", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, source });
+  const phaseA = beginPhaseA(host, {
+    source, floorKey: "challenge:A:1:1:71", floor: 1, beginRun: true, intent: "launch"
+  });
+  // The Challenge candidate map is already generated at this point; the
+  // presence of an unresolved Phase A task must not delay that generation or
+  // start a playback attempt.
+  await generate(host, 3000);
+  assert.equal(host.runtime.pendingPlayback, null);
+  assert.equal(source.requests.length, 1);
+  const phaseC = openPhaseC(host, phaseA, {
+    floorKey: "challenge:A:1:1:71", floor: 1, mode: "challenge", intent: "launch",
+    finishHost: false, challenge: true, generationRequestId: 49
+  });
+  await pump(host, phaseC.wait, { steps: 3 });
+  source.requests[0].entry.resolve({ url: "test-audio://challenge", needsRevoke: false });
+  const result = await waitForResult(host, phaseC.wait);
+  assert.equal(result.ready, true);
+  assert.equal(host.adapter.floorPlaybackReadiness(phaseC.owner()).ready, true);
+  const settled = settleDurableExplorationMusic({
+    adapter: host.adapter,
+    owner: phaseC.owner(),
+    expectedFloorKey: "challenge:A:1:1:71",
+    mode: "challenge"
+  });
+  assert.equal(settled.outcome, "COMMITTED");
+});
+
+// 19 ------------------------------------------------------------------------
+test("M2-19 explicit standard-BGM fallback works during Phase C", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, source });
+  const phaseA = beginPhaseA(host, { source });
+  await generate(host, 500);
+  const phaseC = openPhaseC(host, phaseA, { generationRequestId: 50 });
+  host.clock.advance(FLOOR_MUSIC_DECISION_DELAY_MS + 100);
+  phaseC.wait.inspect();
+  assert.equal(phaseC.wait.session.view().decisionNeeded, true);
+  assert.equal(phaseC.wait.session.bypass(), true);
+  const result = await waitForResult(host, phaseC.wait);
+  assert.equal(result.ready, true);
+  assert.equal(result.outcome, "BYPASSED");
+  assert.equal(host.adapter.isBypassed(2), true);
+  assert.equal(host.backend.plays.length, 0);
+  source.requests[0].entry.resolve({ url: "test-audio://too-late", needsRevoke: false });
+  await flushMicrotasks();
+  assert.equal(host.backend.playUrls.includes("test-audio://too-late"), false);
+});
+
+// 20 ------------------------------------------------------------------------
+test("M2-20 browser/file-object source path keeps the same Phase A -> Phase C contract", async () => {
+  const revoked = [];
+  let reads = 0;
+  const host = await createHost({
+    trackCount: 2,
+    source: async track => {
+      reads += 1;
+      return {
+        url: `blob:yu-test/${track.id}/${reads}`,
+        needsRevoke: true,
+        file: { size: 4, lastModified: 1 },
+        transport: "browser-file"
+      };
+    }
+  });
+  host.runtime.objectUrl = { revokeObjectURL: url => revoked.push(url) };
+  const phaseA = beginPhaseA(host);
+  await generate(host, 4000);
+  assert.equal(reads, 1);
+  assert.equal(host.runtime.pendingPlayback, null);
+  const phaseC = openPhaseC(host, phaseA, { generationRequestId: 51 });
+  const result = await waitForResult(host, phaseC.wait);
+  assert.equal(result.ready, true);
+  assert.equal(host.backend.playUrls.at(-1), `blob:yu-test/${host.runtime.settings.currentTrackId}/1`);
+  assert.equal(revoked.length, 0, "a consumed source is owned by playback, not re-revoked by Phase A");
+  assert.equal(MUSIC_SOURCE_PREFETCH_DEADLINE_MS > 0, true);
+});
+
+// 21 ------------------------------------------------------------------------
+test("M2-21 production wiring keeps Phase A before generation and Phase C after it", () => {
+  const main = readFileSync(new URL("../src/main.js", import.meta.url), "utf8");
+  const start = main.indexOf("function startFloorGeneration(");
+  const end = main.indexOf("function createFloor(", start);
+  assert.ok(start > 0 && end > start, "startFloorGeneration must be readable");
+  const generation = main.slice(start, end);
+  const prefetchAt = generation.indexOf("prefetchFloorMusicHandoff(musicHandoff");
+  const createAt = generation.indexOf("result = createFloor({");
+  const gateAt = generation.indexOf("awaitGeneratedFloorMusic(ui, startPlayback");
+  assert.ok(prefetchAt > 0, "Phase A prefetch must be wired into startFloorGeneration");
+  assert.ok(createAt > prefetchAt, "world generation starts after Phase A begins");
+  assert.ok(gateAt > createAt, "the formal wait/attempt opens after world generation");
+  assert.doesNotMatch(generation, /await\s+prefetchFloorMusicHandoff/,
+    "Phase A is never awaited by world generation");
+  assert.doesNotMatch(main, /ensureFloorMusicReady|awaitingMusic|prepareFloorTransition\(/,
+    "the old pre-generation playback/handoff path must be gone");
+
+  const stairs = main.slice(
+    main.indexOf("function updateSequence("),
+    main.indexOf("function inObjectiveMap(")
+  );
+  const stairsPrefetch = stairs.indexOf("prefetchFloorMusicHandoff(sequence.musicHandoff");
+  const stairsAdvance = stairs.indexOf("advanceFloor({", stairsPrefetch);
+  assert.ok(stairsPrefetch > 0 && stairsAdvance > stairsPrefetch,
+    "stairs start Phase A and advance into generation without waiting for music");
+
+  const challenge = main.slice(
+    main.indexOf("async function beginChallengeExplorationMusicWait("),
+    main.indexOf("async function launchChallenge(")
+  );
+  const challengePropose = challenge.indexOf("proposeFloorTransition({");
+  const challengePrefetch = challenge.indexOf("prefetchFloorTransition(musicProposal.transitionId");
+  const challengeWait = challenge.indexOf("beginExplorationMusicWait({");
+  assert.ok(challengePropose > 0 && challengePrefetch > challengePropose && challengeWait > challengePrefetch,
+    "Challenge uses the same Phase A before opening the common wait");
+
+  const devtools = readFileSync(new URL("../src-tauri/Cargo.toml", import.meta.url), "utf8");
+  assert.match(devtools, /tauri\s*=\s*\{[^}]*"devtools"/,
+    "the release build enables the permanent developer console");
+});

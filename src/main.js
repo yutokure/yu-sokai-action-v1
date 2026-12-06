@@ -532,6 +532,7 @@ import {
 } from "./exploration-lifecycle.js";
 import { resolveGenerationAction } from "./generation-actions.js";
 import { dispatchStairsGameBgmFallback } from "./audio3/music-floor-fallback.js";
+import { installDeveloperConsoleShortcut } from "./developer-console.js";
 import {
   isTauriAndroidEnvironment,
   isTauriDesktopEnvironment,
@@ -3615,23 +3616,64 @@ const MUSIC_FLOOR_DIAGNOSTIC_LIMIT = 96;
 const musicFloorDiagnosticLog = createMusicFloorDiagnosticLog({
   limit: MUSIC_FLOOR_DIAGNOSTIC_LIMIT,
   now: () => globalThis.performance?.now?.() ?? Date.now(),
-  onAlert: row => console.warn("Music floor diagnostic", row)
+  onAlert: row => console.warn("[Yuソーカイ][music]", row)
 });
+// Only these lifecycle milestones are mirrored to the Console. They occur a
+// bounded number of times per Floor transition; per-frame inspection rows stay
+// in the bounded log below and are never printed.
+const MUSIC_FLOOR_CONSOLE_MILESTONES = new Set([
+  "source-prefetch-start",
+  "source-prefetch-ready",
+  "source-prefetch-failed",
+  "source-prefetch-cancelled",
+  "source-prefetch-consumed",
+  "prefetch-requested",
+  "worldgen-start",
+  "worldgen-complete",
+  "worldgen-failed",
+  "playback-attempt-observed",
+  "attempt-start",
+  "attempt-timeout",
+  "attempt-failed",
+  "retry-start",
+  "retry-started",
+  "retry-refused",
+  "cancelled",
+  "late-completion-rejected",
+  "bypassed",
+  "post-commit-technical-fallback"
+]);
+function musicFloorDiagnosticSnapshot() {
+  const merged = new Map();
+  for (const item of [...musicFloorDiagnosticLog.firstFailures(), ...musicFloorDiagnosticLog.snapshot()]) {
+    merged.set(item.seq, item);
+  }
+  return [...merged.values()]
+    .sort((left, right) => left.seq - right.seq)
+    .slice(-(MUSIC_FLOOR_DIAGNOSTIC_LIMIT + 12));
+}
 function recordMusicFloorDiagnostic(owner = "music", record = null) {
   const row = musicFloorDiagnosticLog.record(owner, record);
   if (!row) return null;
   try {
     // Preserved first failures stay visible even after the main ring rotates.
-    const merged = new Map();
-    for (const item of [...musicFloorDiagnosticLog.firstFailures(), ...musicFloorDiagnosticLog.snapshot()]) {
-      merged.set(item.seq, item);
-    }
-    state.musicFloorDiagnostics = [...merged.values()]
-      .sort((left, right) => left.seq - right.seq)
-      .slice(-(MUSIC_FLOOR_DIAGNOSTIC_LIMIT + 12));
+    state.musicFloorDiagnostics = musicFloorDiagnosticSnapshot();
   } catch { /* diagnostics are advisory */ }
+  if (MUSIC_FLOOR_CONSOLE_MILESTONES.has(row.code) || MUSIC_FLOOR_CONSOLE_MILESTONES.has(row.stage)) {
+    try { console.info("[Yuソーカイ][music]", row); } catch { /* console is optional */ }
+  }
   return row;
 }
+// DevTools entry point for bug reports and MOD verification. Read-only: it
+// returns the bounded, path-free diagnostic rows and never controls playback.
+try {
+  globalThis.__YU_SOKAI_DIAGNOSTICS__ = Object.freeze({
+    version: 1,
+    musicFloor: musicFloorDiagnosticSnapshot,
+    musicFloorFirstFailures: () => musicFloorDiagnosticLog.firstFailures(),
+    musicFloorStats: () => musicFloorDiagnosticLog.stats()
+  });
+} catch { /* a locked-down scope simply has no console helper */ }
 
 function recordGameplayGenerationDiagnostic({ code, reference = null, message, sourcePackId = null, saveCode = null, host = null }) {
   const type = normalizeGenerationType(reference);
@@ -6509,40 +6551,31 @@ function createFloorMusicHandoff(intent = "next-floor") {
   return {
     transitionId: ++floorTransitionIdentity,
     adapterTransitionId: proposal?.transitionId ?? null,
-    state: "UNPREPARED",
+    state: "PROPOSED",
     decision: null,
-    requestedKey: null
+    requestedKey: null,
+    prefetch: null,
+    prefetched: false
   };
 }
 
-async function ensureFloorMusicReady(key, handoff = createFloorMusicHandoff()) {
-  const context = handoff;
-  context.requestedKey = String(key || "");
-  context.state = "PROPOSED";
-  const segments = context.requestedKey.split(":");
-  const parsedFloor = Number(segments[3]);
-  const proposedFloor = Number.isFinite(parsedFloor) ? parsedFloor : null;
-  if (context.adapterTransitionId != null) {
-    musicHostAdapter.updateFloorTransitionProposal(context.adapterTransitionId, {
-      floorKey: context.requestedKey,
-      floor: proposedFloor
-    });
-  }
-  const finish = decision => {
-    context.decision = decision;
-    context.state = "PROPOSED";
-    return context;
-  };
-  // The proposal reserves only host identity. Runtime selection/history,
-  // shuffle, committed floor, and output move only after generation commits.
-  if (context.adapterTransitionId == null) return finish("FAILED");
-  const preparation = await musicHostAdapter.prepareFloorTransition(context.adapterTransitionId, {
-    floorKey: context.requestedKey,
-    floor: proposedFloor,
-    modal: true
+/**
+ * Phase A (source prefetch) for a Floor transition.
+ *
+ * Synchronous and non-blocking by design: it selects/accesses the source and
+ * returns immediately. World generation is never gated on it, and no playback
+ * attempt, timeout or WAITING state is created here.
+ */
+function prefetchFloorMusicHandoff(handoff, { floorKey = null, floor = null } = {}) {
+  if (!handoff?.adapterTransitionId) return handoff;
+  if (floorKey != null) handoff.requestedKey = String(floorKey);
+  const result = musicHostAdapter.prefetchFloorTransition(handoff.adapterTransitionId, {
+    floorKey: floorKey ?? handoff.requestedKey ?? null,
+    floor
   });
-  context.preparation = preparation;
-  return finish(preparation?.outcome || "FAILED");
+  handoff.prefetch = result ?? null;
+  handoff.prefetched = true;
+  return handoff;
 }
 
 function publishGenerationTelemetry(requestId, telemetry, patch = {}) {
@@ -6976,6 +7009,15 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
   let generationLineage = state.runLineage;
   let musicRunEpoch = musicHostAdapter.snapshot().runEpoch;
   musicHostAdapter.setPhase("transition");
+  // Method 2 Phase A: every Floor transition that will need music starts its
+  // source prefetch before the world is generated. This is fire-and-forget:
+  // generation never waits for it, and no playback attempt/deadline exists yet.
+  if (!musicHandoff && intent !== "regenerate") {
+    musicHandoff = createFloorMusicHandoff(intent);
+  }
+  if (musicHandoff && !musicHandoff.prefetched) {
+    prefetchFloorMusicHandoff(musicHandoff, { floor: state.floor });
+  }
   const previousMap = state.map;
   const previousRewardOwner = rewardOwner;
   let previousGenerationState = rollbackState || (prepare ? null : captureFloorGenerationState());
@@ -7083,6 +7125,15 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
           hostStage = "floor-setup";
           if (state.frameSafety.safeState?.active) throw new Error("Frame safe state entered before floor generation");
           mod3Runtime.assertActivePackIdentitySupported();
+          recordMusicFloorDiagnostic("worldgen", {
+            stage: "worldgen-start",
+            requestId,
+            intent,
+            floor: state.floor,
+            runEpoch: musicRunEpoch,
+            mode: state.mmeHybridActive ? "mme-hybrid" : state.entryMode === "special" ? "mugen" : "normal",
+            candidateTrackId: musicHandoff?.prefetch?.candidateId ?? null
+          });
           result = createFloor({
             ...options,
             ...(lifecycleTx ? { lifecycleTransition: { kind: lifecycleTx.kind, previousMap } } : {}),
@@ -7090,6 +7141,14 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
             ...(sameFloorRegeneration ? { floorGeneration: previousMap?.floorGeneration } : {})
           }, { generationRequestId: requestId, musicHandoff, onHostStage });
           generatedMap = state.map;
+          recordMusicFloorDiagnostic("worldgen", {
+            stage: "worldgen-complete",
+            requestId,
+            intent,
+            floor: state.floor,
+            runEpoch: musicRunEpoch,
+            floorKey: canonicalFloorMusicKey()
+          });
           hostStage = "visual-readiness";
           if (prepare && !await showMugenStage("visuals")) return null;
           if (!prepare && isGateNFloorGenerationVersion(generatedMap?.floorGeneration?.policyVersion)) {
@@ -7124,6 +7183,14 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
           }
           break;
         } catch (error) {
+          recordMusicFloorDiagnostic("worldgen", {
+            stage: "worldgen-failed",
+            requestId,
+            intent,
+            floor: state.floor,
+            runEpoch: musicRunEpoch,
+            reason: String(error?.code || error?.message || "generation-failed").slice(0, 80)
+          });
           if (cancelled()) return null;
           if (!retryDraft?.(error, { stage: hostStage, logicalWorldId })) throw error;
           if (state.map !== previousMap) {
@@ -7139,6 +7206,15 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
       hostStage = "music-readiness";
       const floorMusicKey = canonicalFloorMusicKey();
       generationContext.musicFloorKey = floorMusicKey;
+      if (musicHandoff) {
+        // Phase A already started before generation; refresh only the final
+        // Floor identity (world/seed/floor are now final). Still no await.
+        musicHandoff.state = "READY_FOR_ATTEMPT";
+        prefetchFloorMusicHandoff(musicHandoff, {
+          floorKey: floorMusicKey,
+          floor: musicFloorNumber()
+        });
+      }
       // The same starter factory is used by the production-connection tests.
       const startPlayback = createFloorMusicStarter({
         adapter: musicHostAdapter,
@@ -9836,11 +9912,7 @@ function updateSequence(dt) {
   }
   const duration = SEQUENCE_DURATIONS[sequence.phase] || 0.5;
   sequence.t += dt;
-  if (sequence.phase === "awaitingMusic" && sequence.awaitingMusicDone) {
-    advanceFloor({ musicHandoff: sequence.musicHandoff, lifecycleTx: sequence.lifecycleTx || null });
-    sequence.phase = "fadeIn";
-    sequence.t = 0;
-  } else if (sequence.phase !== "awaitingMusic" && sequence.t >= duration) {
+  if (sequence.t >= duration) {
     if (sequence.phase === "zoom") {
       sequence.phase = "show";
       sequence.t = 0;
@@ -9871,30 +9943,17 @@ function updateSequence(dt) {
         if (state.sequence === sequence) { sequence.phase = "fadeIn"; sequence.t = 0; }
         return;
       } else {
-        // Stairs: wait for music before advancing floor
-        // Initiate music preparation without blocking render: enter awaitingMusic phase.
-        // The explicit handoff, rather than the animation phase, owns this
-        // transition's one music decision.
-        sequence.awaitingMusicStarted = false;
-        sequence.awaitingMusicDone = false;
-        sequence.awaitingMusicFailed = false;
+        // Method 2: start Phase A (source prefetch) and advance into world
+        // generation immediately. No playback attempt, deadline or WAITING
+        // phase exists yet; the formal attempt begins only after this Floor's
+        // transition commits inside startFloorGeneration().
         sequence.musicHandoff = sequence.musicHandoff || createFloorMusicHandoff();
-        sequence.musicHandoff.state = "MUSIC_DECISION_IN_FLIGHT";
-        // Kick off async preparation
-        (async () => {
-          try {
-            sequence.awaitingMusicStarted = true;
-            const nextKey = `${state.entryMode}:${state.world}:${state.dungeon}:${state.floor + 1}:${state.seed}`;
-            sequence.musicHandoff = await ensureFloorMusicReady(nextKey, sequence.musicHandoff);
-            sequence.awaitingMusicDone = true;
-          } catch {
-            sequence.musicHandoff.decision = "failure";
-            sequence.musicHandoff.state = "HANDOFF_READY";
-            sequence.awaitingMusicDone = true;
-            sequence.awaitingMusicFailed = true;
-          }
-        })();
-        sequence.phase = "awaitingMusic";
+        prefetchFloorMusicHandoff(sequence.musicHandoff, { floor: state.floor + 1 });
+        advanceFloor({
+          musicHandoff: sequence.musicHandoff,
+          lifecycleTx: sequence.lifecycleTx || null
+        });
+        sequence.phase = "fadeIn";
       }
       sequence.t = 0;
     } else if (sequence.phase === "fadeIn") {
@@ -9915,11 +9974,6 @@ function updateSequence(dt) {
     state.camera.zoom = sequence.targetZoom;
     sequence.alpha = 0;
     updateTransient(dt * 0.35, dt);
-  } else if (sequence.phase === "awaitingMusic") {
-    state.camera.zoom = sequence.targetZoom;
-    sequence.alpha = 0.92;
-    // keep a subtle pulse while waiting for NAS music
-    updateTransient(dt * 0.1, dt);
   } else if (sequence.phase === "fadeOut") {
     state.camera.zoom = sequence.targetZoom;
     sequence.alpha = progress * progress;
@@ -15709,6 +15763,22 @@ async function beginChallengeExplorationMusicWait(request, runtime, { deathRegen
   const musicFloor = Number.isFinite(Number(slots.floor)) ? Number(slots.floor) : null;
   const runEpoch = musicHostAdapter.snapshot().runEpoch;
   const intent = runDecision === "continue" ? "next-floor" : "launch";
+  // Method 2 Phase A for Challenge too: propose the transition and prefetch
+  // only the source. The world candidate was already generated by the caller;
+  // no playback attempt exists until the gate commits below.
+  const musicProposal = musicHostAdapter.proposeFloorTransition({
+    source: "challenge",
+    intent,
+    floorKey: musicKey,
+    floor: musicFloor,
+    generationRequestId: context.requestId
+  });
+  if (musicProposal?.transitionId != null) {
+    musicHostAdapter.prefetchFloorTransition(musicProposal.transitionId, {
+      floorKey: musicKey,
+      floor: musicFloor
+    });
+  }
   const startPlayback = createChallengeFloorMusicStarter({
     adapter: musicHostAdapter,
     runEpoch,
@@ -15716,6 +15786,7 @@ async function beginChallengeExplorationMusicWait(request, runtime, { deathRegen
     floor: musicFloor,
     requestId: context.requestId,
     intent,
+    handoffTransitionId: musicProposal?.transitionId ?? null,
     onOwner: owner => { context.musicOwner = owner; }
   });
   const label = t("travel-display.preparing-audio");
@@ -15734,23 +15805,32 @@ async function beginChallengeExplorationMusicWait(request, runtime, { deathRegen
     && state.map === request.map
     && (state.screen === request.screen
       || (request.generationScreen === true && state.screen === "generation"));
-  const wait = beginExplorationMusicWait({
-    ui: state.generationUi,
-    context,
-    startPlayback,
-    // The deferred Floor is published only after the durable Challenge commit,
-    // so a save failure can still roll the music ownership back. Retryability
-    // is independent of that publication.
-    finishHost: waitPolicy.finishHost,
-    retryable: waitPolicy.retryable,
-    runEpoch,
-    floor: musicFloor,
-    floorKey: musicKey,
-    mode: "challenge",
-    intent,
-    requestId: context.requestId,
-    ownsWait: ownsChallengeStartContext
-  });
+  const wait = (() => {
+    try {
+      return beginExplorationMusicWait({
+        ui: state.generationUi,
+        context,
+        startPlayback,
+        // The deferred Floor is published only after the durable Challenge commit,
+        // so a save failure can still roll the music ownership back. Retryability
+        // is independent of that publication.
+        finishHost: waitPolicy.finishHost,
+        retryable: waitPolicy.retryable,
+        runEpoch,
+        floor: musicFloor,
+        floorKey: musicKey,
+        mode: "challenge",
+        intent,
+        requestId: context.requestId,
+        ownsWait: ownsChallengeStartContext
+      });
+    } catch (error) {
+      // A wait that never opened must not leave the Phase A proposal or its
+      // prefetched source behind. The outer Challenge recovery owns the UI.
+      musicHostAdapter.abortFloorTransition(musicProposal?.transitionId, "challenge-wait-error");
+      throw error;
+    }
+  })();
   const musicResult = await wait.result;
   // Ownership is re-checked after the await, before the map/screen/host phase
   // is touched. `cancelChallengeMusicWait()` already restored an explicit
@@ -24079,10 +24159,6 @@ function musicLoadingFallbackPressed() {
         input.pressed.delete("Space");
         input.pointerPressed = false;
         setGameBgmSuppressed(false);
-        if (state.sequence?.phase === "awaitingMusic") {
-          state.sequence.awaitingMusicDone = true;
-          state.sequence.awaitingMusicBypassed = true;
-        }
       }
     });
     return Boolean(accepted?.accepted);
@@ -31689,6 +31765,15 @@ window.addEventListener("keydown", event => {
       || event.altKey || event.ctrlKey || event.metaKey) return;
   if (openContextualGuide({ gamepadProfile: null })) event.preventDefault();
 }, { capture: true });
+// Permanent developer console for the open-source release build. The
+// listener is installed only in a Tauri desktop scope; the browser build and
+// Android keep no shortcut and no IPC call. Opening the inspector is always a
+// user action, never automatic.
+installDeveloperConsoleShortcut({
+  scope: globalThis,
+  isDesktop: isTauriDesktopEnvironment,
+  onError: error => console.warn("Could not open the developer console", String(error?.message || error))
+});
 window.addEventListener("keyup", event => {
   input.keys.delete(event.code);
   input.suppressedKeys.delete(event.code);

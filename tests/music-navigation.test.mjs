@@ -93,7 +93,7 @@ test("floor-only ends replay inside a visit, do not deplete shuffle history, and
     const startedBeforeEnd = backend.plays.length;
     await player.onTrackEnded(player.handle);
     assert.equal(backend.plays.length, startedBeforeEnd);
-    await adapter.prepareFloorTransition(confirmed.transitionId);
+    await adapter.prefetchFloorTransition(confirmed.transitionId, { floorKey: "mugen:2", floor: 2 });
     await adapter.commitFloorTransition(confirmed.transitionId, { floorKey: "mugen:2", floor: 2 });
     await player.pendingPlayback?.promise;
     assert.equal(player.activeTrackId, confirmed.candidateId);

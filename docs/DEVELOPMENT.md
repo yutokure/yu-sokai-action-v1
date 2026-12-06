@@ -50,6 +50,8 @@ Android の正式ビルドでは、ビルドを実行するプロセス環境に
 
 正式ビルドの前に、Windows と Android でそれぞれ `-Preflight -CandidateSha <承認済みコミットのSHA>` を追加して前提条件を確認します。Windows から順に `-Preflight` を外して実行し、各成果物の版、署名、SHA-256 を確認します。電子説明書 ZIP は `node tools/render-player-manual.mjs --html --release` で生成します。
 
+正式ビルドは Tauri の `devtools` feature を有効にしているため、Windows の正式 exe でもプレイヤーが `Ctrl+Shift+I` で開発者コンソールを開けます。起動時に自動で開くことはなく、CSP、asset protocol、IPC 権限はこのために変更していません。Android とブラウザー版には専用のショートカットを入れていません。バグ報告やMOD開発で使う手順は [FAQ](player/FAQ.md#windows-版で開発者コンソールを開く) に記載しています。
+
 ## 変更に応じて検証する
 
 - 特定の挙動は `node --test tests/対象.test.mjs` で確認します。既存の対象テストや関連する検証器は `package.json` と検証方針を参照してください。

@@ -52,31 +52,51 @@ function Format-Size([string]$path) {
 # 2026-12 の起動障害は、ワークスペースルートの明示 Low ラベルを成果物が継承し、
 # 起動したプロセスが Low になり、保存領域/WebView2 に書き込めなくなったことが原因。
 # ビルド環境が Low でもビルド自体は許可するが、Low を継承した成果物を
-# 「正式配布可能」とは判定しない（fail させる）。
+# 「正式配布可能」とは判定しない（official publish では fail させる）。
+# Preflight と開発ビルドの dist 確認は診断に留め、Windows ラベルが存在しない
+# Android は Windows Integrity の対象外（not-applicable）として扱う。
 $windowsHost = ([System.Environment]::OSVersion.Platform -eq [System.PlatformID]::Win32NT)
 $integrityScript = Join-Path $PSScriptRoot "tools/lib/windows-integrity.ps1"
-if ($windowsHost -and (Test-Path -LiteralPath $integrityScript)) {
+# The decision/summary helpers are pure and are also used by the Android
+# (not-applicable) path, so the library must be loaded even on a non-Windows
+# host. Measurement functions are only invoked when $windowsHost is true.
+if (Test-Path -LiteralPath $integrityScript) {
   . $integrityScript
 }
 
 function Get-ReleaseIntegrityReport {
   param(
     [string[]]$ArtifactPaths = @(),
-    [string]$ArtifactDirectory = ""
+    [string]$ArtifactDirectory = "",
+    [ValidateSet("windows", "android")][string]$Platform = "windows",
+    [ValidateSet("official", "development")][string]$Profile = "development"
   )
+  $applicable = ($Platform -eq "windows")
   $report = [ordered]@{
+    applicable         = $applicable
+    platform           = $Platform
     measured           = $false
     buildEnvironment   = $null
     artifactDirectory  = $null
     artifacts          = @()
     findings           = @()
-    verdict            = "unverified"
+    verdict            = "not-applicable"
+    decision           = $null
+  }
+  if (-not $applicable) {
+    # Android に Windows の Mandatory Label は存在しない。測定も Windows ラベルの
+    # finding 追加も行わず、対象外として許可する。
+    $report.decision = Get-IntegrityDistributionDecision -Verdict "not-applicable" -Applicable $false -Profile $Profile -Platform $Platform
+    return [pscustomobject]$report
   }
   if (-not $windowsHost -or -not (Get-Command Get-ObjectIntegrityLabel -ErrorAction SilentlyContinue)) {
     $report.findings += [pscustomobject]@{
       Severity = "warning"; Code = "integrity-unavailable"
       Detail   = "Integrity measurement is unavailable on this host; artifacts are NOT confirmed distributable."
     }
+    $summary = Get-IntegrityFindingSummary -Findings $report.findings
+    $report.verdict = $summary.Verdict
+    $report.decision = Get-IntegrityDistributionDecision -Verdict $report.verdict -Applicable $true -Profile $Profile -Platform $Platform
     return [pscustomobject]$report
   }
   $report.measured = $true
@@ -128,10 +148,16 @@ function Get-ReleaseIntegrityReport {
 
   $summary = Get-IntegrityFindingSummary -Findings $report.findings
   $report.verdict = $summary.Verdict
+  $report.decision = Get-IntegrityDistributionDecision -Verdict $report.verdict -Applicable $true -Profile $Profile -Platform $Platform
   return [pscustomobject]$report
 }
 
 function Write-ReleaseIntegrityReport($report) {
+  if (-not $report.applicable) {
+    Write-Host ("  Windows Integrity      : 対象外 (platform={0})" -f $report.platform)
+    Write-Host ("  Integrity 判定: {0} (distribution_outcome={1})" -f $report.verdict, $report.decision.Outcome)
+    return
+  }
   if ($report.measured -and $report.buildEnvironment) {
     Write-Host ("  ビルド環境 Integrity      : {0} (PID {1})" -f $report.buildEnvironment.processIntegrity, $report.buildEnvironment.pid)
   }
@@ -153,7 +179,10 @@ function Write-ReleaseIntegrityReport($report) {
     }
     Write-Host ("  {0} {1}: {2}" -f $prefix, $finding.Code, $finding.Detail)
   }
-  Write-Host ("  Integrity 判定: {0}" -f $report.verdict)
+  Write-Host ("  Integrity 判定: {0} (distribution_allowed={1}, distribution_outcome={2})" -f $report.verdict, $report.decision.Allowed, $report.decision.Outcome)
+  if ($report.decision.Outcome -notin @("ready", "not-applicable")) {
+    Write-Host ("  {0}: {1}" -f $report.decision.Outcome, $report.decision.Reason)
+  }
 }
 
 function Write-OwnerLaunchProcedure {
@@ -386,12 +415,20 @@ if ($buildAndroid) {
 
 if ($Preflight) {
   # 成果物を生成する前に、ビルド環境と成果物ディレクトリのラベルを記録する。
-  # Low 環境でのビルドは禁止しないが、Low を継承する成果物ディレクトリは警告する。
+  # Low 環境でのビルドは禁止しない。Preflight は診断であり、正式配布の可否を
+  # 強制するのは Windows 候補成果物の publish 直前だけ（Android は対象外）。
   Write-Step "配布 Integrity 確認（Preflight）"
-  $preflightIntegrity = Get-ReleaseIntegrityReport -ArtifactDirectory (Join-Path $root "dist/frp")
+  $preflightProfile = if ($release) { "official" } else { "development" }
+  $preflightPlatform = if ($buildWindows) { "windows" } else { "android" }
+  $preflightIntegrity = Get-ReleaseIntegrityReport -ArtifactDirectory (Join-Path $root "dist/frp") -Platform $preflightPlatform -Profile $preflightProfile
   Write-ReleaseIntegrityReport $preflightIntegrity
-  if ($preflightIntegrity.verdict -eq "blocked") {
+  # 既存契約を維持: 成果物ディレクトリ自体が Low を継承している場合はビルド前に停止する。
+  # 「未検証/unverified」は Preflight では診断に留め、publish 時に official で拒否する。
+  if ($preflightIntegrity.decision.Outcome -eq "blocked") {
     throw "The artifact directory carries a mandatory label that makes every artifact below it non-distributable. This script does not change labels; fix the directory or build in an unlabelled location."
+  }
+  if ($preflightIntegrity.decision.Outcome -notin @("ready", "not-applicable")) {
+    Write-Warn ("Preflight の Integrity は {0} です。Preflight はビルドを停止しませんが、正式配布の可否は候補成果物の publish 時に判定されます。" -f $preflightIntegrity.decision.Outcome)
   }
   if ($buildWindows) { Write-OwnerLaunchProcedure }
   Write-Host "Preflight complete. Build and artifact checks are pending."
@@ -477,15 +514,24 @@ function Invoke-CandidateBuild {
       [ordered]@{ name = $specs[$i].Name; bytes = $source.Length; sha256 = $hash; lastWriteUtc = $source.LastWriteTimeUtc.ToString("o") }
     })
     # 配布可否は「コピー後の実ファイルのラベル」で判定する。ビルド環境が Low でも
-    # ビルド自体は許すが、Low を継承した成果物は正式配布可能と判定しない。
-    Write-Step "配布 Integrity 確認（成果物）"
+    # ビルド自体は許すが、Windows 候補成果物は official プロファイルで判定し、
+    # blocked だけでなく測定不能/unverified も「正式配布可能」としない。
+    # Android は Windows Mandatory Label を持たないため Windows ゲートを実行しない。
     $pendingArtifactPaths = @($specs | ForEach-Object { Join-Path $pending $_.Name })
-    $integrityReport = Get-ReleaseIntegrityReport -ArtifactPaths $pendingArtifactPaths -ArtifactDirectory $pending
-    Write-ReleaseIntegrityReport $integrityReport
-    if ($integrityReport.verdict -eq "blocked") {
-      throw ("Artifacts are NOT distributable: a mandatory label makes a normal user's launch inherit Low integrity. " +
-        "Nothing was published. The build outputs remain under $env:CARGO_TARGET_DIR. " +
-        "This script never changes labels or ACLs; rebuild from an unlabelled workspace or inspect with tools/windows-release-integrity-check.ps1.")
+    if ($buildWindows) {
+      Write-Step "配布 Integrity 確認（成果物）"
+      $integrityReport = Get-ReleaseIntegrityReport -ArtifactPaths $pendingArtifactPaths -ArtifactDirectory $pending -Platform "windows" -Profile "official"
+      Write-ReleaseIntegrityReport $integrityReport
+      if (-not $integrityReport.decision.Allowed) {
+        $message = ("Artifacts are NOT officially distributable (integrity verdict: {0}, distribution_outcome: {1}). {2} " -f `
+            $integrityReport.verdict, $integrityReport.decision.Outcome, $integrityReport.decision.Reason) +
+          "Nothing was published. The build outputs remain under $env:CARGO_TARGET_DIR. " +
+          "This script never changes labels or ACLs; rebuild from an unlabelled workspace or inspect with tools/windows-release-integrity-check.ps1."
+        throw $message
+      }
+    } else {
+      # Android: Windows の Mandatory Label 検証は適用外。測定せず not-applicable を記録する。
+      $integrityReport = Get-ReleaseIntegrityReport -Platform "android" -Profile "official"
     }
     $receipt = [ordered]@{
       candidateSha = $CandidateSha
@@ -499,7 +545,14 @@ function Invoke-CandidateBuild {
       artifacts = $artifacts
       # ハッシュとファイルラベルは別項目として記録する（同じ値ではない）。
       integrity = [ordered]@{
+        applicable = $integrityReport.applicable
+        platform = $integrityReport.platform
         verdict = $integrityReport.verdict
+        decision = [ordered]@{
+          allowed = $integrityReport.decision.Allowed
+          outcome = $integrityReport.decision.Outcome
+          reason = $integrityReport.decision.Reason
+        }
         buildEnvironment = $integrityReport.buildEnvironment
         artifactDirectory = $integrityReport.artifactDirectory
         artifacts = $integrityReport.artifacts
@@ -600,10 +653,18 @@ foreach ($name in $copied) {
 if ($buildWindows -and $copied.Count -gt 0) {
   Write-Step "配布 Integrity 確認（dist）"
   $distArtifacts = @($copied | Where-Object { $_ -like "*.exe" } | ForEach-Object { Join-Path $dist $_ })
-  $distIntegrity = Get-ReleaseIntegrityReport -ArtifactPaths $distArtifacts -ArtifactDirectory $dist
+  $distIntegrity = Get-ReleaseIntegrityReport -ArtifactPaths $distArtifacts -ArtifactDirectory $dist -Platform "windows" -Profile "development"
   Write-ReleaseIntegrityReport $distIntegrity
-  if ($distIntegrity.verdict -eq "blocked") {
-    Write-Warn "dist の成果物が Low ラベルを継承しているため「正式配布可能」ではありません。配布前にラベルのない場所で検証してください（本スクリプトはラベルを変更しません）。"
+  switch ($distIntegrity.decision.Outcome) {
+    "blocked" {
+      Write-Warn "dist の成果物が Low ラベルを継承しているため「正式配布可能」ではありません。配布前にラベルのない場所で検証してください（本スクリプトはラベルを変更しません）。"
+    }
+    "unverified" {
+      Write-Warn "dist の成果物の Integrity を確認できませんでした。「正式配布可能」とは判定できません（開発ビルドは継続します）。"
+    }
+    "conditional" {
+      Write-Warn "dist の成果物に非阻害の警告があります。証拠として記録してください。"
+    }
   }
   Write-OwnerLaunchProcedure
 }

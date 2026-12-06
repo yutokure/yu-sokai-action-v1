@@ -519,6 +519,14 @@ import {
 import { MusicPlayerRuntime } from "./audio3/music-player.js";
 import { createMusicHostAdapter, musicControlOutcome, musicControlOutcomeMessage, musicLoadingBlocksGameInput } from "./audio3/music-host-adapter.js";
 import { createFloorMusicGate, FLOOR_MUSIC_DECISION_DELAY_MS } from "./audio3/floor-music-gate.js";
+import { createMusicFloorDiagnosticLog } from "./audio3/music-floor-diagnostics.js";
+import {
+  challengeMusicRunMode, settleDurableExplorationMusic, shouldBeginChallengeMusicRun
+} from "./exploration-music-wait.js";
+import {
+  createChallengeFloorMusicStarter, createFloorMusicStarter, createGameExplorationMusicWait, explorationMusicWaitPolicy
+} from "./exploration-music-connection.js";
+import { resolveGenerationAction } from "./generation-actions.js";
 import { dispatchStairsGameBgmFallback } from "./audio3/music-floor-fallback.js";
 import {
   isTauriAndroidEnvironment,
@@ -3285,7 +3293,10 @@ function cancelActiveFloorGeneration() {
   const context = activeFloorGenerationContext;
   activeFloorGenerationContext = null;
   if (context) {
-    context.endMusicWait?.(false);
+    // Cancel the gate first (it fences late completions and releases the
+    // captured playback owner), then release the generation's own owner
+    // reference. Both operations are idempotent.
+    context.cancelMusicWait?.("generation-cancelled");
     if (context.musicOwner) musicHostAdapter.cancelFloorPlayback(context.musicOwner);
     if (state.map !== context.previousMap) {
       const abandoned = state.map;
@@ -3579,44 +3590,27 @@ function mugenBiomeDisplayEntry(entry, biomeRef) {
  * enter this log.
  */
 const MUSIC_FLOOR_DIAGNOSTIC_LIMIT = 96;
-const MUSIC_FLOOR_ALERT_STAGES = new Set([
-  "attempt-failed", "attempt-timeout", "retry-refused", "retry-error",
-  "retry-late-rejected", "late-completion-rejected", "bypass-rejected", "cancelled"
-]);
+// The collector owns duplicate suppression, first-failure retention and
+// classification. This wrapper only mirrors the merged view into `state` for
+// the in-game/debug readers.
+const musicFloorDiagnosticLog = createMusicFloorDiagnosticLog({
+  limit: MUSIC_FLOOR_DIAGNOSTIC_LIMIT,
+  now: () => globalThis.performance?.now?.() ?? Date.now(),
+  onAlert: row => console.warn("Music floor diagnostic", row)
+});
 function recordMusicFloorDiagnostic(owner = "music", record = null) {
-  if (!record || typeof record !== "object") return null;
-  const numeric = value => Number.isFinite(Number(value)) && value != null ? Number(value) : null;
-  const text = (value, limit = 80) => value == null ? null : String(value).slice(0, limit);
-  const row = Object.freeze({
-    at: new Date().toISOString(),
-    owner: text(owner, 16),
-    code: text(record.event || record.stage || "music-floor", 48),
-    stage: text(record.stage, 40),
-    requestId: numeric(record.requestId),
-    attemptId: numeric(record.attemptId ?? record.previousAttemptId),
-    runEpoch: numeric(record.runEpoch),
-    generationRequestId: numeric(record.generationRequestId),
-    transitionId: numeric(record.transitionId),
-    floor: numeric(record.floor ?? record.floorId),
-    reservationId: text(record.reservationId, 40),
-    candidateTrackId: text(record.candidateTrackId, 48),
-    mode: text(record.mode, 24),
-    intent: text(record.intent, 24),
-    reason: text(record.reason),
-    classification: text(record.classification, 24),
-    transport: text(record.transport, 24),
-    elapsedMs: numeric(record.elapsedMs ?? record.stageElapsedMs),
-    gesture: record.gesture === true,
-    started: record.started === true,
-    joined: record.joined === true,
-    accepted: record.accepted === true
-  });
+  const row = musicFloorDiagnosticLog.record(owner, record);
+  if (!row) return null;
   try {
-    state.musicFloorDiagnostics = [...state.musicFloorDiagnostics.slice(-(MUSIC_FLOOR_DIAGNOSTIC_LIMIT - 1)), row];
+    // Preserved first failures stay visible even after the main ring rotates.
+    const merged = new Map();
+    for (const item of [...musicFloorDiagnosticLog.firstFailures(), ...musicFloorDiagnosticLog.snapshot()]) {
+      merged.set(item.seq, item);
+    }
+    state.musicFloorDiagnostics = [...merged.values()]
+      .sort((left, right) => left.seq - right.seq)
+      .slice(-(MUSIC_FLOOR_DIAGNOSTIC_LIMIT + 12));
   } catch { /* diagnostics are advisory */ }
-  if (MUSIC_FLOOR_ALERT_STAGES.has(row.stage) || MUSIC_FLOOR_ALERT_STAGES.has(row.code)) {
-    console.warn("Music floor diagnostic", row);
-  }
   return row;
 }
 
@@ -6830,97 +6824,35 @@ const GENERATION_MUSIC_DECISION_DELAY_MS = FLOOR_MUSIC_DECISION_DELAY_MS;
  * back safely.
  */
 function beginExplorationMusicWait({
-  ui, context = null, startPlayback, finishHost = true, retryable = finishHost !== false,
-  runEpoch = null, floor = null, mode = "normal", intent = "launch", requestId = null, ownsWait = null
+  ui, context = null, startPlayback, finishHost = true, retryable = true,
+  runEpoch = null, floor = null, floorKey = null, mode = "normal", intent = "launch", requestId = null, ownsWait = null
 } = {}) {
-  let startup = initializeGameMusic();
-  const floorNumber = () => (typeof floor === "function" ? floor() : floor);
-  if (ui) {
-    ui.phase = "music-readiness";
-    ui.musicRetry = null;
-  }
-  let settled = false;
-  let resolveWait = null;
-  const waited = new Promise(resolve => { resolveWait = resolve; });
-  const clearWaitHooks = () => {
-    if (!context) return;
-    if (context.inspectMusic === inspectMusic) context.inspectMusic = null;
-    if (context.endMusicWait === endMusicWait) context.endMusicWait = null;
-    if (context.retryMusic === requestMusicRetry) context.retryMusic = null;
-    if (context.bypassMusic === requestMusicBypass) context.bypassMusic = null;
-    if (context.musicSession === session) context.musicSession = null;
-  };
-  const finish = ready => {
-    if (settled) return false;
-    settled = true;
-    clearWaitHooks();
-    session.dispose();
-    resolveWait(Boolean(ready));
-    return true;
-  };
-  const session = floorMusicGate.open({
+  // The wrapper (startup gating, UI view mapping, completion/cancel hooks) is
+  // shared with the production-connection tests. Retryability is independent
+  // from whether this wait publishes the deferred host Floor: a Challenge wait
+  // uses finishHost:false and still permits the explicit user retry; only
+  // same-floor regeneration opts out explicitly.
+  return createGameExplorationMusicWait({
+    gate: floorMusicGate,
+    ui,
+    context,
+    startPlayback,
+    finishHost,
+    retryable,
+    runEpoch,
+    floor,
+    floorKey,
     mode,
     intent,
     requestId,
-    runEpoch,
-    floor: floorNumber(),
-    retryable,
-    startPlayback,
-    finishHost,
-    canStart: () => ({
-      status: startup.status === "ready" ? "ready" : startup.status === "failed" ? "failed" : "loading",
-      error: startup.error
-    }),
-    retryStartup: async () => {
-      startup = initializeGameMusic({ retry: true });
-      await Promise.resolve(startup.promise).catch(() => {});
-      return startup.status === "ready";
-    },
-    isCancelled: () => (typeof ownsWait === "function" ? !ownsWait() : false),
-    onUpdate: view => {
-      if (!ui) return;
-      ui.musicReadiness = view.readiness;
-      ui.musicDecisionNeeded = view.decisionNeeded;
-      ui.musicError = view.failure ?? (view.readiness?.outcome === "FAILED" ? view.readiness.reason : null);
-      ui.musicRetry = view.retry;
-      ui.musicAttemptId = view.attemptId;
-      ui.musicPlaybackRequestId = view.playbackRequestId;
-    },
-    onFinish: view => finish(view.ready)
+    ownsWait,
+    initializeGameMusic
   });
-  const inspectMusic = () => session.inspect();
-  const endMusicWait = () => finish(false);
-  const requestMusicRetry = (options = {}) => {
-    if (settled) return false;
-    if (options?.automatic) {
-      // Automatic recovery (visibility/online/resume) only continues an
-      // attempt that already exists; it never starts a new explicit attempt.
-      Promise.resolve(session.autoRecover({ trigger: options.trigger || options.source || "visibility" })).catch(() => {});
-      return true;
-    }
-    // Explicit retry: a new attempt id is allocated by Audio3, an in-flight
-    // attempt is joined, and a refusal is published through `ui.musicRetry`.
-    Promise.resolve(session.retry({ gesture: true, unlock: options?.unlock ?? null })).catch(() => {});
-    return true;
-  };
-  const requestMusicBypass = () => {
-    if (settled) return false;
-    return session.bypass();
-  };
-  if (context) {
-    context.musicSession = session;
-    context.inspectMusic = inspectMusic;
-    context.endMusicWait = endMusicWait;
-    context.retryMusic = requestMusicRetry;
-    context.bypassMusic = requestMusicBypass;
-  }
-  session.inspect();
-  return Object.freeze({ session, waited, finish, settled: () => settled });
 }
 
 function awaitGeneratedFloorMusic(ui, startPlayback, cancelled, finishHost, {
-  runEpoch = null, floor = null, mode = "normal", intent = "launch", requestId = null,
-  retryable = finishHost !== false
+  runEpoch = null, floor = null, floorKey = null, mode = "normal", intent = "launch", requestId = null,
+  retryable = true
 } = {}) {
   const generation = activeFloorGenerationContext;
   const wait = beginExplorationMusicWait({
@@ -6931,12 +6863,15 @@ function awaitGeneratedFloorMusic(ui, startPlayback, cancelled, finishHost, {
     retryable,
     runEpoch,
     floor,
+    floorKey,
     mode,
     intent,
     requestId,
     ownsWait: () => generation === activeFloorGenerationContext && !cancelled()
   });
-  return wait.waited;
+  // The full result is returned: callers must branch on `ready`/`outcome`, not
+  // convert an object to a boolean.
+  return wait.result;
 }
 
 const GENERATION_CANCEL = { id: "cancel", get label() { return t("player-menu.cancel-launch"); }, x: 710, y: 478, w: 304, h: 42 };
@@ -6962,12 +6897,17 @@ function updateGenerationInput() {
   const actions = generationActions(ui);
   if (!actions.length) return;
   const direction = uiNavStep("h", "generation-actions");
-  const previousFocus = actions.findIndex(action => action.id === ui.actionFocus);
-  const focused = actions[Math.max(0, Math.min(actions.length - 1, (previousFocus < 0 ? actions.length - 1 : previousFocus) + direction))];
-  ui.actionFocus = focused.id;
   const pointer = input.pointerPressed ? pauseHitRect(actions, input.pointerX, input.pointerY) : null;
-  const action = input.pressed.has("Escape") ? GENERATION_CANCEL
-    : pointer ?? (input.pressed.has("Enter") || input.pressed.has("Space") ? focused : null);
+  const resolved = resolveGenerationAction({
+    actions,
+    focusId: ui.actionFocus,
+    direction,
+    pointer,
+    pressed: input.pressed,
+    cancelId: GENERATION_CANCEL.id
+  });
+  const { action } = resolved;
+  if (resolved.focused) ui.actionFocus = resolved.focused.id;
   if (action?.id === "cancel") {
     if (!activeFloorGenerationContext && challengeMusicWait) {
       cancelChallengeMusicWait("user-cancel");
@@ -6985,7 +6925,10 @@ function updateGenerationInput() {
     else musicHostAdapter.setPhase(phase);
     render();
   } else if (action?.id === "retry") {
-    generation.retryMusic?.();
+    // This branch runs inside the user's keyboard/pointer/gamepad confirm, so
+    // the same gesture may unlock a suspended AudioContext before the retry
+    // starts a new attempt.
+    generation.retryMusic?.({ unlock: () => coreAudioProvider.unlock() });
   } else if (action?.id === "bypass") {
     generation.bypassMusic?.();
   } else {
@@ -7175,41 +7118,58 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
         }
       }
       hostStage = "music-readiness";
-      const startPlayback = bypass => {
-        const floorMusicKey = canonicalFloorMusicKey();
-        if (intent === "regenerate") {
-          if (bypass) {
-            musicHostAdapter.continueWithGameBgm(musicHostAdapter.floorPlaybackReadiness({ runEpoch: musicRunEpoch }));
-          }
-          return { owner: { runEpoch: musicRunEpoch },
-            commit: musicHostAdapter.sameFloorRegenerated({ floorKey: floorMusicKey, floor: musicFloorNumber() }) };
-        }
-        const transitionId = musicHandoff?.adapterTransitionId ?? musicHostAdapter.proposeFloorTransition({
-          source: intent, intent, floorKey: floorMusicKey, floor: musicFloorNumber(), generationRequestId: requestId
-        })?.transitionId ?? null;
-        const owner = generationContext.musicOwner = { runEpoch: musicRunEpoch, generationRequestId: requestId, transitionId };
-        if (bypass) musicHostAdapter.setBypass(musicFloorNumber(), { transitionId, proposed: true });
-        else if ((!musicHandoff || intent === "next-world") && transitionId != null) {
-          musicHostAdapter.prepareFloorTransition(transitionId, { floorKey: floorMusicKey, floor: musicFloorNumber(), modal: false }).catch(() => {});
-        }
-        const commit = musicHostAdapter.floorCommitted(floorMusicKey, {
-          ...owner, floor: musicFloorNumber(), source: musicHandoff ? "stairs" : intent, modal: false, deferPlaying: true
-        });
-        return { owner, commit };
-      };
-      // A post-wait durable commit keeps the deferred Floor unpublished until
-      // the save succeeds, so a save failure can still roll the music
-      // ownership and the Floor preparation back safely.
-      if (!await awaitGeneratedFloorMusic(ui, startPlayback, cancelled,
-        intent !== "regenerate" && !durableMugenVisit, {
+      const floorMusicKey = canonicalFloorMusicKey();
+      generationContext.musicFloorKey = floorMusicKey;
+      // The same starter factory is used by the production-connection tests.
+      const startPlayback = createFloorMusicStarter({
+        adapter: musicHostAdapter,
+        runEpoch: musicRunEpoch,
+        floorKey: floorMusicKey,
+        floor: musicFloorNumber(),
+        source: musicHandoff ? "stairs" : intent,
+        intent,
+        generationRequestId: requestId,
+        handoffTransitionId: musicHandoff?.adapterTransitionId ?? null,
+        regenerate: intent === "regenerate",
+        onOwner: owner => { generationContext.musicOwner = owner; }
+      });
+      // finishHost (publish the deferred Floor) and retryable (explicit retry)
+      // are decided once, independently.
+      const waitPolicy = explorationMusicWaitPolicy({ intent, durableDeferred: durableMugenVisit });
+      const musicWaitResult = await awaitGeneratedFloorMusic(ui, startPlayback, cancelled,
+        waitPolicy.finishHost, {
           runEpoch: musicRunEpoch,
           floor: musicFloorNumber,
+          floorKey: floorMusicKey,
           mode: state.mmeHybridActive ? "mme-hybrid" : state.entryMode === "special" ? "mugen" : "normal",
           intent,
           requestId,
-          retryable: intent !== "regenerate"
-        })) return null;
-      if (cancelled()) return null;
+          retryable: waitPolicy.retryable
+        });
+      if (musicWaitResult?.ready !== true) {
+        // A wait that settled without permission must not leave a deferred
+        // music owner behind. The explicit user-cancel path already released
+        // it; this is the idempotent safety net for a stale/refused bypass.
+        if (generationContext.musicOwner) musicHostAdapter.cancelFloorPlayback(generationContext.musicOwner);
+        recordMusicFloorDiagnostic("floor", {
+          stage: "wait-not-ready",
+          mode: state.mmeHybridActive ? "mme-hybrid" : state.entryMode === "special" ? "mugen" : "normal",
+          intent,
+          outcome: musicWaitResult?.outcome ?? null,
+          reason: musicWaitResult?.reason ?? null,
+          runEpoch: musicRunEpoch,
+          requestId,
+          gateAttemptId: musicWaitResult?.attemptId ?? null,
+          playbackRequestId: musicWaitResult?.playbackRequestId ?? null
+        });
+        return null;
+      }
+      if (cancelled()) {
+        // A cancellation that arrived after readiness but before publication
+        // still owns the deferred playback. Release it explicitly.
+        if (generationContext.musicOwner) musicHostAdapter.cancelFloorPlayback(generationContext.musicOwner);
+        return null;
+      }
       if (state.map !== generatedMap || state.runLineage !== generationLineage) {
         throw lifecycleError("E_TRANSITION_IDENTITY", "Floor owner changed while waiting for music");
       }
@@ -7234,13 +7194,25 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
       }
       if (durableMugenVisit && generationContext.musicOwner) {
         // The durable visit is committed: publish the deferred Floor whose
-        // playback the common wait already verified.
-        const finished = musicHostAdapter.finishFloorPlayback(generationContext.musicOwner);
-        if (!finished) {
-          musicHostAdapter.continueWithGameBgm({
+        // playback the common wait already verified. A music-only failure
+        // must not throw after the save: release the uncommitted playback
+        // ownership and continue with game BGM under the saved Floor.
+        const musicCommit = settleDurableExplorationMusic({
+          adapter: musicHostAdapter,
+          owner: generationContext.musicOwner,
+          expectedFloorKey: generationContext.musicFloorKey ?? canonicalFloorMusicKey(),
+          mode: "mugen",
+          onDiagnostic: record => recordMusicFloorDiagnostic("mugen", record)
+        });
+        if (!musicCommit.accepted) {
+          recordMusicFloorDiagnostic("mugen", {
+            stage: "post-commit-music-safety",
+            mode: "mugen",
+            outcome: musicCommit.outcome,
+            reason: musicCommit.reason ?? null,
+            released: musicCommit.released === true,
             runEpoch: musicRunEpoch,
-            transitionId: generationContext.musicOwner.transitionId ?? null,
-            committedFloorId: musicHostAdapter.snapshot().committedFloorId
+            transitionId: generationContext.musicOwner.transitionId ?? null
           });
         }
       }
@@ -7305,10 +7277,21 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
       return result;
     } catch (error) {
       if (generationContext.durable) {
+        // The save is already durable. Release only the still-deferred music
+        // playback (keep the committed floor) before the safe reload screen.
+        generationContext.cancelMusicWait?.("mugen-durable-error");
+        if (generationContext.musicOwner) {
+          musicHostAdapter.abandonDeferredFloorPlayback(generationContext.musicOwner, {
+            reason: "mugen-post-save-error"
+          });
+        }
         requireDurableReload(t("travel-display.hybrid-resume-after-reload"), error);
         return null;
       }
       if (cancelled()) return null;
+      // Cancel any still-live wait session first (it fences late completions),
+      // then release the generation's owner reference. Both are idempotent.
+      generationContext.cancelMusicWait?.("generation-failed");
       if (generationContext.musicOwner) musicHostAdapter.cancelFloorPlayback(generationContext.musicOwner);
       if (lifecycleTx && state.floorTransactions?.abort(lifecycleTx, error?.code || "generation-failed")) {
         recordLifecycleRejection(error?.code || "E_FLOOR_GENERATION", { transactionId: lifecycleTx.transactionId, message: String(error?.message || error).slice(0, 240) });
@@ -15310,7 +15293,10 @@ function runChallengeMenu(id) {
     challengeSelection = { worldId: dungeon.worldId, dungeonId: dungeon.dungeonId };
     return enterMenuScreen("challenge-detail");
   }
-  if (id === "challenge-resume") return launchChallenge(challengePayload);
+  if (id === "challenge-resume") {
+    // A resume with an installed run is not a new run; never reopen it.
+    return challengeRun || challengePending ? false : launchChallenge(challengePayload);
+  }
   if (id !== "challenge-depart" || !challengePayload || challengeRun || challengePending) return false;
   const { worldId, dungeonId } = challengeSelection;
   const spec = challengeFloorSpec(getChallengeDungeon(worldId, dungeonId), 1);
@@ -15610,14 +15596,18 @@ function createChallengeMusicWaitUi({ requestId, label = null }) {
 function cancelChallengeMusicWait(reason = "challenge-cancelled") {
   const context = challengeMusicWait;
   if (!context) return false;
+  // 1. Confirm the cancellation and fence new/late completions before any
+  // ownership is released.
   challengeMusicWait = null;
   context.cancelled = true;
   if (context.pending) {
     context.pending.cancelled = true;
     context.pending.controller?.abort();
   }
-  context.endMusicWait?.(false);
-  context.musicSession?.cancel(reason);
+  // 2. Cancel the music attempt/reservation through the same session. The
+  // session reference must not be disposed before its cancel runs.
+  context.cancelMusicWait?.(String(reason || "challenge-cancelled"));
+  // 3. Restore the predecessor's floor ownership/UI.
   if (state.map !== context.previousMap) {
     const abandoned = state.map;
     if (abandoned) disposeMapVisualResources(abandoned, { clearChunks: true });
@@ -15648,31 +15638,39 @@ async function beginChallengeExplorationMusicWait(request, runtime, { deathRegen
   };
   request.generationScreen = true;
   request.waitContext = context;
-  if (deathRegeneration) return Object.freeze({ ready: true, skipped: true, owner: null, context });
-  // Same run ownership rule as before the wait was introduced: a new run (or
-  // any non-playing origin) opens a new music run; a next Floor does not.
-  if (state.floor === 1 || request.screen !== "playing") musicHostAdapter.beginRun();
+  const runDecision = challengeMusicRunMode({
+    hasActiveRun: Boolean(challengeRun),
+    screen: request.screen,
+    deathRegeneration
+  });
+  if (deathRegeneration) {
+    context.musicRun = runDecision;
+    return Object.freeze({ ready: true, skipped: true, owner: null, context, outcome: "REUSED" });
+  }
+  // The run lifecycle, not the pre-commit Floor number, decides whether this
+  // is a new music run. A 1F -> 2F transition keeps the run; a new departure,
+  // a resume, a non-playing origin or a post-cancel re-departure opens one.
+  context.musicRun = runDecision;
+  if (shouldBeginChallengeMusicRun({ hasActiveRun: Boolean(challengeRun), screen: request.screen })) {
+    musicHostAdapter.beginRun();
+  }
   const slots = runtime.slots;
   const musicKey = challengeFloorMusicKey(slots);
+  context.musicKey = musicKey;
   const musicFloor = Number.isFinite(Number(slots.floor)) ? Number(slots.floor) : null;
   const runEpoch = musicHostAdapter.snapshot().runEpoch;
-  const intent = request.screen === "playing" ? "next-floor" : "launch";
-  const startPlayback = bypass => {
-    const transitionId = musicHostAdapter.proposeFloorTransition({
-      source: "challenge", intent, floorKey: musicKey, floor: musicFloor
-    })?.transitionId ?? null;
-    const owner = Object.freeze({ runEpoch, transitionId });
-    context.musicOwner = owner;
-    if (bypass && musicFloor != null) musicHostAdapter.setBypass(musicFloor, { transitionId, proposed: true });
-    else if (transitionId != null) {
-      musicHostAdapter.prepareFloorTransition(transitionId, { floorKey: musicKey, floor: musicFloor, modal: false }).catch(() => {});
-    }
-    const commit = musicHostAdapter.floorCommitted(musicKey, {
-      ...owner, floor: musicFloor, source: "challenge", modal: false, deferPlaying: true
-    });
-    return { owner, commit };
-  };
+  const intent = runDecision === "continue" ? "next-floor" : "launch";
+  const startPlayback = createChallengeFloorMusicStarter({
+    adapter: musicHostAdapter,
+    runEpoch,
+    floorKey: musicKey,
+    floor: musicFloor,
+    requestId: context.requestId,
+    intent,
+    onOwner: owner => { context.musicOwner = owner; }
+  });
   const label = t("travel-display.preparing-audio");
+  const waitPolicy = explorationMusicWaitPolicy({ challenge: true, intent });
   state.generationUi = createChallengeMusicWaitUi({ requestId: context.requestId, label });
   state.screen = "generation";
   render();
@@ -15682,10 +15680,13 @@ async function beginChallengeExplorationMusicWait(request, runtime, { deathRegen
     context,
     startPlayback,
     // The deferred Floor is published only after the durable Challenge commit,
-    // so a save failure can still roll the music ownership back.
-    finishHost: false,
+    // so a save failure can still roll the music ownership back. Retryability
+    // is independent of that publication.
+    finishHost: waitPolicy.finishHost,
+    retryable: waitPolicy.retryable,
     runEpoch,
     floor: musicFloor,
+    floorKey: musicKey,
     mode: "challenge",
     intent,
     requestId: context.requestId,
@@ -15693,19 +15694,25 @@ async function beginChallengeExplorationMusicWait(request, runtime, { deathRegen
       && challengePending === request && !request.cancelled && menuNavigationEpoch === request.epoch
       && state.map === request.map
   });
-  const ready = await wait.waited;
+  const musicResult = await wait.result;
   if (challengeMusicWait === context) challengeMusicWait = null;
-  if (!ready) {
-    // A cancelled/failed wait never publishes a Floor. The caller returns
-    // false and the private candidate is disposed by launchChallenge().
-    context.musicSession?.cancel("challenge-music-not-ready");
+  if (musicResult?.ready !== true) {
+    // The wait settled without exploration permission (cancel, stale owner or
+    // bypass failure). The gate already released its ownership; restore the
+    // predecessor exactly and let launchChallenge() dispose the candidate.
     if (state.map !== context.previousMap) state.map = context.previousMap;
     if (context.previousGenerationState) restoreFloorGenerationState(context.previousGenerationState);
     else state.screen = context.previousScreen;
     musicHostAdapter.setPhase(musicHostPhaseForScreen(state.screen));
-    return Object.freeze({ ready: false, skipped: false, owner: context.musicOwner, context });
+    return Object.freeze({
+      ready: false, skipped: false, owner: context.musicOwner, context,
+      outcome: musicResult?.outcome ?? "CANCELLED", reason: musicResult?.reason ?? null
+    });
   }
-  return Object.freeze({ ready: true, skipped: false, owner: context.musicOwner, context });
+  return Object.freeze({
+    ready: true, skipped: false, owner: context.musicOwner, context,
+    outcome: musicResult.outcome, reason: musicResult.reason
+  });
 }
 
 async function launchChallenge(payload, { deathSequence = null } = {}) {
@@ -15723,6 +15730,7 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
       || (request.generationScreen === true && state.screen === "generation"));
   owner.busy = true;
   let candidate;
+  let durableSaved = false;
   try {
     showSelectionToast(t("challenge.notice.loading"), 8);
     await waitForBrowserPaint();
@@ -15794,6 +15802,9 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
           : owner.base ? "challenge-floor-transition" : "challenge-departure"
       });
       if (!saved) throw new Error("Challenge save changed");
+      // The Floor is durable from this point on. A later music-only failure
+      // must never roll the saved Floor back.
+      durableSaved = true;
     } catch (error) {
       owner.saveFailed = true;
       // A failed durable commit must not keep the uncommitted Floor's music
@@ -15807,10 +15818,30 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
       }
       throw challengeLaunchError("save-failed", error);
     }
-    if (!active()) {
-      if (musicWait.owner) musicHostAdapter.cancelFloorPlayback(musicWait.owner);
-      return false;
+    if (!deathSequence && musicWait?.owner) {
+      // Publish (or safely release) the deferred Floor only after the durable
+      // commit. A music-only failure here must not touch the saved Floor.
+      const musicCommit = settleDurableExplorationMusic({
+        adapter: musicHostAdapter,
+        owner: musicWait.owner,
+        expectedFloorKey: musicWait.context?.musicKey ?? null,
+        mode: "challenge",
+        onDiagnostic: record => recordMusicFloorDiagnostic("challenge", record)
+      });
+      if (!musicCommit.accepted) {
+        recordMusicFloorDiagnostic("challenge", {
+          stage: "post-commit-music-safety",
+          mode: "challenge",
+          outcome: musicCommit.outcome,
+          reason: musicCommit.reason ?? null,
+          released: musicCommit.released === true,
+          runEpoch: musicWait.owner.runEpoch,
+          transitionId: musicWait.owner.transitionId ?? null,
+          floor: musicWait.owner.floor ?? null
+        });
+      }
     }
+    if (!active()) return false;
     updateSharedHero(runtime.slots.player, saved.player);
     if (!owner.base) {
       // Use the shared hero level at the successful entry commit.
@@ -15831,18 +15862,6 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
     candidate = null;
     clearTransientInputState();
     beginFrameFaultScope(state.map);
-    if (!deathSequence) {
-      // Publish the deferred Floor only after the durable commit. The playback
-      // itself was already verified by the common wait.
-      const finished = musicWait?.owner ? musicHostAdapter.finishFloorPlayback(musicWait.owner) : false;
-      if (!finished && musicWait?.owner) {
-        musicHostAdapter.continueWithGameBgm({
-          runEpoch: musicWait.owner.runEpoch,
-          transitionId: null,
-          committedFloorId: musicHostAdapter.snapshot().committedFloorId
-        });
-      }
-    }
     musicHostAdapter.setPhase("playing");
     state.screen = "playing";
     if (!state.map.mod3) rebuildCurrentMapVisuals();
@@ -15865,15 +15884,31 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
   } catch (error) {
     console.error(error);
     // A wait that failed before its owner was published must not leave music
-    // ownership or the shared wait screen behind.
-    if (request.waitContext?.musicOwner && challengeMusicWait) {
-      challengeMusicWait = null;
-      musicHostAdapter.cancelFloorPlayback(request.waitContext.musicOwner);
-      const previousGenerationState = request.waitContext.previousGenerationState;
-      if (previousGenerationState) restoreFloorGenerationState(previousGenerationState);
-      else state.screen = request.screen;
+    // ownership or the shared wait screen behind. After the durable save, the
+    // saved Floor must not be rolled back: only the music ownership is
+    // released and the host is moved to a safe phase.
+    const waitContext = request.waitContext;
+    if (waitContext) {
+      if (challengeMusicWait === waitContext) challengeMusicWait = null;
+      waitContext.cancelled = true;
+      waitContext.cancelMusicWait?.("challenge-error");
+    }
+    if (waitContext?.musicOwner) {
+      if (durableSaved) {
+        // The save is durable: never call cancelFloorPlayback() here (it would
+        // restore the predecessor floor). Release only the uncommitted music
+        // playback and move the host to a safe phase.
+        musicHostAdapter.abandonDeferredFloorPlayback(waitContext.musicOwner, {
+          reason: "challenge-post-save-error"
+        });
+      } else {
+        musicHostAdapter.cancelFloorPlayback(waitContext.musicOwner);
+        const previousGenerationState = waitContext.previousGenerationState;
+        if (previousGenerationState) restoreFloorGenerationState(previousGenerationState);
+        else state.screen = request.screen;
+        render();
+      }
       musicHostAdapter.setPhase(musicHostPhaseForScreen(state.screen));
-      render();
     }
     if (active()) {
       showSelectionToast(t(`challenge.notice.${error?.challengeNotice ?? "failed"}`), 5);
@@ -25351,8 +25386,11 @@ function drawGeneration() {
     const retryMessage = retryReason === "release-pending" ? t("travel-display.waiting-for-audio-release")
       : retryReason === "gesture-required" ? t("travel-display.audio-permission-required")
       : retryReason === "library-unavailable" ? t("travel-display.audio-load-failed")
-      : ["stale-floor-owner", "user-stopped", "user-paused", "not-retryable", "attempt-stale"].includes(retryReason)
-        ? t("travel-display.waiting-for-audio") : null;
+      : ["stale-floor-owner", "user-stopped", "user-paused", "not-retryable", "attempt-in-flight", "wait-finished", "cancelled"].includes(retryReason)
+        ? t("travel-display.waiting-for-audio")
+      // Any other explicit refusal still reaches the UI instead of a silent
+      // no-op or a reason the UI does not know.
+      : retryReason ? t("travel-display.music-retry-refused") : null;
     if (retryMessage) drawFittedText(retryMessage, 640, 372, 770, 16, 11, "#ffb3a7", "center");
   } else {
     drawFittedText(ui?.generationName || t("travel-display.checking-candidates"), 640, 267, 770, 17, 12, "#c7d9e8", "center");

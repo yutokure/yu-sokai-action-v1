@@ -22,8 +22,10 @@
 #   pwsh -File tools/windows-release-integrity-check.ps1 -ArtifactDir dist\frp\v1.1.0\<sha>\windows
 #   pwsh -File tools/windows-release-integrity-check.ps1 -Json .\reports\integrity.json
 #
-# Exit code: 0 = ready/conditional, 1 = blocked (not distributable), 2 = check
-# could not run (no artifacts found or integrity measurement unavailable).
+# Exit code: 0 = distribution allowed (ready/conditional), 1 = blocked (not
+# distributable), 2 = unverified (measurement impossible / verification not
+# performed) or the check could not run (no artifacts found). An unverified
+# official determination is never reported as exit 0.
 
 [CmdletBinding()]
 param(
@@ -93,6 +95,7 @@ foreach ($artifact in $artifacts) {
 }
 
 $summary = Get-IntegrityFindingSummary -Findings $findings
+$decision = Get-IntegrityDistributionDecision -Verdict $summary.Verdict -Applicable $true -Profile 'official' -Platform 'windows'
 
 Write-Output "artifact_dir          = $ArtifactDir"
 Write-Output "artifact_dir_label    = $($dirLabel.Name) (state=$($dirLabel.State) source=$($dirLabel.Source) mask=$($dirLabel.Mask))"
@@ -110,10 +113,14 @@ if ($findings.Count -eq 0) {
   foreach ($finding in $findings) { Write-Output ("[{0}] {1}: {2}" -f $finding.Severity, $finding.Code, $finding.Detail) }
 }
 Write-Output "integrity_verdict     = $($summary.Verdict)"
+Write-Output "distribution_allowed  = $($decision.Allowed)"
+Write-Output "distribution_outcome  = $($decision.Outcome)"
+Write-Output "distribution_reason   = $($decision.Reason)"
 Write-Output "blocking_count        = $($summary.BlockingCount)"
 Write-Output "warning_count         = $($summary.WarningCount)"
+Write-Output "unverified_count      = $($summary.UnverifiedCount)"
 
-if ($summary.Verdict -eq 'blocked') {
+if ($decision.Outcome -eq 'blocked') {
   Write-Output ''
   Write-Output '配布判定: 正式配布不可（Low ラベルを検出）。'
   Write-Output '対処（このスクリプトは自動実行しません）:'
@@ -122,6 +129,13 @@ if ($summary.Verdict -eq 'blocked') {
   Write-Output '  3. ラベル変更はサンドボックス境界の変更に当たるため、オーナーの明示判断なしに行わない。'
   Write-Output '  4. 通常ユーザー環境での起動確認: 単体EXEをダウンロード/デスクトップへコピーして起動し、'
   Write-Output '     startup.log に stage=tauri-build status=ok が記録されることを確認する。'
+} elseif (-not $decision.Allowed) {
+  Write-Output ''
+  Write-Output '配布判定: 正式配布不可（Integrity を測定できませんでした）。'
+  Write-Output '対処（このスクリプトは自動実行しません）:'
+  Write-Output '  1. Windows / PowerShell 7 で Mandatory Label を測定できることを確認する。'
+  Write-Output '  2. -ArtifactDir で成果物ディレクトリを明示し、-Json で測定結果を保存する。'
+  Write-Output '  3. 測定不能のまま正式配布しない。ラベル変更はオーナーの明示判断なしに行わない。'
 }
 
 if ($JsonPath -ne '') {
@@ -134,10 +148,13 @@ if ($JsonPath -ne '') {
     artifacts       = $rows
     findings        = @($findings | ForEach-Object { [pscustomobject]@{ severity = $_.Severity; code = $_.Code; detail = $_.Detail } })
     verdict         = $summary.Verdict
+    applicable      = $true
+    distribution    = [pscustomobject]@{ allowed = $decision.Allowed; outcome = $decision.Outcome; reason = $decision.Reason }
   }
   $payload | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $JsonPath -Encoding UTF8
   Write-Output "json_written          = $JsonPath"
 }
 
-if ($summary.Verdict -eq 'blocked') { exit 1 }
+if ($decision.Outcome -eq 'blocked') { exit 1 }
+if (-not $decision.Allowed) { exit 2 }
 exit 0

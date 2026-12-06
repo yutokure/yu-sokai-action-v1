@@ -599,7 +599,7 @@ for (const [id, mode] of [["A-T10", "challenge"], ["A-T11", "challenge-mixed"]])
     );
     const waitIndex = launch.indexOf("beginChallengeExplorationMusicWait(request, runtime");
     const saveIndex = launch.indexOf("writeChallengeCheckpoint(startChallengeFloorAttempt(payload)");
-    const finishIndex = launch.indexOf("musicHostAdapter.finishFloorPlayback(musicWait.owner)");
+    const finishIndex = launch.indexOf("settleDurableExplorationMusic({");
     const playingIndex = launch.indexOf("state.screen = \"playing\"");
     assert.ok(waitIndex > 0, "the Challenge music wait must be wired");
     assert.ok(saveIndex > waitIndex, "the wait precedes the durable commit");
@@ -607,9 +607,11 @@ for (const [id, mode] of [["A-T10", "challenge"], ["A-T11", "challenge-mixed"]])
     assert.ok(playingIndex > finishIndex, "exploration starts only after the floor is published");
     assert.match(launch, /deathRegeneration: Boolean\(deathSequence\)/,
       "death regeneration skips the music wait (no track is sent)");
-    assert.match(launch, /if \(!deathSequence\) \{[^}]*finishFloorPlayback/);
+    assert.match(launch,
+      /if \(!deathSequence && musicWait\?\.owner\) \{[\s\S]*?settleDurableExplorationMusic\(\{/,
+      "the post-save finaliser is the production connection");
     assert.doesNotMatch(
-      launch.slice(launch.indexOf("if (!deathSequence) {"), launch.indexOf("musicHostAdapter.setPhase(\"playing\")")),
+      launch.slice(launch.indexOf("if (!deathSequence && musicWait?.owner)"), launch.indexOf("musicHostAdapter.setPhase(\"playing\")")),
       /floorCommitted\(/,
       "death regeneration never commits a new floor for music"
     );
@@ -668,8 +670,14 @@ test("A-T13 same-floor death regeneration never advances the track", async () =>
   assert.equal(host.runtime.activeTrackId, selected, "the same track is restarted, not replaced");
 
   // main.js keeps the regeneration path out of the normal commit/wait path.
-  assert.match(MAIN_SOURCE, /awaitGeneratedFloorMusic\(ui, startPlayback, cancelled,\s*intent !== "regenerate"/);
-  assert.match(MAIN_SOURCE, /musicHostAdapter\.sameFloorRegenerated/);
+  assert.match(MAIN_SOURCE, /explorationMusicWaitPolicy\(\{ intent, durableDeferred: durableMugenVisit \}\)/,
+    "finishHost/retryable are decided by the shared production policy");
+  assert.match(MAIN_SOURCE, /awaitGeneratedFloorMusic\(ui, startPlayback, cancelled,\s*waitPolicy\.finishHost/,
+    "the policy drives the wait instead of an inline intent comparison");
+  assert.match(MAIN_SOURCE, /createFloorMusicStarter\(\{/);
+  assert.match(MAIN_SOURCE, /regenerate: intent === "regenerate"/);
+  assert.match(readFileSync(new URL("../src/exploration-music-connection.js", import.meta.url), "utf8"),
+    /adapter\.sameFloorRegenerated/);
 });
 
 // ---------------------------------------------------------------------------
@@ -878,11 +886,14 @@ test("A-T18 keyboard, pointer and gamepad reach the generation retry action", ()
   assert.match(input, /uiNavStep\("h", "generation-actions"\)/, "gamepad/keyboard focus movement");
   assert.match(input, /pointer = input\.pointerPressed \? pauseHitRect\(actions, input\.pointerX, input\.pointerY\)/,
     "pointer hit testing");
-  assert.match(input, /input\.pressed\.has\("Enter"\) \|\| input\.pressed\.has\("Space"\)/,
-    "keyboard/gamepad confirm");
-  assert.match(input, /input\.pressed\.has\("Escape"\)/, "keyboard/gamepad cancel");
-  assert.match(input, /action\?\.id === "retry"[\s\S]{0,80}generation\.retryMusic/,
-    "the retry action calls the common gate retry");
+  assert.match(input, /resolveGenerationAction\(\{/, "the production action resolver is used");
+  assert.match(input, /pressed: input\.pressed/, "keyboard/gamepad normalized presses reach the resolver");
+  assert.match(input, /cancelId: GENERATION_CANCEL\.id/, "keyboard/gamepad cancel is wired");
+  // The behavioural mapping itself is exercised by T25 in
+  // tests/v11-music-production-connection.test.mjs; this test only pins the
+  // production call shape.
+  assert.match(input, /action\?\.id === "retry"[\s\S]*?generation\.retryMusic\?\.\(\{\s*unlock:/,
+    "the retry action calls the common gate retry with the input gesture unlock");
   assert.match(MAIN_SOURCE, /function uiNavDirections\(\)[\s\S]*held\?\.has\("left"\)[\s\S]*stick\.h/,
     "the shared navigation helper combines keyboard, D-pad and stick");
   assert.match(MAIN_SOURCE, /const GENERATION_MUSIC_RETRY = \{ id: "retry"/);

@@ -19,10 +19,27 @@
 # can be decided without touching Windows is a pure function so that
 # tools/windows-integrity.tests.ps1 can verify the classification rules.
 #
+# Release gate: the summary verdict is one of
+#   ready        measured, nothing blocks distribution
+#   conditional  measured, a non-blocking warning is recorded
+#   unverified   no usable measurement was taken (label unknown, target
+#                missing, or integrity measurement unavailable)
+#   blocked      a Low artifact label (explicit or inherited) is present
+# Get-IntegrityDistributionDecision maps that verdict, the platform
+# applicability and the profile (development vs official Windows distribution)
+# to Allowed/Outcome. build-all.ps1,
+# tools/windows-release-integrity-check.ps1 and the tests share this single
+# rule set: an official Windows distribution requires a confirmed measurement,
+# while a development build only warns and diagnoses.
+#
 # Compatibility: Windows PowerShell 5.1 and PowerShell 7.x. No ternary,
 # no null-coalescing, no classes in the public surface.
 
-if (-not ('YsaIntegrity.Native' -as [type])) {
+# The P/Invoke surface is only needed when a measurement runs. Dot-sourcing
+# this library on a non-Windows host (for the pure distribution decision used by
+# Android builds) must not fail because of a Win32 Add-Type.
+$script:YsaIntegrityOnWindows = (($env:OS -eq 'Windows_NT') -or ($IsWindows -eq $true))
+if (-not ('YsaIntegrity.Native' -as [type]) -and $script:YsaIntegrityOnWindows) {
   Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
@@ -543,8 +560,10 @@ function Get-IntegrityTargetReport {
 }
 
 # ---------------------------------------------------------------------------
-# Release-gate classification (B5). Pure functions so build-all.ps1 and its
-# tests share exactly one rule set.
+# Release-gate classification (B5/RC-06). Pure functions so build-all.ps1,
+# tools/windows-release-integrity-check.ps1 and the tests share exactly one
+# rule set: measurement -> verdict (ready/conditional/unverified/blocked) ->
+# distribution decision (development vs official, Windows vs non-Windows).
 # ---------------------------------------------------------------------------
 
 function Get-ReleaseIntegrityFinding {
@@ -656,22 +675,123 @@ function Get-IntegrityFindingSummary {
     .SYNOPSIS
       Collapses findings into a release-gate result. Pure.
     .DESCRIPTION
-      'blocked' when any finding is blocking, 'conditional' when any warning
-      exists, otherwise 'ready'. A missing measurement is a warning, never a
-      silent pass. Because a Low artifact finding is 'blocking', a Low
-      inheritance is enough to fail the "正式配布可能" gate.
+      Verdict precedence: 'blocked' when any finding is blocking, then
+      'unverified' when a finding proves no usable measurement was taken
+      (label-unknown, target-missing, integrity-unavailable), then
+      'conditional' when a measured non-blocking warning exists, otherwise
+      'ready'. Blocking always wins; unverified wins over conditional. A
+      missing measurement is never a silent pass. WarningCount counts every
+      warning-severity finding, while UnverifiedCount exposes the subset that
+      means the measurement itself was not usable.
   #>
   param([Parameter(Mandatory = $false)][object[]]$Findings)
 
   $list = @($Findings | Where-Object { $null -ne $_ })
+  $unverifiedCodes = @('label-unknown', 'target-missing', 'integrity-unavailable')
   $blocking = @($list | Where-Object { $_.Severity -eq 'blocking' })
   $warning = @($list | Where-Object { $_.Severity -eq 'warning' })
-  $verdict = if ($blocking.Count -gt 0) { 'blocked' } elseif ($warning.Count -gt 0) { 'conditional' } else { 'ready' }
+  $unverified = @($list | Where-Object { $_.Code -in $unverifiedCodes })
+  $conditional = @($warning | Where-Object { $_.Code -notin $unverifiedCodes })
+  $verdict = if ($blocking.Count -gt 0) {
+    'blocked'
+  } elseif ($unverified.Count -gt 0) {
+    'unverified'
+  } elseif ($conditional.Count -gt 0) {
+    'conditional'
+  } else {
+    'ready'
+  }
   return [pscustomobject]@{
-    Verdict       = $verdict
-    BlockingCount = $blocking.Count
-    WarningCount  = $warning.Count
-    Blocking      = $blocking
-    Warnings      = $warning
+    Verdict          = $verdict
+    BlockingCount    = $blocking.Count
+    WarningCount     = $warning.Count
+    UnverifiedCount  = $unverified.Count
+    ConditionalCount = $conditional.Count
+    Blocking         = $blocking
+    Warnings         = $warning
+    Unverified       = $unverified
+  }
+}
+
+function Get-IntegrityDistributionDecision {
+  <#
+    .SYNOPSIS
+      Decides whether an integrity state may be distributed. Pure.
+    .DESCRIPTION
+      One rule set shared by build-all.ps1 and
+      tools/windows-release-integrity-check.ps1. The caller supplies the
+      summary verdict, whether the Windows mandatory-label check applies to the
+      target platform, and whether the target is an official Windows
+      distribution or a development build:
+
+        not-applicable (non-Windows platform)  allowed, even for official
+        ready                                  allowed
+        conditional (measured warning)         allowed, recorded as a warning
+        blocked                                never allowed
+        unverified (no usable measurement)     allowed only for development
+
+      'Allowed' describes the distribution decision, not whether a development
+      build may run: a development build continues and reports the outcome as a
+      warning, while an official candidate publication treats it as fatal.
+      Official is recorded on the result so callers do not have to re-derive
+      it; Platform is optional and defaults to Windows.
+  #>
+  param(
+    [Parameter(Mandatory = $true)]
+    [ValidateSet('ready', 'conditional', 'blocked', 'unverified', 'not-applicable')]
+    [string]$Verdict,
+    [Parameter(Mandatory = $false)][bool]$Applicable = $true,
+    [Parameter(Mandatory = $false)]
+    [ValidateSet('official', 'development')]
+    [string]$Profile = 'development',
+    [Parameter(Mandatory = $false)][string]$Platform = 'windows'
+  )
+
+  $official = ($Profile -eq 'official')
+  $allowed = $false
+  $warning = $false
+  if (-not $Applicable) {
+    $allowed = $true
+    $outcome = 'not-applicable'
+    $reason = ("Windows mandatory-label verification does not apply to platform '{0}'; it is not treated as a distribution failure." -f $Platform)
+  } else {
+    switch ($Verdict) {
+      'ready' {
+        $allowed = $true
+        $outcome = 'ready'
+        $reason = 'The mandatory-label measurement succeeded and no finding blocks distribution.'
+      }
+      'conditional' {
+        $allowed = $true
+        $warning = $true
+        $outcome = 'conditional'
+        $reason = 'The mandatory-label measurement succeeded; a non-blocking warning is recorded with the release evidence.'
+      }
+      'blocked' {
+        $allowed = $false
+        $outcome = 'blocked'
+        $reason = 'A blocking mandatory-label finding (for example a Low artifact label) makes the artifacts non-distributable.'
+      }
+      'unverified' {
+        $allowed = -not $official
+        $outcome = 'unverified'
+        if ($official) {
+          $reason = 'The mandatory labels were not measured or the measurement was unusable; an official Windows distribution requires a confirmed measurement.'
+        } else {
+          $reason = 'The mandatory labels were not measured or the measurement was unusable; the development build continues with a diagnostic warning.'
+        }
+      }
+    }
+  }
+  return [pscustomobject]@{
+    Allowed    = [bool]$allowed
+    Outcome    = $outcome
+    Reason     = $reason
+    Official   = [bool]$official
+    Warning    = [bool]$warning
+    Verdict    = $Verdict
+    Profile    = $Profile
+    Platform   = $Platform
+    Applicable = [bool]$Applicable
   }
 }

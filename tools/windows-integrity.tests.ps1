@@ -260,6 +260,65 @@ Assert-Equal 'SMOKE_RESULT=FAIL' (Get-OverallSmokeResult -S0 'PASS' -S1 'PASS' -
 Assert-Equal 'SMOKE_RESULT=PARTIAL_S3_S4_UNVERIFIED' (Get-OverallSmokeResult -S0 'PASS' -S1 'PASS' -S2 'PASS' -S5 'PASS') 'product-up run stays PARTIAL while S3/S4 are unverified'
 Assert-Equal 'SMOKE_RESULT=UNVERIFIED_OBSERVATION' (Get-OverallSmokeResult -S0 'PASS' -S1 'UNVERIFIED' -S2 'UNVERIFIED' -S5 'UNVERIFIED') 'observation failure is never reported as a product failure'
 
+# ---------------------------------------------------------------------------
+# H. Distribution decision: development vs official (RC-06 / P2-03, T23/T24)
+# ---------------------------------------------------------------------------
+Write-Host ''
+Write-Host '=== distribution decision (T23/T24) ==='
+$officialUnverified = Get-IntegrityDistributionDecision -Verdict 'unverified' -Applicable $true -Profile 'official' -Platform 'windows'
+Assert-False $officialUnverified.Allowed 'T23 official + unverified is not distributable'
+Assert-Equal 'unverified' $officialUnverified.Outcome 'T23 official + unverified keeps the unverified outcome'
+Assert-True $officialUnverified.Official 'T23 official profile is recorded on the decision'
+
+$developmentUnverified = Get-IntegrityDistributionDecision -Verdict 'unverified' -Applicable $true -Profile 'development' -Platform 'windows'
+Assert-True $developmentUnverified.Allowed 'T23 development + unverified is allowed (diagnose only)'
+Assert-False $developmentUnverified.Official 'T23 development profile is not official'
+
+$officialBlocked = Get-IntegrityDistributionDecision -Verdict 'blocked' -Applicable $true -Profile 'official' -Platform 'windows'
+$developmentBlocked = Get-IntegrityDistributionDecision -Verdict 'blocked' -Applicable $true -Profile 'development' -Platform 'windows'
+Assert-False $officialBlocked.Allowed 'T23 blocked is not allowed (official)'
+Assert-False $developmentBlocked.Allowed 'T23 blocked is never allowed (development)'
+Assert-Equal 'blocked' $officialBlocked.Outcome 'T23 blocked keeps the blocked outcome'
+
+$officialReady = Get-IntegrityDistributionDecision -Verdict 'ready' -Applicable $true -Profile 'official' -Platform 'windows'
+Assert-True $officialReady.Allowed 'T23 ready is allowed for official'
+Assert-Equal 'ready' $officialReady.Outcome 'T23 ready outcome'
+
+$officialConditional = Get-IntegrityDistributionDecision -Verdict 'conditional' -Applicable $true -Profile 'official' -Platform 'windows'
+Assert-True $officialConditional.Allowed 'T23 conditional is allowed for official'
+Assert-Equal 'conditional' $officialConditional.Outcome 'T23 conditional outcome'
+Assert-True $officialConditional.Warning 'T23 conditional is recorded as a warning'
+
+$officialNotApplicable = Get-IntegrityDistributionDecision -Verdict 'not-applicable' -Applicable $false -Profile 'official' -Platform 'windows'
+Assert-True $officialNotApplicable.Allowed 'T23 not-applicable is allowed even for official'
+Assert-Equal 'not-applicable' $officialNotApplicable.Outcome 'T23 not-applicable outcome'
+
+$androidOfficial = Get-IntegrityDistributionDecision -Verdict 'unverified' -Applicable $false -Profile 'official' -Platform 'android'
+Assert-True $androidOfficial.Allowed 'T24 Android (not-applicable) is not rejected by the Windows gate'
+Assert-False $androidOfficial.Applicable 'T24 Android is recorded as not applicable'
+$windowsOfficial = Get-IntegrityDistributionDecision -Verdict 'unverified' -Applicable $true -Profile 'official' -Platform 'windows'
+Assert-False $windowsOfficial.Allowed 'T24 Windows + unverified is rejected for official'
+
+# ---------------------------------------------------------------------------
+# I. Summary: unverified is distinct from a measured conditional warning
+# ---------------------------------------------------------------------------
+Write-Host ''
+Write-Host '=== unverified vs conditional summary ==='
+$labelUnknown = Get-ReleaseIntegrityFinding -Role 'artifact' -LabelState 'unknown-error'
+$targetMissing = Get-ReleaseIntegrityFinding -Role 'artifact' -LabelState 'missing'
+$measurementUnavailable = [pscustomobject]@{ Severity = 'warning'; Code = 'integrity-unavailable'; Detail = 'measurement unavailable' }
+$summaryLabelUnknown = Get-IntegrityFindingSummary -Findings @($labelUnknown)
+$summaryTargetMissing = Get-IntegrityFindingSummary -Findings @($targetMissing)
+$summaryUnavailable = Get-IntegrityFindingSummary -Findings @($measurementUnavailable)
+Assert-Equal 'unverified' $summaryLabelUnknown.Verdict 'summary: unknown label is unverified'
+Assert-Equal 'unverified' $summaryTargetMissing.Verdict 'summary: missing target is unverified'
+Assert-Equal 'unverified' $summaryUnavailable.Verdict 'summary: unavailable measurement is unverified'
+Assert-Equal 'unverified' (Get-IntegrityFindingSummary -Findings @($artifactInheritedMedium, $labelUnknown)).Verdict 'summary: unverified wins over conditional'
+Assert-Equal 'blocked' (Get-IntegrityFindingSummary -Findings @($labelUnknown, $artifactLow)).Verdict 'summary: blocking still wins over unverified'
+$summaryInheritedMedium = Get-IntegrityFindingSummary -Findings @($artifactInheritedMedium)
+Assert-Equal 'conditional' $summaryInheritedMedium.Verdict 'summary: measured inherited Medium warning stays conditional'
+Assert-Equal 0 $summaryInheritedMedium.UnverifiedCount 'summary: inherited Medium has no unverified finding'
+
 Write-Host ''
 if ($script:Failed -gt 0) {
   Write-Host ("FAILED: {0} passed, {1} failed" -f $script:Passed, $script:Failed) -ForegroundColor Red

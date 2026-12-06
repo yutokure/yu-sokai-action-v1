@@ -25,7 +25,15 @@
  *   runtime cannot release or reuse an owner.
  * - `autoRecover()` is the visibility/online/resume path. It may only
  *   continue an attempt that already exists; it never starts a new explicit
- *   attempt for a wait that is still starting or has terminally failed.
+ *   attempt for a wait that is still starting or has terminally failed. It
+ *   asks the adapter for a wait-specific recovery result and never converts an
+ *   arbitrary object (for example `{ outcome: "CANCELLED" }`) into success.
+ *
+ * One completion result
+ * ---------------------
+ * `settle()` creates exactly one frozen result object. The same object is
+ * passed to the optional `onFinish` observer and resolved by `wait()`. The
+ * view is only a UI snapshot and never carries the completion verdict.
  *
  * Attempt identity / late completion
  * ----------------------------------
@@ -80,6 +88,10 @@ const RETRYABLE_REFUSALS = new Set([
 ]);
 
 function finiteNumber(value, fallback = null) {
+  // `Number(null)` is 0 and `Number("")` is 0. A missing optional id must not
+  // become a real id (or overwrite a previously observed one), so absent
+  // values fall back before coercion.
+  if (value == null || value === "") return fallback;
   const number = Number(value);
   return Number.isFinite(number) ? number : fallback;
 }
@@ -105,13 +117,6 @@ export function createFloorMusicGate({
   const decisions = Math.max(0, Number(decisionDelayMs) || 0);
   const sessions = new Set();
 
-  const report = (event, detail = {}) => {
-    if (typeof onDiagnostic !== "function") return;
-    try {
-      onDiagnostic(Object.freeze({ event: String(event), at: finiteNumber(now(), 0), ...sanitizeDetail(detail) }));
-    } catch { /* diagnostics can never affect playback */ }
-  };
-
   function open(request = {}) {
     if (!request || typeof request !== "object") throw new TypeError("Floor music gate open() requires a request");
     const startPlayback = request.startPlayback;
@@ -124,6 +129,7 @@ export function createFloorMusicGate({
     const mode = String(request.mode || "normal");
     let attemptId = 0;
     let playbackRequestId = finiteNumber(request.owner?.playbackRequestId, null);
+    let playbackAttemptId = finiteNumber(request.owner?.playbackAttemptId, null);
     let phase = FLOOR_MUSIC_GATE_PHASES.IDLE;
     let owner = request.owner || null;
     let startedAt = finiteNumber(now(), 0);
@@ -143,8 +149,30 @@ export function createFloorMusicGate({
     let finished = false;
     let disposed = false;
     let failure = null;
+    let lastFailureReport = null;
     let resolveWait = null;
     const waitPromise = new Promise(resolve => { resolveWait = resolve; });
+
+    const report = (event, detail = {}) => {
+      if (typeof onDiagnostic !== "function") return;
+      try {
+        // Keep the request (floor-generation request id), the gate's logical
+        // attempt and Audio3's playback request separate. Producers that report
+        // an Audio3 `attemptId` still get a distinct `gateAttemptId`.
+        const { attemptId: detailGateAttemptId, ...rest } = detail;
+        const enriched = {
+          requestId: request.requestId ?? null,
+          // A gate report never carries Audio3's attempt id as its own attempt.
+          // Its logical attempt, Audio3's request id and Audio3's attempt id
+          // are separate fields so a failure can be joined to the runtime.
+          gateAttemptId: detailGateAttemptId ?? attemptId,
+          playbackRequestId,
+          playbackAttemptId,
+          ...rest
+        };
+        onDiagnostic(Object.freeze({ event: String(event), at: finiteNumber(now(), 0), ...sanitizeDetail(enriched) }));
+      } catch { /* diagnostics can never affect playback */ }
+    };
 
     const elapsed = () => Math.max(0, finiteNumber(now(), 0) - startedAt);
     const attemptElapsed = () => Math.max(0, finiteNumber(now(), 0) - attemptStartedAt);
@@ -207,17 +235,24 @@ export function createFloorMusicGate({
       lastOutcome = outcome;
       lastReason = reason;
       const view = publish({ event: "finish", ready, outcome, reason });
-      try { onFinish?.(view); } catch { /* observers cannot affect the wait */ }
-      resolveWait(Object.freeze({
+      // The completion result is the single authoritative notification. The
+      // optional observer receives this exact object (not a view projection)
+      // and wait() resolves with the same object.
+      const result = Object.freeze({
         ready: Boolean(ready),
         outcome: outcome == null ? null : String(outcome),
         reason: reason == null ? null : String(reason),
         attemptId,
         playbackRequestId,
-        runEpoch: request.runEpoch ?? null,
-        transitionId: request.transitionId ?? null,
+        runEpoch: owner?.runEpoch ?? request.runEpoch ?? null,
+        transitionId: owner?.transitionId ?? request.transitionId ?? null,
+        generationRequestId: owner?.generationRequestId ?? request.generationRequestId ?? null,
+        committedFloorId: readiness?.committedFloorId ?? request.committedFloorId ?? null,
+        floorKey: readiness?.floorKey ?? request.floorKey ?? null,
         view
-      }));
+      });
+      try { onFinish?.(result); } catch { /* observers cannot affect the wait */ }
+      resolveWait(result);
       return true;
     }
 
@@ -248,6 +283,7 @@ export function createFloorMusicGate({
       startCount += 1;
       owner = playback?.owner || null;
       attemptId += 1;
+      lastFailureReport = null;
       attemptStartedAt = finiteNumber(now(), 0);
       phase = FLOOR_MUSIC_GATE_PHASES.STARTING;
       if (playback && typeof playback.commit?.then === "function") {
@@ -283,24 +319,57 @@ export function createFloorMusicGate({
     /**
      * Authoritative host identity for an explicit bypass.
      *
-     * The last polled readiness can be one frame old (a newer transition may
-     * already own the host), and the request fields are captured before the
-     * deferred commit exists. Re-read the live receipt at the moment of the
-     * action, then fall back to the last receipt and finally to the waiter's
-     * own owner. `committedFloorId` is only emitted when it is known: passing
-     * an explicit null would override the adapter's own default and turn a
-     * valid bypass into a stale-transition rejection.
+     * Only the identity captured by this wait may authorize its bypass. A
+     * newer committed floor must never be bypassed by an older wait: a
+     * `CANCELLED` / `stale-floor-owner` receipt, or a receipt whose
+     * runEpoch/transition/generation/committed-floor identity does not match
+     * this wait, is rejected instead of being adopted as the current owner.
+     * The last polled readiness is one frame old, so the live receipt is
+     * re-read; it is used only when it still belongs to this wait.
      */
     function currentBypassIdentity() {
+      const expected = Object.freeze({
+        runEpoch: owner?.runEpoch ?? request.runEpoch ?? null,
+        transitionId: owner?.transitionId ?? request.transitionId ?? null,
+        generationRequestId: owner?.generationRequestId ?? request.generationRequestId ?? null,
+        committedFloorId: owner?.committedFloorId ?? request.committedFloorId ?? null,
+        reservationId: owner?.reservationId ?? request.reservationId ?? null,
+        floorKey: request.floorKey == null ? null : String(request.floorKey),
+        floor: finiteNumber(request.floor, null)
+      });
       let live = null;
       if (owner && typeof adapter.floorPlaybackReadiness === "function") {
         try { live = adapter.floorPlaybackReadiness(owner); } catch { live = null; }
       }
+      const liveUsable = Boolean(live
+        && live.outcome !== "CANCELLED"
+        && live.reason !== "stale-floor-owner");
+      const owns = typeof adapter.ownsFloorPlayback === "function"
+        ? adapter.ownsFloorPlayback(owner) === true
+        : liveUsable;
+      const mismatches = [];
+      if (!liveUsable) mismatches.push("readiness-unavailable");
+      if (!owns) mismatches.push("owner-mismatch");
+      const differs = (left, right) => left != null && right != null && String(left) !== String(right);
+      if (liveUsable) {
+        if (differs(live.runEpoch, expected.runEpoch)) mismatches.push("run-epoch");
+        if (differs(live.transitionId, expected.transitionId)) mismatches.push("transition");
+        if (differs(live.generationRequestId, expected.generationRequestId)) mismatches.push("generation-request");
+        if (differs(live.committedFloorId, expected.committedFloorId)) mismatches.push("committed-floor");
+        if (differs(live.reservationId, expected.reservationId)) mismatches.push("reservation");
+        if (differs(live.floorKey, expected.floorKey)) mismatches.push("floor-key");
+        if (differs(live.floor, expected.floor)) mismatches.push("floor");
+      }
       return Object.freeze({
-        live,
-        runEpoch: live?.runEpoch ?? readiness?.runEpoch ?? owner?.runEpoch ?? request.runEpoch ?? null,
-        transitionId: request.transitionId ?? live?.transitionId ?? readiness?.transitionId ?? owner?.transitionId ?? null,
-        committedFloorId: live?.committedFloorId ?? readiness?.committedFloorId ?? request.committedFloorId ?? null
+        valid: mismatches.length === 0,
+        reason: mismatches[0] ?? null,
+        mismatches: Object.freeze(mismatches),
+        live: liveUsable ? live : null,
+        runEpoch: expected.runEpoch,
+        transitionId: expected.transitionId,
+        generationRequestId: expected.generationRequestId,
+        committedFloorId: liveUsable ? live.committedFloorId ?? expected.committedFloorId : expected.committedFloorId,
+        reservationId: liveUsable ? live.reservationId ?? expected.reservationId : expected.reservationId
       });
     }
 
@@ -312,6 +381,19 @@ export function createFloorMusicGate({
         return Boolean(owner);
       }
       const identity = currentBypassIdentity();
+      if (!identity.valid) {
+        bypassRequested = false;
+        report("bypass-rejected", {
+          mode, attemptId, runEpoch: identity.runEpoch,
+          transitionId: identity.transitionId, reason: identity.reason
+        });
+        // A stale wait is over. It must not turn its failure into a bypass of
+        // whichever floor owns the host now.
+        blockedReason = "stale-floor-owner";
+        phase = FLOOR_MUSIC_GATE_PHASES.CANCELLED;
+        settle(false, "CANCELLED", "stale-floor-owner");
+        return false;
+      }
       // Keep the published readiness aligned with the identity that actually
       // owns the host at this moment.
       if (identity.live) readiness = identity.live;
@@ -324,15 +406,22 @@ export function createFloorMusicGate({
         if (identity.transitionId != null) args.transitionId = identity.transitionId;
         if (identity.committedFloorId != null) args.committedFloorId = identity.committedFloorId;
         const result = adapter.continueWithGameBgm(args);
-        accepted = Boolean(result?.accepted ?? result);
+        accepted = result?.accepted === true;
+        if (!accepted) {
+          report("bypass-refused-by-host", {
+            mode, attemptId, runEpoch: identity.runEpoch,
+            transitionId: identity.transitionId, reason: result?.reason ?? null
+          });
+        }
       }
       if (!accepted) {
-        // The floor owner was cancelled or replaced. Do not silently publish a
-        // bypass for a floor this wait no longer owns.
+        // The floor owner changed between the validation and the action. Do
+        // not silently publish a bypass for a floor this wait no longer owns.
         bypassRequested = false;
+        blockedReason = "stale-floor-owner";
         report("bypass-rejected", {
           mode, attemptId, runEpoch: identity.runEpoch,
-          transitionId: identity.transitionId
+          transitionId: identity.transitionId, reason: "host-refused"
         });
         phase = FLOOR_MUSIC_GATE_PHASES.CANCELLED;
         settle(false, "CANCELLED", "stale-floor-owner");
@@ -344,6 +433,7 @@ export function createFloorMusicGate({
       report("bypassed", {
         mode, attemptId, runEpoch: identity.runEpoch,
         transitionId: identity.transitionId,
+        committedFloorId: identity.committedFloorId,
         floor: finiteNumber(request.floor, null),
         accepted
       });
@@ -406,6 +496,7 @@ export function createFloorMusicGate({
       }
       readiness = receipt;
       playbackRequestId = finiteNumber(receipt?.requestId, playbackRequestId);
+      playbackAttemptId = finiteNumber(receipt?.attemptId, playbackAttemptId);
       if (receipt?.ready) {
         const completed = finishHost ? adapter.finishFloorPlayback(owner) : true;
         if (completed) {
@@ -431,10 +522,17 @@ export function createFloorMusicGate({
         }
         phase = FLOOR_MUSIC_GATE_PHASES.FAILED;
         if (!blockedReason) blockedReason = String(receipt.reason || "music-start-failed");
-        report("failed", {
-          mode, attemptId, floor: request.floor ?? null,
-          reason: String(receipt.reason || "music-start-failed")
-        });
+        // Inspect is polled every frame while the decision UI is open. Report
+        // only the first observation of this attempt/reason; the collector
+        // also de-duplicates, but the gate should not build a row per frame.
+        const failureReportKey = `${attemptId}:${String(receipt.reason || "music-start-failed")}`;
+        if (failureReportKey !== lastFailureReport) {
+          lastFailureReport = failureReportKey;
+          report("failed", {
+            mode, attemptId, floor: request.floor ?? null,
+            reason: String(receipt.reason || "music-start-failed")
+          });
+        }
       } else if (receipt?.outcome === "CANCELLED" && receipt?.reason === "stale-floor-owner") {
         phase = FLOOR_MUSIC_GATE_PHASES.FAILED;
         blockedReason = "stale-floor-owner";
@@ -445,8 +543,17 @@ export function createFloorMusicGate({
     }
 
     function refusal(reason, extra = {}) {
+      const refusedReason = String(reason || "start-refused");
+      // A late retry that arrives after this wait settled must not rewrite the
+      // completed wait's UI or counters.
+      if (finished || disposed) {
+        return Object.freeze({
+          accepted: false, outcome: "REFUSED", reason: refusedReason,
+          attemptId, playbackRequestId, joined: false, view: currentView()
+        });
+      }
       retryRefusals += 1;
-      blockedReason = String(reason || "start-refused");
+      blockedReason = refusedReason;
       report("retry-refused", {
         mode, attemptId, floor: request.floor ?? null, reason: blockedReason, ...extra
       });
@@ -505,6 +612,7 @@ export function createFloorMusicGate({
       playbackRequestId = finiteNumber(result?.attemptId, playbackRequestId);
       blockedReason = null;
       failure = null;
+      lastFailureReport = null;
       phase = joined ? FLOOR_MUSIC_GATE_PHASES.WAITING : FLOOR_MUSIC_GATE_PHASES.STARTING;
       report(joined ? "retry-joined" : "retry-started", {
         mode, attemptId, playbackRequestId,
@@ -532,26 +640,56 @@ export function createFloorMusicGate({
     }
 
     async function autoRecover({ trigger = "visibility" } = {}) {
-      if (finished || disposed) return Object.freeze({ handled: false, reason: "wait-finished" });
-      if (isCancelled()) return Object.freeze({ handled: false, reason: "cancelled" });
+      if (finished || disposed) return Object.freeze({
+        handled: false, outcome: "REFUSED", reason: "wait-finished"
+      });
+      if (isCancelled()) return Object.freeze({
+        handled: false, outcome: "REFUSED", reason: "cancelled"
+      });
       // An explicit retry owns the attempt. An automatic host event must not
       // start a second physical attempt while it is running.
-      if (retryTask) return Object.freeze({ handled: false, reason: "attempt-in-flight" });
-      if (!owner) return Object.freeze({ handled: false, reason: "not-started" });
-      let handled = false;
-      try {
-        handled = Boolean(await adapter.retryPending({
-          floor: request.floor ?? null,
-          gesture: false,
-          trigger
-        }));
-      } catch {
-        handled = false;
+      if (retryTask) return Object.freeze({
+        handled: false, outcome: "REFUSED", reason: "attempt-in-flight"
+      });
+      // Automatic recovery never starts a new attempt for a wait that has not
+      // started one. It only continues an existing valid attempt.
+      if (!owner) return Object.freeze({
+        handled: false, outcome: "REFUSED", reason: "not-started"
+      });
+      if (typeof adapter.autoRecoverFloorPlayback !== "function") {
+        report("auto-recover-unavailable", { mode, attemptId, trigger });
+        return Object.freeze({
+          handled: false, outcome: "REFUSED", reason: "auto-recovery-unavailable"
+        });
       }
-      if (!ownerIsCurrent()) return Object.freeze({ handled: false, reason: "cancelled" });
-      report("auto-recover", { mode, attemptId, trigger, handled });
-      inspect();
-      return Object.freeze({ handled, reason: handled ? "resumed" : "no-live-attempt" });
+      let result = null;
+      try {
+        result = await adapter.autoRecoverFloorPlayback({
+          owner,
+          floor: request.floor ?? null,
+          trigger
+        });
+      } catch {
+        result = null;
+      }
+      if (!ownerIsCurrent()) return Object.freeze({
+        handled: false, outcome: "CANCELLED", reason: "cancelled"
+      });
+      // Never `Boolean(result)`: a refusal object is truthy. Only the explicit
+      // continuation outcomes count, and the adapter's `handled` must agree.
+      const outcome = result == null ? "REFUSED" : String(result.outcome || "REFUSED");
+      const handled = result?.handled === true
+        && ["RESUMED", "CONTINUED", "JOINED"].includes(outcome);
+      report("auto-recover", {
+        mode, attemptId, trigger, handled, outcome,
+        reason: result?.reason == null ? null : String(result.reason)
+      });
+      if (handled) inspect();
+      return Object.freeze({
+        handled,
+        outcome,
+        reason: result?.reason ?? (handled ? "resumed" : "no-live-attempt")
+      });
     }
 
     function bypass() {

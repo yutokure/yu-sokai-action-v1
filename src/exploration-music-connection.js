@@ -1,0 +1,149 @@
+import { createExplorationMusicWait } from "./exploration-music-wait.js";
+
+/**
+ * Production construction of an exploration-start playback attempt.
+ *
+ * `main.js` owns mode decisions (which floor key, which transition handoff,
+ * whether the floor is deferred behind a durable save). This module owns the
+ * adapter call sequence so the exact same sequence is exercised by the
+ * production-connection tests instead of a copied test implementation.
+ */
+
+export function createFloorMusicStarter({
+  adapter,
+  runEpoch,
+  floorKey,
+  floor,
+  source = "launch",
+  intent = "launch",
+  generationRequestId = null,
+  handoffTransitionId = null,
+  regenerate = false,
+  onOwner = null
+} = {}) {
+  if (!adapter) throw new TypeError("Floor music starter requires the host adapter");
+  return bypass => {
+    if (regenerate) {
+      if (bypass) {
+        adapter.continueWithGameBgm(adapter.floorPlaybackReadiness({ runEpoch }));
+      }
+      const owner = Object.freeze({ runEpoch });
+      onOwner?.(owner);
+      return { owner, commit: adapter.sameFloorRegenerated({ floorKey, floor }) };
+    }
+    const transitionId = handoffTransitionId ?? adapter.proposeFloorTransition({
+      source, intent, floorKey, floor, generationRequestId
+    })?.transitionId ?? null;
+    const owner = Object.freeze({ runEpoch, generationRequestId, transitionId });
+    onOwner?.(owner);
+    if (bypass) {
+      adapter.setBypass(floor, { transitionId, proposed: true });
+    } else if ((!handoffTransitionId || intent === "next-world") && transitionId != null) {
+      adapter.prepareFloorTransition(transitionId, { floorKey, floor, modal: false }).catch(() => {});
+    }
+    const commit = adapter.floorCommitted(floorKey, {
+      ...owner, floor, source, modal: false, deferPlaying: true
+    });
+    return { owner, commit };
+  };
+}
+
+export function createChallengeFloorMusicStarter({
+  adapter,
+  runEpoch,
+  floorKey,
+  floor,
+  requestId,
+  intent = "launch",
+  onOwner = null
+} = {}) {
+  if (!adapter) throw new TypeError("Challenge floor music starter requires the host adapter");
+  return bypass => {
+    const transitionId = adapter.proposeFloorTransition({
+      source: "challenge", intent, floorKey, floor, generationRequestId: requestId
+    })?.transitionId ?? null;
+    const owner = Object.freeze({ runEpoch, transitionId, generationRequestId: requestId });
+    onOwner?.(owner);
+    if (bypass && floor != null) adapter.setBypass(floor, { transitionId, proposed: true });
+    else if (transitionId != null) {
+      adapter.prepareFloorTransition(transitionId, { floorKey, floor, modal: false }).catch(() => {});
+    }
+    const commit = adapter.floorCommitted(floorKey, {
+      ...owner, floor, source: "challenge", modal: false, deferPlaying: true
+    });
+    return { owner, commit };
+  };
+}
+
+/**
+ * Sole policy for the two independent authorities:
+ * - `finishHost` controls whether the gate publishes the deferred Floor.
+ * - `retryable` controls the explicit retry control; it must not be derived
+ *   from `finishHost` (a Challenge wait does both).
+ */
+export function explorationMusicWaitPolicy({
+  intent = "launch",
+  durableDeferred = false,
+  challenge = false
+} = {}) {
+  return Object.freeze({
+    finishHost: !challenge && !durableDeferred && intent !== "regenerate",
+    retryable: intent !== "regenerate"
+  });
+}
+
+/**
+ * The exact wrapper `main.js` uses for both normal and Challenge waits.
+ * `initializeGameMusic` is injected because it belongs to the host page; every
+ * other step is production code shared with the connection tests.
+ */
+export function createGameExplorationMusicWait({
+  gate,
+  ui = null,
+  context = null,
+  startPlayback,
+  finishHost = true,
+  retryable = true,
+  runEpoch = null,
+  floor = null,
+  floorKey = null,
+  mode = "normal",
+  intent = "launch",
+  requestId = null,
+  ownsWait = null,
+  initializeGameMusic
+} = {}) {
+  if (typeof initializeGameMusic !== "function") {
+    throw new TypeError("Exploration music wait requires initializeGameMusic()");
+  }
+  let startup = initializeGameMusic();
+  const floorNumber = () => (typeof floor === "function" ? floor() : floor);
+  if (ui) {
+    ui.phase = "music-readiness";
+    ui.musicRetry = null;
+  }
+  return createExplorationMusicWait({
+    gate,
+    ui,
+    context,
+    startPlayback,
+    finishHost,
+    retryable,
+    runEpoch,
+    floor: floorNumber(),
+    floorKey,
+    mode,
+    intent,
+    requestId,
+    ownsWait,
+    canStart: () => ({
+      status: startup.status === "ready" ? "ready" : startup.status === "failed" ? "failed" : "loading",
+      error: startup.error
+    }),
+    retryStartup: async () => {
+      startup = initializeGameMusic({ retry: true });
+      await Promise.resolve(startup.promise).catch(() => {});
+      return startup.status === "ready";
+    }
+  });
+}

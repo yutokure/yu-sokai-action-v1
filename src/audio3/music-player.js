@@ -5119,6 +5119,38 @@ export class MusicPlayerRuntime {
   }
 
   /**
+   * Automatic (visibility/online/resume) continuation of an existing floor
+   * attempt. It never allocates a new request and never calls the user retry
+   * path; it only restarts the recoverable request that already owns the
+   * floor. Returns a boolean that tells the caller whether an attempt was
+   * actually continued, so `{ outcome: "CANCELLED" }` can never be mistaken
+   * for success.
+   */
+  continueRecoverableFloorAttempt(reservationId = null, transitionId = null) {
+    if (this.disposed) return false;
+    const pending = this.pendingPlayback;
+    if (!pending || pending.state !== "recoverable") return false;
+    if (pending.waitingReason === "WAITING_FOR_USER") return false;
+    const matches = reservationId != null && String(reservationId) !== ""
+      ? String(pending.floorNavigationReservationId ?? "") === String(reservationId)
+      : transitionId != null && Number(pending.floorTransitionId) === Number(transitionId);
+    if (!matches) return false;
+    if (this.monotonicNow() >= pending.deadlineAt) return false;
+    if (!this.evaluatePlaybackAuthority({
+      purpose: "existing-request",
+      source: "visibility",
+      owner: pending.hostOwner,
+      demandId: pending.demandId
+    })) return false;
+    this.reportPlaybackStage("floor-auto-recover", pending, { reason: pending.waitingReason || "recoverable" });
+    pending.controller?.abort();
+    if (pending.resultSettled) this.createPendingPromise(pending);
+    pending.earlyHandleTerminal = null;
+    this.startForegroundPlaybackAttempt(pending);
+    return true;
+  }
+
+  /**
    * User-initiated retry of one failed track (DSR-05/06).
    *
    * Deliberately not an automatic recovery entry point:

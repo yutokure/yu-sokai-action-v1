@@ -3,15 +3,17 @@
 - 対象: Yuソーカイアクション v1.1.0（Distribution & Stability Release）
 - 正本: [v1.1 マスタープラン](V1_1_MASTER_PLAN.md)
 - 対象ブランチ: `feat/v1.1-dsr` / PR #6
-- 更新: 2026-12-06 第7次（**第7回外部独立レビュー対応**: Challengeへの方法2完全適用（Phase A→B→C）、再試行の非同期境界所有権、予約消失時の再生拒否、本番接続テスト。P1-02はオーナー仕様訂正により撤回。コード候補 `fe62ea5`、Runtime再封緘。§15）
+- 更新: 2026-12-06 第8次（**第8回外部独立レビュー対応: 同一run内の遷移所有権**。P2-01 キャンセル時のホスト位相復元の所有権、P2-02 同一run内の遷移競合に対する回帰テスト R8-01〜R8-14、遅延commitの所有権ガード、全generation cleanupへの generation claim 伝搬。**新しいWindows正式ビルド成功（Integrity `ready`）**。コード候補 `67e2808`、Runtime source `c3f675e4…` / managed `d774d8f8…`。§16）
+- 前回更新: 2026-12-06 第7次（**第7回外部独立レビュー対応**: Challengeへの方法2完全適用（Phase A→B→C）、再試行の非同期境界所有権、予約消失時の再生拒否、本番接続テスト。P1-02はオーナー仕様訂正により撤回。コード候補 `fe62ea5`、Runtime再封緘。§15）
 - 前回更新: 2026-12-06 第6次（**v1.1 追加修正: 方法2 音源先行取得 + 正式版開発者コンソール**。候補 `e56950c`、Windows正式ビルド成功・Integrity `ready`。§14）
 - 前回更新: 2026-12-06 第5次（**第6回外部独立レビュー P1-01/P2-01 対応・第4回 Windows 正式ビルド成功**: Challenge待機異常終了の所有権ゲート、保存後復旧、E15〜E20、Runtime再封緘 source `661c0df2…` / managed `7b09a253…`、正式成果物 `eb14bff` の Integrity `ready`、起動スモーク S0/S1/S2/S5 PASS・S3/S4 UNVERIFIED。§5.7 / §8.6）
 - 前回更新: 2026-12-06 第4次（**第5回外部独立レビュー対応**: 異常終了の既存復元経路への接続・Challenge例外・保存後音楽状態・保存待機中の所有権保護・E01〜E14。§5.6）。第4回対応は §5.5、Track A/B の初回統合は §5.2 / §8.5
 - 前回更新: 2026-12-06 第2次（**Track A: 音楽読み込み・探索開始の統合**（§5.2）、**Track B: Windows Integrity 原因確定と起動診断・配布基盤の修正**（§8.5））。インシデント記録は §15〜§16 を追加
 - 前回更新: 2026-12-06 第1次（オーナー実機確認 FAIL による判定失効・P0-01 起動障害の調査と起動診断/スモーク修正。§8.4）
 - 検証環境: Windows 11 / Node.js 26.12.1 / Rust 1.97.1 (x86_64-pc-windows-msvc) / JDK 17 / Android SDK・NDK 29.0.13846066 / Chrome 158.0.8127.108（性能・CDP計測時のみ）
-- 最終ステータス: **READY FOR EXTERNAL RE-REVIEW（第7回対応後）**。新しいWindows正式ビルド・実機確認・マージ・公開は未実施。前回ビルド `e56950c` の成果物は実機比較・原因調査用に保持
-- **配布成果物**: 前回 `e56950c` の単体EXE/インストーラーは **Low を継承せず Medium で起動可能**で Integrity `ready`（§14.4）。今回は再ビルドせず、実機プレイ・受け入れは未確認であり、PASS としては記録しない
+- 最終ステータス: **READY FOR OWNER VALIDATION（第8回対応・Windows正式ビルド成功）**。マージ・タグ・公開は未実施。実機プレイの受け入れはオーナーが行う
+- **配布成果物**: 最新候補 `67e2808` の単体EXE/インストーラーは **Low を継承せず Medium で起動可能**で Integrity `ready`（§16.5）。起動スモークは S0/S1/S2/S5 PASS・S3/S4 UNVERIFIED。実機プレイ・受け入れは未確認であり、PASS としては記録しない
+- 前回配布成果物: `e56950c` の単体EXE/インストーラー（§14.4）。実機比較用に保持し、最新候補の成果物と混同しない
 - ~~最終ステータス: READY FOR EXTERNAL REVIEW~~ ← 第6回レビュー対応と第4回ビルド完了により更新（記録として保持）
 - ~~最終判定: READY FOR WINDOWS OWNER VALIDATION~~ ← 2026-12-06 実機結果により失効（記録として保持）
 - ~~最終判定: FAIL / 正式公開 BLOCKED（第1次判定）~~ ← 原因は §8.5 で確定。起動PASSは未確認だったため公開BLOCKEDを継続していた
@@ -21,8 +23,9 @@
 
 | 種類 | SHA / ID | 内容 |
 |---|---|---|
-| **第7回レビュー対応のコード・テスト・Runtime候補（本対応）** | `fe62ea5a79c787152af9093cb5f85a9a2bf03a3e` | チャレンジ通常型・混合型への方法2完全適用（Phase A→B→C）、再試行の非同期境界所有権、`playCurrent()` の予約消失時拒否、Phase B取消時のホスト位相復元、M2-18/21の本番接続化、R-01〜R-09。Runtime 再封緘（§15）。**新しい正式ビルドは未実施** |
-| 前回Windows正式ビルド対象（保持・再ビルドなし） | `e56950cab5683996e70074c2c8d89ca654cd73e6` | 方法2（音源先行取得→ワールド生成→遷移コミット後の新規再生試行）と正式版 DevTools。`retry` の新試行化、旧予約/ゲート/WAITING 保持の撤去、挑戦/MME/ムゲン/BlockDim の共通化。Runtime 再封緘（§14）。**前回Windows正式成果物の対象SHA** |
+| **第8回レビュー対応のコード・テスト・Runtime候補（本対応・Windows正式ビルド対象）** | `67e2808e7f6d4eec05e1d9917cb748b7f4fd5d04` | 同一run内の古い遷移cleanupが新しい遷移のホスト位相/状態を書き換える経路を所有権で遮断。`releaseFloorTransition()` の分類結果、generation claim、遅延commitガード、全cleanupへのclaim伝搬。R8-01〜R8-14。Runtime再封緘（§16）。**本節のWindows正式成果物の対象SHA** |
+| 第7回レビュー対応のコード・テスト・Runtime候補（前候補・保持） | `fe62ea5a79c787152af9093cb5f85a9a2bf03a3e` | チャレンジ通常型・混合型への方法2完全適用（Phase A→B→C）、再試行の非同期境界所有権、`playCurrent()` の予約消失時拒否、Phase B取消時のホスト位相復元、M2-18/21の本番接続化、R-01〜R-09。Runtime 再封緘（§15）。 |
+| 前回Windows正式ビルド対象（保持・再ビルドなし） | `e56950cab5683996e70074c2c8d89ca654cd73e6` | 方法2（音源先行取得→ワールド生成→遷移コミット後の新規再生試行）と正式版 DevTools。`retry` の新試行化、旧予約/ゲート/WAITING 保持の撤去、挑戦/MME/ムゲン/BlockDim の共通化。Runtime 再封緘（§14）。**前回Windows正式成果物の対象SHA（実機比較用に保持）** |
 | 第6回レビュー対応の最終候補（前候補） | `eb14bffc995431010a08242b548b5fb2deb050a5` | Challenge音楽待機の異常終了を所有権で分類し、古い要求による画面/マップ/ホスト位相/音楽所有権の上書きを禁止。保存後復旧の所有権も修正。E15〜E20。Runtime 再封緘済み（§5.7）。**旧Windows正式成果物の対象SHA** |
 | 第6回レビュー1回目修正候補（履歴） | `cf618b1d97b9d36a964df08e62452b48a493a2e5` | 初回修正。独立セルフレビューで P1-1（公開後復旧の所有権）を検出し `eb14bff` で修正。ビルド#1は成功したが成果物は差し替え（§8.6） |
 | 第5回レビュー対応のコード・テスト・Runtime 候補（異常系接続） | `10ac9e99b283f64b2c3333386ee9d3d48efd280b` | 異常終了の既存復元経路への接続、Challenge例外の外側復元、保存後音楽状態の確認、保存待機中の所有権保護、E01〜E14。Runtime 再封緘済み（§5.6） |
@@ -35,7 +38,7 @@
 | 第2回レビュー対象（参照用） | `3fea5633f1f2c09c64b879f1c1907e4547540fba` | CHANGES REQUESTED（P0 0 / P1 0 / P2 4 / P3 1）。対応候補は `4259d24` |
 | 第1回レビュー対象（参照用） | `a02dbf5` | 旧候補。§4 の旧記録だけがこの SHA に属する |
 | 旧 Windows 正式成果物の対象 | `c01afa6` | 旧 Runtime `de7600b6…` 向け。最終候補の成果物ではない（§8.1） |
-| Windows 正式ビルド回数 | **今回 0回 / 累積 5回** | 第7回対応では新しい正式ビルドを実施しない。前回 `e56950c` の成果物を実機比較・原因調査用に保持（§14.4 / §15）。配布対象はオーナー判断まで未確定 |
+| Windows 正式ビルド回数 | **今回 1回 / 累積 6回** | 第8回対応で Windows 正式ビルドを1回実施し成功（§16.5）。前回 `e56950c` の成果物は実機比較用に保持 |
 | Android 正式ビルド | なし（BLOCKED） | 署名資格情報が無いため未実行（今回 0 回） |
 
 | Runtime 項目 | 前回候補（`b73d458`） | 前回Track A/B（`bd982c5`） | 第4回レビュー対応（`ac8516b`） |
@@ -53,6 +56,8 @@
 v1.1 追加修正（`e56950c`）のRuntime: source `32da2eabd33bd03d108ab5498a6d4320c7e0dad21057a545b4772b916208cd2c` / **979 files**、managed `6e5510d9b162b99dcf19a285c75fe377faf92f8f385a25ff411aa86198547a1e`、generationId `4ebd024341d2bfbdbe961c57e8aae88aac3fd7f401a451404f44e20bda840137`。同梱MOD index `1b9aac4d…`（68 active + 14 restore-only）と `modSetHash 383f818d…` は不変。§14 を参照。
 
 第7回レビュー対応（`fe62ea5`）のRuntime: source `bc7b2a1156c661f7746acd2e643ff7bf449184c6ed50fa922059d76334e350e7` / **979 files**、managed `b346eacc50af3dbe46bef2861e27f11229364e0807d8c43de91136425ffe9da4`、generationId `24ea9764608ce91f899f07cac0c4dc7a0fcdc20938601015896d352ed80ded7f`、`trackedFilesWritten: []`。`tools/mme-g16/distribution.v1.json` のpinを同値へ更新。§15 を参照。
+
+第8回レビュー対応（`67e2808`）のRuntime: source `c3f675e44e36dfd604db24521b07efc66a9536332347c696910e28417def3906` / **979 files**、managed `d774d8f8366c20179ab149ed45e3c3b134bde2978bc53e651dd6a867313a419f`、generationId `7ffacb3fe189a5a09006f6f61f6c1733094e1b3e532744e5ae22538cd00f6b71`、`trackedFilesWritten: []`。`tools/mme-g16/distribution.v1.json` のpinを同値へ更新（pin assert は無効化していない）。同梱MOD index `1b9aac4d…`（68 active + 14 restore-only）と `modSetHash 383f818d…` は不変。§16 を参照。
 
 **docs-only コミットの契約（P3-01）**: 証拠を記録するための docs のみのコミットは Runtime 入力（`src/`・`assets/`・`schemas/`・`legacy-dungeontypes/`）を**変更しない**。したがって台帳 HEAD が進んでも source/managed buildId と成果物は不変で、再ビルドは不要である。本台帳コミット後に `node tools/runtime-release.mjs --check` と `npm run runtime:check` が同じ buildId・`trackedFilesWritten: []` を返すことを確認している。コード候補 SHA（`b73d458`）と台帳 HEAD は区別して記録する。公開・タグ・正式成果物の対象SHAは、オーナーのWindows実機確認後に決定する（今回は公開操作を行わない）。
 
@@ -1187,16 +1192,17 @@ Preflight: Node/cargo/Tauri CLI/バージョン1.1.0/x86_64-pc-windows-msvc/`CAR
 
 ## 12. 独立レビューと実行契約
 
+- 内部独立レビュー（第8回）: **3回**（最大3回）。1回目 **PASS WITH NOTES**（P0/P1なし、P2 3件・P3）→ 修正 → 2回目 **P0/P1/P2なし**（テスト強化）→ 3回目 **PASS**（新規P0/P1/P2なし）。詳細は §16.4。
 - 内部独立レビュー（第7回）: **2回**（最大3回）。1回目 **PASS WITH NOTES**（P0/P1なし、P2/P3指摘）→ 修正 → 2回目 **PASS**（新規P0/P1なし）。3回目は実施していない。詳細は §15.9。
 - 内部独立レビュー（第6回）: 2回。1回目 **FAIL**（P1-1 ほか）→ 修正 → 2回目 **PASS WITH NOTES**（新規P0/P1なし）。§5.7。
 - 内部独立再レビュー: 上記に含む。
 - 新規性能探索: **0回**（性能目的の実装・計測なし）。
-- Windows正式ビルド: **今回0回・累積5回**（第7回対応では新規ビルドを実施しない。前回 `e56950c` の成果物を保持。§14.4 / §15）。**配布対象はオーナー判断まで未確定**。
+- Windows正式ビルド: **今回1回・累積6回**（`67e2808`、成功・Integrity `ready`。§16.5）。前回 `e56950c` の成果物は実機比較用に保持。
 - Android正式ビルド: **0回**（BLOCKED）。
-- GitHubへのプッシュ: **実施**（`feat/v1.1-dsr`。第7回のコード候補と本台帳コミット。docs-onlyコミットはRuntime入力を変えない）。マージ・タグ・GitHub Release公開・Issueクローズ・Yuto Lab更新: **未実施**。
+- GitHubへのプッシュ: **実施**（`feat/v1.1-dsr`。第8回のコード候補と本台帳コミット。docs-onlyコミットはRuntime入力を変えない）。マージ・タグ・GitHub Release公開・Issueクローズ・Yuto Lab更新: **未実施**。
 - 実機確認・受け入れ判定: **未実施**（オーナー）。
 - 本書の判定は実装担当の自己検証（差分確認・対象/統合/回帰テスト・異常系・設計照合・証拠記録）と、独立レビュー用サブエージェントによる限定レビューに限定し、外部独立レビューの APPROVE を代行しない。
-- 第7回の指摘整理と対応は §15、第6回は §5.7、ビルドと成果物は §8.6 / §14.4 に記録した。オーナーの実機確認なしに公開・マージは行わない。
+- 第8回の指摘整理と対応は §16、第7回は §15、第6回は §5.7、ビルドと成果物は §8.6 / §14.4 / §16.5 に記録した。オーナーの実機確認なしに公開・マージは行わない。
 
 ## 13. 変更コミット
 
@@ -1212,7 +1218,8 @@ Preflight: Node/cargo/Tauri CLI/バージョン1.1.0/x86_64-pc-windows-msvc/`CAR
 | （本コミット） | **P0-01 起動障害対応**: 起動診断（`startup_diagnostics.rs`）・`lib.rs` の起動段階記録と無言panicの可視化・監視タイマー・S0〜S5スモーク（`tools/windows-launch-smoke.ps1`）・インシデント記録と台帳更新。**同梱MOD/Runtime入力は不変** |
 | `bd982c5` | **Track A**: 共通フロア音楽待機ゲート（`src/audio3/floor-music-gate.js`）、Adapter/Audio3 の明示再試行契約、チャレンジの音楽準備ゲート、構造化診断、A-T01〜A-T18 の22テスト。**Track B**: 起動診断（Integrity/session）、監視の自動強制終了撤回、ログ品質、スモーク判定、配布 Integrity ゲート（Low 継承を配布不可と判定）、Rust 22テスト。Runtime 再封緘（source `9056a685…` / managed `b6a6992e…`）。**同梱MOD/Runtime入力の内容は不変** |
 | `fe62ea5` | **第7回レビュー対応**: Challengeの方法2 A→B→C（Phase B取消のホスト位相復元を含む）、再試行の非同期境界所有権、`playCurrent()`の予約消失時拒否、M2-18/21の本番接続化・M2-22〜M2-29・R-01〜R-09、Runtime再封緘（source `bc7b2a11…` / managed `b346eacc…` / generation `24ea9764…`）。**同梱MOD入力は不変** |
-| （本台帳コミット） | 証拠台帳 §15・マスタープラン仕様訂正・PR本文の更新（docsのみ。Runtime入力は不変） |
+| `67e2808` | **第8回レビュー対応**: 遷移解放とホスト位相復元の所有権分離（`releaseFloorTransition()`）、generation claim、遅延commitガード、全generation cleanupへのclaim伝搬、R8-01〜R8-14、Runtime再封緘（source `c3f675e4…` / managed `d774d8f8…` / generation `7ffacb3f…`）。**同梱MOD入力は不変**。Windows正式ビルド対象 |
+| （本台帳コミット） | 証拠台帳 §16・§0・§13・PR本文の更新（docsのみ。Runtime入力は不変） |
 
 ## 14. v1.1 追加修正（2026-12-06）: 方法2音楽読み込み・正式版開発者コンソール
 
@@ -1548,3 +1555,210 @@ source buildId と managed buildId は入力集合が異なる（managedはcatal
 8. **main.jsの実行時テスト制約**: `main.js` はDOM依存のためNodeから直接importできず、`launchChallenge()` のcatch/finally実行そのものはソース配線検査で固定している。Phase A/C・取消・所有権・再試行は本番接続関数・実adapter/実gate/実runtimeで実行時検証するが、この制約をPASSとして隠さない。
 9. **Stop/pause意図の復元**: Phase B取消でホスト位相は戻すが、新規runの`beginRun()`がStop/pauseを解除する挙動は通常出撃と共通の既存契約であり、Challenge固有の追加復元は行っていない。実機で取消後の音楽意図を確認する。
 10. 既存の残件（AndroidビルドBLOCKED、実機UI、性能受け入れ済み事項）は §10・§11 のまま。今回変更していない。
+
+## 16. 第8回外部独立レビュー対応（同一run内の遷移所有権・回帰テスト）— 2026-12-06
+
+- レビュー対象: PR #6 / HEAD `6fee37b0515d094d66f763add616dc7066b6b02e`（判定 CHANGES REQUESTED、P0 0 / P1 0 / P2 2 / P3 0）
+- 本対応のコード・テスト・Runtime候補: **`67e2808e7f6d4eec05e1d9917cb748b7f4fd5d04`**
+- 前回レビュー対応候補（保持）: `fe62ea5a79c787152af9093cb5f85a9a2bf03a3e`
+- 前回Windows正式ビルド候補（保持・比較用）: `e56950cab5683996e70074c2c8d89ca654cd73e6`
+- 判定: **P2-01 / P2-02 対応済み。全自動検証 PASS、Windows正式ビルド成功（Integrity `ready`）、独立セルフレビュー3回で P0/P1/P2 なし**。実機プレイの受け入れ・マージ・タグ・公開は未実施。
+- 本対応は既存設計を変更せず、遷移の解放と位相復元の所有権判定、およびその回帰テストに限定した。
+
+### 16.1 P2-01 キャンセル時のホスト位相復元における所有権管理
+
+#### 修正前の問題（`6fee37b`）
+
+2か所が同じrun（`runEpoch`）だけを根拠にホスト位相を戻していた。
+
+- `abortFloorTransition()` は `isRunCurrent(proposal.runEpoch)` のみで `hostPhase = proposal.returnPhase` を実行していた。同じrun内で新しい遷移Bが `currentProposalId` を持っていても、古いproposal Aの解放がBの遷移位相を `playing` へ戻す。
+- `abortChallengeMusicTransition()` は解放が失敗（`false`）でも `runEpoch` 一致＋`hostPhase === "transition"` だけで `restorePhase` を適用していた。解放済み・不存在・commit済みの遷移でも位相を書き換える。
+- `commitFloorTransition()` は `currentProposalId` を検証せず、置き換えられた古いproposalの遅延commitが新しい遷移のフロア・位相・bypassを公開し得た。
+
+再現（修正前HEAD、`work/dsr/review8/pre-fix-r8-final2.log`）: R8系14本中 **10本 FAIL**（R8-02/03/04/05/07/09/10/11/13/14）。失敗はいずれも「古い解放・古いcommitが同一runの新しい遷移の `hostPhase` を `playing` に戻す／新しい遷移のフロアを公開する」。
+
+#### 修正内容（所有権の判定順序）
+
+`releaseFloorTransition(transitionId, { reason, generationRequestId })` を追加し、`abortFloorTransition()` は従来の boolean 契約（`true`/`false`）を維持したまま `.released` を返す互換ラッパーにした。
+
+1. proposal の存在と状態（`PROPOSED` / `BYPASSED_PENDING_GENERATION`）を確認。
+2. `generationRequestId` claim を検証（`Number.isSafeInteger(n) && n > 0` のみ有効。不正なclaimは「claimなし」）。proposal が別generationに引き継がれていれば **解放自体を拒否**（新しい所有者の予約を剥がさない）。
+3. **mutation前**に `ownedHostPhase` を確定: `isRunCurrent(proposal.runEpoch) && currentProposalId === proposal.transitionId && hostPhase === "transition" && deferredFloor == null`。
+   - `deferredFloor != null` は「遅延公開中のフロアが遷移位相を所有している」ことを表す。
+   - `currentProposalId` の削除より前に判定する（削除後のID比較をしない）。
+4. 自身の予約破棄・proposal削除・自身の `bypassReservation` 解放を実行（非所有でも自分のリソースは解放）。
+5. `ownedHostPhase` のときだけ `hostPhase = normalizePhase(proposal.returnPhase || ...)`。非所有releaseは `currentProposalId` / `deferredFloor` / `committedFloor` / `bypassReservation` / `playbackDemand` / `pendingPlayback` / 先行取得 / 再生状態 / 標準BGM抑制を変更しない。
+
+`abortChallengeMusicTransition()` は receipt を唯一の権威とし、`released !== true` は `false`、`ownedHostPhase !== true` は「解放のみ成功」として `true` を返す。`restorePhase` は「解放が位相を所有し、`receipt.runEpoch` が呼び出し元のrunと一致し、`isRunCurrent` が真で、解放後の `hostPhase` が依然 `transition`」の場合のみ適用する（proposal が意味のある `returnPhase` を持つ場合はそれを優先）。adapter が分類済みreleaseを持たない場合と receipt 形状が不正な場合は明示的に `TypeError`（黙って未解放にしない）。
+
+`commitFloorTransition()` は入口で `currentProposalId === proposal.transitionId` を要求し、置き換えられたproposalの遅延commitを `CANCELLED`（`stale-transition`）として拒否する。duplicate commit は従来どおり `committedTransitions` で先に判定する。
+
+`main.js` の generation cleanup はすべて自分の generation claim を渡す: `cancelActiveFloorGeneration`（`context.requestId`）、bind失敗・stale paint・generation失敗（`requestId`）、Mugen legacy/visit と同梱チェックポイント（`musicHandoff.generationRequestId`）、`cancelChallengeMusicWait`（`context.requestId`）、Challenge の待機失敗・不成立・AbortSignal listener・`finally`（`musicTransition.generationRequestId ?? context.requestId`）。
+
+#### 呼び出し元の確認（P2-01 2.6）
+
+| 呼び出し元 | 契約 |
+|---|---|
+| `launchChallenge()` AbortSignal listener | `restorePhase` / `runEpoch` / `generationRequestId` を渡す。listener→`finally` の順で二重に呼ばれても2回目は無状態変化 |
+| `launchChallenge()` `finally` | 同上。commit済み遷移は `already-committed` の no-op |
+| `cancelChallengeMusicWait()` | 直接release（claim付き）後に画面・位相を明示復元。二重解放安全 |
+| Challenge 待機失敗・例外 | 待機失敗（`challenge-wait-error`）と不成立（`challenge-wait-not-ready`）でclaim付きrelease。外側catchがUIを復元 |
+| 通常探索のキャンセル | `cancelActiveFloorGeneration()` が claim 付きrelease＋明示 `setPhase` |
+| 階段移動のキャンセル | bind失敗・stale paint・generation失敗の各経路が claim 付きrelease＋明示 `setPhase` |
+| ワールド生成失敗時の復元 | `restoreFloorGenerationState` 後に `musicHostAdapter.setPhase(...)` または `floorCommitted` で確定 |
+| 新しいrunへの移行 | `beginRun()` が `proposals` / `currentProposalId` / `deferredFloor` を破棄。古いrunのreleaseは `isRunCurrent` で拒否 |
+
+### 16.2 P2-02 同一run内の遷移競合に対する回帰テスト
+
+`tests/v11-method2-music-prefetch.test.mjs` に R8-01〜R8-14 を追加（既存 M2-29 は変更せず維持）。実 `MusicHostAdapter` と実 `MusicPlayerRuntime` を使用し、所有権ロジックのモックやテスト内再実装は行っていない。スナップショットは `hostPhase` / `currentTransitionId` / `generationRequestId` / 現在のproposal（id・state・generation・bypassCandidate）/ `committedFloor(Id/Key)` / `deferredFloor` / `bypass` / `bypassReservation` / 標準BGM抑制 / `playRequestSequence` / `playbackDemand` / `pendingPlayback`（id・state）/ 選択曲 / backend呼び出し回数 / 予約一覧を比較する。
+
+| ID | 内容 | 修正前 |
+|---|---|---|
+| R8-01 | 現在の遷移を正常に取り消すと元の位相へ復元（caller `restorePhase` 経路も含む） | pass（guard） |
+| R8-02 | 同一runでA解放→B開始→A再解放でBの位相・予約・再生所有権が不変 | **FAIL** |
+| R8-03 | 同一runに古いproposalが残存する状態で、その解放が現在のproposalの位相・bypass・状態を変更しない | **FAIL** |
+| R8-04 | 存在しないtransitionId（`999999` / `null` / `{}`）の解放は状態を変更しない | **FAIL** |
+| R8-05 | commit済み遷移の遅延finallyが新しい遷移へ干渉しない（`already-committed` を確認） | **FAIL** |
+| R8-06 | 実 `AbortController` のlistenerと`finally`による二重解放が安全（2回目はpolicy publishもしない） | pass（guard） |
+| R8-07 | 古い `generationRequestId` claim による復元・解放を拒否 | **FAIL** |
+| R8-08 | title / result / 新しいrunの状態を古い解放が上書きしない | pass（guard） |
+| R8-09 | 置き換えられた遷移の遅延commitが新しい遷移のフロア・位相・bypassを公開しない | **FAIL** |
+| R8-10 | 直接releaseがgeneration claimを尊重し、不正claim（`""` / 非数値）は「claimなし」として解放する | **FAIL** |
+| R8-11 | 遅延公開中のフロアが遷移位相を所有している間は、新proposalの解放が位相・deferred所有権・予約を変更しない | **FAIL** |
+| R8-12 | `BYPASSED_PENDING_GENERATION` の解放が自身の予約・bypass予約だけを解放する | pass（guard） |
+| R8-13 | `main.js` の全release呼び出しが遷移に束縛されたgeneration claimを渡す（10+4箇所を完全式で照合） | **FAIL** |
+| R8-14 | 所有していない位相を解放が書き換えない（paused維持・proposal自身の復元優先） | **FAIL** |
+
+#### 変異テスト（テストが実際の退行を検出できることの確認）
+
+| 変異 | 検出 |
+|---|---|
+| `ownedHostPhase` から `deferredFloor == null` を削除 | R8-11 FAIL |
+| `commitFloorTransition` の `currentProposalId` ガードを削除 | R8-09 FAIL |
+| `abortChallengeMusicTransition` の `hostPhase === "transition"` 条件を削除 | R8-14 FAIL |
+| ある呼び出し元の claim を `requestId + 1` に変更 | R8-13 FAIL |
+| 不正claimをmismatch扱いに変更（`n > 0` を削除） | R8-10 FAIL |
+
+#### 修正前の失敗証拠と失敗原因の区分
+
+- 失敗はすべて**実装**（`6fee37b` の所有権不足）に起因する。旧仕様・テスト環境・フィクスチャ起因の失敗は無い。
+- 修正前HEAD（`6fee37b`）のソースのみを退避して実行: **14本中 10 FAIL / 4 pass**（`work/dsr/review8/pre-fix-r8-final2.log`）。
+- 修正後: **14/14 PASS**（`work/dsr/review8/r8-suite.log`）。既存 M2-29 / M2-21 は無変更で PASS。
+- 4本（R8-01/06/08/12）は修正前から成立していた契約のguardであり、回帰検出器ではない。この区別を隠さない。
+
+### 16.3 検証（候補 `67e2808`）
+
+| 検証 | 結果 |
+|---|---|
+| `tests/v11-method2-music-prefetch.test.mjs` | **46/46 PASS**（M2-01〜M2-29 + R8-01〜R8-14） |
+| R8系のみ | **14/14 PASS**（修正前 10 FAIL） |
+| 対象回帰（method2 / floor-retry-ownership / production-connection / floor-gate / hardening / audio3 / challenge-save / host-scenarios / lifecycle / navigation / player / hardening2-7 / retry-failure / diagnostics / read-model / effects / meter / loudness / player-view） | **689 pass / fail 0 / skipped 1** |
+| 全JS `node --test tests/*.test.mjs` | **1474 tests / pass 1472 / fail 0 / skipped 2**（43.1s） |
+| `npm run schema:check` | PASS（`errors: []`） |
+| `node tools/validate-assets.mjs` | PASS（0 error / 0 warning） |
+| `node tools/validate-audio-assets.mjs` | PASS（32 files / 50.94 MB） |
+| `node tools/validate-tile-atlases.mjs` | PASS（`entries: 14` / `errors: []`） |
+| `npm run runtime:check:source` | PASS（source `c3f675e4…` / 979 files） |
+| `npm run runtime:check` | PASS（managed `d774d8f8…` / generation `7ffacb3f…` / `trackedFilesWritten: []`） |
+| `npm run runtime:audit` | PASS（`errors: []`、`tauri-dist` / `tauri-dist-windows` とも source `c3f675e4…`） |
+| `npm run bundled-mods:audit` | PASS（82 entries / 68 active / restore-only 14 / `modSetHash 383f818d…` 不変 / `errors: []`） |
+| Rust | **変更なし**（`git diff HEAD~1 -- src-tauri` 0行）。既存結果（`cargo test --lib` 120 passed、統合 1 passed）を再利用し、正式ビルド時に release コンパイルを確認 |
+| DevTools | `src-tauri/Cargo.toml` の `devtools` feature と `tauri.conf.json` は変更なし。正式exeでも `Ctrl+Shift+I` の対象 |
+
+#### Runtime識別子の区別
+
+| 種類 | 値 | 備考 |
+|---|---|---|
+| source buildId | `c3f675e44e36dfd604db24521b07efc66a9536332347c696910e28417def3906` | 979 files。`build.json` の `runtimeBuildId` はこちら |
+| managed buildId | `d774d8f8366c20179ab149ed45e3c3b134bde2978bc53e651dd6a867313a419f` | managed catalog を含む計算値。`distribution.v1.json` のpin |
+| managed generationId | `7ffacb3fe189a5a09006f6f61f6c1733094e1b3e532744e5ae22538cd00f6b71` | `mme:prepare` が認証・生成 |
+| 同梱MOD | index `1b9aac4df139c45fcaff8199ce1b5b303a283e86945f8cb23ca96857dbf6b4b6`、82 entries / 68 active + 14 restore-only、`modSetHash 383f818d…` | 144World再生成なし |
+
+### 16.4 独立セルフレビュー（最大3回）
+
+| 回 | 判定 | 主な確認・指摘と対応 |
+|---|---|---|
+| 1 | **PASS WITH NOTES**（P0/P1なし） | 担当を分けて所有権実装とテストを独立レビュー。P2-1 直接release呼び出しがgeneration claimを渡せない→`abortFloorTransition(id, reason, { generationRequestId })` と全呼び出し元の伝搬。P2-2 `classifyLegacyRelease` は重複した所有権基盤かつ到達不能→削除し分類済みreleaseを唯一の権威に。P2-3 commitにcurrent-proposal所有権が無い→ガード追加。P3: 不正claim（`""`/`false`）をclaimなしとして扱う、receipt形状検証、`already-committed` の区別 |
+| 2 | **P0/P1/P2なし** | 追加修正後の全呼び出し元のclaim一致を追跡（通常探索・階段・Mugen・同梱・Challenge 4経路）。commitガードが正当なcommitを拒否しないこと、`deferredFloor` 条件が通常キャンセルを妨げないことを確認。テスト側P2: R8-13がtoken一致のみ→呼び出し箇所固定＋完全式照合、R8-09の`flushMicrotasks`暗黙依存→snapshotから非同期なprefetch状態を除外、proposal snapshotがidのみ→state/generation/bypassCandidateを追加。R8-14（位相ゲート）、R8-11（deferred予約）を追加 |
+| 3 | **PASS**（P0/P1/P2なし） | 最終差分とRuntime seal（source/managedの一致、979ファイルの実ハッシュ再照合）を確認。契約 a–m の全項目が成立。P3のみ: `cancelFloorPlayback` 内のclaimなしrelease（commit済みで到達不能）、`releaseFloorTransition(null)` のreceipt cosmetic、R8-13の窓（`});` 境界へ変更済み）、分類済みrelease必須の明示契約（妥当） |
+
+レビュー重点: runEpochだけで位相復元を判断する経路が残っていないか、同一runの新しい遷移を古い要求が上書きしないか、正常なキャンセルで復元できるか、二重解放が安全か、既存の予約・先行取得を壊さないか、新規テストが修正前の問題を検出できるか、方法2・チャレンジの確定済み仕様に回帰がないか、修正範囲が必要以上に広がっていないか。
+
+### 16.5 Windows正式ビルド（本候補 `67e2808`）— 成功・Integrity `ready`
+
+- ビルド場所: `C:\Users\youmi\ysa-build\67e2808`（Low を継承しない。`CARGO_TARGET_DIR=C:\Users\youmi\.cargo-target`）
+- ビルドルートのラベル: ルート・親とも **None / unlabeled**（`tools/windows-integrity-probe.ps1`）。ビルド環境トークンは **Medium**
+- 複製: 5.10 GB（`.git`・ソース・`node_modules`・`distribution`・`assets`・`mods` を含む）。`dist`・`tauri-dist*`・`tauri-resources`・`work`・`src-tauri/target` は除外し、ビルドが再生成
+- 候補状態: `git HEAD = 67e2808…`、追跡ファイル変更なし、未追跡（無視対象外）なし。`Assert-Candidate` PASS
+- Preflight: `-WindowsOnly -Preflight -CandidateSha 67e2808…` → PASS（成果物ディレクトリ未作成のため Integrity は `unverified`。publish時の判定は本ビルドで `ready`）
+- 本ビルド: `-WindowsOnly -CandidateSha 67e2808…` → **成功（exit 0）**、所要 **12分11秒**（`build.json`: 12:06:50Z→12:18:53Z、12分02.8秒）
+- Integrity: **`ready`**（`distribution_allowed=True`、成果物/親ディレクトリとも mandatory label なし、MOTW なし、Low 継承なし）
+- `build.json`: `candidateSha 67e2808…` / `version 1.1.0` / `runtimeBuildId c3f675e4…`（source）/ `bundledIndexSha256 1b9aac4d…`
+
+| 成果物 | bytes | SHA-256 |
+|---|---:|---|
+| `Yu-Sokai-Action-v1.1.0-windows-x64.exe` | 415,105,024 | `0f7f7d1914bcfa2c91818e842cbe8e5e43ded9138e609e923ad3ab72fa236107` |
+| `Yu-Sokai-Action-v1.1.0-windows-x64-setup.exe` | 403,252,989 | `cf5fd589fd04652893286deaa95a0d7e25a65a6163e9df269b8434de751eb3e1` |
+| `Yu-Sokai-Action-v1.1.0-manual.zip`（再生成） | 4,538,188 | `cf9d2ca2e0c638d87774ebeb96af161f94e18d419cd9d642e111db7a077536d8` |
+| `build.json` | 3,839 | `402137bccd7292d94b29da648ed241031defbf629ee0355ed7dab92c55210537` |
+
+- 絶対パス: `C:\Users\youmi\ysa-build\67e2808\dist\frp\v1.1.0\67e2808e7f6d4eec05e1d9917cb748b7f4fd5d04\windows\`
+- `SHA256SUMS.txt` を上記4ファイルで作成し、全件一致を再検証。manual は再生成したが内容は前回と同一ハッシュ（ガイド原稿に変更がないことの確認）
+- 実機確認用コピー: `C:\Users\youmi\OneDrive\デスクトップ\Yu-Sokai-Action-v1.1.0-67e2808-windows-x64.exe`（SHA-256 一致 `0f7f7d19…`、unlabeled、MOTW なし）
+- 旧成果物 `e56950c` のワークスペースとデスクトップEXEは比較用に**保持**（混同しない）
+- 起動スモーク（`tools/windows-launch-smoke.ps1 -ProfileMode Isolated`、分離WebView2 UDF）: **S0 PASS / S1 PASS / S2 PASS / S5 PASS / S3・S4 UNVERIFIED**（`SMOKE_RESULT=PARTIAL_S3_S4_UNVERIFIED`）。startup.log の該当セッションで `process=medium image_label=none data_write=writable webview_write=writable log_write=writable` を確認。実機プレイ・タイトル操作・DevTools表示は未確認
+
+### 16.6 ストレージ整理
+
+開始時 C: 空き **82.73 GB**。ビルドに必要な容量（ワークスペース複製 5.10 GB、成果物 0.82 GB、staging・ビルド生成物）を確保できたため、**削除は実施していない**。ビルド後 73.13 GB。
+
+| 対象 | 判断 |
+|---|---|
+| 前回 `e56950c` のワークスペース・デスクトップEXE・`artifacts/eb14bff` | **保持**（実機比較用） |
+| `.cargo-target/release`、managed Runtime（現行 `7ffacb3f…`・前回 `24ea9764…`）、`work/browser-bundled-runtime` | **保持**（ビルド高速化） |
+| 同梱MOD・144World・セーブデータ・ユーザーデータ・ソース・開発環境 | **保持** |
+| 旧managed Runtime世代の削除 | 今回は空き容量が足りているため**未実施**（必要な場合のみ次回整理） |
+
+### 16.7 実機確認手順（オーナー）
+
+優先順:
+
+1. `Yu-Sokai-Action-v1.1.0-67e2808-windows-x64.exe` が正常に起動する（ラベルのない場所から）。
+2. `Ctrl + Shift + I` で開発者コンソールが開く。
+3. MME が正常に読み込まれている（MOD管理でエラーが無い）。
+4. 音楽プレイヤーで音楽を有効化する。
+5. 通常探索で階段移動を繰り返す（連続・取消→再入場を含む）。
+6. MME で階段移動を繰り返す。
+7. 音楽の読み込み失敗や永続的な待機が発生しないか確認する。
+8. 再試行・出撃取り消し・再入場を確認する。
+9. チャレンジモードでも音楽準備後に探索開始することを確認する（通常型・混合型）。
+10. 手動曲送りと音楽OFFが正常に機能することを確認する。
+
+不具合時の診断（DevTools・正式版で有効）:
+
+```javascript
+__YU_SOKAI_DIAGNOSTICS__.musicFloor()
+```
+
+```javascript
+__YU_SOKAI_DIAGNOSTICS__.musicFloorFirstFailures()
+```
+
+コピー用:
+
+```javascript
+copy(JSON.stringify(__YU_SOKAI_DIAGNOSTICS__.musicFloor(), null, 2))
+```
+
+`copy()` は WebView2 の DevTools コンソールで利用できる想定だが、**正式exeの実DevTools環境では未確認**（コンソール自体の実表示が未確認のため）。未確認の項目は UNVERIFIED と記録する。
+
+### 16.8 残件・未検証
+
+1. **Windows実機**: 起動・タイトル操作・DevTools表示・音楽の実再生・階段/Challenge/MME/ムゲン/BlockDim・取消/再入場・再試行・音楽OFF・手動曲送り。**自動テストとスモークの成功は実機の音楽再生成功の代用にしない。**
+2. **音楽読み込み問題**: 根本原因は未確定。実機の `[Yuソーカイ][music]` 診断で段階を特定する。**実機再現確認が完了するまで完全解決を宣言しない。**
+3. **DevTools**: 正式exeでの実表示、WebView2標準ショートカットとの二重表示、入力欄フォーカス時の挙動、`copy()` の可用性は未確認。
+4. **main.jsの実行時テスト制約**: DOM依存のため、`launchChallenge()` のlistener/finally実行そのものはソース配線検査（R8-13）で固定している。所有権・解放・二重解放は本番接続関数と実adapter/実runtimeで実行時検証するが、この制約をPASSとして隠さない。
+5. **managed Runtime**: `runtime:check` の実計算とGit照合で検証したが、managed catalogの第三者独立再計算は未実施。
+6. **staging**: `tauri-dist` / `tauri-dist-windows` は生成物（未追跡）。正式ビルドでは `prepare-tauri-build` が再生成した。
+7. **マージ・タグ・正式リリース・Issueクローズ・Yuto Lab更新**: 未実施（オーナー判断待ち）。
+8. **P3（未対応・非ブロッキング）**: `cancelFloorPlayback` 内のclaimなしrelease（commit済み遷移で到達不能）、`releaseFloorTransition(null)` のreceipt cosmetic、`enterMusicUI` 中の遷移解放（generation画面からは到達不能）、`publishPolicy` の無条件呼び出し（旧コードと同じ）。

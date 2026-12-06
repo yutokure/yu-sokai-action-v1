@@ -3576,6 +3576,9 @@ export class MusicPlayerRuntime {
       return started;
     }
     await this.cancelPendingPlayback({ reason: "disabled", disable: false });
+    for (const reservation of this.floorNavigationReservations.values()) {
+      this.cancelFloorNavigationPrefetch(reservation, "music-off");
+    }
     this.desiredEnabled = false;
     const changed = this.settings.enabled;
     this.settings.enabled = false;
@@ -5901,7 +5904,15 @@ export class MusicPlayerRuntime {
   finishFloorNavigationReservation(reservationId, { useSelection = false } = {}) {
     const reservation = this.floorNavigationReservations.get(String(reservationId ?? ""));
     if (!reservation?.deferSelection) return !useSelection || !reservationId;
-    if (useSelection && (!this.floorNavigationReservationIsLive(reservation) || !this.commitFloorNavigationSelection(reservation))) return false;
+    if (useSelection && (!this.floorNavigationReservationIsLive(reservation) || !this.commitFloorNavigationSelection(reservation))) {
+      // The failed publication cannot use the staged source any more.
+      this.cancelFloorNavigationPrefetch(reservation, "floor-playback-not-published");
+      return false;
+    }
+    // A source prefetched but never consumed by an attempt (for example the
+    // candidate handle appeared while Phase A was still running) must not be
+    // abandoned with its object URL/controller/timer.
+    this.cancelFloorNavigationPrefetch(reservation, "floor-playback-finished");
     this.floorNavigationReservations.delete(reservation.id);
     return true;
   }
@@ -6129,6 +6140,7 @@ export class MusicPlayerRuntime {
       reservation.state = "BYPASSED";
       reservation.cancelled = true;
       reservation.sourceLease = null;
+      this.cancelFloorNavigationPrefetch(reservation, "stairs-game-bgm");
       reservation.bypassSignal?.resolve(Object.freeze({
         outcome: "BYPASSED",
         transitionId: reservation.transitionId,

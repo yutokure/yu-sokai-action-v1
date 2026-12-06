@@ -714,6 +714,40 @@ test("Phase A: a timed-out prefetch leaves the transition untouched and Phase C 
   assert.equal(backend.plays.length, 2);
 });
 
+test("R3a: an expired host waiter never releases another owner's modal", async t => {
+  const fake = new FakeMonotonicClock();
+  const source = delayedSource(t);
+  const sourceStarted = deferred();
+  const { runtime, adapter, runEpoch } = await setup(t, {
+    count: 3,
+    clock: { ...fake.timerPort(), isVisible: () => true },
+    resolver: async track => {
+      if (track.id === "1") {
+        sourceStarted.resolve();
+        return source.promise;
+      }
+      return { url: `review://${track.id}`, needsRevoke: false };
+    }
+  });
+  await adapter.floorCommitted("F1", { runEpoch, floor: 1 });
+  const selection = runtime.select("1", { modal: true, hostWaitMs: 15000, userInitiated: true });
+  await sourceStarted.promise;
+  await flush();
+  const pending = runtime.pendingPlayback;
+  assert.ok(pending?.hostWaiter, "select() with a host wait creates the waiter");
+  pending.modalOwnerId = "newer-modal-owner";
+  await fake.advanceBy(15000);
+  const result = await selection;
+  assert.equal(result, false, "the source is not ready yet");
+  assert.equal(pending.hostWaiter, null);
+  assert.equal(pending.modal, true, "the transferred modal is not released by the expired waiter");
+  assert.equal(pending.modalOwnerId, "newer-modal-owner");
+  assert.equal(pending.state, "waiting");
+  assert.equal(pending.scope.cancelled, false, "the attempt keeps its own 60-second deadline");
+  source.resolve({ url: "review://reserved-modal", needsRevoke: false });
+  await flush(120);
+});
+
 test("R3b-a: a stale floor proposal cannot create a proposed bypass reservation", async t => {
   const { adapter, runEpoch } = await setup(t, { count: 2 });
   await adapter.floorCommitted("F1", { runEpoch, floor: 1 });

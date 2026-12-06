@@ -981,9 +981,13 @@ export function createMusicHostAdapter({
     // Only the request that belongs to *this* deferred Floor may hold the wait
     // in WAITING. A manual selection or another transition's attempt must not
     // leave the gate waiting until its own unrelated deadline expires.
-    const pendingMatches = Boolean(pending && deferredFloor
-      && pending.floorNavigationReservationId != null
-      && String(pending.floorNavigationReservationId) === String(deferredFloor.reservationId));
+    const pendingMatches = Boolean(pending && deferredFloor) && (
+      (pending.floorNavigationReservationId != null
+        && String(pending.floorNavigationReservationId) === String(deferredFloor.reservationId))
+      || (pending.floorNavigationReservationId == null
+        && deferredFloor.reservationId == null
+        && Number(pending.floorTransitionId) === Number(deferredFloor.transitionId))
+    );
     if (pendingMatches) {
       return receipt(false, "WAITING", pending.waitingReason || "WAITING_FOR_SOURCE");
     }
@@ -1136,6 +1140,10 @@ export function createMusicHostAdapter({
     if (!deferredFloor || !ownsFloorPlayback(owner)) return false;
     const { reservationId, transitionId, previousFloor, previousBypass, previousPhase } = deferredFloor;
     deferredFloor = null;
+    // A cancellation before the proposal commit must release the Phase A
+    // reservation/prefetch as well; a committed transition is already absent
+    // from the proposal map and this is a no-op.
+    if (transitionId != null) abortFloorTransition(transitionId, "floor-playback-cancelled");
     runtime.cancelCommittedFloorPlayback?.(reservationId, transitionId);
     committedTransitions.delete(transitionId);
     committedFloor = previousFloor;

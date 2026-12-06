@@ -390,13 +390,14 @@ test("T05 an expired attempt is fenced and replaced by a new request id", async 
   await advanceThrough(host, 60_100);
   await pump(host, wait, { steps: 4 });
   assert.equal(host.runtime.pendingPlayback, null);
+  // Phase A may have timed out during the long generation and the first
+  // attempt may then have resolved one fallback source before its own 60s
+  // deadline. The retry must add exactly one new source request, not a burst.
+  const requestsBeforeRetry = source.requests.length;
   const retried = await wait.retry();
   assert.equal(retried.accepted, true);
   assert.ok(retried.playbackRequestId > firstRequest, "the expired request id is never reused");
-  // Phase A may have timed out during the long generation and the first
-  // attempt may then have resolved one fallback source before its own 60s
-  // deadline. The retry must still resolve a new source for its new attempt.
-  assert.ok(source.requests.length >= 2);
+  assert.equal(source.requests.length, requestsBeforeRetry + 1);
 });
 
 // T06 -----------------------------------------------------------------------
@@ -515,6 +516,7 @@ test("T11 a superseded attempt's late source cannot satisfy the current wait", a
   await flushMicrotasks();
   await pump(host, wait, { steps: 4 });
   assert.equal(host.backend.playUrls.includes("test-audio://late-old"), false);
+  assert.equal(wait.settled(), false, "the current wait is still open for its own new source");
   source.requests.at(-1).resolve({ url: "test-audio://new", needsRevoke: false });
   const result = await waitForResult(host, wait, { steps: 12 });
   assert.equal(result.ready, true);

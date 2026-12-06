@@ -119,16 +119,18 @@ function records(count) {
   }));
 }
 
-function sourceFactory() {
+function sourceFactory({ ignoreAbort = false } = {}) {
   const requests = [];
   const factory = (track, options = {}) => {
     const entry = deferred();
     requests.push({ track, entry });
-    options.signal?.addEventListener?.("abort", () => {
-      entry.reject(Object.assign(new Error("source read aborted"), {
-        name: "AbortError", code: "music-aborted"
-      }));
-    });
+    if (!ignoreAbort) {
+      options.signal?.addEventListener?.("abort", () => {
+        entry.reject(Object.assign(new Error("source read aborted"), {
+          name: "AbortError", code: "music-aborted"
+        }));
+      });
+    }
     return entry.promise;
   };
   factory.requests = requests;
@@ -415,13 +417,18 @@ test("M2-09 retry allocates a new attempt id and a new deadline", async () => {
   assert.equal(phaseC.wait.session.view().phase, "failed");
   const firstRequest = phaseC.wait.session.view().playbackRequestId;
   const firstDeadline = phaseC.wait.session.view().attemptDeadlineAt;
+  // Move time forward so a reused deadline would be observably older than a
+  // freshly allocated one.
+  host.clock.advance(10_000);
   const retried = await phaseC.wait.retry();
   assert.equal(retried.accepted, true, `retry refused: ${retried.reason}`);
+  assert.equal(retried.joined, false);
   assert.notEqual(retried.playbackRequestId, firstRequest, "the retry owns a new request id");
   assert.ok(retried.playbackRequestId > firstRequest);
   const secondDeadline = phaseC.wait.session.view().attemptDeadlineAt;
-  assert.ok(secondDeadline == null || firstDeadline == null || secondDeadline >= firstDeadline,
-    "a fresh deadline is issued for the new attempt");
+  assert.ok(secondDeadline > firstDeadline, "the retry issues a genuinely new deadline");
+  assert.ok(secondDeadline - host.clock.now() > MUSIC_ATTEMPT_DEADLINE_MS - 1000,
+    "the new deadline is a full attempt window from the retry");
   source.requests.at(-1).entry.resolve({ url: "test-audio://second", needsRevoke: false });
   const result = await waitForResult(host, phaseC.wait);
   assert.equal(result.ready, true);
@@ -491,8 +498,10 @@ test("M2-12 consecutive stair transitions each get their own fresh attempt", asy
 
 // 13 ------------------------------------------------------------------------
 test("M2-13 cancelling during a retry wins over the late source", async () => {
-  const source = sourceFactory();
+  const source = sourceFactory({ ignoreAbort: true });
   const host = await createHost({ trackCount: 2, failPlays: 1, source });
+  const revoked = [];
+  host.runtime.objectUrl = { revokeObjectURL: url => revoked.push(url) };
   const phaseA = beginPhaseA(host, { source });
   await generate(host, 500);
   const phaseC = openPhaseC(host, phaseA, { generationRequestId: 44 });
@@ -504,6 +513,7 @@ test("M2-13 cancelling during a retry wins over the late source", async () => {
   await flushMicrotasks();
   await pump(host, phaseC.wait, { steps: 4 });
   assert.equal(host.backend.playUrls.includes("test-audio://after-cancel"), false);
+  assert.deepEqual(revoked, ["test-audio://after-cancel"], "the late retry source is revoked exactly once");
   assert.equal(phaseC.wait.session.view().phase, "cancelled");
 });
 
@@ -518,9 +528,14 @@ test("M2-14 cancel followed by a stairs re-entry starts clean", async () => {
   assert.equal(firstWait.wait.cancel("user-cancel"), true);
   await waitForResult(host, firstWait.wait, { steps: 3 });
   assert.equal(host.runtime.pendingPlayback, null);
-  host.adapter.beginRun();
+  const firstReservation = first.proposal.navigationReservationId;
+  // Re-enter the stairs in the same run: a new transition/reservation and a
+  // new attempt, with no inherited prefetch task.
   const secondSource = sourceFactory();
   const second = beginPhaseA(host, { source: secondSource, floorKey: "normal:A:2:2:22", floor: 2 });
+  assert.notEqual(second.proposal.transitionId, first.proposal.transitionId);
+  assert.notEqual(second.proposal.navigationReservationId, firstReservation);
+  assert.equal(host.runtime.floorNavigationReservations.get(firstReservation), undefined);
   const secondWait = openPhaseC(host, second, { floorKey: "normal:A:2:2:22", floor: 2, generationRequestId: 46 });
   secondSource.requests[0].entry.resolve({ url: "test-audio://reentry", needsRevoke: false });
   assert.equal((await waitForResult(host, secondWait.wait)).ready, true);
@@ -528,8 +543,11 @@ test("M2-14 cancel followed by a stairs re-entry starts clean", async () => {
 
 // 15 ------------------------------------------------------------------------
 test("M2-15 a late old-run async completion cannot satisfy the current wait", async () => {
-  const oldSource = sourceFactory();
-  const host = await createHost({ trackCount: 2, source: oldSource });
+  const oldGate = deferred();
+  const oldSource = async () => oldGate.promise; // ignores abort deliberately
+  const host = await createHost({ trackCount: 2 });
+  const revoked = [];
+  host.runtime.objectUrl = { revokeObjectURL: url => revoked.push(url) };
   const old = beginPhaseA(host, { source: oldSource, beginRun: true, floorKey: "normal:A:1:2:51" });
   await generate(host, 300);
   host.adapter.beginRun();
@@ -538,10 +556,11 @@ test("M2-15 a late old-run async completion cannot satisfy the current wait", as
     source: currentSource, floorKey: "normal:A:1:2:52", floor: 2
   });
   const currentWait = openPhaseC(host, current, { floorKey: "normal:A:1:2:52", generationRequestId: 47 });
-  oldSource.requests[0].entry.resolve({ url: "test-audio://old-run", needsRevoke: true });
+  oldGate.resolve({ url: "test-audio://old-run", needsRevoke: true });
   await flushMicrotasks();
   await pump(host, currentWait.wait, { steps: 3 });
   assert.equal(host.backend.playUrls.includes("test-audio://old-run"), false);
+  assert.deepEqual(revoked, ["test-audio://old-run"], "the old run's late source is revoked once");
   currentSource.requests[0].entry.resolve({ url: "test-audio://current-run", needsRevoke: false });
   assert.equal((await waitForResult(host, currentWait.wait)).ready, true);
   assert.equal(host.backend.playUrls.at(-1), "test-audio://current-run");
@@ -561,6 +580,53 @@ test("M2-16 manual track skip remains a normal path", async () => {
   assert.equal(host.backend.plays.length, 2);
 });
 
+test("M2-16b a foreign manual pending is classified FAILED, never a permanent WAITING", async () => {
+  const host = await createHost({ trackCount: 3 });
+  host.adapter.beginRun();
+  await host.adapter.floorCommitted("normal:A:1:1:62", { runEpoch: host.adapter.snapshot().runEpoch, floor: 1 });
+  const phaseA = beginPhaseA(host, { floorKey: "normal:A:1:2:63", floor: 2 });
+  await generate(host, 500);
+  const phaseC = openPhaseC(host, phaseA, { floorKey: "normal:A:1:2:63", generationRequestId: 53 });
+  await pump(host, phaseC.wait, { steps: 10 });
+  assert.equal(phaseC.wait.settled(), true, "the floor attempt completed first");
+  // Stop the committed floor's own output so the optional request cannot be
+  // masked by the still-live candidate handle.
+  await host.runtime.stopActive(host.runtime.handle, { reason: "test-foreign-pending" });
+  const manualSource = sourceFactory();
+  host.runtime.resolveTrackSource = manualSource;
+  void host.runtime.next({ source: "manual-next", userInitiated: true, modal: false });
+  await flushMicrotasks();
+  assert.ok(host.runtime.pendingPlayback, "a manual request is in flight");
+  const receipt = host.adapter.floorPlaybackReadiness(phaseC.owner());
+  assert.equal(receipt.ready, false);
+  assert.equal(receipt.outcome, "FAILED");
+  assert.equal(receipt.reason, "foreign-attempt");
+  manualSource.requests[0].entry.resolve({ url: "test-audio://manual", needsRevoke: false });
+  await flushMicrotasks();
+});
+
+test("M2-16c a retry that cannot fence the old request refuses instead of joining it", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, source });
+  const phaseA = beginPhaseA(host, { source });
+  await generate(host, 500);
+  const phaseC = openPhaseC(host, phaseA, { generationRequestId: 54 });
+  await pump(host, phaseC.wait, { steps: 3 });
+  assert.ok(host.runtime.pendingPlayback);
+  const original = host.runtime.cancelPendingPlayback.bind(host.runtime);
+  host.runtime.cancelPendingPlayback = async () => false;
+  try {
+    const refused = await phaseC.wait.retry();
+    assert.equal(refused.accepted, false);
+    assert.equal(refused.reason, "attempt-in-flight");
+    assert.equal(host.runtime.pendingPlayback?.id, phaseC.wait.session.view().playbackRequestId);
+    assert.equal(source.requests.length, 1, "no parallel source read is started");
+  } finally {
+    host.runtime.cancelPendingPlayback = original;
+    phaseC.wait.cancel("test-cleanup");
+  }
+});
+
 // 17 ------------------------------------------------------------------------
 test("M2-17 music OFF performs no prefetch and starts no attempt", async () => {
   const source = sourceFactory();
@@ -577,19 +643,51 @@ test("M2-17 music OFF performs no prefetch and starts no attempt", async () => {
   assert.equal(host.backend.plays.length, 0);
 });
 
+test("M2-17b music OFF during an in-flight prefetch cancels it and revokes a late source", async () => {
+  const url = "test-audio://disabled-in-flight";
+  const source = deferred();
+  const host = await createHost({
+    trackCount: 2,
+    source: async () => source.promise // deliberately ignores the abort signal
+  });
+  const revoked = [];
+  host.runtime.objectUrl = { revokeObjectURL: value => revoked.push(value) };
+  const phaseA = beginPhaseA(host);
+  await flushMicrotasks();
+  const task = host.runtime.floorNavigationPrefetch(phaseA.proposal.navigationReservationId).task;
+  await host.runtime.enable(false);
+  assert.equal(host.runtime.floorNavigationPrefetchState(phaseA.proposal.navigationReservationId), "cancelled");
+  assert.equal(host.runtime.pendingPlayback, null);
+  source.resolve({ url, needsRevoke: true });
+  await task;
+  await flushMicrotasks();
+  assert.deepEqual(revoked, [url], "a late Phase A source is revoked exactly once after music OFF");
+  const phaseC = openPhaseC(host, phaseA, { generationRequestId: 52 });
+  const result = await waitForResult(host, phaseC.wait);
+  assert.equal(result.ready, true);
+  assert.equal(result.outcome, "OFF");
+  assert.equal(host.backend.plays.length, 0);
+});
+
 // 18 ------------------------------------------------------------------------
 test("M2-18 Challenge generation is not blocked by a pending prefetch", async () => {
   const source = sourceFactory();
   const host = await createHost({ trackCount: 2, source });
+  const generation = deferred();
   const phaseA = beginPhaseA(host, {
     source, floorKey: "challenge:A:1:1:71", floor: 1, beginRun: true, intent: "launch"
   });
-  // The Challenge candidate map is already generated at this point; the
-  // presence of an unresolved Phase A task must not delay that generation or
-  // start a playback attempt.
-  await generate(host, 3000);
+  // The Challenge candidate generation is an independent task. Resolve it
+  // while the prefetch is still pending: the world must not wait for music.
+  let generated = false;
+  const generationDone = generation.promise.then(() => { generated = true; });
+  generation.resolve();
+  await generationDone;
+  await flushMicrotasks();
+  assert.equal(generated, true, "generation completes while Phase A is still pending");
   assert.equal(host.runtime.pendingPlayback, null);
   assert.equal(source.requests.length, 1);
+  assert.equal(host.runtime.floorNavigationPrefetchState(phaseA.proposal.navigationReservationId), "pending");
   const phaseC = openPhaseC(host, phaseA, {
     floorKey: "challenge:A:1:1:71", floor: 1, mode: "challenge", intent: "launch",
     finishHost: false, challenge: true, generationRequestId: 49
@@ -610,8 +708,10 @@ test("M2-18 Challenge generation is not blocked by a pending prefetch", async ()
 
 // 19 ------------------------------------------------------------------------
 test("M2-19 explicit standard-BGM fallback works during Phase C", async () => {
-  const source = sourceFactory();
+  const source = sourceFactory({ ignoreAbort: true });
   const host = await createHost({ trackCount: 2, source });
+  const revoked = [];
+  host.runtime.objectUrl = { revokeObjectURL: url => revoked.push(url) };
   const phaseA = beginPhaseA(host, { source });
   await generate(host, 500);
   const phaseC = openPhaseC(host, phaseA, { generationRequestId: 50 });
@@ -624,9 +724,10 @@ test("M2-19 explicit standard-BGM fallback works during Phase C", async () => {
   assert.equal(result.outcome, "BYPASSED");
   assert.equal(host.adapter.isBypassed(2), true);
   assert.equal(host.backend.plays.length, 0);
-  source.requests[0].entry.resolve({ url: "test-audio://too-late", needsRevoke: false });
+  source.requests[0].entry.resolve({ url: "test-audio://too-late", needsRevoke: true });
   await flushMicrotasks();
   assert.equal(host.backend.playUrls.includes("test-audio://too-late"), false);
+  assert.deepEqual(revoked, ["test-audio://too-late"], "a bypassed floor revokes its late prefetched source");
 });
 
 // 20 ------------------------------------------------------------------------

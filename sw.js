@@ -1,4 +1,4 @@
-const RUNTIME_BUILD_ID = "52ce29b53a152e852f989d09c4a78ed0dda217d8ebc8dfe07260d5426ccdc6ad";
+const RUNTIME_BUILD_ID = "32da2eabd33bd03d108ab5498a6d4320c7e0dad21057a545b4772b916208cd2c";
 const CACHE_VERSION = `yu-sokai-action-runtime-${RUNTIME_BUILD_ID}`;
 const RUNTIME_FILES = [
   {
@@ -863,7 +863,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/audio3/music-host-adapter.js",
-    "sha256": "49a6daee6a317683cb50beeaba77690e8dc4c9c3363b9247fb8bebf9827648c8",
+    "sha256": "c908426ac8904db4f5d2b383ddaa93e453df6881775b6b1ddeb9a04277ff05e2",
     "precache": true
   },
   {
@@ -913,7 +913,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/audio3/music-player.js",
-    "sha256": "029a38b0e551d9ac09864c0b55e45b4d3cd1d699a00971a17efbeb8a28c96271",
+    "sha256": "e5abe53942297298f15a5261c0ff7d3aa060d2032f034fb96b19859408364020",
     "precache": true
   },
   {
@@ -2248,7 +2248,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/main.js",
-    "sha256": "719e89d0fb0ddb52990776f5999799c74b0b263ecacff83d8c15d06cada22f15",
+    "sha256": "c525b7dcb1448df7eeee39d2f595f1a50a7d3f776c73111037c9c73ee614bb8b",
     "precache": true
   },
   {
@@ -4893,7 +4893,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/runtime-release.generated.js",
-    "sha256": "76399800e213347c3024208b237c0922e485a97a645a8c9c9ae3c22d62aec865",
+    "sha256": "79965399d2c45b6ee9dfec0b9e45ef452cc3eacf6bdde9cd0985f990eba0c5ad",
     "precache": true
   }
 ];

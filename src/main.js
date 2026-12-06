@@ -6544,8 +6544,9 @@ function applyAudioSettings() {
 }
 
 function createFloorMusicHandoff(intent = "next-floor") {
+  const source = intent === "launch" || intent === "resume" ? intent : "stairs";
   const proposal = musicHostAdapter.proposeFloorTransition({
-    source: "stairs",
+    source,
     intent
   });
   return {
@@ -15707,6 +15708,9 @@ function cancelChallengeMusicWait(reason = "challenge-cancelled") {
     context.pending.cancelled = true;
     context.pending.controller?.abort();
   }
+  // Release the Phase A proposal if the wait never committed it. When the
+  // transition is already committed this is a no-op.
+  musicHostAdapter.abortFloorTransition(context.musicProposalTransitionId, "challenge-cancelled");
   // 2. Cancel the music attempt/reservation through the same session. The
   // session reference must not be disposed before its cancel runs.
   context.cancelMusicWait?.(String(reason || "challenge-cancelled"));
@@ -15779,6 +15783,7 @@ async function beginChallengeExplorationMusicWait(request, runtime, { deathRegen
       floor: musicFloor
     });
   }
+  context.musicProposalTransitionId = musicProposal?.transitionId ?? null;
   const startPlayback = createChallengeFloorMusicStarter({
     adapter: musicHostAdapter,
     runEpoch,
@@ -15838,6 +15843,10 @@ async function beginChallengeExplorationMusicWait(request, runtime, { deathRegen
   const stillOwns = ownsChallengeStartContext();
   if (challengeMusicWait === context) challengeMusicWait = null;
   if (musicResult?.ready !== true) {
+    // No playback owner was published. Release a proposal that never reached
+    // a commit (a committed transition is already absent from the proposal
+    // map, so this is a no-op there).
+    musicHostAdapter.abortFloorTransition(context.musicProposalTransitionId, "challenge-wait-not-ready");
     // The wait settled without exploration permission (cancel, stale owner or
     // bypass failure). The gate already released its ownership. Classify the
     // end before changing any game state: only the request that still owns the
@@ -15849,9 +15858,8 @@ async function beginChallengeExplorationMusicWait(request, runtime, { deathRegen
       ownsRequest: stillOwns
     });
     if (failure.action === "RESTORE") {
-      // This still-current request failed. The gate released its ownership;
-      // restore the predecessor exactly and let launchChallenge() dispose the
-      // candidate.
+      // This still-current request failed. Restore the predecessor exactly and
+      // let launchChallenge() dispose the candidate.
       if (state.map !== context.previousMap) state.map = context.previousMap;
       if (context.previousGenerationState) restoreFloorGenerationState(context.previousGenerationState);
       else state.screen = context.previousScreen;

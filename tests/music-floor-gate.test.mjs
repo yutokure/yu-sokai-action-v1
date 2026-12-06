@@ -399,7 +399,7 @@ test("A-T07 an explicit retry fences the old attempt and safely reuses the in-fl
   const retried = await session.retry();
   assert.equal(retried.outcome, "STARTED");
   assert.equal(retried.joined, false);
-  assert.ok(retried.playbackRequestId > firstAttempt || retried.playbackRequestId !== firstAttempt);
+  assert.ok(retried.playbackRequestId > firstAttempt, "the retry owns a new playback request");
   assert.equal(source.requests.length, 1, "the in-flight Phase A prefetch belongs to the transition and is reused");
 
   // The prefetch belongs to the current transition, so its completion is

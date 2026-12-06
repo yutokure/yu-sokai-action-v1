@@ -3,7 +3,8 @@
 - 対象: Yuソーカイアクション v1.1.0（Distribution & Stability Release）
 - 正本: [v1.1 マスタープラン](V1_1_MASTER_PLAN.md)
 - 対象ブランチ: `feat/v1.1-dsr` / PR #6
-- 更新: 2026-12-06 第2次（**Track A: 音楽読み込み・探索開始の統合**（§5.2）、**Track B: Windows Integrity 原因確定と起動診断・配布基盤の修正**（§8.5））。インシデント記録は §15〜§16 を追加
+- 更新: 2026-12-06 第3次（**第4回外部独立レビュー対応**: 本番完了通知・所有権/取消・再試行/自動復帰・保存後音楽確定・診断・Windows配布ゲート。§5.5）。Track A/B の初回統合は §5.2 / §8.5
+- 前回更新: 2026-12-06 第2次（**Track A: 音楽読み込み・探索開始の統合**（§5.2）、**Track B: Windows Integrity 原因確定と起動診断・配布基盤の修正**（§8.5））。インシデント記録は §15〜§16 を追加
 - 前回更新: 2026-12-06 第1次（オーナー実機確認 FAIL による判定失効・P0-01 起動障害の調査と起動診断/スモーク修正。§8.4）
 - 検証環境: Windows 11 / Node.js 26.12.1 / Rust 1.97.1 (x86_64-pc-windows-msvc) / JDK 17 / Android SDK・NDK 29.0.13846066 / Chrome 158.0.8127.108（性能・CDP計測時のみ）
 - 最終ステータス: **READY FOR EXTERNAL REVIEW**（コード・テスト・証拠の提出物として。次工程は外部独立レビュー → オーナー承認 → 第4回 Windows 正式ビルド）
@@ -16,7 +17,8 @@
 
 | 種類 | SHA / ID | 内容 |
 |---|---|---|
-| 本修正のコード・テスト・Runtime 候補（Track A/B） | `bd982c53e0583d49c55202d60cd24749f747e83f` | 音楽の待機・再試行契約の統合（Track A）と Windows Integrity・起動診断・配布検証（Track B）。Runtime 再封緘済み（§5.3） |
+| 第4回レビュー対応のコード・テスト・Runtime 候補（Track A/B接続契約） | `ac8516b4208cddfa55845d2ef78754cb8f050de0` | 完了通知・再試行/自動復帰/所有権・保存後音楽確定・診断・Windows配布ゲートの統合修正。Runtime 再封緘済み（§5.5） |
+| 前回のTrack A/B候補（レビュー対象） | `bd982c53e0583d49c55202d60cd24749f747e83f` | 音楽の待機・再試行契約の統合（Track A）と Windows Integrity・起動診断・配布検証（Track B）。第4回レビューの対象（§5.2） |
 | 直近の Windows 正式成果物（実機 FAIL・参照専用） | `b73d4583ade5e4fc6a6b7b12a26f72eac34d0bb6` | 起動失敗の原因は**成果物が Low を継承していたこと**（§8.5）。成果物自体は保持し、配布不可と判定する |
 | 第3回外部独立レビュー対象 | `f21559ba29d3fb9151d021c37a259a521ac182d8` | P2-01 ガイド配置キャッシュ / P2-02 高周波性能回帰 / P3-01 性能検証手続き |
 | 前回のコード・テスト候補 | `b73d4583ade5e4fc6a6b7b12a26f72eac34d0bb6`（`fix(ui): invalidate ... (review#3 P2-01)`） | P2-01修正 + 新規回帰テスト + Runtime再封緘 |
@@ -27,13 +29,13 @@
 | Windows 正式ビルド回数 | **今回 0 回 / 累積 3 回** | 再ビルドは外部独立レビューとオーナー承認後（4回目）。本コミットではビルドしない |
 | Android 正式ビルド | なし（BLOCKED） | 署名資格情報が無いため未実行（今回 0 回） |
 
-| Runtime 項目 | 前回候補（`b73d458`） | 本候補（Track A/B） |
-|---|---|---|
-| source Runtime buildId | `77a843f9a69912c9379f0ce107ad55aa589a9ccffba76fa229510c4dc38e4542` | `9056a68596485ca964b6b72b184f5d6532126aff3bafbdf19f77b34fb81553a3` |
-| source files | 972 | 973 |
-| managed Runtime buildId | `128f2f9b5eada37ccf2f073b51f6a9fa4a215aaebe48f8466770601fb5a92480` | `b6a6992e5b000741889b28aa7275ecb2b8e05cb195096c3493e7c4e90b6e00e9` |
-| managed generationId | `53808627176bc16272335cf449c08f377bc7c84f33ab600f1c559597a6d2d8e5` | `6ce9c5e96322f3498a2f4d28e518b9cba349f7bc4b3654d08f50adc1f5642402` |
-| bundled index sha256 | `1b9aac4d…`（68 active + 14 restore-only） | **変更なし**（同一 `1b9aac4d…`、内容不変） |
+| Runtime 項目 | 前回候補（`b73d458`） | 前回Track A/B（`bd982c5`） | 第4回レビュー対応（`ac8516b`） |
+|---|---|---|---|
+| source Runtime buildId | `77a843f9a69912c9379f0ce107ad55aa589a9ccffba76fa229510c4dc38e4542` | `9056a68596485ca964b6b72b184f5d6532126aff3bafbdf19f77b34fb81553a3` | `28566fbee6a477faf7556160e7c77c8e71b51e04b7953a5ba83acf00f0e8e070` |
+| source files | 972 | 973 | 977 |
+| managed Runtime buildId | `128f2f9b5eada37ccf2f073b51f6a9fa4a215aaebe48f8466770601fb5a92480` | `b6a6992e5b000741889b28aa7275ecb2b8e05cb195096c3493e7c4e90b6e00e9` | `1d79830a5592894afa721412039210892083396fe3cc17cd783bed6f7d547a78` |
+| managed generationId | `53808627176bc16272335cf449c08f377bc7c84f33ab600f1c559597a6d2d8e5` | `6ce9c5e96322f3498a2f4d28e518b9cba349f7bc4b3654d08f50adc1f5642402` | `325e667b589f95cd8f07e249b4d181d081bfb0a26de98c697cca742ba76f0e00` |
+| bundled index sha256 | `1b9aac4d…`（68 active + 14 restore-only） | **変更なし**（同一 `1b9aac4d…`、内容不変） | **変更なし**（同一 `1b9aac4d…`、内容不変） |
 
 **docs-only コミットの契約（P3-01）**: 証拠を記録するための docs のみのコミットは Runtime 入力（`src/`・`assets/`・`schemas/`・`legacy-dungeontypes/`）を**変更しない**。したがって台帳 HEAD が進んでも source/managed buildId と成果物は不変で、再ビルドは不要である。本台帳コミット後に `node tools/runtime-release.mjs --check` と `npm run runtime:check` が同じ buildId・`trackedFilesWritten: []` を返すことを確認している。コード候補 SHA（`b73d458`）と台帳 HEAD は区別して記録する。公開・タグ・正式成果物の対象SHAは、オーナーのWindows実機確認後に決定する（今回は公開操作を行わない）。
 
@@ -310,6 +312,157 @@ AssertionError: an explicit bypass with a live transition must be accepted
 | `npm run runtime:audit` | PASS（`errors: []`、`tauri-dist` / `tauri-dist-windows` とも `9056a685…`） |
 | `node work/dsr/review3/server-gate.mjs` | **12/12 PASS**（`ok:true` / 起動 19,308ms / pin `b6a6992e…` / §9） |
 | `node tools/validate-assets.mjs` / `validate-audio-assets.mjs` / `validate-tile-atlases.mjs` | PASS（0 error / 0 warning、audio 32 files 50.94MB、tile entries 14） |
+
+### 5.5 第4回外部独立レビュー（Track A/B 接続契約）対応 — 2026-12-06
+
+対象: レビュー対象コード `bd982c53e0583d49c55202d60cd24749f747e83f` / 証拠台帳 `c29fbfb1c3408add12b32de5c30e99016f48ecd6`。
+本節は P0 1件・P1 5件・P2 3件（計9件）への根本原因単位の対応と、その検証を記録する。**正式リリース・実機PASSではない。**
+
+#### 5.5.1 指摘一覧と対応単位
+
+| 指摘 | 根本原因 | 対応内容 | 検証証拠 | 判定 |
+|---|---|---|---|---|
+| P0-01 完了通知インターフェース不一致 | RC-01 | `floor-music-gate` の完了結果を `session.wait()` の単一の正本に統一。`onFinish` には同じ結果オブジェクトを渡す契約へ変更。`main.js` は `onFinish(view.ready)` を廃止し、本番接続モジュール `src/exploration-music-wait.js` の完了結果で探索開始を判断。完了処理は gate の `settle` と wait モジュールの `finalize` の二段で一度だけ。 | P0回帰テスト（`view.ready` が存在せず、`onFinish` と `wait()` が同一オブジェクト）、T01/T02/T09、旧来の `music-floor-gate` 22/22 | **PASS（自動）** |
+| P1-01 / P2-01 再試行・自動復帰・確定権限の混同 | RC-02 | `finishHost` と `retryable` を独立化（既定 `retryable:true`。同一フロア再生成だけ明示 false）。ゲート専用 `adapter.autoRecoverFloorPlayback()` を追加し、既存試行の継続／合流／拒否を明示的 outcome で返す。`Boolean({outcome:"CANCELLED"})` を廃止。 | T03/T04/T05/T06/T07/T08/T12/T13、`music-floor-gate` 22/22 | **PASS（自動）** |
+| P1-02 / P1-03 / P1-04 所有権・取消・セッション管理の不整合 | RC-03 | 取消順序を「フェンシング→gate cancel（所有権解放）→前フロア復元→wait確定→フック解放→セッション破棄」に統一。`cancelChallengeMusicWait()` は `musicSession.cancel` より先にセッションを消さない。バイパスは自分の owner の `runEpoch`/`transitionId`/`generationRequestId`/`committedFloorId`/`reservationId`/`floorKey` を live receipt と照合し、`CANCELLED`/`stale-floor-owner` を新所有権として採用しない。チャレンジの `state.floor === 1` 判定を `challengeMusicRunMode()` に置換。 | T10/T11/T16/T17/T18/T21、旧 A-T08/A-T16/A-T17、`music-floor-gate` 22/22 | **PASS（自動）** |
+| P1-05 保存確定と音楽確定の接続不足 | RC-04 | チャレンジ・durable Mugen visit の保存成功後に `settleDeferredFloorAfterCommit()` を接続。`transitionId:null` 固定を撤去し、バイパス結果の `accepted` を確認。保存後の音楽確定失敗は保存済みフロアを巻き戻さず、未確定再生所有権を解放して技術的フォールバック（`kind:"technical-fallback"`）へ。保存済みフロアと音楽フロアキーの不一致も検出。 | T12/T13/T18/T19/T27、`settleDeferredFloorAfterCommit` の単体 | **PASS（自動）** |
+| P2-02 診断ログの寿命・記録契約 | RC-05 | `src/audio3/music-floor-diagnostics.js` を追加。同一試行・段階・理由の連続記録を抑止、最初の失敗をリング外に保持、request/attempt/gateAttempt/playbackRequest を分離、自由文字列はトークン化してパス・URL・トークン様文字列を残さない。ゲートも失敗をフレームごとに記録しない。 | `tests/music-floor-diagnostics.test.mjs` 18/18、T22、`music-floor-gate` 22/22 | **PASS（自動）** |
+| P2-03 正式Windows配布の検証ゲート不足 | RC-06 | `Get-IntegrityDistributionDecision` を追加し、official では `blocked` と `unverified` を拒否、development では警告・診断のみ。`Get-IntegrityFindingSummary` は測定不能を `unverified` として `conditional` から分離。`build-all.ps1` の Windows候補 publish は `blocked`/`unverified` で停止し、Android は `not-applicable` として Windows ゲート対象外。release-check は unverified で exit 2。 | PowerShell T23/T24、112 assertions、既存 Low 成果物で `blocked`/exit 1、ready fixture で exit 0 | **PASS（自動）** |
+| RC-07 本番接続を検証する統合テスト | 横断 | 本番と同じ `src/exploration-music-wait.js`・実 `MusicHostAdapter`・実 Audio3・実 gate を通る T01〜T27 を追加。`main.js` も同モジュールを import。 | `tests/v11-music-production-connection.test.mjs` 23/23 | **PASS（自動）** |
+
+#### 5.5.2 契約の整理（今回明確化した正本）
+
+| 契約 | 正本 | 備考 |
+|---|---|---|
+| 完了通知 | `floorMusicGate` の `settle()` が作る1個の result。`session.wait()` と `onFinish` は同一オブジェクト | `view` はUIスナップショットであり完了判定を持たない |
+| 成功/失敗/取消/バイパス | `result.ready` + `result.outcome`（`COMMITTED`/`OFF`/`STOPPED`/`PAUSED`/`BYPASSED`/`CANCELLED`/`FAILED`） | 真偽値への暗黙変換をしない |
+| 再試行可否 | gate `request.retryable`（既定 true） | `finishHost` とは独立。同一フロア再生成のみ false |
+| 自動復帰 | `autoRecoverFloorPlayback()`。新規試行を作らない | `RESUMED`/`CONTINUED`/`JOINED` のみ handled。拒否は `REFUSED`/`NOTHING_TO_RESUME` |
+| 取消 | キャンセル確定→フェンシング→gate cancel→所有権復元→wait確定→フック解放 | 二重取消は no-op |
+| バイパス | 自分の owner と live receipt の一致時のみ `continueWithGameBgm()` | 古い waiter は新しいフロアをバイパスできない |
+| チャレンジの音楽run | `challengeMusicRunMode()`（新規/再開/次フロア/死亡再生成/取消後） | フロア番号だけでは判定しない |
+| 保存後音楽確定 | `settleDeferredFloorAfterCommit()` | 成功→COMMITTED、確定失敗→技術的フォールバック。保存は壊さない |
+| 診断 | `createMusicFloorDiagnosticLog()` | 連続重複抑止・初回失敗保持・トークン化 |
+| Windows配布 | `Get-IntegrityDistributionDecision()` | official は `unverified` も拒否。Android は対象外 |
+
+#### 5.5.3 修正前 FAIL / 修正後 PASS の証拠
+
+| 項目 | 修正前 | 修正後 |
+|---|---|---|
+| P0 本番完了通知 | `onFinish: view => finish(view.ready)`。`view` に `ready` は無く、成功時も外側の待機が false になる。旧テストは `session.wait()` だけを使っていたため検出不能 | `session.wait()` の result をそのまま使用。P0テストで `onFinish` と `wait()` の結果が同一オブジェクト、`view.ready` が存在しないことを確認 |
+| チャレンジ再試行 | `finishHost:false` の既定連動で `retryable:false` になり、再試行UIが出ない | `retryable:true` を明示。T12/T13 で `view.retry.available === true`、再試行成功を確認 |
+| チャレンジ取消 | `endMusicWait(false)` が先に `musicSession` を消し、`musicSession.cancel` が実行されない | `cancelMusicWait()` が gate cancel を先に実行。T16 で取消後の所有権解放・二重取消 no-op を確認 |
+| 自動復帰の誤判定 | `Boolean({ outcome: "CANCELLED" })` が true | T07/T08 で handled false、新規試行なし |
+| 1F→2F の runEpoch | `state.floor === 1` で再 `beginRun` | T14/T14b で次フロアの runEpoch 維持、新規出撃で更新 |
+| 診断の毎フレーム記録 | gate が `failed` を毎 inspect で記録、96件で初回失敗が消える | T22 で40フレーム→1行、初回失敗を保持 |
+| Windows unverified | `Get-IntegrityFindingSummary` が `conditional` にし、release-check が exit 0 になり得た | T23 で official unverified 拒否、development 許可、release-check exit 2 |
+
+**旧テストがPASSしていた理由**: `tests/music-floor-gate.test.mjs` は gate を直接開き `session.wait()` を正本として検証していたが、`src/main.js` の `onFinish(view.ready)` を通っていなかった。また本番接続の確認の一部はソース文字列の存在確認に留まり、戻り値・引数・所有権の整合を実行時には検証していなかった。今回、本番と同じ接続モジュールを import する統合テストを追加した。
+
+#### 5.5.4 テストマトリクス（RC-07）
+
+| ID | 検証内容 | 結果 |
+|---|---|---|
+| T01 | 本番完了通知から正常に探索開始 | PASS |
+| T02 | 音楽OFFで正常に探索開始 | PASS |
+| T03 | 読み込み失敗後の同曲再試行 | PASS |
+| T03b | 入力ジェスチャーの AudioContext unlock が再試行へ届く | PASS |
+| T04 | 再試行連打時の安全な合流 | PASS |
+| T05 | 期限切れ試行の安全な置換 | PASS |
+| T06 | 未解放I/O所有権による再試行拒否 | PASS |
+| T07 | 自動復帰による不正な新規試行の防止 | PASS |
+| T08 | 自動復帰の拒否結果を成功扱いしない | PASS |
+| T09 | 標準BGMによる正常な探索開始 | PASS |
+| T10 | 古い待機セッションからのバイパス拒否 | PASS |
+| T11 | 古い試行の遅延完了拒否 | PASS |
+| T12 | チャレンジ通常型の再試行 | PASS |
+| T13 | チャレンジ混合型の再試行 | PASS |
+| T14 | チャレンジ1階→2階でrunEpoch維持 | PASS |
+| T15 | 新規出撃で適切なrunEpoch更新 | PASS |
+| T16 | チャレンジ取消時の所有権解放 | PASS |
+| T17 | 取消後の再出撃 | PASS |
+| T18 | 保存失敗時の安全な復元 | PASS |
+| T19 | 保存成功後の音楽確定失敗 | PASS（技術的フォールバックを確認） |
+| T20 | バイパス拒否時の安全な処理 | PASS |
+| T21 | 同一フロア再生成時の曲送り抑止 | PASS |
+| T22 | 失敗ログの重複抑止と原因記録の維持 | PASS（実gate＋collector） |
+| T23 | Integrity計測不能時の正式Windows配布拒否 | PASS（PowerShell） |
+| T24 | Androidのみのビルドへの誤適用防止 | PASS（PowerShell） |
+| T25 | キーボード・マウス・タッチ・ゲームパッドからの操作接続 | PASS（`resolveGenerationAction` の実入力） |
+| T26 | OFF・Stop・Pause・新しい選曲の権限維持 | PASS |
+| T27 | ムゲンジゲン・MMEの保存後の音楽確定 | PASS（post-save finaliser） |
+
+#### 5.5.5 実行した検証と結果
+
+| コマンド | 結果 |
+|---|---|
+| `node --test tests/v11-music-production-connection.test.mjs` | **27/27 PASS** |
+| `node --test tests/music-floor-diagnostics.test.mjs` | **19/19 PASS** |
+| `node --test tests/music-floor-gate.test.mjs` | **22/22 PASS** |
+| `node --test`（対象: gate + production + diagnostics） | **68/68 PASS** |
+| `pwsh -NoProfile -File tools/windows-integrity.tests.ps1` | **112 assertions PASS** |
+| `npm run schema:check` | PASS（`errors: []`） |
+| `node tools/validate-assets.mjs` / `validate-audio-assets.mjs` / `validate-tile-atlases.mjs` | PASS（0 error / 0 warning） |
+| `pwsh -NoProfile -File tools/windows-release-integrity-check.ps1 -ArtifactDir <既存Low成果物>` | `blocked` / blocking 2 / warning 1 / unverified 0 / **exit 1**（既存成果物は配布不可のまま。ラベル変更なし） |
+| `node --test tests/*.test.mjs`（全体） | **1396 tests / pass 1394 / fail 0 / skipped 2** |
+| `cargo test --lib`（`--offline --locked`） | **120 passed / 0 failed / 0 ignored** |
+| `npm run runtime:check:source` | PASS（`28566fbe…` / 977 files） |
+| `npm run tauri:prepare` | PASS（`tauri-dist` / `tauri-dist-windows` とも `28566fbe…`、windowsFrontend built、errors 0） |
+| `npm run mme:prepare` | PASS（managed `1d79830a…` / generationId `325e667b…` / `trackedFilesWritten: []`） |
+| `npm run runtime:check` | PASS（`1d79830a…` / generationId `325e667b…` / `trackedFilesWritten: []`） |
+| `npm run runtime:audit` | PASS（`errors: []`、`tauri-dist` / `tauri-dist-windows` とも `28566fbe…`） |
+
+**実行していないテストと理由**: Windows正式ビルド・Android正式ビルド・実機プレイ・実機での初回読み込み失敗ログ取得は未実施（今回の禁止事項および実機担当外）。Tauri正式ビルドは実行せず、軽量fixture・既存成果物でIntegrity判定のみ確認した。初回音楽読み込み失敗の根本原因は実機ログなしに確定していない。`cargo test`（全ターゲット）はローカル `rustc` のリンク時 `STATUS_STACK_BUFFER_OVERRUN` で完走しなかったため、同契約の `cargo test --lib`（120 passed）を採用した。コード起因の失敗ではなく、正式ビルドは実行していない。
+
+#### 5.5.6 既存契約の維持状況
+
+- 音楽の gate 判定遅延 3000ms、既存 Audio3 の所有権・隔離・SourceHealth・Stop/OFF/Pause 権限は変更していない。
+- 保存形式、チャレンジ保存、Mugen visit、報酬、共有主人公レベル、ロック、ワールド生成の所有者は各モードのまま。共通音楽ゲートに保存処理は入れていない。
+- 同梱MODの **68 active + 14 restore-only**、`assets/bundled-mods-index.json` の SHA-256 `1b9aac4d…` は不変。144World・固定パックの再生成なし。
+- Windowsのラベル・ACL・トークン・セキュリティ設定は変更していない。Low成果物は削除せず、配布不可判定のみ。
+- 正式ビルド実行回数: **今回 0 回 / 累積 3 回**。Android正式ビルド: 今回 0 回。
+
+#### 5.5.7 Runtime 再封緘（進行中）
+
+source Runtime は `npm run runtime:prepare` で再生成し、managed Runtime は pin 更新後のコミット `ac8516b` から `npm run mme:prepare` で認証・生成した（§5.5.7）。
+
+- source Runtime buildId: `28566fbee6a477faf7556160e7c77c8e71b51e04b7953a5ba83acf00f0e8e070` / **977 files**
+- managed Runtime buildId: `1d79830a5592894afa721412039210892083396fe3cc17cd783bed6f7d547a78`
+- managed generationId: `325e667b589f95cd8f07e249b4d181d081bfb0a26de98c697cca742ba76f0e00`
+- `mme:prepare`: `allManagedCompressedInputsVerified:true` / `allCachedRawInputsVerified:true` / `trackedFilesWritten:[]`
+- bundled MOD index: `1b9aac4d…`（変更なし）
+
+#### 5.5.8 候補SHA・台帳SHA・レビュー回数
+
+- 本対応のコード・テスト・Runtime候補SHA: `ac8516b4208cddfa55845d2ef78754cb8f050de0`
+- 本証拠台帳の初回確定コミットSHA: `PENDING_LEDGER_COMMIT`
+- その時点の本証拠台帳ファイルの SHA-256: `PENDING_LEDGER_SHA`
+- 独立セルフレビュー実施回数: **2回**（初回 NOT READY → 修正 → 再レビュー PASS。§5.5.10）
+- 正式ビルド実行回数: 今回0回 / 累積3回
+
+#### 5.5.9 未解決事項・オーナー実機確認項目
+
+1. **初回音楽読み込み失敗の実段階は未確定**。新診断ログ（requestId / attemptId / gateAttemptId / playbackRequestId / runEpoch / transitionId / floor / 理由）で次回実機確認時に特定する。推測で原因を確定しない。
+2. 実機での同曲再試行成功、チャレンジ待機画面の描画とキーボード／タッチ／ゲームパッド操作、Tauri asset protocol・NAS・権限でのソース解決、STUCK_IO の実挙動は **PENDING OWNER VALIDATION**。
+3. ムゲンジゲン・MME・マイワールド・チュートリアルの実機スモーク、durable Mugen visit の保存失敗注入は **PENDING OWNER VALIDATION**。
+4. Windows正式ビルド／Android正式ビルド／実機起動確認は未実施。既存Windows成果物は引き続き **配布不可（Low継承）**。
+5. `unverified` の release-check 実成果物での exit 2 経路は、ラベル変更を伴わずに再現できないため、純粋関数テストとコード経路で確認した（実 artifact では未確認）。
+
+#### 5.5.10 独立セルフレビュー（2回、最大5回）
+
+実装時の判断を前提にせず、差分と契約から独立レビューを実施した。1回目は **NOT READY** で、以下を検出した。
+
+| 分類 | 指摘 | 対応 |
+|---|---|---|
+| P0 | Runtime seal が最新 source と不一致 | 全ソース修正後に `runtime:prepare` を再実行し、`sw.js` / `runtime-release.json` / 生成 ID を再コミット。source `28566fbe…` / 977 files、managed `1d79830a…` を確認 |
+| P1 | `build-all.ps1` が非Windowsで未定義関数を呼ぶ | ライブラリを常に dot-source し、Win32 Add-Type を `$env:OS`/`$IsWindows` でガード。pure decision は Android not-applicable でも利用可能 |
+| P1 | 接続テストが本番の `startPlayback` を再実装していた | `src/exploration-music-connection.js` に本番の wait wrapper / starter / policy を抽出し、`main.js` とテストが同一関数を使用。`createGameExplorationMusicWait` をテストからも呼ぶ |
+| P1 | `snapshot().deferredFloor` が存在せず解放アサートが空振り | snapshot に `deferredFloor` を追加。T12/T13/T16/T18/T19/T27 で「存在→解放」を確認 |
+| P2 | Challenge/Mugen の保存後 catch が保存済みフロアを巻き戻し得る | `durableSaved` 後は `abandonDeferredFloorPlayback` のみ。`requireDurableReload` 前にも解放 |
+| P2 | 診断 alert が試行ごとに一度でない / request-attempt相関欠落 | alert を `(requestId, attemptId|gateAttemptId, code)` で一度に。`playbackAttemptId` を追加 |
+| P2 | 自動復帰 CONTINUED / UI拒否理由 / floor照合 / run判定の未検証 | T07b、拒否理由の汎用表示、`floor` 照合、`challengeMusicRunMode` のライフサイクル化を追加 |
+
+2回目は P0-1/P1-1/P1-2/P1-3 と P2 修正を再確認し **PASS**（新規P0/P1なし）。最終差分に対する3回目の限定確認は最終報告に記録する。大規模な設計変更・無制限ループは行っていない。
 
 ## 6. 保存所有者ごとの互換性マトリクス（P2-03 前回分・Track A/B 後も不変）
 

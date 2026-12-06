@@ -736,23 +736,88 @@ export function createMusicHostAdapter({
     return true;
   }
 
-  function abortFloorTransition(transitionId, reason = "generation-aborted") {
-    const proposal = proposals.get(Number(transitionId));
-    if (!proposal || !["PROPOSED", "BYPASSED_PENDING_GENERATION"].includes(proposal.state)) return false;
+  /**
+   * Releases an uncommitted proposal and reports whether the released
+   * proposal owned the current host phase.
+   *
+   * Releasing and restoring are different responsibilities. A proposal that
+   * is not the current transition (an older transition of the same run, a
+   * committed transition's late cleanup, a proposal whose generation was
+   * already taken over) still owns its own reservation/prefetch and is
+   * released, but it must not return the host to a phase that another
+   * transition or a deferred Floor now owns.
+   *
+   * Ownership is captured *before* the record is mutated: releasing clears
+   * `currentProposalId`, so any comparison made after the deletion would
+   * compare against the wrong identity.
+   */
+  function releaseFloorTransition(transitionId, { reason = "generation-aborted", generationRequestId = null } = {}) {
+    const id = Number(transitionId);
+    const proposal = proposals.get(id);
+    const receipt = (released, ownedHostPhase, detail) => Object.freeze({
+      released,
+      ownedHostPhase,
+      transitionId: detail.transitionId,
+      runEpoch: detail.runEpoch,
+      generationRequestId: detail.generationRequestId,
+      reason: detail.reason
+    });
+    if (!proposal || !["PROPOSED", "BYPASSED_PENDING_GENERATION"].includes(proposal.state)) {
+      return receipt(false, false, {
+        transitionId: Number.isSafeInteger(id) && id > 0 ? id : null, runEpoch, generationRequestId: null,
+        // A commit removes the proposal and records it separately, so the two
+        // outcomes are distinguishable without a tombstone for aborts.
+        reason: committedTransitions.has(id) ? "already-committed" : "unknown-transition"
+      });
+    }
+    // An unusable claim (`NaN`, `""`, `false`, a fraction) is not a claim at
+    // all; it must not be read as a mismatch that leaks the reservation.
+    // request ids start at 1, so a non-positive claim is never valid either.
+    const claimedGeneration = generationRequestId == null ? null : Number(generationRequestId);
+    const expectedGeneration = Number.isSafeInteger(claimedGeneration) && claimedGeneration > 0
+      ? claimedGeneration : null;
+    if (expectedGeneration != null && proposal.generationRequestId != null
+      && expectedGeneration !== proposal.generationRequestId) {
+      // The caller claims a generation that no longer owns this proposal (a
+      // newer generation took it over). Releasing it would revoke the newer
+      // owner's reservation, so the stale claim changes nothing.
+      return receipt(false, false, {
+        transitionId: proposal.transitionId, runEpoch: proposal.runEpoch,
+        generationRequestId: proposal.generationRequestId, reason: "stale-generation-owner"
+      });
+    }
+    const ownedHostPhase = isRunCurrent(proposal.runEpoch)
+      && currentProposalId === proposal.transitionId
+      && hostPhase === "transition"
+      // A deferred Floor also owns the transient phase until it is published.
+      && deferredFloor == null;
+    const abortReason = String(reason || "generation-aborted");
     proposal.state = "ABORTED";
-    proposal.abortReason = String(reason || "generation-aborted");
-    runtime.discardFloorNavigationReservation?.(proposal.navigationReservationId, proposal.abortReason);
+    proposal.abortReason = abortReason;
+    runtime.discardFloorNavigationReservation?.(proposal.navigationReservationId, abortReason);
     proposals.delete(proposal.transitionId);
     if (currentProposalId === proposal.transitionId) currentProposalId = null;
     if (bypassReservation?.transitionId === proposal.transitionId) {
-      // A proposal releases only its reservation and preserves the current
+      // A proposal releases only its own reservation and preserves the current
       // committed floor's bypass.
       bypassReservation = null;
       publishBypass();
     }
-    if (isRunCurrent(proposal.runEpoch)) hostPhase = normalizePhase(proposal.returnPhase || (scenePaused ? "paused" : "playing"));
+    if (ownedHostPhase) hostPhase = normalizePhase(proposal.returnPhase || (scenePaused ? "paused" : "playing"));
     publishPolicy();
-    return true;
+    return receipt(true, ownedHostPhase, {
+      transitionId: proposal.transitionId, runEpoch: proposal.runEpoch,
+      generationRequestId: proposal.generationRequestId ?? null, reason: abortReason
+    });
+  }
+
+  /**
+   * Boolean compatibility wrapper. Callers that hold a generation claim use
+   * `releaseFloorTransition()` so a stale generation cannot revoke the newer
+   * owner's transition.
+   */
+  function abortFloorTransition(transitionId, reason = "generation-aborted", { generationRequestId = null } = {}) {
+    return releaseFloorTransition(transitionId, { reason, generationRequestId }).released;
   }
 
   async function commitFloorTransition(transitionId, { floorKey = "", floor = null, generationRequestId = null, source = null, modal = false, deferPlaying = false } = {}) {
@@ -764,6 +829,10 @@ export function createMusicHostAdapter({
     const proposal = proposals.get(Number(transitionId));
     if (!proposal || !["PROPOSED", "BYPASSED_PENDING_GENERATION"].includes(proposal.state)
       || proposal.runEpoch !== runEpoch || isTerminal()
+      // A commit publishes a Floor into the current transition slot. A proposal
+      // that a newer transition replaced (same run, older transitionId) must not
+      // overwrite the newer owner's phase, Floor or bypass reservation.
+      || currentProposalId !== proposal.transitionId
       || (proposal.generationRequestId != null && Number(generationRequestId) !== proposal.generationRequestId)) {
       lastHostOutcome = "CANCELLED";
       return Object.freeze({ outcome: "CANCELLED", reason: "stale-transition" });
@@ -1577,6 +1646,7 @@ export function createMusicHostAdapter({
     prefetchFloorTransition,
     bindFloorGeneration,
     updateFloorTransitionProposal,
+    releaseFloorTransition,
     abortFloorTransition,
     commitFloorTransition,
     continueWithGameBgm,

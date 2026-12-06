@@ -139,7 +139,8 @@ function sourceFactory({ ignoreAbort = false } = {}) {
 }
 
 async function createHost({
-  trackCount = 2, settings = {}, source = null, failPlays = 0, clock = new HostClock()
+  trackCount = 2, settings = {}, source = null, failPlays = 0, clock = new HostClock(),
+  onPolicyChange = null
 } = {}) {
   const repository = new MemoryMusicLibraryRepository();
   const tracks = records(trackCount);
@@ -163,7 +164,8 @@ async function createHost({
   const adapter = createMusicHostAdapter({
     runtime,
     clock: clock.timerPort(),
-    onDiagnostic: record => diagnostics.push(record)
+    onDiagnostic: record => diagnostics.push(record),
+    ...(onPolicyChange ? { onPolicyChange } : {})
   });
   const gate = createFloorMusicGate({
     adapter,
@@ -239,7 +241,7 @@ function openPhaseC(host, phaseA, {
     requestId,
     initializeGameMusic: () => ({ status: "ready", error: null, promise: Promise.resolve() })
   });
-  return { wait, context, owner: () => owner, requestId, runEpoch };
+  return { wait, context, owner: () => owner, requestId, generationRequestId, runEpoch };
 }
 
 /**
@@ -1159,4 +1161,512 @@ test("M2-28 a death regeneration reuses the floor without a new track or attempt
   const waitReuse = wait.indexOf('if (deathRegeneration || musicRun === "reuse")');
   assert.ok(waitReuse > 0 && waitReuse < wait.indexOf("finalizeChallengeMusicPreparation(context, runtime)"),
     "a death regeneration neither commits a new floor nor starts a new attempt");
+});
+
+// R8 ------------------------------------------------------------------------
+/**
+ * Every fact a stale release could wrongly rewrite.
+ *
+ * The adapter's own phase is only one of them: a stale release must also leave
+ * the current proposal, the deferred Floor, the bypass reservation, the
+ * playback request/demand ownership, the selected track and the backend call
+ * counts alone. Two synchronous snapshots around one release therefore prove
+ * more than a host-phase assertion.
+ */
+function hostOwnershipSnapshot(host) {
+  const adapter = host.adapter.snapshot();
+  return {
+    runEpoch: adapter.runEpoch,
+    hostPhase: adapter.hostPhase,
+    hostOutcome: adapter.hostOutcome,
+    currentTransitionId: adapter.transitionId,
+    currentGenerationRequestId: adapter.generationRequestId,
+    currentProposalId: adapter.proposedTransition?.transitionId ?? null,
+    proposals: adapter.proposals
+      .map(entry => ({
+        transitionId: entry.transitionId,
+        state: entry.state,
+        generationRequestId: entry.generationRequestId ?? null,
+        bypassCandidate: entry.bypassCandidate === true
+      }))
+      .sort((left, right) => left.transitionId - right.transitionId),
+    committedFloorId: adapter.committedFloorId,
+    committedFloorKey: adapter.committedFloorKey,
+    committedFloor: adapter.committedFloor,
+    deferredFloor: adapter.deferredFloor,
+    bypass: adapter.bypass,
+    bypassReservation: adapter.bypassReservation,
+    bypassedFloor: adapter.bypassedFloor,
+    gameBgmSuppressed: adapter.gameBgmSuppressed,
+    playRequestSequence: host.runtime.playRequestSequence,
+    playbackDemand: host.runtime.playbackDemand?.id ?? null,
+    pendingPlayback: host.runtime.pendingPlayback?.id ?? null,
+    pendingPlaybackState: host.runtime.pendingPlayback?.state ?? null,
+    selectedTrackId: host.runtime.settings.currentTrackId,
+    plays: host.backend.plays.length,
+    playUrls: host.backend.playUrls.length,
+    reservations: [...host.runtime.floorNavigationReservations.keys()].map(String).sort()
+  };
+}
+
+/** A run that is already playing a floor, so `returnPhase` is meaningful. */
+async function playingHost({ floorKey = "normal:A:1:1:1", floor = 1, onPolicyChange = null } = {}) {
+  const host = await createHost({ trackCount: 3, onPolicyChange });
+  host.adapter.beginRun();
+  await host.adapter.floorCommitted(floorKey, { floor });
+  await flushMicrotasks();
+  assert.equal(host.adapter.snapshot().hostPhase, "playing");
+  return host;
+}
+
+test("R8-01 a normal cancel restores the phase the current transition came from", async () => {
+  const host = await playingHost();
+  const runEpoch = host.adapter.snapshot().runEpoch;
+  const transition = beginChallengePhaseA(host, { floor: 2, intent: "next-floor", generationRequestId: 71 });
+  assert.equal(host.adapter.snapshot().hostPhase, "transition");
+  assert.ok(transition.navigationReservationId, "the transition really reserved a prefetch slot");
+  assert.equal(host.runtime.floorNavigationPrefetchState(transition.navigationReservationId), "pending");
+  const released = abortChallengeMusicTransition(transition, {
+    adapter: host.adapter, reason: "challenge-cancelled", restorePhase: "playing", runEpoch
+  });
+  assert.equal(released, true, "the current transition is released");
+  assert.equal(host.adapter.snapshot().hostPhase, "playing",
+    "the host returns to the phase the player came from");
+  assert.equal(host.adapter.snapshot().proposedTransition, null);
+  assert.equal(host.runtime.floorNavigationReservations.get(transition.navigationReservationId), undefined,
+    "the released proposal's reservation is discarded");
+  assert.equal(host.runtime.floorNavigationPrefetchState(transition.navigationReservationId), null);
+  // A released transition cannot be committed afterwards.
+  assert.equal((await host.adapter.floorCommitted("normal:A:1:2:2", {
+    floor: 2, transitionId: transition.transitionId
+  })).outcome, "CANCELLED");
+  // A cancel during world generation starts before the proposal knows the real
+  // predecessor: the caller's pre-preparation phase is the one that restores.
+  host.adapter.beginRun();
+  const started = beginChallengePhaseA(host, { floor: 1, intent: "launch", generationRequestId: 72 });
+  assert.equal(host.adapter.snapshot().hostPhase, "transition");
+  assert.equal(abortChallengeMusicTransition(started, {
+    adapter: host.adapter, reason: "challenge-cancelled",
+    restorePhase: "playing", runEpoch: host.adapter.snapshot().runEpoch
+  }), true);
+  assert.equal(host.adapter.snapshot().hostPhase, "playing",
+    "the caller's pre-preparation phase overrides the transient proposal phase");
+});
+
+test("R8-02 releasing A again after B started in the same run cannot rewrite B", async () => {
+  const host = await playingHost();
+  const runEpoch = host.adapter.snapshot().runEpoch;
+  const a = beginChallengePhaseA(host, { floor: 2, intent: "next-floor", generationRequestId: 73 });
+  assert.equal(abortChallengeMusicTransition(a, {
+    adapter: host.adapter, reason: "challenge-cancelled", restorePhase: "playing", runEpoch,
+    generationRequestId: 73
+  }), true);
+  // The same run continues: the player immediately retries the stairs.
+  const b = beginChallengePhaseA(host, { floor: 3, intent: "next-floor", generationRequestId: 74 });
+  assert.ok(b.transitionId > a.transitionId, "a new transition owns the run");
+  assert.equal(host.adapter.snapshot().runEpoch, runEpoch, "both transitions belong to the same run");
+  assert.equal(host.adapter.snapshot().hostPhase, "transition");
+  assert.equal(host.adapter.snapshot().proposedTransition.transitionId, b.transitionId);
+  const before = hostOwnershipSnapshot(host);
+  const again = abortChallengeMusicTransition(a, {
+    adapter: host.adapter, reason: "challenge-exit", restorePhase: "playing", runEpoch,
+    generationRequestId: 73
+  });
+  assert.equal(again, false, "an already released transition is not released twice");
+  assert.deepEqual(hostOwnershipSnapshot(host), before,
+    "A's late cleanup leaves B's phase, proposal, reservation and playback ownership untouched");
+});
+
+test("R8-03 releasing an older live proposal of the same run preserves the current proposal", async () => {
+  const host = await playingHost();
+  const runEpoch = host.adapter.snapshot().runEpoch;
+  // A is still live (its generation was abandoned without a release). B is the
+  // current transition of the same run.
+  const stale = beginChallengePhaseA(host, { floor: 2, intent: "next-floor", generationRequestId: 75 });
+  const current = beginChallengePhaseA(host, { floor: 3, intent: "next-floor", generationRequestId: 76 });
+  assert.equal(host.adapter.snapshot().proposedTransition.transitionId, current.transitionId);
+  assert.equal(host.adapter.setBypass(3, { transitionId: current.transitionId, proposed: true }), true,
+    "the current transition owns a proposed bypass reservation");
+  const before = hostOwnershipSnapshot(host);
+  const released = abortChallengeMusicTransition(stale, {
+    adapter: host.adapter, reason: "challenge-exit", restorePhase: "playing", runEpoch,
+    generationRequestId: 75
+  });
+  assert.equal(released, true, "the stale proposal is still released");
+  const after = hostOwnershipSnapshot(host);
+  assert.equal(after.hostPhase, "transition",
+    "releasing a non-owner proposal never restores the host phase");
+  assert.equal(after.currentProposalId, current.transitionId);
+  assert.equal(after.currentTransitionId, current.transitionId);
+  assert.equal(after.currentGenerationRequestId, 76);
+  assert.equal(after.bypassReservation?.transitionId, current.transitionId,
+    "the current transition keeps its bypass reservation");
+  assert.deepEqual(after.proposals, before.proposals.filter(entry => entry.transitionId !== stale.transitionId),
+    "only the stale proposal is removed");
+  assert.deepEqual(after.reservations, before.reservations.filter(id => id !== String(stale.navigationReservationId)),
+    "only the stale proposal's own reservation is discarded");
+  for (const key of [
+    "runEpoch", "hostOutcome", "committedFloorId", "committedFloorKey", "committedFloor", "deferredFloor",
+    "bypass", "gameBgmSuppressed", "playRequestSequence", "playbackDemand", "pendingPlayback",
+    "pendingPlaybackState", "selectedTrackId", "plays", "playUrls", "bypassedFloor"
+  ]) {
+    assert.deepEqual(after[key], before[key], `${key} is not touched by the stale release`);
+  }
+});
+
+test("R8-04 releasing a transition that does not exist changes no state", async () => {
+  const host = await playingHost();
+  const runEpoch = host.adapter.snapshot().runEpoch;
+  const current = beginChallengePhaseA(host, { floor: 2, intent: "next-floor", generationRequestId: 77 });
+  const before = hostOwnershipSnapshot(host);
+  assert.equal(abortChallengeMusicTransition({ transitionId: 999999 }, {
+    adapter: host.adapter, reason: "late-release", restorePhase: "playing", runEpoch
+  }), false);
+  assert.deepEqual(hostOwnershipSnapshot(host), before,
+    "an unknown transition id cannot restore the phase or release a reservation");
+  assert.equal(abortChallengeMusicTransition({ transitionId: 999999 }, {
+    adapter: host.adapter, reason: "late-release", restorePhase: "playing", runEpoch,
+    generationRequestId: 77
+  }), false);
+  assert.deepEqual(hostOwnershipSnapshot(host), before);
+  // An absent cleanup context has no transition at all.
+  assert.equal(abortChallengeMusicTransition(null, {
+    adapter: host.adapter, reason: "late-release", restorePhase: "playing", runEpoch
+  }), false);
+  assert.equal(abortChallengeMusicTransition({}, {
+    adapter: host.adapter, reason: "late-release", restorePhase: "playing", runEpoch
+  }), false);
+  assert.deepEqual(hostOwnershipSnapshot(host), before);
+  assert.equal(host.adapter.snapshot().proposedTransition.transitionId, current.transitionId);
+});
+
+test("R8-05 a late finally of a committed transition cannot touch a newer transition", async () => {
+  const host = await playingHost();
+  const runEpoch = host.adapter.snapshot().runEpoch;
+  const a = beginPhaseA(host, { floorKey: "normal:A:1:2:2", floor: 2 });
+  const phaseC = openPhaseC(host, a, { floorKey: "normal:A:1:2:2", floor: 2 });
+  assert.equal((await waitForResult(host, phaseC.wait)).ready, true);
+  assert.equal(host.adapter.snapshot().committedFloorKey, "normal:A:1:2:2");
+  assert.equal(host.adapter.snapshot().hostPhase, "playing");
+  // The player immediately takes the next stairs: B is the current transition.
+  const b = beginPhaseA(host, { floorKey: "normal:A:1:3:3", floor: 3 });
+  assert.equal(host.adapter.snapshot().hostPhase, "transition");
+  const before = hostOwnershipSnapshot(host);
+  // A's delayed finally names A's committed transition and the generation that
+  // committed it. Releasing a committed transition is a classified no-op.
+  const receipt = host.adapter.releaseFloorTransition(a.proposal.transitionId, {
+    reason: "challenge-exit", generationRequestId: phaseC.generationRequestId
+  });
+  assert.equal(receipt.released, false);
+  assert.equal(receipt.reason, "already-committed",
+    "a committed transition is distinguished from an unknown one");
+  const late = abortChallengeMusicTransition({ transitionId: a.proposal.transitionId }, {
+    adapter: host.adapter, reason: "challenge-exit", restorePhase: "playing", runEpoch,
+    generationRequestId: phaseC.generationRequestId
+  });
+  assert.equal(late, false, "a committed transition has no live proposal to release");
+  assert.deepEqual(hostOwnershipSnapshot(host), before,
+    "B's phase, proposal and playback ownership survive A's late finally");
+  assert.equal(host.adapter.snapshot().proposedTransition.transitionId, b.proposal.transitionId);
+  assert.equal(host.adapter.snapshot().committedFloorKey, "normal:A:1:2:2",
+    "the committed Floor is never rolled back by the late finally");
+});
+
+test("R8-06 the AbortSignal listener and the finally may release the same transition twice", async () => {
+  // The policy callback is the observable proof that the second release does
+  // not even publish a policy change.
+  const policyChanges = [];
+  const host = await playingHost({ onPolicyChange: value => policyChanges.push(value) });
+  const runEpoch = host.adapter.snapshot().runEpoch;
+  const playsBefore = host.backend.plays.length;
+  const transition = beginChallengePhaseA(host, { floor: 2, intent: "next-floor", generationRequestId: 86 });
+  const reservationId = transition.navigationReservationId;
+  assert.ok(reservationId, "the transition really reserved a prefetch slot");
+  assert.equal(host.runtime.floorNavigationPrefetchState(reservationId), "pending");
+  const controller = new AbortController();
+  const release = () => abortChallengeMusicTransition(transition, {
+    adapter: host.adapter, reason: "challenge-cancelled", restorePhase: "playing", runEpoch,
+    generationRequestId: 86
+  });
+  controller.signal.addEventListener("abort", release, { once: true });
+  // 1) The listener runs during controller.abort(), as in launchChallenge().
+  const policiesBefore = policyChanges.length;
+  controller.abort();
+  const afterFirst = hostOwnershipSnapshot(host);
+  const policiesAfterFirst = policyChanges.length;
+  assert.ok(policiesAfterFirst > policiesBefore, "the real release publishes its policy");
+  assert.equal(afterFirst.hostPhase, "playing");
+  assert.equal(host.runtime.floorNavigationReservations.get(reservationId), undefined);
+  // 2) The finally runs afterwards for the same request.
+  assert.equal(release(), false, "the second release is a no-op");
+  assert.deepEqual(hostOwnershipSnapshot(host), afterFirst,
+    "the second release does not change any state");
+  assert.equal(policyChanges.length, policiesAfterFirst,
+    "the second release publishes no policy change at all");
+  await flushMicrotasks();
+  assert.equal(host.runtime.pendingPlayback, null);
+  assert.equal(host.backend.plays.length, playsBefore, "no playback attempt is opened by the cleanup");
+});
+
+test("R8-07 a stale generationRequestId claim cannot restore the host phase", async () => {
+  const host = await playingHost();
+  const runEpoch = host.adapter.snapshot().runEpoch;
+  const transition = beginChallengeMusicTransition({
+    adapter: host.adapter, floor: 2, intent: "next-floor", generationRequestId: 78
+  });
+  assert.equal(transition.generationRequestId, 78);
+  assert.equal(host.adapter.bindFloorGeneration(transition.transitionId, 79), true,
+    "a newer generation request takes over the same transition");
+  const before = hostOwnershipSnapshot(host);
+  // The old cleanup context still claims generation 78.
+  assert.equal(abortChallengeMusicTransition(transition, {
+    adapter: host.adapter, reason: "challenge-exit", restorePhase: "playing", runEpoch,
+    generationRequestId: 78
+  }), false, "the stale generation claim cannot release the transition");
+  assert.deepEqual(hostOwnershipSnapshot(host), before,
+    "the host phase, proposal and reservation stay with generation 79");
+  // The owner's own release still works.
+  assert.equal(abortChallengeMusicTransition(transition, {
+    adapter: host.adapter, reason: "challenge-cancelled", restorePhase: "playing", runEpoch,
+    generationRequestId: 79
+  }), true);
+  assert.equal(host.adapter.snapshot().hostPhase, "playing");
+});
+
+test("R8-08 an old release never overwrites title, result or a newer run", async () => {
+  const host = await playingHost();
+  const firstRun = host.adapter.snapshot().runEpoch;
+  const transition = beginChallengePhaseA(host, { floor: 2, intent: "next-floor", generationRequestId: 80 });
+  // A result screen ends the run and owns the phase.
+  await host.adapter.enterTerminal("result");
+  assert.equal(host.adapter.snapshot().hostPhase, "result");
+  const result = hostOwnershipSnapshot(host);
+  assert.equal(abortChallengeMusicTransition(transition, {
+    adapter: host.adapter, reason: "challenge-exit", restorePhase: "playing",
+    runEpoch: firstRun, generationRequestId: 80
+  }), false);
+  assert.deepEqual(hostOwnershipSnapshot(host), result,
+    "the result phase is never overwritten by an old release");
+  // The title screen is the other terminal phase.
+  await host.adapter.enterTerminal("title");
+  assert.equal(host.adapter.snapshot().hostPhase, "title");
+  const title = hostOwnershipSnapshot(host);
+  assert.equal(abortChallengeMusicTransition(transition, {
+    adapter: host.adapter, reason: "challenge-exit", restorePhase: "playing",
+    runEpoch: firstRun, generationRequestId: 80
+  }), false);
+  assert.deepEqual(hostOwnershipSnapshot(host), title,
+    "the title phase is never overwritten by an old release");
+  // A newer run owns everything the old context could try to restore.
+  host.adapter.beginRun();
+  const secondRun = host.adapter.snapshot().runEpoch;
+  assert.ok(secondRun > firstRun);
+  const newer = beginChallengePhaseA(host, { floor: 1, intent: "launch", generationRequestId: 81 });
+  const newRun = hostOwnershipSnapshot(host);
+  assert.equal(abortChallengeMusicTransition(transition, {
+    adapter: host.adapter, reason: "challenge-exit", restorePhase: "result",
+    runEpoch: firstRun, generationRequestId: 80
+  }), false);
+  assert.deepEqual(hostOwnershipSnapshot(host), newRun,
+    "the newer run keeps its phase, proposal and reservations");
+  assert.equal(host.adapter.snapshot().proposedTransition.transitionId, newer.transitionId);
+});
+
+test("R8-09 a delayed commit of a replaced transition cannot publish over the newer one", async () => {
+  const host = await playingHost();
+  const stale = beginChallengePhaseA(host, { floor: 2, intent: "next-floor", generationRequestId: 82 });
+  const current = beginChallengePhaseA(host, { floor: 3, intent: "next-floor", generationRequestId: 83 });
+  assert.equal(host.adapter.snapshot().proposedTransition.transitionId, current.transitionId);
+  const before = hostOwnershipSnapshot(host);
+  // The abandoned generation's commit arrives after the newer transition took
+  // over the host phase.
+  const refused = await host.adapter.commitFloorTransition(stale.transitionId, {
+    floorKey: "normal:A:1:2:2", floor: 2, generationRequestId: 82
+  });
+  assert.equal(refused.outcome, "CANCELLED");
+  assert.deepEqual(hostOwnershipSnapshot(host), before,
+    "the stale commit publishes no Floor, phase or bypass");
+  // The current transition still commits and keeps its ownership.
+  const published = await host.adapter.commitFloorTransition(current.transitionId, {
+    floorKey: "normal:A:1:3:3", floor: 3, generationRequestId: 83
+  });
+  assert.notEqual(published.outcome, "CANCELLED");
+  assert.equal(host.adapter.snapshot().committedFloorKey, "normal:A:1:3:3");
+});
+
+test("R8-10 a direct release honours the generation claim and ignores an unusable one", async () => {
+  const host = await playingHost();
+  const transition = beginChallengeMusicTransition({
+    adapter: host.adapter, floor: 2, intent: "next-floor", generationRequestId: 84
+  });
+  assert.equal(host.adapter.bindFloorGeneration(transition.transitionId, 85), true);
+  const before = hostOwnershipSnapshot(host);
+  // The production stair/generation cleanup calls the boolean release with its
+  // own generation request id.
+  assert.equal(host.adapter.abortFloorTransition(transition.transitionId, "generation-cancelled", {
+    generationRequestId: 84
+  }), false, "the older generation cannot release the newer owner's transition");
+  assert.deepEqual(hostOwnershipSnapshot(host), before);
+  // An unusable claim is not a mismatch: it must not leak the reservation.
+  // `""` coerces to 0 and request ids start at 1, so it means "no claim".
+  const released = host.adapter.releaseFloorTransition(transition.transitionId, {
+    reason: "challenge-cancelled", generationRequestId: ""
+  });
+  assert.equal(released.released, true);
+  assert.equal(released.ownedHostPhase, true);
+  assert.equal(host.adapter.snapshot().hostPhase, "playing");
+  // The same holds for a non-numeric claim.
+  const next = beginChallengeMusicTransition({
+    adapter: host.adapter, floor: 3, intent: "next-floor", generationRequestId: 89
+  });
+  const releasedNext = host.adapter.releaseFloorTransition(next.transitionId, {
+    reason: "challenge-cancelled", generationRequestId: "not-a-number"
+  });
+  assert.equal(releasedNext.released, true, "an unusable claim still releases its own proposal");
+  assert.equal(releasedNext.ownedHostPhase, true);
+});
+
+test("R8-11 a deferred Floor owns the transient phase, not a newer proposal", async () => {
+  const host = await playingHost();
+  const runEpoch = host.adapter.snapshot().runEpoch;
+  const committed = host.adapter.proposeFloorTransition({
+    floorKey: "normal:A:1:2:2", floor: 2, source: "stairs", intent: "next-floor"
+  });
+  host.adapter.prefetchFloorTransition(committed.transitionId, { floorKey: "normal:A:1:2:2", floor: 2 });
+  // The Challenge flow commits its Floor before the durable save publishes it.
+  const commit = await host.adapter.floorCommitted("normal:A:1:2:2", {
+    floor: 2, transitionId: committed.transitionId, deferPlaying: true
+  });
+  assert.notEqual(commit.outcome, "CANCELLED");
+  assert.notEqual(host.adapter.snapshot().deferredFloor, null, "the committed Floor is not published yet");
+  assert.equal(host.adapter.snapshot().hostPhase, "transition");
+  const deferred = host.adapter.snapshot().deferredFloor;
+  // A newer proposal exists while the deferred Floor still owns the phase.
+  const newer = beginChallengePhaseA(host, { floor: 3, intent: "next-floor", generationRequestId: 87 });
+  assert.equal(host.adapter.snapshot().proposedTransition.transitionId, newer.transitionId);
+  const before = hostOwnershipSnapshot(host);
+  assert.equal(abortChallengeMusicTransition(newer, {
+    adapter: host.adapter, reason: "challenge-cancelled", restorePhase: "playing",
+    runEpoch, generationRequestId: 87
+  }), true, "the newer proposal is still released");
+  assert.equal(host.adapter.snapshot().hostPhase, "transition",
+    "the unpublished deferred Floor keeps the transient phase");
+  assert.deepEqual(host.adapter.snapshot().deferredFloor, deferred,
+    "the deferred Floor keeps its ownership");
+  assert.equal(host.runtime.floorNavigationReservations.get(deferred.reservationId) == null, false,
+    "the deferred Floor keeps its navigation reservation");
+  assert.equal(host.runtime.floorNavigationReservations.get(newer.navigationReservationId), undefined,
+    "the released proposal discards only its own reservation");
+  const after = hostOwnershipSnapshot(host);
+  for (const key of [
+    "hostPhase", "deferredFloor", "committedFloorId", "committedFloorKey", "committedFloor",
+    "playbackDemand", "pendingPlayback", "selectedTrackId", "gameBgmSuppressed"
+  ]) {
+    assert.deepEqual(after[key], before[key], `${key} belongs to the deferred Floor`);
+  }
+});
+
+test("R8-12 releasing a bypass-pending proposal restores only its own reservation", async () => {
+  const host = await playingHost();
+  const runEpoch = host.adapter.snapshot().runEpoch;
+  const transition = beginChallengePhaseA(host, { floor: 2, intent: "next-floor", generationRequestId: 88 });
+  assert.ok(transition.navigationReservationId, "the transition owns a navigation reservation");
+  assert.equal(host.adapter.continueWithGameBgm({ transitionId: transition.transitionId }).accepted, true,
+    "the player chooses standard BGM for this transition");
+  assert.equal(host.adapter.snapshot().proposedTransition.state, "BYPASSED_PENDING_GENERATION");
+  assert.equal(host.adapter.snapshot().bypassReservation?.transitionId, transition.transitionId);
+  const released = abortChallengeMusicTransition(transition, {
+    adapter: host.adapter, reason: "challenge-cancelled", restorePhase: "playing",
+    runEpoch, generationRequestId: 88
+  });
+  assert.equal(released, true);
+  assert.equal(host.adapter.snapshot().hostPhase, "playing");
+  assert.equal(host.adapter.snapshot().bypassReservation, null,
+    "the release drops its own bypass reservation");
+  assert.equal(host.adapter.snapshot().bypass, null,
+    "the release never installs a committed bypass");
+  assert.equal(host.adapter.snapshot().proposedTransition, null);
+  assert.equal(host.runtime.floorNavigationReservations.get(transition.navigationReservationId), undefined,
+    "the released bypass-pending proposal discards its own reservation");
+  assert.equal(host.runtime.floorNavigationPrefetchState(transition.navigationReservationId), null);
+});
+
+test("R8-14 a release never rewrites a phase the proposal no longer owns", async () => {
+  const host = await playingHost();
+  const runEpoch = host.adapter.snapshot().runEpoch;
+  const transition = beginChallengePhaseA(host, { floor: 2, intent: "next-floor", generationRequestId: 90 });
+  // The host moved on (pause menu opened while the transition was pending): the
+  // transient phase is no longer the proposal's to restore.
+  host.adapter.setPhase("paused");
+  assert.equal(host.adapter.snapshot().hostPhase, "paused");
+  const before = hostOwnershipSnapshot(host);
+  assert.equal(abortChallengeMusicTransition(transition, {
+    adapter: host.adapter, reason: "challenge-cancelled", restorePhase: "playing",
+    runEpoch, generationRequestId: 90
+  }), true, "the proposal is still released");
+  assert.equal(host.adapter.snapshot().hostPhase, "paused",
+    "the current phase is not restored to the proposal's returnPhase");
+  const after = hostOwnershipSnapshot(host);
+  assert.deepEqual(after.proposals, before.proposals.filter(entry => entry.transitionId !== transition.transitionId));
+  assert.deepEqual(after.reservations, before.reservations.filter(id => id !== String(transition.navigationReservationId)));
+  assert.equal(after.currentProposalId, null);
+  // A proposal that recorded a meaningful predecessor phase restores it itself;
+  // the caller's stale phase must not override it on the way back.
+  const next = beginChallengePhaseA(host, { floor: 3, intent: "next-floor", generationRequestId: 91 });
+  assert.equal(host.adapter.snapshot().hostPhase, "transition");
+  assert.equal(abortChallengeMusicTransition(next, {
+    adapter: host.adapter, reason: "challenge-cancelled", restorePhase: "title",
+    runEpoch, generationRequestId: 91
+  }), true);
+  assert.equal(host.adapter.snapshot().hostPhase, "paused",
+    "the proposal's own recorded phase wins over the caller's stale phase");
+});
+
+test("R8-13 the production cleanup carries its generation claim", async () => {
+  const main = readFileSync(new URL("../src/main.js", import.meta.url), "utf8");
+  // One call expression, bounded by its closing statement.
+  const callBody = segment => {
+    const lines = [];
+    for (const line of segment.split("\n")) {
+      lines.push(line);
+      if (line.trim() === "});" || line.trim().endsWith('");')) break;
+    }
+    return lines.join("\n");
+  };
+  // Every generation cleanup passes the request that owns the transition; a
+  // boolean release without the right claim would revoke a newer generation.
+  // The order is the file order of the call sites.
+  const releases = main.split("musicHostAdapter.abortFloorTransition(").slice(1).map(callBody);
+  const expectedClaims = [
+    "context?.requestId ?? null", // cancelActiveFloorGeneration
+    "requestId", // bind failure
+    "requestId", // stale paint
+    "requestId", // generation failure
+    "musicHandoff?.generationRequestId ?? null", // Mugen legacy-clear save failure
+    "musicHandoff?.generationRequestId ?? null", // Mugen legacy-clear owner change
+    "musicHandoff?.generationRequestId ?? null", // Mugen visit save failure
+    "musicHandoff?.generationRequestId ?? null", // Mugen visit owner change
+    "musicHandoff?.generationRequestId ?? null", // bundled checkpoint advance
+    "context.requestId ?? null" // cancelChallengeMusicWait
+  ];
+  assert.equal(releases.length, expectedClaims.length,
+    "every floor-transition release in main.js is accounted for");
+  const claims = releases.map(body => {
+    const match = body.match(/generationRequestId:\s*([^,\n}]+)/);
+    assert.ok(match, `the release carries a generation claim: ${body.slice(0, 120)}`);
+    return match[1].trim();
+  });
+  assert.deepEqual(claims, expectedClaims, "each call site names the generation bound to its transition");
+  // The Challenge listener, finally and wait-error paths also carry the claim.
+  const challengeClaims = main.split("abortChallengeMusicTransition(").slice(1).map(callBody).map(body => {
+    const match = body.match(/generationRequestId:\s*([^,\n}]+)/);
+    return match ? match[1].trim() : null;
+  });
+  assert.equal(challengeClaims.length, 4, "the four Challenge release sites are accounted for");
+  assert.deepEqual(challengeClaims, [
+    "context.musicTransition?.generationRequestId ?? context.requestId ?? null", // wait error
+    "context.musicTransition?.generationRequestId ?? context.requestId ?? null", // wait not ready
+    "request.waitContext?.musicTransition?.generationRequestId ?? null", // AbortSignal listener
+    "request.waitContext?.musicTransition?.generationRequestId ?? null" // finally
+  ]);
 });

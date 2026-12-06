@@ -3331,7 +3331,9 @@ function cancelActiveFloorGeneration() {
     }
   }
   if (activeFloorMusicHandoff?.adapterTransitionId != null) {
-    musicHostAdapter.abortFloorTransition(activeFloorMusicHandoff.adapterTransitionId, "generation-cancelled");
+    musicHostAdapter.abortFloorTransition(activeFloorMusicHandoff.adapterTransitionId, "generation-cancelled", {
+      generationRequestId: context?.requestId ?? null
+    });
     activeFloorMusicHandoff.state = "ABORTED";
   }
   activeFloorMusicHandoff = null;
@@ -7028,7 +7030,12 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
   activeFloorMusicHandoff = musicHandoff || null;
   if (musicHandoff?.adapterTransitionId != null
     && !musicHostAdapter.bindFloorGeneration(musicHandoff.adapterTransitionId, requestId)) {
-    musicHostAdapter.abortFloorTransition(musicHandoff.adapterTransitionId, "generation-owner-stale");
+    // The transition could not take this generation. If a newer generation
+    // already owns it, the claim below makes the release a no-op instead of
+    // revoking the newer owner; this request then restores only its own UI.
+    musicHostAdapter.abortFloorTransition(musicHandoff.adapterTransitionId, "generation-owner-stale", {
+      generationRequestId: requestId
+    });
     activeFloorMusicHandoff = null;
     restoreFloorGenerationState(previousGenerationState);
     rollbackFailedStairTransition(previousMap, musicHandoff);
@@ -7088,7 +7095,11 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
       const paintWait = waitForBrowserPaint();
       if (paintWait) await paintWait;
       if (cancelled()) {
-        if (musicHandoff?.adapterTransitionId != null) musicHostAdapter.abortFloorTransition(musicHandoff.adapterTransitionId, "stale-paint");
+        if (musicHandoff?.adapterTransitionId != null) {
+          musicHostAdapter.abortFloorTransition(musicHandoff.adapterTransitionId, "stale-paint", {
+            generationRequestId: requestId
+          });
+        }
         rollbackFailedStairTransition(previousMap, musicHandoff);
         return null;
       }
@@ -7426,7 +7437,9 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
         recordLifecycleRejection(error.code, { message: String(error?.message || error).slice(0, 240) });
       }
       if (musicHandoff?.adapterTransitionId != null) {
-        musicHostAdapter.abortFloorTransition(musicHandoff.adapterTransitionId, "generation-failed");
+        musicHostAdapter.abortFloorTransition(musicHandoff.adapterTransitionId, "generation-failed", {
+          generationRequestId: requestId
+        });
         musicHandoff.state = "ABORTED";
       }
       ui.generationFinishedAt = performance.now();
@@ -9567,12 +9580,16 @@ function commitLegacyMugenClear(musicHandoff) {
     else cleared = validateLegacySpecialClear(state.mugenBranches.legacySpecial);
     state.sequence = null;
     if (!await saveGame({ reason: 'mugen-legacy-clear-commit' })) {
-      musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, "save-failed");
+      musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, "save-failed", {
+        generationRequestId: musicHandoff?.generationRequestId ?? null
+      });
       rollbackFailedStairTransition(map, musicHandoff);
       throw hybridError('E_HYBRID_DURABILITY', t("travel-display.hybrid-old-floor-save-failed"));
     }
     if (!sameHybridOwner(screen, generationEpoch) || state.runLineage !== lineage || state.map !== map) {
-      musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, "owner-changed");
+      musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, "owner-changed", {
+        generationRequestId: musicHandoff?.generationRequestId ?? null
+      });
       return false;
     }
     return drawNextCurrentMugen(cleared, undefined, "legacySpecial", { intent: "next-world", musicHandoff });
@@ -9599,13 +9616,17 @@ function commitMugenVisit(lifecycleTx, musicHandoff) {
     const generationEpoch = floorGenerationRequestId;
     const durable = await saveGame({ reason: 'mugen-visit-complete' });
     if (!durable) {
-      musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, "save-failed");
+      musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, "save-failed", {
+        generationRequestId: musicHandoff?.generationRequestId ?? null
+      });
       rollbackFailedStairTransition(map, musicHandoff);
       throw hybridError('E_HYBRID_DURABILITY', t("travel-display.hybrid-floor-save-failed"));
     }
     if (!sameHybridOwner("playing", generationEpoch) || state.map !== map
       || activeHybridSession()?.current?.sessionId !== completed.current.sessionId) {
-      musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, "owner-changed");
+      musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, "owner-changed", {
+        generationRequestId: musicHandoff?.generationRequestId ?? null
+      });
       return false;
     }
     return drawNextCurrentMugen(completed, undefined, slot, { intent: "next-world", musicHandoff });
@@ -12112,7 +12133,9 @@ async function advanceFromBundledCheckpoint(musicHandoff) {
   captureContinueCheckpoint();
   const saved = await saveGame({ reason: "predecessor-floor-complete" });
   if (!saved || state.map !== previousMap || state.screen !== "playing" || state.floor !== previousFloor) {
-    musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, saved ? "owner-changed" : "save-failed");
+    musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, saved ? "owner-changed" : "save-failed", {
+      generationRequestId: musicHandoff?.generationRequestId ?? null
+    });
     if (state.map === previousMap) rollbackFailedStairTransition(previousMap, musicHandoff);
     return null;
   }
@@ -15719,8 +15742,11 @@ function cancelChallengeMusicWait(reason = "challenge-cancelled") {
     context.pending.controller?.abort();
   }
   // Release the Phase A proposal if the wait never committed it. When the
-  // transition is already committed this is a no-op.
-  musicHostAdapter.abortFloorTransition(context.musicProposalTransitionId, "challenge-cancelled");
+  // transition is already committed this is a no-op. The generation claim keeps
+  // a newer generation that took the transition over untouched.
+  musicHostAdapter.abortFloorTransition(context.musicProposalTransitionId, "challenge-cancelled", {
+    generationRequestId: context.requestId ?? null
+  });
   // 2. Cancel the music attempt/reservation through the same session. The
   // session reference must not be disposed before its cancel runs.
   context.cancelMusicWait?.(String(reason || "challenge-cancelled"));
@@ -15897,7 +15923,8 @@ async function beginChallengeExplorationMusicWait(context, runtime, { deathRegen
       // A wait that never opened must not leave the Phase A proposal or its
       // prefetched source behind. The outer Challenge recovery owns the UI.
       abortChallengeMusicTransition(context.musicTransition, {
-        adapter: musicHostAdapter, reason: "challenge-wait-error"
+        adapter: musicHostAdapter, reason: "challenge-wait-error",
+        generationRequestId: context.musicTransition?.generationRequestId ?? context.requestId ?? null
       });
       throw error;
     }
@@ -15913,7 +15940,8 @@ async function beginChallengeExplorationMusicWait(context, runtime, { deathRegen
     // a commit (a committed transition is already absent from the proposal
     // map, so this is a no-op there).
     abortChallengeMusicTransition(context.musicTransition, {
-      adapter: musicHostAdapter, reason: "challenge-wait-not-ready"
+      adapter: musicHostAdapter, reason: "challenge-wait-not-ready",
+      generationRequestId: context.musicTransition?.generationRequestId ?? context.requestId ?? null
     });
     // The wait settled without exploration permission (cancel, stale owner or
     // bypass failure). The gate already released its ownership. Classify the
@@ -15972,7 +16000,10 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
     adapter: musicHostAdapter,
     reason: "challenge-cancelled",
     restorePhase: request.waitContext?.previousHostPhase ?? null,
-    runEpoch: request.waitContext?.musicRunEpoch ?? null
+    runEpoch: request.waitContext?.musicRunEpoch ?? null,
+    // The generation this request owns. A newer generation that took the same
+    // transition over makes this stale claim a no-op.
+    generationRequestId: request.waitContext?.musicTransition?.generationRequestId ?? null
   });
   request.controller.signal.addEventListener("abort", abortChallengeMusicPreparation, { once: true });
   try {
@@ -16240,7 +16271,8 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
       adapter: musicHostAdapter,
       reason: "challenge-exit",
       restorePhase: request.waitContext?.previousHostPhase ?? null,
-      runEpoch: request.waitContext?.musicRunEpoch ?? null
+      runEpoch: request.waitContext?.musicRunEpoch ?? null,
+      generationRequestId: request.waitContext?.musicTransition?.generationRequestId ?? null
     });
     if (challengeMusicWait?.pending === request) challengeMusicWait = null;
     if (candidate && state.map !== candidate) disposeMapVisualResources(candidate, { clearChunks: true });

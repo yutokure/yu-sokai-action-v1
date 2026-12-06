@@ -131,23 +131,57 @@ export function confirmChallengeMusicTransition(transition, { adapter, floorKey 
  * therefore `"transition"`. The caller passes the pre-preparation host phase so
  * a cancel during world generation returns the host to the phase the player
  * actually came from (a newer run is never overwritten).
+ *
+ * `restorePhase` is applied only when *this* release owned the current host
+ * phase. Releasing is not the same right as restoring: an already released
+ * transition, an unknown id, a committed transition's late `finally` and an
+ * older proposal that a newer transition replaced all release only their own
+ * reservation and leave the current phase alone.
+ *
+ * `generationRequestId` is the caller's ownership claim. When the proposal is
+ * now bound to a different generation (a newer request took it over), the stale
+ * claim changes nothing.
+ *
+ * The classified release is the single ownership authority. This wrapper never
+ * re-derives ownership, so the rule cannot drift from the adapter's.
  */
 export function abortChallengeMusicTransition(transition, {
   adapter,
   reason = "challenge-cancelled",
   restorePhase = null,
-  runEpoch = null
+  runEpoch = null,
+  generationRequestId = null
 } = {}) {
   if (!adapter) return false;
-  const aborted = transition?.transitionId == null
-    ? false
-    : adapter.abortFloorTransition(transition.transitionId, String(reason || "challenge-cancelled")) === true;
+  const transitionId = transition?.transitionId ?? null;
+  if (transitionId == null) return false;
+  if (typeof adapter.releaseFloorTransition !== "function") {
+    throw new TypeError("Challenge music transition release requires the host adapter's classified release");
+  }
+  const releaseReason = String(reason || "challenge-cancelled");
+  // Ownership is decided as part of the release, before the proposal record
+  // (and therefore `currentProposalId`) is deleted.
+  const receipt = adapter.releaseFloorTransition(transitionId, { reason: releaseReason, generationRequestId });
+  // A malformed result must not be mistaken for "nothing to release": that
+  // would silently leak the proposal's reservation.
+  if (typeof receipt?.released !== "boolean") {
+    throw new TypeError("Challenge music transition release requires a classified release receipt");
+  }
+  if (receipt.released !== true) return false;
+  // Releasing a proposal that does not own the current phase is still a
+  // successful release; it just carries no right to restore.
+  if (receipt.ownedHostPhase !== true) return true;
   if (restorePhase != null && runEpoch != null
+    && Number(receipt.runEpoch) === Number(runEpoch)
     && typeof adapter.isRunCurrent === "function" && adapter.isRunCurrent(runEpoch)
+    // The released proposal only knew its own `returnPhase` (the transient
+    // "transition" after `beginRun()`). When that restore left the host in the
+    // transient phase, the caller's pre-preparation phase takes over; a
+    // meaningful proposal phase ("playing", "paused") is left alone.
     && typeof adapter.setPhase === "function" && adapter.snapshot?.().hostPhase === "transition") {
     adapter.setPhase(restorePhase);
   }
-  return aborted;
+  return true;
 }
 
 export function createChallengeFloorMusicStarter({

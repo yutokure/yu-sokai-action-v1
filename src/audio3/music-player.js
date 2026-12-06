@@ -525,6 +525,7 @@ export class MusicPlayerRuntime {
     resolveTrackSource = null,
     resolveTrackAnalysisSource = null,
     performanceDiagnostics = null,
+    playbackDiagnostics = null,
     ioArbiter = null,
     recoveryPlanner = null,
     clock = null,
@@ -567,6 +568,10 @@ export class MusicPlayerRuntime {
     this.resolveTrackSource = resolveTrackSource;
     this.resolveTrackAnalysisSource = resolveTrackAnalysisSource || resolveTrackSource;
     this.performanceDiagnostics = performanceDiagnostics || new MusicPerformanceDiagnostics();
+    // Structured, path-free playback stage diagnostics (requestId/attemptId/
+    // runEpoch/transitionId/candidate/stage/elapsedMs/classification). The
+    // host decides where to retain them; this runtime only classifies.
+    this.playbackDiagnostics = playbackDiagnostics;
     this.ioArbiter = ioArbiter || new MusicIoArbiter();
     this.clock = clock || {};
     this.monotonicNow = typeof this.clock.now === "function"
@@ -681,6 +686,9 @@ export class MusicPlayerRuntime {
     this.playSessionSequence = 0;
     this.floorNavigationReservationSequence = 0;
     this.floorNavigationReservations = new Map();
+    // One explicit floor-retry task per reservation. Repeated user taps join
+    // the running task instead of creating a parallel physical attempt.
+    this.floorRetryTasks = new Map();
     this.foregroundPlaybackRequested = false;
     this.foregroundCleanupOwners = new Set();
     this.foregroundCleanupReleaseWhenIdle = false;
@@ -1194,6 +1202,45 @@ export class MusicPlayerRuntime {
   pendingTrack() { return this.trackById.get(String(this.pendingPlayback?.trackId ?? "")) || null; }
 
   /**
+   * Structured playback stage diagnostic for one attempt. Only opaque ids,
+   * counters, a classified reason and elapsed time are emitted: never a path,
+   * a token or file content.
+   */
+  reportPlaybackStage(stage, pending = this.pendingPlayback, detail = {}) {
+    if (typeof this.playbackDiagnostics !== "function") return null;
+    const attemptStartedAt = pending && Number.isFinite(Number(pending.deadlineAt))
+      ? Number(pending.deadlineAt) - MUSIC_ATTEMPT_DEADLINE_MS : null;
+    const record = Object.freeze({
+      stage: String(stage),
+      requestId: pending?.id ?? null,
+      attemptId: pending?.attempt ?? null,
+      runEpoch: pending?.runEpoch ?? this.hostFacts?.runEpoch ?? null,
+      transitionId: pending?.floorTransitionId ?? this.hostFacts?.transitionId ?? null,
+      generationRequestId: pending?.generationRequestId ?? null,
+      floorId: pending?.hostOwner?.floorId ?? this.hostFacts?.committedFloorId ?? null,
+      reservationId: pending?.floorNavigationReservationId == null
+        ? null : String(pending.floorNavigationReservationId),
+      candidateTrackId: pending?.trackId == null ? null : String(pending.trackId),
+      stageElapsedMs: attemptStartedAt == null ? null : Math.max(0, this.monotonicNow() - attemptStartedAt),
+      ...detail
+    });
+    try { this.playbackDiagnostics(record); } catch { /* diagnostics cannot affect playback */ }
+    return record;
+  }
+
+  /**
+   * True while an unreleased physical owner forbids a new attempt: a platform
+   * read that timed out (STUCK_IO fence) or a Stop whose cleanup has not
+   * settled. An explicit retry must report this instead of reusing the owner.
+   */
+  releaseBlockedForRetry() {
+    // A Stop is user intent and is reported as such by the retry path; this
+    // check is only about an unreleased physical owner (a platform read that
+    // timed out and is still owned).
+    return Boolean(this.ioArbiter?.hasTimedOutIo);
+  }
+
+  /**
    * A failed load must stay attributable to one track and one attempt. This
    * snapshot never contains an absolute path: the catalog already exposes the
    * user-visible name, and diagnostics only need the track identity plus the
@@ -1554,6 +1601,7 @@ export class MusicPlayerRuntime {
   expirePendingPlayback(pending) {
     if (this.pendingPlayback !== pending || (pending.resultSettled && pending.state !== "recoverable")) return false;
     const hadSettledCaller = pending.resultSettled;
+    this.reportPlaybackStage("attempt-timeout", pending, { classification: "timeout" });
     pending.scope?.cancel("attempt-timeout");
     if (!pending.scope?.settled) this.settleAttempt(pending, pending.scope, "TIMED_OUT", { reason: "attempt-deadline" });
     pending.state = "timed-out";
@@ -4543,6 +4591,7 @@ export class MusicPlayerRuntime {
     pending.state = "loading";
     pending.errorClassification = null;
     pending.waitingReason = null;
+    this.reportPlaybackStage("attempt-start", pending, { source: pending.source });
     this.notifyLoading();
     let resolved = pending.resolvedSource || null;
     pending.resolvedSource = null;
@@ -4551,6 +4600,7 @@ export class MusicPlayerRuntime {
       if (!resolved) {
         const resolver = this.resolveTrackSource || this.defaultResolveTrackSource.bind(this);
         this.performanceDiagnostics.mark(pending.performanceTrace, "resolveTrackSource start");
+        this.reportPlaybackStage("source-resolve-start", pending);
         try {
           resolved = await this.awaitPendingPlaybackOperation(pending,
             signal => resolver(track, {
@@ -4563,6 +4613,10 @@ export class MusicPlayerRuntime {
           );
         } finally {
           this.performanceDiagnostics.mark(pending.performanceTrace, "resolveTrackSource end");
+          this.reportPlaybackStage("source-resolve-end", pending, {
+            transport: String(resolved?.transport || "unknown"),
+            hasSource: Boolean(resolved?.url)
+          });
         }
       }
       throwIfPlaybackAborted(controller.signal);
@@ -4603,6 +4657,9 @@ export class MusicPlayerRuntime {
         }
         pending.appliedNormalizationGainDb = null;
         this.performanceDiagnostics.mark(pending.performanceTrace, "backend.play start");
+        this.reportPlaybackStage("backend-play-start", pending, {
+          transport: String(resolved?.transport || "unknown")
+        });
         try {
           handle = await this.awaitPendingPlaybackOperation(pending,
             signal => {
@@ -4650,6 +4707,10 @@ export class MusicPlayerRuntime {
         }
       }
       this.performanceDiagnostics.mark(pending.performanceTrace, "element.play() resolved");
+      this.reportPlaybackStage("media-start", pending, {
+        hasElement: Boolean(handle?.element),
+        mediaReady: Boolean(handle?.element?.paused === false)
+      });
       if (!handle) {
         const error = new Error(t("music-runtime.track-unplayable", { track: String(track.relativePath || track.name) }));
         error.code = "music-track-error";
@@ -4781,6 +4842,10 @@ export class MusicPlayerRuntime {
       pending.waitingReason = classification === "recoverable"
         ? error?.name === "NotAllowedError" ? "WAITING_FOR_USER" : "WAITING_FOR_SOURCE"
         : null;
+      this.reportPlaybackStage(classification === "recoverable" ? "attempt-recoverable" : "attempt-failed", pending, {
+        classification: String(classification),
+        code: String(failureDecision.code || "unknown")
+      });
       this.notifyLoading();
       if (classification === "recoverable") {
         this.settleAttempt(pending, scope, "INTERRUPTED", { reason: pending.waitingReason || "recoverable" });
@@ -4877,6 +4942,7 @@ export class MusicPlayerRuntime {
     if (!this.pendingOwnerIsLive(pending, pending.attempt, scope) || !this.isHandleAlive(handle)) {
       throw playbackAbortError("Playback owner or handle is no longer live");
     }
+    this.reportPlaybackStage("commit", pending, { transport: String(resolved?.transport || "unknown") });
     const oldHandle = this._handle;
     const oldTrackId = this.activeTrackId;
     const oldOwner = oldHandle && oldHandle !== handle
@@ -5613,6 +5679,153 @@ export class MusicPlayerRuntime {
       return this.resumeActiveHandle({ handle, trigger: "floor-readiness", gesture: true, unlock, unlockPromise });
     }
     return this.startCommittedFloorPlayback(reservation, "floor-readiness");
+  }
+
+  /**
+   * Explicit (user-initiated) retry of the floor preparation the exploration
+   * start is waiting for.
+   *
+   * Contract (Track A / A2):
+   * - one result object per call, always with `outcome` and `attemptId`, so a
+   *   host action is never silently swallowed,
+   * - a live attempt is joined, a recoverable attempt restarts inside its own
+   *   request, an expired request is fenced and a *new* request id is
+   *   allocated for the next attempt (the expired one is never reused),
+   * - a Stop, a disabled intent, a paused user or a newer selection is never
+   *   overridden,
+   * - a timed-out I/O read or an unreleased Stop refuses with a reason and an
+   *   explicit retry never clears SourceHealth,
+   * - repeated taps while one retry runs share that task.
+   */
+  retryFloorPlayback({ reservationId = null, transitionId = null, gesture = false, unlock = null, unlockPromise = null } = {}) {
+    if (this.disposed) return Promise.resolve(Object.freeze({ outcome: "REFUSED", reason: "disposed", attemptId: null, joined: false }));
+    const reservation = reservationId != null && String(reservationId) !== ""
+      ? this.floorNavigationReservations.get(String(reservationId))
+      : [...this.floorNavigationReservations.values()].find(entry =>
+        !entry.cancelled && Number(entry.transitionId) === Number(transitionId)) || null;
+    const pending = this.pendingPlayback;
+    const pendingMatches = Boolean(pending
+      && ((reservation && String(pending.floorNavigationReservationId ?? "") === String(reservation.id))
+        || (!reservation && transitionId != null && Number(pending.floorTransitionId) === Number(transitionId))));
+    if (!reservation && !pendingMatches) {
+      return Promise.resolve(Object.freeze({ outcome: "REFUSED", reason: "missing-floor-owner", attemptId: null, joined: false }));
+    }
+    if (reservation?.cancelled || (reservation && !this.floorNavigationReservationIsLive(reservation))) {
+      return Promise.resolve(Object.freeze({ outcome: "REFUSED", reason: "stale-floor-owner", attemptId: null, joined: false }));
+    }
+    if (!(this.settings.enabled || this.desiredEnabled)) {
+      return Promise.resolve(Object.freeze({ outcome: "REFUSED", reason: "music-off", attemptId: null, joined: false }));
+    }
+    if (this.stopLatch) {
+      return Promise.resolve(Object.freeze({ outcome: "REFUSED", reason: "user-stopped", attemptId: pending?.id ?? null, joined: false }));
+    }
+    if (this.userPaused) {
+      return Promise.resolve(Object.freeze({ outcome: "REFUSED", reason: "user-paused", attemptId: pending?.id ?? null, joined: false }));
+    }
+    if (this.releaseBlockedForRetry()) {
+      this.reportPlaybackStage("floor-retry-refused", pending, { reason: "release-pending" });
+      return Promise.resolve(Object.freeze({ outcome: "REFUSED", reason: "release-pending", attemptId: pending?.id ?? null, joined: false }));
+    }
+    const key = reservation ? `reservation:${reservation.id}` : `transition:${Number(transitionId)}`;
+    const running = this.floorRetryTasks.get(key);
+    if (running) {
+      this.reportPlaybackStage("floor-retry-joined", pending, { reason: "attempt-in-flight" });
+      return running.then(result => Object.freeze({ ...result, joined: true }));
+    }
+    const task = this.performFloorRetry(reservation, { gesture, unlock, unlockPromise, transitionId });
+    this.floorRetryTasks.set(key, task);
+    return task.finally(() => {
+      if (this.floorRetryTasks.get(key) === task) this.floorRetryTasks.delete(key);
+    });
+  }
+
+  async performFloorRetry(reservation, { gesture = false, unlock = null, unlockPromise = null, transitionId = null } = {}) {
+    const result = (outcome, reason = null, attemptId = null, extra = {}) => Object.freeze({
+      outcome, reason, attemptId, joined: false, ...extra
+    });
+    let unlockResult = null;
+    if (gesture && typeof unlock === "function") {
+      try { unlockResult = Promise.resolve(unlock()); } catch { unlockResult = null; }
+    }
+    if (gesture && unlockPromise) unlockResult = unlockPromise;
+    // The unlock may still be pending (AudioContext resume). Never start the
+    // attempt blind on a rejected gesture, but never block on a slow resume:
+    // a rejection settles through the attempt classification instead.
+    unlockResult?.catch?.(() => {});
+    const pending = this.pendingPlayback;
+    if (pending && (pending.floorNavigationReservationId === reservation?.id
+      || (!reservation && Number(pending.floorTransitionId) === Number(transitionId)))) {
+      const expired = this.monotonicNow() >= pending.deadlineAt;
+      if (!expired) {
+        if (pending.state === "recoverable") {
+          if (pending.waitingReason === "WAITING_FOR_USER" && !gesture) {
+            return result("REFUSED", "gesture-required", pending.id);
+          }
+          this.reportPlaybackStage("floor-retry-restart", pending, { reason: pending.waitingReason || "recoverable" });
+          const previousAttempt = pending.attempt;
+          pending.controller?.abort();
+          if (pending.resultSettled) this.createPendingPromise(pending);
+          pending.earlyHandleTerminal = null;
+          this.startForegroundPlaybackAttempt(pending);
+          return result("STARTED", null, pending.id, { previousAttempt, attempt: pending.attempt });
+        }
+        // loading/waiting: the same request is still running. Join it instead
+        // of releasing an owner that has not settled.
+        this.reportPlaybackStage("floor-retry-wait", pending, { pendingState: pending.state });
+        return result("JOINED", null, pending.id, { pendingState: pending.state });
+      }
+      // The request deadline already passed. Fence the stale request and wait
+      // for its ownership cleanup before a new request id is allocated.
+      this.reportPlaybackStage("floor-retry-expired", pending, { reason: "attempt-expired" });
+      try {
+        await this.cancelPendingPlayback({
+          reason: "attempt-expired",
+          preserveForeground: Boolean(this._handle),
+          suppressIdle: true
+        });
+      } catch { /* the cleanup fence owns late completions */ }
+      if (this.pendingPlayback) {
+        return result("REFUSED", "attempt-in-flight", this.pendingPlayback.id);
+      }
+      if (this.disposed) return result("REFUSED", "disposed", null);
+    }
+    if (!reservation) return result("REFUSED", "missing-floor-owner", null);
+    if (this.stopLatch) return result("REFUSED", "user-stopped", null);
+    if (this.userPaused) return result("REFUSED", "user-paused", null);
+    if (!(this.settings.enabled || this.desiredEnabled)) return result("REFUSED", "music-off", null);
+    if (!this.floorNavigationReservationIsLive(reservation)) return result("REFUSED", "stale-floor-owner", null);
+    const attemptStartedAt = this.monotonicNow();
+    this.reportPlaybackStage("floor-retry-start", null, {
+      reservationId: String(reservation.id), transitionId: reservation.transitionId,
+      candidateTrackId: reservation.candidateId == null ? null : String(reservation.candidateId),
+      reason: "floor-readiness"
+    });
+    const handle = this.handle;
+    let started;
+    if (handle && String(this.activeTrackId) === String(reservation.candidateId) && this.isHandleAlive(handle)) {
+      started = this.resumeActiveHandle({ handle, trigger: "floor-readiness", gesture: true, unlock, unlockPromise });
+    } else started = this.startCommittedFloorPlayback(reservation, "floor-readiness");
+    // Never await the whole attempt: the host needs the attempt identity now.
+    // A rejection is already classified by the attempt itself.
+    Promise.resolve(started).catch(() => false);
+    const created = this.pendingPlayback;
+    if (created && String(created.floorNavigationReservationId ?? "") === String(reservation.id)) {
+      return result("STARTED", null, created.id, {
+        settled: false,
+        elapsedMs: Math.max(0, this.monotonicNow() - attemptStartedAt)
+      });
+    }
+    // An active handle could be resumed without a new pending request. The
+    // attempt belongs to the existing handle; report it without inventing an
+    // attempt id.
+    if (this.handle && String(this.activeTrackId) === String(reservation.candidateId)
+      && this.isHandleAlive(this.handle)) {
+      return result("STARTED", null, this.activeHandleGeneration ?? null, {
+        settled: true,
+        elapsedMs: Math.max(0, this.monotonicNow() - attemptStartedAt)
+      });
+    }
+    return result("FAILED", this.lastError ? "track-failed" : "start-refused", null, { settled: true });
   }
 
   floorNavigationTarget(reservationId) {

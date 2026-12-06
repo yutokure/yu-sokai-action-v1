@@ -29,6 +29,7 @@ export function createMusicHostAdapter({
   runtime,
   onBypassChange = null,
   onPolicyChange = null,
+  onDiagnostic = null,
   getGameBgmFacts = null,
   handoffDurationMs = 150,
   clock = null
@@ -907,7 +908,12 @@ export function createMusicHostAdapter({
   function floorPlaybackReadiness(owner = {}) {
     const receipt = (ready, outcome, reason = null, media = null) => Object.freeze({
       ready, outcome, reason, media, runEpoch, committedFloorId,
-      transitionId: committedFloor?.transitionId ?? null
+      transitionId: committedFloor?.transitionId ?? null,
+      floorKey: committedFloorKey,
+      // The attempt identity is what the exploration-start UI and the
+      // diagnostics use to distinguish a joined attempt from a new one.
+      requestId: runtime.pendingPlayback?.id ?? null,
+      attemptId: runtime.pendingPlayback?.attempt ?? null
     });
     if (!ownsFloorPlayback(owner)) return receipt(false, "CANCELLED", "stale-floor-owner");
     if (isBypassed(committedFloor.floor)) return receipt(true, "BYPASSED", "floor-bypass");
@@ -1105,6 +1111,140 @@ export function createMusicHostAdapter({
     }) ?? true;
   }
 
+  function reportFloorDiagnostic(event, detail = {}) {
+    if (typeof onDiagnostic !== "function") return;
+    const clean = { event: String(event) };
+    for (const [key, value] of Object.entries(detail)) {
+      if (value == null) continue;
+      if (typeof value === "number" && Number.isFinite(value)) clean[key] = value;
+      else if (typeof value === "boolean") clean[key] = value;
+      else if (typeof value === "string") clean[key] = value.slice(0, 120);
+    }
+    try { onDiagnostic(Object.freeze(clean)); } catch { /* diagnostics cannot affect playback */ }
+  }
+
+  /**
+   * Readiness for an explicit retry of the *deferred committed floor*.
+   *
+   * This is the path the exploration-start wait uses while `hostPhase` is
+   * still `transition` and the floor is committed with `deferPlaying`. The
+   * legacy `canRecover()` intentionally models an already settled host
+   * phase, so the wait phase has its own explicit-retry contract instead of
+   * silently returning false.
+   */
+  function floorRetryTarget() {
+    return deferredFloor && deferredFloor.runEpoch === runEpoch ? deferredFloor : null;
+  }
+
+  function canRetryFloorPlayback({ floor = null, owner = {} } = {}) {
+    const target = floorRetryTarget();
+    const refuse = reason => Object.freeze({ allowed: false, reason, retryable: false,
+      runEpoch, committedFloorId, transitionId: target?.transitionId ?? null });
+    if (!runEpoch || isTerminal()) return refuse("host-not-playable");
+    if (!target || !ownsFloorPlayback(owner)) return refuse("stale-floor-owner");
+    if (Number(runEpoch) !== Number(target.runEpoch)) return refuse("stale-floor-owner");
+    if (isBypassed(committedFloor?.floor ?? floor ?? target.previousFloor?.floor ?? null)) return refuse("floor-bypass");
+    if (!(runtime.settings?.enabled || runtime.desiredEnabled)) return refuse("music-off");
+    if (runtime.stopLatch) return refuse("user-stopped");
+    if (runtime.userPaused) return refuse("user-paused");
+    if (target.outcome === "selection-invalidated") return refuse("selection-invalidated");
+    const pending = runtime.pendingPlayback;
+    if (pending && pending.floorNavigationReservationId != null
+      && String(pending.floorNavigationReservationId) !== String(target.reservationId)) return refuse("foreign-attempt");
+    const releasePending = runtime.releaseBlockedForRetry?.() === true
+      || runtime.ioArbiter?.hasTimedOutIo === true;
+    if (releasePending) return Object.freeze({
+      allowed: true, reason: "release-pending", retryable: false,
+      runEpoch, committedFloorId, transitionId: target.transitionId,
+      reservationId: target.reservationId, attemptId: pending?.id ?? null
+    });
+    return Object.freeze({
+      allowed: true,
+      reason: pending?.state === "recoverable" ? "recoverable" : pending ? "in-flight" : "idle",
+      retryable: true,
+      runEpoch,
+      committedFloorId,
+      transitionId: target.transitionId,
+      reservationId: target.reservationId,
+      attemptId: pending?.id ?? null
+    });
+  }
+
+  /**
+   * Explicit (user-initiated) retry of the floor playback that the
+   * exploration start is waiting for.
+   *
+   * The Audio3 runtime owns every attempt rule: a live request is joined, a
+   * recoverable request restarts inside its own request, an expired request
+   * is fenced and replaced by a new request id, a quarantined I/O owner or an
+   * unreleased stop refuses with a reason. This adapter method only proves
+   * that the retry still belongs to the current host owner and reports the
+   * outcome. It never clears SourceHealth and never bypasses a Stop, an OFF
+   * intent, a newer selection or a cancelled floor.
+   */
+  async function retryFloorPlayback({ owner = {}, floor = null, gesture = false, unlock = null, trigger = "floor-preparation-retry" } = {}) {
+    const readiness = canRetryFloorPlayback({ floor, owner });
+    const target = floorRetryTarget();
+    if (!readiness.allowed) {
+      lastHostOutcome = readiness.reason === "music-off" ? "OFF"
+        : readiness.reason === "floor-bypass" ? "BYPASSED" : "CANCELLED";
+      reportFloorDiagnostic("retry-refused", {
+        reason: readiness.reason, trigger, floor: Number.isFinite(Number(floor)) ? Number(floor) : null,
+        runEpoch, transitionId: target?.transitionId ?? null,
+        attemptId: runtime.pendingPlayback?.id ?? null
+      });
+      return Object.freeze({
+        accepted: false, outcome: "REFUSED", reason: readiness.reason,
+        attemptId: runtime.pendingPlayback?.id ?? null, joined: false
+      });
+    }
+    if (typeof runtime.retryFloorPlayback !== "function") {
+      reportFloorDiagnostic("retry-unavailable", { trigger, runEpoch, transitionId: target.transitionId });
+      return Object.freeze({ accepted: false, outcome: "REFUSED", reason: "runtime-retry-unavailable", attemptId: null, joined: false });
+    }
+    const pendingBefore = runtime.pendingPlayback?.id ?? null;
+    let result = null;
+    try {
+      result = await runtime.retryFloorPlayback({
+        reservationId: target.reservationId,
+        transitionId: target.transitionId,
+        gesture: Boolean(gesture),
+        unlock,
+        unlockPromise: null
+      });
+    } catch (error) {
+      reportFloorDiagnostic("retry-error", { trigger, runEpoch, transitionId: target.transitionId,
+        attemptId: pendingBefore, message: String(error?.message || error).slice(0, 80) });
+      return Object.freeze({ accepted: false, outcome: "REFUSED", reason: "start-refused", attemptId: pendingBefore, joined: false });
+    }
+    // The floor owner may have been cancelled, superseded or replaced while
+    // the runtime released the old attempt. Never publish that late result.
+    if (floorRetryTarget() !== target) {
+      reportFloorDiagnostic("retry-late-rejected", { trigger, runEpoch,
+        transitionId: target.transitionId, attemptId: result?.attemptId ?? null });
+      return Object.freeze({ accepted: false, outcome: "CANCELLED", reason: "stale-floor-owner",
+        attemptId: result?.attemptId ?? pendingBefore, joined: false });
+    }
+    const accepted = result?.outcome === "STARTED" || result?.outcome === "JOINED";
+    lastHostOutcome = accepted ? "WAITING"
+      : result?.outcome === "REFUSED" ? "FAILED" : lastHostOutcome;
+    reportFloorDiagnostic(accepted ? "retry-accepted" : "retry-refused", {
+      trigger, runEpoch, transitionId: target.transitionId,
+      attemptId: result?.attemptId ?? null, previousAttemptId: pendingBefore,
+      reason: result?.reason ?? null, gesture: Boolean(gesture),
+      started: result?.outcome === "STARTED", joined: result?.outcome === "JOINED"
+    });
+    publishPolicy();
+    return Object.freeze({
+      accepted,
+      outcome: result?.outcome || "REFUSED",
+      reason: result?.reason ?? null,
+      attemptId: result?.attemptId ?? pendingBefore,
+      joined: result?.outcome === "JOINED",
+      releasePending: readiness.reason === "release-pending"
+    });
+  }
+
   function retryPending({ floor = null, gesture = false, unlock = null, trigger = "host-recovery" } = {}) {
     const recover = typeof runtime.recoverFromHost === "function"
       ? unlockPromise => {
@@ -1193,6 +1333,8 @@ export function createMusicHostAdapter({
     notifyShortRecovery,
     canRecover,
     retryPending,
+    canRetryFloorPlayback,
+    retryFloorPlayback,
     enterTerminal,
     currentFloorOwner
   });

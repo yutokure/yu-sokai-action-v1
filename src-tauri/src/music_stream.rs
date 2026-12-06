@@ -4469,6 +4469,22 @@ mod tests {
   use super::*;
   use std::io::Write;
 
+  /// `%TEMP%` is not always writable: inside a Low-integrity workspace the test
+  /// process itself runs at Low integrity and is denied writes outside
+  /// Low-labelled directories. Fall back to the build directory, which that
+  /// same process can write. Test-only; no product behaviour depends on this.
+  fn test_temp_root(prefix: &str) -> std::path::PathBuf {
+    let candidate = std::env::temp_dir().join(format!("{prefix}-{}", Uuid::new_v4().simple()));
+    if std::fs::create_dir_all(&candidate).is_ok() {
+      return candidate;
+    }
+    let fallback = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+      .join("target/test-scratch")
+      .join(format!("{prefix}-{}", Uuid::new_v4().simple()));
+    let _ = std::fs::create_dir_all(&fallback);
+    fallback
+  }
+
   #[cfg(all(any(unix, windows), not(any(target_os = "android", target_os = "ios"))))]
   fn native_scan_test_supervisor() -> NativeMusicScanSupervisor {
     NativeMusicScanSupervisor {
@@ -4672,7 +4688,7 @@ mod tests {
 
   #[test]
   fn graceful_peer_fin_does_not_cancel_a_pending_file_read() {
-    let root = std::env::temp_dir().join(format!("yu-music-fin-{}", Uuid::new_v4().simple()));
+    let root = test_temp_root("yu-music-fin");
     fs::create_dir_all(&root).unwrap();
     let path = root.join("song.mp3");
     fs::write(&path, vec![7u8; MUSIC_STREAM_IO_BUFFER_BYTES]).unwrap();
@@ -5004,7 +5020,7 @@ mod tests {
 
   #[test]
   fn loopback_server_streams_range_head_and_rejects_unsafe_requests() {
-    let root = std::env::temp_dir().join(format!("yu-music-http-{}", Uuid::new_v4().simple()));
+    let root = test_temp_root("yu-music-http");
     fs::create_dir_all(&root).unwrap();
     let file_path = root.join("song.mp3");
     fs::write(&file_path, b"0123456789").unwrap();
@@ -5166,7 +5182,7 @@ mod tests {
 
   #[test]
   fn revoking_a_grant_cancels_and_waits_for_its_connections() {
-    let root = std::env::temp_dir().join(format!("yu-music-revoke-{}", Uuid::new_v4().simple()));
+    let root = test_temp_root("yu-music-revoke");
     fs::create_dir_all(&root).unwrap();
     let state = MusicStreamState::default();
     let token = issue_grant(&state, fs::canonicalize(&root).unwrap());
@@ -5194,7 +5210,7 @@ mod tests {
 
   #[test]
   fn revoking_a_grant_cancels_and_waits_for_an_identity_operation() {
-    let root = std::env::temp_dir().join(format!("yu-music-revoke-identity-{}", Uuid::new_v4().simple()));
+    let root = test_temp_root("yu-music-revoke-identity");
     fs::create_dir_all(&root).unwrap();
     let state = MusicStreamState::default();
     let token = issue_grant(&state, fs::canonicalize(&root).unwrap());
@@ -5245,7 +5261,7 @@ mod tests {
 
   #[test]
   fn identity_refresh_reads_current_metadata_for_root_and_path_queries() {
-    let root = std::env::temp_dir().join(format!("yu-music-identity-{}", Uuid::new_v4().simple()));
+    let root = test_temp_root("yu-music-identity");
     fs::create_dir_all(&root).unwrap();
     let file_path = root.join("song.mp3");
     fs::write(&file_path, b"one").unwrap();
@@ -5268,7 +5284,7 @@ mod tests {
 
   #[test]
   fn scanner_is_sequential_and_preserves_file_identity_metadata() {
-    let root = std::env::temp_dir().join(format!("yu-music-scan-{}", Uuid::new_v4().simple()));
+    let root = test_temp_root("yu-music-scan");
     let nested = root.join("日本語 album");
     fs::create_dir_all(&nested).unwrap();
     let first = root.join("b.MP3");
@@ -5303,7 +5319,7 @@ mod tests {
 
   #[test]
   fn protocol_serves_head_full_get_ranges_and_rejects_unauthorized_paths() {
-    let root = std::env::temp_dir().join(format!("yu-music-stream-{}", Uuid::new_v4().simple()));
+    let root = test_temp_root("yu-music-stream");
     fs::create_dir_all(&root).unwrap();
     let nested = root.join("日本語 album");
     fs::create_dir_all(&nested).unwrap();

@@ -3,20 +3,24 @@
 - 対象: Yuソーカイアクション v1.1.0（Distribution & Stability Release）
 - 正本: [v1.1 マスタープラン](V1_1_MASTER_PLAN.md)
 - 対象ブランチ: `feat/v1.1-dsr` / PR #6
-- 更新: 2026-12-06 第4次（**第5回外部独立レビュー対応**: 異常終了の既存復元経路への接続・Challenge例外・保存後音楽状態・保存待機中の所有権保護・E01〜E14。§5.6）。第4回対応は §5.5、Track A/B の初回統合は §5.2 / §8.5
+- 更新: 2026-12-06 第5次（**第6回外部独立レビュー P1-01/P2-01 対応・第4回 Windows 正式ビルド成功**: Challenge待機異常終了の所有権ゲート、保存後復旧、E15〜E20、Runtime再封緘 source `661c0df2…` / managed `7b09a253…`、正式成果物 `eb14bff` の Integrity `ready`、起動スモーク S0/S1/S2/S5 PASS・S3/S4 UNVERIFIED。§5.7 / §8.6）
+- 前回更新: 2026-12-06 第4次（**第5回外部独立レビュー対応**: 異常終了の既存復元経路への接続・Challenge例外・保存後音楽状態・保存待機中の所有権保護・E01〜E14。§5.6）。第4回対応は §5.5、Track A/B の初回統合は §5.2 / §8.5
 - 前回更新: 2026-12-06 第2次（**Track A: 音楽読み込み・探索開始の統合**（§5.2）、**Track B: Windows Integrity 原因確定と起動診断・配布基盤の修正**（§8.5））。インシデント記録は §15〜§16 を追加
 - 前回更新: 2026-12-06 第1次（オーナー実機確認 FAIL による判定失効・P0-01 起動障害の調査と起動診断/スモーク修正。§8.4）
 - 検証環境: Windows 11 / Node.js 26.12.1 / Rust 1.97.1 (x86_64-pc-windows-msvc) / JDK 17 / Android SDK・NDK 29.0.13846066 / Chrome 158.0.8127.108（性能・CDP計測時のみ）
-- 最終ステータス: **READY FOR EXTERNAL REVIEW**（コード・テスト・証拠の提出物として。次工程は外部独立レビュー → オーナー承認 → 第4回 Windows 正式ビルド）
-- **正式公開は BLOCKED のまま**: 第4回ビルドと実機確認が未実施であり、既存の正式成果物 `b73d458` は **Low を継承しているため配布不可**（§8.5）。実機未確認の項目を PASS として扱わない
-- ~~最終判定: **READY FOR WINDOWS OWNER VALIDATION**~~ ← 2026-12-06 実機結果により失効（記録として保持）
-- ~~最終判定: **FAIL / 正式公開 BLOCKED**（第1次判定）~~ ← 原因は §8.5 で確定。起動PASSは未確認のため公開BLOCKEDは継続
+- 最終ステータス: **READY FOR OWNER VALIDATION**（Windows正式ビルド成功・成果物Integrity `ready`。実機確認・マージ・公開の最終判定はオーナー）
+- **配布成果物**: `eb14bff` の単体EXE/インストーラーは **Low を継承せず Medium で起動可能**（§8.6）。実機プレイ・受け入れは未確認であり、PASS としては記録しない
+- ~~最終ステータス: READY FOR EXTERNAL REVIEW~~ ← 第6回レビュー対応と第4回ビルド完了により更新（記録として保持）
+- ~~最終判定: READY FOR WINDOWS OWNER VALIDATION~~ ← 2026-12-06 実機結果により失効（記録として保持）
+- ~~最終判定: FAIL / 正式公開 BLOCKED（第1次判定）~~ ← 原因は §8.5 で確定。起動PASSは未確認だったため公開BLOCKEDを継続していた
 - 証拠の一次保存先: `work/dsr/`（実行ログ・性能計測・再現スクリプト。`.gitignore` 対象の作業用）。本書はその索引と判定を残す。外部レビュー担当が GitHub 上で追えるよう、コマンド・結果・条件は本書へ直接記載する。
 
 ## 0. 候補SHAとRuntime識別子
 
 | 種類 | SHA / ID | 内容 |
 |---|---|---|
+| **第6回レビュー対応の最終候補（本ビルド対象）** | `eb14bffc995431010a08242b548b5fb2deb050a5` | Challenge音楽待機の異常終了を所有権で分類し、古い要求による画面/マップ/ホスト位相/音楽所有権の上書きを禁止。保存後復旧の所有権も修正。E15〜E20。Runtime 再封緘済み（§5.7）。**Windows正式成果物の対象SHA** |
+| 第6回レビュー1回目修正候補（履歴） | `cf618b1d97b9d36a964df08e62452b48a493a2e5` | 初回修正。独立セルフレビューで P1-1（公開後復旧の所有権）を検出し `eb14bff` で修正。ビルド#1は成功したが成果物は差し替え（§8.6） |
 | 第5回レビュー対応のコード・テスト・Runtime 候補（異常系接続） | `10ac9e99b283f64b2c3333386ee9d3d48efd280b` | 異常終了の既存復元経路への接続、Challenge例外の外側復元、保存後音楽状態の確認、保存待機中の所有権保護、E01〜E14。Runtime 再封緘済み（§5.6） |
 | 第4回レビュー対応のコード・テスト・Runtime 候補（Track A/B接続契約） | `ac8516b4208cddfa55845d2ef78754cb8f050de0` | 完了通知・再試行/自動復帰/所有権・保存後音楽確定・診断・Windows配布ゲートの統合修正。Runtime 再封緘済み（§5.5）。第5回レビューの対象 |
 | 前回のTrack A/B候補（レビュー対象） | `bd982c53e0583d49c55202d60cd24749f747e83f` | 音楽の待機・再試行契約の統合（Track A）と Windows Integrity・起動診断・配布検証（Track B）。第4回レビューの対象（§5.2） |
@@ -27,7 +31,7 @@
 | 第2回レビュー対象（参照用） | `3fea5633f1f2c09c64b879f1c1907e4547540fba` | CHANGES REQUESTED（P0 0 / P1 0 / P2 4 / P3 1）。対応候補は `4259d24` |
 | 第1回レビュー対象（参照用） | `a02dbf5` | 旧候補。§4 の旧記録だけがこの SHA に属する |
 | 旧 Windows 正式成果物の対象 | `c01afa6` | 旧 Runtime `de7600b6…` 向け。最終候補の成果物ではない（§8.1） |
-| Windows 正式ビルド回数 | **今回 0 回 / 累積 3 回** | 再ビルドは外部独立レビューとオーナー承認後（4回目）。本コミットではビルドしない |
+| Windows 正式ビルド回数 | **今回 2回 / 累積 5回** | 1回目 `cf618b1` 成功 → 独立セルフレビュー P1-1 により候補差し替え → 2回目 `eb14bff` 成功（§8.6）。配布対象は2回目の成果物 |
 | Android 正式ビルド | なし（BLOCKED） | 署名資格情報が無いため未実行（今回 0 回） |
 
 | Runtime 項目 | 前回候補（`b73d458`） | 前回Track A/B（`bd982c5`） | 第4回レビュー対応（`ac8516b`） |
@@ -39,6 +43,8 @@
 | bundled index sha256 | `1b9aac4d…`（68 active + 14 restore-only） | **変更なし**（同一 `1b9aac4d…`、内容不変） | **変更なし**（同一 `1b9aac4d…`、内容不変） |
 
 第5回レビュー対応（`10ac9e9`）のRuntime: source `73c04ac3…` / **978 files**、managed `3d6e4abd…`、generationId `2aeed0e2…`。同梱MOD index `1b9aac4d…` は不変。
+
+第6回レビュー対応（`eb14bff`）のRuntime: source `661c0df21f493ec39db49e6b266f9b4253ee5f0fec9a9dbf3a29fd1e59672075` / **978 files**、managed `7b09a253940863e08867370600a09e60cd88b55a1fe81fcdc0ab2fef7e3b1eca`、generationId `6fc870d93d2f50be44a459289481328c538e99e9ad41d6b75fba19aa9d35991c`。同梱MOD index `1b9aac4d…`（68 active + 14 restore-only）と `modSetHash 383f818d…` は不変。`distribution.v1.json` の managed pin も同値へ更新した（pin assert は無効化していない）。
 
 **docs-only コミットの契約（P3-01）**: 証拠を記録するための docs のみのコミットは Runtime 入力（`src/`・`assets/`・`schemas/`・`legacy-dungeontypes/`）を**変更しない**。したがって台帳 HEAD が進んでも source/managed buildId と成果物は不変で、再ビルドは不要である。本台帳コミット後に `node tools/runtime-release.mjs --check` と `npm run runtime:check` が同じ buildId・`trackedFilesWritten: []` を返すことを確認している。コード候補 SHA（`b73d458`）と台帳 HEAD は区別して記録する。公開・タグ・正式成果物の対象SHAは、オーナーのWindows実機確認後に決定する（今回は公開操作を行わない）。
 
@@ -541,6 +547,89 @@ P1 3件・P2 2件の異常系接続不整合を、新しい基盤を増やさず
 - その時点の本証拠台帳ファイル SHA-256: `acb246d9b9329edd123e135b9e04fe012d3918b86f6207b311b140ba035a7ed2`
 - 独立セルフレビュー: **1回（PASS）**。5件すべての修正を確認し、新規P0/P1なし。残存は非ブロッキングの構造制約（`main.js` はDOM依存でテストから直接importできず、`throw→catch` / `rethrow→outer catch` の配線は本番判定関数と既存catchの構造で確認。E01〜E14は本番判定関数と実adapter所有権で検証）。診断の `action` フィールドはcollectorのwhitelist外で保存されない（診断の任意項目。今回の指摘対応には影響しない）。
 
+### 5.7 第6回外部独立レビュー（Challenge待機の異常終了）対応 — 2026-12-06
+
+対象: レビュー対象コード `10ac9e9` / レビュー対象HEAD `a14514f`。指摘は P1 1件・P2 1件。
+**本節のPASSは自動検証の範囲であり、実機の画面復元・操作はオーナー確認である。実機未確認をPASSとしない。**
+
+#### 5.7.1 指摘と対応
+
+| 指摘 | 根本原因 | 対応内容 | 検証 | 判定 |
+|---|---|---|---|---|
+| P1-01 古い要求による状態復元 | `beginChallengeExplorationMusicWait()` の待機終了分岐が所有権を確認せず `state.map` / `restoreFloorGenerationState()` / `setPhase()` / `render()` を実行していた。外側catchの `planChallengeStartRecovery()` も「contextがあるか」だけでUI復元を決めていた。明示取消・新要求への置換・画面遷移で所有権を失った古い要求でも、現在のマップ/画面/ホスト位相を上書きできた | 待機制御に使っていた所有権predicate（`challengeMusicWait` identity、`challengePending`、`request.cancelled`、`context.cancelled`、`menuNavigationEpoch`、`state.map`、生成画面）を `ownsChallengeStartContext()` として共有し、**await後に再評価してから**既存の `classifyMusicWaitFailure()` で `RESTORE` / `ALREADY-RESTORED` / `STALE-OWNER` を分類。復元は `RESTORE` のときだけ実行。外側catchは `ownsRecoveryContext()`（request同一性・epoch・screen・`request.map` または保存後に公開した `publishedMap`）を `planChallengeStartRecovery({ownsContext})` へ渡す。明示取消済みは二重復元しない。失敗セーブの復元と保存後safe reloadの前にも所有権を判定 | E15〜E20、既存A-T01〜A-T18/E01〜E14の回帰 | PASS（自動） |
+| P2-01 異常系接続テストの保証不足 | P1を検出できる異常系テストが、本番のChallenge開始経路の所有権分岐に無かった | `v11-music-production-connection` に E15〜E20 を追加。本番の `classifyMusicWaitFailure` / `planChallengeStartRecovery`、実 `MusicHostAdapter`・実gate、`main.js` の配線（所有権→復元の順序）を検証 | E15〜E20 42/42 PASS（`v11-music-production-connection`） | PASS（自動） |
+
+新しいライフサイクル基盤は追加していない。`classifyMusicWaitFailure()` と `planChallengeStartRecovery()` の必要最小限の拡張（`ownsContext`、待機終了時の分類利用）に留めた。
+
+#### 5.7.2 状態別の所有権判定（本番コードの契約）
+
+| 状態 | 判定 | 現在の状態への作用 |
+|---|---|---|
+| 現在の要求が失敗 | `RESTORE` | 既存の復元（前マップ/画面/ホスト位相）を実行 |
+| 明示取消によって復元済み | `ALREADY-RESTORED` | 何もしない（二重復元しない） |
+| 新しい要求に置き換えられた | `STALE-OWNER` | 自分の待機・音楽ownerのみ解放。新しいマップ/画面/音楽所有権は触らない |
+| 画面遷移で所有権を失った | `STALE-OWNER` | 現在の画面を変更しない |
+| 保存確定前の例外（所有あり） | `challenge-start-error` / `challenge-ui-restore` | 所有権確認後に復元 |
+| 保存確定前の例外（所有なし） | `restoreUi:false` | 復元しない |
+| 保存確定後の例外（所有あり） | `challenge-post-save-error` | 保存内容を維持し `safeReload:true`（既存の安全な再読み込み画面） |
+| 保存確定後の例外（所有なし） | `safeReload:false` | 何もしない（新しい画面を乗っ取らない） |
+
+`installWorkshopRuntime()` 後は `state.map` がこの要求のチャレンジマップへ置き換わるため、保存後の所有権は `publishedMap`（`generated.map`）で判定する。`active()` の `state.map === request.map` だけでは保存後を判定できない（第2回独立レビュー P1-1 の指摘）。
+
+#### 5.7.3 修正前 FAIL / 修正後 PASS（テストがP1を検出することの確認）
+
+| 対象 | 結果 |
+|---|---|
+| 修正前 `a14514f` + E15〜E20 | **5件FAIL**（E15/E16・E17・E18・E19・E20）。古いコードでは所有権を判定せず復元するため |
+| 1回目修正 `cf618b1` + round-2 E20 | **E20 FAIL（41/42）**。保存後所有権の配線が無いため |
+| 最終候補 `eb14bff` | **42/42 PASS** |
+
+#### 5.7.4 テストマトリクス（E15〜E20）
+
+| ID | 内容 | 結果 |
+|---|---|---|
+| E15/E16 | 現要求の失敗は復元、明示取消は再復元しない | PASS |
+| E17 | 古い要求は新しいマップ/画面/音楽所有権を変更できない（実adapter） | PASS |
+| E18 | 音楽owner取得前の例外でも、所有する要求だけが復元する | PASS |
+| E19 | 保存後の障害は保存フロアを巻き戻さず、再生所有権だけをabandonする（実adapter） | PASS |
+| E20 | 本番のChallenge経路が所有権を復元より先に判定する（配線・順序・取消ガード・`publishedMap`） | PASS |
+
+E20は `main.js` がDOM依存でNodeから直接importできないため、本番関数の純粋判定（E15〜E19）と実adapterに加えて、本番コードの**配線と順序**をソース断片で固定している。実際のDOM描画・安全再読み込み画面の表示はオーナー実機確認に残す（PASS扱いにしない）。
+
+#### 5.7.5 検証・Runtime・既存契約
+
+| 項目 | 結果 |
+|---|---|
+| `node --test tests/v11-music-production-connection.test.mjs` | **42/42 PASS** |
+| `node --test tests/music-floor-gate.test.mjs` / `music-floor-diagnostics` | **41/41 PASS** |
+| チャレンジ/レビュー回帰（`challenge-save`・`music-lifecycle`・review5/6/7） | **61 PASS / 1 skipped / 0 FAIL** |
+| Audio3所有権・Runtime整合（`audio3`・`runtime-update-contract`・`runtime-distribution-audit`・`mme-bundled-runtime-integrity`） | **PASS**（Runtime再封緘後） |
+| 全JS `node --test tests/*.test.mjs`（最終候補） | **1411 tests / pass 1409 / fail 0 / skipped 2** |
+| `npm run schema:check` / `validate-assets` / `validate-audio-assets` / `validate-tile-atlases --release` | **全て exit 0（error 0）** |
+| Rust | **変更なし・再実行なし**。前回証拠（`cargo test --lib` 120 passed）を再利用。Phase 3の「意味のない重複実行を避ける」方針による |
+| source Runtime | `661c0df21f493ec39db49e6b266f9b4253ee5f0fec9a9dbf3a29fd1e59672075` / 978 files |
+| managed Runtime | `7b09a253940863e08867370600a09e60cd88b55a1fe81fcdc0ab2fef7e3b1eca` / generation `6fc870d93d2f50be44a459289481328c538e99e9ad41d6b75fba19aa9d35991c` / `trackedFilesWritten: []` |
+| 正式ビルド | 今回2回 / 累積5回（§8.6） |
+| 同梱MOD | 82 detected / 68 active / 14 restore-only / `1b9aac4d…`・`modSetHash 383f818d…` 不変。144World再生成なし |
+
+維持した契約: `session.wait()` の完了正本、`finishHost`/`retryable` の独立、ChallengeのrunEpoch、明示再試行の合流・期限切れ置換、保存確定後の保存内容維持、古いownerの解放拒否（adapterの`ownsFloorPlayback`）、Windows officialのblocked/unverified拒否、同梱MOD 68+14、PERF-02（追加探索なし）。
+
+#### 5.7.6 独立セルフレビュー（2回、最大3回）
+
+| 回 | 判定 | 主な指摘と対応 |
+|---|---|---|
+| 1 | **FAIL** | P1-1: `installWorkshopRuntime()` 後に `active()` が偽になり、保存後の例外で所有する要求が安全再読み込みへ到達できない（生成画面に取り残され得る）→ `publishedMap` を導入し保存後所有権を判定。P2-1: 失敗セーブの復元が所有権判定より先→判定を先に。P2-2: 保存後safe reloadの前に所有権を確認。P2-3: テストが配線を検出しない→E20強化。P3: 画面遷移項をpredicateへ追加 |
+| 2 | **PASS WITH NOTES** | P1-1修正を確認。新規P0/P1なし。P2-1/P2-2の順序も確認。残存はP3（`ownsRecoveryContext` の許容範囲、`main.js` がDOM依存で直接importできないテスト基盤制約、E20がソース断片検査であること、managed pinはmanaged catalogなしでは独立再計算できないこと） |
+
+3回目は実施していない（2回でP0/P1が収束したため）。
+
+#### 5.7.7 未解決・オーナー実機確認
+
+1. **実際の画面復元**（取消後に元の画面へ戻る、生成画面に取り残されない、古い要求が復活しない）は、自動テストでは判定できず **PENDING OWNER VALIDATION**。
+2. **初回音楽読み込み失敗の根本原因は依然未確定**。実機の `startup.log` / 診断ログで段階を特定する。推測で確定しない。
+3. managed pin `7b09a253…` は managed catalog と `runtime:check` で検証したが、独立レビューはsource sealのみ再計算した（managedは未独立再計算）。
+4. 安全再読み込み画面の実表示・復旧操作はオーナー確認。
+
 ## 6. 保存所有者ごとの互換性マトリクス（P2-03 前回分・Track A/B 後も不変）
 
 前回の実カタログ移行検証を維持。今回の変更はガイド配置のUIキャッシュキー、音楽の待機・再試行契約、
@@ -817,6 +906,119 @@ WebView2 は正常起動して 910 ファイルを書くため、**Low である
 `integrity_verdict` が `blocked` でないことを確認する。**ラベル変更はサンドボックス境界の変更に
 当たるため、自動化せず、実行可否はオーナー判断とする。**
 
+### 8.6 第4回 Windows 正式ビルド（本候補 `eb14bff`）— 成功・Integrity `ready`
+
+#### 8.6.1 ビルド場所（Low 継承の回避）
+
+ワークスペースルートは**明示 Low** であり、`dist` 配下の成果物は Low を継承して配布不可となる（§8.5 / インシデント §15）。`build-all.ps1` は Preflight でこれを検出して停止する。インシデント §16.7 の既存手順（「ラベルを継承しない場所でビルドする」）に従い、**ラベルのない場所へリポジトリを複製してビルドした**。
+
+| 項目 | 値 |
+|---|---|
+| ビルドルート | `C:\Users\youmi\ysa-build\cf618b1` |
+| ラベル測定 | ルート・親とも **None / unlabeled**（`tools/windows-integrity-probe.ps1`） |
+| 複製 | 5.26 GB / 10,828 files（`.git`・ソース・`node_modules`・`distribution`・`art` を含む）。`dist`・`tauri-dist*`・`tauri-resources`・`src-tauri/target`・managed/browser runtime cache は除外し、ビルドが再生成する |
+| 候補状態 | `git HEAD = 候補SHA`、追跡ファイル変更なし、未追跡（無視対象外）なし。`Assert-Candidate` PASS |
+| 禁止事項 | 昇格・ACL変更・Integrityラベル変更・セキュリティ機構の無効化は**行っていない**。スクリプトも自動変更しない |
+
+#### 8.6.2 ビルド回数と結果
+
+| 回 | 候補SHA | 結果 | 備考 |
+|---|---|---|---|
+| 1 | `cf618b1d97b9d36a964df08e62452b48a493a2e5` | **成功（exit 0）** / Integrity `ready` | ビルド後に独立セルフレビューが **P1-1**（保存後復旧の所有権）を検出。成果物は差し替え、成果物ディレクトリは削除（SHA-256は記録済み: EXE `db7627a8…` / setup `9f73ffaa…`） |
+| 2 | `eb14bffc995431010a08242b548b5fb2deb050a5` | **成功（exit 0）** / Integrity `ready` | **配布対象**。ソース修正→テスト→Runtime再封緘→候補確定をやり直した |
+
+正式ビルドの実行回数は**今回2回**（最大2回の範囲内）。原因は明確（独立レビューのP1修正）で、限定的な修正による再ビルドである。Android正式ビルドは行っていない（0回）。
+
+#### 8.6.3 Preflight とビルドコマンド
+
+```powershell
+.\build-all.ps1 -WindowsOnly -Preflight -CandidateSha eb14bffc995431010a08242b548b5fb2deb050a5
+.\build-all.ps1 -WindowsOnly -CandidateSha eb14bffc995431010a08242b548b5fb2deb050a5
+```
+
+Preflight: Node/cargo/Tauri CLI/バージョン1.1.0/x86_64-pc-windows-msvc/`CARGO_TARGET_DIR` 絶対パスを確認し **PASS**。ビルド環境のトークンは **Medium**、成果物ディレクトリは **unlabeled**。Preflight で重大な問題は無かった。
+
+#### 8.6.4 所要時間・容量
+
+| 項目 | 値 |
+|---|---|
+| ビルド#1 | ローカル 15:29:32 → 15:40:26（**10.51分**）。`build.json` 10分22秒 |
+| ビルド#2 | ローカル 15:45:08 → 15:56:41（**11.54分**）。`build.json` **11分25秒**（06:47:28Z → 06:58:53Z） |
+| 内訳（#2） | beforeBuildCommand 92.9秒（MOD再構築・managed復元・リソース展開・監査・staging）、Rust release 6分11秒、NSIS パッケージング |
+| ビルド直前の空き | 84.52 GB（#1）/ 80.12 GB（#2） |
+| ビルド中の最小空き | **79.19 GB**（#2終了時） |
+| ビルド後・後片付け後 | **79.57 GB**（ビルド#1の差し替え成果物0.76 GBを削除後） |
+| キャッシュ再利用 | Cargo release（`C:\Users\youmi\.cargo-target`）、npm、`distribution/mme` の認証済み原本、`dist` のMODアーカイブ、`work/browser-bundled-runtime` を再利用。`cargo clean`・一括削除・144World再生成は**行っていない** |
+
+#### 8.6.5 成果物（配布対象）
+
+| ファイル | bytes | SHA-256 |
+|---|---:|---|
+| `Yu-Sokai-Action-v1.1.0-windows-x64.exe` | 415,092,224 | `73422316d09dfa35ebadc016273c78718f43c6f4dc25f10bd472b40a8253be76` |
+| `Yu-Sokai-Action-v1.1.0-windows-x64-setup.exe`（NSIS） | 403,325,969 | `d640408737cf31201c2a0c42ab63cbae1c36a0faffc5415d0007782e35d1cb79` |
+| `Yu-Sokai-Action-v1.1.0-manual.zip`（本候補） | 4,519,659 | `1b035d124acfea68d2d82d9939b4fa7c6a7af0d97e5142b3a49e883c6cc06ed9` |
+| `build.json` | 3,839 | `2135f336d9d9458101c90a190a3fee373d811dac99dbd2704a62faa200909164` |
+| `SHA256SUMS.txt` | 394 | 上記4件を列挙。`Get-FileHash` で全件一致を再検証 |
+
+- 絶対パス（正式）: `C:\Users\youmi\ysa-build\cf618b1\dist\frp\v1.1.0\eb14bffc995431010a08242b548b5fb2deb050a5\windows\`
+- `build.json`: `candidateSha eb14bff…`、`version 1.1.0`、`runtimeBuildId 661c0df2…`（source/Tauri同梱）、`bundledIndexSha256 1b9aac4d…`（68 active + 14 restore-only、内容不変）。
+- Integrity（`tools/windows-release-integrity-check.ps1`）: **`integrity_verdict = ready` / `distribution_allowed = True` / blocking 0・warning 0・unverified 0 / exit 0**。単体EXE・インストーラーとも **ラベルなし（実効 Medium）/ MOTWなし**。
+- 同梱: officialMods 82 detected / 68 enabled / quarantine 0 / dependencyErrors 0 / `modSetHash 383f818d…`、resource tree 2,700 files / 748,978,023 bytes、frontend 981 files / 228,534,717 bytes、`tauri-dist-windows` 3,681 files / 978,186,659 bytes。
+- EXE の ProductVersion/FileVersion は **1.1.0**（`build-all.ps1` の成果物検証PASS）。
+- HTML電子説明書は現在の docs から `node tools/render-player-manual.mjs --html --release --output dist\review6-manual.zip` で新規生成（1,079 files）。**docs は第5回候補から不変のため既存 manual と同一バイト**（SHA-256 `1b035d12…`）。候補ディレクトリへ `Yu-Sokai-Action-v1.1.0-manual.zip` として複製した。
+- 実機確認用コピー: `C:\Users\youmi\OneDrive\デスクトップ\Yu-Sokai-Action-v1.1.0-windows-x64.exe`（1個のみ。SHA-256 一致・ラベルなしを確認済み）。正式成果物は上記ディレクトリに保持する。
+- 旧成果物（`dist/frp/v1.1.0/b73d458…`・`v1.0.0`）は保持。旧成果物は Low を継承したままで**配布不可**（測定済み）。インストーラーの実行は行っていない。
+
+#### 8.6.6 起動スモーク（本候補・隔離プロファイル）
+
+実行: `pwsh -File tools/windows-launch-smoke.ps1 -Exe <本候補EXE>`（既定 `ProfileMode=Isolated`、WebView2 UDFは `%TEMP%\ysa-launch-smoke-*`）。
+
+| 段階 | 結果 |
+|---|---|
+| S0 プロセス起動 | **PASS**（PID・起動時刻・実行パス一致） |
+| S1 Tauri初期化 | **PASS**（`stage=tauri-build status=ok` / `tauri-setup ok` / `event-loop ready`） |
+| S2 ウィンドウ + WebView2 | **PASS**（製品ウィンドウ 1296×759、消失なし、owned WebView2 6・UDF一致確認） |
+| S3 フロントエンド初期化 | **UNVERIFIED**（ネイティブIPCで観測できない） |
+| S4 タイトル画面表示・操作 | **UNVERIFIED**（オーナーの目視が必要） |
+| S5 観測中の安定性 | **PASS**（異常終了なし） |
+| 総合 | **`SMOKE_RESULT=PARTIAL_S3_S4_UNVERIFIED`（PASS と記録しない）** |
+
+`startup.log`（session `f710c7947d4e42e88b5ecfd428cd2926`）: `stage=environment`（`build=eb14bff…`）、`stage=integrity process=medium image_label=none data_write=writable webview_write=writable log_write=writable`、`stage=tauri-build status=ok`、`stage=tauri-setup status=ok`、`stage=event-loop status=ok detail=ready`、`stage=window status=ok detail=observed visible`。**Low 継承時（§8.4）の「ウィンドウ消失・WebView2なし」は再発していない。**
+
+ユーザーデータ: `%LOCALAPPDATA%\com.yutokure.yusokaiaction\EBWebView` 配下に**直近15分で更新されたファイルは0件**、IndexedDB（`http_tauri.localhost_0.indexeddb.leveldb`）のmtimeは10:21:39のまま、書き込みプローブの残骸なし。ディレクトリmtimeのみ更新されたのは起動診断の5バイト書込みプローブ（作成→削除）による。スモークはIsolatedプロファイルを使用し、**オーナーのセーブデータを変更していない**。
+
+#### 8.6.7 既知の制約（PASSと混同しない）
+
+- S3/S4（フロントエンド初期化・タイトル画面操作）はネイティブから観測できない。**プロセス起動だけをタイトル到達PASSとはしない。**
+- 実機での音楽・各ゲームモード・復元の確認は §11 のオーナー項目に残す。
+- 正式成果物は Low を継承しない場所（`ysa-build`）にある。ワークスペース `dist` 内の旧成果物は Low のまま配布不可であり、混在させない。
+
+### 8.7 ディスク整理（第6回・2026-12-06）
+
+開始時 C: 空き **23.09 GB**。容量の大半はビルドキャッシュだった。無条件の `cargo clean`・Cargo/npmキャッシュ全削除・`node_modules`削除・`dist`/`target`一括削除・`git clean -fdx` は行わず、**今回使用しないことが明確な旧キャッシュと差し替え済み成果物**に限定して削除した（削除前にサイズ・最終使用・SHA-256を記録）。
+
+| 対象 | 容量 | 最終使用 | 再利用価値 | 判断 |
+|---|---:|---|---|---|
+| `C:\Users\youmi\.cargo-target\debug` | 35.34 GB | 12-05 16:38 | 低（releaseビルドはreleaseプロファイル。debug成果物は今回不使用） | 削除 |
+| `C:\Users\youmi\.cargo-target\yu-sokai-android-0f8553e9` | 12.22 GB | 11-29 22:23 | 低（Android正式ビルド未実施。旧候補向けでソースも変更済み） | 削除 |
+| `src-tauri\target`（debug） | 32.88 GB | 12-06 10:55 | 低（`npm run test:tauri` 専用。Rustは今回変更なし） | 削除 |
+| `src-tauri\gen\android\app\build` | 5.40 GB | 11-29 | 低（Android Gradle出力。Windowsビルド非使用） | 削除 |
+| `dist/frp/v1.1.0/03edc07…`（EXE/setup） | 0.76 GB | 12-05 17:13 | なし（Low継承で配布不可・旧候補。SHA-256記録済み） | 削除 |
+| `dist/frp/v1.1.0/c01afa6…`（EXE/setup） | 0.76 GB | 12-05 17:26 | なし（Low継承で配布不可・旧候補。SHA-256記録済み） | 削除 |
+| `dist/frp/v1.1.0/cf618b1…`（ビルド#1成果物） | 0.76 GB | 12-06 15:40 | なし（独立レビューP1で候補を差し替え。SHA-256記録済み） | 削除 |
+
+保持したもの: `.cargo-target\release`（12.4 GB・正式ビルドで再利用）、`dist` の同梱MODアーカイブ（`frp` を除く。82パック）、`work/g16-managed-runtime`（認証済みmanaged Runtime）、`work/browser-bundled-runtime`、`node_modules`、`src-tauri/gen` のソース部分、`art`/`generated`/`schemas`/`mods`、`.git`、v1.0成果物と `b73d458` 成果物、`docs`・証拠ログ。**144Worldの再生成を誘発する削除は行っていない。**
+
+| 結果 | 値 |
+|---|---|
+| 整理前の空き | 23.09 GB |
+| 整理後の空き | **90.56 GB（+67.46 GB）** |
+| ビルド直前の空き | 84.52 GB（#1）/ 80.12 GB（#2）※managed Runtime生成・ビルドコピー・stagingを含む |
+| ビルド中の最小空き | **79.19 GB**（#2終了時） |
+| 差し替え成果物の削除後 | **79.57 GB** |
+| 再生成が必要になったもの | なし（debug成果物のみ。release・managed Runtime・同梱MODは再生成していない） |
+| ビルド時間への影響 | debugキャッシュ削除で次回 `cargo test --lib` は再コンパイル（数分）。releaseキャッシュ保持により正式ビルドは6分11秒で完了 |
+
 ## 9. 実管理サーバー回帰ゲート（P2-04）— 最新候補で 12/12 PASS
 
 実行順: 第3回 P2-01 修正 → 対象テスト/全JS/Rust → Runtime再封緘（source `77a843f9…` / managed `128f2f9b…`） → コード候補コミット `b73d458` → source/managed整合確認 → **実管理サーバー起動** → HTTP検証。
@@ -862,7 +1064,7 @@ WebView2 は正常起動して 910 ファイルを書くため、**Low である
 
 ## 10. 未実施・延期・残件
 
-1. **Windows実機確認**（§11）。正式成果物は生成済み（§8.2）。ゲーム操作・実機プレイ・受け入れ検証は未実施。
+1. **Windows実機確認**（§11）。正式成果物は生成・検証済み（§8.6）。ゲーム操作・実機プレイ・受け入れ検証は未実施。
 2. **Android正式ビルドは未実施（0回・BLOCKED）**。署名資格情報が無い。署名環境の準備はオーナー作業。
 3. 実機確認（§11）。Androidのガイド重なり・スクロール・上書き更新、Windowsの音楽再試行、両OSの68MOD/MME出撃・保存・再開、v1.0保存移行。
 4. 実 IndexedDB の保存競合テストは本環境で Playwright 不在のため skip。実機または導入環境での再実行が必要。
@@ -870,31 +1072,80 @@ WebView2 は正常起動して 910 ファイルを書くため、**Low である
 6. P2-02 の実機リスク: `env(safe-area-inset-*)` が0を返すWebView、長い翻訳でボタンが高くなる場合、回転直後の再測定タイミング。CDP 1x環境では未再現。
 7. DSR-12 は探索終了（§7.4-7.5）。PERF-01 / PERF-03 は延期、PERF-02 は正式採用。高周波graphの約1.7倍・スラッシング時の最大2.11倍のサンプリング工程遅延、事前登録不備、p95の限界、絶対msの非再現性は**オーナー受け入れ済みの既知の制約**。追加の性能探索・計測は行わない。
 8. DSR-08 / DSR-10 は前回同様延期（DSR-07 は Track A で解決・§5.2）。
-9. 音楽の初回失敗の**発生段階**は Track A では確定できなかった（コード解析で確定したのは再試行不能・チャレンジ無待機・診断欠如）。段階特定用の構造化診断（要求ID/試行ID/run epoch/transition ID/候補曲/段階/経過ms/失敗分類。絶対パス・内容は記録しない）を追加したので、**実機ログでの段階特定が次の一歩**である。実機ログなしで音楽基盤全体を書き換えない（マスタープラン §6）。
+9. 音楽の初回失敗の**発生段階**は依然確定していない。段階特定用の構造化診断（要求ID/試行ID/run epoch/transition ID/候補曲/段階/経過ms/失敗分類。絶対パス・内容は記録しない）が実装済みなので、**実機ログでの段階特定が次の一歩**である。推測で根本原因を確定しない。
 10. 起動時に全82アーカイブをSHA-256検証するため 0.55〜1.7秒（低速ディスク/クラウド同期で増加）。修復不能時は起動失敗、起動後破損は再起動まで404（fail closed）。
-11. **Windows起動スモークの制約（更新）**: 前回の「エージェント実行セッションではWebView2が初期化されない」は**誤り**であった。原因は実行ファイルの Low ラベルであり、ラベルのない場所なら同一セッション内でも WebView2 が初期化される（§8.5・インシデント §15.3）。実デスクトップでの起動・初期化・プレイ確認は引き続きオーナーが行う。
+11. **Windows起動スモークの制約（更新）**: S3（フロントエンド初期化）・S4（タイトル画面操作）はネイティブから観測できない。本候補のスモークは S0/S1/S2/S5 PASS・S3/S4 UNVERIFIED（`PARTIAL_S3_S4_UNVERIFIED`）であり、**タイトル到達PASSではない**。実デスクトップでの起動・初期化・プレイ確認はオーナーが行う（§8.6.6）。
 12. **Windows 実機の音楽確認**（Track A）: 初回読み込みの実段階（新診断ログ）、同曲再試行の実成功、チャレンジ待機画面の描画とキーボード/タッチ/パッド操作、取消・結果画面遷移。模擬バックエンドの成功は実再生成功の代用にしない。
-13. **第4回正式ビルドの前提**: 現ワークスペースは明示 Low のため、ここでビルドした成果物は Low を継承し `build-all.ps1` が配布不可と判定する（§8.5）。Low を継承しない場所でのビルド、またはオーナーによる明示的なラベル設定が必要。
-14. **HTML電子説明書**: 公式 `build-all.ps1` には manual 生成手順が含まれないため、既存ツールで候補用に新規生成し、候補ディレクトリへ複製した（§8.2）。旧 manual は保持。
+13. **ビルド場所（解決済み）**: ワークスペースは明示 Low のため、ラベルのない場所 `C:\Users\youmi\ysa-build\cf618b1` へ複製して第4回ビルドを実施した（§8.6.1）。ワークスペース `dist` 内の旧成果物は Low を継承しており**配布不可**。ラベル・ACLの変更や昇格は行っていない。
+14. **HTML電子説明書**: 公式 `build-all.ps1` には manual 生成手順が含まれないため、既存ツールで新規生成し、候補ディレクトリへ複製した（§8.6.5）。docs 不変のため既存 manual と同一バイト。旧 manual は保持。
+15. **テスト基盤の構造制約（第6回）**: `src/main.js` はDOM依存でNodeから直接importできないため、Challenge待機の本番関数そのものは実ブラウザーなしでは実行できない。E15〜E19は本番の判定関数と実adapter/gate、E20は本番コードの配線・順序を検証する。実際の画面復元・安全再読み込み画面の表示はオーナー実機確認に残す（未検証をPASSと扱わない）。
+16. **第6回レビューの検証範囲**: Rustは変更していないため `cargo test --lib` を再実行せず、前回証拠（120 passed）を再利用した。Windows Integrity のP/Invoke測定は前回実装から不変で、成果物の実測（`ready`）を今回の証拠とした。
+17. **managed Runtime pin**: `distribution.v1.json` の `7b09a253…` は `runtime:check`（`prepareManagedDistribution`）で実計算値と一致することを確認した。独立レビューはsource sealのみ再計算しており、managed側の第三者再計算は未実施。
 
 ## 11. オーナー実機確認チェックリスト
 
-**2026-12-06 実機結果: FAIL**（項目1で起動直後にウィンドウ消失。§8.4）。
-以下の項目は**未確認のまま**であり、起動が回復するまで再開できない。
+**第4回成果物 `eb14bff` の確認（2026-12-06）**: 自動検証は Integrity `ready`、スモーク S0/S1/S2/S5 PASS・S3/S4 UNVERIFIED（§8.6）。**実機のプレイ・操作・復元は未実施**であり、以下をオーナーが確認する。未実施項目を PASS として扱わない。
 
-**§8.5 により再試験の前提を差し替えた（WebView2 の修復・再インストール・プロファイル初期化は当面不要）:**
+**前回（`b73d458`）の実機結果: FAIL**（起動直後にウィンドウ消失。§8.4）。原因は成果物が Low を継承していたこと（§8.5）。本成果物は Low を継承していない。
 
-1. 候補成果物のラベルを確認する: `tools\windows-release-integrity-check.ps1 -ArtifactDir <候補>\windows`
-   で `integrity_verdict` が `blocked` **でない**こと。`blocked` なら配布しない。
-2. **`dist` 配下から直接起動しない。** 単体EXEをラベルのない場所（ダウンロード／デスクトップ）へコピーして起動する。
-   インストール済み版も `%LOCALAPPDATA%`（ラベルなし）なので同条件である。
-3. 起動後に `%LOCALAPPDATA%\com.yutokure.yusokaiaction\logs\startup.log` を採取する。
-   `session=` / `stage=integrity`（`process=medium`）/ `stage=tauri-build status=ok` /
-   `stage=tauri-setup status=ok` / `stage=event-loop` / `stage=shutdown` を確認する。
-4. 起動しない場合でも、**昇格・ラベル変更・プロファイル初期化を行わず**、`startup.log`（`.1` を含む）・
-   `%LOCALAPPDATA%\CrashDumps\*.dmp`・Integrity 判定を添えて報告する。
-5. WebView2 の修復・再インストール・プロファイル再作成は、ラベルを除いても起動しない場合に限り、
-   `EBWebView` の完全バックアップを前提に再検討する。
+### A. Windows起動・配布
+
+- [ ] `C:\Users\youmi\OneDrive\デスクトップ\Yu-Sokai-Action-v1.1.0-windows-x64.exe` を起動する（正式パスは §8.6.5）。
+- [ ] タイトル画面へ到達し、操作できる。
+- [ ] `%LOCALAPPDATA%\com.yutokure.yusokaiaction\logs\startup.log` に `session=` → `stage=integrity`（`process=medium`）→ `stage=tauri-build status=ok` → `stage=tauri-setup status=ok` → `stage=event-loop` が並ぶ。
+- [ ] Integrity 問題の再発がない（起動直後のウィンドウ消失がない）。
+- [ ] 同梱MOD 68件が認識される。
+- [ ] NSIS インストーラーを使う場合は、インストール後の起動でも同様に確認する。
+
+### B. 音楽プレイヤー
+
+- [ ] 初回音楽読み込みが成功する。
+- [ ] 読み込み失敗時に理由が表示され、**同曲の明示再試行**で実際に再生される。
+- [ ] 連打しても並列試行が増えない。
+- [ ] 「標準BGMで開始」で探索が開始できる。
+- [ ] 読み込み待機中に取消できる。
+- [ ] 音楽OFFで探索を開始できる（不要な待機がない）。
+- [ ] Stop / Pause の権限が維持される。
+- [ ] 同一フロア再生成（死亡リトライ等）で曲送りしない。
+- [ ] 次フロア移動で音楽が切り替わる。
+
+### C. 各ゲームモード
+
+- [ ] 通常出撃
+- [ ] ムゲンジゲン
+- [ ] MME
+- [ ] チャレンジ通常型
+- [ ] チャレンジ混合型
+- [ ] マイワールド
+- [ ] チュートリアル
+
+チャレンジでは、他モードと共通の音楽待機画面が表示され、再試行・標準BGM・取消が利用できること。
+
+### D. 異常系・復元（今回のP1対応の実機確認）
+
+- [ ] 通常出撃の取消後に元の画面へ戻る。
+- [ ] 次フロアの取消後に前フロアへ戻る。
+- [ ] チャレンジの取消後に元の画面へ戻る。
+- [ ] 取消後に再出撃できる。
+- [ ] 生成画面に取り残されない。
+- [ ] 古い音楽試行が復活しない（取消後に新しい探索を始めても、前の要求が画面/曲を戻さない）。
+- [ ] 保存・進行状況・共有主人公レベルが維持される。
+
+異常注入が必要な項目（読み込み失敗・保存失敗）は、通常プレイで確認できる項目と区別して記録する。**実機で異常を再現できた場合は、取消→再出撃の順で回復を確認する。**
+
+診断ログの取得方法（起動しない・音楽が失敗する場合）:
+
+1. `%LOCALAPPDATA%\com.yutokure.yusokaiaction\logs\startup.log` と `startup.log.1`
+2. 音楽診断: ゲーム内の診断（requestId / attemptId / gateAttemptId / playbackRequestId / runEpoch / transitionId / floor / 理由）
+3. `%LOCALAPPDATA%\CrashDumps\*.dmp`（存在する場合）
+4. `tools\windows-release-integrity-check.ps1 -ArtifactDir <候補>\windows` の出力
+5. 昇格・ラベル変更・プロファイル初期化は行わず、上記を添えて報告する。
+
+参考（配布前の確認コマンド）:
+
+- `tools\windows-release-integrity-check.ps1 -ArtifactDir <候補>\windows` で `integrity_verdict` が `blocked` でないこと。
+- **`dist` 配下から直接起動しない。** ラベルのない場所（ダウンロード／デスクトップ）へコピーして起動する。
+- WebView2 の修復・再インストール・プロファイル再作成は、ラベルを除いても起動しない場合に限り、`EBWebView` の完全バックアップを前提に再検討する。
 
 以下は起動回復後に確認する本来の項目である。
 
@@ -928,14 +1179,15 @@ WebView2 は正常起動して 910 ファイルを書くため、**Low である
 
 ## 12. 独立レビューと実行契約
 
-- 内部独立レビュー: **0回**（レビュー専用サブエージェント・内部再レビューを含め実施していない）。
-- 内部独立再レビュー: **0回**。
+- 内部独立レビュー（第6回）: **2回**（最大3回）。1回目 **FAIL**（P1-1 ほか）→ 修正 → 2回目 **PASS WITH NOTES**（新規P0/P1なし）。3回目は実施していない。
+- 内部独立再レビュー: 上記2回に含む。
 - 新規性能探索: **0回**（性能目的の実装・計測なし）。
-- Windows正式ビルド: **今回0回・累積3回**（Track A/B でも再ビルドしない。次回は4回目で、外部独立レビューとオーナー承認後）。
+- Windows正式ビルド: **今回2回・累積5回**（1回目 `cf618b1` 成功→独立レビューP1-1により候補差し替え、2回目 `eb14bff` 成功。§8.6）。**2回目が配布対象**。
 - Android正式ビルド: **0回**（BLOCKED）。
-- マージ・タグ・GitHub Release公開・Issueクローズ・Yuto Lab更新: **未実施**。
-- 本書の判定は実装担当の自己検証（差分確認・対象/統合/回帰テスト・異常系・設計照合・証拠記録）に限定し、外部独立レビューの APPROVE を代行しない。
-- 第3回外部独立レビューの指摘整理とオーナー判断は §3.5 に記録した。追加の外部独立レビュー承認を待たず、オーナーの限定修正・検証条件に従ってWindows正式ビルドまで実施した。
+- GitHubへのプッシュ: **実施**（`feat/v1.1-dsr`）。マージ・タグ・GitHub Release公開・Issueクローズ・Yuto Lab更新: **未実施**。
+- 実機確認・受け入れ判定: **未実施**（オーナー）。
+- 本書の判定は実装担当の自己検証（差分確認・対象/統合/回帰テスト・異常系・設計照合・証拠記録）と、独立レビュー用サブエージェントによる限定レビューに限定し、外部独立レビューの APPROVE を代行しない。
+- 第6回の指摘整理と対応は §5.7、ビルドと成果物は §8.6 に記録した。オーナーの実機確認なしに公開・マージは行わない。
 
 ## 13. 変更コミット
 

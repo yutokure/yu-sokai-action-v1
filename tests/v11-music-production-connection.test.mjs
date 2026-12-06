@@ -9,6 +9,7 @@
  * result, not on a view field or a copied helper.
  */
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { createFloorMusicGate, FLOOR_MUSIC_DECISION_DELAY_MS } from "../src/audio3/floor-music-gate.js";
@@ -1060,4 +1061,164 @@ test("T26 OFF, Stop, pause and a newer selection stay authoritative over retry",
   const pausedResult = await pausedWait.wait.retry();
   assert.equal(pausedResult.accepted, false);
   assert.equal(pausedResult.reason, "user-paused");
+});
+
+// ---------------------------------------------------------------------------
+// Review #6 (P1-01/P2-01): abnormal Challenge music-wait ends are gated by
+// ownership before any map/screen/host/music state is touched.
+// ---------------------------------------------------------------------------
+
+const MAIN_SOURCE = readFileSync(new URL("../src/main.js", import.meta.url), "utf8");
+const LAUNCH_START = MAIN_SOURCE.indexOf("async function launchChallenge(");
+const LAUNCH_END = MAIN_SOURCE.indexOf("async function retryChallengeFloor(");
+const CHALLENGE_WAIT_START = MAIN_SOURCE.indexOf("async function beginChallengeExplorationMusicWait(");
+const CHALLENGE_WAIT_BODY = MAIN_SOURCE.slice(CHALLENGE_WAIT_START, LAUNCH_START);
+const LAUNCH_BODY = MAIN_SOURCE.slice(LAUNCH_START, LAUNCH_END);
+
+function challengeContext() {
+  return {
+    previousScreen: "challenge-select",
+    previousGenerationState: { screen: "challenge-select" },
+    musicOwner: { runEpoch: 1, transitionId: 11, generationRequestId: 21 }
+  };
+}
+
+test("E15/E16 a current failure restores while a cancelled request does not restore twice", () => {
+  const current = classifyMusicWaitFailure({
+    result: { ready: false, outcome: "CANCELLED", reason: "stale-floor-owner" },
+    cancelled: false,
+    ownsRequest: true
+  });
+  assert.equal(current.action, "RESTORE", "the still-current request keeps the existing restore path");
+  const currentPlan = planChallengeStartRecovery({
+    context: challengeContext(), durableSaved: false, ownsContext: true
+  });
+  assert.equal(currentPlan.restoreUi, true);
+  assert.equal(currentPlan.release, "cancel");
+  assert.equal(currentPlan.safeReload, false);
+
+  const cancelled = classifyMusicWaitFailure({
+    result: { ready: false, outcome: "CANCELLED", reason: "user-cancel" },
+    cancelled: true,
+    ownsRequest: false
+  });
+  assert.equal(cancelled.action, "ALREADY-RESTORED", "an explicit cancel already ran the restore");
+  const cancelledPlan = planChallengeStartRecovery({
+    context: challengeContext(), durableSaved: false, ownsContext: false
+  });
+  assert.equal(cancelledPlan.restoreUi, false, "a restored request must not restore again");
+  assert.equal(cancelledPlan.release, "cancel", "only this request's own recording may be released");
+});
+
+test("E17 an obsolete request leaves the newer map/screen and floor ownership untouched", async () => {
+  const host = await createHost({ trackCount: 2 });
+  const first = openWait(host, {
+    beginRun: true, mode: "challenge", intent: "challenge",
+    floorKey: "challenge:E17:1", floor: 1, finishHost: false
+  });
+  assert.equal((await waitForResult(host, first.wait, { steps: 10 })).ready, true);
+  const firstOwner = first.owner();
+  assert.ok(host.adapter.snapshot().deferredFloor, "the first request owns a deferred floor");
+  assert.equal(host.adapter.finishFloorPlayback(firstOwner), true);
+
+  const second = openWait(host, {
+    mode: "challenge", intent: "challenge", floorKey: "challenge:E17:2", floor: 2, finishHost: false
+  });
+  assert.equal((await waitForResult(host, second.wait, { steps: 10 })).ready, true);
+  const newer = host.adapter.snapshot();
+  assert.ok(newer.deferredFloor, "the newer request owns its own deferred floor");
+  assert.equal(newer.committedFloorKey, "challenge:E17:2");
+
+  // The obsolete request's release paths must be no-ops against the newer
+  // owner: the real adapter rejects a stale owner instead of publishing a
+  // rollback the newer request never asked for.
+  assert.equal(host.adapter.cancelFloorPlayback(firstOwner), false,
+    "the old request cannot roll the newer floor back");
+  assert.equal(host.adapter.abandonDeferredFloorPlayback(firstOwner, { reason: "stale-owner" }), false,
+    "the old request cannot abandon the newer deferred floor");
+  assert.equal(host.adapter.snapshot().deferredFloor?.transitionId, newer.deferredFloor.transitionId);
+  assert.equal(host.adapter.snapshot().committedFloorKey, "challenge:E17:2");
+  // The owner that actually owns the newer floor can still release it.
+  assert.equal(host.adapter.cancelFloorPlayback(second.owner()), true);
+  assert.equal(host.adapter.snapshot().deferredFloor ?? null, null);
+
+  const stalePlan = planChallengeStartRecovery({
+    context: challengeContext(), durableSaved: false, ownsContext: false
+  });
+  assert.equal(stalePlan.restoreUi, false, "an obsolete request never rewrites the current screen");
+});
+
+test("E18 an exception before the music owner still restores only for the owning request", () => {
+  const beforeOwner = planChallengeStartRecovery({
+    context: { previousScreen: "title", previousGenerationState: { screen: "title" }, musicOwner: null },
+    durableSaved: false,
+    ownsContext: true
+  });
+  assert.equal(beforeOwner.release, "none");
+  assert.equal(beforeOwner.restoreUi, true,
+    "the generation screen that was already switched is restored without a music owner");
+  const foreign = planChallengeStartRecovery({
+    context: { previousScreen: "title", previousGenerationState: { screen: "title" }, musicOwner: null },
+    durableSaved: false,
+    ownsContext: false
+  });
+  assert.equal(foreign.restoreUi, false, "ownership is required even before startPlayback()");
+});
+
+test("E19 a post-save failure keeps the saved floor and only abandons its playback", async () => {
+  const host = await createHost({ trackCount: 2 });
+  const opened = openWait(host, {
+    beginRun: true, mode: "challenge", intent: "challenge",
+    floorKey: "challenge:E19:1", floor: 1, finishHost: false
+  });
+  assert.equal((await waitForResult(host, opened.wait, { steps: 10 })).ready, true);
+  const owner = opened.owner();
+  assert.ok(host.adapter.snapshot().deferredFloor);
+  const savedKey = host.adapter.snapshot().committedFloorKey;
+  assert.equal(savedKey, "challenge:E19:1");
+
+  // Exactly the post-save recovery main.js runs: abandon the uncommitted
+  // playback, never cancelFloorPlayback() (which would restore the predecessor
+  // floor and desynchronise the durable save).
+  assert.equal(host.adapter.abandonDeferredFloorPlayback(owner, { reason: "challenge-post-save-error" }), true);
+  assert.equal(host.adapter.snapshot().committedFloorKey, savedKey,
+    "the durably saved floor is not rolled back");
+  assert.equal(host.adapter.snapshot().deferredFloor ?? null, null);
+  assert.equal(host.adapter.snapshot().bypass?.kind, "technical-fallback");
+
+  const postSave = planChallengeStartRecovery({
+    context: challengeContext(), durableSaved: true, ownsContext: true
+  });
+  assert.equal(postSave.restoreUi, false);
+  assert.equal(postSave.release, "abandon");
+  assert.equal(postSave.safeReload, true, "the owning request keeps the existing safe-reload path");
+
+  const stalePostSave = planChallengeStartRecovery({
+    context: challengeContext(), durableSaved: true, ownsContext: false
+  });
+  assert.equal(stalePostSave.restoreUi, false);
+  assert.equal(stalePostSave.safeReload, false,
+    "a superseded request must not hijack the newer screen with a reload");
+});
+
+test("E20 the production Challenge paths decide ownership before mutating state", () => {
+  assert.ok(LAUNCH_START > 0 && CHALLENGE_WAIT_START > 0, "both production functions exist");
+  // The wait-end path re-checks ownership after the await and classifies the
+  // end before restoring.
+  const stillOwns = CHALLENGE_WAIT_BODY.indexOf("const stillOwns = ownsChallengeStartContext();");
+  const restore = CHALLENGE_WAIT_BODY.indexOf("state.map = context.previousMap");
+  assert.ok(stillOwns > 0, "the wait end re-checks the Challenge ownership predicate");
+  assert.ok(restore > stillOwns, "ownership is decided before the map is restored");
+  assert.ok(CHALLENGE_WAIT_BODY.indexOf("classifyMusicWaitFailure({") > 0,
+    "the wait end uses the production failure classifier");
+  assert.ok(CHALLENGE_WAIT_BODY.indexOf("ownsRequest: stillOwns") > 0);
+  assert.ok(CHALLENGE_WAIT_BODY.indexOf('if (failure.action === "RESTORE")') > 0,
+    "only a current failure may restore");
+  assert.ok(CHALLENGE_WAIT_BODY.indexOf("ownsWait: ownsChallengeStartContext") > 0,
+    "the gate fence and the caller share one ownership predicate");
+
+  // The exception path passes the same ownership into the recovery plan.
+  assert.ok(LAUNCH_BODY.indexOf("ownsContext: active()") > 0,
+    "the exception path gates restoration on the request's own ownership");
+  assert.ok(LAUNCH_BODY.indexOf("planChallengeStartRecovery({") > 0);
 });

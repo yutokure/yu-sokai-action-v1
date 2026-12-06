@@ -15724,6 +15724,12 @@ async function beginChallengeExplorationMusicWait(request, runtime, { deathRegen
   state.screen = "generation";
   render();
   challengeMusicWait = context;
+  // The same ownership predicate decides the gate's completion fence and the
+  // caller's right to restore. It is evaluated before any game state changes
+  // and re-evaluated after the wait so a newer request is never overwritten.
+  const ownsChallengeStartContext = () => challengeMusicWait === context && !context.cancelled
+    && challengePending === request && !request.cancelled && menuNavigationEpoch === request.epoch
+    && state.map === request.map;
   const wait = beginExplorationMusicWait({
     ui: state.generationUi,
     context,
@@ -15739,27 +15745,39 @@ async function beginChallengeExplorationMusicWait(request, runtime, { deathRegen
     mode: "challenge",
     intent,
     requestId: context.requestId,
-    ownsWait: () => challengeMusicWait === context && !context.cancelled
-      && challengePending === request && !request.cancelled && menuNavigationEpoch === request.epoch
-      && state.map === request.map
+    ownsWait: ownsChallengeStartContext
   });
   const musicResult = await wait.result;
+  // Ownership is re-checked after the await, before the map/screen/host phase
+  // is touched. `cancelChallengeMusicWait()` already restored an explicit
+  // cancel, and a superseded request must only release its own recording.
+  const stillOwns = ownsChallengeStartContext();
   if (challengeMusicWait === context) challengeMusicWait = null;
   if (musicResult?.ready !== true) {
     // The wait settled without exploration permission (cancel, stale owner or
-    // bypass failure). The gate already released its ownership; restore the
-    // predecessor exactly and let launchChallenge() dispose the candidate.
-    if (state.map !== context.previousMap) state.map = context.previousMap;
-    if (context.previousGenerationState) restoreFloorGenerationState(context.previousGenerationState);
-    else state.screen = context.previousScreen;
-    musicHostAdapter.setPhase(musicHostPhaseForScreen(state.screen));
-    render();
-    if (!context.cancelled && musicResult?.reason !== "request-cancelled") {
+    // bypass failure). The gate already released its ownership. Classify the
+    // end before changing any game state: only the request that still owns the
+    // game may restore the predecessor. Never dispose the newer map/screen,
+    // change the newer host phase or roll a newer floor back.
+    const failure = classifyMusicWaitFailure({
+      result: musicResult,
+      cancelled: context.cancelled,
+      ownsRequest: stillOwns
+    });
+    if (failure.action === "RESTORE") {
+      // This still-current request failed. The gate released its ownership;
+      // restore the predecessor exactly and let launchChallenge() dispose the
+      // candidate.
+      if (state.map !== context.previousMap) state.map = context.previousMap;
+      if (context.previousGenerationState) restoreFloorGenerationState(context.previousGenerationState);
+      else state.screen = context.previousScreen;
+      musicHostAdapter.setPhase(musicHostPhaseForScreen(state.screen));
+      render();
       showSelectionToast(t("challenge.notice.failed"), 5);
     }
     return Object.freeze({
       ready: false, skipped: false, owner: context.musicOwner, context,
-      outcome: musicResult?.outcome ?? "CANCELLED", reason: musicResult?.reason ?? null
+      outcome: musicResult?.outcome ?? "CANCELLED", reason: musicResult?.reason ?? failure.reason
     });
   }
   return Object.freeze({
@@ -15958,7 +15976,19 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
     // saved Floor must not be rolled back: only the music ownership is
     // released and the host is moved to a safe phase.
     const waitContext = request.waitContext;
-    const recovery = planChallengeStartRecovery({ context: waitContext, durableSaved });
+    // Ownership is decided before the recovery plan touches anything: a request
+    // that was explicitly cancelled (already restored), replaced by a newer
+    // request, or navigated away from must not rewrite the current screen, map
+    // or host phase. The same `active()` contract that gates publication here
+    // gates restoration.
+    const recovery = planChallengeStartRecovery({
+      context: waitContext,
+      durableSaved,
+      // `waitContext.cancelled` means the explicit cancel already restored the
+      // predecessor: planning a second restore would be the double restore the
+      // contract forbids.
+      ownsContext: active() && waitContext?.cancelled !== true
+    });
     if (recovery.cancelWait && waitContext) {
       if (challengeMusicWait === waitContext) challengeMusicWait = null;
       waitContext.cancelled = true;

@@ -115,23 +115,33 @@ export function evaluateDurableMusicSettlement({
 /**
  * The cleanup plan for a Challenge exploration-start exception. It separates
  * "a wait context exists" from "a music owner exists" from "the save is
- * durable", so an exception before startPlayback() still restores the screen
- * that was already switched to the generation view.
+ * durable", and from "this request still owns the game":
+ *
+ * - `ownsContext:false` means an explicit cancel already restored, a newer
+ *   request replaced this one, or the player navigated away. In that case the
+ *   plan must not touch the current UI and must not force the safe-reload
+ *   screen over the newer state; only this request's own recording (wait
+ *   session / music owner) may be released.
+ * - The default is `true` so callers that already know they own the context
+ *   keep the pre-existing contract.
  */
-export function planChallengeStartRecovery({ context = null, durableSaved = false } = {}) {
+export function planChallengeStartRecovery({ context = null, durableSaved = false, ownsContext = true } = {}) {
   if (durableSaved) {
     return Object.freeze({
       cancelWait: Boolean(context),
       release: context?.musicOwner ? "abandon" : "none",
       restoreUi: false,
-      safeReload: true,
+      // The save is durable. Only the request that still owns the game may send
+      // it to the existing safe-reload path; a superseded request must not
+      // hijack the newer screen.
+      safeReload: Boolean(ownsContext),
       reason: "challenge-post-save-error"
     });
   }
   return Object.freeze({
     cancelWait: Boolean(context),
     release: context?.musicOwner ? "cancel" : "none",
-    restoreUi: Boolean(context),
+    restoreUi: Boolean(context) && Boolean(ownsContext),
     safeReload: false,
     reason: context?.musicOwner ? "challenge-start-error" : "challenge-ui-restore"
   });

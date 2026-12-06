@@ -1,4 +1,4 @@
-const RUNTIME_BUILD_ID = "73c04ac33c23d38b2aa5329ddfa99105300c59f3bad7c0574c6ffe28aec308ed";
+const RUNTIME_BUILD_ID = "496ae5c05176176dd44cf5bb447c1b05e61f01dc35abd52ce94460d79a87b582";
 const CACHE_VERSION = `yu-sokai-action-runtime-${RUNTIME_BUILD_ID}`;
 const RUNTIME_FILES = [
   {
@@ -1193,7 +1193,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/exploration-lifecycle.js",
-    "sha256": "72eae1ca805f5f46e91530eb2e41b1546057e86c1c12086cdc37f9650fb2544f",
+    "sha256": "73ff7066a684a44295c3409be80e8ec26d5e157527b6100830cac3d01b96e962",
     "precache": true
   },
   {
@@ -2243,7 +2243,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/main.js",
-    "sha256": "6e0b78384eb337cb9a9ab1572da979b8968fdb29fc818b1fae8a8e0a40c1f86b",
+    "sha256": "d9db3967946fbc85f1800ba09962bfe28235b53a27ca42ee21f5a3a4990c5ff6",
     "precache": true
   },
   {
@@ -4888,7 +4888,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/runtime-release.generated.js",
-    "sha256": "f37c34bf438bfdc9809fef4bd880192ce9c555a1005d95cb6d0dd9c2c9a42b94",
+    "sha256": "be703333d986865235c08508439e1606627dd5a855948a5f0e78d184f5938d43",
     "precache": true
   }
 ];

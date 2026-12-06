@@ -326,9 +326,9 @@ AssertionError: an explicit bypass with a live transition must be accepted
 | P1-01 / P2-01 再試行・自動復帰・確定権限の混同 | RC-02 | `finishHost` と `retryable` を独立化（既定 `retryable:true`。同一フロア再生成だけ明示 false）。ゲート専用 `adapter.autoRecoverFloorPlayback()` を追加し、既存試行の継続／合流／拒否を明示的 outcome で返す。`Boolean({outcome:"CANCELLED"})` を廃止。 | T03/T04/T05/T06/T07/T08/T12/T13、`music-floor-gate` 22/22 | **PASS（自動）** |
 | P1-02 / P1-03 / P1-04 所有権・取消・セッション管理の不整合 | RC-03 | 取消順序を「フェンシング→gate cancel（所有権解放）→前フロア復元→wait確定→フック解放→セッション破棄」に統一。`cancelChallengeMusicWait()` は `musicSession.cancel` より先にセッションを消さない。バイパスは自分の owner の `runEpoch`/`transitionId`/`generationRequestId`/`committedFloorId`/`reservationId`/`floorKey` を live receipt と照合し、`CANCELLED`/`stale-floor-owner` を新所有権として採用しない。チャレンジの `state.floor === 1` 判定を `challengeMusicRunMode()` に置換。 | T10/T11/T16/T17/T18/T21、旧 A-T08/A-T16/A-T17、`music-floor-gate` 22/22 | **PASS（自動）** |
 | P1-05 保存確定と音楽確定の接続不足 | RC-04 | チャレンジ・durable Mugen visit の保存成功後に `settleDeferredFloorAfterCommit()` を接続。`transitionId:null` 固定を撤去し、バイパス結果の `accepted` を確認。保存後の音楽確定失敗は保存済みフロアを巻き戻さず、未確定再生所有権を解放して技術的フォールバック（`kind:"technical-fallback"`）へ。保存済みフロアと音楽フロアキーの不一致も検出。 | T12/T13/T18/T19/T27、`settleDeferredFloorAfterCommit` の単体 | **PASS（自動）** |
-| P2-02 診断ログの寿命・記録契約 | RC-05 | `src/audio3/music-floor-diagnostics.js` を追加。同一試行・段階・理由の連続記録を抑止、最初の失敗をリング外に保持、request/attempt/gateAttempt/playbackRequest を分離、自由文字列はトークン化してパス・URL・トークン様文字列を残さない。ゲートも失敗をフレームごとに記録しない。 | `tests/music-floor-diagnostics.test.mjs` 18/18、T22、`music-floor-gate` 22/22 | **PASS（自動）** |
+| P2-02 診断ログの寿命・記録契約 | RC-05 | `src/audio3/music-floor-diagnostics.js` を追加。同一試行・段階・理由の連続記録を抑止、最初の失敗をリング外に保持、request/attempt/gateAttempt/playbackRequest を分離、自由文字列はトークン化してパス・URL・トークン様文字列を残さない。ゲートも失敗をフレームごとに記録しない。 | `tests/music-floor-diagnostics.test.mjs` 19/19、T22、`music-floor-gate` 22/22 | **PASS（自動）** |
 | P2-03 正式Windows配布の検証ゲート不足 | RC-06 | `Get-IntegrityDistributionDecision` を追加し、official では `blocked` と `unverified` を拒否、development では警告・診断のみ。`Get-IntegrityFindingSummary` は測定不能を `unverified` として `conditional` から分離。`build-all.ps1` の Windows候補 publish は `blocked`/`unverified` で停止し、Android は `not-applicable` として Windows ゲート対象外。release-check は unverified で exit 2。 | PowerShell T23/T24、112 assertions、既存 Low 成果物で `blocked`/exit 1、ready fixture で exit 0 | **PASS（自動）** |
-| RC-07 本番接続を検証する統合テスト | 横断 | 本番と同じ `src/exploration-music-wait.js`・実 `MusicHostAdapter`・実 Audio3・実 gate を通る T01〜T27 を追加。`main.js` も同モジュールを import。 | `tests/v11-music-production-connection.test.mjs` 23/23 | **PASS（自動）** |
+| RC-07 本番接続を検証する統合テスト | 横断 | 本番と同じ `src/exploration-music-wait.js`・実 `MusicHostAdapter`・実 Audio3・実 gate を通る T01〜T27 を追加。`main.js` も同モジュールを import。 | `tests/v11-music-production-connection.test.mjs` 27/27 | **PASS（自動）** |
 
 #### 5.5.2 契約の整理（今回明確化した正本）
 
@@ -435,9 +435,9 @@ source Runtime は `npm run runtime:prepare` で再生成し、managed Runtime �
 #### 5.5.8 候補SHA・台帳SHA・レビュー回数
 
 - 本対応のコード・テスト・Runtime候補SHA: `ac8516b4208cddfa55845d2ef78754cb8f050de0`
-- 本証拠台帳の初回確定コミットSHA: `PENDING_LEDGER_COMMIT`
-- その時点の本証拠台帳ファイルの SHA-256: `PENDING_LEDGER_SHA`
-- 独立セルフレビュー実施回数: **2回**（初回 NOT READY → 修正 → 再レビュー PASS。§5.5.10）
+- 本証拠台帳の初回確定コミットSHA: `523be286861554e48b22e22507a25668052473a3`
+- その時点の本証拠台帳ファイルの SHA-256: `357063f25845e85fd65c5904c422ed059d3451b754030b380ec33faca0206391`
+- 独立セルフレビュー実施回数: **3回**（初回 NOT READY → 修正 → 2回目 PASS → 最終差分の3回目 PASS。§5.5.10）
 - 正式ビルド実行回数: 今回0回 / 累積3回
 
 #### 5.5.9 未解決事項・オーナー実機確認項目
@@ -462,7 +462,7 @@ source Runtime は `npm run runtime:prepare` で再生成し、managed Runtime �
 | P2 | 診断 alert が試行ごとに一度でない / request-attempt相関欠落 | alert を `(requestId, attemptId|gateAttemptId, code)` で一度に。`playbackAttemptId` を追加 |
 | P2 | 自動復帰 CONTINUED / UI拒否理由 / floor照合 / run判定の未検証 | T07b、拒否理由の汎用表示、`floor` 照合、`challengeMusicRunMode` のライフサイクル化を追加 |
 
-2回目は P0-1/P1-1/P1-2/P1-3 と P2 修正を再確認し **PASS**（新規P0/P1なし）。最終差分に対する3回目の限定確認は最終報告に記録する。大規模な設計変更・無制限ループは行っていない。
+2回目は P0-1/P1-1/P1-2/P1-3 と P2 修正を再確認し **PASS**（新規P0/P1なし）。最終差分（`ac8516b`）に対する3回目の限定確認も **PASS**（新規P0/P1・既存ブロッカー再発なし）。大規模な設計変更・無制限ループは行っていない。
 
 ## 6. 保存所有者ごとの互換性マトリクス（P2-03 前回分・Track A/B 後も不変）
 

@@ -16,7 +16,7 @@
 
 | 種類 | SHA / ID | 内容 |
 |---|---|---|
-| 本修正のコード・テスト・Runtime 候補（Track A/B） | **（本コミット）** | 音楽の待機・再試行契約の統合（Track A）と Windows Integrity・起動診断・配布検証（Track B）。Runtime 再封緘済み（§5.3） |
+| 本修正のコード・テスト・Runtime 候補（Track A/B） | `bd982c53e0583d49c55202d60cd24749f747e83f` | 音楽の待機・再試行契約の統合（Track A）と Windows Integrity・起動診断・配布検証（Track B）。Runtime 再封緘済み（§5.3） |
 | 直近の Windows 正式成果物（実機 FAIL・参照専用） | `b73d4583ade5e4fc6a6b7b12a26f72eac34d0bb6` | 起動失敗の原因は**成果物が Low を継承していたこと**（§8.5）。成果物自体は保持し、配布不可と判定する |
 | 第3回外部独立レビュー対象 | `f21559ba29d3fb9151d021c37a259a521ac182d8` | P2-01 ガイド配置キャッシュ / P2-02 高周波性能回帰 / P3-01 性能検証手続き |
 | 前回のコード・テスト候補 | `b73d4583ade5e4fc6a6b7b12a26f72eac34d0bb6`（`fix(ui): invalidate ... (review#3 P2-01)`） | P2-01修正 + 新規回帰テスト + Runtime再封緘 |
@@ -31,8 +31,8 @@
 |---|---|---|
 | source Runtime buildId | `77a843f9a69912c9379f0ce107ad55aa589a9ccffba76fa229510c4dc38e4542` | `9056a68596485ca964b6b72b184f5d6532126aff3bafbdf19f77b34fb81553a3` |
 | source files | 972 | 973 |
-| managed Runtime buildId | `128f2f9b5eada37ccf2f073b51f6a9fa4a215aaebe48f8466770601fb5a92480` | `b6a6992e5b000741889b28aa7275ec2b8e05cb195096c3493e7c4e90b6e00e9` |
-| managed generationId | `53808627176bc16272335cf449c08f377bc7c84f33ab600f1c559597a6d2d8e5` | `7edcc4df69bf73dc43810c442b77fbcf41ce6b4fa72b57f265fa418235a83fa0` |
+| managed Runtime buildId | `128f2f9b5eada37ccf2f073b51f6a9fa4a215aaebe48f8466770601fb5a92480` | `b6a6992e5b000741889b28aa7275ecb2b8e05cb195096c3493e7c4e90b6e00e9` |
+| managed generationId | `53808627176bc16272335cf449c08f377bc7c84f33ab600f1c559597a6d2d8e5` | `6ce9c5e96322f3498a2f4d28e518b9cba349f7bc4b3654d08f50adc1f5642402` |
 | bundled index sha256 | `1b9aac4d…`（68 active + 14 restore-only） | **変更なし**（同一 `1b9aac4d…`、内容不変） |
 
 **docs-only コミットの契約（P3-01）**: 証拠を記録するための docs のみのコミットは Runtime 入力（`src/`・`assets/`・`schemas/`・`legacy-dungeontypes/`）を**変更しない**。したがって台帳 HEAD が進んでも source/managed buildId と成果物は不変で、再ビルドは不要である。本台帳コミット後に `node tools/runtime-release.mjs --check` と `npm run runtime:check` が同じ buildId・`trackedFilesWritten: []` を返すことを確認している。コード候補 SHA（`b73d458`）と台帳 HEAD は区別して記録する。公開・タグ・正式成果物の対象SHAは、オーナーのWindows実機確認後に決定する（今回は公開操作を行わない）。
@@ -282,8 +282,8 @@ AssertionError: an explicit bypass with a live transition must be accepted
 |---|---|---|
 | source Runtime buildId | `77a843f9a69912c9379f0ce107ad55aa589a9ccffba76fa229510c4dc38e4542` | `9056a68596485ca964b6b72b184f5d6532126aff3bafbdf19f77b34fb81553a3` |
 | source files | 972 | 973 |
-| managed Runtime buildId | `128f2f9b5eada37ccf2f073b51f6a9fa4a215aaebe48f8466770601fb5a92480` | `b6a6992e5b000741889b28aa7275ec2b8e05cb195096c3493e7c4e90b6e00e9` |
-| managed generationId | `53808627176bc16272335cf449c08f377bc7c84f33ab600f1c559597a6d2d8e5` | `7edcc4df69bf73dc43810c442b77fbcf41ce6b4fa72b57f265fa418235a83fa0` |
+| managed Runtime buildId | `128f2f9b5eada37ccf2f073b51f6a9fa4a215aaebe48f8466770601fb5a92480` | `b6a6992e5b000741889b28aa7275ecb2b8e05cb195096c3493e7c4e90b6e00e9` |
+| managed generationId | `53808627176bc16272335cf449c08f377bc7c84f33ab600f1c559597a6d2d8e5` | `6ce9c5e96322f3498a2f4d28e518b9cba349f7bc4b3654d08f50adc1f5642402` |
 | bundled MOD index | `1b9aac4d…`（68 active + 14 restore-only） | **変更なし**（同一 `1b9aac4d…`） |
 | releaseId | `824d928f…` | 変更なし |
 
@@ -301,12 +301,15 @@ AssertionError: an explicit bypass with a live transition must be accepted
 |---|---|
 | `npm run runtime:check:source` | PASS（`9056a685…` / 973 files） |
 | `npm run mme:prepare` | PASS（managed `b6a6992e…` を認証・生成） |
-| `npm run runtime:check` | PASS（`b6a6992e…` / generationId `7edcc4df…` / `trackedFilesWritten: []`） |
+| `npm run runtime:check` | PASS（`b6a6992e…` / generationId `6ce9c5e9…` / `trackedFilesWritten: []`） |
 | `npm run schema:check` | PASS（`errors: []`） |
 | `node --test tests/mme-managed-git-verification.test.mjs` | PASS（managed pin 更新のコミット後） |
 | `node --test tests/*.test.mjs`（全体） | **1350 tests / pass 1348 / fail 0 / skipped 2** |
 | `cargo test --lib` | **120 passed / 0 failed / 0 ignored** |
 | `pwsh -File tools/windows-integrity.tests.ps1` | **87 assertions PASS** |
+| `npm run runtime:audit` | PASS（`errors: []`、`tauri-dist` / `tauri-dist-windows` とも `9056a685…`） |
+| `node work/dsr/review3/server-gate.mjs` | **12/12 PASS**（`ok:true` / 起動 19,308ms / pin `b6a6992e…` / §9） |
+| `node tools/validate-assets.mjs` / `validate-audio-assets.mjs` / `validate-tile-atlases.mjs` | PASS（0 error / 0 warning、audio 32 files 50.94MB、tile entries 14） |
 
 ## 6. 保存所有者ごとの互換性マトリクス（P2-03 前回分・Track A/B 後も不変）
 
@@ -566,6 +569,9 @@ WebView2 は正常起動して 910 ファイルを書くため、**Low である
 |---|---|
 | `cargo test --lib`（最終ソース） | **120 passed / 0 failed / 0 ignored**（追加22件を含む） |
 | `pwsh -File tools/windows-integrity.tests.ps1` | **87 assertions PASS** |
+| `npm run runtime:audit` | PASS（`errors: []`、`tauri-dist` / `tauri-dist-windows` とも `9056a685…`） |
+| `node work/dsr/review3/server-gate.mjs` | **12/12 PASS**（`ok:true` / 起動 19,308ms / pin `b6a6992e…` / §9） |
+| `node tools/validate-assets.mjs` / `validate-audio-assets.mjs` / `validate-tile-atlases.mjs` | PASS（0 error / 0 warning、audio 32 files 50.94MB、tile entries 14） |
 | `tools/windows-release-integrity-check.ps1`（既存 `b73d458`） | `integrity_verdict=blocked` / blocking 2 / warning 1 / **exit 1**（意図どおり） |
 | スモーク実走 | `dist` Low EXE = `FAIL`（window_vanished_at 1.1, owned 0）／同一SHA ラベルなし = `PARTIAL`（owned 6, 正常終了 0）／新デバッグビルド = `PARTIAL_S3_S4_UNVERIFIED`（S1/S2/S5 PASS） |
 | デバッグビルド実走 | `startup.log` に `stage=environment` / `stage=integrity`（`process=medium image_label=none`）/ `tauri-build` / `tauri-setup` / `event-loop` / `window` / `shutdown` を確認 |
@@ -604,6 +610,12 @@ WebView2 は正常起動して 910 ファイルを書くため、**Low である
 | 12 | 固定世代・取得元の混在なし（runtime/release/prepared/catalog同一世代） | PASS |
 
 **12/12 PASS**（`work/dsr/review4/server-gate.txt`）。Runtime世代が `128f2f9b…` に変わったため、既存ゲートを最新候補で再実行した（新しい検証基盤は作っていない）。
+
+**Track A/B 後の再実行（2026-12-06 第2次）**: managed generation が `6ce9c5e9…`（runtime `b6a6992e…`）に変わったため、
+同一ゲートを再実行した。**`{"ok":true,"checks":12,"failed":[],"startupMs":19308}` / 12/12 PASS**。
+`served = release = prepared = pin = b6a6992e…`、catalog は 82 records（68 active + 14 restore-only）で
+コミット済み index（`1b9aac4d…`）と byte-identical、管理配布32パッケージの mismatch なし、
+固定世代の混在なし。**同梱MOD 68+14 の配布契約は不変**であることを実サーバー経路で確認した。
 
 ### キャッシュと更新契約の整理
 
@@ -707,5 +719,5 @@ WebView2 は正常起動して 910 ファイルを書くため、**Low である
 | `b73d458` | **第3回P2-01**: ガイド配置計画の依存表キャッシュ・music-effect可視ページ・新規回帰テスト・Runtime再封緘（source `77a843f9…` / managed `128f2f9b…`） |
 | `6e2bc32` | 台帳の赤/緑件数とスモーク観測方法の明確化（docsのみ） |
 | （本コミット） | **P0-01 起動障害対応**: 起動診断（`startup_diagnostics.rs`）・`lib.rs` の起動段階記録と無言panicの可視化・監視タイマー・S0〜S5スモーク（`tools/windows-launch-smoke.ps1`）・インシデント記録と台帳更新。**同梱MOD/Runtime入力は不変** |
-| （本コミット） | **Track A**: 共通フロア音楽待機ゲート（`src/audio3/floor-music-gate.js`）、Adapter/Audio3 の明示再試行契約、チャレンジの音楽準備ゲート、構造化診断、A-T01〜A-T18 の22テスト。**Track B**: 起動診断（Integrity/session）、監視の自動強制終了撤回、ログ品質、スモーク判定、配布 Integrity ゲート（Low 継承を配布不可と判定）、Rust 22テスト。Runtime 再封緘（source `9056a685…` / managed `b6a6992e…`）。**同梱MOD/Runtime入力の内容は不変** |
+| `bd982c5` | **Track A**: 共通フロア音楽待機ゲート（`src/audio3/floor-music-gate.js`）、Adapter/Audio3 の明示再試行契約、チャレンジの音楽準備ゲート、構造化診断、A-T01〜A-T18 の22テスト。**Track B**: 起動診断（Integrity/session）、監視の自動強制終了撤回、ログ品質、スモーク判定、配布 Integrity ゲート（Low 継承を配布不可と判定）、Rust 22テスト。Runtime 再封緘（source `9056a685…` / managed `b6a6992e…`）。**同梱MOD/Runtime入力の内容は不変** |
 | （本台帳コミット） | 証拠台帳・インシデント記録・PR本文の更新（docsのみ。コードとRuntimeは上記コミットで確定） |

@@ -3,7 +3,8 @@
 - 対象: Yuソーカイアクション v1.1.0（Distribution & Stability Release）
 - 正本: [v1.1 マスタープラン](V1_1_MASTER_PLAN.md)
 - 対象ブランチ: `feat/v1.1-dsr` / PR #6
-- 更新: 2026-12-06 第5次（**第6回外部独立レビュー P1-01/P2-01 対応・第4回 Windows 正式ビルド成功**: Challenge待機異常終了の所有権ゲート、保存後復旧、E15〜E20、Runtime再封緘 source `661c0df2…` / managed `7b09a253…`、正式成果物 `eb14bff` の Integrity `ready`、起動スモーク S0/S1/S2/S5 PASS・S3/S4 UNVERIFIED。§5.7 / §8.6）
+- 更新: 2026-12-06 第6次（**v1.1 追加修正: 方法2 音源先行取得 + 正式版開発者コンソール**。候補 `e56950c`、Windows正式ビルド成功・Integrity `ready`。§14）
+- 前回更新: 2026-12-06 第5次（**第6回外部独立レビュー P1-01/P2-01 対応・第4回 Windows 正式ビルド成功**: Challenge待機異常終了の所有権ゲート、保存後復旧、E15〜E20、Runtime再封緘 source `661c0df2…` / managed `7b09a253…`、正式成果物 `eb14bff` の Integrity `ready`、起動スモーク S0/S1/S2/S5 PASS・S3/S4 UNVERIFIED。§5.7 / §8.6）
 - 前回更新: 2026-12-06 第4次（**第5回外部独立レビュー対応**: 異常終了の既存復元経路への接続・Challenge例外・保存後音楽状態・保存待機中の所有権保護・E01〜E14。§5.6）。第4回対応は §5.5、Track A/B の初回統合は §5.2 / §8.5
 - 前回更新: 2026-12-06 第2次（**Track A: 音楽読み込み・探索開始の統合**（§5.2）、**Track B: Windows Integrity 原因確定と起動診断・配布基盤の修正**（§8.5））。インシデント記録は §15〜§16 を追加
 - 前回更新: 2026-12-06 第1次（オーナー実機確認 FAIL による判定失効・P0-01 起動障害の調査と起動診断/スモーク修正。§8.4）
@@ -19,7 +20,8 @@
 
 | 種類 | SHA / ID | 内容 |
 |---|---|---|
-| **第6回レビュー対応の最終候補（本ビルド対象）** | `eb14bffc995431010a08242b548b5fb2deb050a5` | Challenge音楽待機の異常終了を所有権で分類し、古い要求による画面/マップ/ホスト位相/音楽所有権の上書きを禁止。保存後復旧の所有権も修正。E15〜E20。Runtime 再封緘済み（§5.7）。**Windows正式成果物の対象SHA** |
+| **v1.1 追加修正の最終候補（本ビルド対象）** | `e56950cab5683996e70074c2c8d89ca654cd73e6` | 方法2（音源先行取得→ワールド生成→遷移コミット後の新規再生試行）と正式版 DevTools。`retry` の新試行化、旧予約/ゲート/WAITING 保持の撤去、挑戦/MME/ムゲン/BlockDim の共通化。Runtime 再封緘（§14）。**Windows正式成果物の対象SHA** |
+| 第6回レビュー対応の最終候補（前候補） | `eb14bffc995431010a08242b548b5fb2deb050a5` | Challenge音楽待機の異常終了を所有権で分類し、古い要求による画面/マップ/ホスト位相/音楽所有権の上書きを禁止。保存後復旧の所有権も修正。E15〜E20。Runtime 再封緘済み（§5.7）。**旧Windows正式成果物の対象SHA** |
 | 第6回レビュー1回目修正候補（履歴） | `cf618b1d97b9d36a964df08e62452b48a493a2e5` | 初回修正。独立セルフレビューで P1-1（公開後復旧の所有権）を検出し `eb14bff` で修正。ビルド#1は成功したが成果物は差し替え（§8.6） |
 | 第5回レビュー対応のコード・テスト・Runtime 候補（異常系接続） | `10ac9e99b283f64b2c3333386ee9d3d48efd280b` | 異常終了の既存復元経路への接続、Challenge例外の外側復元、保存後音楽状態の確認、保存待機中の所有権保護、E01〜E14。Runtime 再封緘済み（§5.6） |
 | 第4回レビュー対応のコード・テスト・Runtime 候補（Track A/B接続契約） | `ac8516b4208cddfa55845d2ef78754cb8f050de0` | 完了通知・再試行/自動復帰/所有権・保存後音楽確定・診断・Windows配布ゲートの統合修正。Runtime 再封緘済み（§5.5）。第5回レビューの対象 |
@@ -45,6 +47,8 @@
 第5回レビュー対応（`10ac9e9`）のRuntime: source `73c04ac3…` / **978 files**、managed `3d6e4abd…`、generationId `2aeed0e2…`。同梱MOD index `1b9aac4d…` は不変。
 
 第6回レビュー対応（`eb14bff`）のRuntime: source `661c0df21f493ec39db49e6b266f9b4253ee5f0fec9a9dbf3a29fd1e59672075` / **978 files**、managed `7b09a253940863e08867370600a09e60cd88b55a1fe81fcdc0ab2fef7e3b1eca`、generationId `6fc870d93d2f50be44a459289481328c538e99e9ad41d6b75fba19aa9d35991c`。同梱MOD index `1b9aac4d…`（68 active + 14 restore-only）と `modSetHash 383f818d…` は不変。`distribution.v1.json` の managed pin も同値へ更新した（pin assert は無効化していない）。
+
+v1.1 追加修正（`e56950c`）のRuntime: source `32da2eabd33bd03d108ab5498a6d4320c7e0dad21057a545b4772b916208cd2c` / **979 files**、managed `6e5510d9b162b99dcf19a285c75fe377faf92f8f385a25ff411aa86198547a1e`、generationId `4ebd024341d2bfbdbe961c57e8aae88aac3fd7f401a451404f44e20bda840137`。同梱MOD index `1b9aac4d…`（68 active + 14 restore-only）と `modSetHash 383f818d…` は不変。§14 を参照。
 
 **docs-only コミットの契約（P3-01）**: 証拠を記録するための docs のみのコミットは Runtime 入力（`src/`・`assets/`・`schemas/`・`legacy-dungeontypes/`）を**変更しない**。したがって台帳 HEAD が進んでも source/managed buildId と成果物は不変で、再ビルドは不要である。本台帳コミット後に `node tools/runtime-release.mjs --check` と `npm run runtime:check` が同じ buildId・`trackedFilesWritten: []` を返すことを確認している。コード候補 SHA（`b73d458`）と台帳 HEAD は区別して記録する。公開・タグ・正式成果物の対象SHAは、オーナーのWindows実機確認後に決定する（今回は公開操作を行わない）。
 
@@ -1203,3 +1207,90 @@ Preflight: Node/cargo/Tauri CLI/バージョン1.1.0/x86_64-pc-windows-msvc/`CAR
 | （本コミット） | **P0-01 起動障害対応**: 起動診断（`startup_diagnostics.rs`）・`lib.rs` の起動段階記録と無言panicの可視化・監視タイマー・S0〜S5スモーク（`tools/windows-launch-smoke.ps1`）・インシデント記録と台帳更新。**同梱MOD/Runtime入力は不変** |
 | `bd982c5` | **Track A**: 共通フロア音楽待機ゲート（`src/audio3/floor-music-gate.js`）、Adapter/Audio3 の明示再試行契約、チャレンジの音楽準備ゲート、構造化診断、A-T01〜A-T18 の22テスト。**Track B**: 起動診断（Integrity/session）、監視の自動強制終了撤回、ログ品質、スモーク判定、配布 Integrity ゲート（Low 継承を配布不可と判定）、Rust 22テスト。Runtime 再封緘（source `9056a685…` / managed `b6a6992e…`）。**同梱MOD/Runtime入力の内容は不変** |
 | （本台帳コミット） | 証拠台帳・インシデント記録・PR本文の更新（docsのみ。コードとRuntimeは上記コミットで確定） |
+
+## 14. v1.1 追加修正（2026-12-06）: 方法2音楽読み込み・正式版開発者コンソール
+
+- コード・テスト・Runtime候補: **`e56950cab5683996e70074c2c8d89ca654cd73e6`**
+- ブランチ: `feat/v1.1-dsr`
+- 判定: **実装・自動検証・Windows正式ビルドまで完了。Windows実機確認・マージ・公開はオーナー判断。**
+- **音楽問題の完全解決は宣言しない。** 模擬バックエンドの成功は実再生成功の代用にしない。実機で階段・再試行・取消・連続階層を確認するまで v1.1 の正式リリース完了とはしない。
+
+### 14.1 方法2（音源先行取得 → ワールド生成 → 再生試行）
+
+| フェーズ | 実装 | 開始・所有権 |
+|---|---|---|
+| A 音源先行取得 | `MusicPlayerRuntime.prefetchFloorNavigationSource()` が候補曲のソースだけを解決し、reservation に保持。識別情報・アクセス・ネイティブ stream 情報・URL を取得する。デコード/全読み込みは行わない。 | ワールド生成前。`prefetchTask` は reservation が所有。30秒の独立期限。再生試行・60秒期限・WAITING は作らない。 |
+| B ワールド生成 | `startFloorGeneration()` は A を待たずに `createFloor()` を実行。A の失敗は生成を止めない。 | 生成は `requestId` とプレトリガの transition にだけ従属。 |
+| C 再生試行 | 遷移コミット後、`commitFloorNavigationReservation()` が新しい `playCurrent()` を開始。取得済み source は `takePrefetchedSource()` で一度だけ消費。未完了なら `prefetchTask` を引き継ぎ、失敗/期限切れなら新規解決。 | 新しい `playRequestSequence`、新しい 60秒期限、新しい `OperationScope`。旧 pending・旧期限・旧 WAITING は引き継がない。 |
+| 再試行 | `retryFloorPlayback()` は既存 pending を必ずフェンスし、`startCommittedFloorPlayback()` で新試行 ID/期限を発行。 | 再合流なし。連打は 1 つの新試行タスクに合流（古い試行への合流ではない）。 |
+
+- 主な変更ファイル: `src/audio3/music-player.js`, `src/audio3/music-host-adapter.js`, `src/audio3/floor-music-gate.js`, `src/exploration-music-connection.js`, `src/main.js`, `src/learning/comparisons/audio.js`。
+- 共通化: 通常出撃、階段（次階層/次ワールド）、再開、MME、ムゲンジゲン、BlockDim、Challenge（通常/混合）が同じ prefetch/wait/commit/retry 契約を通る。Challenge は候補ワールド生成後に A を開始し、待機中は従来どおり 3 秒で標準BGM開始を選べる。
+- 旧方式から削除: `prepareFloorNavigationReservation`、`prepareFloorTransition`、`ensureFloorMusicReady`、`awaitingMusic`、`generationGate`/`generationCommitGate`/`preparationSignal`、`preparedOutcome`、フロア用 `waitForHostPlayback` 予約、`performFloorRetry` の JOINED/旧期限再利用、ゲートの旧試行への `joined` 合流。`waitForHostPlayback` 自体は手動再生など別経路のため維持。
+- 診断: `source-prefetch-start/ready/failed/cancelled/consumed`、`worldgen-start/complete/failed`、`playback-attempt-observed`（requestId/attemptId/deadlineAt）、`attempt-timeout`、`retry-started`、`cancelled`、`late-completion-rejected`、`bypassed`。Console には境界イベントだけを出し、per-frame 行は出さない。`__YU_SOKAI_DIAGNOSTICS__.musicFloor()` で DevTools から取得できる。
+
+### 14.2 正式版開発者コンソール
+
+- `src-tauri/Cargo.toml`: `tauri = { version = "2.11.3", features = ["protocol-asset", "devtools"] }`。
+- `src-tauri/src/developer_console.rs`: 引数なし `open_developer_console`（`cfg(desktop)` のみ `open_devtools()`）。ファイル/I/O 権限を追加しない。
+- `src-tauri/src/lib.rs`: コマンド登録のみ。
+- `src/developer-console.js` + `src/main.js`: Tauri desktop 判定時だけ capture-phase `Ctrl+Shift+I` を登録。ブラウザ/Android は listener も IPC もなし。起動時自動表示なし。ゲームの `I` キー操作へ漏れないよう `preventDefault` + `stopPropagation`。CSP・asset protocol・IPC 権限は不変。
+- `cargo tree -e features` で `tauri feature "devtools"` / `tauri-runtime-wry` / `wry` の有効化を確認。
+- 文書: `docs/player/FAQ.md`（開き方、Console/Network、個人情報・貼り付け注意）、`docs/player/KNOWN_ISSUES.md`、`docs/DEVELOPMENT.md`。日本語を正本とし、HTML電子説明書の全10言語で fallback として配布する既存方針に従う。
+
+### 14.3 検証
+
+| 検証 | 結果 |
+|---|---|
+| 全JS `node --test tests/*.test.mjs` | **1442 tests / pass 1440 / fail 0 / skipped 2**（46.3s） |
+| `tests/v11-method2-music-prefetch.test.mjs`（新規） | **31/31 PASS**（20要求ケース + 境界ケース + 本番配線） |
+| `tests/v11-developer-console.test.mjs`（新規） | **7/7 PASS**（gesture、desktop/Android 判定、入力欄、IPC fallback、Cargo/コマンド配線） |
+| 既存音楽スイート（floor-gate / host-scenarios / lifecycle / navigation / hardening review / production-connection） | **PASS**（旧 prepare/WAITING/JOINED 前提は方法2の契約へ更新） |
+| Rust `cargo test --lib` | **120 passed / 0 failed** |
+| Rust 統合 `windows_embedded_assets` | **1 passed** |
+| `npm run runtime:check:source` | PASS（source `32da2eab…` / 979 files） |
+| `npm run runtime:check` | PASS（managed `6e5510d9…` / generation `4ebd0243…` / `trackedFilesWritten: []`） |
+| `npm run runtime:audit` | PASS（errors `[]`、staged buildId `32da2eab…` 一致） |
+| `npm run schema:check` / assets / audio / tile validators | PASS（`npm test` 内で exit 0） |
+| 独立セルフレビュー（サブエージェント2体） | 方法2レビュー: P0なし。P1 4件（Challenge提案の後始末、bypass/OFF/床終了時の prefetch 解放）を修正。テストレビュー: P0 2件・P1 9件を反映（新期限の実測、Challenge生成の非ブロック化、外部 pending、取消後再入場、OFF中の取消、URL revoke、modal所有権、Android predicate 等） |
+
+時間依存テストは仮想時計（`HostClock` / `FakeMonotonicClock`）と制御可能な resolver を使用し、実際の 60秒/30秒待機は行っていない。
+
+### 14.4 Windows正式ビルド・成果物
+
+- ビルド場所: `C:\Users\youmi\ysa-build\e56950c`（Low を継承しない。`CARGO_TARGET_DIR=C:\Users\youmi\.cargo-target`）
+- Preflight: `-WindowsOnly -Preflight -CandidateSha e56950c…` → PASS
+- 本ビルド: `-WindowsOnly -CandidateSha e56950c…` → **成功（exit 0）**、所要 **17分15秒**（`build.json`: 08:51:43Z→09:08:58Z）
+- Integrity: **`ready`**（`distribution_allowed=True`、ビルド環境 Medium、成果物/親ディレクトリとも mandatory label なし、MOTW なし、Low 継承なし）
+- `build.json`: `candidateSha e56950c…` / `version 1.1.0` / `runtimeBuildId 32da2eab…` / `bundledIndexSha256 1b9aac4d…`
+
+| 成果物 | bytes | SHA-256 |
+|---|---:|---|
+| `Yu-Sokai-Action-v1.1.0-windows-x64.exe` | 415,100,416 | `c01e7822bcf318c740db0240c2d0c2dd328def9690fd638e5e61e33aea0e2f69` |
+| `Yu-Sokai-Action-v1.1.0-windows-x64-setup.exe` | 403,249,460 | `26f093943a4a43e976f1a4185c2fc8a165a5ba411fadf105546da85741f1f553` |
+| `Yu-Sokai-Action-v1.1.0-manual.zip`（再生成） | 4,538,188 | `cf9d2ca2e0c638d87774ebeb96af161f94e18d419cd9d642e111db7a077536d8` |
+
+- 絶対パス: `C:\Users\youmi\ysa-build\e56950c\dist\frp\v1.1.0\e56950cab5683996e70074c2c8d89ca654cd73e6\windows\`
+- `SHA256SUMS.txt` を上記4ファイル（`build.json` 含む）で再作成し、全件一致を再検証。
+- 実機確認用コピー: `C:\Users\youmi\OneDrive\デスクトップ\Yu-Sokai-Action-v1.1.0-e56950c-windows-x64.exe`（SHA-256 一致）
+- 旧成果物 `eb14bff` は `C:\Users\youmi\ysa-build\artifacts\eb14bff\windows\` に退避して保持（ハッシュ再検証済み）。旧 `cf618b1` ビルドワークスペースは退避後に削除。
+- 起動スモーク・実機プレイ・受け入れは**未実施**（オーナー実施）。DevTools の実表示・階段実再生も未確認。
+
+### 14.5 ストレージ整理（2026-12-06）
+
+| 対象 | 判断 | 削減 |
+|---|---|---:|
+| `work/g16-managed-runtime/generations` の旧11世代 | 現行 `4ebd0243…` と前回正式 `6fc870d9…` 以外を削除 | 約 8.25 GB |
+| 上記のうち `ed34…`（pin更新途中の世代） | 削除 | 0.75 GB |
+| `src-tauri/target/debug` | 正式ビルドは `C:\Users\youmi\.cargo-target` を使用。再生成可能な debug キャッシュのみ削除 | 30.86 GB |
+| `C:\Users\youmi\ysa-build\cf618b1` | 旧成果物を `artifacts/eb14bff` へ退避後に削除 | 約 6.48 GB |
+| Release キャッシュ `.cargo-target` / managed Runtime / 同梱MOD / 144World / node_modules / セーブ / ソース | **保持** | — |
+
+C: 空き容量は整理後 **87.98 GB**。旧成果物・前回 managed Runtime・release キャッシュを保持し、セーブデータ・ユーザーデータ・ソースは削除していない。
+
+### 14.6 残件・未検証
+
+- **Windows実機**: 階段（通常/連続/取消→再入場）、再試行ボタンの新試行化、待機が永続しないこと、Challenge の標準BGM開始→後切り替え、MME/ムゲンジゲン/BlockDim、音楽OFF、手動曲送り、DevTools の `Ctrl+Shift+I` 実表示。
+- **DevTools**: 正式 exe での実表示、WebView2 標準ショートカットとの二重表示有無、入力欄フォーカス時の挙動（仕様として消費する）、Android/ブラウザで無効であること。
+- 音源先行取得は resolve/access までで、デコード・先読みバッファは行わない。実機の NAS/asset protocol で初回読み込みがなお遅い場合は、その段階を新しい `[Yuソーカイ][music]` ログで特定する。
+- 実機ログが揃うまで、音楽読み込み問題の完全解決・v1.1 正式リリース完了は宣言しない。

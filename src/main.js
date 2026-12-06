@@ -521,9 +521,10 @@ import { createMusicHostAdapter, musicControlOutcome, musicControlOutcomeMessage
 import { createFloorMusicGate, FLOOR_MUSIC_DECISION_DELAY_MS } from "./audio3/floor-music-gate.js";
 import { createMusicFloorDiagnosticLog } from "./audio3/music-floor-diagnostics.js";
 import {
-  challengeMusicRunMode, settleDurableExplorationMusic, shouldBeginChallengeMusicRun
+  challengeMusicRunMode, settleDurableExplorationMusic
 } from "./exploration-music-wait.js";
 import {
+  abortChallengeMusicTransition, beginChallengeMusicTransition, confirmChallengeMusicTransition,
   createChallengeFloorMusicStarter, createFloorMusicStarter, createGameExplorationMusicWait, explorationMusicWaitPolicy
 } from "./exploration-music-connection.js";
 import {
@@ -15655,11 +15656,20 @@ async function readChallengeProfile(extraKeys = []) {
 /**
  * Challenge exploration start shares the normal Floor music contract.
  *
- * The candidate Runtime already describes the destination Floor, so music
- * ownership, the playback attempt and the readiness wait can all happen
- * before the durable Challenge commit. A cancel at this stage therefore
- * cannot leave a permanently advanced Floor, a spent reward or a broken lock:
- * only the private candidate and the (cancellable) music ownership exist.
+ * Method 2 order is the same as a normal departure:
+ *
+ *   1. the request and the music run ownership are established,
+ *   2. the provisional transition is proposed and only the candidate source is
+ *      prefetched (Phase A),
+ *   3. the candidate world is generated (Phase B), without waiting for A,
+ *   4. the generated Floor identity is associated with the same transition,
+ *   5. the transition commits and a new playback attempt starts (Phase C),
+ *   6. the common wait grants exploration, then the durable Challenge commit
+ *      and publication follow.
+ *
+ * A cancel before the durable Challenge commit therefore cannot leave a
+ * permanently advanced Floor, a spent reward or a broken lock: only the private
+ * candidate and the (cancellable) music ownership exist.
  */
 function challengeFloorMusicKey(slots = {}) {
   return `${slots.entryMode}:${slots.world}:${slots.dungeon}:${slots.floor}:${slots.seed}`;
@@ -15732,7 +15742,17 @@ function cancelChallengeMusicWait(reason = "challenge-cancelled") {
   return true;
 }
 
-async function beginChallengeExplorationMusicWait(request, runtime, { deathRegeneration = false } = {}) {
+/**
+ * Method 2 Phase A for Challenge: establish the music run and the provisional
+ * transition ownership, then start only the source prefetch.
+ *
+ * Called before the candidate world is generated. The final `floorKey` is not
+ * available yet for a mixed visit (its seed is drawn during generation), so
+ * the transition is proposed with the already known destination Floor and the
+ * generated identity is associated by `finalizeChallengeMusicPreparation()`.
+ * Nothing here waits for the source and no playback attempt/deadline exists.
+ */
+function beginChallengeMusicPreparation(request, { deathRegeneration = false, floor = null } = {}) {
   const context = {
     requestId: ++floorGenerationRequestId,
     kind: "challenge-music",
@@ -15741,8 +15761,15 @@ async function beginChallengeExplorationMusicWait(request, runtime, { deathRegen
     previousScreen: state.screen,
     previousMap: state.map,
     musicOwner: null,
-    cancelled: false
+    cancelled: false,
+    musicTransition: null
   };
+  // Phase A now runs before world generation. Record the phase the player came
+  // from so a cancel during generation can restore it; `beginRun()` sets the
+  // host to "transition" and the proposal's own returnPhase would preserve
+  // that transient phase.
+  const previousHost = musicHostAdapter.snapshot();
+  context.previousHostPhase = previousHost.hostPhase ?? null;
   request.generationScreen = true;
   request.waitContext = context;
   const runDecision = challengeMusicRunMode({
@@ -15750,40 +15777,71 @@ async function beginChallengeExplorationMusicWait(request, runtime, { deathRegen
     screen: request.screen,
     deathRegeneration
   });
-  if (deathRegeneration) {
-    context.musicRun = runDecision;
-    return Object.freeze({ ready: true, skipped: true, owner: null, context, outcome: "REUSED" });
-  }
+  context.musicRun = runDecision;
+  if (runDecision === "reuse") return context;
   // The run lifecycle, not the pre-commit Floor number, decides whether this
   // is a new music run. A 1F -> 2F transition keeps the run; a new departure,
   // a resume, a non-playing origin or a post-cancel re-departure opens one.
-  context.musicRun = runDecision;
-  if (shouldBeginChallengeMusicRun({ hasActiveRun: Boolean(challengeRun), screen: request.screen })) {
-    musicHostAdapter.beginRun();
-  }
-  const slots = runtime.slots;
-  const musicKey = challengeFloorMusicKey(slots);
-  context.musicKey = musicKey;
-  const musicFloor = Number.isFinite(Number(slots.floor)) ? Number(slots.floor) : null;
-  const runEpoch = musicHostAdapter.snapshot().runEpoch;
-  const intent = runDecision === "continue" ? "next-floor" : "launch";
-  // Method 2 Phase A for Challenge too: propose the transition and prefetch
-  // only the source. The world candidate was already generated by the caller;
-  // no playback attempt exists until the gate commits below.
-  const musicProposal = musicHostAdapter.proposeFloorTransition({
-    source: "challenge",
-    intent,
-    floorKey: musicKey,
-    floor: musicFloor,
+  if (runDecision === "new") musicHostAdapter.beginRun();
+  context.musicRunEpoch = musicHostAdapter.snapshot().runEpoch;
+  context.intent = runDecision === "continue" ? "next-floor" : "launch";
+  // The production Phase A call sequence is shared with the connection tests.
+  context.musicTransition = beginChallengeMusicTransition({
+    adapter: musicHostAdapter,
+    floor,
+    intent: context.intent,
     generationRequestId: context.requestId
   });
-  if (musicProposal?.transitionId != null) {
-    musicHostAdapter.prefetchFloorTransition(musicProposal.transitionId, {
-      floorKey: musicKey,
-      floor: musicFloor
-    });
+  context.musicProposalTransitionId = context.musicTransition?.transitionId ?? null;
+  return context;
+}
+
+/**
+ * Method 2 Phase B/C boundary: associate the final generated Floor identity
+ * with the transition that Phase A already owns.
+ *
+ * An already ready/pending Phase A source read is reused; a failed/cancelled
+ * read may be resolved again by Phase C. No playback attempt is created here.
+ */
+function finalizeChallengeMusicPreparation(context, runtime) {
+  if (!context || context.musicRun === "reuse" || !context.musicTransition) return context;
+  const slots = runtime?.slots ?? {};
+  const musicKey = challengeFloorMusicKey(slots);
+  const slotsFloor = typeof slots.floor === "number" && Number.isFinite(slots.floor) ? slots.floor : null;
+  const musicFloor = slotsFloor ?? context.musicTransition.floor;
+  context.musicKey = musicKey;
+  context.musicFloor = musicFloor;
+  context.musicTransition = confirmChallengeMusicTransition(context.musicTransition, {
+    adapter: musicHostAdapter,
+    floorKey: musicKey,
+    floor: musicFloor
+  });
+  return context;
+}
+
+async function beginChallengeExplorationMusicWait(context, runtime, { deathRegeneration = false } = {}) {
+  if (!context?.pending) throw new TypeError("Challenge music wait requires its preparation context");
+  const request = context.pending;
+  const musicRun = context.musicRun ?? challengeMusicRunMode({
+    hasActiveRun: Boolean(challengeRun),
+    screen: request?.screen ?? state.screen,
+    deathRegeneration
+  });
+  if (deathRegeneration || musicRun === "reuse") {
+    return Object.freeze({ ready: true, skipped: true, owner: null, context, outcome: "REUSED" });
   }
-  context.musicProposalTransitionId = musicProposal?.transitionId ?? null;
+  // Phase C: the candidate world exists, so its final Floor identity can be
+  // associated with the Phase A transition. The commit below is the first
+  // point a playback attempt (and its 60-second deadline) can exist.
+  finalizeChallengeMusicPreparation(context, runtime);
+  const slots = runtime.slots;
+  const musicKey = context.musicKey ?? challengeFloorMusicKey(slots);
+  context.musicKey = musicKey;
+  const slotsFloor = typeof slots.floor === "number" && Number.isFinite(slots.floor) ? slots.floor : null;
+  const musicFloor = typeof context.musicFloor === "number" && Number.isFinite(context.musicFloor)
+    ? context.musicFloor : slotsFloor;
+  const runEpoch = context.musicRunEpoch ?? musicHostAdapter.snapshot().runEpoch;
+  const intent = context.intent ?? (musicRun === "continue" ? "next-floor" : "launch");
   const startPlayback = createChallengeFloorMusicStarter({
     adapter: musicHostAdapter,
     runEpoch,
@@ -15791,8 +15849,14 @@ async function beginChallengeExplorationMusicWait(request, runtime, { deathRegen
     floor: musicFloor,
     requestId: context.requestId,
     intent,
-    handoffTransitionId: musicProposal?.transitionId ?? null,
-    onOwner: owner => { context.musicOwner = owner; }
+    handoffTransitionId: context.musicTransition?.transitionId ?? context.musicProposalTransitionId ?? null,
+    onOwner: owner => {
+      context.musicOwner = owner;
+      // If Phase A could not propose (edge case), the starter creates the
+      // Phase C proposal. Keep the cleanup handle on the transition that is
+      // actually owned.
+      if (owner?.transitionId != null) context.musicProposalTransitionId = owner.transitionId;
+    }
   });
   const label = t("travel-display.preparing-audio");
   const waitPolicy = explorationMusicWaitPolicy({ challenge: true, intent });
@@ -15832,7 +15896,9 @@ async function beginChallengeExplorationMusicWait(request, runtime, { deathRegen
     } catch (error) {
       // A wait that never opened must not leave the Phase A proposal or its
       // prefetched source behind. The outer Challenge recovery owns the UI.
-      musicHostAdapter.abortFloorTransition(musicProposal?.transitionId, "challenge-wait-error");
+      abortChallengeMusicTransition(context.musicTransition, {
+        adapter: musicHostAdapter, reason: "challenge-wait-error"
+      });
       throw error;
     }
   })();
@@ -15846,7 +15912,9 @@ async function beginChallengeExplorationMusicWait(request, runtime, { deathRegen
     // No playback owner was published. Release a proposal that never reached
     // a commit (a committed transition is already absent from the proposal
     // map, so this is a no-op there).
-    musicHostAdapter.abortFloorTransition(context.musicProposalTransitionId, "challenge-wait-not-ready");
+    abortChallengeMusicTransition(context.musicTransition, {
+      adapter: musicHostAdapter, reason: "challenge-wait-not-ready"
+    });
     // The wait settled without exploration permission (cancel, stale owner or
     // bypass failure). The gate already released its ownership. Classify the
     // end before changing any game state: only the request that still owns the
@@ -15898,6 +15966,15 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
   // post-save ownership must be checked against this reference.
   let publishedMap = null;
   let durableSaved = false;
+  // A Challenge cancel during the candidate generation must release the Phase A
+  // transition immediately; the finally block below is the second fence.
+  const abortChallengeMusicPreparation = () => abortChallengeMusicTransition(request.waitContext?.musicTransition, {
+    adapter: musicHostAdapter,
+    reason: "challenge-cancelled",
+    restorePhase: request.waitContext?.previousHostPhase ?? null,
+    runEpoch: request.waitContext?.musicRunEpoch ?? null
+  });
+  request.controller.signal.addEventListener("abort", abortChallengeMusicPreparation, { once: true });
   try {
     showSelectionToast(t("challenge.notice.loading"), 8);
     await waitForBrowserPaint();
@@ -15923,6 +16000,15 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
     const dungeon = getChallengeDungeon(checkpoint.worldId, checkpoint.dungeonId);
     const world = getChallengeWorld(checkpoint.worldId);
     const spec = challengeFloorSpec(dungeon, checkpoint.outerFloor);
+    // Method 2 Phase A for Challenge: the run ownership, the provisional
+    // transition and the source prefetch start before generation, while the
+    // final floorKey (a mixed visit's seed) is only known afterwards. World
+    // generation never waits for the source, and no playback attempt or
+    // 60-second deadline exists until Phase C below.
+    beginChallengeMusicPreparation(request, {
+      deathRegeneration: Boolean(deathSequence),
+      floor: checkpoint.outerFloor
+    });
     const generated = dungeon.mixed ? await generateMixedChallenge(payload, spec, dungeon, world, request, active)
       : await prepareChallengeVisit(createStandardChallengeTerrain(dungeon, world, spec, checkpoint.rootSeed),
         payload, spec, dungeon, request, active);
@@ -15936,7 +16022,7 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
     // cancel here cannot advance a Floor, spend a reward or hold a lock.
     let musicWait = null;
     try {
-      musicWait = await beginChallengeExplorationMusicWait(request, runtime, {
+      musicWait = await beginChallengeExplorationMusicWait(request.waitContext, runtime, {
         deathRegeneration: Boolean(deathSequence)
       });
     } catch (error) {
@@ -16142,6 +16228,20 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
     }
     return false;
   } finally {
+    request.controller.signal.removeEventListener("abort", abortChallengeMusicPreparation);
+    // Release only this request's uncommitted proposal. A committed transition
+    // is already absent from the proposal map, so this is a no-op after Phase
+    // C; a cancelled/failed generation must leave no reservation, prefetch task
+    // or transient "transition" host phase behind.
+    abortChallengeMusicTransition({
+      transitionId: request.waitContext?.musicProposalTransitionId
+        ?? request.waitContext?.musicTransition?.transitionId ?? null
+    }, {
+      adapter: musicHostAdapter,
+      reason: "challenge-exit",
+      restorePhase: request.waitContext?.previousHostPhase ?? null,
+      runEpoch: request.waitContext?.musicRunEpoch ?? null
+    });
     if (challengeMusicWait?.pending === request) challengeMusicWait = null;
     if (candidate && state.map !== candidate) disposeMapVisualResources(candidate, { clearChunks: true });
     if (challengeRun !== owner) owner.release?.();

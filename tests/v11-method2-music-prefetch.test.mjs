@@ -21,9 +21,10 @@ import { createMusicHostAdapter } from "../src/audio3/music-host-adapter.js";
 import { MemoryMusicLibraryRepository } from "../src/audio3/music-library.js";
 import { MusicPlayerRuntime, MUSIC_ATTEMPT_DEADLINE_MS, MUSIC_SOURCE_PREFETCH_DEADLINE_MS } from "../src/audio3/music-player.js";
 import {
+  abortChallengeMusicTransition, beginChallengeMusicTransition, confirmChallengeMusicTransition,
   createChallengeFloorMusicStarter, createFloorMusicStarter, createGameExplorationMusicWait, explorationMusicWaitPolicy
 } from "../src/exploration-music-connection.js";
-import { settleDurableExplorationMusic } from "../src/exploration-music-wait.js";
+import { challengeMusicRunMode, settleDurableExplorationMusic } from "../src/exploration-music-wait.js";
 
 class HostClock {
   time = 0;
@@ -239,6 +240,65 @@ function openPhaseC(host, phaseA, {
     initializeGameMusic: () => ({ status: "ready", error: null, promise: Promise.resolve() })
   });
   return { wait, context, owner: () => owner, requestId, runEpoch };
+}
+
+/**
+ * Production Challenge Phase A: the same call `main.js` uses before its
+ * candidate generation. It establishes the run (when asked) and starts only
+ * the source prefetch for the provisional transition.
+ */
+function beginChallengePhaseA(host, {
+  floor = 1, intent = "launch", beginRun = false, generationRequestId = ++requestCounter
+} = {}) {
+  if (beginRun || !host.adapter.snapshot().runEpoch) host.adapter.beginRun();
+  return beginChallengeMusicTransition({
+    adapter: host.adapter,
+    floor,
+    intent,
+    generationRequestId
+  });
+}
+
+/**
+ * Production Challenge Phase C: associate the generated floor identity (the
+ * same production helper `main.js` calls), then open the common wait with the
+ * same starter and wrapper. `finishHost:false` keeps the Floor deferred until
+ * the durable Challenge commit.
+ */
+function openChallengePhaseC(host, transition, {
+  floorKey = null, floor = transition?.floor ?? null, intent = "launch",
+  finishHost = false, retryable = true,
+  // Phase C must reuse the generation owner Phase A established.
+  generationRequestId = transition?.generationRequestId ?? ++requestCounter
+} = {}) {
+  const runEpoch = host.adapter.snapshot().runEpoch;
+  let owner = null;
+  const context = { musicOwner: null };
+  const startPlayback = createChallengeFloorMusicStarter({
+    adapter: host.adapter,
+    runEpoch,
+    floorKey,
+    floor,
+    requestId: generationRequestId,
+    intent,
+    handoffTransitionId: transition?.transitionId ?? null,
+    onOwner: value => { owner = value; context.musicOwner = value; }
+  });
+  const wait = createGameExplorationMusicWait({
+    gate: host.gate,
+    context,
+    startPlayback,
+    finishHost,
+    retryable,
+    runEpoch,
+    floor,
+    floorKey,
+    mode: "challenge",
+    intent,
+    requestId: generationRequestId,
+    initializeGameMusic: () => ({ status: "ready", error: null, promise: Promise.resolve() })
+  });
+  return { wait, context, owner: () => owner, runEpoch, requestId: generationRequestId };
 }
 
 async function pump(host, wait, { steps = 10, advanceMs = 0 } = {}) {
@@ -670,29 +730,51 @@ test("M2-17b music OFF during an in-flight prefetch cancels it and revokes a lat
 });
 
 // 18 ------------------------------------------------------------------------
-test("M2-18 Challenge generation is not blocked by a pending prefetch", async () => {
+test("M2-18 the production Challenge connection starts Phase A before generation and Phase C after it", async () => {
   const source = sourceFactory();
   const host = await createHost({ trackCount: 2, source });
-  const generation = deferred();
-  const phaseA = beginPhaseA(host, {
-    source, floorKey: "challenge:A:1:1:71", floor: 1, beginRun: true, intent: "launch"
+  // Production Phase A: the same call main.js makes before generating the
+  // Challenge candidate. Its floorKey is provisional/unknown at this point.
+  const transition = beginChallengePhaseA(host, {
+    floor: 1, intent: "launch", beginRun: true, generationRequestId: 49
   });
-  // The Challenge candidate generation is an independent task. Resolve it
-  // while the prefetch is still pending: the world must not wait for music.
-  let generated = false;
-  const generationDone = generation.promise.then(() => { generated = true; });
-  generation.resolve();
-  await generationDone;
+  assert.ok(transition.transitionId > 0, "the provisional transition is owned by Phase A");
+  assert.equal(source.requests.length, 1, "the source read starts during Phase A");
+  assert.equal(host.runtime.pendingPlayback, null, "Phase A creates no playback attempt");
+
+  // Production Phase B boundary: Challenge generation is an independent task.
+  // It must complete while the source is still pending, and must not be gated
+  // on it nor start the formal attempt.
+  let generated = null;
+  const generation = (async () => {
+    await Promise.resolve();
+    generated = { floorKey: "challenge:A:1:1:71", floor: 1 };
+    return generated;
+  })();
+  const world = await generation;
   await flushMicrotasks();
-  assert.equal(generated, true, "generation completes while Phase A is still pending");
-  assert.equal(host.runtime.pendingPlayback, null);
-  assert.equal(source.requests.length, 1);
-  assert.equal(host.runtime.floorNavigationPrefetchState(phaseA.proposal.navigationReservationId), "pending");
-  const phaseC = openPhaseC(host, phaseA, {
-    floorKey: "challenge:A:1:1:71", floor: 1, mode: "challenge", intent: "launch",
-    finishHost: false, challenge: true, generationRequestId: 49
+  assert.deepEqual(generated, world, "generation completes while Phase A is still pending");
+  assert.equal(host.runtime.pendingPlayback, null, "no formal attempt exists during generation");
+  assert.equal(host.runtime.floorNavigationPrefetchState(transition.navigationReservationId), "pending");
+
+  // Production Phase C boundary: associate the generated identity, then open
+  // the common wait. The final identity must neither restart the source read
+  // nor start an attempt before the commit.
+  const confirmed = confirmChallengeMusicTransition(transition, {
+    adapter: host.adapter, floorKey: world.floorKey, floor: world.floor
+  });
+  assert.equal(confirmed.floorKey, world.floorKey);
+  assert.equal(source.requests.length, 1, "associating the final identity keeps the Phase A read");
+  assert.equal(host.runtime.pendingPlayback, null, "no attempt before the Phase C commit");
+
+  const phaseC = openChallengePhaseC(host, confirmed, {
+    floorKey: world.floorKey, floor: world.floor, generationRequestId: 49
   });
   await pump(host, phaseC.wait, { steps: 3 });
+  assert.ok(host.runtime.pendingPlayback, "Phase C starts the formal attempt");
+  assert.equal(host.runtime.pendingPlayback.deadlineAt,
+    host.clock.now() + MUSIC_ATTEMPT_DEADLINE_MS,
+    "the 60-second attempt deadline starts only after generation");
   source.requests[0].entry.resolve({ url: "test-audio://challenge", needsRevoke: false });
   const result = await waitForResult(host, phaseC.wait);
   assert.equal(result.ready, true);
@@ -700,10 +782,39 @@ test("M2-18 Challenge generation is not blocked by a pending prefetch", async ()
   const settled = settleDurableExplorationMusic({
     adapter: host.adapter,
     owner: phaseC.owner(),
-    expectedFloorKey: "challenge:A:1:1:71",
+    expectedFloorKey: world.floorKey,
     mode: "challenge"
   });
   assert.equal(settled.outcome, "COMMITTED");
+});
+
+test("M2-18b a mixed Challenge associates a generated-only floorKey without restarting Phase A", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 3, source });
+  // A mixed visit does not know its seed (and therefore its floorKey) before
+  // generation. Phase A still starts with the known destination Floor.
+  const transition = beginChallengePhaseA(host, {
+    floor: 2, intent: "next-floor", beginRun: true, generationRequestId: 59
+  });
+  const mixedKey = "challenge:A:1:2:424242";
+  const generation = deferred();
+  let generated = false;
+  const task = generation.promise.then(value => { generated = true; return value; });
+  await flushMicrotasks();
+  assert.equal(generated, false);
+  assert.equal(host.runtime.pendingPlayback, null, "mixed generation has no attempt");
+  generation.resolve({ floorKey: mixedKey, floor: 2 });
+  const world = await task;
+  assert.equal(source.requests.length, 1, "the seed drawn by generation did not start a second read");
+  const confirmed = confirmChallengeMusicTransition(transition, { adapter: host.adapter, ...world });
+  assert.equal(confirmed.floorKey, mixedKey);
+  const phaseC = openChallengePhaseC(host, confirmed, {
+    floorKey: world.floorKey, floor: world.floor, intent: "next-floor", generationRequestId: 59
+  });
+  await pump(host, phaseC.wait, { steps: 3 });
+  source.requests[0].entry.resolve({ url: "test-audio://mixed", needsRevoke: false });
+  assert.equal((await waitForResult(host, phaseC.wait)).ready, true);
+  assert.equal(host.adapter.snapshot().committedFloorKey, mixedKey);
 });
 
 // 19 ------------------------------------------------------------------------
@@ -786,17 +897,266 @@ test("M2-21 production wiring keeps Phase A before generation and Phase C after 
   assert.ok(stairsPrefetch > 0 && stairsAdvance > stairsPrefetch,
     "stairs start Phase A and advance into generation without waiting for music");
 
-  const challenge = main.slice(
+  const challengePrep = main.slice(
+    main.indexOf("function beginChallengeMusicPreparation("),
+    main.indexOf("async function beginChallengeExplorationMusicWait(")
+  );
+  const challengeWait = main.slice(
     main.indexOf("async function beginChallengeExplorationMusicWait("),
     main.indexOf("async function launchChallenge(")
   );
-  const challengePropose = challenge.indexOf("proposeFloorTransition({");
-  const challengePrefetch = challenge.indexOf("prefetchFloorTransition(musicProposal.transitionId");
-  const challengeWait = challenge.indexOf("beginExplorationMusicWait({");
-  assert.ok(challengePropose > 0 && challengePrefetch > challengePropose && challengeWait > challengePrefetch,
-    "Challenge uses the same Phase A before opening the common wait");
+  const reuseReturn = challengePrep.indexOf('if (runDecision === "reuse") return context;');
+  const phaseA = challengePrep.indexOf("beginChallengeMusicTransition({");
+  assert.ok(reuseReturn > 0 && phaseA > reuseReturn,
+    "a death regeneration returns before Phase A (no new track or attempt)");
+  assert.ok(challengePrep.indexOf("prefetchFloorTransition") < 0,
+    "main.js does not hand-build the Phase A adapter sequence");
+  assert.ok(challengeWait.indexOf("finalizeChallengeMusicPreparation(context, runtime)") > 0,
+    "Phase C associates the generated Floor identity through the production helper");
+  assert.ok(challengeWait.indexOf("finalizeChallengeMusicPreparation(context, runtime)")
+    < challengeWait.indexOf("createChallengeFloorMusicStarter({"),
+    "the final identity is associated before the Phase C commit");
+  assert.ok(challengeWait.indexOf("createChallengeFloorMusicStarter({") < challengeWait.indexOf("beginExplorationMusicWait({"),
+    "Challenge commits and then opens the common wait");
+
+  const launchBody = main.slice(
+    main.indexOf("async function launchChallenge("),
+    main.indexOf("async function retryChallengeFloor(")
+  );
+  const challengePrepCall = launchBody.indexOf("beginChallengeMusicPreparation(request, {");
+  const challengeGenerate = launchBody.indexOf("dungeon.mixed ? await generateMixedChallenge");
+  const challengeStandard = launchBody.indexOf(": await prepareChallengeVisit(createStandardChallengeTerrain");
+  const challengeWaitCall = launchBody.indexOf("beginChallengeExplorationMusicWait(request.waitContext, runtime");
+  assert.ok(challengePrepCall > 0, "launchChallenge uses the production Phase A preparation");
+  assert.ok(challengeGenerate > challengePrepCall && challengeStandard > challengePrepCall,
+    "Phase A begins before both standard and mixed Challenge generation");
+  assert.ok(challengeWaitCall > challengeGenerate && challengeWaitCall > challengeStandard,
+    "the Phase C commit/wait opens only after world generation");
+  const beforeGeneration = launchBody.slice(challengePrepCall, challengeGenerate);
+  assert.doesNotMatch(beforeGeneration, /beginExplorationMusicWait|floorCommitted|prefetchFloorTransition/,
+    "no playback attempt or common wait exists before generation");
+  // The abort listener covers a cancel during generation; the finally block is
+  // the second, unconditional fence. Check them separately so deleting either
+  // one (or dropping its phase-restore arguments) fails this test.
+  assert.match(launchBody,
+    /request\.controller\.signal\.addEventListener\("abort", abortChallengeMusicPreparation/,
+    "a cancellation during generation aborts the Phase A transition");
+  const listenerBody = launchBody.slice(
+    launchBody.indexOf("const abortChallengeMusicPreparation ="),
+    launchBody.indexOf('request.controller.signal.addEventListener("abort", abortChallengeMusicPreparation')
+  );
+  assert.match(listenerBody, /restorePhase: request\.waitContext\?\.previousHostPhase/,
+    "the cancel listener restores the pre-preparation host phase");
+  assert.match(listenerBody, /runEpoch: request\.waitContext\?\.musicRunEpoch/,
+    "the cancel listener never restores a newer run's phase");
+  const finallyBody = launchBody.slice(launchBody.lastIndexOf("} finally {"));
+  assert.ok(finallyBody.indexOf("abortChallengeMusicTransition({") > 0,
+    "the finally block releases the uncommitted proposal");
+  assert.match(finallyBody, /transitionId: request\.waitContext\?\.musicProposalTransitionId/,
+    "the finally block releases the actually owned transition (Phase C fallback included)");
+  assert.match(finallyBody, /restorePhase: request\.waitContext\?\.previousHostPhase/,
+    "the finally block restores the pre-preparation host phase");
+  assert.match(finallyBody, /runEpoch: request\.waitContext\?\.musicRunEpoch/,
+    "the host phase is never restored over a newer run");
 
   const devtools = readFileSync(new URL("../src-tauri/Cargo.toml", import.meta.url), "utf8");
   assert.match(devtools, /tauri\s*=\s*\{[^}]*"devtools"/,
     "the release build enables the permanent developer console");
+});
+
+// ---------------------------------------------------------------------------
+// Challenge method-2 contract after the review#7 specification correction:
+// preparation (music readiness) and exploration start follow the same contract
+// as a normal departure. "World generation does not wait for the source" and
+// "exploration waits for music readiness" are separate contracts.
+// ---------------------------------------------------------------------------
+
+test("M2-22 Challenge exploration starts only after the common wait is ready", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, source });
+  const transition = beginChallengePhaseA(host, { beginRun: true, floor: 1 });
+  const world = { floorKey: "challenge:A:1:1:81", floor: 1 };
+  const confirmed = confirmChallengeMusicTransition(transition, { adapter: host.adapter, ...world });
+  const phaseC = openChallengePhaseC(host, confirmed, { floorKey: world.floorKey, floor: world.floor });
+  let explorationStarted = false;
+  void phaseC.wait.result.then(result => {
+    if (result.ready) explorationStarted = true;
+    return result;
+  });
+  await pump(host, phaseC.wait, { steps: 8 });
+  assert.equal(explorationStarted, false, "exploration must not start while music is loading");
+  assert.equal(phaseC.wait.settled(), false);
+  assert.equal(phaseC.wait.session.view().phase, "waiting");
+  source.requests[0].entry.resolve({ url: "test-audio://challenge-ready", needsRevoke: false });
+  const result = await waitForResult(host, phaseC.wait);
+  assert.equal(result.ready, true);
+  assert.equal(explorationStarted, true);
+});
+
+test("M2-23 Challenge standard-BGM continuation starts exploration under the existing contract", async () => {
+  const source = sourceFactory({ ignoreAbort: true });
+  const host = await createHost({ trackCount: 2, source });
+  const transition = beginChallengePhaseA(host, { beginRun: true, floor: 1 });
+  const world = { floorKey: "challenge:A:1:1:82", floor: 1 };
+  const confirmed = confirmChallengeMusicTransition(transition, { adapter: host.adapter, ...world });
+  const phaseC = openChallengePhaseC(host, confirmed, { floorKey: world.floorKey, floor: world.floor });
+  host.clock.advance(FLOOR_MUSIC_DECISION_DELAY_MS + 100);
+  phaseC.wait.inspect();
+  assert.equal(phaseC.wait.session.view().decisionNeeded, true);
+  assert.equal(phaseC.wait.session.bypass(), true);
+  const result = await waitForResult(host, phaseC.wait);
+  assert.equal(result.ready, true);
+  assert.equal(result.outcome, "BYPASSED");
+  assert.equal(host.adapter.isBypassed(1), true);
+  assert.equal(host.backend.plays.length, 0, "the explicit standard-BGM choice starts no attempt");
+  assert.equal(host.runtime.pendingPlayback, null);
+});
+
+test("M2-24 Challenge music OFF performs no prefetch and no unnecessary wait", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, settings: { enabled: false }, source });
+  const transition = beginChallengePhaseA(host, { beginRun: true, floor: 1 });
+  assert.equal(transition.prefetch.outcome, "OFF");
+  assert.equal(source.requests.length, 0, "music OFF starts no source read in Phase A");
+  const world = { floorKey: "challenge:A:1:1:83", floor: 1 };
+  const confirmed = confirmChallengeMusicTransition(transition, { adapter: host.adapter, ...world });
+  const phaseC = openChallengePhaseC(host, confirmed, { floorKey: world.floorKey, floor: world.floor });
+  const result = await waitForResult(host, phaseC.wait, { steps: 6 });
+  assert.equal(result.ready, true);
+  assert.equal(result.outcome, "OFF");
+  assert.equal(host.runtime.pendingPlayback, null);
+  assert.equal(host.backend.plays.length, 0);
+  assert.equal(phaseC.wait.session.view().decisionNeeded, false,
+    "an OFF floor never asks the player to wait or choose a fallback");
+});
+
+test("M2-25 the production abort helper releases an in-flight Phase A reservation", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, source });
+  host.adapter.beginRun();
+  const transition = beginChallengePhaseA(host, { beginRun: false, floor: 1 });
+  const reservationId = transition.navigationReservationId;
+  assert.equal(host.runtime.floorNavigationPrefetchState(reservationId), "pending");
+  const released = abortChallengeMusicTransition(transition, {
+    adapter: host.adapter, reason: "challenge-cancelled"
+  });
+  assert.equal(released, true);
+  assert.equal(host.runtime.floorNavigationReservations.get(reservationId), undefined,
+    "the reservation is discarded, not left for a later request");
+  assert.equal(host.runtime.floorNavigationPrefetchState(reservationId), null);
+  await flushMicrotasks();
+  assert.equal(host.runtime.pendingPlayback, null);
+  assert.equal(host.backend.plays.length, 0);
+  // A later departure still starts a clean transition in the same adapter.
+  host.adapter.beginRun();
+  const next = beginChallengePhaseA(host, { generationRequestId: 61, floor: 1 });
+  assert.ok(next.transitionId > transition.transitionId);
+  assert.notEqual(next.navigationReservationId, reservationId);
+});
+
+test("M2-26 the production abort helper is idempotent for a failed generation cleanup", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, source });
+  const transition = beginChallengePhaseA(host, { beginRun: true, floor: 1 });
+  const reservationId = transition.navigationReservationId;
+  let failure = null;
+  try {
+    await (async () => { throw new Error("mixed candidate generation failed"); })();
+  } catch (error) {
+    failure = error;
+    // The production launch/finally path releases the uncommitted transition.
+    abortChallengeMusicTransition(transition, { adapter: host.adapter, reason: "challenge-exit" });
+  }
+  assert.ok(failure, "the generation failure is not swallowed");
+  assert.equal(host.runtime.floorNavigationReservations.get(reservationId), undefined);
+  await flushMicrotasks();
+  assert.equal(host.runtime.pendingPlayback, null);
+  assert.equal(host.backend.plays.length, 0);
+});
+
+test("M2-27 the save-failure cancellation path restores only the uncommitted floor", async () => {
+  const host = await createHost({ trackCount: 3 });
+  host.adapter.beginRun();
+  await host.adapter.floorCommitted("challenge:A:1:1:84", { floor: 1 });
+  await flushMicrotasks();
+  const previousFloorId = host.adapter.snapshot().committedFloorId;
+  const previousKey = host.adapter.snapshot().committedFloorKey;
+  const selectedBefore = host.runtime.settings.currentTrackId;
+  const transition = beginChallengePhaseA(host, { generationRequestId: 62, floor: 2, intent: "next-floor" });
+  const world = { floorKey: "challenge:A:1:2:85", floor: 2 };
+  const confirmed = confirmChallengeMusicTransition(transition, { adapter: host.adapter, ...world });
+  const phaseC = openChallengePhaseC(host, confirmed, {
+    floorKey: world.floorKey, floor: world.floor, intent: "next-floor"
+  });
+  assert.equal((await waitForResult(host, phaseC.wait)).ready, true);
+  // The durable save fails: main.js cancels the deferred playback owner.
+  assert.equal(host.adapter.cancelFloorPlayback(phaseC.owner()), true);
+  assert.equal(host.adapter.snapshot().committedFloorId, previousFloorId,
+    "the predecessor floor keeps its ownership");
+  assert.equal(host.adapter.snapshot().committedFloorKey, previousKey);
+  assert.equal(host.adapter.snapshot().deferredFloor ?? null, null);
+  assert.equal(host.runtime.settings.currentTrackId, selectedBefore,
+    "the uncommitted floor never publishes its selection");
+  await flushMicrotasks();
+  assert.equal(host.runtime.pendingPlayback, null);
+});
+
+test("M2-29 cancelling before Phase C restores the pre-preparation host phase", async () => {
+  const source = sourceFactory();
+  const host = await createHost({ trackCount: 2, source });
+  const previousPhase = host.adapter.snapshot().hostPhase;
+  host.adapter.beginRun();
+  const runEpoch = host.adapter.snapshot().runEpoch;
+  assert.equal(host.adapter.snapshot().hostPhase, "transition");
+  const transition = beginChallengePhaseA(host, { beginRun: false, floor: 1 });
+  assert.equal(source.requests.length, 1);
+  // A cancel during world generation happens before Phase C. Aborting the
+  // proposal alone would keep the host in the transient "transition" phase.
+  const released = abortChallengeMusicTransition(transition, {
+    adapter: host.adapter,
+    reason: "challenge-cancelled",
+    restorePhase: previousPhase,
+    runEpoch
+  });
+  assert.equal(released, true);
+  assert.equal(host.adapter.snapshot().hostPhase, previousPhase,
+    "the host returns to the phase the player came from");
+  assert.equal(host.runtime.floorNavigationReservations.get(transition.navigationReservationId), undefined);
+  assert.equal(host.runtime.floorNavigationPrefetchState(transition.navigationReservationId), null);
+  // A late/stale release must never rewrite a newer run's phase.
+  host.adapter.beginRun();
+  const newerEpoch = host.adapter.snapshot().runEpoch;
+  abortChallengeMusicTransition({ transitionId: 999999 }, {
+    adapter: host.adapter,
+    reason: "late-release",
+    restorePhase: previousPhase,
+    runEpoch
+  });
+  assert.equal(host.adapter.snapshot().runEpoch, newerEpoch);
+  assert.equal(host.adapter.snapshot().hostPhase, "transition",
+    "the stale run cannot restore its phase over the newer run");
+});
+
+test("M2-28 a death regeneration reuses the floor without a new track or attempt", () => {
+  assert.equal(challengeMusicRunMode({
+    hasActiveRun: true, screen: "playing", deathRegeneration: true
+  }), "reuse");
+  const main = readFileSync(new URL("../src/main.js", import.meta.url), "utf8");
+  const preparation = main.slice(
+    main.indexOf("function beginChallengeMusicPreparation("),
+    main.indexOf("function finalizeChallengeMusicPreparation(")
+  );
+  const reuse = preparation.indexOf('if (runDecision === "reuse") return context;');
+  assert.ok(reuse > 0, "the reuse branch is explicit");
+  assert.ok(reuse < preparation.indexOf("musicHostAdapter.beginRun()"),
+    "a death regeneration opens no new music run");
+  assert.ok(reuse < preparation.indexOf("beginChallengeMusicTransition({"),
+    "a death regeneration starts no new Phase A source read");
+  const wait = main.slice(
+    main.indexOf("async function beginChallengeExplorationMusicWait("),
+    main.indexOf("async function launchChallenge(")
+  );
+  const waitReuse = wait.indexOf('if (deathRegeneration || musicRun === "reuse")');
+  assert.ok(waitReuse > 0 && waitReuse < wait.indexOf("finalizeChallengeMusicPreparation(context, runtime)"),
+    "a death regeneration neither commits a new floor nor starts a new attempt");
 });

@@ -4409,6 +4409,18 @@ export class MusicPlayerRuntime {
     const floorReservation = options.floorNavigationReservationId == null
       ? null
       : this.floorNavigationReservations.get(String(options.floorNavigationReservationId));
+    // An explicit Floor reservation id is an ownership claim, not a hint. If
+    // the reservation disappeared (cancel, newer request, OFF/stop teardown),
+    // this call must be refused instead of falling through to an ordinary
+    // manual playback of the selected track.
+    if (options.floorNavigationReservationId != null && String(options.floorNavigationReservationId) !== ""
+      && !floorReservation) {
+      this.reportPlaybackStage("floor-owner-missing", null, {
+        reservationId: String(options.floorNavigationReservationId),
+        source: options.source || "floor"
+      });
+      return Promise.resolve(false);
+    }
     let demand = null;
     if (floorReservation) {
       const owner = {
@@ -5998,6 +6010,34 @@ export class MusicPlayerRuntime {
     });
   }
 
+  /**
+   * Ownership fence for an explicit Floor retry that has crossed an async
+   * boundary (for example waiting for the old media handle to stop).
+   *
+   * It reuses the same `floorNavigationReservationIsLive()` predicate as
+   * playback admission and adds only the runtime/identity/user-intent checks
+   * that predicate does not own. A non-null return value means the retry lost
+   * its authority and must refuse without allocating a demand, a request id,
+   * a deadline or a WAITING state.
+   */
+  floorRetryOwnership(reservation, transitionId = null) {
+    if (this.disposed) return "disposed";
+    if (!reservation || reservation.cancelled
+      || this.floorNavigationReservations.get(String(reservation.id)) !== reservation) return "stale-floor-owner";
+    if (transitionId != null && Number(transitionId) !== Number(reservation.transitionId)) return "stale-floor-owner";
+    if (this.stopLatch) return "user-stopped";
+    if (this.userPaused) return "user-paused";
+    if (!(this.settings.enabled || this.desiredEnabled)) return "music-off";
+    if (this.releaseBlockedForRetry()) return "release-pending";
+    // Lifecycle/run/transition/generation/floor/selection ownership plus the
+    // candidate source revision and cache epoch.
+    if (!this.floorNavigationReservationIsLive(reservation)) return "stale-floor-owner";
+    // Another request owns the current physical attempt. This retry must never
+    // cancel or overwrite it.
+    if (this.pendingPlayback) return "attempt-in-flight";
+    return null;
+  }
+
   async performFloorRetry(reservation, { gesture = false, unlock = null, unlockPromise = null, transitionId = null } = {}) {
     const result = (outcome, reason = null, attemptId = null, extra = {}) => Object.freeze({
       outcome, reason, attemptId, joined: false, ...extra
@@ -6034,25 +6074,32 @@ export class MusicPlayerRuntime {
       }
       if (this.disposed) return result("REFUSED", "disposed", null);
     }
-    if (reservation.cancelled || this.floorNavigationReservations.get(reservation.id) !== reservation) {
-      return result("REFUSED", "stale-floor-owner", null);
-    }
-    if (this.stopLatch) return result("REFUSED", "user-stopped", null);
-    if (this.userPaused) return result("REFUSED", "user-paused", null);
-    if (!(this.settings.enabled || this.desiredEnabled)) return result("REFUSED", "music-off", null);
-    if (reservation.state === "COMMITTED") {
-      // The floor identity, not the request-scoped demand id, owns a committed
-      // reservation. An unrelated demand change must not make the explicit
-      // retry look stale.
-      reservation.demandId = this.playbackDemand?.id ?? reservation.demandId ?? null;
-    }
-    if (!this.floorNavigationReservationIsLive(reservation)) return result("REFUSED", "stale-floor-owner", null);
+    // A committed Floor is owned by its floor/selection identity, not by the
+    // request-scoped demand id. Re-check the ownership predicate before the
+    // first await as well; the post-await re-check below is the authoritative
+    // fence for the attempt.
+    const beforeStopRefusal = this.floorRetryOwnership(reservation, transitionId);
+    if (beforeStopRefusal) return result("REFUSED", beforeStopRefusal, null);
     // A live handle for the same candidate would make `playCurrent()` return
     // early without a new request. Explicit retry wants a fresh attempt, so
     // stop that handle first (this also resets a suspended/dead element).
     const handle = this.handle;
     if (handle && String(this.activeTrackId) === String(reservation.candidateId) && this.isHandleAlive(handle)) {
       try { await this.stopActive(handle, { reason: "explicit-floor-retry" }); } catch { /* cleanup is best effort */ }
+    }
+    // The stop is an asynchronous boundary. Cancellation, a new departure, a
+    // next Floor, a manual track change, music OFF/Stop/pause, a title return
+    // or a new run may all have happened while it was pending. Re-evaluate the
+    // full ownership fence before allocating any new attempt or deadline.
+    const afterStopRefusal = this.floorRetryOwnership(reservation, transitionId);
+    if (afterStopRefusal) {
+      this.reportPlaybackStage("floor-retry-refused", null, {
+        reason: afterStopRefusal,
+        reservationId: String(reservation.id),
+        transitionId: reservation.transitionId ?? null,
+        stage: "after-stop"
+      });
+      return result("REFUSED", afterStopRefusal, null);
     }
     const attemptStartedAt = this.monotonicNow();
     this.reportPlaybackStage("floor-retry-start", null, {
@@ -6100,7 +6147,24 @@ export class MusicPlayerRuntime {
   }
 
   startCommittedFloorPlayback(reservation, source) {
-    reservation.demandId = this.setPlaybackDemand(source).id;
+    // Defence in depth: `playCurrent()` must never be reached with a demand
+    // that was allocated for an invalid/expired reservation. Validate the
+    // same ownership fence before `setPlaybackDemand()`, because a demand
+    // mutation is already a visible new request intent. An old retry that lost
+    // its ownership must not change the current request's demand.
+    const refusal = this.floorRetryOwnership(reservation);
+    if (refusal) {
+      this.reportPlaybackStage("floor-retry-refused", null, {
+        reason: refusal,
+        reservationId: reservation == null ? null : String(reservation.id),
+        transitionId: reservation?.transitionId ?? null,
+        stage: "commit-playback"
+      });
+      return Promise.resolve(false);
+    }
+    const demand = this.setPlaybackDemand(source);
+    if (!demand) return Promise.resolve(false);
+    reservation.demandId = demand.id;
     return this.playCurrent({
       source,
       floorNavigationReservationId: reservation.id,

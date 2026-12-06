@@ -50,6 +50,106 @@ export function createFloorMusicStarter({
   };
 }
 
+/**
+ * Method 2 Phase A for a Challenge exploration start.
+ *
+ * The transition is proposed and only the candidate source is prefetched
+ * before the candidate world is generated. A Challenge candidate does not
+ * always know its final `floorKey` before generation (a mixed visit draws its
+ * seed during generation), so the initial proposal carries the already known
+ * destination Floor and the final identity is associated later by
+ * `confirmChallengeMusicTransition()`. No playback attempt, 60-second deadline
+ * or WAITING state is created here, and nothing awaits the source read.
+ */
+function finiteFloor(value) {
+  // `Number(null)` and `Number("")` are 0; an absent Floor must stay absent.
+  if (value == null || value === "") return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
+export function beginChallengeMusicTransition({
+  adapter,
+  floor = null,
+  intent = "launch",
+  generationRequestId = null
+} = {}) {
+  if (!adapter) throw new TypeError("Challenge music transition requires the host adapter");
+  const targetFloor = finiteFloor(floor);
+  const proposal = adapter.proposeFloorTransition({
+    source: "challenge",
+    intent,
+    floor: targetFloor,
+    generationRequestId
+  });
+  const transitionId = proposal?.transitionId ?? null;
+  const prefetch = transitionId == null
+    ? null
+    : adapter.prefetchFloorTransition(transitionId, { floor: targetFloor });
+  return Object.freeze({
+    transitionId,
+    navigationReservationId: proposal?.navigationReservationId ?? null,
+    runEpoch: proposal?.runEpoch ?? null,
+    generationRequestId: proposal?.generationRequestId ?? (generationRequestId == null ? null : Number(generationRequestId)),
+    floor: proposal?.proposedFloor ?? targetFloor,
+    intent,
+    prefetch: prefetch ?? null,
+    confirmed: false
+  });
+}
+
+/**
+ * Associates the final Floor identity once generation finished.
+ *
+ * This only updates the existing proposal/reservation. An already ready or
+ * pending Phase A source read is reused (the adapter does not start a second
+ * read); a failed/cancelled Phase A read may be resolved again by Phase C.
+ * This never opens a playback attempt.
+ */
+export function confirmChallengeMusicTransition(transition, { adapter, floorKey = null, floor = null } = {}) {
+  if (!transition || transition.transitionId == null) return transition;
+  if (!adapter) throw new TypeError("Challenge music transition requires the host adapter");
+  const finalFloor = finiteFloor(floor) ?? transition.floor;
+  const prefetch = adapter.prefetchFloorTransition(transition.transitionId, {
+    floorKey: floorKey == null ? null : String(floorKey),
+    floor: finalFloor
+  });
+  return Object.freeze({
+    ...transition,
+    floor: finalFloor,
+    floorKey: floorKey == null ? null : String(floorKey),
+    prefetch: prefetch ?? transition.prefetch,
+    confirmed: true
+  });
+}
+
+/**
+ * Releases an uncommitted Challenge proposal (cancel, generation failure, exit).
+ *
+ * When the request opened a new music run, aborting the proposal only restores
+ * the proposal's `returnPhase`, which was captured after `beginRun()` and is
+ * therefore `"transition"`. The caller passes the pre-preparation host phase so
+ * a cancel during world generation returns the host to the phase the player
+ * actually came from (a newer run is never overwritten).
+ */
+export function abortChallengeMusicTransition(transition, {
+  adapter,
+  reason = "challenge-cancelled",
+  restorePhase = null,
+  runEpoch = null
+} = {}) {
+  if (!adapter) return false;
+  const aborted = transition?.transitionId == null
+    ? false
+    : adapter.abortFloorTransition(transition.transitionId, String(reason || "challenge-cancelled")) === true;
+  if (restorePhase != null && runEpoch != null
+    && typeof adapter.isRunCurrent === "function" && adapter.isRunCurrent(runEpoch)
+    && typeof adapter.setPhase === "function" && adapter.snapshot?.().hostPhase === "transition") {
+    adapter.setPhase(restorePhase);
+  }
+  return aborted;
+}
+
 export function createChallengeFloorMusicStarter({
   adapter,
   runEpoch,

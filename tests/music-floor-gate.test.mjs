@@ -598,11 +598,15 @@ for (const [id, mode] of [["A-T10", "challenge"], ["A-T11", "challenge-mixed"]])
       MAIN_SOURCE.indexOf("async function launchChallenge("),
       MAIN_SOURCE.indexOf("async function retryChallengeFloor(")
     );
-    const waitIndex = launch.indexOf("beginChallengeExplorationMusicWait(request, runtime");
+    const prepIndex = launch.indexOf("beginChallengeMusicPreparation(request, {");
+    const generateIndex = launch.indexOf("dungeon.mixed ? await generateMixedChallenge");
+    const waitIndex = launch.indexOf("beginChallengeExplorationMusicWait(request.waitContext, runtime");
     const saveIndex = launch.indexOf("writeChallengeCheckpoint(startChallengeFloorAttempt(payload)");
     const finishIndex = launch.indexOf("settleDurableExplorationMusic({");
     const playingIndex = launch.indexOf("state.screen = \"playing\"");
-    assert.ok(waitIndex > 0, "the Challenge music wait must be wired");
+    assert.ok(prepIndex > 0 && generateIndex > prepIndex,
+      "Challenge Phase A must start before candidate generation");
+    assert.ok(waitIndex > generateIndex, "the Challenge music wait opens after generation");
     assert.ok(saveIndex > waitIndex, "the wait precedes the durable commit");
     assert.ok(finishIndex > saveIndex, "the deferred floor publishes after the durable commit");
     assert.ok(playingIndex > finishIndex, "exploration starts only after the floor is published");
@@ -835,10 +839,14 @@ test("A-T16 cancelling the music wait performs no durable commit, reward or lock
 
   // main.js enforces the ordering: the wait is opened before the durable
   // Challenge commit and the cancel restores the previous run state.
-  const waitIndex = MAIN_SOURCE.indexOf("beginChallengeExplorationMusicWait(request, runtime");
+  const prepIndex = MAIN_SOURCE.indexOf("beginChallengeMusicPreparation(request, {");
+  const generateIndex = MAIN_SOURCE.indexOf("dungeon.mixed ? await generateMixedChallenge");
+  const waitIndex = MAIN_SOURCE.indexOf("beginChallengeExplorationMusicWait(request.waitContext, runtime");
   const saveIndex = MAIN_SOURCE.indexOf("writeChallengeCheckpoint(startChallengeFloorAttempt(payload)");
-  assert.ok(waitIndex > 0 && saveIndex > waitIndex,
-    "the Challenge music wait must run before the durable commit");
+  assert.ok(prepIndex > 0 && generateIndex > prepIndex,
+    "the Challenge Phase A must start before candidate generation");
+  assert.ok(waitIndex > generateIndex && saveIndex > waitIndex,
+    "the Challenge music wait must run after generation and before the durable commit");
   assert.match(MAIN_SOURCE, /function cancelChallengeMusicWait\(/);
   assert.match(MAIN_SOURCE, /pending\.controller\?\.abort\(\)/);
 });

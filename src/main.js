@@ -15727,9 +15727,13 @@ async function beginChallengeExplorationMusicWait(request, runtime, { deathRegen
   // The same ownership predicate decides the gate's completion fence and the
   // caller's right to restore. It is evaluated before any game state changes
   // and re-evaluated after the wait so a newer request is never overwritten.
+  // The screen identity is part of ownership: a screen transition that leaves
+  // this request's generation view ends its right to rewrite the current screen.
   const ownsChallengeStartContext = () => challengeMusicWait === context && !context.cancelled
     && challengePending === request && !request.cancelled && menuNavigationEpoch === request.epoch
-    && state.map === request.map;
+    && state.map === request.map
+    && (state.screen === request.screen
+      || (request.generationScreen === true && state.screen === "generation"));
   const wait = beginExplorationMusicWait({
     ui: state.generationUi,
     context,
@@ -15801,6 +15805,10 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
       || (request.generationScreen === true && state.screen === "generation"));
   owner.busy = true;
   let candidate;
+  // The map this request installs when its durable save succeeds. After
+  // installWorkshopRuntime() the current map is no longer `request.map`, so
+  // post-save ownership must be checked against this reference.
+  let publishedMap = null;
   let durableSaved = false;
   try {
     showSelectionToast(t("challenge.notice.loading"), 8);
@@ -15833,6 +15841,7 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
     if (!generated) return false;
     payload = generated.payload;
     candidate = generated.map;
+    publishedMap = generated.map;
     const { runtime } = generated;
     if (!active()) return false;
     // Common music ownership + readiness wait, before the durable commit so a
@@ -15883,13 +15892,18 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
     } catch (error) {
       owner.saveFailed = true;
       // A failed durable commit must not keep the uncommitted Floor's music
-      // ownership or its deferred playback. Restore the predecessor exactly.
+      // ownership or its deferred playback. Decide ownership before restoring:
+      // if a newer request owns the game, only this request's own recording is
+      // released and the newer map/screen stays untouched.
+      const ownsSaveFailure = active();
       if (musicWait.owner) {
         musicHostAdapter.cancelFloorPlayback(musicWait.owner);
-        const previousGenerationState = musicWait.context?.previousGenerationState;
-        if (previousGenerationState) restoreFloorGenerationState(previousGenerationState);
-        else state.screen = request.screen;
-        musicHostAdapter.setPhase(musicHostPhaseForScreen(state.screen));
+        if (ownsSaveFailure) {
+          const previousGenerationState = musicWait.context?.previousGenerationState;
+          if (previousGenerationState) restoreFloorGenerationState(previousGenerationState);
+          else state.screen = request.screen;
+          musicHostAdapter.setPhase(musicHostPhaseForScreen(state.screen));
+        }
       }
       throw challengeLaunchError("save-failed", error);
     }
@@ -15919,6 +15933,10 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
           transitionId: musicWait.owner.transitionId ?? null,
           floor: musicWait.owner.floor ?? null
         });
+        // A newer request owns the game: this request may only release its own
+        // recording. It must not force the safe-reload screen over the newer
+        // state (the saved Floor is kept either way).
+        if (!active()) return false;
         // The Challenge save is durable. Do not install the gameplay runtime
         // on an unconfirmed music owner; the existing safe reload screen keeps
         // the saved checkpoint and lock semantics intact.
@@ -15979,15 +15997,24 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
     // Ownership is decided before the recovery plan touches anything: a request
     // that was explicitly cancelled (already restored), replaced by a newer
     // request, or navigated away from must not rewrite the current screen, map
-    // or host phase. The same `active()` contract that gates publication here
-    // gates restoration.
+    // or host phase. After the durable commit the request installs its own
+    // Challenge map with installWorkshopRuntime(), so `request.map` is then the
+    // predecessor; post-save ownership also accepts the map this request
+    // published. A foreign recovery screen is never treated as owned.
+    const ownsRecoveryContext = () => {
+      if (request.cancelled || challengePending !== request || menuNavigationEpoch !== request.epoch) return false;
+      const screen = state.screen;
+      if (screen !== "generation" && screen !== "playing" && screen !== request.screen) return false;
+      if (state.map === request.map) return true;
+      return durableSaved && publishedMap !== null && state.map === publishedMap;
+    };
     const recovery = planChallengeStartRecovery({
       context: waitContext,
       durableSaved,
       // `waitContext.cancelled` means the explicit cancel already restored the
       // predecessor: planning a second restore would be the double restore the
       // contract forbids.
-      ownsContext: active() && waitContext?.cancelled !== true
+      ownsContext: ownsRecoveryContext() && waitContext?.cancelled !== true
     });
     if (recovery.cancelWait && waitContext) {
       if (challengeMusicWait === waitContext) challengeMusicWait = null;

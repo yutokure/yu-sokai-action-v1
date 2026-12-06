@@ -1206,8 +1206,10 @@ test("E20 the production Challenge paths decide ownership before mutating state"
   // The wait-end path re-checks ownership after the await and classifies the
   // end before restoring.
   const stillOwns = CHALLENGE_WAIT_BODY.indexOf("const stillOwns = ownsChallengeStartContext();");
+  const clearWait = CHALLENGE_WAIT_BODY.indexOf("if (challengeMusicWait === context) challengeMusicWait = null;");
   const restore = CHALLENGE_WAIT_BODY.indexOf("state.map = context.previousMap");
   assert.ok(stillOwns > 0, "the wait end re-checks the Challenge ownership predicate");
+  assert.ok(clearWait > stillOwns, "ownership is re-checked before the wait recording is cleared");
   assert.ok(restore > stillOwns, "ownership is decided before the map is restored");
   assert.ok(CHALLENGE_WAIT_BODY.indexOf("classifyMusicWaitFailure({") > 0,
     "the wait end uses the production failure classifier");
@@ -1216,9 +1218,20 @@ test("E20 the production Challenge paths decide ownership before mutating state"
     "only a current failure may restore");
   assert.ok(CHALLENGE_WAIT_BODY.indexOf("ownsWait: ownsChallengeStartContext") > 0,
     "the gate fence and the caller share one ownership predicate");
+  assert.ok(CHALLENGE_WAIT_BODY.indexOf("state.screen === \"generation\"") > 0,
+    "a screen transition is part of the ownership predicate");
 
-  // The exception path passes the same ownership into the recovery plan.
-  assert.ok(LAUNCH_BODY.indexOf("ownsContext: active()") > 0,
+  // The exception path decides ownership (including the map published by the
+  // durable save) before the recovery plan can restore or force a reload.
+  assert.ok(LAUNCH_BODY.indexOf("const ownsRecoveryContext = () =>") > 0);
+  assert.ok(LAUNCH_BODY.indexOf("ownsContext: ownsRecoveryContext()") > 0,
     "the exception path gates restoration on the request's own ownership");
+  assert.ok(LAUNCH_BODY.indexOf("state.map === publishedMap") > 0,
+    "post-save ownership accepts the map this request installed");
+  assert.ok(LAUNCH_BODY.indexOf("publishedMap = generated.map;") > 0);
+  assert.ok(LAUNCH_BODY.indexOf("waitContext?.cancelled !== true") > 0,
+    "an explicitly cancelled request is never restored twice");
+  assert.ok(LAUNCH_BODY.indexOf("const ownsSaveFailure = active();") > 0,
+    "the failed-save restore decides ownership before restoring");
   assert.ok(LAUNCH_BODY.indexOf("planChallengeStartRecovery({") > 0);
 });

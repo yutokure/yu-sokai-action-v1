@@ -3,7 +3,7 @@
 - 対象: Yuソーカイアクション v1.1.0（Distribution & Stability Release）
 - 正本: [v1.1 マスタープラン](V1_1_MASTER_PLAN.md)
 - 対象ブランチ: `feat/v1.1-dsr` / PR #6
-- 更新: 2026-12-06 第3次（**第4回外部独立レビュー対応**: 本番完了通知・所有権/取消・再試行/自動復帰・保存後音楽確定・診断・Windows配布ゲート。§5.5）。Track A/B の初回統合は §5.2 / §8.5
+- 更新: 2026-12-06 第4次（**第5回外部独立レビュー対応**: 異常終了の既存復元経路への接続・Challenge例外・保存後音楽状態・保存待機中の所有権保護・E01〜E14。§5.6）。第4回対応は §5.5、Track A/B の初回統合は §5.2 / §8.5
 - 前回更新: 2026-12-06 第2次（**Track A: 音楽読み込み・探索開始の統合**（§5.2）、**Track B: Windows Integrity 原因確定と起動診断・配布基盤の修正**（§8.5））。インシデント記録は §15〜§16 を追加
 - 前回更新: 2026-12-06 第1次（オーナー実機確認 FAIL による判定失効・P0-01 起動障害の調査と起動診断/スモーク修正。§8.4）
 - 検証環境: Windows 11 / Node.js 26.12.1 / Rust 1.97.1 (x86_64-pc-windows-msvc) / JDK 17 / Android SDK・NDK 29.0.13846066 / Chrome 158.0.8127.108（性能・CDP計測時のみ）
@@ -17,7 +17,8 @@
 
 | 種類 | SHA / ID | 内容 |
 |---|---|---|
-| 第4回レビュー対応のコード・テスト・Runtime 候補（Track A/B接続契約） | `ac8516b4208cddfa55845d2ef78754cb8f050de0` | 完了通知・再試行/自動復帰/所有権・保存後音楽確定・診断・Windows配布ゲートの統合修正。Runtime 再封緘済み（§5.5） |
+| 第5回レビュー対応のコード・テスト・Runtime 候補（異常系接続） | `10ac9e99b283f64b2c3333386ee9d3d48efd280b` | 異常終了の既存復元経路への接続、Challenge例外の外側復元、保存後音楽状態の確認、保存待機中の所有権保護、E01〜E14。Runtime 再封緘済み（§5.6） |
+| 第4回レビュー対応のコード・テスト・Runtime 候補（Track A/B接続契約） | `ac8516b4208cddfa55845d2ef78754cb8f050de0` | 完了通知・再試行/自動復帰/所有権・保存後音楽確定・診断・Windows配布ゲートの統合修正。Runtime 再封緘済み（§5.5）。第5回レビューの対象 |
 | 前回のTrack A/B候補（レビュー対象） | `bd982c53e0583d49c55202d60cd24749f747e83f` | 音楽の待機・再試行契約の統合（Track A）と Windows Integrity・起動診断・配布検証（Track B）。第4回レビューの対象（§5.2） |
 | 直近の Windows 正式成果物（実機 FAIL・参照専用） | `b73d4583ade5e4fc6a6b7b12a26f72eac34d0bb6` | 起動失敗の原因は**成果物が Low を継承していたこと**（§8.5）。成果物自体は保持し、配布不可と判定する |
 | 第3回外部独立レビュー対象 | `f21559ba29d3fb9151d021c37a259a521ac182d8` | P2-01 ガイド配置キャッシュ / P2-02 高周波性能回帰 / P3-01 性能検証手続き |
@@ -36,6 +37,8 @@
 | managed Runtime buildId | `128f2f9b5eada37ccf2f073b51f6a9fa4a215aaebe48f8466770601fb5a92480` | `b6a6992e5b000741889b28aa7275ecb2b8e05cb195096c3493e7c4e90b6e00e9` | `1d79830a5592894afa721412039210892083396fe3cc17cd783bed6f7d547a78` |
 | managed generationId | `53808627176bc16272335cf449c08f377bc7c84f33ab600f1c559597a6d2d8e5` | `6ce9c5e96322f3498a2f4d28e518b9cba349f7bc4b3654d08f50adc1f5642402` | `325e667b589f95cd8f07e249b4d181d081bfb0a26de98c697cca742ba76f0e00` |
 | bundled index sha256 | `1b9aac4d…`（68 active + 14 restore-only） | **変更なし**（同一 `1b9aac4d…`、内容不変） | **変更なし**（同一 `1b9aac4d…`、内容不変） |
+
+第5回レビュー対応（`10ac9e9`）のRuntime: source `73c04ac3…` / **978 files**、managed `3d6e4abd…`、generationId `2aeed0e2…`。同梱MOD index `1b9aac4d…` は不変。
 
 **docs-only コミットの契約（P3-01）**: 証拠を記録するための docs のみのコミットは Runtime 入力（`src/`・`assets/`・`schemas/`・`legacy-dungeontypes/`）を**変更しない**。したがって台帳 HEAD が進んでも source/managed buildId と成果物は不変で、再ビルドは不要である。本台帳コミット後に `node tools/runtime-release.mjs --check` と `npm run runtime:check` が同じ buildId・`trackedFilesWritten: []` を返すことを確認している。コード候補 SHA（`b73d458`）と台帳 HEAD は区別して記録する。公開・タグ・正式成果物の対象SHAは、オーナーのWindows実機確認後に決定する（今回は公開操作を行わない）。
 
@@ -463,6 +466,79 @@ source Runtime は `npm run runtime:prepare` で再生成し、managed Runtime �
 | P2 | 自動復帰 CONTINUED / UI拒否理由 / floor照合 / run判定の未検証 | T07b、拒否理由の汎用表示、`floor` 照合、`challengeMusicRunMode` のライフサイクル化を追加 |
 
 2回目は P0-1/P1-1/P1-2/P1-3 と P2 修正を再確認し **PASS**（新規P0/P1なし）。最終差分（`ac8516b`）に対する3回目の限定確認も **PASS**（新規P0/P1・既存ブロッカー再発なし）。大規模な設計変更・無制限ループは行っていない。
+
+### 5.6 第5回外部独立再レビュー（異常系接続）対応 — 2026-12-06
+
+対象: レビュー対象コード `ac8516b4208cddfa55845d2ef78754cb8f050de0` / HEAD `e47d67e039ca4cd5a7d87984e3b336e4a24f7a57`。
+P1 3件・P2 2件の異常系接続不整合を、新しい基盤を増やさず既存の取消・復元・保存・所有権契約へ接続した。**正式リリース・実機PASSではない。**
+
+#### 5.6.1 指摘と対応
+
+| 指摘 | 根本原因 | 対応内容 | 検証 | 判定 |
+|---|---|---|---|---|
+| P1-01 通常フロア生成の異常終了 | RC-01 既存復元経路の迂回 | 音楽待機の not-ready を `classifyMusicWaitFailure()` で「明示取消で復元済み」「古い要求」「現要求の失敗」に分類。現要求の失敗は `E_TRANSITION_MUSIC_WAIT_FAILED` として既存のフロア生成 catch へ接続し、所有権解放・map/資源破棄・前フロア復元・lifecycle abort・階段rollback・UI復元・context終了を既存処理に実行させる。古い要求は自分の owner だけ解放し、新しい要求の map/screen を触らない | E01/E02/E03、既存 catch 経路 | PASS（自動） |
+| P1-02 チャレンジの音楽待機例外 | RC-01 内部catchによる迂回 | `beginChallengeExplorationMusicWait()` の内側 catch は診断記録後に再throw。外側 catch の復元を `planChallengeStartRecovery()` で「contextなし」「ownerなし」「ownerあり・保存前」「保存後」に分離し、owner の有無と UI 復元要否を独立判定。owner 前の例外でも生成画面を復元 | E04/E05/E06 | PASS（自動） |
+| P1-03 保存後の音楽終了状態 | RC-02 所有権解放の未確認 | `evaluateDurableMusicSettlement()` を追加し、`COMMITTED`/`BYPASSED`/`TECHNICAL-FALLBACK`/`NOTHING-PENDING`/`NO-OWNER` でも `accepted`・`released`・`deferredFloor` なし・保存フロアキー一致を確認。`FLOOR-MISMATCH`/`STALE-OWNER`/`RELEASE-FAILED`/`ERROR`/`UNAVAILABLE` は探索開始せず既存の安全な再読み込み画面へ。保存内容は触らない | E07/E08、T19/T27 | PASS（自動） |
+| P2-01 保存待機中の所有権保護 | RC-03 待機終了〜保存確定の所有権空白 | `decideHostMusicRecovery()` で自動復帰を `WAIT`（gate試行中）/`HELD`（待機終了後の generation/challenge context が保存・公開所有権を保持）/`LEGACY`（探索開始後の既存契約）に分類。`retryMusicForHostEvent()` は HELD で新規再生計画を開始しない。待機セッションとフロア遷移所有権を同一視しない | E10/E11/E12 | PASS（自動） |
+| P2-02 ゲーム本体の異常系接続テスト | RC-04 異常系接続の検証不足 | 本番接続テストに E01〜E14 を追加。本番の判定関数・starter・wait wrapper・実 adapter の所有権状態を通し、通常/次フロア/取消/所有権前後/保存前後/古いowner/保存待機中イベント/正常系回帰を検証 | `v11-music-production-connection` E01〜E14 | PASS（自動） |
+
+#### 5.6.2 修正前 FAIL / 修正後 PASS
+
+| 項目 | 修正前 | 修正後 |
+|---|---|---|
+| 通常待機の異常終了 | `ready:false` で owner を解放して `return null`。生成画面のまま復元されない経路 | 現要求の失敗は既存 catch へ。E01/E02 で `RESTORE`、明示取消は `ALREADY-RESTORED`、古い要求は `STALE-OWNER` |
+| チャレンジ待機例外 | 内側 catch が例外を握り、外側の復元・ロック解放へ到達しない | 再throw。E04/E05 で context 前後・owner 前後の復元計画を確認 |
+| 保存後の音楽失敗 | `accepted:false` でも診断だけで探索開始 | `evaluateDurableMusicSettlement()` が `PROCEED` しない限り安全再読み込み。E07/E08 |
+| 保存待機中のvisibility等 | 待機フック解放後、legacy `retryPending` へ流れ得る | `HELD` で拒否。E10/E11。探索開始後は `LEGACY` に戻る（E12） |
+| 異常系テスト | 正常系が中心で、本番呼出元の異常分岐を実行していなかった | E01〜E14 を追加。判定は本番関数、所有権は実 adapter で確認 |
+
+#### 5.6.3 テストマトリクス（E01〜E14）
+
+| ID | 結果 |
+|---|---|
+| E01 通常出撃の異常終了から復元 | PASS |
+| E02 次フロアの異常終了から前フロアへ復元 | PASS |
+| E03 未確定フロアの所有権・資源解放 | PASS |
+| E04 チャレンジ所有権取得前の例外・画面復元 | PASS |
+| E05 チャレンジ所有権取得後の例外・所有権解放 | PASS |
+| E06 保存前異常終了とロック・進行状態 | PASS |
+| E07 保存後の解放失敗から安全状態 | PASS |
+| E08 保存後の例外と保存内容維持 | PASS |
+| E09 古い所有者の解放が新しい所有者を侵害しない | PASS |
+| E10 保存待機中のvisibility | PASS |
+| E11 保存待機中のonline/resume | PASS |
+| E12 保存確定後の通常自動復帰 | PASS |
+| E13 取消と異常終了の重複 | PASS |
+| E14 正常開始・同曲再試行・バイパス回帰 | PASS |
+
+#### 5.6.4 検証・Runtime・既存契約
+
+| 項目 | 結果 |
+|---|---|
+| `node --test tests/v11-music-production-connection.test.mjs` | **37/37 PASS** |
+| `node --test tests/music-floor-gate.test.mjs` / `music-floor-diagnostics` | **41/41 PASS（22+19）** |
+| 全JS `node --test tests/*.test.mjs` | **1406 tests / pass 1404 / fail 0 / skipped 2** |
+| `cargo test --lib` | 120 passed / 0 failed（Rust変更なし） |
+| PowerShell Integrity | 112 assertions PASS（前回契約維持） |
+| source Runtime | `73c04ac33c23d38b2aa5329ddfa99105300c59f3bad7c0574c6ffe28aec308ed` / 978 files |
+| managed Runtime | ``3d6e4abd75bf7d717604fc9e334c00b555d3f87e12a8981e56f131f4cd6793d2`` / generation ``2aeed0e27e69b8f6ff64670fb36ee42fa09d9313f18de93d14d782a57463a4e3`` |
+| 正式ビルド | 今回0回 / 累積3回。Android 0回 |
+| 同梱MOD | 68 active + 14 restore-only / `1b9aac4d…` 不変。144World再生成なし |
+
+維持した契約: `session.wait()` の完了正本、`finishHost`/`retryable` の独立、Challenge の runEpoch、明示再試行の合流・期限切れ置換、古い owner のバイパス拒否、診断の重複抑止・初回失敗保持、Windows official の blocked/unverified 拒否、Android not-applicable、PERF-02（再探索なし）。
+
+#### 5.6.5 未解決・オーナー実機確認
+
+1. 初回音楽読み込み失敗の根本原因は引き続き未確定。新診断ログで実機確認する。推測で確定しない。
+2. 実機での同曲再試行、チャレンジ待機画面、入力、asset protocol/NAS/権限、STUCK_IO、保存失敗注入は **PENDING OWNER VALIDATION**。
+3. Windows正式ビルド・Android正式ビルド・実機起動・配布は未実施。既存Windows成果物は配布不可（Low継承）のまま。
+4. `requireDurableReload` による安全再読み込みは自動テストの判定まで。実機での復旧操作はオーナー確認対象。
+
+#### 5.6.6 候補SHA・セルフレビュー
+
+- 本対応のコード・テスト・Runtime候補SHA: `10ac9e99b283f64b2c3333386ee9d3d48efd280b`
+- 証拠台帳: 本節を含むdocsコミット（初回確定SHAとファイルSHAは後述）
+- 独立セルフレビュー: **1回（PASS）**。5件すべての修正を確認し、新規P0/P1なし。残存は非ブロッキングの構造制約（`main.js` はDOM依存でテストから直接importできず、`throw→catch` / `rethrow→outer catch` の配線は本番判定関数と既存catchの構造で確認。E01〜E14は本番判定関数と実adapter所有権で検証）。診断の `action` フィールドはcollectorのwhitelist外で保存されない（診断の任意項目。今回の指摘対応には影響しない）。
 
 ## 6. 保存所有者ごとの互換性マトリクス（P2-03 前回分・Track A/B 後も不変）
 

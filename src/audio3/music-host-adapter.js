@@ -1158,6 +1158,11 @@ export function createMusicHostAdapter({
     return true;
   }
 
+  function waitForDeferredFloorSourceMetadata(owner = {}) {
+    if (!deferredFloor || !ownsFloorPlayback(owner)) return null;
+    return runtime.waitForCommittedFloorSourceMetadata?.(deferredFloor.reservationId) ?? null;
+  }
+
   /**
    * Finalises the deferred Floor exactly once after its durable commit.
    *
@@ -1684,6 +1689,7 @@ export function createMusicHostAdapter({
     ownsFloorPlayback,
     floorPlaybackReadiness,
     finishFloorPlayback,
+    waitForDeferredFloorSourceMetadata,
     settleDeferredFloorAfterCommit,
     abandonDeferredFloorPlayback,
     cancelFloorPlayback,

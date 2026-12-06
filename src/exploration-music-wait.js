@@ -212,7 +212,7 @@ export function shouldBeginChallengeMusicRun(decision = {}) {
  * and never rolls a saved Floor back. A technical music failure becomes an
  * explicit outcome so the caller can record it and continue exploration.
  */
-export function settleDurableExplorationMusic({
+export async function settleDurableExplorationMusic({
   adapter,
   owner = null,
   expectedFloorKey = null,
@@ -225,6 +225,8 @@ export function settleDurableExplorationMusic({
   }
   let result;
   try {
+    const reconciliation = adapter.waitForDeferredFloorSourceMetadata?.(owner);
+    if (reconciliation) await reconciliation;
     result = adapter.settleDeferredFloorAfterCommit(owner, {
       expectedFloorKey,
       reason: `${mode}-durable-commit`

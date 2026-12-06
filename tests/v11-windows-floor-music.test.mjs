@@ -4,6 +4,7 @@ import { LOUDNESS_ANALYSIS_ALGORITHM, LOUDNESS_ANALYSIS_VERSION } from "../src/a
 import { createMusicHostAdapter } from "../src/audio3/music-host-adapter.js";
 import { MemoryMusicLibraryRepository } from "../src/audio3/music-library.js";
 import { MusicPlayerRuntime } from "../src/audio3/music-player.js";
+import { settleDurableExplorationMusic } from "../src/exploration-music-wait.js";
 
 function deferred() {
   let resolve;
@@ -118,11 +119,13 @@ for (const [label, options] of [
   });
 }
 
-test("W11-03: a catalog refresh before the successful CAS receipt does not revoke its owner", async t => {
-  const { runtime, adapter, proposal, rows, target, floorKey, allowPersist, allowPlay, durable, returnReceipt } = await fixture(t, { holdReceipt: true });
+for (const newerUnrelatedRecord of [false, true]) {
+ test(`W11-03: a ${newerUnrelatedRecord ? "newer" : "same-revision"} catalog refresh before the successful CAS receipt does not revoke its owner`, async t => {
+  const { runtime, adapter, proposal, rows, target, previous, update, floorKey, allowPersist, allowPlay, durable, returnReceipt } = await fixture(t, { holdReceipt: true });
   const pending = runtime.pendingPlayback;
   allowPersist.resolve();
   await durable.promise;
+  if (newerUnrelatedRecord) await update([{ id: previous, duration: 123 }]);
   await runtime.refreshCatalogFromRepository();
   assert.equal(runtime.trackById.get(target).sourceRevision, 1);
   allowPlay.resolve();
@@ -133,7 +136,9 @@ test("W11-03: a catalog refresh before the successful CAS receipt does not revok
   assert.equal(await pending.promise, true);
   assert.equal(runtime.activeSourceLease.sourceRevision, 1);
   assert.equal(adapter.finishFloorPlayback(owner), true);
-});
+  if (newerUnrelatedRecord) assert.equal(runtime.trackById.get(previous).duration, 123);
+ });
+}
 
 test("W11-03: late own metadata publication preserves readiness of the committed handle", async t => {
   const { runtime, adapter, proposal, rows, target, floorKey, allowPersist, allowPlay, persistStarted } = await fixture(t);
@@ -151,6 +156,24 @@ test("W11-03: late own metadata publication preserves readiness of the committed
   assert.equal(adapter.floorPlaybackReadiness(owner).ready, true);
   assert.equal(adapter.finishFloorPlayback(owner), true);
   assert.equal(rows.filter(row => row.stage === "commit" && row.requestId === pending.id).length, 1);
+});
+
+test("W11-03: the durable save finalizer waits for the committed handle's own metadata receipt", async t => {
+  const { runtime, adapter, proposal, target, floorKey, allowPersist, allowPlay, durable, returnReceipt } = await fixture(t, { holdReceipt: true });
+  const pending = runtime.pendingPlayback;
+  allowPlay.resolve();
+  assert.equal(await pending.promise, true);
+  const owner = { floorKey, transitionId: proposal.transitionId, reservationId: proposal.navigationReservationId };
+  assert.equal(adapter.floorPlaybackReadiness(owner).ready, true);
+  allowPersist.resolve();
+  await durable.promise;
+  await runtime.refreshCatalogFromRepository();
+  const finish = settleDurableExplorationMusic({ adapter, owner, expectedFloorKey: floorKey, mode: "challenge" });
+  assert.ok(adapter.snapshot().deferredFloor, "do not bypass or release during reconciliation");
+  returnReceipt.resolve();
+  assert.equal((await finish).outcome, "COMMITTED");
+  assert.equal(runtime.activeTrackId, target);
+  assert.equal(adapter.snapshot().deferredFloor, null);
 });
 
 test("W11-04/05: external same-candidate cache invalidation fences the old handle, then explicit retry uses a fresh attempt", async t => {

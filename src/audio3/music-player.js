@@ -1089,11 +1089,11 @@ export class MusicPlayerRuntime {
 
   acceptCatalogSnapshot(snapshot, { force = false, beforePublish = null } = {}) {
     const revision = Math.max(0, Number(snapshot?.revision) || 0);
-    if (!force && revision < this.catalogPersistedRevision) return false;
-    if (!force && this.catalogSnapshotInitialized && revision === this.catalogPersistedRevision) {
-      // Another reader can publish this revision before the writer receives
-      // its successful CAS receipt. Only the writer may reconcile the lease.
-      beforePublish?.(this.catalogSnapshotTracks(snapshot), true);
+    if (!force && this.catalogSnapshotInitialized && revision <= this.catalogPersistedRevision) {
+      // A later catalog read may already have published this exact track
+      // write in the same or a newer catalog. Don't roll the catalog back or
+      // merge its overlays: only reconcile an exact successful CAS receipt.
+      if (beforePublish) beforePublish(snapshot.records instanceof Map ? [...snapshot.records.values()] : snapshot.records, true);
       return false;
     }
 
@@ -3289,8 +3289,13 @@ export class MusicPlayerRuntime {
     } : null;
     const update = this.updateResolvedTrackMetadata(track, resolved, { signal, adopt });
     if (adopt) {
+      const write = { pending, update };
       pending.sourceMetadataUpdate = update;
-      const clear = () => { if (pending.sourceMetadataUpdate === update) pending.sourceMetadataUpdate = null; };
+      reservation.sourceMetadataWrite = write;
+      const clear = () => {
+        if (pending.sourceMetadataUpdate === update) pending.sourceMetadataUpdate = null;
+        if (reservation.sourceMetadataWrite === write) reservation.sourceMetadataWrite = null;
+      };
       update.then(clear, clear);
     }
     pending.trackWork(this.registerForegroundCleanup(update));
@@ -6309,6 +6314,22 @@ export class MusicPlayerRuntime {
     if (!reservation) return null;
     const { candidateId, sourceRevision, cacheEpoch } = reservation;
     return { candidateId, sourceRevision, cacheEpoch, reason: this.floorNavigationReservationRejection(reservation)?.reason ?? null };
+  }
+
+  waitForCommittedFloorSourceMetadata(reservationId) {
+    const reservation = this.floorNavigationReservations.get(String(reservationId ?? ""));
+    const write = reservation?.sourceMetadataWrite;
+    if (!write || this.pendingPlayback || this._handle !== write.pending.committedHandle
+      || this.operationEpoch !== write.pending.operationEpoch || this.playbackDemand?.id !== write.pending.demandId) return null;
+    const reason = this.floorNavigationReservationRejection(reservation)?.reason;
+    if (reason !== "source-revision-mismatch" && reason !== "cache-epoch-mismatch") return null;
+    // The save is already durable. Wait at most the existing storage budget;
+    // then the host revalidates the full owner or selects a safe fallback.
+    return new Promise(resolve => {
+      const timer = this.setTimer(resolve, MUSIC_PERSIST_TIMEOUT_MS);
+      const finish = () => { this.clearTimer(timer); resolve(); };
+      write.update.then(finish, finish);
+    });
   }
 
   /** Phase A status for hosts/diagnostics. Never creates a playback request. */

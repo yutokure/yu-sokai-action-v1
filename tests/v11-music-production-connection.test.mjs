@@ -541,7 +541,7 @@ for (const [id, mode] of [["T12", "challenge"], ["T13", "challenge-mixed"]]) {
     assert.equal(host.adapter.floorPlaybackReadiness(owner()).ready, true);
     assert.ok(host.adapter.snapshot().deferredFloor, "the saved floor is still deferred before finalisation");
     // T27: the production post-save finaliser publishes the deferred floor.
-    const committed = settleDurableExplorationMusic({
+    const committed = await settleDurableExplorationMusic({
       adapter: host.adapter,
       owner: owner(),
       expectedFloorKey: `challenge:A:1:1:${id}`,
@@ -562,7 +562,7 @@ test("T27 a durable Mugen/MME visit finaliser publishes the saved floor's music 
   await pump(host, wait, { steps: 10 });
   assert.equal((await waitForResult(host, wait, { steps: 3 })).ready, true);
   assert.ok(host.adapter.snapshot().deferredFloor, "the durable visit owns a deferred playback before finalisation");
-  const committed = settleDurableExplorationMusic({
+  const committed = await settleDurableExplorationMusic({
     adapter: host.adapter,
     owner: owner(),
     expectedFloorKey: key,
@@ -713,7 +713,7 @@ test("T19 a music finalisation failure after a durable save releases ownership w
   // Invalidate the deferred selection so the normal finish cannot publish it.
   void host.runtime.select("track-b");
   await flushMicrotasks();
-  const result = settleDurableExplorationMusic({
+  const result = await settleDurableExplorationMusic({
     adapter: host.adapter,
     owner: owner(),
     expectedFloorKey: key,

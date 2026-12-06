@@ -781,7 +781,7 @@ test("M2-18 the production Challenge connection starts Phase A before generation
   const result = await waitForResult(host, phaseC.wait);
   assert.equal(result.ready, true);
   assert.equal(host.adapter.floorPlaybackReadiness(phaseC.owner()).ready, true);
-  const settled = settleDurableExplorationMusic({
+  const settled = await settleDurableExplorationMusic({
     adapter: host.adapter,
     owner: phaseC.owner(),
     expectedFloorKey: world.floorKey,

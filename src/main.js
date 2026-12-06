@@ -7322,7 +7322,7 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
         // playback the common wait already verified. A music-only failure
         // must not throw after the save: release the uncommitted playback
         // ownership and continue with game BGM under the saved Floor.
-        const musicCommit = settleDurableExplorationMusic({
+        const musicCommit = await settleDurableExplorationMusic({
           adapter: musicHostAdapter,
           owner: generationContext.musicOwner,
           expectedFloorKey: generationContext.musicFloorKey ?? canonicalFloorMusicKey(),
@@ -7332,6 +7332,7 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
             transitionId: generationContext.musicOwner.transitionId ?? null
           })
         });
+        if (state.map !== generatedMap || state.runLineage !== generationLineage || state.screen !== "generation") return null;
         const settlement = evaluateDurableMusicSettlement({
           result: musicCommit,
           adapter: musicHostAdapter,
@@ -16137,7 +16138,7 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
     if (!deathSequence && musicWait?.owner) {
       // Publish (or safely release) the deferred Floor only after the durable
       // commit. A music-only failure here must not touch the saved Floor.
-      const musicCommit = settleDurableExplorationMusic({
+      const musicCommit = await settleDurableExplorationMusic({
         adapter: musicHostAdapter,
         owner: musicWait.owner,
         expectedFloorKey: musicWait.context?.musicKey ?? null,

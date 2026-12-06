@@ -3,7 +3,8 @@
 - 対象: Yuソーカイアクション v1.1.0（Distribution & Stability Release）
 - 正本: [v1.1 マスタープラン](V1_1_MASTER_PLAN.md)
 - 対象ブランチ: `feat/v1.1-dsr` / PR #6
-- 更新: 2026-12-06 第8次（**第8回外部独立レビュー対応: 同一run内の遷移所有権**。P2-01 キャンセル時のホスト位相復元の所有権、P2-02 同一run内の遷移競合に対する回帰テスト R8-01〜R8-14、遅延commitの所有権ガード、全generation cleanupへの generation claim 伝搬。**新しいWindows正式ビルド成功（Integrity `ready`）**。コード候補 `67e2808`、Runtime source `c3f675e4…` / managed `d774d8f8…`。§16）
+- 更新: 2026-12-07 第9次（Windows実機再現に対するコード・診断修正候補 `9d8bb17`。元の実機経路、UNC/WebView2の音源取得、実機プレイの受け入れは未確認。§17）
+- 前回更新: 2026-12-06 第8次（**第8回外部独立レビュー対応: 同一run内の遷移所有権**。P2-01 キャンセル時のホスト位相復元の所有権、P2-02 同一run内の遷移競合に対する回帰テスト R8-01〜R8-14、遅延commitの所有権ガード、全generation cleanupへの generation claim 伝搬。**新しいWindows正式ビルド成功（Integrity `ready`）**。コード候補 `67e2808`、Runtime source `c3f675e4…` / managed `d774d8f8…`。§16）
 - 前回更新: 2026-12-06 第7次（**第7回外部独立レビュー対応**: Challengeへの方法2完全適用（Phase A→B→C）、再試行の非同期境界所有権、予約消失時の再生拒否、本番接続テスト。P1-02はオーナー仕様訂正により撤回。コード候補 `fe62ea5`、Runtime再封緘。§15）
 - 前回更新: 2026-12-06 第6次（**v1.1 追加修正: 方法2 音源先行取得 + 正式版開発者コンソール**。候補 `e56950c`、Windows正式ビルド成功・Integrity `ready`。§14）
 - 前回更新: 2026-12-06 第5次（**第6回外部独立レビュー P1-01/P2-01 対応・第4回 Windows 正式ビルド成功**: Challenge待機異常終了の所有権ゲート、保存後復旧、E15〜E20、Runtime再封緘 source `661c0df2…` / managed `7b09a253…`、正式成果物 `eb14bff` の Integrity `ready`、起動スモーク S0/S1/S2/S5 PASS・S3/S4 UNVERIFIED。§5.7 / §8.6）
@@ -11,8 +12,8 @@
 - 前回更新: 2026-12-06 第2次（**Track A: 音楽読み込み・探索開始の統合**（§5.2）、**Track B: Windows Integrity 原因確定と起動診断・配布基盤の修正**（§8.5））。インシデント記録は §15〜§16 を追加
 - 前回更新: 2026-12-06 第1次（オーナー実機確認 FAIL による判定失効・P0-01 起動障害の調査と起動診断/スモーク修正。§8.4）
 - 検証環境: Windows 11 / Node.js 26.12.1 / Rust 1.97.1 (x86_64-pc-windows-msvc) / JDK 17 / Android SDK・NDK 29.0.13846066 / Chrome 158.0.8127.108（性能・CDP計測時のみ）
-- 最終ステータス: **READY FOR OWNER VALIDATION（第8回対応・Windows正式ビルド成功）**。マージ・タグ・公開は未実施。実機プレイの受け入れはオーナーが行う
-- **配布成果物**: 最新候補 `67e2808` の単体EXE/インストーラーは **Low を継承せず Medium で起動可能**で Integrity `ready`（§16.5）。起動スモークは S0/S1/S2/S5 PASS・S3/S4 UNVERIFIED。実機プレイ・受け入れは未確認であり、PASS としては記録しない
+- 現在の判定: **コード修正候補・実機確認待ち**（§17）。第8回候補はオーナー環境で再現したため受け入れ不可。マージ・タグ・公開は未実施。
+- **比較用の前候補**: `67e2808` の単体EXE/インストーラーは **Low を継承せず Medium で起動可能**で Integrity `ready`（§16.5）。起動スモークは S0/S1/S2/S5 PASS・S3/S4 UNVERIFIED。実機プレイ・受け入れは未確認であり、PASS としては記録しない
 - 前回配布成果物: `e56950c` の単体EXE/インストーラー（§14.4）。実機比較用に保持し、最新候補の成果物と混同しない
 - ~~最終ステータス: READY FOR EXTERNAL REVIEW~~ ← 第6回レビュー対応と第4回ビルド完了により更新（記録として保持）
 - ~~最終判定: READY FOR WINDOWS OWNER VALIDATION~~ ← 2026-12-06 実機結果により失効（記録として保持）
@@ -23,7 +24,8 @@
 
 | 種類 | SHA / ID | 内容 |
 |---|---|---|
-| **第8回レビュー対応のコード・テスト・Runtime候補（本対応・Windows正式ビルド対象）** | `67e2808e7f6d4eec05e1d9917cb748b7f4fd5d04` | 同一run内の古い遷移cleanupが新しい遷移のホスト位相/状態を書き換える経路を所有権で遮断。`releaseFloorTransition()` の分類結果、generation claim、遅延commitガード、全cleanupへのclaim伝搬。R8-01〜R8-14。Runtime再封緘（§16）。**本節のWindows正式成果物の対象SHA** |
+| **最新のWindows修正候補（§17）** | `9d8bb17dc3ab6be944709b4a735da69442591b01` | 実機診断に基づく音源更新の競合、音楽再試行・待機、CSP、診断v2。実機受け入れ未確認。 |
+| **第8回レビュー対応のコード・テスト・Runtime候補（旧Windows比較対象）** | `67e2808e7f6d4eec05e1d9917cb748b7f4fd5d04` | 同一run内の古い遷移cleanupが新しい遷移のホスト位相/状態を書き換える経路を所有権で遮断。`releaseFloorTransition()` の分類結果、generation claim、遅延commitガード、全cleanupへのclaim伝搬。R8-01〜R8-14。Runtime再封緘（§16）。**本節のWindows正式成果物の対象SHA** |
 | 第7回レビュー対応のコード・テスト・Runtime候補（前候補・保持） | `fe62ea5a79c787152af9093cb5f85a9a2bf03a3e` | チャレンジ通常型・混合型への方法2完全適用（Phase A→B→C）、再試行の非同期境界所有権、`playCurrent()` の予約消失時拒否、Phase B取消時のホスト位相復元、M2-18/21の本番接続化、R-01〜R-09。Runtime 再封緘（§15）。 |
 | 前回Windows正式ビルド対象（保持・再ビルドなし） | `e56950cab5683996e70074c2c8d89ca654cd73e6` | 方法2（音源先行取得→ワールド生成→遷移コミット後の新規再生試行）と正式版 DevTools。`retry` の新試行化、旧予約/ゲート/WAITING 保持の撤去、挑戦/MME/ムゲン/BlockDim の共通化。Runtime 再封緘（§14）。**前回Windows正式成果物の対象SHA（実機比較用に保持）** |
 | 第6回レビュー対応の最終候補（前候補） | `eb14bffc995431010a08242b548b5fb2deb050a5` | Challenge音楽待機の異常終了を所有権で分類し、古い要求による画面/マップ/ホスト位相/音楽所有権の上書きを禁止。保存後復旧の所有権も修正。E15〜E20。Runtime 再封緘済み（§5.7）。**旧Windows正式成果物の対象SHA** |
@@ -1762,3 +1764,64 @@ copy(JSON.stringify(__YU_SOKAI_DIAGNOSTICS__.musicFloor(), null, 2))
 6. **staging**: `tauri-dist` / `tauri-dist-windows` は生成物（未追跡）。正式ビルドでは `prepare-tauri-build` が再生成した。
 7. **マージ・タグ・正式リリース・Issueクローズ・Yuto Lab更新**: 未実施（オーナー判断待ち）。
 8. **P3（未対応・非ブロッキング）**: `cancelFloorPlayback` 内のclaimなしrelease（commit済み遷移で到達不能）、`releaseFloorTransition(null)` のreceipt cosmetic、`enterMusicUI` 中の遷移解放（generation画面からは到達不能）、`publishPolicy` の無条件呼び出し（旧コードと同じ）。
+
+## 17. Windows実機診断に基づく最終安定化候補（2026-12-06の再現）
+
+**修正候補・次回のオーナー実機確認用。** ソースで再現した欠陥は修正したが、元の WebView2 実機が同じ失効分岐を通ったか、実機で初回失敗が解消したかは **UNVERIFIED**。失敗した前候補 `67e2808e7f6d4eec05e1d9917cb748b7f4fd5d04` は比較用に保持し、マージ・タグ・正式公開は行わない。
+
+### 17.1 実機原本と事実
+
+- オーナーのテキスト原本5件（正常・初回失敗・再試行直後・約77秒後・取消直後/再入場）を確認。スクリーンショットは未確認。原本・個人音源パス・共有名・URLは収録しない。
+- Challenge・run 4・3F・同一 candidate、asset-protocol。遷移11/生成12/再生13：先行取得成功、試行開始から約390msで `backend-play-start`、約2118msで `media-start`、その2ms後 `gate failed / waiting`、`commit`・`attempt-failed`・`attempt-timeout` はなし（seq 168–176）。再試行は `stale-floor-owner` で拒否。2回の保存で `totalRecorded=178` のまま（seq 177–178）。
+- 取消後の遷移12/生成13/再生14：同じ曲・同じ3Fで `media-start` 約8.7ms、`commit` 約9.2ms。直前の2Fでは `media-start` 約3304msでもコミットした。遅延そのもの、音源破損、60秒タイムアウト、CSP単独を今回の必要条件とは扱わない。
+- MME Hybrid・BlockDim等でもオーナー報告あり。詳細な追跡は原本のChallenge事例が中心。初回/再入場の時間差はソースレベルで `backend.play` と正規化準備前後を分離し、キャッシュ/SMBなど実機内訳は未確定。重複 `prefetch-requested` は同じ予約の `pending`/`ready` などの再参照で、当該3Fの各遷移にはランタイムの `source-prefetch-start` が1回ずつ。期限・キャッシュ戦略は変更しない。
+
+### 17.2 再現した不具合と修正
+
+| 系統 | コードで確定した機序・対応 |
+|---|---|
+| 初回 `media-start` 後の消失 | キャッシュ済み正規化の音源情報再検証が、同じ試行の再生中に自分の `sourceRevision` と `cacheEpoch` を更新できる。以前は予約が古い値のままなので、`backend.play()` が返った後に自分を失効させ、通常の再生エラーを経由せず終了した。予約・試行/ハンドル・選択・遷移を照合し、**その試行自身の成功したカタログCAS**に限って予約とソースリースを同期。`backend.play()` より前の取得失敗でも、検証不明のゲインは0 dB。無関係なカタログ更新・新しい遷移・削除・手動選択は従来どおり防御する。 |
+| 再試行・WAITING | 初回の `WAITING` 受領票を最終失敗理由へ転用していた。進行中の自分の試行/復帰だけを待機として扱い、拒否結果を保持。外部の音源版変更（先行取得後、再生中、コミット後）では旧音源を採用せず、同じ有効な遷移・同じ曲が確認できるときだけ音源を再取得する。新しい再生要求ID・期限を発行し、再生成は行わない。古い取消済み遷移、予約/選択の不一致、別の再生、停止等は引き続き拒否。ジェスチャー内の同期再入も同一再試行に合流させる。 |
+| CSP | 本番コードで asset URL への Fetch を行うのは、直接・フォールバック両方のラウドネス解析（`decodeAudioSource`）。先行取得はソース記述子、通常再生・時間取得は `<audio>` / `media-src`、音源ID再検証はネイティブのメタデータ取得。`connect-src` に **`http://asset.localhost` のみ**追加し、ユーザーが承認したフォルダのスコープ・許可・ネイティブの優先経路を維持。Windows Edgeの分離HTTPフィクスチャで、修正前は `connect-src` 拒否、修正後は1秒WAVの解析に成功、欠損は取得先で分類され、他オリジンは依然遮断。UNC形状のURLを使ったが、実SMB・ネイティブasset/WebView2での読取りは未検証。 |
+| 診断 | スキーマv2。ゲーム階層、外/内階層、生成/遷移/ゲート/再生の各ID、コミット済みフロアIDを分離し、欠損を他のIDで補わない。再生ハンドル評価・所有権拒否の条件と安全な期待値/実値・正規化/ネイティブ照合・コミット・試行終了を記録。firstFailureは所有者と遷移/試行を区別し、正常な取消は別分類。Consoleは1イベント1出力、構造化ログは既知の分類/内部IDを許可し、自由文を保存しない。 |
+
+**因果の限界：** カタログCASの競合で Windows ログと同じ `media-start → commitなし` が再現する。直前の約390msは任意のネイティブ照合経路と整合するが、旧ログに正規化ON/OFF・音源版・拒否条件がない。同じ曲の再入場が成功するのは、先行試行のメタデータ更新が済み再検証からの変更が生じない場合に説明できる。手動曲送りは同じフロア予約の照合を通らず、複数探索モードは同じ予約/再生経路を共有する。一方、実機個別の AudioContext、バックグラウンド更新、早期メディア終了等は旧ログから確定しない。CSPの再現は別の修正根拠で、今回の初回失敗の因果を証明しない。
+
+### 17.3 回帰・検証・ビルド
+
+- W11：メタデータ永続化とメディア開始の両順序、任意のネイティブstat失敗、外部キャッシュ更新の3境界、同じ生成済みフロアでの新規再試行、同期再入、古いハンドルの非採用。実 Audio3 / Adapter とメモリリポジトリに待ちを挿入した再現であり、実 WebView2 のテストとは区別する。ゲートの7本中5本は修正前に失敗、2本は維持契約。方法2・R8・Challenge接続/保存等は既存回帰も実施。
+- 独立セルフレビューは3回。第1回：コミット前後の外部版変更による再試行拒否、遅延リース照合、同期再入を検出し修正。第2回（`cca530d`）：同じトランザクションを先にカタログ読み取りが公開する競合と、再試行時のログの要求/試行IDの誤対応を検出し修正。第3回（`7181a9d`）：無関係な別曲更新で全体リビジョンだけ先行する場合と、保存後・所有権確定直前に同じ音源メタデータの結果が未到着だと標準BGMへ迂回する場合を再現。最新 `9d8bb17` では古いカタログ全体を公開せず当該曲の正確な書込み結果だけを照合し、保存後は同じハンドルに紐づく更新競合に限って既存ストレージ予算内で結果を待ち、最終化時に所有者を再確認する。第3回指摘後の修正は追加回帰で検証（独立レビューの回数を増やしていない）。`cca530d` / `7181a9d` のビルドは完了前に中止し、配布しない。
+
+#### 検証済みの項目
+
+| 項目 | 結果 |
+|---|---|
+| 修正前の回帰 | 実機比較コード `67e2808` に初回W11の6本を置くと6 FAIL（実装不具合）。`cca530d` で同じリビジョンの読み取り先行ケースがFAIL、`7181a9d` で新しいリビジョンおよび保存後競合の2本がFAIL。CSPの厳密ディレクティブ検査も修正前はFAIL。 |
+| 全JavaScript（`9d8bb17`） | `node --test --test-concurrency=2 tests/*.test.mjs`：1497件、1495 PASS / 0 FAIL / 既存skip 2。W11は9/9。中間候補の全件検査では旧ステージのRuntime ID不一致（環境）と、既存5msタイマーが並列負荷下で一度タイムアウト（単独PASS）。正式ステージ再生成、並列度を抑えた全件再実行を行い、assertionやskipは変更していない。 |
+| Rust | `cargo test --lib` 120/120・`--test windows_embedded_assets` 1/1（組み込み部のバイト一致）。`custom-protocol` 付きでの初回呼出しは当該Cargo featureがないため設定エラー。標準機能の統合テストで再実行。Rustソースは変更なし。 |
+| スキーマ・アセット | スキーマ整合 PASS、画像等の検証 0 error / 0 warning、音声32件、タイルアトラス14件でエラーなし。Windows Integrityの回帰112 assertions PASS。 |
+| Runtimeソース | `b91580d6858090a48c6e20de51d77e20f5f0230bab6d7bbf8d3947ee0c4428fc`（979 files）。 |
+| 管理済み Runtime | `ddc7b979c84511039dad52cd191b20265ba6d2641c6372af4c868c2cf9849487`、generation `141258f9984da9af69020c9e83a13f486c79c048a6e9b0b3e4ba70afbe53d841`。認証済み既存144Worldを使用、`trackedFilesWritten: []`。 |
+| 配布監査と同梱MOD | `runtime:audit` / `bundled-mods:audit` エラーなし。82 entries / 68 active + 14 restore-only、`modSetHash 383f818d…` 不変。 |
+
+#### Windows正式候補と成果物
+
+- 固定SHA `9d8bb17dc3ab6be944709b4a735da69442591b01` のクリーンな複製から `build-all.ps1 -WindowsOnly -CandidateSha` を実行。Preflight PASS、`tauri build --ci` 成功（約15分20秒、2026-12-07 07:26–07:41 JST）。Windows Integrity は **`ready` / distribution_allowed=True**、Medium、EXE/セットアップともラベルなし・MOTWなし。配布前の起動・音楽受け入れとは別の判定。
+- 配置: `%USERPROFILE%\ysa-build\9d8bb17\dist\frp\v1.1.0\9d8bb17dc3ab6be944709b4a735da69442591b01\windows\`。実機確認用 `Yu-Sokai-Action-v1.1.0-9d8bb17-windows-x64.exe` は Windows のデスクトップへ配置・SHA-256一致。`67e2808` は比較用に保持。ストレージは開始前に確認し、セーブ、ユーザー音源、旧比較成果物、Runtime、Cargoキャッシュの削除なし。
+- 起動スモーク（分離WebView2プロファイル）：S0/S1/S2/S5 **PASS**、S3（フロントエンド）/S4（タイトル操作）**UNVERIFIED**。WebView2 158の所有プロセスと製品ウィンドウ、Medium、書き込み検査を確認。正式版DevToolsのfeatureと呼び出しは維持。ショートカットの実操作および実音源/実ゲーム進行は未確認。
+
+| 成果物 | SHA-256 |
+|---|---|
+| `Yu-Sokai-Action-v1.1.0-windows-x64.exe` | `740cde7a9da570c32d60dd7b01702da35529dc3af441c68679dd9f614004d8d0` |
+| `Yu-Sokai-Action-v1.1.0-windows-x64-setup.exe` | `a6709699bf74750190e71349093c9c1509b30d40a6cd96f46fddae61766591eb` |
+| `Yu-Sokai-Action-v1.1.0-manual.zip`（再生成） | `cf9d2ca2e0c638d87774ebeb96af161f94e18d419cd9d642e111db7a077536d8` |
+| `build.json` | `8ec2b19c55b7cda74ec99a17710005d5f908772c23ed58268bd12341114fd111` |
+
+### 17.4 オーナー向け最小確認手順
+
+1. デスクトップの短縮SHA付き候補を起動し、従来のライブラリ/正規化設定のまま **Challenge で数回階層移動**。次に MME Hybrid、BlockDim、通常探索を各1回。音楽の準備後に探索が開始するか確認する。
+2. 初回失敗時だけ「再試行」を1回押し、開始・完了または明示的な失敗/拒否を確認。その後「出撃を取り消す」→同じ階段に再入場。可能なら同一手順をローカル音源で一度比較。手動曲送り・音楽OFFは各1回でよい。
+3. 異常時は `Ctrl+Shift+I` の Console で `copy(JSON.stringify(__YU_SOKAI_DIAGNOSTICS__.musicFloorCapture(), null, 2))` を実行する。できれば再試行前と直後の2件を共有する（`copy` 未サポートなら `JSON.stringify(...)` を表示してコピー）。`buildId`（Runtime Build ID）、遷移/再生ID、`post-play-owner-rejected` / `pre-commit-owner-rejected`、`attempt-settled` を照合する。既存の `musicFloor()` / `musicFloorFirstFailures()` / `musicFloorStats()` も利用可。
+4. WebView2ネイティブConsoleのエラーを共有するときは、UNC・絶対パス・共有名・ユーザー名・トークン・完全URLを**置換ではなく削除**。正規化ON/OFF、ローカル/共有、初回/再入場、CSP違反の有無だけ添える。
+
+v1.2以降の候補：UNCのコールド/ウォーム計測、実WebView2の音源ハーネス、キャッシュ/解析基盤の独立最適化。v1.1条件として実機受け入れ・外部独立レビューは残る。

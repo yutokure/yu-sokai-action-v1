@@ -3,14 +3,15 @@
 - 対象: Yuソーカイアクション v1.1.0（Distribution & Stability Release）
 - 正本: [v1.1 マスタープラン](V1_1_MASTER_PLAN.md)
 - 対象ブランチ: `feat/v1.1-dsr` / PR #6
-- 更新: 2026-12-06 第6次（**v1.1 追加修正: 方法2 音源先行取得 + 正式版開発者コンソール**。候補 `e56950c`、Windows正式ビルド成功・Integrity `ready`。§14）
+- 更新: 2026-12-06 第7次（**第7回外部独立レビュー対応**: Challengeへの方法2完全適用（Phase A→B→C）、再試行の非同期境界所有権、予約消失時の再生拒否、本番接続テスト。P1-02はオーナー仕様訂正により撤回。コード候補 `fe62ea5`、Runtime再封緘。§15）
+- 前回更新: 2026-12-06 第6次（**v1.1 追加修正: 方法2 音源先行取得 + 正式版開発者コンソール**。候補 `e56950c`、Windows正式ビルド成功・Integrity `ready`。§14）
 - 前回更新: 2026-12-06 第5次（**第6回外部独立レビュー P1-01/P2-01 対応・第4回 Windows 正式ビルド成功**: Challenge待機異常終了の所有権ゲート、保存後復旧、E15〜E20、Runtime再封緘 source `661c0df2…` / managed `7b09a253…`、正式成果物 `eb14bff` の Integrity `ready`、起動スモーク S0/S1/S2/S5 PASS・S3/S4 UNVERIFIED。§5.7 / §8.6）
 - 前回更新: 2026-12-06 第4次（**第5回外部独立レビュー対応**: 異常終了の既存復元経路への接続・Challenge例外・保存後音楽状態・保存待機中の所有権保護・E01〜E14。§5.6）。第4回対応は §5.5、Track A/B の初回統合は §5.2 / §8.5
 - 前回更新: 2026-12-06 第2次（**Track A: 音楽読み込み・探索開始の統合**（§5.2）、**Track B: Windows Integrity 原因確定と起動診断・配布基盤の修正**（§8.5））。インシデント記録は §15〜§16 を追加
 - 前回更新: 2026-12-06 第1次（オーナー実機確認 FAIL による判定失効・P0-01 起動障害の調査と起動診断/スモーク修正。§8.4）
 - 検証環境: Windows 11 / Node.js 26.12.1 / Rust 1.97.1 (x86_64-pc-windows-msvc) / JDK 17 / Android SDK・NDK 29.0.13846066 / Chrome 158.0.8127.108（性能・CDP計測時のみ）
-- 最終ステータス: **READY FOR OWNER VALIDATION**（Windows正式ビルド成功・成果物Integrity `ready`。実機確認・マージ・公開の最終判定はオーナー）
-- **配布成果物**: `eb14bff` の単体EXE/インストーラーは **Low を継承せず Medium で起動可能**（§8.6）。実機プレイ・受け入れは未確認であり、PASS としては記録しない
+- 最終ステータス: **READY FOR EXTERNAL RE-REVIEW（第7回対応後）**。新しいWindows正式ビルド・実機確認・マージ・公開は未実施。前回ビルド `e56950c` の成果物は実機比較・原因調査用に保持
+- **配布成果物**: 前回 `e56950c` の単体EXE/インストーラーは **Low を継承せず Medium で起動可能**で Integrity `ready`（§14.4）。今回は再ビルドせず、実機プレイ・受け入れは未確認であり、PASS としては記録しない
 - ~~最終ステータス: READY FOR EXTERNAL REVIEW~~ ← 第6回レビュー対応と第4回ビルド完了により更新（記録として保持）
 - ~~最終判定: READY FOR WINDOWS OWNER VALIDATION~~ ← 2026-12-06 実機結果により失効（記録として保持）
 - ~~最終判定: FAIL / 正式公開 BLOCKED（第1次判定）~~ ← 原因は §8.5 で確定。起動PASSは未確認だったため公開BLOCKEDを継続していた
@@ -20,7 +21,8 @@
 
 | 種類 | SHA / ID | 内容 |
 |---|---|---|
-| **v1.1 追加修正の最終候補（本ビルド対象）** | `e56950cab5683996e70074c2c8d89ca654cd73e6` | 方法2（音源先行取得→ワールド生成→遷移コミット後の新規再生試行）と正式版 DevTools。`retry` の新試行化、旧予約/ゲート/WAITING 保持の撤去、挑戦/MME/ムゲン/BlockDim の共通化。Runtime 再封緘（§14）。**Windows正式成果物の対象SHA** |
+| **第7回レビュー対応のコード・テスト・Runtime候補（本対応）** | `fe62ea5a79c787152af9093cb5f85a9a2bf03a3e` | チャレンジ通常型・混合型への方法2完全適用（Phase A→B→C）、再試行の非同期境界所有権、`playCurrent()` の予約消失時拒否、Phase B取消時のホスト位相復元、M2-18/21の本番接続化、R-01〜R-09。Runtime 再封緘（§15）。**新しい正式ビルドは未実施** |
+| 前回Windows正式ビルド対象（保持・再ビルドなし） | `e56950cab5683996e70074c2c8d89ca654cd73e6` | 方法2（音源先行取得→ワールド生成→遷移コミット後の新規再生試行）と正式版 DevTools。`retry` の新試行化、旧予約/ゲート/WAITING 保持の撤去、挑戦/MME/ムゲン/BlockDim の共通化。Runtime 再封緘（§14）。**前回Windows正式成果物の対象SHA** |
 | 第6回レビュー対応の最終候補（前候補） | `eb14bffc995431010a08242b548b5fb2deb050a5` | Challenge音楽待機の異常終了を所有権で分類し、古い要求による画面/マップ/ホスト位相/音楽所有権の上書きを禁止。保存後復旧の所有権も修正。E15〜E20。Runtime 再封緘済み（§5.7）。**旧Windows正式成果物の対象SHA** |
 | 第6回レビュー1回目修正候補（履歴） | `cf618b1d97b9d36a964df08e62452b48a493a2e5` | 初回修正。独立セルフレビューで P1-1（公開後復旧の所有権）を検出し `eb14bff` で修正。ビルド#1は成功したが成果物は差し替え（§8.6） |
 | 第5回レビュー対応のコード・テスト・Runtime 候補（異常系接続） | `10ac9e99b283f64b2c3333386ee9d3d48efd280b` | 異常終了の既存復元経路への接続、Challenge例外の外側復元、保存後音楽状態の確認、保存待機中の所有権保護、E01〜E14。Runtime 再封緘済み（§5.6） |
@@ -33,7 +35,7 @@
 | 第2回レビュー対象（参照用） | `3fea5633f1f2c09c64b879f1c1907e4547540fba` | CHANGES REQUESTED（P0 0 / P1 0 / P2 4 / P3 1）。対応候補は `4259d24` |
 | 第1回レビュー対象（参照用） | `a02dbf5` | 旧候補。§4 の旧記録だけがこの SHA に属する |
 | 旧 Windows 正式成果物の対象 | `c01afa6` | 旧 Runtime `de7600b6…` 向け。最終候補の成果物ではない（§8.1） |
-| Windows 正式ビルド回数 | **今回 2回 / 累積 5回** | 1回目 `cf618b1` 成功 → 独立セルフレビュー P1-1 により候補差し替え → 2回目 `eb14bff` 成功（§8.6）。配布対象は2回目の成果物 |
+| Windows 正式ビルド回数 | **今回 0回 / 累積 5回** | 第7回対応では新しい正式ビルドを実施しない。前回 `e56950c` の成果物を実機比較・原因調査用に保持（§14.4 / §15）。配布対象はオーナー判断まで未確定 |
 | Android 正式ビルド | なし（BLOCKED） | 署名資格情報が無いため未実行（今回 0 回） |
 
 | Runtime 項目 | 前回候補（`b73d458`） | 前回Track A/B（`bd982c5`） | 第4回レビュー対応（`ac8516b`） |
@@ -49,6 +51,8 @@
 第6回レビュー対応（`eb14bff`）のRuntime: source `661c0df21f493ec39db49e6b266f9b4253ee5f0fec9a9dbf3a29fd1e59672075` / **978 files**、managed `7b09a253940863e08867370600a09e60cd88b55a1fe81fcdc0ab2fef7e3b1eca`、generationId `6fc870d93d2f50be44a459289481328c538e99e9ad41d6b75fba19aa9d35991c`。同梱MOD index `1b9aac4d…`（68 active + 14 restore-only）と `modSetHash 383f818d…` は不変。`distribution.v1.json` の managed pin も同値へ更新した（pin assert は無効化していない）。
 
 v1.1 追加修正（`e56950c`）のRuntime: source `32da2eabd33bd03d108ab5498a6d4320c7e0dad21057a545b4772b916208cd2c` / **979 files**、managed `6e5510d9b162b99dcf19a285c75fe377faf92f8f385a25ff411aa86198547a1e`、generationId `4ebd024341d2bfbdbe961c57e8aae88aac3fd7f401a451404f44e20bda840137`。同梱MOD index `1b9aac4d…`（68 active + 14 restore-only）と `modSetHash 383f818d…` は不変。§14 を参照。
+
+第7回レビュー対応（`fe62ea5`）のRuntime: source `bc7b2a1156c661f7746acd2e643ff7bf449184c6ed50fa922059d76334e350e7` / **979 files**、managed `b346eacc50af3dbe46bef2861e27f11229364e0807d8c43de91136425ffe9da4`、generationId `24ea9764608ce91f899f07cac0c4dc7a0fcdc20938601015896d352ed80ded7f`、`trackedFilesWritten: []`。`tools/mme-g16/distribution.v1.json` のpinを同値へ更新。§15 を参照。
 
 **docs-only コミットの契約（P3-01）**: 証拠を記録するための docs のみのコミットは Runtime 入力（`src/`・`assets/`・`schemas/`・`legacy-dungeontypes/`）を**変更しない**。したがって台帳 HEAD が進んでも source/managed buildId と成果物は不変で、再ビルドは不要である。本台帳コミット後に `node tools/runtime-release.mjs --check` と `npm run runtime:check` が同じ buildId・`trackedFilesWritten: []` を返すことを確認している。コード候補 SHA（`b73d458`）と台帳 HEAD は区別して記録する。公開・タグ・正式成果物の対象SHAは、オーナーのWindows実機確認後に決定する（今回は公開操作を行わない）。
 
@@ -1183,15 +1187,16 @@ Preflight: Node/cargo/Tauri CLI/バージョン1.1.0/x86_64-pc-windows-msvc/`CAR
 
 ## 12. 独立レビューと実行契約
 
-- 内部独立レビュー（第6回）: **2回**（最大3回）。1回目 **FAIL**（P1-1 ほか）→ 修正 → 2回目 **PASS WITH NOTES**（新規P0/P1なし）。3回目は実施していない。
-- 内部独立再レビュー: 上記2回に含む。
+- 内部独立レビュー（第7回）: **2回**（最大3回）。1回目 **PASS WITH NOTES**（P0/P1なし、P2/P3指摘）→ 修正 → 2回目 **PASS**（新規P0/P1なし）。3回目は実施していない。詳細は §15.9。
+- 内部独立レビュー（第6回）: 2回。1回目 **FAIL**（P1-1 ほか）→ 修正 → 2回目 **PASS WITH NOTES**（新規P0/P1なし）。§5.7。
+- 内部独立再レビュー: 上記に含む。
 - 新規性能探索: **0回**（性能目的の実装・計測なし）。
-- Windows正式ビルド: **今回2回・累積5回**（1回目 `cf618b1` 成功→独立レビューP1-1により候補差し替え、2回目 `eb14bff` 成功。§8.6）。**2回目が配布対象**。
+- Windows正式ビルド: **今回0回・累積5回**（第7回対応では新規ビルドを実施しない。前回 `e56950c` の成果物を保持。§14.4 / §15）。**配布対象はオーナー判断まで未確定**。
 - Android正式ビルド: **0回**（BLOCKED）。
-- GitHubへのプッシュ: **実施**（`feat/v1.1-dsr`）。マージ・タグ・GitHub Release公開・Issueクローズ・Yuto Lab更新: **未実施**。
+- GitHubへのプッシュ: **実施**（`feat/v1.1-dsr`。第7回のコード候補と本台帳コミット。docs-onlyコミットはRuntime入力を変えない）。マージ・タグ・GitHub Release公開・Issueクローズ・Yuto Lab更新: **未実施**。
 - 実機確認・受け入れ判定: **未実施**（オーナー）。
 - 本書の判定は実装担当の自己検証（差分確認・対象/統合/回帰テスト・異常系・設計照合・証拠記録）と、独立レビュー用サブエージェントによる限定レビューに限定し、外部独立レビューの APPROVE を代行しない。
-- 第6回の指摘整理と対応は §5.7、ビルドと成果物は §8.6 に記録した。オーナーの実機確認なしに公開・マージは行わない。
+- 第7回の指摘整理と対応は §15、第6回は §5.7、ビルドと成果物は §8.6 / §14.4 に記録した。オーナーの実機確認なしに公開・マージは行わない。
 
 ## 13. 変更コミット
 
@@ -1206,7 +1211,8 @@ Preflight: Node/cargo/Tauri CLI/バージョン1.1.0/x86_64-pc-windows-msvc/`CAR
 | `6e2bc32` | 台帳の赤/緑件数とスモーク観測方法の明確化（docsのみ） |
 | （本コミット） | **P0-01 起動障害対応**: 起動診断（`startup_diagnostics.rs`）・`lib.rs` の起動段階記録と無言panicの可視化・監視タイマー・S0〜S5スモーク（`tools/windows-launch-smoke.ps1`）・インシデント記録と台帳更新。**同梱MOD/Runtime入力は不変** |
 | `bd982c5` | **Track A**: 共通フロア音楽待機ゲート（`src/audio3/floor-music-gate.js`）、Adapter/Audio3 の明示再試行契約、チャレンジの音楽準備ゲート、構造化診断、A-T01〜A-T18 の22テスト。**Track B**: 起動診断（Integrity/session）、監視の自動強制終了撤回、ログ品質、スモーク判定、配布 Integrity ゲート（Low 継承を配布不可と判定）、Rust 22テスト。Runtime 再封緘（source `9056a685…` / managed `b6a6992e…`）。**同梱MOD/Runtime入力の内容は不変** |
-| （本台帳コミット） | 証拠台帳・インシデント記録・PR本文の更新（docsのみ。コードとRuntimeは上記コミットで確定） |
+| `fe62ea5` | **第7回レビュー対応**: Challengeの方法2 A→B→C（Phase B取消のホスト位相復元を含む）、再試行の非同期境界所有権、`playCurrent()`の予約消失時拒否、M2-18/21の本番接続化・M2-22〜M2-29・R-01〜R-09、Runtime再封緘（source `bc7b2a11…` / managed `b346eacc…` / generation `24ea9764…`）。**同梱MOD入力は不変** |
+| （本台帳コミット） | 証拠台帳 §15・マスタープラン仕様訂正・PR本文の更新（docsのみ。Runtime入力は不変） |
 
 ## 14. v1.1 追加修正（2026-12-06）: 方法2音楽読み込み・正式版開発者コンソール
 
@@ -1225,7 +1231,7 @@ Preflight: Node/cargo/Tauri CLI/バージョン1.1.0/x86_64-pc-windows-msvc/`CAR
 | 再試行 | `retryFloorPlayback()` は既存 pending を必ずフェンスし、`startCommittedFloorPlayback()` で新試行 ID/期限を発行。 | 再合流なし。連打は 1 つの新試行タスクに合流（古い試行への合流ではない）。 |
 
 - 主な変更ファイル: `src/audio3/music-player.js`, `src/audio3/music-host-adapter.js`, `src/audio3/floor-music-gate.js`, `src/exploration-music-connection.js`, `src/main.js`, `src/learning/comparisons/audio.js`。
-- 共通化: 通常出撃、階段（次階層/次ワールド）、再開、MME、ムゲンジゲン、BlockDim、Challenge（通常/混合）が同じ prefetch/wait/commit/retry 契約を通る。Challenge は候補ワールド生成後に A を開始し、待機中は従来どおり 3 秒で標準BGM開始を選べる。
+- 共通化: 通常出撃、階段（次階層/次ワールド）、再開、MME、ムゲンジゲン、BlockDim、Challenge（通常/混合）が同じ prefetch/wait/commit/retry 契約を通る。**訂正（第7回レビュー、§15）**: 当初「Challenge は候補ワールド生成後に A を開始」と記録していたが、これは方法2の順序（A → B → C）に反していた。現在は Challenge も A（遷移所有権・音源先行取得）→ B（ワールド生成）→ 最終`floorKey`関連付け → C（遷移コミット・新規再生試行）→ 共通待機の順で動作する。**音楽準備を待たずに標準BGMで探索を開始し後から切り替える旧挙動は正式仕様ではなく、復元しない。**
 - 旧方式から削除: `prepareFloorNavigationReservation`、`prepareFloorTransition`、`ensureFloorMusicReady`、`awaitingMusic`、`generationGate`/`generationCommitGate`/`preparationSignal`、`preparedOutcome`、フロア用 `waitForHostPlayback` 予約、`performFloorRetry` の JOINED/旧期限再利用、ゲートの旧試行への `joined` 合流。`waitForHostPlayback` 自体は手動再生など別経路のため維持。
 - 診断: `source-prefetch-start/ready/failed/cancelled/consumed`、`worldgen-start/complete/failed`、`playback-attempt-observed`（requestId/attemptId/deadlineAt）、`attempt-timeout`、`retry-started`、`cancelled`、`late-completion-rejected`、`bypassed`。Console には境界イベントだけを出し、per-frame 行は出さない。`__YU_SOKAI_DIAGNOSTICS__.musicFloor()` で DevTools から取得できる。
 
@@ -1290,7 +1296,255 @@ C: 空き容量は整理後 **87.98 GB**。旧成果物・前回 managed Runtime
 
 ### 14.6 残件・未検証
 
-- **Windows実機**: 階段（通常/連続/取消→再入場）、再試行ボタンの新試行化、待機が永続しないこと、Challenge の標準BGM開始→後切り替え、MME/ムゲンジゲン/BlockDim、音楽OFF、手動曲送り、DevTools の `Ctrl+Shift+I` 実表示。
+- **Windows実機**: 階段（通常/連続/取消→再入場）、再試行ボタンの新試行化、待機が永続しないこと、Challenge（通常/混合）の音楽準備待機→保存→探索開始（**旧「標準BGM開始→後切り替え」は確認項目から削除。§15の仕様訂正**）、MME/ムゲンジゲン/BlockDim、音楽OFF、手動曲送り、DevTools の `Ctrl+Shift+I` 実表示。
 - **DevTools**: 正式 exe での実表示、WebView2 標準ショートカットとの二重表示有無、入力欄フォーカス時の挙動（仕様として消費する）、Android/ブラウザで無効であること。
 - 音源先行取得は resolve/access までで、デコード・先読みバッファは行わない。実機の NAS/asset protocol で初回読み込みがなお遅い場合は、その段階を新しい `[Yuソーカイ][music]` ログで特定する。
 - 実機ログが揃うまで、音楽読み込み問題の完全解決・v1.1 正式リリース完了は宣言しない。
+
+## 15. 第7回外部独立レビュー対応（Challenge の方法2・再試行所有権）— 2026-12-06
+
+- レビュー対象: PR #6 / HEAD `136c1da5f8dce88e2bd0a59be58a9e114449b99e`
+- 前回Windows正式ビルド候補（保持・今回は再ビルドなし）: `e56950cab5683996e70074c2c8d89ca654cd73e6`
+- 本対応のコード・テスト・Runtime候補: **`fe62ea5a79c787152af9093cb5f85a9a2bf03a3e`**
+- 判定: **自動検証 PASS**。**新しいWindows正式ビルド・実機確認・マージ・公開は未実施**。音楽問題の完全解決は宣言しない。
+- 本節はオーナーによる仕様訂正（§15.1）を正本とし、レビュー指摘を機械的に反映していない。
+
+### 15.1 オーナーによる仕様訂正 — 第7回 P1-02 の撤回
+
+第7回レビューの **P1-02「チャレンジモードの非ブロッキング挙動が復元されていない」は、レビュー担当者の仕様認識が誤っていたため撤回**する。未解決の指摘として扱わない。
+
+| | 旧挙動（正式仕様ではない） | 正本（今回の仕様） |
+|---|---|---|
+| チャレンジの探索開始 | 音楽の準備を待たずに探索を開始し、標準BGMで開始して後から音楽へ切り替える | **通常探索と同じ音楽準備・探索開始契約**。音楽が有効で新しい再生試行が必要なら、音楽の再生準備が整ってから探索開始 |
+| 音楽準備の失敗・遅延 | 待たずに進む | 既存の共通待機画面・再試行・標準BGMで続行・出撃取消の契約に従う |
+| 新規再生試行が不要な場合 | — | 音楽OFF・再生停止・一時停止・同一曲の正常な継続などは不要な待機を発生させない |
+| 同一フロア再生成（死亡後） | 曲送りなし | **曲送りなし・待機なしを維持** |
+
+**禁止（今回実施しない）**: チャレンジだけ音楽準備を待たずに探索を開始する仕様へ戻すこと。標準BGMで探索を開始し後から音楽へ切り替える旧挙動の復元。通常探索とチャレンジで不必要に異なる音楽待機仕様を設けること。
+
+**混同しない契約**:
+
+- 「ワールド生成を音源取得で止めない」— Phase B は Phase A の完了を待たない。
+- 「探索開始を音楽準備まで待つ」— Phase C の再生試行と共通待機が探索開始をゲートする。
+
+この2つは別の契約であり、片方の達成でもう片方を省略しない。
+
+**仕様記録の整理**: [マスタープラン §10](V1_1_MASTER_PLAN.md) に方法2と撤回理由を追記し、本台帳 §14.1 の「Challenge は候補ワールド生成後に A を開始」という旧記述を訂正した。§14.6 の実機確認項目から「Challenge の標準BGM開始→後切り替え」を削除した。過去のレビュー記録（§5.5 の「変更前」欄など）は履歴として保持し、現在の仕様と混同しないよう「変更前」と明記されている。
+
+### 15.2 P1-01: チャレンジ通常型・混合型への方法2完全適用
+
+#### 修正前の問題
+
+`launchChallenge()` は `generateMixedChallenge()` / `prepareChallengeVisit()` の完了後に `beginChallengeExplorationMusicWait()` を呼び、その関数内で初めて `proposeFloorTransition()` と `prefetchFloorTransition()` を実行していた。順序は「ワールド生成 → 音源取得開始 → 再生試行」であり、Phase A が Phase B の後だった。
+
+修正前HEADでの証拠（`work/dsr/review7/pre-fix-challenge-order.json`）:
+
+```json
+{
+  "preparationBeforeGeneration": false,
+  "generationIndex": 2574,
+  "waitIndex": 3225,
+  "prefetchInsideWait": true,
+  "waitOpensAfterGeneration": true
+}
+```
+
+#### 修正後の順序（本番コード）
+
+| 段階 | 本番の処理 | 契約 |
+|---|---|---|
+| 要求確定 | `request`、`challengePending`、`menuNavigationEpoch`、取消 `AbortController` | 出撃/階層移動の要求を確定 |
+| 所有権確立 | `challengeMusicRunMode()`、`musicHostAdapter.beginRun()`（新runのみ）、`beginChallengeMusicPreparation()` | 音楽runと暫定遷移所有権を確立 |
+| **Phase A** | `beginChallengeMusicTransition()`: `proposeFloorTransition({source:"challenge", floor, generationRequestId})` → `prefetchFloorTransition(transitionId, {floor})` | 次曲候補を選定し**音源だけ**を先行取得。再生試行・60秒期限・WAITINGは作らない |
+| **Phase B** | `generateMixedChallenge()` / `prepareChallengeVisit()` | Phase A を**awaitしない**。音源取得の完了を生成開始条件にしない |
+| 最終識別 | `finalizeChallengeMusicPreparation()`: `challengeFloorMusicKey(runtime.slots)` → `confirmChallengeMusicTransition()` | 生成後の最終`floorKey`を**同じ遷移所有権**へ関連付け。混合型のseedもここで確定。音源取得の再開始・再生試行はしない |
+| **Phase C** | `beginChallengeExplorationMusicWait()` → `createChallengeFloorMusicStarter()` → `beginExplorationMusicWait()` | 遷移をコミットし、**新しい再生試行IDと60秒期限**を発行 |
+| 待機 | 共通ゲート（readiness / 明示再試行 / 標準BGM続行 / 取消） | 音楽準備が整うまで探索を開始しない |
+| 保存・公開 | `writeChallengeCheckpoint()` → `settleDurableExplorationMusic()` → `installWorkshopRuntime()` → `state.screen = "playing"` | 既存の保存・ロック・報酬・進行契約を維持。音楽確定と永続保存は別責務 |
+
+#### 実装
+
+- `src/exploration-music-connection.js` に本番接続関数 `beginChallengeMusicTransition()` / `confirmChallengeMusicTransition()` / `abortChallengeMusicTransition()` を追加。`main.js` とテストが同じ関数を使う。
+- `src/main.js`:
+  - `beginChallengeMusicPreparation()`（Phase A、ワールド生成前）
+  - `finalizeChallengeMusicPreparation()`（生成後の最終識別）
+  - `beginChallengeExplorationMusicWait(context, runtime)`（Phase C + 共通待機。関数内でも最終識別を保証）
+  - `launchChallenge()` は Phase A → 生成 → Phase C の順に呼ぶ。
+- 最終`floorKey`が生成前に確定しない混合型は、`floor`（`checkpoint.outerFloor`）だけを持つ暫定遷移で Phase A を開始し、生成後に`challengeFloorMusicKey(slots)`を関連付ける。**最終`floorKey`未確定を理由に音源取得を生成後へ遅らせない。**
+- 候補選定に必要な情報（runEpoch・intent・遷移・floor）と、生成後に確定する情報（`map.seed`を含む`floorKey`・runtime slots）を区別した。
+
+#### 失敗・取消時の先行取得解放
+
+| 事象 | 処理 |
+|---|---|
+| ワールド生成の失敗 | `launchChallenge()` の `finally` が `abortChallengeMusicTransition(..., "challenge-exit")`。外側catchの既存復元（ロック・候補破棄・画面復元）は維持 |
+| ワールド生成中の出撃取消 | `request.controller` の `abort` listener が即時に遷移をabort。`finally` が二重フェンス。**Phase Aを生成前に開始したことで生じるホスト位相（`beginRun()`後の`transition`）は、確立前の位相へ戻す**（`restorePhase` + `runEpoch`。新しいrunが始まっていれば上書きしない） |
+| 待機開始前の例外 | `beginChallengeExplorationMusicWait()` 内の catch が `abortChallengeMusicTransition(..., "challenge-wait-error")` |
+| 待機がreadyにならない | `abortChallengeMusicTransition(..., "challenge-wait-not-ready")` |
+| 保存失敗 | 既存どおり `musicHostAdapter.cancelFloorPlayback(owner)` で音楽所有権だけを戻し、保存・報酬・ロックの既存復元契約を維持 |
+| タイトル画面への帰還 / 新しい出撃 / 別モード | 既存の `leaveMenuScreen()`・取消・`beginRun()` が所有権を破棄。古い遷移IDのabortは新しい遷移へ作用しない |
+| チャレンジ通常型⇔混合型 | どちらも同じ Phase A/B/C。遷移所有権は要求ごとに新規 |
+| 死亡後の同一フロア再生成 | `challengeMusicRunMode({deathRegeneration:true}) === "reuse"`。`beginRun()`・Phase A・Phase C・待機を作らず、既存の再生を継続（曲送りなし） |
+
+#### セルフレビューで追加検出した P2（Phase B取消のホスト位相）
+
+Phase Aを生成前に開始したことにより、**新規runでは`beginRun()`が先に`hostPhase = "transition"`を設定する**。Phase B（ワールド生成）中にメニューへ戻って取消すると、遷移のabortだけでは`proposal.returnPhase`（= `"transition"`）へ戻り、ホストが遷移中のまま残り得た（修正前HEADではPhase Aが生成後だったため発生しなかった、今回新たに生じた窓）。
+
+修正: `beginChallengeMusicPreparation()` が`beginRun()`前の`hostPhase`をcontextへ記録し、`abortChallengeMusicTransition()` に `restorePhase` / `runEpoch` を渡す。遷移abort後または既存の取消・保存失敗後始末の後、**同じrunが現在も有効でホストがまだ`transition`**の場合だけ確立前の位相へ戻す。探索開始まで進んだ場合は`playing`なので変更しない。新しいrunが始まっている場合・終端画面へ遷移した場合は上書きしない。テストは M2-29（位相復元・stale runの非上書き）と M2-21（listenerと`finally`を別々に検査し、両方の`restorePhase`/`runEpoch`引数まで固定）で検証する。
+
+### 15.3 P1-03: 明示再試行の非同期境界における所有権再確認
+
+`MusicPlayerRuntime.performFloorRetry()` は旧ハンドルの `await this.stopActive(...)` 後に所有権を再確認せず `startCommittedFloorPlayback()` を呼んでいた。待機中に取消・再出撃・次階層・手動曲送り・音楽OFF・タイトル帰還・新runが起きると、古い再試行が新しい要求へ干渉し得た。
+
+#### 追加した所有権フェンス
+
+`floorRetryOwnership(reservation, transitionId)` を追加し、既存の `floorNavigationReservationIsLive()` を再利用した上で次を確認する。
+
+| 確認 | 実装 |
+|---|---|
+| runtimeがdisposeされていない | `this.disposed` |
+| reservationが削除/取消されていない・同じインスタンス | `floorNavigationReservations.get(String(id)) !== reservation`、`reservation.cancelled` |
+| lifecycleEpoch / runEpoch / transitionId / generationRequestId / フロア所有権 / 選択revision / source revision / cacheEpoch | `floorNavigationReservationIsLive(reservation)` |
+| 明示的なtransitionId不一致 | 引数の`transitionId`と`reservation.transitionId` |
+| 音楽OFF / Stop / pause | `settings.enabled || desiredEnabled`、`stopLatch`、`userPaused` |
+| 未解放I/O | `releaseBlockedForRetry()` |
+| 他の要求による新しい再生試行 | `this.pendingPlayback` |
+
+`performFloorRetry()` は **`await stopActive()` の直後**にこのフェンスを再評価し、失効時は `REFUSED` を返して終了する。この時点で `setPlaybackDemand()`、新request ID、新期限、WAITING状態は一切発行しない。
+
+#### 多層防御
+
+- `startCommittedFloorPlayback(reservation, source)` は **`setPlaybackDemand()` の前に**同じフェンスを評価する。無効な予約では `false` を返し、現在のplaybackDemandを変更しない。
+- `playCurrent()` は明示的な `floorNavigationReservationId` が渡されたにもかかわらず予約が存在しない場合、通常の手動再生へフォールスルーせず `false` を返す（`floor-owner-missing` 診断のみ）。予約IDを指定しない通常の手動再生経路は変更していない。
+- 判定基盤は新設せず、既存の `floorNavigationReservationIsLive()` と既存の設定・停止・pause・pendingの所有権に委譲した。
+
+### 15.4 P2-01: チャレンジ本番接続テストの改善
+
+- `tests/v11-method2-music-prefetch.test.mjs` の M2-18 は、テスト自身が `proposeFloorTransition` / `prefetchFloorTransition` を手組みする形をやめ、**本番と同じ `beginChallengeMusicTransition()` → 生成境界 → `confirmChallengeMusicTransition()` → 本番starter/本番wait wrapper** を使う形に変更した。
+- M2-18b で混合型（生成後にしか`floorKey`が確定しない）を追加。最終識別の関連付けが音源取得を再開始しないことを検証する。
+- M2-21 は `main.js` の配線を検査し、`beginChallengeMusicPreparation()` が**両方の生成分岐より前**、`beginChallengeExplorationMusicWait()` が**生成後**、Phase C内で最終識別がcommitより前であることを検証する。cancel用listenerと`finally`は**別々に**検査し、どちらかを削除すると失敗する。`finally`が実際に所有する遷移ID（Phase Cフォールバック含む）と`restorePhase`/`runEpoch`を渡すことも固定する。
+- `main.js` はDOM依存でNodeから直接importできないため、**main.js内のcatch/finallyの実行そのもの**は配線検査であり、実行時テストは本番接続関数・実adapter/実gate・実runtimeで検証する。この制約はPASSとして隠さず §15.10 に残す。
+- `tests/music-floor-gate.test.mjs` のChallenge配線検査も新しい呼び出し順・シグネチャへ更新した。
+
+**必須シナリオとの対応**:
+
+| 必須シナリオ | テスト |
+|---|---|
+| 通常型ChallengeでPhase AがPhase Bより前 | M2-18（本番接続）、M2-21（配線） |
+| 混合型でも同じ順序 | M2-18b、M2-21 |
+| 音源取得が未完了でもワールド生成が進行 | M2-18（生成境界で`pending`のまま完了）、M2-18b |
+| ワールド生成中に正式な再生試行なし | M2-18/18b（`pendingPlayback === null`、attempt-startなし） |
+| 生成完了後に新試行と期限 | M2-18（`deadlineAt === now + 60s`） |
+| 音楽準備完了まで探索開始しない | M2-22 |
+| 標準BGMで続行 | M2-23（既存契約どおりBYPASSEDで開始） |
+| 音楽OFFで不要な待機なし | M2-24 |
+| 先行取得中の取消で所有権が残らない | M2-25（本番abort helper）、M2-29（ホスト位相復元）、M2-21（listener/finally配線） |
+| ワールド生成失敗で先行取得解放 | M2-26（本番abort helperの後始末）+ M2-21（finally配線） |
+| 保存失敗で既存復元契約維持 | M2-27（save-failure cancellation path。先行フロア所有権へ復帰） |
+| 死亡後の同一フロア再生成で不要な音楽変更なし | M2-28（reuse分岐の配線）+ 既存 A-T13/T21 |
+
+### 15.5 P2-02: 再試行の非同期境界テスト
+
+新規 `tests/v11-floor-retry-ownership.test.mjs`。実 `MusicPlayerRuntime`・実 `MusicHostAdapter` を使用し、`stopActive()` を制御可能なPromiseで保留した状態で干渉を起こす。
+
+| ID | 干渉 | 検証 |
+|---|---|---|
+| R-01 | 出撃取消（deferred floor cancel） | 古い再試行はREFUSED。新request ID・期限・demand・pending上書き・再生開始・WAITING復活なし |
+| R-02 | 取消後の再出撃 | 同上。新しいrun/フロアの所有権を変更しない |
+| R-03 | 次の階層移動 | 古い遷移IDの再試行は新フロアへ干渉しない |
+| R-04 | 手動曲送り | 新しい選択・pendingを上書きしない |
+| R-05 | 音楽OFF | 古い再試行で再びONにしない。再生しない |
+| R-06 | タイトル画面への帰還 | 終端状態を復活させない |
+| R-07 | 新しいrunへの移行 | 古いrunの予約を復活させない |
+| R-08 | 予約消失時の `playCurrent()` | 通常再生へフォールスルーせず、request ID/demand/再生回数が不変 |
+| R-09 | `startCommittedFloorPlayback()` の防御 | 無効予約で `setPlaybackDemand()` を発行しない |
+
+各テストは、リリース後の停止処理完了後に次の不変条件を確認する: `playRequestSequence` 不変、`playbackDemand` 同一、`pendingPlayback` 非上書き、`committedFloorId/Key` 不変、選択曲不変、バックエンド再生URL不変、`lastHostOutcome` 不変、予約集合不変（新規予約を作らない）。
+
+#### 修正前FAILの再現
+
+修正前HEAD `136c1da` の実装に同じテストを適用:
+
+```
+R-01 〜 R-09: 9/9 FAIL
+（例: R-08 は旧実装が true を返して通常再生を開始、R-09 は旧実装が demand を変更）
+```
+
+ログ: `work/dsr/review7/retry-ownership-before-fix.log`。
+
+### 15.6 P3-01: 台帳・PR本文・仕様記録の整合
+
+- 本節と §0・§12・§13 を第7回の最新状態へ更新した。PR本文も同内容へ更新する。
+- 最新HEADとコード候補SHAを分離して記録する（本節の候補 `fe62ea5`、台帳HEADはdocsコミット）。
+- 方法2の実装状況、DevTools恒久有効化、第7回対応結果、P1-02の撤回理由、チャレンジの正式仕様、回帰テスト結果、Runtime整合性、ビルド状況、実機確認状況、残件を記載する。
+- 過去の検証記録（§5.5〜§5.7、§8、§14）は履歴として保持し、現在の仕様・候補と混同しないよう「変更前」「前候補」を明記した。新旧成果物（`e56950c` 成果物と本対応）を混同しない。
+
+### 15.7 テスト変更の正当性
+
+| テスト | 変更 | 理由 |
+|---|---|---|
+| M2-18 | 手組みのPhase A/Cから本番接続関数へ置換 | 旧テストは本番順序が誤っていても成功した（レビューP2-01の指摘）。本番と同じ関数・同じ順序を実行時に検証するため |
+| M2-18b | 追加 | 混合型は生成後にしか`floorKey`が確定しない。暫定所有権→最終識別の関連付けを検証するため |
+| M2-21 | 旧「wait内でprefetch」前提から、A→B→C・listener・`finally`の個別配線検査へ変更 | 仕様訂正後の正しい順序を固定するため。assertionの削除・緩和ではなく、より強い順序・後始末の検査へ置換。`finally`を削除すると失敗する |
+| `music-floor-gate` A-T10/A-T16 のソース検査 | 新しいシグネチャ・順序へ更新 | 実装の仕様訂正に伴う期待値の更新。ゲートの動作assertionは変更なし |
+| M2-22〜M2-29 | 追加 | §15.4の必須シナリオとセルフレビューP2（Phase B取消のホスト位相）を検証するため |
+| R-01〜R-09 | 新規 | 非同期境界の所有権・取消・競合を検証するため |
+
+テストを成功させる目的での期待値の緩和、assertionの削除、skip化は行っていない。skipは既存の2件（実IndexedDB/Playwright不在）のみ。
+
+### 15.8 検証（候補 `fe62ea5`）
+
+| 検証 | 結果 |
+|---|---|
+| 全JS `node --test tests/*.test.mjs` | **1460 tests / pass 1458 / fail 0 / skipped 2**（49.1s） |
+| `tests/v11-method2-music-prefetch.test.mjs` | **33/33 PASS**（M2-01〜M2-29） |
+| `tests/v11-floor-retry-ownership.test.mjs` | **9/9 PASS**（修正前 9/9 FAIL） |
+| `tests/music-floor-gate.test.mjs` | **22/22 PASS** |
+| `tests/v11-music-production-connection.test.mjs` | **42/42 PASS** |
+| `tests/v11-developer-console.test.mjs` | **7/7 PASS**（DevTools恒久有効化を維持） |
+| `tests/mme-managed-git-verification.test.mjs` | **6/6 PASS**（committed pinのGit照合） |
+| `tests/runtime-distribution-audit.test.mjs` | **5/5 PASS**（staged buildId一致） |
+| `npm run schema:check` | PASS（`errors: []`） |
+| `node tools/validate-assets.mjs` | PASS（0 error / 0 warning） |
+| `node tools/validate-audio-assets.mjs` | PASS（32 files / 50.94 MB） |
+| `node tools/validate-tile-atlases.mjs` | PASS（`entries: 14` / `errors: []`） |
+| `npm run runtime:check:source` | PASS（source `bc7b2a11…` / 979 files） |
+| `npm run runtime:check` | PASS（managed `b346eacc…` / generation `24ea9764…` / `trackedFilesWritten: []`） |
+| `npm run runtime:audit` | PASS（`errors: []`、staged `tauri-dist` / `tauri-dist-windows` は source `bc7b2a11…` に一致、frontend 982 files / 228,567,196 bytes） |
+| Rust | **変更なし・再実行なし**。`src-tauri/` は `e56950c` から差分なし。前回証拠（`cargo test --lib` 120 passed / 統合 1 passed、DevTools feature確認済み）を再利用する |
+| 新規Windows正式ビルド | **0回**（実施しない）。前回 `e56950c` 成果物は保持 |
+
+#### Runtime識別子の区別
+
+| 種類 | 値 | 備考 |
+|---|---|---|
+| source buildId | `bc7b2a1156c661f7746acd2e643ff7bf449184c6ed50fa922059d76334e350e7` | 979 files。`runtime-release.json` / `sw.js` / `src/runtime-release.generated.js` |
+| managed buildId | `b346eacc50af3dbe46bef2861e27f11229364e0807d8c43de91136425ffe9da4` | managed catalog `catalog.json` を含む計算値。`tools/mme-g16/distribution.v1.json` のpinを同値へ更新 |
+| managed generationId | `24ea9764608ce91f899f07cac0c4dc7a0fcdc20938601015896d352ed80ded7f` | `runtime:check` が実計算・`trackedFilesWritten: []` |
+| 同梱MOD | 82 detected / 68 active + 14 restore-only / `1b9aac4d…`・`modSetHash 383f818d…` 不変 | 144World再生成なし |
+| DevTools | `tauri` feature `devtools`、引数なし `open_developer_console`、desktop `Ctrl+Shift+I` | 今回変更なし。自動表示・CSP/IPC緩和なし |
+
+source buildId と managed buildId は入力集合が異なる（managedはcatalogを含む）ため値が異なる。取り違えないよう両方を記録する。
+
+### 15.9 独立セルフレビュー（最大3回）
+
+| 回 | 判定 | 主な確認・指摘と対応 |
+|---|---|---|
+| 1 | **PASS WITH NOTES** | 別コンテキストの独立レビュー用サブエージェントに差分・テスト・本番配線をレビューさせた。**P0/P1なし。** P2-1: Phase B（生成中）の取消で`beginRun()`後の`hostPhase="transition"`が残る（今回新たに生じた窓）→ `restorePhase`/`runEpoch`で確立前の位相へ戻す修正を追加（M2-29）。P2-2: M2-26/27等のテスト名が本番cleanupを直接実行しているように読める→テスト名・記述を正確化し、M2-21でcancel listenerと`finally`を個別検査、M2-29追加。P3: 「never restarts」コメントの誤り、`null` floorの`0`変換、Phase Cフォールバック遷移のcleanup、settled attemptのretry edge、未使用export → コメント修正・`finiteFloor()`・`onOwner`での遷移ID更新を実施 |
+| 2 | **PASS WITH NOTES** | 修正後の差分を再確認。**P0/P1なし。** 新規P2: M2-21がlistenerの`restorePhase`/`runEpoch`引数までは固定していなかった（listenerから引数を落としてもテストが緑）。→ listener関数本体をsliceして両引数をassertするよう修正。P3: 位相復元の説明が実装より強い（「未コミット」だけでなくabort後/取消・保存失敗後始末も含む）、`previousRunEpoch`が未使用 → 文言を実装に合わせ、未使用フィールドを削除 |
+| 3 | **PASS** | listener引数の固定、説明文の整合、未使用フィールド削除を確認。**P0/P1なし。** 残存は `main.js` がDOM依存でNodeから直接importできず、catch/finallyの実行そのものは配線検査であること、managed Runtimeの第三者独立再計算が未実施であること、Stop/pause意図の実機確認（§15.10） |
+
+レビュー重点: チャレンジの方法2完全適用、訂正後の探索開始仕様との一致、非同期境界の所有権、古い再試行のフェンシング、予約消失時の防御、保存・復元・取消契約、テストが本番挙動を検証していること、不要な変更・複雑化がないこと。レビュー担当は修正前HEADに対するR-01〜R-09の**9/9 FAIL**も独立に再確認した。
+
+### 15.10 残件・未検証
+
+1. **Windows実機**: チャレンジ通常型・混合型の待機画面→保存→探索開始、取消→元画面→再出撃、音楽OFF、手動曲送り、再試行。**今回の自動テスト成功は実機の音楽再生成功の代用にしない。**
+2. **音楽問題の根本原因**: 依然未確定。実機の `[Yuソーカイ][music]` 診断ログで段階を特定する。**音楽問題が解決したと断定しない。**
+3. **DevTools**: 正式EXEでの実表示、WebView2標準ショートカットとの二重表示、入力欄フォーカス時の挙動は未確認。自動テストは配線・判定のみ。
+4. **新しいWindows正式ビルド**: 未実施。前回 `e56950c` の成果物（EXE/setup/manual）は実機比較・原因調査用に保持し、配布対象と混同しない。新ビルドは外部独立再レビュー結果とオーナー指示の後。
+5. **managed Runtime**: `runtime:check` の実計算とGit照合で検証したが、managed catalogの第三者独立再計算は未実施。
+6. **staging**: `tauri-dist` / `tauri-dist-windows` は生成物（未追跡）で、監査はディスク上のstaged treeを検証する。正式ビルド時は既存の `prepare-tauri-build` 手順で再生成する。
+7. **マージ・タグ・正式リリース・Issueクローズ・Yuto Lab更新**: 未実施。
+8. **main.jsの実行時テスト制約**: `main.js` はDOM依存のためNodeから直接importできず、`launchChallenge()` のcatch/finally実行そのものはソース配線検査で固定している。Phase A/C・取消・所有権・再試行は本番接続関数・実adapter/実gate/実runtimeで実行時検証するが、この制約をPASSとして隠さない。
+9. **Stop/pause意図の復元**: Phase B取消でホスト位相は戻すが、新規runの`beginRun()`がStop/pauseを解除する挙動は通常出撃と共通の既存契約であり、Challenge固有の追加復元は行っていない。実機で取消後の音楽意図を確認する。
+10. 既存の残件（AndroidビルドBLOCKED、実機UI、性能受け入れ済み事項）は §10・§11 のまま。今回変更していない。

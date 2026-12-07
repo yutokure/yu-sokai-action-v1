@@ -12,10 +12,10 @@ const generated = buildHtmlManual();
 const releaseGenerated = buildHtmlManual({ edition: "release" });
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 
-test("the v1.0.0 preview ZIP has deterministic bytes and inventories every shipped article and figure", async () => {
+test("the v1.1.0 preview ZIP has deterministic bytes and inventories every shipped article and figure", async () => {
   const files = await generated;
   const coverage = JSON.parse(files.get("coverage.json"));
-  assert.equal(coverage.version, "1.0.0");
+  assert.equal(coverage.version, "1.1.0");
   assert.equal(coverage.edition, "preview");
   assert.deepEqual(coverage.locales.map(({ id, nativeName, availability }) => ({ id, nativeName, availability })),
     PUBLISHED_LOCALES.map(({ id, nativeName, availability }) => ({ id, nativeName, availability })));
@@ -56,21 +56,21 @@ test("the v1.0.0 preview ZIP has deterministic bytes and inventories every shipp
 
 test("the explicit release route uses the official filename, version and canonical install lead", async () => {
   assert.equal(htmlBuildRequest([]).edition, "preview");
-  assert.equal(basename(htmlBuildRequest([]).output), "yu-sokai-action-manual-v1.0.0-preview.zip");
+  assert.equal(basename(htmlBuildRequest([]).output), "yu-sokai-action-manual-v1.1.0-preview.zip");
   const release = htmlBuildRequest(["--release"]);
   assert.equal(release.edition, "release");
-  assert.equal(basename(release.output), "Yu-Sokai-Action-v1.0.0-manual.zip");
+  assert.equal(basename(release.output), "Yu-Sokai-Action-v1.1.0-manual.zip");
   assert.equal(basename(htmlBuildRequest(["--output=dist/test.zip", "--release"]).output), "test.zip");
   assert.throws(() => htmlBuildRequest(["--release", "--output=outside.zip"]), /under dist/);
   assert.throws(() => htmlBuildRequest(["--release=false"]));
 
   const files = await releaseGenerated;
   const coverage = JSON.parse(files.get("coverage.json"));
-  assert.equal(coverage.version, "1.0.0");
+  assert.equal(coverage.version, "1.1.0");
   assert.equal(coverage.edition, "release");
   assert.deepEqual(coverage.notices, JSON.parse((await generated).get("coverage.json")).notices);
   for (const html of ["index.html", "notices.html", "ja/install.html", "en/install.html", "ja/quickstart.html"]) {
-    assert.match(files.get(html), /class="edition">v1\.0\.0<\/span>/u, html);
+    assert.match(files.get(html), /class="edition">v1\.1\.0<\/span>/u, html);
     assert.doesNotMatch(files.get(html), /name="robots" content="noindex,nofollow"/u, html);
   }
   assert.ok(files.get("ja/install.html").includes(`href="${officialRelease(version)}" rel="noreferrer"`));
@@ -127,7 +127,7 @@ test("support Markdown renders HTML as text and rejects unsafe or missing relati
   assert.throws(() => renderSupport(fixture("[link](javascript:alert)"), [], new Map()), /Unsupported Markdown link/);
   assert.throws(() => renderSupport(fixture("[link](missing.md)"), [], new Map()), /Unbundled Markdown link/);
   for (const url of [
-    "https://example.com", "https://github.com@outside.example/yutokure/yu-sokai-action/releases/tag/v1.0.0",
+    "https://example.com", "https://github.com@outside.example/yutokure/yu-sokai-action/releases/tag/v1.1.0",
     "https://github.com/yutokure/yu-sokai-action-v1/releases/tag/v2.0.0",
     "https://github.com/yutokure/yu-sokai-action-v1/issues/272?redirect=example.com",
     "https://github.com/yutokure/yu-sokai-action-v1/issues/%32%37%32"

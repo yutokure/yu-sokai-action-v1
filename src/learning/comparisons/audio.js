@@ -331,7 +331,7 @@ function nextFloor(host) {
 }
 
 async function commitNextFloor(host, proposal) {
-  await host.prepareFloorTransition(proposal.transitionId);
+  host.prefetchFloorTransition(proposal.transitionId, { floorKey: "practice:2", floor: 2 });
   return host.commitFloorTransition(proposal.transitionId, { floorKey: "practice:2", floor: 2 });
 }
 

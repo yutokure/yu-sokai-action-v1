@@ -91,16 +91,17 @@ test("HS-04 through HS-07 floor proposals commit once, abort stale work, and pre
   assert.equal(runtime.lastFloorKey, before.lastFloorKey);
   assert.equal(adapter.snapshot().committedFloorId, before.committedFloorId);
   assert.equal(backend.plays.length, before.plays);
-  const preparation = await adapter.prepareFloorTransition(proposal.transitionId, {
-    floorKey: "floor:2", floor: 2, modal: true
+  const prefetch = adapter.prefetchFloorTransition(proposal.transitionId, {
+    floorKey: "floor:2", floor: 2
   });
-  assert.equal(preparation.outcome, "PREPARED");
+  assert.equal(prefetch.outcome, "PREFETCHING");
+  assert.equal(runtime.pendingPlayback, null, "Phase A starts no playback attempt");
   assert.equal(backend.plays.length, before.plays, "candidate output waits for the generation commit");
   assert.equal(adapter.bindFloorGeneration(proposal.transitionId, 22), true);
   const commit = await adapter.commitFloorTransition(proposal.transitionId, {
     floorKey: "floor:2", floor: 2, generationRequestId: 22
   });
-  assert.equal(commit.outcome, "PREPARED");
+  assert.equal(commit.outcome, "WAITING");
   const candidatePlayback = runtime.pendingPlayback?.promise;
   if (candidatePlayback) await candidatePlayback;
   assert.equal(runtime.settings.currentTrackId, "track-b");
@@ -135,11 +136,11 @@ test("HS-04 through HS-07 floor proposals commit once, abort stale work, and pre
   await runtime.updateSettings({ trackAdvance: "track-end" });
   await runtime.stopActive(runtime.handle, { reason: "same-track-handoff" });
   const unchanged = adapter.proposeFloorTransition({ floorKey: "floor:3", floor: 3 });
-  assert.equal((await adapter.prepareFloorTransition(unchanged.transitionId, { floorKey: "floor:3", floor: 3 })).outcome, "PREPARED");
+  assert.equal(adapter.prefetchFloorTransition(unchanged.transitionId, { floorKey: "floor:3", floor: 3 }).outcome, "PREFETCHING");
   assert.equal(adapter.bindFloorGeneration(unchanged.transitionId, 24), true);
   assert.equal((await adapter.commitFloorTransition(unchanged.transitionId, {
     floorKey: "floor:3", floor: 3, generationRequestId: 24
-  })).outcome, "PREPARED");
+  })).outcome, "WAITING");
   const unchangedPlayback = runtime.pendingPlayback?.promise;
   if (unchangedPlayback) await unchangedPlayback;
   assert.equal(runtime.settings.currentTrackId, "track-b");

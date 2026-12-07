@@ -18,6 +18,7 @@ defineMessages("travel-display", [
   ["preparing-audio", "音楽を準備中…"],
   ["generating-world", "ワールドを生成中…"],
   ["user-audio-failed", "ユーザー音楽を開始できませんでした"],
+  ["music-retry-refused", "この状態では音楽を再試行できません。ゲームBGMで開始するか、状態の変化を待ってください"],
   ["waiting-for-audio", "ユーザー音楽の再生開始を待っています"],
   ["checking-runtime", "MOD・Runtime確認中"],
   ["drawing-world", "ワールド抽選中"],

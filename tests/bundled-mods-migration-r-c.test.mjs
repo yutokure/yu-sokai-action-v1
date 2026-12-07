@@ -55,7 +55,7 @@ const ROOT = path.resolve(HERE, "..");
 // The fixed set covers the resolved payload, which includes the world seed, so
 // the reference is compared at the seed the packaging audit resolves with
 // (tools/bundled-mods.mjs: 20260921).
-const REFERENCE_MODSET_HASH = "ad22c2b08e9ea5097a5d3b1daf9efea081355674523ec26a4cdc38e0fbe4c029";
+const REFERENCE_MODSET_HASH = "383f818da4285bb076ea38a9a0a0f539a6097ba4515ac53e1473d213f3a41b8c";
 const REFERENCE_WORLD_SEED = 20260921;
 
 function cavesExport() {
@@ -708,7 +708,7 @@ test("R-C.7 a real catalog artifact keeps one identity across both routes", asyn
   assert.equal(viaMigration.modSetHash, viaResource.modSetHash);
 });
 
-test("R-C.7 the shipped 40 pack catalog keeps the reference fixed set hash", async t => {
+test("R-C.7 the shipped 68 active + 14 restore-only catalog keeps the reference fixed set hash", async t => {
   const resourceTree = path.join(ROOT, ...BUNDLED_RESOURCE_TREE.split("/"));
   if (!(await pathExists(resourceTree))) {
     t.skip("tauri-resources is not staged in this checkout");
@@ -716,6 +716,13 @@ test("R-C.7 the shipped 40 pack catalog keeps the reference fixed set hash", asy
   }
   const index = JSON.parse(await readFile(path.join(ROOT, "assets", "bundled-mods-index.json"), "utf8"));
   const entries = normalizeBundledIndex(index);
+  // v1.1.0 DSR-01/02: the catalog grew from 40 active + 14 restore-only to
+  // 68 active + 14 restore-only. Only default-enabled packs resolve, and the
+  // published predecessors stay indexed and disabled for checkpoint restore.
+  const active = entries.filter(entry => entry.defaultEnabled === true);
+  const restoreOnly = entries.filter(entry => entry.restoreOnly === true);
+  assert.equal(active.length, 68, "the shipped catalog enables 68 packs");
+  assert.equal(restoreOnly.length, 14, "the published predecessors are still indexed");
   const readResource = async relativePath => readFile(path.join(resourceTree, ...String(relativePath).replace(/^bundled-mods\//u, "").split("/")));
   const repository = new TrackingRepository();
   const manager = new Mod3PackageManager(repository, { worldSeed: REFERENCE_WORLD_SEED });
@@ -724,8 +731,16 @@ test("R-C.7 the shipped 40 pack catalog keeps the reference fixed set hash", asy
     bundled: { index, openArchive: entry => openBundledResourceArchive(entry, { readFile: readResource }) }
   }));
   assert.equal(snapshot.packages.length, entries.length);
-  assert.ok(snapshot.packages.every(record => record.source === "bundled" && record.enabled && !record.quarantinedReason));
-  assert.equal(snapshot.activePackKeys.length, entries.length);
+  const byKey = new Map(snapshot.packages.map(record => [record.key, record]));
+  assert.ok(active.every(entry => {
+    const record = byKey.get(entry.key);
+    return record && record.source === "bundled" && record.enabled && !record.quarantinedReason;
+  }), "every default-enabled pack is bundled, enabled and healthy");
+  assert.ok(restoreOnly.every(entry => {
+    const record = byKey.get(entry.key);
+    return record && record.source === "bundled" && record.enabled === false && !record.quarantinedReason;
+  }), "every restore-only predecessor is indexed, disabled and healthy");
+  assert.equal(snapshot.activePackKeys.length, active.length);
   assert.equal(snapshot.modSetHash, REFERENCE_MODSET_HASH, "the shipped catalog must keep its recorded fixed set");
   for (const [key, row] of repository.records) assert.equal("bytes" in row, false, key);
   manager.close();

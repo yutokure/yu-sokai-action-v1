@@ -7,7 +7,7 @@
 - 表示や音を調整する、言語を変える [設定と言語](player/CONFIGURATION.md)
 - 端末やアプリを変える前にバックアップする [保存データを移す](player/SAVE_DATA.md)
 - 各モード、音楽プレーヤー、MOD管理、学習記事を調べる [プレイヤーマニュアル](PLAYER_MANUAL.md)
-- 起動、再開、音などで困ったとき [FAQ](player/FAQ.md) · [v1.0.0 の既知の問題と制約](player/KNOWN_ISSUES.md)
+- 起動、再開、音などで困ったとき [FAQ](player/FAQ.md) · [v1.1.0 の既知の問題と制約](player/KNOWN_ISSUES.md)
 
 ## ワールドやMODを作る
 
@@ -19,5 +19,5 @@
 - ソースから起動する、ネイティブ版をビルドする、変更に応じて検証する [開発者向け案内](DEVELOPMENT.md)
 - 管理済み配布と実行時の更新を調べる [MME配布・Runtimeの管理](mme/distribution/MANAGED-RUNTIME-LIFECYCLE-v2.md) · [Runtime更新の仕様](runtime-update-lifecycle.md)
 - 保存やMOD構成の扱いを調べる [冒険保存の所有者](ADVENTURE_SAVE_OWNERS.md) · [MOD構成とムゲンジゲンの再開](MOD_CONFIGURATION_AND_MUGEN_RESUME.md)
-- リリースの内容を確認する [v1.0.0 リリースノート](../RELEASE_NOTES.md) · [変更履歴](../CHANGELOG.md)
+- リリースの内容を確認する [v1.1.0 リリースノート](../RELEASE_NOTES.md) · [変更履歴](../CHANGELOG.md)
 - コード・文書・ゲーム素材の利用条件を確認する [MIT License](../LICENSE) · [ゲーム素材のCC0公開](ASSET_LICENSE.md) · [ライセンスと第三者通知](THIRD_PARTY_NOTICES.md)

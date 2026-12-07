@@ -1,6 +1,6 @@
 # ライセンスと第三者通知
 
-Yuソーカイアクション v1.0.0 のプロジェクト独自のコードと文書は MIT License、本プロジェクトが権利を持つBGM・効果音・画像・同梱MODおよびMMEの素材データは CC0 1.0 Universal で公開します。 [MIT License](../LICENSE) · [素材のCC0公開と適用範囲](ASSET_LICENSE.md)
+Yuソーカイアクション v1.1.0 のプロジェクト独自のコードと文書は MIT License、本プロジェクトが権利を持つBGM・効果音・画像・同梱MODおよびMMEの素材データは CC0 1.0 Universal で公開します。 [MIT License](../LICENSE) · [素材のCC0公開と適用範囲](ASSET_LICENSE.md)
 
 ## 個別のライセンスと出典
 

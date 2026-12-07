@@ -1,4 +1,4 @@
-﻿<#
+<#
   build-all.ps1 - Yuソーカイアクション 一括ビルド（Windows + Android）
 
   使い方:
@@ -29,7 +29,7 @@ $buildWindows = -not $AndroidOnly
 $buildAndroid = -not $WindowsOnly
 $release = $PSBoundParameters.ContainsKey("CandidateSha")
 $strictChecks = $Preflight -or $release
-$releaseVersion = "1.0.0"
+$releaseVersion = "1.1.0"
 
 if ($WindowsOnly -and $AndroidOnly) { throw "Choose one platform." }
 if ($release -and ($buildWindows -eq $buildAndroid -or $CandidateSha -cnotmatch '^[a-f0-9]{40}$')) {
@@ -46,6 +46,156 @@ function Write-Warn([string]$message) {
 function Format-Size([string]$path) {
   if (Test-Path $path) { return "{0:N1} MB" -f ((Get-Item $path).Length / 1MB) }
   return "未生成"
+}
+
+# ---------- 配布 Integrity 検証（ゲーム固有処理とは分離した責務） ----------
+# 2026-12 の起動障害は、ワークスペースルートの明示 Low ラベルを成果物が継承し、
+# 起動したプロセスが Low になり、保存領域/WebView2 に書き込めなくなったことが原因。
+# ビルド環境が Low でもビルド自体は許可するが、Low を継承した成果物を
+# 「正式配布可能」とは判定しない（official publish では fail させる）。
+# Preflight と開発ビルドの dist 確認は診断に留め、Windows ラベルが存在しない
+# Android は Windows Integrity の対象外（not-applicable）として扱う。
+$windowsHost = ([System.Environment]::OSVersion.Platform -eq [System.PlatformID]::Win32NT)
+$integrityScript = Join-Path $PSScriptRoot "tools/lib/windows-integrity.ps1"
+# The decision/summary helpers are pure and are also used by the Android
+# (not-applicable) path, so the library must be loaded even on a non-Windows
+# host. Measurement functions are only invoked when $windowsHost is true.
+if (Test-Path -LiteralPath $integrityScript) {
+  . $integrityScript
+}
+
+function Get-ReleaseIntegrityReport {
+  param(
+    [string[]]$ArtifactPaths = @(),
+    [string]$ArtifactDirectory = "",
+    [ValidateSet("windows", "android")][string]$Platform = "windows",
+    [ValidateSet("official", "development")][string]$Profile = "development"
+  )
+  $applicable = ($Platform -eq "windows")
+  $report = [ordered]@{
+    applicable         = $applicable
+    platform           = $Platform
+    measured           = $false
+    buildEnvironment   = $null
+    artifactDirectory  = $null
+    artifacts          = @()
+    findings           = @()
+    verdict            = "not-applicable"
+    decision           = $null
+  }
+  if (-not $applicable) {
+    # Android に Windows の Mandatory Label は存在しない。測定も Windows ラベルの
+    # finding 追加も行わず、対象外として許可する。
+    $report.decision = Get-IntegrityDistributionDecision -Verdict "not-applicable" -Applicable $false -Profile $Profile -Platform $Platform
+    return [pscustomobject]$report
+  }
+  if (-not $windowsHost -or -not (Get-Command Get-ObjectIntegrityLabel -ErrorAction SilentlyContinue)) {
+    $report.findings += [pscustomobject]@{
+      Severity = "warning"; Code = "integrity-unavailable"
+      Detail   = "Integrity measurement is unavailable on this host; artifacts are NOT confirmed distributable."
+    }
+    $summary = Get-IntegrityFindingSummary -Findings $report.findings
+    $report.verdict = $summary.Verdict
+    $report.decision = Get-IntegrityDistributionDecision -Verdict $report.verdict -Applicable $true -Profile $Profile -Platform $Platform
+    return [pscustomobject]$report
+  }
+  $report.measured = $true
+
+  $token = Get-ProcessTokenIntegrity -ProcessId $PID -Label "build"
+  $report.buildEnvironment = [ordered]@{
+    pid              = $PID
+    processIntegrity = $token.Name
+    tokenReadable    = $token.Available
+    measuredBy       = "GetTokenInformation(TokenIntegrityLevel)"
+  }
+  $report.findings += Get-ReleaseIntegrityFinding -Role "build-env" -LabelState "labeled" -TokenRid $(if ($token.Available) { $token.Rid } else { $null })
+
+  if ($ArtifactDirectory -ne "") {
+    $label = Get-ObjectIntegrityLabel -Path $ArtifactDirectory
+    $parent = Get-ParentIntegrityLabel -Path $ArtifactDirectory
+    $report.artifactDirectory = [ordered]@{
+      path        = $ArtifactDirectory
+      label       = $label.Name
+      labelState  = $label.State
+      labelSource = $label.Source
+      labelMask   = $label.Mask
+      parentPath  = $parent.Path
+      parentLabel = $parent.Name
+    }
+    $report.findings += Get-ReleaseIntegrityFinding -Role "directory" -LabelState $label.State -LabelRid $label.Rid -LabelSource $label.Source -Path $ArtifactDirectory
+  }
+
+  foreach ($path in $ArtifactPaths) {
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+      $report.findings += Get-ReleaseIntegrityFinding -Role "artifact" -LabelState "missing" -Path $path
+      continue
+    }
+    $label = Get-ObjectIntegrityLabel -Path $path
+    $motw = Get-ObjectMotw -Path $path
+    $hash = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+    $report.artifacts += [ordered]@{
+      name        = (Split-Path -Leaf $path)
+      sha256      = $hash
+      label       = $label.Name
+      labelState  = $label.State
+      labelSource = $label.Source
+      labelMask   = $label.Mask
+      motw        = $motw.Present
+      motwZoneId  = $motw.ZoneId
+    }
+    $report.findings += Get-ReleaseIntegrityFinding -Role "artifact" -LabelState $label.State -LabelRid $label.Rid -LabelSource $label.Source -Path $path
+  }
+
+  $summary = Get-IntegrityFindingSummary -Findings $report.findings
+  $report.verdict = $summary.Verdict
+  $report.decision = Get-IntegrityDistributionDecision -Verdict $report.verdict -Applicable $true -Profile $Profile -Platform $Platform
+  return [pscustomobject]$report
+}
+
+function Write-ReleaseIntegrityReport($report) {
+  if (-not $report.applicable) {
+    Write-Host ("  Windows Integrity      : 対象外 (platform={0})" -f $report.platform)
+    Write-Host ("  Integrity 判定: {0} (distribution_outcome={1})" -f $report.verdict, $report.decision.Outcome)
+    return
+  }
+  if ($report.measured -and $report.buildEnvironment) {
+    Write-Host ("  ビルド環境 Integrity      : {0} (PID {1})" -f $report.buildEnvironment.processIntegrity, $report.buildEnvironment.pid)
+  }
+  if ($report.artifactDirectory) {
+    Write-Host ("  成果物ディレクトリ Label  : {0} ({1})  {2}" -f $report.artifactDirectory.label, $report.artifactDirectory.labelSource, $report.artifactDirectory.path)
+    Write-Host ("  親ディレクトリ Label      : {0}  {1}" -f $report.artifactDirectory.parentLabel, $report.artifactDirectory.parentPath)
+  }
+  foreach ($artifact in $report.artifacts) {
+    Write-Host ("  成果物 {0}" -f $artifact.name)
+    Write-Host ("    sha256 = {0}" -f $artifact.sha256)
+    Write-Host ("    label  = {0} ({1}, mask={2})  MOTW={3}" -f $artifact.label, $artifact.labelSource, $artifact.labelMask, $artifact.motw)
+  }
+  foreach ($finding in $report.findings) {
+    $prefix = switch ($finding.Severity) {
+      "blocking" { "[配布不可]" }
+      "warning" { "[注意]" }
+      "info" { "[情報]" }
+      default { "[OK]" }
+    }
+    Write-Host ("  {0} {1}: {2}" -f $prefix, $finding.Code, $finding.Detail)
+  }
+  Write-Host ("  Integrity 判定: {0} (distribution_allowed={1}, distribution_outcome={2})" -f $report.verdict, $report.decision.Allowed, $report.decision.Outcome)
+  if ($report.decision.Outcome -notin @("ready", "not-applicable")) {
+    Write-Host ("  {0}: {1}" -f $report.decision.Outcome, $report.decision.Reason)
+  }
+}
+
+function Write-OwnerLaunchProcedure {
+  Write-Host ""
+  Write-Host "  正式公開前の通常ユーザー環境での起動確認（オーナー実施）:" -ForegroundColor Cyan
+  Write-Host "    1. 成果物の SHA-256 が build.json と一致することを確認する。"
+  Write-Host "    2. 単体EXEをラベルのない場所（ダウンロード/デスクトップ）へコピーして起動する。"
+  Write-Host "       dist 配下やリポジトリ内から直接起動しない（Low を継承している場合がある）。"
+  Write-Host "    3. ウィンドウが表示され、タイトル画面が操作できることを確認する。"
+  Write-Host "    4. %LOCALAPPDATA%\com.yutokure.yusokaiaction\logs\startup.log に"
+  Write-Host "       stage=tauri-build status=ok / stage=tauri-setup status=ok / stage=shutdown status=ok が並ぶことを確認する。"
+  Write-Host "    5. `"pwsh -File tools/windows-launch-smoke.ps1 -Exe <コピーしたEXE> -ProfileMode Production`" で S1/S2 を確認する。"
+  Write-Host "    6. 起動しない場合は startup.log と Integrity 判定を添えて報告する（自動昇格・ラベル変更は行わない）。"
 }
 
 function Assert-Candidate {
@@ -264,6 +414,23 @@ if ($buildAndroid) {
 }
 
 if ($Preflight) {
+  # 成果物を生成する前に、ビルド環境と成果物ディレクトリのラベルを記録する。
+  # Low 環境でのビルドは禁止しない。Preflight は診断であり、正式配布の可否を
+  # 強制するのは Windows 候補成果物の publish 直前だけ（Android は対象外）。
+  Write-Step "配布 Integrity 確認（Preflight）"
+  $preflightProfile = if ($release) { "official" } else { "development" }
+  $preflightPlatform = if ($buildWindows) { "windows" } else { "android" }
+  $preflightIntegrity = Get-ReleaseIntegrityReport -ArtifactDirectory (Join-Path $root "dist/frp") -Platform $preflightPlatform -Profile $preflightProfile
+  Write-ReleaseIntegrityReport $preflightIntegrity
+  # 既存契約を維持: 成果物ディレクトリ自体が Low を継承している場合はビルド前に停止する。
+  # 「未検証/unverified」は Preflight では診断に留め、publish 時に official で拒否する。
+  if ($preflightIntegrity.decision.Outcome -eq "blocked") {
+    throw "The artifact directory carries a mandatory label that makes every artifact below it non-distributable. This script does not change labels; fix the directory or build in an unlabelled location."
+  }
+  if ($preflightIntegrity.decision.Outcome -notin @("ready", "not-applicable")) {
+    Write-Warn ("Preflight の Integrity は {0} です。Preflight はビルドを停止しませんが、正式配布の可否は候補成果物の publish 時に判定されます。" -f $preflightIntegrity.decision.Outcome)
+  }
+  if ($buildWindows) { Write-OwnerLaunchProcedure }
   Write-Host "Preflight complete. Build and artifact checks are pending."
   return
 }
@@ -346,6 +513,26 @@ function Invoke-CandidateBuild {
       if ((Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash -ne $hash) { throw "Artifact copy hash mismatch." }
       [ordered]@{ name = $specs[$i].Name; bytes = $source.Length; sha256 = $hash; lastWriteUtc = $source.LastWriteTimeUtc.ToString("o") }
     })
+    # 配布可否は「コピー後の実ファイルのラベル」で判定する。ビルド環境が Low でも
+    # ビルド自体は許すが、Windows 候補成果物は official プロファイルで判定し、
+    # blocked だけでなく測定不能/unverified も「正式配布可能」としない。
+    # Android は Windows Mandatory Label を持たないため Windows ゲートを実行しない。
+    $pendingArtifactPaths = @($specs | ForEach-Object { Join-Path $pending $_.Name })
+    if ($buildWindows) {
+      Write-Step "配布 Integrity 確認（成果物）"
+      $integrityReport = Get-ReleaseIntegrityReport -ArtifactPaths $pendingArtifactPaths -ArtifactDirectory $pending -Platform "windows" -Profile "official"
+      Write-ReleaseIntegrityReport $integrityReport
+      if (-not $integrityReport.decision.Allowed) {
+        $message = ("Artifacts are NOT officially distributable (integrity verdict: {0}, distribution_outcome: {1}). {2} " -f `
+            $integrityReport.verdict, $integrityReport.decision.Outcome, $integrityReport.decision.Reason) +
+          "Nothing was published. The build outputs remain under $env:CARGO_TARGET_DIR. " +
+          "This script never changes labels or ACLs; rebuild from an unlabelled workspace or inspect with tools/windows-release-integrity-check.ps1."
+        throw $message
+      }
+    } else {
+      # Android: Windows の Mandatory Label 検証は適用外。測定せず not-applicable を記録する。
+      $integrityReport = Get-ReleaseIntegrityReport -Platform "android" -Profile "official"
+    }
     $receipt = [ordered]@{
       candidateSha = $CandidateSha
       version = $releaseVersion
@@ -356,13 +543,30 @@ function Invoke-CandidateBuild {
       runtimeBuildId = (Get-Content -LiteralPath "runtime-release.json" -Raw -Encoding UTF8 | ConvertFrom-Json).buildId
       bundledIndexSha256 = (Get-FileHash -LiteralPath "assets/bundled-mods-index.json" -Algorithm SHA256).Hash.ToLowerInvariant()
       artifacts = $artifacts
+      # ハッシュとファイルラベルは別項目として記録する（同じ値ではない）。
+      integrity = [ordered]@{
+        applicable = $integrityReport.applicable
+        platform = $integrityReport.platform
+        verdict = $integrityReport.verdict
+        decision = [ordered]@{
+          allowed = $integrityReport.decision.Allowed
+          outcome = $integrityReport.decision.Outcome
+          reason = $integrityReport.decision.Reason
+        }
+        buildEnvironment = $integrityReport.buildEnvironment
+        artifactDirectory = $integrityReport.artifactDirectory
+        artifacts = $integrityReport.artifacts
+        findings = @($integrityReport.findings | ForEach-Object {
+          [ordered]@{ severity = $_.Severity; code = $_.Code; detail = $_.Detail }
+        })
+      }
     }
     if ($buildAndroid) {
       $receipt["androidVersionCode"] = $versionCode
       $receipt["apkSignerSha256"] = $apkSignerSha256
       $receipt["aabSignatureVerified"] = $true
     }
-    $receipt | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $pending "build.json") -Encoding UTF8
+    $receipt | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $pending "build.json") -Encoding UTF8
     Assert-Candidate
     [IO.Directory]::Move($pending, $stage)
   } finally {
@@ -374,6 +578,7 @@ function Invoke-CandidateBuild {
     }
   }
   Write-Host "Candidate artifacts and SHA-256 hashes: $stage"
+  Write-OwnerLaunchProcedure
 }
 
 if ($release) {
@@ -442,6 +647,28 @@ foreach ($name in $copied) {
   $path = Join-Path $dist $name
   Write-Host "  $name  ($(Format-Size $path))" -ForegroundColor Green
 }
+
+# dist へコピーした時点のラベルを記録する。ここで Low を検出しても
+# ビルド自体は失敗させない（開発ビルド）。ただし「正式配布可能」とは表示しない。
+if ($buildWindows -and $copied.Count -gt 0) {
+  Write-Step "配布 Integrity 確認（dist）"
+  $distArtifacts = @($copied | Where-Object { $_ -like "*.exe" } | ForEach-Object { Join-Path $dist $_ })
+  $distIntegrity = Get-ReleaseIntegrityReport -ArtifactPaths $distArtifacts -ArtifactDirectory $dist -Platform "windows" -Profile "development"
+  Write-ReleaseIntegrityReport $distIntegrity
+  switch ($distIntegrity.decision.Outcome) {
+    "blocked" {
+      Write-Warn "dist の成果物が Low ラベルを継承しているため「正式配布可能」ではありません。配布前にラベルのない場所で検証してください（本スクリプトはラベルを変更しません）。"
+    }
+    "unverified" {
+      Write-Warn "dist の成果物の Integrity を確認できませんでした。「正式配布可能」とは判定できません（開発ビルドは継続します）。"
+    }
+    "conditional" {
+      Write-Warn "dist の成果物に非阻害の警告があります。証拠として記録してください。"
+    }
+  }
+  Write-OwnerLaunchProcedure
+}
+
 Write-Host ""
 Write-Host "すべて完了しました。" -ForegroundColor Green
 Read-Host "Enter キーで閉じます"

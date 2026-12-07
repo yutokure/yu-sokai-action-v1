@@ -281,7 +281,7 @@ test("held launch tries a healthy fallback without publishing the failed selecti
   const runEpoch = adapter.beginRun();
   const launch = adapter.proposeFloorTransition({ intent: "launch", floor: 1, floorKey: "floor-1", generationRequestId: 1 });
   const owner = { runEpoch, transitionId: launch.transitionId, generationRequestId: 1 };
-  void adapter.prepareFloorTransition(launch.transitionId, { floor: 1 });
+  adapter.prefetchFloorTransition(launch.transitionId, { floor: 1 });
   await adapter.floorCommitted(launch.proposedFloorKey, { ...owner, floor: 1, deferPlaying: true });
   await runtime.pendingPlayback?.promise;
   await runtime.pendingPlayback?.promise;
@@ -330,7 +330,7 @@ test("a new World holds transition for physical playback and publishes navigatio
   const launchEpoch = adapter.beginRun();
   const launch = adapter.proposeFloorTransition({ intent: "launch", floor: 1, floorKey: "adventure:world-a", generationRequestId: 1 });
   const launchOwner = { runEpoch: launchEpoch, transitionId: launch.transitionId, generationRequestId: 1 };
-  void adapter.prepareFloorTransition(launch.transitionId, { floor: 1 });
+  adapter.prefetchFloorTransition(launch.transitionId, { floor: 1 });
   await adapter.floorCommitted(launch.proposedFloorKey, { ...launchOwner, floor: 1, deferPlaying: true });
   await runtime.pendingPlayback?.promise;
   assert.equal(adapter.finishFloorPlayback(launchOwner), true);
@@ -340,7 +340,7 @@ test("a new World holds transition for physical playback and publishes navigatio
   assert.ok(runEpoch > launchEpoch);
   const proposal = adapter.proposeFloorTransition({ intent: "next-world", floor: 1, floorKey: "adventure:world-b", generationRequestId: 2 });
   const owner = { runEpoch, transitionId: proposal.transitionId, generationRequestId: 2 };
-  void adapter.prepareFloorTransition(proposal.transitionId, { floor: 1 });
+  adapter.prefetchFloorTransition(proposal.transitionId, { floor: 1 });
   await adapter.floorCommitted(proposal.proposedFloorKey, { ...owner, floor: 1, deferPlaying: true });
   await startedReading.promise;
   const pending = runtime.pendingPlayback;
@@ -357,7 +357,7 @@ test("a new World holds transition for physical playback and publishes navigatio
 
   const retry = adapter.proposeFloorTransition({ intent: "next-world", floor: 1, floorKey: "adventure:world-b", generationRequestId: 3 });
   const retryOwner = { runEpoch, transitionId: retry.transitionId, generationRequestId: 3 };
-  void adapter.prepareFloorTransition(retry.transitionId, { floor: 1 });
+  adapter.prefetchFloorTransition(retry.transitionId, { floor: 1 });
   await adapter.floorCommitted(retry.proposedFloorKey, { ...retryOwner, floor: 1, deferPlaying: true });
   await runtime.pendingPlayback?.promise;
   assert.equal(adapter.snapshot().hostPhase, "transition");
@@ -403,14 +403,14 @@ test("HS-04 proposed next floor changes no selection/history/shuffle/audio befor
   assert.equal(adapter.snapshot().committedFloorKey, before.committedFloorKey);
   assert.equal(backend.plays.length, before.plays);
 
-  const preparation = await adapter.prepareFloorTransition(proposal.transitionId, {
-    floorKey: proposal.proposedFloorKey, floor: 2, modal: true
+  const prefetch = adapter.prefetchFloorTransition(proposal.transitionId, {
+    floorKey: proposal.proposedFloorKey, floor: 2
   });
-  assert.equal(preparation.outcome, "PREPARED");
+  assert.equal(prefetch.outcome, "PREFETCHING");
   assert.equal(runtime.settings.currentTrackId, before.selected);
   assert.deepEqual(runtime.history, before.history);
   assert.deepEqual(runtime.shuffleBag, before.shuffle);
-  assert.equal(backend.plays.length, before.plays, "source preparation is silent until generation commits");
+  assert.equal(backend.plays.length, before.plays, "source prefetch is silent until generation commits");
 
   const generation = harness.generation.begin({ transitionId: proposal.transitionId, floorKey: proposal.proposedFloorKey });
   assert.equal(adapter.bindFloorGeneration(proposal.transitionId, generation.requestId), true);
@@ -422,7 +422,7 @@ test("HS-04 proposed next floor changes no selection/history/shuffle/audio befor
     generationRequestId: generation.requestId,
     source: "stairs"
   });
-  assert.equal(committed.outcome, "PREPARED");
+  assert.equal(committed.outcome, "WAITING");
   const candidatePlayback = runtime.pendingPlayback?.promise;
   if (candidatePlayback) await candidatePlayback;
   assert.equal(runtime.settings.currentTrackId, "track-b");
@@ -533,16 +533,16 @@ test("HS-07 changeOnFloor=false starts the same selected track once after materi
   assert.equal(runtime.settings.currentTrackId, "track-a");
   assert.equal(adapter.snapshot().committedFloorId, committedFloorId);
   assert.equal(backend.plays.length, 1);
-  const preparation = await adapter.prepareFloorTransition(proposal.transitionId, {
-    floorKey: proposal.proposedFloorKey, floor: 2, modal: true
+  const preparation = adapter.prefetchFloorTransition(proposal.transitionId, {
+    floorKey: proposal.proposedFloorKey, floor: 2
   });
-  assert.equal(preparation.outcome, "PREPARED");
+  assert.equal(preparation.outcome, "PREFETCHING");
   assert.equal(backend.plays.length, 1, "restarting the same selected track is gated behind generation");
   assert.equal(adapter.bindFloorGeneration(proposal.transitionId, 17), true);
   const commit = await adapter.commitFloorTransition(proposal.transitionId, {
     floorKey: proposal.proposedFloorKey, floor: 2, generationRequestId: 17
   });
-  assert.equal(commit.outcome, "PREPARED");
+  assert.equal(commit.outcome, "WAITING");
   const candidatePlayback = runtime.pendingPlayback?.promise;
   if (candidatePlayback) await candidatePlayback;
   assert.equal(runtime.settings.currentTrackId, "track-a");

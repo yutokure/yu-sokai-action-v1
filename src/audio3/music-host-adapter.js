@@ -29,6 +29,7 @@ export function createMusicHostAdapter({
   runtime,
   onBypassChange = null,
   onPolicyChange = null,
+  onDiagnostic = null,
   getGameBgmFacts = null,
   handoffDurationMs = 150,
   clock = null
@@ -219,6 +220,19 @@ export function createMusicHostAdapter({
       committedFloorId,
       committedFloorKey,
       committedFloor: committedFloor == null ? null : Object.freeze({ ...committedFloor }),
+      // Public proof that a deferred (saved-but-not-published) Floor still
+      // owns playback. Tests and diagnostics can distinguish "released" from
+      // "never existed".
+      deferredFloor: deferredFloor == null ? null : Object.freeze({
+        runEpoch: deferredFloor.runEpoch,
+        transitionId: deferredFloor.transitionId,
+        generationRequestId: deferredFloor.generationRequestId,
+        reservationId: deferredFloor.reservationId,
+        candidateId: deferredFloor.candidateId,
+        outcome: deferredFloor.outcome,
+        previousFloorId: deferredFloor.previousFloor?.committedFloorId ?? null,
+        previousFloorKey: deferredFloor.previousFloor?.key ?? null
+      }),
       proposedTransition: currentProposalId == null ? null : proposals.get(currentProposalId)?.publicRecord || null,
       proposals: Object.freeze([...proposals.values()].map(entry => entry.publicRecord)),
       bypass: bypass ? Object.freeze({ ...bypass }) : null,
@@ -558,9 +572,15 @@ export function createMusicHostAdapter({
     return runEpoch;
   }
 
-  function setBypass(floor, { transitionId = null, proposed = false } = {}) {
+  function setBypass(floor, { transitionId = null, proposed = false, kind = "explicit", reason = null } = {}) {
     if (isTerminal() || !runEpoch || !Number.isFinite(Number(floor))) return false;
-    const record = { runEpoch, floor: Number(floor), transitionId: transitionId == null ? null : Number(transitionId) };
+    const record = {
+      runEpoch, floor: Number(floor), transitionId: transitionId == null ? null : Number(transitionId),
+      // `kind` separates a user choice from a technical fallback after a
+      // committed save; both use the same host bypass authority.
+      kind: String(kind || "explicit"),
+      reason: reason == null ? null : String(reason).slice(0, 80)
+    };
     if (proposed) {
       const proposalId = transitionId == null ? currentProposalId : Number(transitionId);
       const proposal = proposals.get(proposalId);
@@ -650,33 +670,58 @@ export function createMusicHostAdapter({
     return record.publicRecord;
   }
 
-  async function prepareFloorTransition(transitionId, { floorKey = null, floor = null, modal = true } = {}) {
+  /**
+   * Phase A entry: update the proposed Floor identity and ask Audio3 to
+   * prefetch the candidate source only.
+   *
+   * This replaces the old `prepareFloorTransition` contract. It never starts a
+   * playback attempt, never starts the 60-second attempt deadline and never
+   * produces a WAITING receipt. It is safe to call before world generation.
+   */
+  function prefetchFloorTransition(transitionId, { floorKey = null, floor = null } = {}) {
     const proposal = proposals.get(Number(transitionId));
     if (!proposal || proposal.state !== "PROPOSED" || proposal.runEpoch !== runEpoch || isTerminal()) {
-      lastHostOutcome = "CANCELLED";
-      return Object.freeze({ outcome: "CANCELLED", reason: "stale-transition" });
+      return Object.freeze({ outcome: "CANCELLED", reason: "stale-transition", transitionId: Number(transitionId) || null });
     }
     updateFloorTransitionProposal(proposal.transitionId, { floorKey, floor });
-    syncRuntimeFacts();
     if (!proposal.bypassCandidate && isBypassed(proposal.proposedFloor)) proposal.bypassCandidate = true;
-    if (proposal.bypassCandidate) return Object.freeze({ outcome: "BYPASSED", transitionId: proposal.transitionId, runEpoch });
-    if (!proposal.navigationReservationId) {
-      const outcome = !runtime.settings?.enabled && !runtime.desiredEnabled ? "OFF" : "FAILED";
-      lastHostOutcome = outcome;
-      return Object.freeze({ outcome, transitionId: proposal.transitionId, runEpoch });
+    if (proposal.bypassCandidate) {
+      proposal.prefetch = Object.freeze({ outcome: "BYPASSED", reason: "floor-bypass" });
+      proposal.publicRecord = Object.freeze({ ...proposal });
+      return Object.freeze({ outcome: "BYPASSED", transitionId: proposal.transitionId, runEpoch, reservationId: proposal.navigationReservationId ?? null });
     }
-    const result = await runtime.prepareFloorNavigationReservation?.(proposal.navigationReservationId, { modal });
-    const outcome = HOST_OUTCOMES.has(String(result?.outcome || "")) ? result.outcome : "FAILED";
-    if (proposals.get(proposal.transitionId) !== proposal) return result;
-    proposal.hostOutcome = outcome;
-    proposal.sourceLeaseReady = Boolean(result?.sourceLease);
-    proposal.sourceTransport = result?.sourceLease?.transport || null;
-    proposal.preparationOwner = result?.owner || null;
+    if (!(runtime.settings?.enabled || runtime.desiredEnabled)) {
+      proposal.prefetch = Object.freeze({ outcome: "OFF", reason: "music-off" });
+      proposal.publicRecord = Object.freeze({ ...proposal });
+      return Object.freeze({ outcome: "OFF", transitionId: proposal.transitionId, runEpoch, reservationId: proposal.navigationReservationId ?? null });
+    }
+    if (!proposal.navigationReservationId) {
+      proposal.prefetch = Object.freeze({ outcome: "FAILED", reason: "missing-navigation-reservation" });
+      proposal.publicRecord = Object.freeze({ ...proposal });
+      reportFloorDiagnostic("prefetch-unavailable", {
+        transitionId: proposal.transitionId, runEpoch, reason: "missing-navigation-reservation"
+      });
+      return Object.freeze({ outcome: "FAILED", reason: "missing-navigation-reservation", transitionId: proposal.transitionId, runEpoch });
+    }
+    const prefetch = runtime.prefetchFloorNavigationSource(proposal.navigationReservationId);
+    proposal.prefetch = prefetch;
     proposal.publicRecord = Object.freeze({ ...proposal });
-    lastHostOutcome = outcome;
-    publishPolicy();
-    return Object.freeze({ ...result, outcome, transitionId: proposal.transitionId, runEpoch });
+    reportFloorDiagnostic("prefetch-requested", {
+      transitionId: proposal.transitionId,
+      runEpoch,
+      reservationId: proposal.navigationReservationId,
+      candidateTrackId: prefetch?.candidateId ?? null,
+      outcome: prefetch?.outcome ?? null
+    });
+    return Object.freeze({
+      outcome: prefetch?.outcome ?? "PREFETCHING",
+      transitionId: proposal.transitionId,
+      runEpoch,
+      reservationId: proposal.navigationReservationId,
+      candidateId: prefetch?.candidateId ?? null
+    });
   }
+
 
   function bindFloorGeneration(transitionId, generationRequestId) {
     const proposal = proposals.get(Number(transitionId));
@@ -691,23 +736,88 @@ export function createMusicHostAdapter({
     return true;
   }
 
-  function abortFloorTransition(transitionId, reason = "generation-aborted") {
-    const proposal = proposals.get(Number(transitionId));
-    if (!proposal || !["PROPOSED", "BYPASSED_PENDING_GENERATION"].includes(proposal.state)) return false;
+  /**
+   * Releases an uncommitted proposal and reports whether the released
+   * proposal owned the current host phase.
+   *
+   * Releasing and restoring are different responsibilities. A proposal that
+   * is not the current transition (an older transition of the same run, a
+   * committed transition's late cleanup, a proposal whose generation was
+   * already taken over) still owns its own reservation/prefetch and is
+   * released, but it must not return the host to a phase that another
+   * transition or a deferred Floor now owns.
+   *
+   * Ownership is captured *before* the record is mutated: releasing clears
+   * `currentProposalId`, so any comparison made after the deletion would
+   * compare against the wrong identity.
+   */
+  function releaseFloorTransition(transitionId, { reason = "generation-aborted", generationRequestId = null } = {}) {
+    const id = Number(transitionId);
+    const proposal = proposals.get(id);
+    const receipt = (released, ownedHostPhase, detail) => Object.freeze({
+      released,
+      ownedHostPhase,
+      transitionId: detail.transitionId,
+      runEpoch: detail.runEpoch,
+      generationRequestId: detail.generationRequestId,
+      reason: detail.reason
+    });
+    if (!proposal || !["PROPOSED", "BYPASSED_PENDING_GENERATION"].includes(proposal.state)) {
+      return receipt(false, false, {
+        transitionId: Number.isSafeInteger(id) && id > 0 ? id : null, runEpoch, generationRequestId: null,
+        // A commit removes the proposal and records it separately, so the two
+        // outcomes are distinguishable without a tombstone for aborts.
+        reason: committedTransitions.has(id) ? "already-committed" : "unknown-transition"
+      });
+    }
+    // An unusable claim (`NaN`, `""`, `false`, a fraction) is not a claim at
+    // all; it must not be read as a mismatch that leaks the reservation.
+    // request ids start at 1, so a non-positive claim is never valid either.
+    const claimedGeneration = generationRequestId == null ? null : Number(generationRequestId);
+    const expectedGeneration = Number.isSafeInteger(claimedGeneration) && claimedGeneration > 0
+      ? claimedGeneration : null;
+    if (expectedGeneration != null && proposal.generationRequestId != null
+      && expectedGeneration !== proposal.generationRequestId) {
+      // The caller claims a generation that no longer owns this proposal (a
+      // newer generation took it over). Releasing it would revoke the newer
+      // owner's reservation, so the stale claim changes nothing.
+      return receipt(false, false, {
+        transitionId: proposal.transitionId, runEpoch: proposal.runEpoch,
+        generationRequestId: proposal.generationRequestId, reason: "stale-generation-owner"
+      });
+    }
+    const ownedHostPhase = isRunCurrent(proposal.runEpoch)
+      && currentProposalId === proposal.transitionId
+      && hostPhase === "transition"
+      // A deferred Floor also owns the transient phase until it is published.
+      && deferredFloor == null;
+    const abortReason = String(reason || "generation-aborted");
     proposal.state = "ABORTED";
-    proposal.abortReason = String(reason || "generation-aborted");
-    runtime.discardFloorNavigationReservation?.(proposal.navigationReservationId, proposal.abortReason);
+    proposal.abortReason = abortReason;
+    runtime.discardFloorNavigationReservation?.(proposal.navigationReservationId, abortReason);
     proposals.delete(proposal.transitionId);
     if (currentProposalId === proposal.transitionId) currentProposalId = null;
     if (bypassReservation?.transitionId === proposal.transitionId) {
-      // A proposal releases only its reservation and preserves the current
+      // A proposal releases only its own reservation and preserves the current
       // committed floor's bypass.
       bypassReservation = null;
       publishBypass();
     }
-    if (isRunCurrent(proposal.runEpoch)) hostPhase = normalizePhase(proposal.returnPhase || (scenePaused ? "paused" : "playing"));
+    if (ownedHostPhase) hostPhase = normalizePhase(proposal.returnPhase || (scenePaused ? "paused" : "playing"));
     publishPolicy();
-    return true;
+    return receipt(true, ownedHostPhase, {
+      transitionId: proposal.transitionId, runEpoch: proposal.runEpoch,
+      generationRequestId: proposal.generationRequestId ?? null, reason: abortReason
+    });
+  }
+
+  /**
+   * Boolean compatibility wrapper. Callers that hold a generation claim use
+   * `releaseFloorTransition()` so a stale generation cannot revoke the newer
+   * owner's transition.
+   */
+  function abortFloorTransition(transitionId, reason = "generation-aborted", { generationRequestId = null } = {}) {
+    return releaseFloorTransition(transitionId, { reason, generationRequestId }).released;
   }
 
   async function commitFloorTransition(transitionId, { floorKey = "", floor = null, generationRequestId = null, source = null, modal = false, deferPlaying = false } = {}) {
@@ -719,6 +829,10 @@ export function createMusicHostAdapter({
     const proposal = proposals.get(Number(transitionId));
     if (!proposal || !["PROPOSED", "BYPASSED_PENDING_GENERATION"].includes(proposal.state)
       || proposal.runEpoch !== runEpoch || isTerminal()
+      // A commit publishes a Floor into the current transition slot. A proposal
+      // that a newer transition replaced (same run, older transitionId) must not
+      // overwrite the newer owner's phase, Floor or bypass reservation.
+      || currentProposalId !== proposal.transitionId
       || (proposal.generationRequestId != null && Number(generationRequestId) !== proposal.generationRequestId)) {
       lastHostOutcome = "CANCELLED";
       return Object.freeze({ outcome: "CANCELLED", reason: "stale-transition" });
@@ -800,6 +914,7 @@ export function createMusicHostAdapter({
     const outcome = result.outcome;
     if (deferredFloor?.transitionId === proposal.transitionId) {
       deferredFloor.outcome = outcome;
+      deferredFloor.reason = result.reason ?? null;
       if (selectionSuperseded) {
         deferredFloor.candidateId = runtime.settings?.currentTrackId ?? null;
         deferredFloor.reservationId = null;
@@ -824,7 +939,7 @@ export function createMusicHostAdapter({
       return Object.freeze({ accepted: false, outcome: "CANCELLED", reason: "stale-host-owner" });
     }
     if (id == null && hostPhase === "transition" && committedFloor && committedFloor.transitionId == null && currentProposalId == null) {
-      bypass = { runEpoch, floor: committedFloor.floor, transitionId: null };
+      bypass = { runEpoch, floor: committedFloor.floor, transitionId: null, kind: "explicit", reason: "user-continue" };
       runtime.continueFloorTransitionWithGameBgm?.({ committedFloorId, committed: true });
       lastHostOutcome = "BYPASSED";
       publishBypass();
@@ -837,7 +952,10 @@ export function createMusicHostAdapter({
       && (currentProposalId === id || (bypassReservation?.transitionId === id))) {
       proposal.state = "BYPASSED_PENDING_GENERATION";
       proposal.bypassCandidate = true;
-      bypassReservation = { runEpoch, floor: proposal.proposedFloor, transitionId: id };
+      bypassReservation = {
+        runEpoch, floor: proposal.proposedFloor, transitionId: id,
+        kind: "explicit", reason: "user-continue"
+      };
       runtime.continueFloorTransitionWithGameBgm?.({
         reservationId: proposal.navigationReservationId,
         transitionId: id,
@@ -855,7 +973,7 @@ export function createMusicHostAdapter({
     if (committed && committed.runEpoch === runEpoch && committed.transitionId === id
       && committed.committedFloorId === committedFloorId
       && committedFloor?.transitionId === id && committedFloor?.committedFloorId === committedFloorId) {
-      bypass = { runEpoch, floor: committed.floor, transitionId: null };
+      bypass = { runEpoch, floor: committed.floor, transitionId: null, kind: "explicit", reason: "user-continue" };
       runtime.continueFloorTransitionWithGameBgm?.({
         transitionId: id,
         committedFloorId: committedFloorId,
@@ -898,39 +1016,95 @@ export function createMusicHostAdapter({
     return Object.freeze({ ...result, outcome, duplicate: false, committedFloorId: id });
   }
 
-  function ownsFloorPlayback({ runEpoch: expectedRunEpoch = runEpoch, transitionId = null, generationRequestId = null } = {}) {
+  function ownsFloorPlayback({ runEpoch: expectedRunEpoch = runEpoch, transitionId = null, generationRequestId = null,
+    committedFloorId: expectedFloorId = null, floorKey = null, reservationId = null } = {}) {
     return isRunCurrent(expectedRunEpoch) && Boolean(committedFloor)
       && (transitionId == null || Number(transitionId) === committedFloor.transitionId)
-      && (generationRequestId == null || Number(generationRequestId) === committedFloor.generationRequestId);
+      && (generationRequestId == null || Number(generationRequestId) === committedFloor.generationRequestId)
+      && (expectedFloorId == null || Number(expectedFloorId) === committedFloorId)
+      && (floorKey == null || String(floorKey) === committedFloorKey)
+      && (reservationId == null || String(reservationId) === String(deferredFloor?.reservationId));
+  }
+
+  function pendingBelongsToFloor(pending, target) {
+    if (!pending || !target) return false;
+    if (target.reservationId != null) {
+      return pending.floorNavigationReservationId != null
+        && String(pending.floorNavigationReservationId) === String(target.reservationId);
+    }
+    return pending.floorNavigationReservationId == null && pending.floorTransitionId != null
+      && target.transitionId != null && pending.floorTransitionId === target.transitionId;
+  }
+
+  function floorPlaybackTarget(deferred) {
+    return runtime.floorNavigationTarget?.(deferred?.reservationId) || deferred;
+  }
+
+  function floorSourceRevisionChanged(target) {
+    return ["source-revision-mismatch", "cache-epoch-mismatch", "candidate-revision-changed"].includes(target?.reason);
+  }
+
+  function activeSourceMatchesFloor(target) {
+    const source = runtime.activeSourceLease;
+    return !target?.candidateId || Boolean(source && String(source.trackId) === String(target.candidateId)
+      && (target.sourceRevision == null || source.sourceRevision === target.sourceRevision)
+      && (target.cacheEpoch == null || source.cacheEpoch === target.cacheEpoch));
   }
 
   function floorPlaybackReadiness(owner = {}) {
+    // Never attach a newer floor or a foreign request to a stale receipt.
+    const owns = ownsFloorPlayback(owner);
+    const pending = runtime.pendingPlayback;
+    const ownedPending = owns && pendingBelongsToFloor(pending, deferredFloor) ? pending : null;
     const receipt = (ready, outcome, reason = null, media = null) => Object.freeze({
-      ready, outcome, reason, media, runEpoch, committedFloorId,
-      transitionId: committedFloor?.transitionId ?? null
+      ready, outcome, reason, media,
+      runEpoch: owns ? runEpoch : owner.runEpoch ?? null,
+      committedFloorId: owns ? committedFloorId : owner.committedFloorId ?? null,
+      transitionId: owns ? committedFloor.transitionId ?? null : owner.transitionId ?? null,
+      generationRequestId: owns ? committedFloor.generationRequestId ?? null : owner.generationRequestId ?? null,
+      floorKey: owns ? committedFloorKey : owner.floorKey ?? null,
+      floor: owns ? committedFloor.floor ?? null : null,
+      reservationId: owns ? deferredFloor?.reservationId ?? null : owner.reservationId ?? null,
+      candidateId: owns ? deferredFloor?.candidateId ?? null : null,
+      prefetchState: owns ? runtime.floorNavigationPrefetchState?.(deferredFloor?.reservationId) ?? null : null,
+      requestId: ownedPending?.id ?? null,
+      attemptId: ownedPending?.attempt ?? null,
+      deadlineAt: ownedPending?.deadlineAt ?? null,
+      deadlineRemainingMs: ownedPending?.deadlineAt == null || !Number.isFinite(Number(ownedPending.deadlineAt))
+        ? null
+        : Math.max(0, Number(ownedPending.deadlineAt) - runtime.monotonicNow())
     });
-    if (!ownsFloorPlayback(owner)) return receipt(false, "CANCELLED", "stale-floor-owner");
+    if (!owns) return receipt(false, "CANCELLED", "stale-floor-owner");
     if (isBypassed(committedFloor.floor)) return receipt(true, "BYPASSED", "floor-bypass");
     if (!(runtime.settings?.enabled || runtime.desiredEnabled)) return receipt(true, "OFF", "music-off");
     if (runtime.stopLatch) return receipt(true, "STOPPED", "user-stopped");
     if (runtime.userPaused) return receipt(true, "PAUSED", "user-paused");
     if (deferredFloor?.outcome === "selection-invalidated") return receipt(false, "FAILED", "selection-invalidated");
-    const pending = runtime.pendingPlayback;
-    if (pending && (!deferredFloor || pending.floorTransitionId === deferredFloor.transitionId)) {
-      return receipt(false, "WAITING", pending.waitingReason || "WAITING_FOR_SOURCE");
+    const target = floorPlaybackTarget(deferredFloor);
+    // The active handle and reservation can agree with one another while both
+    // refer to an older catalog revision. This is retryable for the same Floor,
+    // but cannot be published as ready or turn into a sticky selection refusal.
+    if (floorSourceRevisionChanged(target) && !ownedPending?.sourceMetadataUpdate) {
+      return receipt(false, "FAILED", "candidate-revision-changed");
+    }
+    if (ownedPending && ["loading", "waiting", "recoverable"].includes(ownedPending.state)) {
+      return receipt(false, "WAITING", ownedPending.waitingReason || "WAITING_FOR_SOURCE");
     }
     const media = liveUserMediaFacts();
-    const source = runtime.activeSourceLease;
-    const target = runtime.floorNavigationTarget?.(deferredFloor?.reservationId) || deferredFloor;
-    const candidateMatches = !target?.candidateId || (source && String(source.trackId) === String(target.candidateId)
-      && (target.sourceRevision == null || source.sourceRevision === target.sourceRevision)
-      && (target.cacheEpoch == null || source.cacheEpoch === target.cacheEpoch));
+    const candidateMatches = activeSourceMatchesFloor(target);
     if (media.ready && candidateMatches) return receipt(true, "COMMITTED", null, media);
+    if (pending && !ownedPending) return receipt(false, "FAILED", "foreign-attempt", media);
     const resume = runtime.publicResumeOutcome?.() || runtime.resumeOutcome;
-    if (media.alive && candidateMatches && ["WAITING_FOR_USER", "WAITING_FOR_RESOURCE", "RESUMING"].includes(resume?.status)) {
+    const resumeOwner = resume?.owner;
+    if (media.alive && candidateMatches && resumeOwner?.runEpoch === runEpoch
+      && resumeOwner.floorId === committedFloorId && resumeOwner.handleGeneration === runtime.activeHandleGeneration
+      && (resumeOwner.transitionId == null || resumeOwner.transitionId === committedFloor.transitionId)
+      && ["WAITING_FOR_USER", "WAITING_FOR_RESOURCE", "RESUMING"].includes(resume.status)) {
       return receipt(false, "WAITING", resume.status, media);
     }
-    return receipt(false, "FAILED", runtime.lastError || deferredFloor?.outcome || "music-start-failed", media);
+    // Phase C's initial receipt commonly says WAITING. Once its attempt and
+    // any matching live media are gone, that receipt is not a failure reason.
+    return receipt(false, "FAILED", deferredFloor?.reason || runtime.lastError || "music-start-failed", media);
   }
 
   function finishFloorPlayback(owner = {}) {
@@ -940,7 +1114,9 @@ export function createMusicHostAdapter({
       const { reservationId, transitionId } = deferredFloor;
       if (receipt.outcome === "COMMITTED") {
         if (runtime.finishFloorNavigationReservation?.(reservationId, { useSelection: true }) === false) {
-          deferredFloor.outcome = "selection-invalidated";
+          if (!floorSourceRevisionChanged(floorPlaybackTarget(deferredFloor))) {
+            deferredFloor.outcome = "selection-invalidated";
+          }
           return false;
         }
       } else if (receipt.outcome === "PAUSED" || receipt.outcome === "STOPPED" || receipt.outcome === "OFF") {
@@ -952,10 +1128,125 @@ export function createMusicHostAdapter({
     return true;
   }
 
+  /**
+   * Releases a deferred Floor's playback ownership while keeping the already
+   * committed (and durably saved) Floor as the current one. Used only after a
+   * save succeeded and the normal finish failed: rolling back to the previous
+   * Floor here would desynchronise the saved state. A technical fallback to
+   * game BGM is recorded with `kind:"technical-fallback"`, which is distinct
+   * from a user's explicit standard-BGM choice.
+   */
+  function abandonDeferredFloorPlayback(owner = {}, { reason = "post-commit-fallback" } = {}) {
+    if (!deferredFloor || !ownsFloorPlayback(owner)) return false;
+    const { reservationId, transitionId } = deferredFloor;
+    deferredFloor = null;
+    // A leftover bypass reservation would take precedence over the technical
+    // fallback in publishBypass(); after a durable commit it cannot own a
+    // future generation any more.
+    bypassReservation = null;
+    try { runtime.cancelCommittedFloorPlayback?.(reservationId, transitionId); } catch { /* ownership cleanup is best effort */ }
+    if (committedFloor) {
+      bypass = {
+        runEpoch, floor: committedFloor.floor, transitionId: null,
+        kind: "technical-fallback", reason: String(reason || "post-commit-fallback").slice(0, 80)
+      };
+      publishBypass();
+    }
+    hostPhase = scenePaused ? "paused" : "playing";
+    lastHostOutcome = "BYPASSED";
+    publishPolicy();
+    return true;
+  }
+
+  function waitForDeferredFloorSourceMetadata(owner = {}) {
+    if (!deferredFloor || !ownsFloorPlayback(owner)) return null;
+    return runtime.waitForCommittedFloorSourceMetadata?.(deferredFloor.reservationId) ?? null;
+  }
+
+  /**
+   * Finalises the deferred Floor exactly once after its durable commit.
+   *
+   * - normal finish succeeds -> COMMITTED
+   * - normal finish fails but the host accepts the validated bypass -> BYPASSED
+   * - both fail -> the playback ownership is released without rolling the
+   *   saved Floor back, and the host moves to a safe game-BGM state
+   *
+   * It never throws to the save path and never calls a game-specific save.
+   */
+  function settleDeferredFloorAfterCommit(owner = {}, { expectedFloorKey = null, reason = "durable-commit" } = {}) {
+    if (!deferredFloor) return Object.freeze({ outcome: "NOTHING-PENDING", accepted: true, released: true });
+    if (!ownsFloorPlayback(owner)) {
+      return Object.freeze({ outcome: "STALE-OWNER", accepted: false, released: false, reason: "stale-floor-owner" });
+    }
+    const expectedKey = expectedFloorKey == null ? null : String(expectedFloorKey);
+    if (expectedKey != null && committedFloorKey !== expectedKey) {
+      const released = abandonDeferredFloorPlayback(owner, { reason: "saved-floor-mismatch" });
+      reportFloorDiagnostic("post-commit-floor-mismatch", {
+        reason, expectedFloorKey: expectedKey, committedFloorKey,
+        runEpoch, transitionId: committedFloor?.transitionId ?? null
+      });
+      return Object.freeze({ outcome: "FLOOR-MISMATCH", accepted: false, released });
+    }
+    const receipt = floorPlaybackReadiness(owner);
+    if (finishFloorPlayback(owner)) {
+      return Object.freeze({
+        outcome: "COMMITTED", accepted: true, released: true,
+        floorKey: committedFloorKey, floor: committedFloor?.floor ?? null
+      });
+    }
+    // The playback itself changed between readiness and publication. Try the
+    // same validated identity as an explicit bypass, not a newly discovered
+    // owner.
+    if (typeof continueWithGameBgm === "function") {
+      const args = {};
+      if (owner?.runEpoch != null) args.runEpoch = owner.runEpoch;
+      if (owner?.transitionId != null) args.transitionId = owner.transitionId;
+      if (receipt?.committedFloorId != null) args.committedFloorId = receipt.committedFloorId;
+      const continued = continueWithGameBgm(args);
+      if (continued?.accepted === true) {
+        if (bypass) {
+          // This is a technical fallback after a durable save, not a user's
+          // explicit standard-BGM choice. Record the distinction for the UI
+          // and diagnostics while keeping the same host bypass authority.
+          bypass = { ...bypass, kind: "technical-fallback", reason: "post-commit-finish-failed" };
+          publishBypass();
+        }
+        const finished = finishFloorPlayback(owner);
+        reportFloorDiagnostic("post-commit-bypass", {
+          reason, runEpoch, transitionId: owner?.transitionId ?? null,
+          finished, commitOutcome: receipt?.outcome ?? null
+        });
+        if (finished) {
+          return Object.freeze({
+            outcome: "BYPASSED", accepted: true, released: true,
+            floorKey: committedFloorKey, floor: committedFloor?.floor ?? null
+          });
+        }
+      }
+    }
+    const released = abandonDeferredFloorPlayback(owner, { reason: "post-commit-finish-failed" });
+    reportFloorDiagnostic("post-commit-technical-fallback", {
+      reason, runEpoch, transitionId: owner?.transitionId ?? null,
+      commitOutcome: receipt?.outcome ?? null, released
+    });
+    return Object.freeze({
+      outcome: released ? "TECHNICAL-FALLBACK" : "RELEASE-FAILED",
+      accepted: released,
+      released,
+      reason: receipt?.reason ?? "finish-failed",
+      floorKey: committedFloorKey,
+      floor: committedFloor?.floor ?? null
+    });
+  }
+
   function cancelFloorPlayback(owner = {}) {
     if (!deferredFloor || !ownsFloorPlayback(owner)) return false;
     const { reservationId, transitionId, previousFloor, previousBypass, previousPhase } = deferredFloor;
     deferredFloor = null;
+    // A cancellation before the proposal commit must release the Phase A
+    // reservation/prefetch as well; a committed transition is already absent
+    // from the proposal map and this is a no-op.
+    if (transitionId != null) abortFloorTransition(transitionId, "floor-playback-cancelled");
     runtime.cancelCommittedFloorPlayback?.(reservationId, transitionId);
     committedTransitions.delete(transitionId);
     committedFloor = previousFloor;
@@ -1105,6 +1396,218 @@ export function createMusicHostAdapter({
     }) ?? true;
   }
 
+  function reportFloorDiagnostic(event, detail = {}) {
+    if (typeof onDiagnostic !== "function") return;
+    const clean = { event: String(event) };
+    for (const [key, value] of Object.entries(detail)) {
+      if (value == null) continue;
+      if (typeof value === "number" && Number.isFinite(value)) clean[key] = value;
+      else if (typeof value === "boolean") clean[key] = value;
+      else if (typeof value === "string") clean[key] = value.slice(0, 120);
+    }
+    try { onDiagnostic(Object.freeze(clean)); } catch { /* diagnostics cannot affect playback */ }
+  }
+
+  /**
+   * Readiness for an explicit retry of the *deferred committed floor*.
+   *
+   * This is the path the exploration-start wait uses while `hostPhase` is
+   * still `transition` and the floor is committed with `deferPlaying`. The
+   * legacy `canRecover()` intentionally models an already settled host
+   * phase, so the wait phase has its own explicit-retry contract instead of
+   * silently returning false.
+   */
+  function floorRetryTarget() {
+    return deferredFloor && currentProposalId == null && ownsFloorPlayback(deferredFloor) ? deferredFloor : null;
+  }
+
+  function canRetryFloorPlayback({ floor = null, owner = {} } = {}) {
+    const target = floorRetryTarget();
+    const refuse = reason => Object.freeze({ allowed: false, reason, retryable: false,
+      runEpoch, committedFloorId, transitionId: target?.transitionId ?? null });
+    if (!runEpoch || isTerminal()) return refuse("host-not-playable");
+    if (!target || !ownsFloorPlayback(owner)) return refuse("stale-floor-owner");
+    if (isBypassed(committedFloor?.floor ?? floor ?? target.previousFloor?.floor ?? null)) return refuse("floor-bypass");
+    if (!(runtime.settings?.enabled || runtime.desiredEnabled)) return refuse("music-off");
+    if (runtime.stopLatch) return refuse("user-stopped");
+    if (runtime.userPaused) return refuse("user-paused");
+    if (target.outcome === "selection-invalidated") return refuse("selection-invalidated");
+    const pending = runtime.pendingPlayback;
+    if (pending && !pendingBelongsToFloor(pending, target)) return refuse("foreign-attempt");
+    const releasePending = runtime.releaseBlockedForRetry?.() === true
+      || runtime.ioArbiter?.hasTimedOutIo === true;
+    if (releasePending) return Object.freeze({
+      allowed: true, reason: "release-pending", retryable: false,
+      runEpoch, committedFloorId, transitionId: target.transitionId,
+      reservationId: target.reservationId, attemptId: pending?.id ?? null
+    });
+    return Object.freeze({
+      allowed: true,
+      reason: pending?.state === "recoverable" ? "recoverable" : pending ? "in-flight" : "idle",
+      retryable: true,
+      runEpoch,
+      committedFloorId,
+      transitionId: target.transitionId,
+      reservationId: target.reservationId,
+      attemptId: pending?.id ?? null
+    });
+  }
+
+  /**
+   * Explicit (user-initiated) retry of the floor playback that the
+   * exploration start is waiting for.
+   *
+   * Method 2: Audio3 replaces an existing attempt with a fresh request and
+   * deadline, and coalesces duplicate taps only while that retry is in flight.
+   * This adapter proves that the wait and any pending attempt belong to the
+   * current Floor; it does not override user intent or the runtime's release
+   * and source-ownership fences.
+   */
+  async function retryFloorPlayback({ owner = {}, floor = null, gesture = false, unlock = null, trigger = "floor-preparation-retry" } = {}) {
+    const readiness = canRetryFloorPlayback({ floor, owner });
+    const target = floorRetryTarget();
+    if (!readiness.allowed) {
+      const ownedPending = target && ownsFloorPlayback(owner) && pendingBelongsToFloor(runtime.pendingPlayback, target)
+        ? runtime.pendingPlayback : null;
+      reportFloorDiagnostic("retry-refused", {
+        reason: readiness.reason, trigger, floor,
+        runEpoch: owner.runEpoch ?? runEpoch, transitionId: owner.transitionId ?? target?.transitionId ?? null,
+        playbackRequestId: ownedPending?.id ?? null,
+        playbackAttemptId: ownedPending?.attempt ?? null
+      });
+      return Object.freeze({
+        accepted: false, outcome: "REFUSED", reason: readiness.reason,
+        attemptId: ownedPending?.id ?? null, joined: false
+      });
+    }
+    if (typeof runtime.retryFloorPlayback !== "function") {
+      reportFloorDiagnostic("retry-unavailable", { trigger, runEpoch, transitionId: target.transitionId });
+      return Object.freeze({ accepted: false, outcome: "REFUSED", reason: "runtime-retry-unavailable", attemptId: null, joined: false });
+    }
+    const pendingBefore = runtime.pendingPlayback?.id ?? null;
+    let result = null;
+    try {
+      result = await runtime.retryFloorPlayback({
+        reservationId: target.reservationId,
+        transitionId: target.transitionId,
+        gesture: Boolean(gesture),
+        unlock,
+        unlockPromise: null
+      });
+    } catch (error) {
+      reportFloorDiagnostic("retry-error", { trigger, runEpoch: target.runEpoch, transitionId: target.transitionId,
+        playbackRequestId: pendingBefore, message: String(error?.message || error).slice(0, 80) });
+      return Object.freeze({ accepted: false, outcome: "REFUSED", reason: "start-refused", attemptId: pendingBefore, joined: false });
+    }
+    // The floor owner may have been cancelled, superseded or replaced while
+    // the runtime released the old attempt. Never publish that late result.
+    if (floorRetryTarget() !== target || !ownsFloorPlayback(owner)) {
+      reportFloorDiagnostic("retry-late-rejected", { trigger, runEpoch: target.runEpoch,
+        transitionId: target.transitionId, playbackRequestId: result?.attemptId ?? null });
+      return Object.freeze({ accepted: false, outcome: "CANCELLED", reason: "stale-floor-owner",
+        attemptId: result?.attemptId ?? pendingBefore, joined: false });
+    }
+    const accepted = result?.outcome === "STARTED" || result?.outcome === "JOINED";
+    lastHostOutcome = accepted ? "WAITING"
+      : result?.outcome === "REFUSED" ? "FAILED" : lastHostOutcome;
+    reportFloorDiagnostic(accepted ? "retry-accepted" : "retry-refused", {
+      trigger, runEpoch, transitionId: target.transitionId, generationRequestId: target.generationRequestId,
+      committedFloorId, reservationId: target.reservationId,
+      playbackRequestId: result?.attemptId ?? null, previousRequestId: pendingBefore,
+      reason: result?.reason ?? null, gesture: Boolean(gesture),
+      started: result?.outcome === "STARTED", joined: result?.outcome === "JOINED"
+    });
+    publishPolicy();
+    return Object.freeze({
+      accepted,
+      outcome: result?.outcome || "REFUSED",
+      reason: result?.reason ?? null,
+      attemptId: result?.attemptId ?? pendingBefore,
+      joined: result?.outcome === "JOINED",
+      releasePending: readiness.reason === "release-pending"
+    });
+  }
+
+  /**
+   * Wait-specific automatic recovery.
+   *
+   * Unlike `retryPending()` (the legacy generic recovery entry used outside an
+   * exploration wait), this entry never asks the runtime to plan a new track
+   * or a new request when no attempt exists. It either continues the existing
+   * recoverable request, resumes the already-live handle, or refuses with a
+   * classified outcome. The result object is explicit so a refusal can never
+   * be treated as success by a truthiness check.
+   */
+  async function autoRecoverFloorPlayback({ owner = {}, floor = null, trigger = "visibility" } = {}) {
+    const target = floorRetryTarget();
+    const pending = runtime.pendingPlayback;
+    const ownedPending = ownsFloorPlayback(owner) && pendingBelongsToFloor(pending, target) ? pending : null;
+    const result = (handled, outcome, reason) => Object.freeze({
+      handled, outcome, reason, runEpoch, committedFloorId,
+      transitionId: target?.transitionId ?? null,
+      reservationId: target?.reservationId ?? null,
+      attemptId: ownedPending?.id ?? null
+    });
+    if (!runEpoch || isTerminal()) return result(false, "REFUSED", "host-not-playable");
+    if (!target || !ownsFloorPlayback(owner)) return result(false, "REFUSED", "stale-floor-owner");
+    if (isBypassed(committedFloor?.floor ?? floor ?? target.previousFloor?.floor ?? null)) {
+      return result(false, "REFUSED", "floor-bypass");
+    }
+    if (!(runtime.settings?.enabled || runtime.desiredEnabled)) return result(false, "REFUSED", "music-off");
+    if (runtime.stopLatch) return result(false, "REFUSED", "user-stopped");
+    if (runtime.userPaused) return result(false, "REFUSED", "user-paused");
+    if (target.outcome === "selection-invalidated") return result(false, "REFUSED", "selection-invalidated");
+    if (pending) {
+      if (!ownedPending) return result(false, "REFUSED", "foreign-attempt");
+      if (pending.state === "recoverable") {
+        if (pending.waitingReason === "WAITING_FOR_USER") {
+          return result(false, "REFUSED", "gesture-required");
+        }
+        const continued = typeof runtime.continueRecoverableFloorAttempt === "function"
+          && runtime.continueRecoverableFloorAttempt(target.reservationId, target.transitionId) === true;
+        reportFloorDiagnostic(continued ? "auto-recover-continued" : "auto-recover-refused", {
+          trigger, runEpoch, transitionId: target.transitionId,
+          reservationId: target.reservationId == null ? null : String(target.reservationId),
+          playbackRequestId: pending.id, playbackAttemptId: pending.attempt,
+          reason: continued ? "recoverable" : "not-continuable"
+        });
+        return continued
+          ? result(true, "CONTINUED", "recoverable-attempt")
+          : result(false, "REFUSED", "not-continuable");
+      }
+      if (pending.state === "loading" || pending.state === "waiting") {
+        // The existing request is still alive; an automatic event observes it
+        // instead of creating a parallel one.
+        return result(true, "JOINED", "existing-attempt");
+      }
+      return result(false, "REFUSED", "attempt-failed");
+    }
+    const handle = runtime.handle;
+    if (!handle || !runtime.isHandleAlive?.(handle)) {
+      return result(false, "NOTHING_TO_RESUME", "no-live-attempt");
+    }
+    const playbackTarget = floorPlaybackTarget(target);
+    if (floorSourceRevisionChanged(playbackTarget)) return result(false, "REFUSED", "candidate-revision-changed");
+    if (!activeSourceMatchesFloor(playbackTarget)) return result(false, "REFUSED", "foreign-attempt");
+    let resumed = false;
+    try {
+      resumed = await runtime.resumeActiveHandle({ handle, trigger: String(trigger), gesture: false }) === true;
+    } catch {
+      resumed = false;
+    }
+    if (floorRetryTarget() !== target || !ownsFloorPlayback(owner)) {
+      return result(false, "CANCELLED", "stale-floor-owner");
+    }
+    reportFloorDiagnostic(resumed ? "auto-recover-resumed" : "auto-recover-refused", {
+      trigger, runEpoch, transitionId: target.transitionId,
+      reservationId: target.reservationId == null ? null : String(target.reservationId),
+      reason: resumed ? "live-handle" : "resume-refused"
+    });
+    return resumed
+      ? result(true, "CONTINUED", "live-handle")
+      : result(false, "REFUSED", "resume-refused");
+  }
+
   function retryPending({ floor = null, gesture = false, unlock = null, trigger = "host-recovery" } = {}) {
     const recover = typeof runtime.recoverFromHost === "function"
       ? unlockPromise => {
@@ -1175,15 +1678,20 @@ export function createMusicHostAdapter({
     setBypass,
     clearBypassForUserAction,
     proposeFloorTransition,
-    prepareFloorTransition,
+    prefetchFloorTransition,
     bindFloorGeneration,
     updateFloorTransitionProposal,
+    releaseFloorTransition,
     abortFloorTransition,
     commitFloorTransition,
     continueWithGameBgm,
     floorCommitted,
+    ownsFloorPlayback,
     floorPlaybackReadiness,
     finishFloorPlayback,
+    waitForDeferredFloorSourceMetadata,
+    settleDeferredFloorAfterCommit,
+    abandonDeferredFloorPlayback,
     cancelFloorPlayback,
     sameFloorRegenerated,
     enterMusicUI,
@@ -1193,6 +1701,9 @@ export function createMusicHostAdapter({
     notifyShortRecovery,
     canRecover,
     retryPending,
+    canRetryFloorPlayback,
+    retryFloorPlayback,
+    autoRecoverFloorPlayback,
     enterTerminal,
     currentFloorOwner
   });

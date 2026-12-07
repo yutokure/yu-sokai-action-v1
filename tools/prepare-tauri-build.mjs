@@ -2,6 +2,8 @@
 // Gate R-B.7, R-B.8, R-B.9).
 //
 //   MOD package build
+//     -> authenticated restore of the managed MME packages (DSR-01/02; the
+//        distributed originals are restored, never regenerated)
 //     -> strict audit (inspectYuActionMod3, dependency closure, integrity,
 //        warnings, media profile)
 //     -> bundled catalog (assets/bundled-mods-index.json, versioned)
@@ -55,8 +57,13 @@ export async function cleanBundledPackageOutputs({ root = ROOT, remove = rm } = 
   return removed;
 }
 
-export async function buildModPackages({ log = () => {} } = {}) {
-  const steps = [
+// The package-builder sequence. It is exported so the release ordering can be
+// tested without running the heavy builders: the managed MME restore MUST stay
+// the last step, because it is the only producer of the 28 managed packages and
+// must run after the cleanup and after the builders that own the host packages
+// it verifies (4 duplicated ids) have produced their files.
+export function bundledPackageBuildSteps({ root = ROOT, log = () => {} } = {}) {
+  return [
     ["fantasy-realms packages", async () => {
       await (await import("./fantasy-realms/build-packages.mjs")).buildAvailablePackages();
       await (await import("./fantasy-realms/build-bundled-compatibility.mjs")).buildFantasyBundledCompatibility();
@@ -72,9 +79,19 @@ export async function buildModPackages({ log = () => {} } = {}) {
       const { buildStandardTilesDistribution } = await import("./standard-tiles-distribution.mjs");
       await buildStandardTilesDistribution();
     }],
-    ["fixed map 200 packages", async () => (await import("./fixed-map-200/build-distribution.mjs")).buildFixedMap200Packages()]
+    ["fixed map 200 packages", async () => (await import("./fixed-map-200/build-distribution.mjs")).buildFixedMap200Packages()],
+    // v1.1 DSR-01/02: the managed MME packages are restored from the
+    // authenticated distributed originals (never regenerated) after every
+    // builder ran, so they are present when buildBundledIndex() scans dist/.
+    ["managed MME packages (authenticated restore)", async () => {
+      const { restoreBundledManagedPackages } = await import("./mme-g16/restore-bundled-packages.mjs");
+      return restoreBundledManagedPackages({ root, log });
+    }]
   ];
-  for (const [name, run] of steps) {
+}
+
+export async function buildModPackages({ root = ROOT, log = () => {}, steps = null } = {}) {
+  for (const [name, run] of steps || bundledPackageBuildSteps({ root, log })) {
     log("MOD packages: " + name);
     await run();
   }

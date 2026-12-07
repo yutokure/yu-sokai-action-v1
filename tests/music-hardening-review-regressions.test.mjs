@@ -1,18 +1,20 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { createMusicHostAdapter, musicLoadingBlocksGameInput } from "../src/audio3/music-host-adapter.js";
+import { createMusicHostAdapter } from "../src/audio3/music-host-adapter.js";
 import { dispatchStairsGameBgmFallback } from "../src/audio3/music-floor-fallback.js";
 import { MemoryMusicLibraryRepository } from "../src/audio3/music-library.js";
 import { MusicPlayerRuntime } from "../src/audio3/music-player.js";
 import { FakeMonotonicClock } from "./music-host-harness-support.mjs";
 
 class ReviewBackend {
-  constructor({ slowStop = false } = {}) {
+  constructor({ slowStop = false, slowPlay = false } = {}) {
     this.plays = [];
     this.stops = [];
     this.slowStop = slowStop;
+    this.slowPlay = slowPlay;
     this.releaseStops = [];
+    this.releasePlays = [];
     this.stopOwners = new Map();
     this.busGains = new Map();
   }
@@ -31,6 +33,12 @@ class ReviewBackend {
     };
     const handle = { url, element, options, ended: false, audible: true, outputGain: 1, stopOwner: null };
     this.plays.push(handle);
+    if (this.slowPlay) {
+      let resolve;
+      const promise = new Promise(done => { resolve = done; });
+      this.releasePlays.push(() => resolve(handle));
+      return promise;
+    }
     return handle;
   }
 
@@ -618,7 +626,7 @@ test("R2f: concurrent resume calls join the same active-handle operation", async
   assert.equal(runtime.activeAudioReadModelSnapshot().playing, true);
 });
 
-test("R3a: the 15-second host WAITING releases only the attempt's modal", async t => {
+test("Phase A: prefetching a stair source creates no playback attempt, host waiter or WAITING loading", async t => {
   const fake = new FakeMonotonicClock();
   const source = delayedSource(t);
   const sourceStarted = deferred();
@@ -634,36 +642,84 @@ test("R3a: the 15-second host WAITING releases only the attempt's modal", async 
     }
   });
   await adapter.floorCommitted("F1", { runEpoch, floor: 1 });
+  const oldHandle = runtime.handle;
   const proposal = adapter.proposeFloorTransition({ floorKey: "F2", floor: 2, source: "stairs" });
-  assert.ok(proposal);
-  const preparation = adapter.prepareFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2, modal: true });
+  assert.equal(adapter.prefetchFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2 }).outcome, "PREFETCHING");
   await sourceStarted.promise;
   await flush();
+
+  assert.equal(runtime.pendingPlayback, null, "Phase A never creates a playback request");
+  assert.equal(runtime.floorNavigationPrefetchState(proposal.navigationReservationId), "pending");
+  assert.equal(runtime.transportReadModelSnapshot().loading, null, "Phase A never publishes a WAITING loading row");
+  assert.equal(runtime.hostWaiters.size, 0, "Phase A never starts the old 15-second host wait");
+  assert.equal(runtime.handle, oldHandle, "the committed floor keeps playing while the source is prefetched");
   await fake.advanceBy(15000);
-  const outcome = await preparation;
-  assert.equal(outcome.outcome, "WAITING");
+  assert.equal(runtime.pendingPlayback, null, "time spent before generation does not start a playback attempt");
+  assert.equal(runtime.hostWaiters.size, 0);
+
   assert.equal(adapter.bindFloorGeneration(proposal.transitionId, 2), true);
-  await adapter.commitFloorTransition(proposal.transitionId, {
+  source.resolve({ url: "review://phase-a-ready", needsRevoke: false });
+  await flush(120);
+  const committed = await adapter.commitFloorTransition(proposal.transitionId, {
     floorKey: "F2", floor: 2, source: "stairs", modal: true, generationRequestId: 2
   });
-  const loading = runtime.transportReadModelSnapshot().loading;
-
-  assert.equal(outcome.outcome, "WAITING",
-    `source-not-ready cannot be reported as PREPARED; outcome=${outcome.outcome}, state=${loading?.state}, modal=${loading?.modal}, reason=${loading?.waitingReason}`);
-  assert.equal(outcome.requestId, runtime.pendingPlayback?.id, "WAITING result is attached to its playback request owner");
-  assert.equal(outcome.owner?.requestId, runtime.pendingPlayback?.id);
-  assert.equal(loading?.state, "waiting");
-  assert.equal(loading?.modal, false, "host waiter expiry releases its modal while the attempt remains alive");
-  assert.equal(musicLoadingBlocksGameInput(loading), false, "ordinary main/game input is released after WAITING");
-  assert.equal(runtime.pendingPlayback?.state, "waiting");
+  assert.equal(committed.outcome, "WAITING", "the real attempt starts only at the transition commit");
+  await flush(160);
+  assert.equal(runtime.settings.currentTrackId, proposal.candidateId);
+  assert.equal(runtime.handle?.url, "review://phase-a-ready");
+  assert.equal(runtime.pendingPlayback, null);
 });
 
-test("R3a: a waiter cannot release a modal that has transferred to another owner", async t => {
+test("Phase A: a timed-out prefetch leaves the transition untouched and Phase C resolves a fresh source", async t => {
+  const fake = new FakeMonotonicClock();
+  const source = deferred();
+  const sourceStarted = deferred();
+  let prefetchRequested = false;
+  const resolvedUrls = [];
+  const { runtime, adapter, backend, runEpoch } = await setup(t, {
+    count: 2,
+    clock: { ...fake.timerPort(), isVisible: () => true },
+    resolver: async track => {
+      if (track.id === "1" && !prefetchRequested) {
+        prefetchRequested = true;
+        resolvedUrls.push(`review://${track.id}:prefetch`);
+        sourceStarted.resolve();
+        return source.promise;
+      }
+      const url = `review://${track.id}:fresh-${resolvedUrls.length}`;
+      resolvedUrls.push(url);
+      return { url, needsRevoke: false };
+    }
+  });
+  await adapter.floorCommitted("F1", { runEpoch, floor: 1 });
+  const proposal = adapter.proposeFloorTransition({ floorKey: "F2", floor: 2, source: "stairs" });
+  adapter.prefetchFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2 });
+  await sourceStarted.promise;
+  await flush();
+  await fake.advanceBy(30001);
+  assert.ok(["cancelled", "failed"].includes(runtime.floorNavigationPrefetchState(proposal.navigationReservationId)),
+    "the bounded prefetch deadline settles Phase A without a playback attempt");
+  assert.equal(runtime.pendingPlayback, null);
+  assert.equal(backend.plays.length, 1, "world generation and the old floor output were never blocked");
+
+  assert.equal(adapter.bindFloorGeneration(proposal.transitionId, 3), true);
+  const committed = await adapter.commitFloorTransition(proposal.transitionId, {
+    floorKey: "F2", floor: 2, source: "stairs", modal: true, generationRequestId: 3
+  });
+  assert.equal(committed.outcome, "WAITING");
+  await flush(160);
+  assert.equal(runtime.handle?.url?.startsWith("review://1:fresh-"), true,
+    "Phase C resolves a new source when the prefetched one timed out");
+  assert.equal(runtime.settings.currentTrackId, proposal.candidateId);
+  assert.equal(backend.plays.length, 2);
+});
+
+test("R3a: an expired host waiter never releases another owner's modal", async t => {
   const fake = new FakeMonotonicClock();
   const source = delayedSource(t);
   const sourceStarted = deferred();
   const { runtime, adapter, runEpoch } = await setup(t, {
-    count: 2,
+    count: 3,
     clock: { ...fake.timerPort(), isVisible: () => true },
     resolver: async track => {
       if (track.id === "1") {
@@ -674,26 +730,22 @@ test("R3a: a waiter cannot release a modal that has transferred to another owner
     }
   });
   await adapter.floorCommitted("F1", { runEpoch, floor: 1 });
-  const proposal = adapter.proposeFloorTransition({ floorKey: "F2", floor: 2, source: "stairs" });
-  const preparation = adapter.prepareFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2, modal: true });
+  const selection = runtime.select("1", { modal: true, hostWaitMs: 15000, userInitiated: true });
   await sourceStarted.promise;
   await flush();
   const pending = runtime.pendingPlayback;
-  const transferredOwner = `newer-modal-owner:${pending.id}`;
-  pending.modal = true;
-  pending.modalOwnerId = transferredOwner;
-
+  assert.ok(pending?.hostWaiter, "select() with a host wait creates the waiter");
+  pending.modalOwnerId = "newer-modal-owner";
   await fake.advanceBy(15000);
-  assert.equal((await preparation).outcome, "WAITING");
-  assert.equal(adapter.bindFloorGeneration(proposal.transitionId, 2), true);
-  await adapter.commitFloorTransition(proposal.transitionId, {
-    floorKey: "F2", floor: 2, source: "stairs", modal: true, generationRequestId: 2
-  });
-  const loading = runtime.transportReadModelSnapshot().loading;
-  assert.equal(loading?.modal, true);
-  assert.equal(loading?.modalOwnerId, transferredOwner);
-  assert.equal(musicLoadingBlocksGameInput(loading), true, "the newer modal keeps its input guard");
-  assert.equal(pending.scope.cancelled, false, "the host waiter still does not cancel the source attempt");
+  const result = await selection;
+  assert.equal(result, false, "the source is not ready yet");
+  assert.equal(pending.hostWaiter, null);
+  assert.equal(pending.modal, true, "the transferred modal is not released by the expired waiter");
+  assert.equal(pending.modalOwnerId, "newer-modal-owner");
+  assert.equal(pending.state, "waiting");
+  assert.equal(pending.scope.cancelled, false, "the attempt keeps its own 60-second deadline");
+  source.resolve({ url: "review://reserved-modal", needsRevoke: false });
+  await flush(120);
 });
 
 test("R3b-a: a stale floor proposal cannot create a proposed bypass reservation", async t => {
@@ -711,7 +763,7 @@ test("R3b-a: a stale floor proposal cannot create a proposed bypass reservation"
   assert.equal(adapter.isBypassed(2), false);
 });
 
-test("MHR-04: prepared stair candidate stays silent until its generation commits", async t => {
+test("MHR-04: Phase A prefetch is silent and the transition commit publishes the candidate once", async t => {
   const { runtime, adapter, backend, runEpoch } = await setup(t, { count: 2 });
   await adapter.floorCommitted("F1", { runEpoch, floor: 1 });
   const oldHandle = runtime.handle;
@@ -720,22 +772,24 @@ test("MHR-04: prepared stair candidate stays silent until its generation commits
   const oldShuffleBag = [...runtime.playlistNavigator.shuffleBag];
   const oldPlayCount = backend.plays.length;
   const proposal = adapter.proposeFloorTransition({ floorKey: "F2", floor: 2, source: "stairs" });
-  const prepared = await adapter.prepareFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2, modal: true });
+  const prefetched = adapter.prefetchFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2 });
+  assert.equal(prefetched.outcome, "PREFETCHING");
+  await flush(120);
 
-  assert.equal(prepared.outcome, "PREPARED");
-  assert.equal(prepared.candidateId, proposal.candidateId);
-  assert.equal(runtime.handle, oldHandle, "the committed floor's output remains active during preparation");
+  assert.equal(runtime.floorNavigationPrefetchState(proposal.navigationReservationId), "ready");
+  assert.equal(runtime.pendingPlayback, null, "Phase A never creates a playback request");
+  assert.equal(runtime.handle, oldHandle, "the committed floor's output remains active during prefetch");
   assert.equal(runtime.settings.currentTrackId, oldSelected, "selection is reserved but not changed before generation");
   assert.deepEqual(runtime.playlistNavigator.history, oldHistory, "history is not committed before generation");
   assert.deepEqual(runtime.playlistNavigator.shuffleBag, oldShuffleBag, "shuffle membership is not committed before generation");
-  assert.equal(backend.plays.length, oldPlayCount, "prepared candidate has not reached backend.play");
+  assert.equal(backend.plays.length, oldPlayCount, "a prefetched source has not reached backend.play");
 
   assert.equal(adapter.bindFloorGeneration(proposal.transitionId, 41), true);
   const committed = await adapter.commitFloorTransition(proposal.transitionId, {
     floorKey: "F2", floor: 2, source: "stairs", modal: true, generationRequestId: 41
   });
-  assert.equal(committed.outcome, "PREPARED");
-  await flush();
+  assert.equal(committed.outcome, "WAITING", "the playback attempt starts at, not before, the commit");
+  await flush(120);
   assert.equal(runtime.settings.currentTrackId, proposal.candidateId);
   assert.deepEqual(runtime.playlistNavigator.history, [oldSelected], "the previous selection enters history once at commit");
   assert.equal(backend.plays.length, oldPlayCount + 1, "the candidate reaches backend.play after generation commit");
@@ -750,10 +804,10 @@ test("MHR-04: prepared stair candidate stays silent until its generation commits
   assert.equal(backend.plays.length, oldPlayCount + 1);
 });
 
-test("MHR-04: production stair fallback dispatcher owns only its proposed floor", async t => {
+test("MHR-04: no pre-generation loading/fallback exists while only Phase A is running", async t => {
   const source = delayedSource(t);
   const sourceStarted = deferred();
-  const { runtime, adapter, backend, runEpoch } = await setup(t, {
+  const { runtime, adapter, runEpoch } = await setup(t, {
     count: 2,
     resolver: async track => {
       if (track.id === "1") {
@@ -764,93 +818,28 @@ test("MHR-04: production stair fallback dispatcher owns only its proposed floor"
     }
   });
   await adapter.floorCommitted("F1", { runEpoch, floor: 1 });
-  const oldHandle = runtime.handle;
   const proposal = adapter.proposeFloorTransition({ floorKey: "F2", floor: 2, source: "stairs" });
-  const preparation = adapter.prepareFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2, modal: true });
+  adapter.prefetchFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2 });
   await sourceStarted.promise;
-  await flush();
-  const snapshot = adapter.snapshot();
-  let uiAccepted = 0;
-  const accepted = dispatchStairsGameBgmFallback({
+  await flush(120);
+  assert.equal(runtime.transportReadModelSnapshot().loading, null,
+    "Phase A has no loading modal, so no pre-generation bypass UI exists");
+  const fallback = dispatchStairsGameBgmFallback({
     loading: runtime.transportReadModelSnapshot().loading,
     elapsed: 3,
     confirmReleased: true,
     pressed: true,
-    owner: { runEpoch: snapshot.runEpoch, transitionId: proposal.transitionId, committedFloorId: snapshot.committedFloorId },
-    hostAdapter: adapter,
-    onAccepted: () => { uiAccepted += 1; }
+    owner: { runEpoch, transitionId: proposal.transitionId },
+    hostAdapter: adapter
   });
-  assert.equal(accepted?.accepted, true);
-  assert.equal(uiAccepted, 1);
-  assert.equal(adapter.isBypassed(2), false, "the proposed floor remains provisional until generation materializes it");
-  assert.equal(adapter.isBypassed(3), false, "fallback does not infer or bypass the next floor");
-  assert.equal(runtime.handle, oldHandle, "pre-generation fallback preserves old committed output");
-  assert.equal(backend.plays.length, 1, "candidate never reaches backend before generation");
-  assert.equal(adapter.bindFloorGeneration(proposal.transitionId, 42), true);
-  const committed = await adapter.commitFloorTransition(proposal.transitionId, {
-    floorKey: "F2", floor: 2, source: "stairs", generationRequestId: 42
-  });
-  assert.equal(committed.outcome, "BYPASSED");
-  assert.equal(adapter.isBypassed(2), true);
-  assert.equal(adapter.isBypassed(3), false);
-  assert.equal((await preparation).outcome, "BYPASSED");
-  await flush();
-  assert.equal(backend.plays.length, 1);
-  assert.equal(runtime.settings.currentTrackId, "0");
+  assert.equal(fallback, null, "the post-commit fallback cannot act before a playback attempt exists");
+  assert.equal(adapter.isBypassed(2), false);
 });
 
-test("MHR-04: a WAITING candidate that resolves at 20 seconds commits once after generation", async t => {
-  const fake = new FakeMonotonicClock();
-  const source = delayedSource(t);
-  const sourceStarted = deferred();
+test("MHR-04: generation abort revokes the prefetched object URL and keeps the old floor output", async t => {
   const { runtime, adapter, backend, runEpoch } = await setup(t, {
     count: 2,
-    clock: { ...fake.timerPort(), isVisible: () => true },
-    resolver: async track => {
-      if (track.id === "1") {
-        sourceStarted.resolve();
-        return source.promise;
-      }
-      return { url: `review://${track.id}`, needsRevoke: false };
-    }
-  });
-  await adapter.floorCommitted("F1", { runEpoch, floor: 1 });
-  const oldHandle = runtime.handle;
-  const proposal = adapter.proposeFloorTransition({ floorKey: "F2", floor: 2, source: "stairs" });
-  const preparation = adapter.prepareFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2, modal: true });
-  await sourceStarted.promise;
-  await flush();
-  await fake.advanceBy(15000);
-  assert.equal((await preparation).outcome, "WAITING");
-  assert.equal(runtime.pendingPlayback?.state, "waiting");
-  assert.equal(backend.plays.length, 1, "the candidate is still silent at the 15-second WAITING boundary");
-  assert.equal(adapter.bindFloorGeneration(proposal.transitionId, 43), true);
-  const floorCommit = await adapter.commitFloorTransition(proposal.transitionId, {
-    floorKey: "F2", floor: 2, source: "stairs", modal: true, generationRequestId: 43
-  });
-  assert.equal(floorCommit.outcome, "WAITING");
-  assert.equal(runtime.handle, oldHandle, "the old floor handle remains until the late source can commit");
-  await fake.advanceBy(5000);
-  source.resolve({ url: "review://late-candidate", needsRevoke: false });
-  await flush(120);
-  assert.equal(backend.plays.length, 2, "a same-owner late source creates exactly one backend play");
-  assert.equal(runtime.handle?.url, "review://late-candidate");
-  assert.equal(runtime.settings.currentTrackId, proposal.candidateId);
-  assert.deepEqual(runtime.playlistNavigator.history, ["0"]);
-});
-
-test("MHR-04: generation abort releases prepared candidate resources and keeps the old floor output", async t => {
-  const source = deferred();
-  const sourceStarted = deferred();
-  const { runtime, adapter, backend, runEpoch } = await setup(t, {
-    count: 2,
-    resolver: async track => {
-      if (track.id === "1") {
-        sourceStarted.resolve();
-        return source.promise;
-      }
-      return { url: `review://${track.id}`, needsRevoke: false };
-    }
+    resolver: async track => ({ url: `review://prefetch-${track.id}`, needsRevoke: true })
   });
   const revoked = [];
   runtime.objectUrl = { revokeObjectURL: url => revoked.push(url) };
@@ -859,93 +848,110 @@ test("MHR-04: generation abort releases prepared candidate resources and keeps t
   const oldSelected = runtime.settings.currentTrackId;
   const oldHistory = [...runtime.playlistNavigator.history];
   const proposal = adapter.proposeFloorTransition({ floorKey: "F2", floor: 2, source: "stairs" });
-  const preparation = adapter.prepareFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2 });
-  await sourceStarted.promise;
-  source.resolve({ url: "review://abort-candidate", needsRevoke: true, transport: "browser-file" });
-  assert.equal((await preparation).outcome, "PREPARED");
-  assert.equal(runtime.handle, oldHandle);
-  assert.equal(backend.plays.length, 1);
+  adapter.prefetchFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2 });
+  await flush(120);
+  assert.equal(runtime.floorNavigationPrefetchState(proposal.navigationReservationId), "ready");
   assert.equal(adapter.abortFloorTransition(proposal.transitionId, "generation-aborted"), true);
   assert.equal(adapter.abortFloorTransition(proposal.transitionId, "duplicate-abort"), false);
   await flush(120);
+  assert.deepEqual(revoked, [`review://prefetch-${proposal.candidateId}`], "the staged object URL is revoked once after abort");
   assert.equal(runtime.handle, oldHandle, "aborted generation preserves the previous committed handle");
   assert.equal(runtime.settings.currentTrackId, oldSelected);
   assert.deepEqual(runtime.playlistNavigator.history, oldHistory);
-  assert.equal(backend.plays.length, 1, "generation abort never sends the reserved candidate to the backend");
-  assert.deepEqual(revoked, ["review://abort-candidate"], "the staged object URL is revoked once after abort");
+  assert.equal(backend.plays.length, 1, "generation abort never sends the prefetched candidate to the backend");
   assert.equal(runtime.floorNavigationReservations.has(proposal.navigationReservationId), false,
-    "aborted navigation drops its SourceLease owner from the runtime map");
+    "aborted navigation drops its prefetch owner from the runtime map");
 });
 
-test("MHR-04: a new run cancels a prepared generation owner and releases its staged URL", async t => {
+test("MHR-04: a new run cancels a prefetched source and releases its staged URL", async t => {
   const { runtime, adapter, backend, runEpoch } = await setup(t, {
     count: 2,
-    resolver: async track => ({ url: `review://${track.id}`, needsRevoke: track.id === "1" })
+    resolver: async track => ({ url: `review://run-${track.id}`, needsRevoke: track.id === "1" })
   });
   const revoked = [];
   runtime.objectUrl = { revokeObjectURL: url => revoked.push(url) };
   await adapter.floorCommitted("F1", { runEpoch, floor: 1 });
   const oldHandle = runtime.handle;
   const proposal = adapter.proposeFloorTransition({ floorKey: "F2", floor: 2, source: "stairs" });
-  assert.equal((await adapter.prepareFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2 })).outcome, "PREPARED");
-  const stagedLease = runtime.pendingPlayback?.sourceLease;
-  assert.ok(stagedLease);
+  adapter.prefetchFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2 });
+  await flush(120);
+  assert.equal(runtime.floorNavigationPrefetchState(proposal.navigationReservationId), "ready");
   adapter.beginRun();
   await flush(120);
   assert.equal(runtime.pendingPlayback, null);
   assert.equal(runtime.floorNavigationReservations.size, 0);
-  assert.equal(runtime.handle, oldHandle, "a new run preserves the last committed handle while dropping the staged candidate");
+  assert.equal(runtime.handle, oldHandle, "a new run preserves the last committed handle while dropping the prefetched candidate");
   assert.equal(backend.plays.length, 1);
-  assert.deepEqual(revoked, ["review://1"], "the new-run cancellation revokes the staged URL once");
-  assert.equal(stagedLease.trackId, proposal.candidateId, "the captured lease belongs only to the cancelled candidate");
+  assert.deepEqual(revoked, ["review://run-1"], "the new-run cancellation revokes the staged URL once");
 });
 
-test("MHR-04: the 60-second attempt deadline discards a late stair source", async t => {
+test("MHR-04: the 60-second attempt deadline starts only at the transition commit", async t => {
   const fake = new FakeMonotonicClock();
   const source = deferred();
   const sourceStarted = deferred();
-  const { runtime, adapter, backend, runEpoch } = await setup(t, {
+  let calls = 0;
+  let prefetchRequested = false;
+  const backend = new ReviewBackend();
+  const { runtime, adapter, runEpoch } = await setup(t, {
     count: 2,
+    backend,
     clock: { ...fake.timerPort(), isVisible: () => true },
     resolver: async track => {
-      if (track.id === "1") {
+      calls += 1;
+      if (track.id === "1" && !prefetchRequested) {
+        prefetchRequested = true;
         sourceStarted.resolve();
         return source.promise;
       }
-      return { url: `review://${track.id}`, needsRevoke: false };
+      return { url: `review://deadline-${track.id}-${calls}`, needsRevoke: false };
     }
   });
-  const revoked = [];
-  runtime.objectUrl = { revokeObjectURL: url => revoked.push(url) };
   await adapter.floorCommitted("F1", { runEpoch, floor: 1 });
   const oldHandle = runtime.handle;
+  backend.slowPlay = true;
   const proposal = adapter.proposeFloorTransition({ floorKey: "F2", floor: 2, source: "stairs" });
-  const preparation = adapter.prepareFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2 });
+  adapter.prefetchFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2 });
   await sourceStarted.promise;
-  await fake.advanceBy(15000);
-  assert.equal((await preparation).outcome, "WAITING");
+  await flush();
+  // A world generation taking longer than 60 seconds consumes no playback
+  // deadline, because no playback attempt exists yet.
+  await fake.advanceBy(60100);
+  assert.equal(runtime.pendingPlayback, null, "no attempt or deadline exists before the commit");
+  assert.ok(["cancelled", "failed"].includes(runtime.floorNavigationPrefetchState(proposal.navigationReservationId)));
+
   assert.equal(adapter.bindFloorGeneration(proposal.transitionId, 47), true);
-  await adapter.commitFloorTransition(proposal.transitionId, {
+  const commit = await adapter.commitFloorTransition(proposal.transitionId, {
     floorKey: "F2", floor: 2, source: "stairs", generationRequestId: 47
   });
-  await fake.advanceBy(45000);
-  assert.equal(runtime.pendingPlayback, null, "the attempt owner expires at 60 seconds");
-  assert.equal(runtime.floorNavigationReservations.has(proposal.navigationReservationId), false,
-    "attempt expiry releases its navigation and SourceLease owner");
-  source.resolve({ url: "review://after-attempt-deadline", needsRevoke: true });
+  assert.equal(commit.outcome, "WAITING");
   await flush(120);
+  const playsAfterCommit = backend.plays.length;
+  assert.ok(runtime.pendingPlayback, "the new attempt has a full deadline at the commit");
+  const deadline = runtime.pendingPlayback.deadlineAt - runtime.monotonicNow();
+  assert.ok(deadline > 59000, `a fresh attempt deadline is allocated at commit (${deadline}ms)`);
+  await fake.advanceBy(59900);
+  assert.ok(runtime.pendingPlayback, "the attempt is still live just before 60 seconds");
+  await fake.advanceBy(200);
+  assert.equal(runtime.pendingPlayback, null, "the attempt expires at its own 60-second deadline");
+  assert.equal(runtime.floorNavigationReservations.has(proposal.navigationReservationId), false,
+    "attempt expiry releases its navigation and prefetch owner");
+  assert.equal(runtime.handle, oldHandle, "the expired attempt never replaces the committed floor's handle");
+  source.resolve({ url: "review://late-prefetch", needsRevoke: true });
+  backend.releasePlays.shift()?.();
+  await flush(160);
+  assert.equal(backend.plays.length, playsAfterCommit,
+    "a late backend completion after the deadline starts no further physical attempt");
   assert.equal(runtime.handle, oldHandle);
-  assert.equal(backend.plays.length, 1);
-  assert.deepEqual(revoked, ["review://after-attempt-deadline"], "late source URL is revoked once");
 });
 
-test("MHR-04: explicit Select before generation supersedes a reserved candidate", async t => {
+test("MHR-04: explicit Select before the commit supersedes a prefetched candidate", async t => {
   const { runtime, adapter, backend, runEpoch } = await setup(t, { count: 3 });
   await adapter.floorCommitted("F1", { runEpoch, floor: 1 });
   const oldHandle = runtime.handle;
   const proposal = adapter.proposeFloorTransition({ floorKey: "F2", floor: 2, source: "stairs" });
-  const prepared = await adapter.prepareFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2 });
-  assert.equal(prepared.outcome, "PREPARED");
+  adapter.prefetchFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2 });
+  await flush(120);
+  assert.equal(runtime.floorNavigationPrefetchState(proposal.navigationReservationId), "ready");
   const selectedByUser = runtime.tracks.find(track => String(track.id) !== String(proposal.candidateId)
     && String(track.id) !== String(runtime.settings.currentTrackId));
   assert.ok(selectedByUser);
@@ -953,26 +959,31 @@ test("MHR-04: explicit Select before generation supersedes a reserved candidate"
   const userHandle = runtime.handle;
   assert.equal(runtime.settings.currentTrackId, selectedByUser.id);
   assert.equal(adapter.bindFloorGeneration(proposal.transitionId, 45), true);
-  await adapter.commitFloorTransition(proposal.transitionId, {
+  const committed = await adapter.commitFloorTransition(proposal.transitionId, {
     floorKey: "F2", floor: 2, source: "stairs", generationRequestId: 45
   });
+  assert.notEqual(committed.outcome, "WAITING",
+    "a superseded reservation cannot publish its prefetched candidate as the current wait");
   await flush(120);
   assert.equal(runtime.settings.currentTrackId, selectedByUser.id,
-    `generation cannot restore superseded candidate ${proposal.candidateId}; initial=${oldHandle?.url}, current=${runtime.handle?.url}`);
+    `generation cannot restore superseded candidate ${proposal.candidateId}`);
   assert.equal(runtime.handle, userHandle);
   assert.notEqual(runtime.handle?.url, `review://${proposal.candidateId}`);
   assert.equal(backend.plays.at(-1).url, `review://${selectedByUser.id}`);
+  assert.equal(oldHandle?.url, "review://0");
 });
 
-test("MHR-04: explicit Select after generation commit fences a ready but gated candidate", async t => {
+test("MHR-04: explicit Select after the commit fences the committed candidate", async t => {
   const { runtime, adapter, backend, runEpoch } = await setup(t, { count: 3 });
   await adapter.floorCommitted("F1", { runEpoch, floor: 1 });
   const proposal = adapter.proposeFloorTransition({ floorKey: "F2", floor: 2, source: "stairs" });
-  assert.equal((await adapter.prepareFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2 })).outcome, "PREPARED");
+  adapter.prefetchFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2 });
+  await flush(120);
   assert.equal(adapter.bindFloorGeneration(proposal.transitionId, 46), true);
   await adapter.commitFloorTransition(proposal.transitionId, {
     floorKey: "F2", floor: 2, source: "stairs", generationRequestId: 46
   });
+  await flush(120);
   const selectedByUser = runtime.tracks.find(track => String(track.id) !== String(proposal.candidateId)
     && String(track.id) !== String(runtime.settings.currentTrackId));
   assert.ok(selectedByUser);
@@ -980,8 +991,8 @@ test("MHR-04: explicit Select after generation commit fences a ready but gated c
   await flush(120);
   assert.equal(runtime.settings.currentTrackId, selectedByUser.id);
   assert.equal(runtime.handle?.url, `review://${selectedByUser.id}`);
-  assert.equal(backend.plays.filter(handle => handle.url === `review://${proposal.candidateId}`).length, 0,
-    "the post-generation selection supersedes the ready candidate before audible commit");
+  assert.ok(backend.stops.some(({ handle }) => handle.url === `review://${proposal.candidateId}`),
+    "the post-commit selection stops the committed candidate rather than leaving it audible");
   assert.equal(adapter.isBypassed(2), false, "user selection does not infer a bypass for the committed floor");
 });
 
@@ -989,16 +1000,16 @@ test("MHR-04: committed-floor fallback is transition-owned and stale fallback is
   const { runtime, adapter, backend, runEpoch } = await setup(t, { count: 3 });
   await adapter.floorCommitted("F1", { runEpoch, floor: 1 });
   const proposal = adapter.proposeFloorTransition({ floorKey: "F2", floor: 2, source: "stairs" });
-  const preparation = await adapter.prepareFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2 });
-  assert.equal(preparation.outcome, "PREPARED");
+  adapter.prefetchFloorTransition(proposal.transitionId, { floorKey: "F2", floor: 2 });
+  await flush(120);
   assert.equal(adapter.bindFloorGeneration(proposal.transitionId, 44), true);
   const floorCommit = await adapter.commitFloorTransition(proposal.transitionId, {
     floorKey: "F2", floor: 2, source: "stairs", generationRequestId: 44
   });
-  assert.equal(floorCommit.outcome, "PREPARED");
+  assert.equal(floorCommit.outcome, "WAITING");
   await flush(120);
   assert.equal(runtime.handle?.musicTransitionId, proposal.transitionId,
-    `generation commit should make its transition-owned candidate audible; selected=${runtime.settings.currentTrackId}, candidate=${proposal.candidateId}, plays=${JSON.stringify(backend.plays.map(handle => ({ url: handle.url, transitionId: handle.musicTransitionId })))}`);
+    `the transition-owned candidate is audible after the commit; selected=${runtime.settings.currentTrackId}, candidate=${proposal.candidateId}`);
   const committedOwner = adapter.snapshot();
   const accepted = dispatchStairsGameBgmFallback({
     loading: { source: "stairs", state: "waiting", modal: true },
@@ -1013,7 +1024,7 @@ test("MHR-04: committed-floor fallback is transition-owned and stale fallback is
   assert.equal(adapter.isBypassed(2), true);
   assert.equal(adapter.isBypassed(3), false);
   assert.ok(backend.stops.some(({ handle }) => handle.musicTransitionId === proposal.transitionId),
-    `post-commit fallback stops only the handle tagged to its transition; owner=${JSON.stringify({ transitionId: proposal.transitionId, handle: runtime.handle && { url: runtime.handle.url, transitionId: runtime.handle.musicTransitionId }, stops: backend.stops.map(({ handle }) => ({ url: handle.url, transitionId: handle.musicTransitionId })) })}`);
+    "post-commit fallback stops only the handle tagged to its transition");
 
   await adapter.floorCommitted("F3", { runEpoch, floor: 3 });
   const current = adapter.snapshot();

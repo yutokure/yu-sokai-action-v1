@@ -20,7 +20,7 @@ function drawButton(ctx, rect, label, { text, hovered, primary = false, focused 
 }
 
 export function createSettingsView({
-  entries, page, focus, tabFocus = null, scrollStart, isSmartphone, uiSize, guide, measure, resolveTextSize
+  entries, page, focus, tabFocus = null, scrollStart, isSmartphone, uiSize, headerReserve = 0, guide, measure, resolveTextSize
 }) {
   const ids = settingsPageIndices(page);
   const selected = ids.includes(focus) ? focus : ids[0];
@@ -41,7 +41,7 @@ export function createSettingsView({
   const description = selected === LANGUAGE_SETTING_INDEX
     ? languageCopy(applicationLocalization.locale).description
     : t("settings." + SETTINGS_ENTRY_IDS[selected] + ".description");
-  return settingsLayout({ page, focus: selected, tabFocus, scrollStart, isSmartphone, uiSize, entries: items,
+  return settingsLayout({ page, focus: selected, tabFocus, scrollStart, isSmartphone, uiSize, headerReserve, entries: items,
     description, guide, measure, resolveTextSize });
 }
 

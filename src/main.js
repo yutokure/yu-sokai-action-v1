@@ -88,7 +88,7 @@ import { guideArticleLink } from "./guide/runtime-catalog.js";
 import {
   playerLabel, visibleWorldName, floorChapterLabel, generationDisplayName, generationDisplayAliases, generationDisplayGroup, generationDisplayDescription, setModDisplayPackLookup
 } from './ui-display-names.js';
-import { musicPlayerLayout, hitMusicPlayer, musicMenuTarget, restoreMusicListIndex, musicControlDisabled, paintMusicRows, musicSoundDetails, musicTransportAction, musicAnalysisProgressView, musicSelectedAnalysisText } from "./audio3/music-player-view.js";
+import { musicPlayerLayout, hitMusicPlayer, musicMenuTarget, restoreMusicListIndex, musicControlDisabled, paintMusicRows, musicSoundDetails, musicTransportAction, musicAnalysisProgressView, musicSelectedAnalysisText, musicFailureView } from "./audio3/music-player-view.js";
 import { assertMod3PackCount, MOD3_PACK_ID_PATTERN } from './mods3/pack-identity.js';
 import { createMMEEntryUI } from './mme-entry-ui.js';
 import { isMMELogicalWorldEntry } from './mme-catalog-marker.js';
@@ -109,7 +109,7 @@ import { maximumRunFloor, runFloorEncounter } from './run-floor-policy.js';
 import { MUGEN_GAMEPLAY_VERSION, mugenFloorGameplay } from './mugen-gameplay.js';
 import { MME_RELEASE_CATALOG, hashWorldCandidates, selectWorldCandidate } from './mme-selector.js';
 import { buildHybridCandidates, availableHybridPackIds, hybridCatalogHash,
-  MME_HYBRID_SCHEMA, commitHybridFloor, validateHybridSave, hybridError } from './mme-hybrid.js';
+  MME_HYBRID_SCHEMA, commitHybridFloor, validateHybridSave, hybridError, hybridOuterFloorAt } from './mme-hybrid.js';
 import { generationVersionForContract } from "./worldgen45/mme-foundation-identity.js";
 import { captureLoadedIdentity, checkpointLoadedIdentityMatches, checkpointGenerationIdentityMatchesRecordedDistribution, dependencyCheckpointCompatibility, dependencyCheckpointGenerationEntry, dependencyGeographyCompatibility, dependencyRunContext, currentPlayableRunContext } from "./worldgen45/mme-dependency-compatibility.js";
 import { fixedDecorationRows } from "./visual3/fixed-decoration-cache.js";
@@ -505,7 +505,7 @@ import {
   buildEqFrequencyResponse,
   calculateAutoHeadroom
 } from "./audio3/music-effects-config.js";
-import { effectMenuLayout, effectMenuRows, effectNumericField, effectRowPatch, effectRowValue } from "./audio3/music-effects-menu.js";
+import { effectMenuLayout, effectMenuRows, effectMenuPageStart, effectNumericField, effectRowPatch, effectRowValue } from "./audio3/music-effects-menu.js";
 import { CoreAudioProvider } from "./audio3/core-audio.js";
 import { awaitWithAbort } from "./audio3/abortable.js";
 import {
@@ -518,7 +518,23 @@ import {
 } from "./audio3/music-library.js";
 import { MusicPlayerRuntime } from "./audio3/music-player.js";
 import { createMusicHostAdapter, musicControlOutcome, musicControlOutcomeMessage, musicLoadingBlocksGameInput } from "./audio3/music-host-adapter.js";
+import { createFloorMusicGate, FLOOR_MUSIC_DECISION_DELAY_MS } from "./audio3/floor-music-gate.js";
+import { createMusicFloorDiagnosticLog, MUSIC_FLOOR_DIAGNOSTIC_SCHEMA_VERSION,
+  reportMusicFloorDiagnosticToConsole } from "./audio3/music-floor-diagnostics.js";
+import {
+  challengeMusicRunMode, settleDurableExplorationMusic
+} from "./exploration-music-wait.js";
+import {
+  abortChallengeMusicTransition, beginChallengeMusicTransition, confirmChallengeMusicTransition,
+  createChallengeFloorMusicStarter, createFloorMusicStarter, createGameExplorationMusicWait, explorationMusicWaitPolicy
+} from "./exploration-music-connection.js";
+import {
+  classifyMusicWaitFailure, decideHostMusicRecovery, evaluateDurableMusicSettlement,
+  planChallengeStartRecovery
+} from "./exploration-lifecycle.js";
+import { resolveGenerationAction } from "./generation-actions.js";
 import { dispatchStairsGameBgmFallback } from "./audio3/music-floor-fallback.js";
+import { installDeveloperConsoleShortcut } from "./developer-console.js";
 import {
   isTauriAndroidEnvironment,
   isTauriDesktopEnvironment,
@@ -631,10 +647,32 @@ import { createWorkshopColorDialog } from "./workshop/color-dialog.js";
 import { drawPopitIcon } from "./workshop/popit-icons.js";
 import "./localization/ja-workshop-stairs.js";
 import { handleDialogPad, newRunImpact, requestNewRun, requestSaveDecision } from "./menu-dialog.js";
-import { RESULT_RETURN, RECOVERY_RETURN, SETTINGS_CATEGORIES, NUMERIC_BUTTONS, numericDigitAt,
+import { RESULT_RETURN, RECOVERY_RETURN, SETTINGS_CATEGORIES, SETTINGS_PANEL, NUMERIC_BUTTONS, numericDigitAt,
   settingsPageIndices as menuSettingsPageIndices } from "./support-screen-layout.js";
 import { acceptMenuAction, drawMenuPlate as paintMenuPlate, drawMenuMarker, drawMenuTab as paintMenuTab } from "./menu-ui.js";
 import { createSettingsView, drawResultScreen, drawSettingsScreen } from "./support-screen-view.js";
+import {
+  DEFAULT_GUIDE_GAP,
+  guideButtonCssPlacement,
+  guideButtonDockSize,
+  guideButtonReserve,
+  guideButtonViewSize,
+  musicEffectGuideControls,
+  musicEffectHeadingControls,
+  musicPlayerGuideControls,
+  planGuidePlacement,
+  topInsetForReserve
+} from "./guide-button-layout.js";
+import { guidePlanStateKey } from "./guide-layout-state.js";
+import {
+  MENU_SCROLL_INPUT_TOUCH,
+  legacyMenuScroll,
+  menuRects as workshopMenuLayout,
+  menuScrollInputMode,
+  menuScrollNeedsReset,
+  menuScrollStillValid,
+  menuSwipeEvent
+} from "./workshop-menu-layout.js";
 import { confirmRunResult, presentRunResult } from "./result-presentation.js";
 import {
   addRunExperience,
@@ -766,7 +804,11 @@ const musicPlayer = new MusicPlayerRuntime({
   repository: musicLibraryRepository,
   setUserMusicGain: value => mod3AudioBackend.setBusGain("user-music", value, { smoothingSeconds: 0 }),
   resolveTrackSource: (track, options) => resolveLinkedTrackSource(track, globalThis.URL, options),
-  resolveTrackAnalysisSource: (track, options) => resolveLinkedTrackAnalysisSource(track, globalThis.URL, options)
+  resolveTrackAnalysisSource: (track, options) => resolveLinkedTrackAnalysisSource(track, globalThis.URL, options),
+  // Stage-level playback diagnostics (no paths/tokens) feed the same bounded
+  // gameplay generation log so a first-attempt failure can be attributed to
+  // selection, source resolution, I/O, decode, media start or readiness.
+  playbackDiagnostics: record => recordMusicFloorDiagnostic("runtime", record)
 });
 let mod3AudioRuntime = null;
 let mod3AudioOwnerMap = null;
@@ -784,8 +826,14 @@ const musicHostAdapter = createMusicHostAdapter({
   onBypassChange: bypass => {
     state.floorMusicBypass = bypass ? { ...bypass, runId: state.musicRunId } : null;
   },
+  onDiagnostic: record => recordMusicFloorDiagnostic("host", record),
   getGameBgmFacts: gameBgmOutputFacts,
   onPolicyChange: applyGameBgmPolicy
+});
+const floorMusicGate = createFloorMusicGate({
+  adapter: musicHostAdapter,
+  decisionDelayMs: FLOOR_MUSIC_DECISION_DELAY_MS,
+  onDiagnostic: record => recordMusicFloorDiagnostic("gate", record)
 });
 coreAudioProvider.onHostDuckChange = factor => musicHostAdapter.updateHostFacts({ hostDuckFactor: factor });
 mod3AudioBackend.onContextStateChange = contextState => {
@@ -890,10 +938,38 @@ function musicHostPhaseForScreen(screen = state.screen) {
 }
 
 function retryMusicForHostEvent(source = "visibility", gestureUnlock = null) {
-  if (!musicHostAdapter.canRecover({ floor: state.floor }) || !state.map) return false;
   const gesture = source === "gesture";
+  const automatic = !gesture && ["visibility", "online", "resume"].includes(source);
+  // An exploration-start music wait owns its own attempt. The legacy early
+  // return (`canRecover` needs an already committed host phase and `state.map`
+  // is still the predecessor while a Floor is being prepared) made the retry
+  // control a silent no-op exactly during the wait it is meant for.
+  const recovery = decideHostMusicRecovery({
+    generationContext: activeFloorGenerationContext,
+    challengePending,
+    challengeWait: challengeMusicWait
+  });
+  if (recovery.route === "HELD") {
+    // The wait has granted permission and its ownership is being held for the
+    // durable save/publication. An automatic event must not begin a new
+    // playback plan; the post-save finalisation owns the outcome.
+    return Object.freeze({
+      handled: false,
+      outcome: "REFUSED",
+      reason: "ownership-held-for-commit"
+    });
+  }
+  if (recovery.route === "WAIT") {
+    const wait = challengeMusicWait ?? activeFloorGenerationContext;
+    if (automatic) return wait.retryMusic({ automatic: true, trigger: source });
+    return wait.retryMusic({
+      automatic: false,
+      unlock: gesture ? (gestureUnlock ? () => gestureUnlock : () => coreAudioProvider.unlock()) : null
+    });
+  }
+  if (!musicHostAdapter.canRecover({ floor: musicFloorNumber() }) || !state.map) return false;
   return musicHostAdapter.retryPending({
-    floor: state.floor,
+    floor: musicFloorNumber(),
     gesture,
     trigger: gesture && state.screen === "generation" ? "floor-readiness" : source,
     unlock: gesture ? gestureUnlock ? () => gestureUnlock : () => coreAudioProvider.unlock() : null
@@ -2128,6 +2204,7 @@ const state = {
   gameplayGenerationCatalogReady: false,
   workshopGenerationStatus: "initializing",
   generationCatalogDiagnostics: [],
+  musicFloorDiagnostics: [],
   mmeFixtureCatalog: null,
   mmeCurrentCatalog: [],
   selectedMMEFixtureId: null,
@@ -3238,7 +3315,10 @@ function cancelActiveFloorGeneration() {
   const context = activeFloorGenerationContext;
   activeFloorGenerationContext = null;
   if (context) {
-    context.endMusicWait?.(false);
+    // Cancel the gate first (it fences late completions and releases the
+    // captured playback owner), then release the generation's own owner
+    // reference. Both operations are idempotent.
+    context.cancelMusicWait?.("generation-cancelled");
     if (context.musicOwner) musicHostAdapter.cancelFloorPlayback(context.musicOwner);
     if (state.map !== context.previousMap) {
       const abandoned = state.map;
@@ -3252,7 +3332,9 @@ function cancelActiveFloorGeneration() {
     }
   }
   if (activeFloorMusicHandoff?.adapterTransitionId != null) {
-    musicHostAdapter.abortFloorTransition(activeFloorMusicHandoff.adapterTransitionId, "generation-cancelled");
+    musicHostAdapter.abortFloorTransition(activeFloorMusicHandoff.adapterTransitionId, "generation-cancelled", {
+      generationRequestId: context?.requestId ?? null
+    });
     activeFloorMusicHandoff.state = "ABORTED";
   }
   activeFloorMusicHandoff = null;
@@ -3521,6 +3603,66 @@ function generationTypeLabel(value, { compact = false } = {}) {
 function mugenBiomeDisplayEntry(entry, biomeRef) {
   return biomeRef ? { ...entry, biomeRef, biomeName: mod3Runtime.resource("biome", biomeRef)?.name } : entry;
 }
+
+/**
+ * Bounded, path-free music/floor diagnostics.
+ *
+ * A1 needs to know where a first exploration-start attempt stopped:
+ * selection -> ownership -> source resolution -> I/O -> decode -> media start
+ * -> readiness. Only opaque ids, counters, elapsed time and a classified
+ * reason are retained; absolute paths, stream tokens and file content never
+ * enter this log.
+ */
+const MUSIC_FLOOR_DIAGNOSTIC_LIMIT = 96;
+// The collector owns duplicate suppression, first-failure retention and
+// classification. This wrapper only mirrors the merged view into `state` for
+// the in-game/debug readers.
+const musicFloorDiagnosticLog = createMusicFloorDiagnosticLog({
+  limit: MUSIC_FLOOR_DIAGNOSTIC_LIMIT,
+  buildId: RUNTIME_BUILD_ID
+});
+// A regular generation's `floor` is the map-local ordinal. Mugen's outer
+// journey and inner World are separate coordinates, not Audio3 owner IDs.
+function generatedFloorDiagnosticCoordinates() {
+  const floor = state.floor ?? null;
+  if (state.mmeHybridActive) {
+    const session = activeHybridSession();
+    return { floor, innerFloor: session?.current ? floor : null, outerFloor: hybridOuterFloorAt(session, floor) };
+  }
+  const legacyMugen = state.entryMode === "special" && state.specialDungeonId === "mugen";
+  return { floor, outerFloor: legacyMugen ? floor : null };
+}
+function musicFloorDiagnosticSnapshot() {
+  const merged = new Map();
+  for (const item of [...musicFloorDiagnosticLog.firstFailures(), ...musicFloorDiagnosticLog.snapshot()]) {
+    merged.set(item.seq, item);
+  }
+  return [...merged.values()]
+    .sort((left, right) => left.seq - right.seq)
+    .slice(-(MUSIC_FLOOR_DIAGNOSTIC_LIMIT + 12));
+}
+function recordMusicFloorDiagnostic(owner = "music", record = null) {
+  const row = musicFloorDiagnosticLog.record(owner, record);
+  if (!row) return null;
+  try {
+    // Preserved first failures stay visible even after the main ring rotates.
+    state.musicFloorDiagnostics = musicFloorDiagnosticSnapshot();
+  } catch { /* diagnostics are advisory */ }
+  reportMusicFloorDiagnosticToConsole(row);
+  return row;
+}
+// DevTools entry point for bug reports and MOD verification. Read-only: it
+// returns the bounded, path-free diagnostic rows and never controls playback.
+try {
+  globalThis.__YU_SOKAI_DIAGNOSTICS__ = Object.freeze({
+    version: MUSIC_FLOOR_DIAGNOSTIC_SCHEMA_VERSION,
+    schemaVersion: MUSIC_FLOOR_DIAGNOSTIC_SCHEMA_VERSION,
+    musicFloor: musicFloorDiagnosticSnapshot,
+    musicFloorFirstFailures: musicFloorDiagnosticLog.firstFailures,
+    musicFloorStats: musicFloorDiagnosticLog.stats,
+    musicFloorCapture: musicFloorDiagnosticLog.capture
+  });
+} catch { /* a locked-down scope simply has no console helper */ }
 
 function recordGameplayGenerationDiagnostic({ code, reference = null, message, sourcePackId = null, saveCode = null, host = null }) {
   const type = normalizeGenerationType(reference);
@@ -6391,47 +6533,39 @@ function applyAudioSettings() {
 }
 
 function createFloorMusicHandoff(intent = "next-floor") {
+  const source = intent === "launch" || intent === "resume" ? intent : "stairs";
   const proposal = musicHostAdapter.proposeFloorTransition({
-    source: "stairs",
+    source,
     intent
   });
   return {
     transitionId: ++floorTransitionIdentity,
     adapterTransitionId: proposal?.transitionId ?? null,
-    state: "UNPREPARED",
+    state: "PROPOSED",
     decision: null,
-    requestedKey: null
+    requestedKey: null,
+    prefetch: null,
+    prefetched: false
   };
 }
 
-async function ensureFloorMusicReady(key, handoff = createFloorMusicHandoff()) {
-  const context = handoff;
-  context.requestedKey = String(key || "");
-  context.state = "PROPOSED";
-  const segments = context.requestedKey.split(":");
-  const parsedFloor = Number(segments[3]);
-  const proposedFloor = Number.isFinite(parsedFloor) ? parsedFloor : null;
-  if (context.adapterTransitionId != null) {
-    musicHostAdapter.updateFloorTransitionProposal(context.adapterTransitionId, {
-      floorKey: context.requestedKey,
-      floor: proposedFloor
-    });
-  }
-  const finish = decision => {
-    context.decision = decision;
-    context.state = "PROPOSED";
-    return context;
-  };
-  // The proposal reserves only host identity. Runtime selection/history,
-  // shuffle, committed floor, and output move only after generation commits.
-  if (context.adapterTransitionId == null) return finish("FAILED");
-  const preparation = await musicHostAdapter.prepareFloorTransition(context.adapterTransitionId, {
-    floorKey: context.requestedKey,
-    floor: proposedFloor,
-    modal: true
+/**
+ * Phase A (source prefetch) for a Floor transition.
+ *
+ * Synchronous and non-blocking by design: it selects/accesses the source and
+ * returns immediately. World generation is never gated on it, and no playback
+ * attempt, timeout or WAITING state is created here.
+ */
+function prefetchFloorMusicHandoff(handoff, { floorKey = null, floor = null } = {}) {
+  if (!handoff?.adapterTransitionId) return handoff;
+  if (floorKey != null) handoff.requestedKey = String(floorKey);
+  const result = musicHostAdapter.prefetchFloorTransition(handoff.adapterTransitionId, {
+    floorKey: floorKey ?? handoff.requestedKey ?? null,
+    floor
   });
-  context.preparation = preparation;
-  return finish(preparation?.outcome || "FAILED");
+  handoff.prefetch = result ?? null;
+  handoff.prefetched = true;
+  return handoff;
 }
 
 function publishGenerationTelemetry(requestId, telemetry, patch = {}) {
@@ -6716,76 +6850,75 @@ function allowActivePackIdentity(context = {}) {
   }
 }
 
-const GENERATION_MUSIC_DECISION_DELAY_MS = 3000;
+const GENERATION_MUSIC_DECISION_DELAY_MS = FLOOR_MUSIC_DECISION_DELAY_MS;
 
-function awaitGeneratedFloorMusic(ui, startPlayback, cancelled, finishHost) {
-  const generation = activeFloorGenerationContext;
-  let startup = initializeGameMusic();
-  let owner = null;
-  let startedAt = performance.now();
-  let failure = null;
-  ui.phase = "music-readiness";
-  return new Promise(resolve => {
-    const finish = ready => {
-      generation.inspectMusic = null;
-      generation.endMusicWait = null;
-      generation.retryMusic = null;
-      generation.bypassMusic = null;
-      resolve(ready);
-    };
-    const ownsWait = () => activeFloorGenerationContext === generation && generation.inspectMusic === inspect && !cancelled();
-    const waitedLongEnough = () => performance.now() - startedAt >= GENERATION_MUSIC_DECISION_DELAY_MS;
-    const inspect = () => {
-      if (generation.inspectMusic !== inspect) return;
-      if (!ownsWait()) return finish(false);
-      if (!owner) {
-        if (startup.status === "ready") start(false);
-        else {
-          const failed = startup.status === "failed";
-          ui.musicReadiness = { outcome: failed ? "FAILED" : "WAITING", reason: failed ? "library-failed" : "library-loading" };
-          ui.musicDecisionNeeded = failed || waitedLongEnough();
-          ui.musicError = startup.error;
-          return;
-        }
-      }
-      let receipt = musicHostAdapter.floorPlaybackReadiness(owner);
-      if (receipt.ready) {
-        if (!finishHost || musicHostAdapter.finishFloorPlayback(owner)) return finish(true);
-        receipt = musicHostAdapter.floorPlaybackReadiness(owner);
-      }
-      ui.musicReadiness = receipt;
-      ui.musicDecisionNeeded = Boolean(failure || receipt.outcome === "FAILED"
-        || ["gesture-required", "WAITING_FOR_USER"].includes(receipt.reason) || waitedLongEnough());
-      ui.musicError = failure;
-    };
-    const start = bypass => {
-      const playback = startPlayback(bypass);
-      owner = playback.owner;
-      startedAt = performance.now();
-      Promise.resolve(playback.commit).catch(error => {
-        failure = String(error?.message || error);
-      });
-    };
-    generation.inspectMusic = inspect;
-    generation.endMusicWait = finish;
-    generation.retryMusic = () => {
-      if (!ownsWait()) return;
-      if (!owner) startup = initializeGameMusic({ retry: true });
-      else Promise.resolve(retryMusicForHostEvent("gesture")).catch(() => {});
-    };
-    generation.bypassMusic = () => {
-      if (!ownsWait() || !ui.musicDecisionNeeded) return;
-      // Commit the current floor with its bypass before touching playback.
-      // Library initialization can finish independently of this generation.
-      if (!owner) start(true);
-      else {
-        const { runEpoch, transitionId, committedFloorId } = ui.musicReadiness;
-        musicHostAdapter.continueWithGameBgm({ runEpoch, transitionId, committedFloorId });
-      }
-      inspect();
-    };
-    inspect();
+/**
+ * Common exploration-start music wait (Track A / A4).
+ *
+ * Normal departure, Mugen Jigen, MME exploration, next floor and Challenge
+ * all use this function through `floorMusicGate`. The caller keeps its own
+ * world generation, saving, rewards and runtime ownership; this function only
+ * owns "music ownership -> playback attempt -> readiness -> start permission".
+ *
+ * `finishHost:false` (same-floor regeneration, Challenge before its durable
+ * commit) resolves on physical readiness without publishing the deferred
+ * floor, so a later cancel/save failure can still roll the music ownership
+ * back safely.
+ */
+function beginExplorationMusicWait({
+  ui, context = null, startPlayback, finishHost = true, retryable = true,
+  runEpoch = null, floor = null, outerFloor = null, innerFloor = null, floorKey = null,
+  mode = "normal", intent = "launch", requestId = null, ownsWait = null
+} = {}) {
+  // The wrapper (startup gating, UI view mapping, completion/cancel hooks) is
+  // shared with the production-connection tests. Retryability is independent
+  // from whether this wait publishes the deferred host Floor: a Challenge wait
+  // uses finishHost:false and still permits the explicit user retry; only
+  // same-floor regeneration opts out explicitly.
+  return createGameExplorationMusicWait({
+    gate: floorMusicGate,
+    ui,
+    context,
+    startPlayback,
+    finishHost,
+    retryable,
+    runEpoch,
+    floor,
+    outerFloor,
+    innerFloor,
+    floorKey,
+    mode,
+    intent,
+    requestId,
+    ownsWait,
+    initializeGameMusic
   });
+}
+
+function awaitGeneratedFloorMusic(ui, startPlayback, cancelled, finishHost, {
+  runEpoch = null, floor = null, outerFloor = null, innerFloor = null, floorKey = null,
+  mode = "normal", intent = "launch", requestId = null, retryable = true
+} = {}) {
+  const generation = activeFloorGenerationContext;
+  const wait = beginExplorationMusicWait({
+    ui,
+    context: generation,
+    startPlayback,
+    finishHost,
+    retryable,
+    runEpoch,
+    floor,
+    outerFloor,
+    innerFloor,
+    floorKey,
+    mode,
+    intent,
+    requestId,
+    ownsWait: () => generation === activeFloorGenerationContext && !cancelled()
+  });
+  // The full result is returned: callers must branch on `ready`/`outcome`, not
+  // convert an object to a boolean.
+  return wait.result;
 }
 
 const GENERATION_CANCEL = { id: "cancel", get label() { return t("player-menu.cancel-launch"); }, x: 710, y: 478, w: 304, h: 42 };
@@ -6795,24 +6928,38 @@ const GENERATION_MUSIC_BYPASS = { id: "bypass", get label() { return t("travel-d
 function generationActions(ui) {
   if (ui?.phase === "saving") return [];
   if (!ui?.musicDecisionNeeded) return [GENERATION_CANCEL];
+  // A mode that cannot be retried (same-floor regeneration reuses the current
+  // track) never offers a retry control that would silently do nothing.
+  if (ui.musicRetry?.available === false) return [GENERATION_MUSIC_BYPASS, GENERATION_CANCEL];
   return ui.musicReadiness?.reason === "library-loading" ? [GENERATION_MUSIC_BYPASS, GENERATION_CANCEL]
     : [GENERATION_MUSIC_RETRY, GENERATION_MUSIC_BYPASS, GENERATION_CANCEL];
 }
 
 function updateGenerationInput() {
   const ui = state.generationUi;
-  const generation = activeFloorGenerationContext;
+  // Normal Floor generation and the Challenge exploration-start wait share the
+  // same screen, actions and cancellation handling.
+  const generation = activeFloorGenerationContext ?? challengeMusicWait;
   if (!generation) return;
   const actions = generationActions(ui);
   if (!actions.length) return;
   const direction = uiNavStep("h", "generation-actions");
-  const previousFocus = actions.findIndex(action => action.id === ui.actionFocus);
-  const focused = actions[Math.max(0, Math.min(actions.length - 1, (previousFocus < 0 ? actions.length - 1 : previousFocus) + direction))];
-  ui.actionFocus = focused.id;
   const pointer = input.pointerPressed ? pauseHitRect(actions, input.pointerX, input.pointerY) : null;
-  const action = input.pressed.has("Escape") ? GENERATION_CANCEL
-    : pointer ?? (input.pressed.has("Enter") || input.pressed.has("Space") ? focused : null);
+  const resolved = resolveGenerationAction({
+    actions,
+    focusId: ui.actionFocus,
+    direction,
+    pointer,
+    pressed: input.pressed,
+    cancelId: GENERATION_CANCEL.id
+  });
+  const { action } = resolved;
+  if (resolved.focused) ui.actionFocus = resolved.focused.id;
   if (action?.id === "cancel") {
+    if (!activeFloorGenerationContext && challengeMusicWait) {
+      cancelChallengeMusicWait("user-cancel");
+      return;
+    }
     const handoff = activeFloorMusicHandoff;
     cancelActiveFloorGeneration();
     rollbackFailedStairTransition(generation.previousMap, handoff);
@@ -6825,7 +6972,10 @@ function updateGenerationInput() {
     else musicHostAdapter.setPhase(phase);
     render();
   } else if (action?.id === "retry") {
-    generation.retryMusic?.();
+    // This branch runs inside the user's keyboard/pointer/gamepad confirm, so
+    // the same gesture may unlock a suspended AudioContext before the retry
+    // starts a new attempt.
+    generation.retryMusic?.({ unlock: () => coreAudioProvider.unlock() });
   } else if (action?.id === "bypass") {
     generation.bypassMusic?.();
   } else {
@@ -6854,6 +7004,15 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
   let generationLineage = state.runLineage;
   let musicRunEpoch = musicHostAdapter.snapshot().runEpoch;
   musicHostAdapter.setPhase("transition");
+  // Method 2 Phase A: every Floor transition that will need music starts its
+  // source prefetch before the world is generated. This is fire-and-forget:
+  // generation never waits for it, and no playback attempt/deadline exists yet.
+  if (!musicHandoff && intent !== "regenerate") {
+    musicHandoff = createFloorMusicHandoff(intent);
+  }
+  if (musicHandoff && !musicHandoff.prefetched) {
+    prefetchFloorMusicHandoff(musicHandoff, { floor: state.floor });
+  }
   const previousMap = state.map;
   const previousRewardOwner = rewardOwner;
   let previousGenerationState = rollbackState || (prepare ? null : captureFloorGenerationState());
@@ -6862,7 +7021,12 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
   activeFloorMusicHandoff = musicHandoff || null;
   if (musicHandoff?.adapterTransitionId != null
     && !musicHostAdapter.bindFloorGeneration(musicHandoff.adapterTransitionId, requestId)) {
-    musicHostAdapter.abortFloorTransition(musicHandoff.adapterTransitionId, "generation-owner-stale");
+    // The transition could not take this generation. If a newer generation
+    // already owns it, the claim below makes the release a no-op instead of
+    // revoking the newer owner; this request then restores only its own UI.
+    musicHostAdapter.abortFloorTransition(musicHandoff.adapterTransitionId, "generation-owner-stale", {
+      generationRequestId: requestId
+    });
     activeFloorMusicHandoff = null;
     restoreFloorGenerationState(previousGenerationState);
     rollbackFailedStairTransition(previousMap, musicHandoff);
@@ -6922,7 +7086,11 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
       const paintWait = waitForBrowserPaint();
       if (paintWait) await paintWait;
       if (cancelled()) {
-        if (musicHandoff?.adapterTransitionId != null) musicHostAdapter.abortFloorTransition(musicHandoff.adapterTransitionId, "stale-paint");
+        if (musicHandoff?.adapterTransitionId != null) {
+          musicHostAdapter.abortFloorTransition(musicHandoff.adapterTransitionId, "stale-paint", {
+            generationRequestId: requestId
+          });
+        }
         rollbackFailedStairTransition(previousMap, musicHandoff);
         return null;
       }
@@ -6957,10 +7125,20 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
         }
         ui.phase = "generating";
         ui.generationStartedAt ??= performance.now();
+        let diagnosticCoordinates = generatedFloorDiagnosticCoordinates();
         try {
           hostStage = "floor-setup";
           if (state.frameSafety.safeState?.active) throw new Error("Frame safe state entered before floor generation");
           mod3Runtime.assertActivePackIdentitySupported();
+          recordMusicFloorDiagnostic("worldgen", {
+            stage: "worldgen-start",
+            requestId,
+            intent,
+            ...diagnosticCoordinates,
+            runEpoch: musicRunEpoch,
+            mode: state.mmeHybridActive ? "mme-hybrid" : state.entryMode === "special" ? "mugen" : "normal",
+            candidateTrackId: musicHandoff?.prefetch?.candidateId ?? null
+          });
           result = createFloor({
             ...options,
             ...(lifecycleTx ? { lifecycleTransition: { kind: lifecycleTx.kind, previousMap } } : {}),
@@ -6968,6 +7146,14 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
             ...(sameFloorRegeneration ? { floorGeneration: previousMap?.floorGeneration } : {})
           }, { generationRequestId: requestId, musicHandoff, onHostStage });
           generatedMap = state.map;
+          diagnosticCoordinates = generatedFloorDiagnosticCoordinates();
+          recordMusicFloorDiagnostic("worldgen", {
+            stage: "worldgen-complete",
+            requestId,
+            intent,
+            ...diagnosticCoordinates,
+            runEpoch: musicRunEpoch
+          });
           hostStage = "visual-readiness";
           if (prepare && !await showMugenStage("visuals")) return null;
           if (!prepare && isGateNFloorGenerationVersion(generatedMap?.floorGeneration?.policyVersion)) {
@@ -7003,6 +7189,15 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
           break;
         } catch (error) {
           if (cancelled()) return null;
+          recordMusicFloorDiagnostic("worldgen", {
+            stage: "worldgen-failed",
+            requestId,
+            intent,
+            ...diagnosticCoordinates,
+            runEpoch: musicRunEpoch,
+            reason: "generation-failed",
+            failureCode: error?.code
+          });
           if (!retryDraft?.(error, { stage: hostStage, logicalWorldId })) throw error;
           if (state.map !== previousMap) {
             await disposeMapVisualResources(state.map, { clearChunks: true });
@@ -7015,30 +7210,91 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
         }
       }
       hostStage = "music-readiness";
-      const startPlayback = bypass => {
-        const floorMusicKey = canonicalFloorMusicKey();
-        if (intent === "regenerate") {
-          if (bypass) {
-            musicHostAdapter.continueWithGameBgm(musicHostAdapter.floorPlaybackReadiness({ runEpoch: musicRunEpoch }));
-          }
-          return { owner: { runEpoch: musicRunEpoch },
-            commit: musicHostAdapter.sameFloorRegenerated({ floorKey: floorMusicKey, floor: musicFloorNumber() }) };
-        }
-        const transitionId = musicHandoff?.adapterTransitionId ?? musicHostAdapter.proposeFloorTransition({
-          source: intent, intent, floorKey: floorMusicKey, floor: musicFloorNumber(), generationRequestId: requestId
-        })?.transitionId ?? null;
-        const owner = generationContext.musicOwner = { runEpoch: musicRunEpoch, generationRequestId: requestId, transitionId };
-        if (bypass) musicHostAdapter.setBypass(musicFloorNumber(), { transitionId, proposed: true });
-        else if ((!musicHandoff || intent === "next-world") && transitionId != null) {
-          musicHostAdapter.prepareFloorTransition(transitionId, { floorKey: floorMusicKey, floor: musicFloorNumber(), modal: false }).catch(() => {});
-        }
-        const commit = musicHostAdapter.floorCommitted(floorMusicKey, {
-          ...owner, floor: musicFloorNumber(), source: musicHandoff ? "stairs" : intent, modal: false, deferPlaying: true
+      const floorMusicKey = canonicalFloorMusicKey();
+      const musicFloorCoordinates = generatedFloorDiagnosticCoordinates();
+      generationContext.musicFloorKey = floorMusicKey;
+      if (musicHandoff) {
+        // Phase A already started before generation; refresh only the final
+        // Floor identity (world/seed/floor are now final). Still no await.
+        musicHandoff.state = "READY_FOR_ATTEMPT";
+        prefetchFloorMusicHandoff(musicHandoff, {
+          floorKey: floorMusicKey,
+          floor: musicFloorNumber()
         });
-        return { owner, commit };
-      };
-      if (!await awaitGeneratedFloorMusic(ui, startPlayback, cancelled, intent !== "regenerate")) return null;
-      if (cancelled()) return null;
+      }
+      // The same starter factory is used by the production-connection tests.
+      const startPlayback = createFloorMusicStarter({
+        adapter: musicHostAdapter,
+        runEpoch: musicRunEpoch,
+        floorKey: floorMusicKey,
+        floor: musicFloorNumber(),
+        source: musicHandoff ? "stairs" : intent,
+        intent,
+        generationRequestId: requestId,
+        handoffTransitionId: musicHandoff?.adapterTransitionId ?? null,
+        regenerate: intent === "regenerate",
+        onOwner: owner => { generationContext.musicOwner = owner; }
+      });
+      // finishHost (publish the deferred Floor) and retryable (explicit retry)
+      // are decided once, independently.
+      const waitPolicy = explorationMusicWaitPolicy({ intent, durableDeferred: durableMugenVisit });
+      const musicWaitResult = await awaitGeneratedFloorMusic(ui, startPlayback, cancelled,
+        waitPolicy.finishHost, {
+          runEpoch: musicRunEpoch,
+          floor: musicFloorNumber,
+          outerFloor: musicFloorCoordinates.outerFloor,
+          innerFloor: musicFloorCoordinates.innerFloor,
+          floorKey: floorMusicKey,
+          mode: state.mmeHybridActive ? "mme-hybrid" : state.entryMode === "special" ? "mugen" : "normal",
+          intent,
+          requestId,
+          retryable: waitPolicy.retryable
+        });
+      if (musicWaitResult?.ready !== true) {
+        // A wait that settled without permission must not leave a deferred
+        // music owner behind. Classify ownership before touching the map or
+        // screen: an explicit cancel already ran the existing restore path,
+        // and an obsolete request must not destroy a newer request's state.
+        const ownsRequest = activeFloorGenerationContext === generationContext
+          && state.generationUi?.requestId === requestId;
+        const failure = classifyMusicWaitFailure({
+          result: musicWaitResult,
+          cancelled: !ownsRequest || state.screen !== "generation",
+          ownsRequest
+        });
+        if (generationContext.musicOwner) musicHostAdapter.cancelFloorPlayback(generationContext.musicOwner);
+        recordMusicFloorDiagnostic("floor", {
+          stage: "wait-not-ready",
+          action: failure.action,
+          mode: state.mmeHybridActive ? "mme-hybrid" : state.entryMode === "special" ? "mugen" : "normal",
+          intent,
+          outcome: musicWaitResult?.outcome ?? null,
+          reason: musicWaitResult?.reason ?? failure.reason ?? null,
+          ...musicFloorCoordinates,
+          runEpoch: musicRunEpoch,
+          requestId,
+          transitionId: musicWaitResult?.transitionId ?? null,
+          committedFloorId: musicWaitResult?.committedFloorId ?? null,
+          gateAttemptId: musicWaitResult?.attemptId ?? null,
+          playbackRequestId: musicWaitResult?.playbackRequestId ?? null,
+          playbackAttemptId: musicWaitResult?.playbackAttemptId ?? null
+        });
+        if (failure.action === "ALREADY-RESTORED" || failure.action === "STALE-OWNER") return null;
+        // This still-current request failed. Reuse the existing generation
+        // failure handler, which cancels the transition, disposes the private
+        // map, restores the predecessor, aborts the transaction and releases
+        // the UI. Do not duplicate that cleanup here.
+        throw lifecycleError(
+          "E_TRANSITION_MUSIC_WAIT_FAILED",
+          `Music readiness failed before the Floor was published (${failure.reason})`
+        );
+      }
+      if (cancelled()) {
+        // A cancellation that arrived after readiness but before publication
+        // still owns the deferred playback. Release it explicitly.
+        if (generationContext.musicOwner) musicHostAdapter.cancelFloorPlayback(generationContext.musicOwner);
+        return null;
+      }
       if (state.map !== generatedMap || state.runLineage !== generationLineage) {
         throw lifecycleError("E_TRANSITION_IDENTITY", "Floor owner changed while waiting for music");
       }
@@ -7060,6 +7316,49 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
         }
         if (state.screen !== "generation") throw hybridError("E_FLOOR_PRESENTATION", t("travel-display.hybrid-visit-presentation"));
         commitMugenRewardPlan(mugenRewardPlan);
+      }
+      if (durableMugenVisit && generationContext.musicOwner) {
+        // The durable visit is committed: publish the deferred Floor whose
+        // playback the common wait already verified. A music-only failure
+        // must not throw after the save: release the uncommitted playback
+        // ownership and continue with game BGM under the saved Floor.
+        const musicCommit = await settleDurableExplorationMusic({
+          adapter: musicHostAdapter,
+          owner: generationContext.musicOwner,
+          expectedFloorKey: generationContext.musicFloorKey ?? canonicalFloorMusicKey(),
+          mode: "mugen",
+          onDiagnostic: record => recordMusicFloorDiagnostic("mugen", {
+            ...record, ...musicFloorCoordinates, requestId, runEpoch: musicRunEpoch,
+            transitionId: generationContext.musicOwner.transitionId ?? null
+          })
+        });
+        if (state.map !== generatedMap || state.runLineage !== generationLineage || state.screen !== "generation") return null;
+        const settlement = evaluateDurableMusicSettlement({
+          result: musicCommit,
+          adapter: musicHostAdapter,
+          expectedFloorKey: generationContext.musicFloorKey ?? canonicalFloorMusicKey()
+        });
+        if (settlement.disposition !== "PROCEED") {
+          recordMusicFloorDiagnostic("mugen", {
+            stage: "post-commit-music-safety",
+            mode: "mugen",
+            outcome: musicCommit.outcome,
+            reason: settlement.reason,
+            released: musicCommit.released === true,
+            ...musicFloorCoordinates,
+            requestId,
+            runEpoch: musicRunEpoch,
+            transitionId: generationContext.musicOwner.transitionId ?? null
+          });
+          // The save is durable but the music ownership/state is not confirmed
+          // safe. Do not start exploration on an unverified owner; use the
+          // existing safe reload path.
+          requireDurableReload(t("travel-display.hybrid-resume-after-reload"), Object.assign(
+            new Error(`Music settlement unsafe after durable save: ${settlement.reason}`),
+            { code: "E_MUSIC_POST_COMMIT_UNSAFE" }
+          ));
+          return null;
+        }
       }
       hostStage = "floor-commit";
       if (lifecycleTx) {
@@ -7122,10 +7421,21 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
       return result;
     } catch (error) {
       if (generationContext.durable) {
+        // The save is already durable. Release only the still-deferred music
+        // playback (keep the committed floor) before the safe reload screen.
+        generationContext.cancelMusicWait?.("mugen-durable-error");
+        if (generationContext.musicOwner) {
+          musicHostAdapter.abandonDeferredFloorPlayback(generationContext.musicOwner, {
+            reason: "mugen-post-save-error"
+          });
+        }
         requireDurableReload(t("travel-display.hybrid-resume-after-reload"), error);
         return null;
       }
       if (cancelled()) return null;
+      // Cancel any still-live wait session first (it fences late completions),
+      // then release the generation's owner reference. Both are idempotent.
+      generationContext.cancelMusicWait?.("generation-failed");
       if (generationContext.musicOwner) musicHostAdapter.cancelFloorPlayback(generationContext.musicOwner);
       if (lifecycleTx && state.floorTransactions?.abort(lifecycleTx, error?.code || "generation-failed")) {
         recordLifecycleRejection(error?.code || "E_FLOOR_GENERATION", { transactionId: lifecycleTx.transactionId, message: String(error?.message || error).slice(0, 240) });
@@ -7133,7 +7443,9 @@ function startFloorGeneration(options = {}, { rollbackState = null, musicHandoff
         recordLifecycleRejection(error.code, { message: String(error?.message || error).slice(0, 240) });
       }
       if (musicHandoff?.adapterTransitionId != null) {
-        musicHostAdapter.abortFloorTransition(musicHandoff.adapterTransitionId, "generation-failed");
+        musicHostAdapter.abortFloorTransition(musicHandoff.adapterTransitionId, "generation-failed", {
+          generationRequestId: requestId
+        });
         musicHandoff.state = "ABORTED";
       }
       ui.generationFinishedAt = performance.now();
@@ -9274,12 +9586,16 @@ function commitLegacyMugenClear(musicHandoff) {
     else cleared = validateLegacySpecialClear(state.mugenBranches.legacySpecial);
     state.sequence = null;
     if (!await saveGame({ reason: 'mugen-legacy-clear-commit' })) {
-      musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, "save-failed");
+      musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, "save-failed", {
+        generationRequestId: musicHandoff?.generationRequestId ?? null
+      });
       rollbackFailedStairTransition(map, musicHandoff);
       throw hybridError('E_HYBRID_DURABILITY', t("travel-display.hybrid-old-floor-save-failed"));
     }
     if (!sameHybridOwner(screen, generationEpoch) || state.runLineage !== lineage || state.map !== map) {
-      musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, "owner-changed");
+      musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, "owner-changed", {
+        generationRequestId: musicHandoff?.generationRequestId ?? null
+      });
       return false;
     }
     return drawNextCurrentMugen(cleared, undefined, "legacySpecial", { intent: "next-world", musicHandoff });
@@ -9306,13 +9622,17 @@ function commitMugenVisit(lifecycleTx, musicHandoff) {
     const generationEpoch = floorGenerationRequestId;
     const durable = await saveGame({ reason: 'mugen-visit-complete' });
     if (!durable) {
-      musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, "save-failed");
+      musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, "save-failed", {
+        generationRequestId: musicHandoff?.generationRequestId ?? null
+      });
       rollbackFailedStairTransition(map, musicHandoff);
       throw hybridError('E_HYBRID_DURABILITY', t("travel-display.hybrid-floor-save-failed"));
     }
     if (!sameHybridOwner("playing", generationEpoch) || state.map !== map
       || activeHybridSession()?.current?.sessionId !== completed.current.sessionId) {
-      musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, "owner-changed");
+      musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, "owner-changed", {
+        generationRequestId: musicHandoff?.generationRequestId ?? null
+      });
       return false;
     }
     return drawNextCurrentMugen(completed, undefined, slot, { intent: "next-world", musicHandoff });
@@ -9621,11 +9941,7 @@ function updateSequence(dt) {
   }
   const duration = SEQUENCE_DURATIONS[sequence.phase] || 0.5;
   sequence.t += dt;
-  if (sequence.phase === "awaitingMusic" && sequence.awaitingMusicDone) {
-    advanceFloor({ musicHandoff: sequence.musicHandoff, lifecycleTx: sequence.lifecycleTx || null });
-    sequence.phase = "fadeIn";
-    sequence.t = 0;
-  } else if (sequence.phase !== "awaitingMusic" && sequence.t >= duration) {
+  if (sequence.t >= duration) {
     if (sequence.phase === "zoom") {
       sequence.phase = "show";
       sequence.t = 0;
@@ -9656,30 +9972,17 @@ function updateSequence(dt) {
         if (state.sequence === sequence) { sequence.phase = "fadeIn"; sequence.t = 0; }
         return;
       } else {
-        // Stairs: wait for music before advancing floor
-        // Initiate music preparation without blocking render: enter awaitingMusic phase.
-        // The explicit handoff, rather than the animation phase, owns this
-        // transition's one music decision.
-        sequence.awaitingMusicStarted = false;
-        sequence.awaitingMusicDone = false;
-        sequence.awaitingMusicFailed = false;
+        // Method 2: start Phase A (source prefetch) and advance into world
+        // generation immediately. No playback attempt, deadline or WAITING
+        // phase exists yet; the formal attempt begins only after this Floor's
+        // transition commits inside startFloorGeneration().
         sequence.musicHandoff = sequence.musicHandoff || createFloorMusicHandoff();
-        sequence.musicHandoff.state = "MUSIC_DECISION_IN_FLIGHT";
-        // Kick off async preparation
-        (async () => {
-          try {
-            sequence.awaitingMusicStarted = true;
-            const nextKey = `${state.entryMode}:${state.world}:${state.dungeon}:${state.floor + 1}:${state.seed}`;
-            sequence.musicHandoff = await ensureFloorMusicReady(nextKey, sequence.musicHandoff);
-            sequence.awaitingMusicDone = true;
-          } catch {
-            sequence.musicHandoff.decision = "failure";
-            sequence.musicHandoff.state = "HANDOFF_READY";
-            sequence.awaitingMusicDone = true;
-            sequence.awaitingMusicFailed = true;
-          }
-        })();
-        sequence.phase = "awaitingMusic";
+        prefetchFloorMusicHandoff(sequence.musicHandoff, { floor: state.floor + 1 });
+        advanceFloor({
+          musicHandoff: sequence.musicHandoff,
+          lifecycleTx: sequence.lifecycleTx || null
+        });
+        sequence.phase = "fadeIn";
       }
       sequence.t = 0;
     } else if (sequence.phase === "fadeIn") {
@@ -9700,11 +10003,6 @@ function updateSequence(dt) {
     state.camera.zoom = sequence.targetZoom;
     sequence.alpha = 0;
     updateTransient(dt * 0.35, dt);
-  } else if (sequence.phase === "awaitingMusic") {
-    state.camera.zoom = sequence.targetZoom;
-    sequence.alpha = 0.92;
-    // keep a subtle pulse while waiting for NAS music
-    updateTransient(dt * 0.1, dt);
   } else if (sequence.phase === "fadeOut") {
     state.camera.zoom = sequence.targetZoom;
     sequence.alpha = progress * progress;
@@ -11841,7 +12139,9 @@ async function advanceFromBundledCheckpoint(musicHandoff) {
   captureContinueCheckpoint();
   const saved = await saveGame({ reason: "predecessor-floor-complete" });
   if (!saved || state.map !== previousMap || state.screen !== "playing" || state.floor !== previousFloor) {
-    musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, saved ? "owner-changed" : "save-failed");
+    musicHostAdapter.abortFloorTransition(musicHandoff?.adapterTransitionId, saved ? "owner-changed" : "save-failed", {
+      generationRequestId: musicHandoff?.generationRequestId ?? null
+    });
     if (state.map === previousMap) rollbackFailedStairTransition(previousMap, musicHandoff);
     return null;
   }
@@ -12413,6 +12713,9 @@ function activateMusicControl(id, direction = 0, operationId = null) {
   if (blocked) {
     if (id === "play") state.musicMessage = t("music-display.enable-to-play");
     if (id === "unlink") state.musicMessage = t("music-display.no-folder-to-unlink");
+    // DSR-05/06: a blocked retry still explains what the user can do instead of
+    // silently doing nothing (the failure view owns the guidance text).
+    if (id === "retry") state.musicMessage = musicFailureView(transport)?.guidance || t("music.failure.guidance-unknown");
     return Promise.resolve(false);
   }
   return userMenuAction(() => runMusicControl(id, direction, operationId));
@@ -12459,6 +12762,17 @@ async function runMusicControl(id, direction, operationId) {
     }
     if (!musicReadViewSnapshot("activeAudio")?.playing) clearMusicBypassForExplicitAction();
     await musicPlayer.togglePlayback();
+  }
+  else if (id === "retry") {
+    // DSR-05/06: explicit same-track retry. The runtime owns the attempt identity:
+    // it cancels and awaits the superseded attempt, allocates a new attempt id and
+    // keeps the permanent quarantine (SourceHealth) intact, so this path only has
+    // to name the failed track and report the guidance the failure view exposes.
+    const failure = musicFailureView(musicReadViewSnapshot("transport"));
+    clearMusicBypassForExplicitAction();
+    state.musicMessage = t("music.failure.retry-started");
+    const retried = await musicPlayer.retryFailedTrack(failure?.trackId ?? null).catch(() => false);
+    if (!retried) state.musicMessage = failure?.guidance || t("music.failure.guidance-unknown");
   }
   else if (id === "next") {
     clearMusicBypassForExplicitAction();
@@ -12695,15 +13009,30 @@ function drawMusicEffectGuide(extra = "", y = 665) {
   drawFittedText(guide + extra, 640, y, 1060, 14, 10, UI_COLOR.textSecondary, "center");
 }
 
-function drawMusicEffectHeading(title, description) {
-  text(title + (musicEffectDetailed ? t("music-display.advanced-suffix") : ""), 95, 53, 24, UI_COLOR.textGold);
-  drawFittedText(description, 96, 78, 693, 14, 10, UI_COLOR.textSecondary);
-  drawMenuButton(MUSIC_EFFECT_APPLY, t("music-display.apply-and-return"), { primary: true });
-  drawMenuButton(MUSIC_EFFECT_BACK, musicEffectDetailed ? t("music-display.return-basic") : t("music-display.cancel-and-return"));
-}
-
 const MUSIC_EFFECT_APPLY = { x: 810, y: 30, w: 185, h: 54 };
 const MUSIC_EFFECT_BACK = { x: 1015, y: 30, w: 170, h: 54 };
+// The equalizer graph is clickable (band picker) on the EQ page only.
+const MUSIC_EFFECT_GRAPH = { x: 105, y: 88, w: 1070, h: 210 };
+// The heading pair sits in the top-right corner, where the DOM player's-guide
+// shortcut is placed. While the shortcut is on screen the pair slides left as a
+// block so both stay usable (screen-owned layout reservation, not a fixed inset).
+let musicEffectHeadingShift = null;
+
+function musicEffectHeading() {
+  return musicEffectHeadingShift
+    ? { apply: musicEffectHeadingShift.apply, back: musicEffectHeadingShift.back }
+    : { apply: MUSIC_EFFECT_APPLY, back: MUSIC_EFFECT_BACK };
+}
+
+function drawMusicEffectHeading(title, description) {
+  text(title + (musicEffectDetailed ? t("music-display.advanced-suffix") : ""), 95, 53, 24, UI_COLOR.textGold);
+  const heading = musicEffectHeading();
+  // Keep the description clear of the heading buttons when they had to move.
+  const descriptionWidth = Math.max(220, Math.min(693, heading.apply.x - 96 - 12));
+  drawFittedText(description, 96, 78, descriptionWidth, 14, 10, UI_COLOR.textSecondary);
+  drawMenuButton(heading.apply, t("music-display.apply-and-return"), { primary: true });
+  drawMenuButton(heading.back, musicEffectDetailed ? t("music-display.return-basic") : t("music-display.cancel-and-return"));
+}
 
 function drawMusicEffectRows() {
   const layout = musicEffectLayout();
@@ -12725,8 +13054,9 @@ function drawMusicEffectRows() {
 
 function pointMusicEffect(position) {
   if (!isMusicEffectPage(state.screen)) return;
-  if (pausePointInRect(MUSIC_EFFECT_BACK, position.x, position.y)) return userMenuAction(backMusicEffect);
-  if (pausePointInRect(MUSIC_EFFECT_APPLY, position.x, position.y)) return userMenuAction(() => closeMusicEffectScreen(true));
+  const heading = musicEffectHeading();
+  if (pausePointInRect(heading.back, position.x, position.y)) return userMenuAction(backMusicEffect);
+  if (pausePointInRect(heading.apply, position.x, position.y)) return userMenuAction(() => closeMusicEffectScreen(true));
   const layout = musicEffectLayout();
   if (pausePointInRect(layout.previous, position.x, position.y) && layout.start > 0) return focusMusicEffect(layout.start - layout.pageSize);
   if (pausePointInRect(layout.next, position.x, position.y) && layout.start + layout.pageSize < musicEffectRows().length) return focusMusicEffect(layout.start + layout.pageSize);
@@ -13184,8 +13514,15 @@ function playerMenuRects(rows) {
   const perColumn = Math.ceil(rows.length / columns);
   const width = columns > 1 ? 528 : title ? 710 : 840;
   const x = title ? 440 : columns > 1 ? 104 : 220;
+  const contentWidth = columns > 1 ? width * 2 + 16 : width;
+  const baseTop = title ? 248 : 166;
+  // Shared fallback reserve: only moves the rows when the free-slot search
+  // failed, and never far enough to push the last row off the screen. The rows
+  // are drawn and hit-tested from this one function, so both agree.
+  const maxTop = Math.max(baseTop, VIEW_HEIGHT - 8 - 60 - Math.max(0, perColumn - 1) * 73);
+  const top = Math.max(baseTop, Math.min(modeGuideReserveInset(x, contentWidth), maxTop));
   return Array.from({ length: columns }, (_, column) => menuRowRects(rows,
-    { x: x + column * (width + 16), y: title ? 248 : 166, w: width, h: 60, gap: 13 },
+    { x: x + column * (width + 16), y: top, w: width, h: 60, gap: 13 },
     column * perColumn, perColumn)).flat();
 }
 
@@ -14027,10 +14364,19 @@ modeGuideButton.addEventListener("click", () => {
 });
 let modeGuideView = {};
 canvas.after(modeGuideButton);
+// Viewport, safe-area and orientation changes invalidate the measured guide box.
+addEventListener("resize", resetModeGuideGeometry);
+addEventListener("orientationchange", resetModeGuideGeometry);
+globalThis.visualViewport?.addEventListener?.("resize", resetModeGuideGeometry);
 let challengeRun = null;
 let challengePayload = readChallengeSave();
 let challengeSelection = CHALLENGE_FIRST_DUNGEON;
 let challengePending = null;
+// A Challenge exploration start uses the same common music wait contract as
+// normal departure. This context is what the shared wait screen, the retry
+// control and Escape cancellation operate on while no Floor generation
+// context exists.
+let challengeMusicWait = null;
 let challengeWriteQueue = Promise.resolve();
 let normalChallengeGrowthBasis = readChallengeGrowth();
 let challengeMenuHeroLevel = null;
@@ -14433,10 +14779,420 @@ function openContextualGuide(options) {
   return userMenuAction(() => openPlayerGuide(mode.articleId, anchor, options));
 }
 
+// ---------------------------------------------------------------------------
+// Player's-guide shortcut placement (DSR-03 / issue #4, review #2 P2-02).
+//
+// The guide button is DOM layered over the 1280x720 canvas. Its CSS size is a
+// fixed 44 CSS px touch target, so on Android/small viewports it covers far more
+// canvas than the old fixed top-right slot assumed. The canvas screens own their
+// own layouts, so:
+//   - the reserve box is measured from the real button and kept per screen,
+//   - settings, the My World menus and the music-effect heading own their top
+//     band: their layouts read `modeGuideLayoutInset()` and keep clear of it,
+//   - every other canvas screen reports its *hit-tested* interactive rectangles
+//     and the solver takes the first collision-free slot, searching the whole
+//     safe area instead of only the four corners. Only when that search fails
+//     does the shared fallback reserve engage: the same screen layouts are asked
+//     for their rectangles again with `modeGuideReserveInset()` applied (the
+//     same `topInsetForReserve` contract as the owning layouts), the drawn and
+//     hit-tested rectangles are re-collected and re-searched. The plan is capped
+//     at two layout passes per state and cached, so no state ever repeats the
+//     search every frame; if a toolbar genuinely cannot move, the icon-sized
+//     dock (>= 44 CSS px) is the documented common alternative, and a physically
+//     impossible state settles deterministically on `deferred` (overlay
+//     suppressed; F1 / gamepad dash / the pause-hub guide row stay available)
+//     instead of drawing a colliding button.
+//   - screens with a DOM header (MME hub / BlockDim) keep the header ownership
+//     and no inline placement is applied.
+// The reserve is dropped as soon as the button hides or changes owner, so a
+// screen transition never leaves stale reserved space behind.
+const MODE_GUIDE_VIEW = Object.freeze({ width: VIEW_WIDTH, height: VIEW_HEIGHT });
+let modeGuideGeometry = null;
+let modeGuideReserveBox = null;
+let modeGuidePlacementKey = "";
+let modeGuidePlacementResolved = true;
+let modeGuidePlan = null;
+let modeGuidePlanShell = null;
+let modeGuideFallbackReserve = false;
+let modeGuideFallbackOverride = null;
+let modeGuideDock = false;
+let modeGuideAppliedCss = null;
+
+function resetModeGuidePlan() {
+  modeGuidePlacementKey = "";
+  modeGuidePlacementResolved = true;
+  modeGuidePlan = null;
+  modeGuidePlanShell = null;
+  modeGuideFallbackReserve = false;
+  modeGuideFallbackOverride = null;
+  modeGuideAppliedCss = null;
+}
+
+function resetModeGuideGeometry() {
+  resetModeGuidePlan();
+  modeGuideGeometry = null;
+  modeGuideReserveBox = null;
+  setModeGuideDock(false);
+  musicEffectHeadingShift = null;
+  modeGuideView = {};
+}
+
+function modeGuideCanvasGeometry() {
+  const bounds = canvas.getBoundingClientRect();
+  if (!(bounds.width > 0 && bounds.height > 0)) return null;
+  if (modeGuideGeometry && modeGuideGeometry.width === bounds.width && modeGuideGeometry.height === bounds.height) {
+    return modeGuideGeometry;
+  }
+  const style = getComputedStyle(document.documentElement);
+  const cssValue = name => {
+    const parsed = Number.parseFloat(style.getPropertyValue(name));
+    return Number.isFinite(parsed) ? parsed : 0;
+  };
+  const scaleX = VIEW_WIDTH / bounds.width;
+  const scaleY = VIEW_HEIGHT / bounds.height;
+  modeGuideGeometry = {
+    width: bounds.width,
+    height: bounds.height,
+    safe: {
+      top: cssValue("--safe-top") * scaleY,
+      right: cssValue("--safe-right") * scaleX,
+      bottom: cssValue("--safe-bottom") * scaleY,
+      left: cssValue("--safe-left") * scaleX
+    }
+  };
+  return modeGuideGeometry;
+}
+
+function modeGuideButtonSize() {
+  const geometry = modeGuideCanvasGeometry();
+  if (!geometry || modeGuideButton.hidden) return null;
+  // Measuring is the only DOM read on the hot path; redo it only when the label
+  // changed (locale / input method) or the viewport was reset on resize.
+  if (!geometry.measured || geometry.measured.text !== modeGuideButton.textContent) {
+    const rect = modeGuideButton.getBoundingClientRect();
+    geometry.measured = { text: modeGuideButton.textContent, width: rect.width, height: rect.height };
+  }
+  const size = guideButtonViewSize({
+    width: geometry.measured.width, height: geometry.measured.height,
+    shellWidth: geometry.width, shellHeight: geometry.height,
+    viewWidth: VIEW_WIDTH, viewHeight: VIEW_HEIGHT
+  });
+  if (!size) return null;
+  return { ...size, safe: geometry.safe, shellWidth: geometry.width, shellHeight: geometry.height };
+}
+
+/** Reserved canvas band for the guide button, or 0 when it is absent. */
+function modeGuideLayoutInset(contentX, contentWidth) {
+  if (!modeGuideReserveBox) return 0;
+  return topInsetForReserve({
+    reserve: modeGuideReserveBox,
+    contentX,
+    contentWidth,
+    view: MODE_GUIDE_VIEW,
+    gap: DEFAULT_GUIDE_GAP
+  });
+}
+
+/**
+ * The shared fallback reserve: the top y below which the remaining canvas
+ * screens keep their controls once the free-slot search failed. It reports the
+ * same contract as `modeGuideLayoutInset` but stays 0 until the plan engages the
+ * fallback for the current state, so a screen whose free slot was found keeps
+ * its historical geometry (no blanket margin).
+ */
+function modeGuideReserveInset(contentX, contentWidth) {
+  if (!modeGuideReserveBox) return 0;
+  const engaged = modeGuideFallbackOverride ?? modeGuideFallbackReserve;
+  if (!engaged) return 0;
+  return modeGuideLayoutInset(contentX, contentWidth);
+}
+
+/** Collect the drawn / hit-tested rectangles for one layout pass of the plan. */
+function collectModeGuideOccupiedRects(reserved) {
+  const previous = modeGuideFallbackOverride;
+  modeGuideFallbackOverride = Boolean(reserved);
+  try {
+    return modeGuideOccupiedRects();
+  } finally {
+    modeGuideFallbackOverride = previous;
+  }
+}
+
+function modeGuideOccupiedRects() {
+  try {
+    if (state.screen === "settings") {
+      const view = currentSettingsView();
+      return [view.tabs, view.rows, [view.returnButton], [view.previous, view.next]].flat().filter(Boolean);
+    }
+    if (state.screen === "workshop") {
+      if (!workshop) return [];
+      const rows = workshopRows();
+      return [
+        ...workshopHudButtons(),
+        ...(workshop.panel ? workshopMenuRects(rows) : []),
+        workshopPanelCompletion(), workshopPanelBackButton(), WORKSHOP_TRANSITION_CANCEL
+      ].filter(Boolean);
+    }
+    if (Object.hasOwn(playerMenuTitles, state.screen)) return playerMenuRects(playerMenuItems());
+    if (state.screen === "detail") {
+      return [...DETAIL_TABS_RECTS, DETAIL_BACK, DETAIL_TYPE_SOURCE, DETAIL_DESCRIPTION_OPEN, DETAIL_SOLO_TYPE];
+    }
+    if (activePackageScreen()) {
+      const shift = state.screen === "mod-manager" ? -TITLE_MENU_OFFSET : 0;
+      const packages = mod3PackageManager.snapshot({ includeRestoreOnly: false }).packages;
+      const menu = currentModMenu();
+      const inset = packageGuideInset();
+      const buttons = packageMenuControls(packages[menu.modManagerIndex], state.screen === "sandbox", inset);
+      return [
+        ...buttons.map(button => ({ ...button, x: button.x + shift })),
+        ...packageListRects(packages.length, menu.modManagerIndex, inset).map(row => ({ ...row, x: row.x + shift }))
+      ];
+    }
+    if (state.screen === "music-player") return musicPlayerGuideControls(currentMusicPlayerLayout());
+    if (isMusicEffectPage(state.screen)) {
+      const graph = state.screen === "music-eq" ? [MUSIC_EFFECT_GRAPH] : [];
+      return musicEffectGuideControls(musicEffectLayout(), musicEffectHeading(), graph);
+    }
+  } catch {
+    // A placement helper must never break a frame; fall back to "nothing known".
+    return [];
+  }
+  return [];
+}
+
+/**
+ * The common icon-sized dock: the documented fallback when the screen cannot
+ * vacate a full-size slot. The DOM button becomes a 44 CSS px square (the
+ * minimum touch target) with the full label as its accessible name, so the
+ * shortcut stays tappable without covering whatever free gap the dock uses.
+ */
+function setModeGuideDock(dock) {
+  if (dock === modeGuideDock) return;
+  modeGuideDock = dock;
+  const label = modeGuideButton.dataset.guideLabel ?? modeGuideButton.textContent;
+  if (dock) {
+    modeGuideButton.dataset.guideDock = "true";
+    modeGuideButton.textContent = "？";
+    modeGuideButton.setAttribute("aria-label", label);
+    modeGuideButton.style.boxSizing = "border-box";
+    modeGuideButton.style.width = "44px";
+    modeGuideButton.style.minWidth = "44px";
+    modeGuideButton.style.height = "44px";
+    modeGuideButton.style.minHeight = "44px";
+    modeGuideButton.style.padding = "0";
+    modeGuideButton.style.fontSize = "20px";
+    modeGuideButton.style.lineHeight = "1";
+    modeGuideButton.style.textAlign = "center";
+  } else {
+    delete modeGuideButton.dataset.guideDock;
+    if (label) modeGuideButton.textContent = label;
+    modeGuideButton.removeAttribute("aria-label");
+    for (const property of ["boxSizing", "width", "minWidth", "height", "minHeight", "padding", "fontSize", "lineHeight", "textAlign"]) {
+      modeGuideButton.style[property] = "";
+    }
+  }
+  modeGuideAppliedCss = null;
+}
+
+function applyModeGuidePlacement(placement, size, plan = null) {
+  if (!placement) return;
+  if (plan?.terminal === "deferred") {
+    // Physically impossible state (no free 44 CSS px rectangle at all): settle
+    // deterministically instead of drawing a colliding overlay or re-searching
+    // every frame. The guide stays reachable through the existing alternate
+    // access (F1, gamepad dash, the pause-hub guide row); a screen transition
+    // removes the suppression immediately.
+    setModeGuideDock(false);
+    modeGuideButton.hidden = true;
+    modeGuideButton.dataset.guidePlacement = "deferred";
+    modeGuideAppliedCss = null;
+    return;
+  }
+  setModeGuideDock(Boolean(plan?.dock));
+  const css = guideButtonCssPlacement({
+    placement,
+    view: MODE_GUIDE_VIEW,
+    shellWidth: size.shellWidth,
+    shellHeight: size.shellHeight
+  });
+  if (!css) return;
+  modeGuideButton.hidden = false;
+  const top = `${css.top.toFixed(2)}px`;
+  const side = `${css.side.toFixed(2)}px`;
+  if (!modeGuideAppliedCss || modeGuideAppliedCss.top !== top
+      || modeGuideAppliedCss.anchor !== css.anchor || modeGuideAppliedCss.side !== side) {
+    modeGuideButton.style.top = top;
+    if (css.anchor === "right") {
+      modeGuideButton.style.right = side;
+      modeGuideButton.style.left = "auto";
+    } else {
+      modeGuideButton.style.left = side;
+      modeGuideButton.style.right = "auto";
+    }
+    modeGuideAppliedCss = { top, side, anchor: css.anchor };
+  }
+  modeGuideButton.dataset.guidePlacement = plan?.dock ? "dock" : placement.flush ? "flush" : "free";
+}
+
+function clearModeGuidePlacement() {
+  modeGuideButton.style.top = "";
+  modeGuideButton.style.left = "";
+  modeGuideButton.style.right = "";
+  delete modeGuideButton.dataset.guidePlacement;
+  setModeGuideDock(false);
+  modeGuideReserveBox = null;
+  musicEffectHeadingShift = null;
+  resetModeGuidePlan();
+}
+
+/**
+ * The plan cache key covers the screen and exactly the layout inputs that can
+ * move a hit-tested control of that screen (see guide-layout-state.js). Shell
+ * geometry and the button label are compared separately below; state that cannot
+ * move a rectangle (another screen's page/focus, the selected music row, ...)
+ * leaves the key alone, so a resolved plan is re-applied without searching.
+ */
+function modeGuideLayoutKind() {
+  if (state.screen === "settings") return "settings";
+  if (state.screen === "workshop") return "workshop";
+  if (state.screen === "music-player") return "music-player";
+  if (isMusicEffectPage(state.screen)) return "music-effects";
+  if (activePackageScreen()) return "package";
+  if (Object.hasOwn(playerMenuTitles, state.screen)) return "player-menu";
+  if (state.screen === "detail") return "detail";
+  return "none";
+}
+
+/** Cheap O(1) reads of the inputs the current screen's layout is built from. */
+function modeGuideLayoutValues(kind) {
+  switch (kind) {
+    case "settings":
+      return {
+        page: state.settingsPage,
+        focus: state.settingsFocus,
+        scrollStart: state.settingsPagePositions[state.settingsPage]?.top ?? 0,
+        uiSize: state.settings.uiSize,
+        textSize: state.settings.textSize,
+        smartphone: state.isSmartphone,
+        locale: applicationLocalization.locale,
+        input: state.lastInput
+      };
+    case "workshop":
+      return {
+        panel: workshop?.panel ?? "",
+        panelKey: workshop ? workshopPanelFocusKey(workshop, workshop.panel) : "",
+        focus: workshop?.focus ?? 0,
+        touch: workshopUsesTouchLayout(),
+        input: state.lastInput,
+        mode: workshop?.editor?.mode ?? "",
+        formal: Boolean(workshop?.formal),
+        production: Boolean(workshop?.editor?.production),
+        rows: workshop?.rows?.length ?? 0
+      };
+    case "music-player":
+      // The selected row/folder is deliberately absent: menuRowRects() places the
+      // visible rows on the same fixed pitch regardless of the selection, so a
+      // track/folder change must not repeat the placement search.
+      return {
+        page: state.musicPage,
+        showFolders: state.musicShowFolders,
+        trackCount: musicReadViewSnapshot("catalog")?.tracks?.length ?? 0,
+        folderCount: state.musicFolders?.length ?? 0,
+        large: Boolean(state.isCoarse || window.innerWidth < 900),
+        scale: uiSizeScale()
+      };
+    case "music-effects":
+      return {
+        page: state.screen,
+        detailed: musicEffectDetailed,
+        pageStart: effectMenuPageStart(state.screen, musicEffectFocus, musicEffectCssHeight),
+        height: musicEffectCssHeight
+      };
+    case "package": {
+      const menu = currentModMenu();
+      // revision/records cover install, remove, enable/disable and bundled
+      // counterpart changes; the selected key covers the per-record toolbar.
+      return {
+        screen: state.screen,
+        index: menu?.modManagerIndex ?? 0,
+        key: menu?.modManagerKey ?? "",
+        revision: mod3PackageManager.profile?.revision ?? 0,
+        records: mod3PackageManager.records?.size ?? 0
+      };
+    }
+    case "player-menu":
+      return { rows: playerMenuItems().length };
+    default:
+      return {};
+  }
+}
+
+function modeGuideStateKey() {
+  const kind = modeGuideLayoutKind();
+  return guidePlanStateKey({ screen: state.screen, kind, values: modeGuideLayoutValues(kind) });
+}
+
+function syncModeGuidePlacement(available) {
+  if (!available || modeGuideButton.hidden || modeGuideButton.parentElement !== canvas.parentElement) {
+    clearModeGuidePlacement();
+    return;
+  }
+  const bounds = canvas.getBoundingClientRect();
+  if (!(bounds.width > 0 && bounds.height > 0)) return;
+  const label = modeGuideButton.dataset.guideLabel ?? modeGuideButton.textContent;
+  const stateKey = modeGuideStateKey();
+  // A resolved plan is cached for exactly the state it was computed for, so the
+  // layout is collected and searched at most twice per state (review #2 P2-02 B:
+  // no per-frame re-search). The reserve box is re-published for the layout
+  // owners before they draw.
+  if (modeGuidePlacementResolved && modeGuidePlan && stateKey === modeGuidePlacementKey
+      && modeGuidePlanShell && modeGuidePlanShell.width === bounds.width
+      && modeGuidePlanShell.height === bounds.height && modeGuidePlanShell.label === label) {
+    modeGuideReserveBox = modeGuidePlan.reserve;
+    musicEffectHeadingShift = modeGuidePlan.headingShift;
+    applyModeGuidePlacement(modeGuidePlan.placement, modeGuidePlan.size, modeGuidePlan);
+    return;
+  }
+  // Re-plan from the natural (non-dock) button so the measured box is the real
+  // text target, not the icon fallback applied by the previous state.
+  setModeGuideDock(false);
+  const size = modeGuideButtonSize();
+  if (!size) return;
+  const reserve = guideButtonReserve({ view: MODE_GUIDE_VIEW, size, safe: size.safe });
+  if (!reserve) return;
+  // Layout owners read this while drawing, so it must be current even when the
+  // placement itself is unchanged.
+  modeGuideReserveBox = reserve;
+  // Screen-owned reservation: the music-effect heading pair gives the shared
+  // top-right corner to the shortcut while it is on screen.
+  musicEffectHeadingShift = isMusicEffectPage(state.screen)
+    ? musicEffectHeadingControls({
+      apply: MUSIC_EFFECT_APPLY, back: MUSIC_EFFECT_BACK, reserve, gap: DEFAULT_GUIDE_GAP,
+      view: MODE_GUIDE_VIEW, safe: size.safe, leftLimit: 55
+    }) : null;
+  if (musicEffectHeadingShift && !musicEffectHeadingShift.shifted) musicEffectHeadingShift = null;
+  const dock = guideButtonDockSize({
+    shellWidth: size.shellWidth, shellHeight: size.shellHeight,
+    viewWidth: VIEW_WIDTH, viewHeight: VIEW_HEIGHT
+  });
+  const plan = planGuidePlacement({
+    reserve, view: MODE_GUIDE_VIEW, safe: size.safe, gap: DEFAULT_GUIDE_GAP, dock,
+    collectOccupied: reserved => collectModeGuideOccupiedRects(reserved)
+  });
+  if (!plan) return;
+  modeGuidePlacementKey = stateKey;
+  modeGuidePlanShell = { width: bounds.width, height: bounds.height, label };
+  modeGuidePlacementResolved = true;
+  modeGuideFallbackReserve = Boolean(plan.inset);
+  modeGuidePlan = { ...plan, reserve, size, headingShift: musicEffectHeadingShift };
+  applyModeGuidePlacement(plan.placement, size, plan);
+}
+
 function syncModeGuideButton(nativePanel) {
   const mode = currentModeGuide();
   if (!mode) {
     if (modeGuideButton.isConnected && !modeGuideButton.hidden) modeGuideButton.hidden = true;
+    clearModeGuidePlacement();
     return;
   }
   const host = nativePanel?.querySelector("header") ?? canvas.parentElement;
@@ -14445,16 +15201,27 @@ function syncModeGuideButton(nativePanel) {
     : state.lastInput === "touch" ? null : "F1";
   if (modeGuideView.host === host && modeGuideView.mode === mode && modeGuideView.locale === locale
       && modeGuideView.shortcut === shortcut) {
-    if (!modeGuideView.available || !modeGuideButton.hidden) return;
-    modeGuideButton.hidden = false;
+    if (!modeGuideView.available) {
+      if (!modeGuideButton.hidden) modeGuideButton.hidden = true;
+      clearModeGuidePlacement();
+      return;
+    }
+    if (modeGuideButton.hidden) modeGuideButton.hidden = false;
+    syncModeGuidePlacement(true);
     return;
   }
   const available = guideArticleLink(mode.articleId, null, locale);
   modeGuideView = { host, mode, locale, shortcut, available };
   modeGuideButton.hidden = !available;
-  if (!available) return;
+  if (!available) {
+    clearModeGuidePlacement();
+    return;
+  }
   if (modeGuideButton.parentElement !== host) host.insertBefore(modeGuideButton, nativePanel?.querySelector(".tutorial-mode-notice") ?? null);
   modeGuideButton.textContent = shortcut ? t("tutorial.mode.guide-shortcut", { shortcut }) : t("tutorial.menu.guide");
+  modeGuideButton.dataset.guideLabel = modeGuideButton.textContent;
+  setModeGuideDock(false);
+  syncModeGuidePlacement(true);
 }
 
 function drawWorkshopTutorialObjective() {
@@ -14660,7 +15427,10 @@ function runChallengeMenu(id) {
     challengeSelection = { worldId: dungeon.worldId, dungeonId: dungeon.dungeonId };
     return enterMenuScreen("challenge-detail");
   }
-  if (id === "challenge-resume") return launchChallenge(challengePayload);
+  if (id === "challenge-resume") {
+    // A resume with an installed run is not a new run; never reopen it.
+    return challengeRun || challengePending ? false : launchChallenge(challengePayload);
+  }
   if (id !== "challenge-depart" || !challengePayload || challengeRun || challengePending) return false;
   const { worldId, dungeonId } = challengeSelection;
   const spec = challengeFloorSpec(getChallengeDungeon(worldId, dungeonId), 1);
@@ -14912,6 +15682,308 @@ async function readChallengeProfile(extraKeys = []) {
   finally { database.close(); }
 }
 
+/**
+ * Challenge exploration start shares the normal Floor music contract.
+ *
+ * Method 2 order is the same as a normal departure:
+ *
+ *   1. the request and the music run ownership are established,
+ *   2. the provisional transition is proposed and only the candidate source is
+ *      prefetched (Phase A),
+ *   3. the candidate world is generated (Phase B), without waiting for A,
+ *   4. the generated Floor identity is associated with the same transition,
+ *   5. the transition commits and a new playback attempt starts (Phase C),
+ *   6. the common wait grants exploration, then the durable Challenge commit
+ *      and publication follow.
+ *
+ * A cancel before the durable Challenge commit therefore cannot leave a
+ * permanently advanced Floor, a spent reward or a broken lock: only the private
+ * candidate and the (cancellable) music ownership exist.
+ */
+function challengeFloorMusicKey(slots = {}) {
+  return `${slots.entryMode}:${slots.world}:${slots.dungeon}:${slots.floor}:${slots.seed}`;
+}
+
+function createChallengeMusicWaitUi({ requestId, label = null }) {
+  return {
+    requestId,
+    status: "running",
+    phase: "music-readiness",
+    mugenStage: null,
+    stage: null,
+    stageDurationMs: 0,
+    generationName: label,
+    attempt: null,
+    attemptCount: 0,
+    candidateCount: 0,
+    qualityFailureCount: 0,
+    experienceFailureCount: 0,
+    loadingRenderCount: 0,
+    loadingFirstRenderedAt: null,
+    loadingRenderRequestedAt: performance.now(),
+    paintReadyAt: null,
+    generationStartedAt: null,
+    generationFinishedAt: null,
+    durationMs: null,
+    error: null,
+    failure: null,
+    telemetry: null,
+    musicReadiness: null,
+    musicDecisionNeeded: false,
+    musicError: null,
+    musicRetry: null,
+    actionFocus: "cancel"
+  };
+}
+
+function cancelChallengeMusicWait(reason = "challenge-cancelled") {
+  const context = challengeMusicWait;
+  if (!context) return false;
+  // 1. Confirm the cancellation and fence new/late completions before any
+  // ownership is released.
+  challengeMusicWait = null;
+  context.cancelled = true;
+  if (context.pending) {
+    context.pending.cancelled = true;
+    context.pending.controller?.abort();
+  }
+  // Release the Phase A proposal if the wait never committed it. When the
+  // transition is already committed this is a no-op. The generation claim keeps
+  // a newer generation that took the transition over untouched.
+  musicHostAdapter.abortFloorTransition(context.musicProposalTransitionId, "challenge-cancelled", {
+    generationRequestId: context.requestId ?? null
+  });
+  // 2. Cancel the music attempt/reservation through the same session. The
+  // session reference must not be disposed before its cancel runs.
+  context.cancelMusicWait?.(String(reason || "challenge-cancelled"));
+  // 3. Restore the predecessor's floor ownership/UI.
+  if (state.map !== context.previousMap) {
+    const abandoned = state.map;
+    if (abandoned) disposeMapVisualResources(abandoned, { clearChunks: true });
+    state.map = context.previousMap;
+  }
+  if (context.previousGenerationState) restoreFloorGenerationState(context.previousGenerationState);
+  else state.screen = context.previousScreen;
+  state.sequence = null;
+  state.sequencePaused = false;
+  clearTransientInputState();
+  const phase = !state.map && state.screen !== "result" ? "title" : musicHostPhaseForScreen(state.screen);
+  if (phase === "title" || phase === "result") stopAudioForTitle(phase);
+  else musicHostAdapter.setPhase(phase);
+  render();
+  return true;
+}
+
+/**
+ * Method 2 Phase A for Challenge: establish the music run and the provisional
+ * transition ownership, then start only the source prefetch.
+ *
+ * Called before the candidate world is generated. The final `floorKey` is not
+ * available yet for a mixed visit (its seed is drawn during generation), so
+ * the transition is proposed with the already known destination Floor and the
+ * generated identity is associated by `finalizeChallengeMusicPreparation()`.
+ * Nothing here waits for the source and no playback attempt/deadline exists.
+ */
+function beginChallengeMusicPreparation(request, { deathRegeneration = false, floor = null } = {}) {
+  const context = {
+    requestId: ++floorGenerationRequestId,
+    kind: "challenge-music",
+    pending: request,
+    previousGenerationState: captureFloorGenerationState(),
+    previousScreen: state.screen,
+    previousMap: state.map,
+    musicOwner: null,
+    cancelled: false,
+    musicTransition: null
+  };
+  // Phase A now runs before world generation. Record the phase the player came
+  // from so a cancel during generation can restore it; `beginRun()` sets the
+  // host to "transition" and the proposal's own returnPhase would preserve
+  // that transient phase.
+  const previousHost = musicHostAdapter.snapshot();
+  context.previousHostPhase = previousHost.hostPhase ?? null;
+  request.generationScreen = true;
+  request.waitContext = context;
+  const runDecision = challengeMusicRunMode({
+    hasActiveRun: Boolean(challengeRun),
+    screen: request.screen,
+    deathRegeneration
+  });
+  context.musicRun = runDecision;
+  if (runDecision === "reuse") return context;
+  // The run lifecycle, not the pre-commit Floor number, decides whether this
+  // is a new music run. A 1F -> 2F transition keeps the run; a new departure,
+  // a resume, a non-playing origin or a post-cancel re-departure opens one.
+  if (runDecision === "new") musicHostAdapter.beginRun();
+  context.musicRunEpoch = musicHostAdapter.snapshot().runEpoch;
+  context.intent = runDecision === "continue" ? "next-floor" : "launch";
+  // The production Phase A call sequence is shared with the connection tests.
+  context.musicTransition = beginChallengeMusicTransition({
+    adapter: musicHostAdapter,
+    floor,
+    intent: context.intent,
+    generationRequestId: context.requestId
+  });
+  context.musicProposalTransitionId = context.musicTransition?.transitionId ?? null;
+  return context;
+}
+
+/**
+ * Method 2 Phase B/C boundary: associate the final generated Floor identity
+ * with the transition that Phase A already owns.
+ *
+ * An already ready/pending Phase A source read is reused; a failed/cancelled
+ * read may be resolved again by Phase C. No playback attempt is created here.
+ */
+function finalizeChallengeMusicPreparation(context, runtime) {
+  if (!context || context.musicRun === "reuse" || !context.musicTransition) return context;
+  const slots = runtime?.slots ?? {};
+  const musicKey = challengeFloorMusicKey(slots);
+  const slotsFloor = typeof slots.floor === "number" && Number.isFinite(slots.floor) ? slots.floor : null;
+  const musicFloor = slotsFloor ?? context.musicTransition.floor;
+  context.musicKey = musicKey;
+  context.musicFloor = musicFloor;
+  context.musicTransition = confirmChallengeMusicTransition(context.musicTransition, {
+    adapter: musicHostAdapter,
+    floorKey: musicKey,
+    floor: musicFloor
+  });
+  return context;
+}
+
+async function beginChallengeExplorationMusicWait(context, runtime, {
+  deathRegeneration = false, outerFloor = null, innerFloor = null
+} = {}) {
+  if (!context?.pending) throw new TypeError("Challenge music wait requires its preparation context");
+  const request = context.pending;
+  const musicRun = context.musicRun ?? challengeMusicRunMode({
+    hasActiveRun: Boolean(challengeRun),
+    screen: request?.screen ?? state.screen,
+    deathRegeneration
+  });
+  if (deathRegeneration || musicRun === "reuse") {
+    return Object.freeze({ ready: true, skipped: true, owner: null, context, outcome: "REUSED" });
+  }
+  // Phase C: the candidate world exists, so its final Floor identity can be
+  // associated with the Phase A transition. The commit below is the first
+  // point a playback attempt (and its 60-second deadline) can exist.
+  finalizeChallengeMusicPreparation(context, runtime);
+  const slots = runtime.slots;
+  const musicKey = context.musicKey ?? challengeFloorMusicKey(slots);
+  context.musicKey = musicKey;
+  const slotsFloor = typeof slots.floor === "number" && Number.isFinite(slots.floor) ? slots.floor : null;
+  const musicFloor = typeof context.musicFloor === "number" && Number.isFinite(context.musicFloor)
+    ? context.musicFloor : slotsFloor;
+  const runEpoch = context.musicRunEpoch ?? musicHostAdapter.snapshot().runEpoch;
+  const intent = context.intent ?? (musicRun === "continue" ? "next-floor" : "launch");
+  const startPlayback = createChallengeFloorMusicStarter({
+    adapter: musicHostAdapter,
+    runEpoch,
+    floorKey: musicKey,
+    floor: musicFloor,
+    requestId: context.requestId,
+    intent,
+    handoffTransitionId: context.musicTransition?.transitionId ?? context.musicProposalTransitionId ?? null,
+    onOwner: owner => {
+      context.musicOwner = owner;
+      // If Phase A could not propose (edge case), the starter creates the
+      // Phase C proposal. Keep the cleanup handle on the transition that is
+      // actually owned.
+      if (owner?.transitionId != null) context.musicProposalTransitionId = owner.transitionId;
+    }
+  });
+  const label = t("travel-display.preparing-audio");
+  const waitPolicy = explorationMusicWaitPolicy({ challenge: true, intent });
+  state.generationUi = createChallengeMusicWaitUi({ requestId: context.requestId, label });
+  state.screen = "generation";
+  render();
+  challengeMusicWait = context;
+  // The same ownership predicate decides the gate's completion fence and the
+  // caller's right to restore. It is evaluated before any game state changes
+  // and re-evaluated after the wait so a newer request is never overwritten.
+  // The screen identity is part of ownership: a screen transition that leaves
+  // this request's generation view ends its right to rewrite the current screen.
+  const ownsChallengeStartContext = () => challengeMusicWait === context && !context.cancelled
+    && challengePending === request && !request.cancelled && menuNavigationEpoch === request.epoch
+    && state.map === request.map
+    && (state.screen === request.screen
+      || (request.generationScreen === true && state.screen === "generation"));
+  const wait = (() => {
+    try {
+      return beginExplorationMusicWait({
+        ui: state.generationUi,
+        context,
+        startPlayback,
+        // The deferred Floor is published only after the durable Challenge commit,
+        // so a save failure can still roll the music ownership back. Retryability
+        // is independent of that publication.
+        finishHost: waitPolicy.finishHost,
+        retryable: waitPolicy.retryable,
+        runEpoch,
+        floor: musicFloor,
+        outerFloor,
+        innerFloor,
+        floorKey: musicKey,
+        mode: "challenge",
+        intent,
+        requestId: context.requestId,
+        ownsWait: ownsChallengeStartContext
+      });
+    } catch (error) {
+      // A wait that never opened must not leave the Phase A proposal or its
+      // prefetched source behind. The outer Challenge recovery owns the UI.
+      abortChallengeMusicTransition(context.musicTransition, {
+        adapter: musicHostAdapter, reason: "challenge-wait-error",
+        generationRequestId: context.musicTransition?.generationRequestId ?? context.requestId ?? null
+      });
+      throw error;
+    }
+  })();
+  const musicResult = await wait.result;
+  // Ownership is re-checked after the await, before the map/screen/host phase
+  // is touched. `cancelChallengeMusicWait()` already restored an explicit
+  // cancel, and a superseded request must only release its own recording.
+  const stillOwns = ownsChallengeStartContext();
+  if (challengeMusicWait === context) challengeMusicWait = null;
+  if (musicResult?.ready !== true) {
+    // No playback owner was published. Release a proposal that never reached
+    // a commit (a committed transition is already absent from the proposal
+    // map, so this is a no-op there).
+    abortChallengeMusicTransition(context.musicTransition, {
+      adapter: musicHostAdapter, reason: "challenge-wait-not-ready",
+      generationRequestId: context.musicTransition?.generationRequestId ?? context.requestId ?? null
+    });
+    // The wait settled without exploration permission (cancel, stale owner or
+    // bypass failure). The gate already released its ownership. Classify the
+    // end before changing any game state: only the request that still owns the
+    // game may restore the predecessor. Never dispose the newer map/screen,
+    // change the newer host phase or roll a newer floor back.
+    const failure = classifyMusicWaitFailure({
+      result: musicResult,
+      cancelled: context.cancelled,
+      ownsRequest: stillOwns
+    });
+    if (failure.action === "RESTORE") {
+      // This still-current request failed. Restore the predecessor exactly and
+      // let launchChallenge() dispose the candidate.
+      if (state.map !== context.previousMap) state.map = context.previousMap;
+      if (context.previousGenerationState) restoreFloorGenerationState(context.previousGenerationState);
+      else state.screen = context.previousScreen;
+      musicHostAdapter.setPhase(musicHostPhaseForScreen(state.screen));
+      render();
+      showSelectionToast(t("challenge.notice.failed"), 5);
+    }
+    return Object.freeze({
+      ready: false, skipped: false, owner: context.musicOwner, context,
+      outcome: musicResult?.outcome ?? "CANCELLED", reason: musicResult?.reason ?? failure.reason
+    });
+  }
+  return Object.freeze({
+    ready: true, skipped: false, owner: context.musicOwner, context,
+    outcome: musicResult.outcome, reason: musicResult.reason
+  });
+}
+
 async function launchChallenge(payload, { deathSequence = null } = {}) {
   if (!payload?.checkpoint || payload.version === 1 || tutorialRun || workshop || challengePending
     || saveImportCommitting || mod3ManagementQueueBusy || state.map && !challengeRun || !hybridHostReady()) return false;
@@ -14919,10 +15991,31 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
   const growth = challengeRun ? captureChallengeGrowth() : null;
   const request = challengePending = { screen: state.screen, map: state.map, epoch: menuNavigationEpoch,
     cancelled: false, committing: false, controller: new AbortController() };
-  const active = () => challengePending === request && !request.cancelled && state.screen === request.screen
-    && state.map === request.map && menuNavigationEpoch === request.epoch;
+  // The shared music wait intentionally shows the common generation screen.
+  // That screen is the launch's own transition, not a cancellation signal.
+  const active = () => challengePending === request && !request.cancelled
+    && state.map === request.map && menuNavigationEpoch === request.epoch
+    && (state.screen === request.screen
+      || (request.generationScreen === true && state.screen === "generation"));
   owner.busy = true;
   let candidate;
+  // The map this request installs when its durable save succeeds. After
+  // installWorkshopRuntime() the current map is no longer `request.map`, so
+  // post-save ownership must be checked against this reference.
+  let publishedMap = null;
+  let durableSaved = false;
+  // A Challenge cancel during the candidate generation must release the Phase A
+  // transition immediately; the finally block below is the second fence.
+  const abortChallengeMusicPreparation = () => abortChallengeMusicTransition(request.waitContext?.musicTransition, {
+    adapter: musicHostAdapter,
+    reason: "challenge-cancelled",
+    restorePhase: request.waitContext?.previousHostPhase ?? null,
+    runEpoch: request.waitContext?.musicRunEpoch ?? null,
+    // The generation this request owns. A newer generation that took the same
+    // transition over makes this stale claim a no-op.
+    generationRequestId: request.waitContext?.musicTransition?.generationRequestId ?? null
+  });
+  request.controller.signal.addEventListener("abort", abortChallengeMusicPreparation, { once: true });
   try {
     showSelectionToast(t("challenge.notice.loading"), 8);
     await waitForBrowserPaint();
@@ -14948,15 +16041,70 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
     const dungeon = getChallengeDungeon(checkpoint.worldId, checkpoint.dungeonId);
     const world = getChallengeWorld(checkpoint.worldId);
     const spec = challengeFloorSpec(dungeon, checkpoint.outerFloor);
+    // Method 2 Phase A for Challenge: the run ownership, the provisional
+    // transition and the source prefetch start before generation, while the
+    // final floorKey (a mixed visit's seed) is only known afterwards. World
+    // generation never waits for the source, and no playback attempt or
+    // 60-second deadline exists until Phase C below.
+    beginChallengeMusicPreparation(request, {
+      deathRegeneration: Boolean(deathSequence),
+      floor: checkpoint.outerFloor
+    });
     const generated = dungeon.mixed ? await generateMixedChallenge(payload, spec, dungeon, world, request, active)
       : await prepareChallengeVisit(createStandardChallengeTerrain(dungeon, world, spec, checkpoint.rootSeed),
         payload, spec, dungeon, request, active);
     if (!generated) return false;
     payload = generated.payload;
     candidate = generated.map;
+    publishedMap = generated.map;
     const { runtime } = generated;
     if (!active()) return false;
+    // Challenge's slot floor is the outer visit ordinal. A mixed visit has a
+    // distinct inner World floor; a standard visit has no inner coordinate.
+    const challengeMusicCoordinates = {
+      floor: runtime.slots.floor ?? null,
+      outerFloor: payload.checkpoint.outerFloor ?? null,
+      innerFloor: payload.checkpoint.visit?.innerFloor ?? null
+    };
+    // Common music ownership + readiness wait, before the durable commit so a
+    // cancel here cannot advance a Floor, spend a reward or hold a lock.
+    let musicWait = null;
+    try {
+      musicWait = await beginChallengeExplorationMusicWait(request.waitContext, runtime, {
+        deathRegeneration: Boolean(deathSequence),
+        outerFloor: challengeMusicCoordinates.outerFloor,
+        innerFloor: challengeMusicCoordinates.innerFloor
+      });
+    } catch (error) {
+      recordMusicFloorDiagnostic("challenge", {
+        stage: "wait-error", mode: "challenge", reason: "challenge-wait-error", failureCode: error?.code,
+        ...challengeMusicCoordinates,
+        requestId: request.waitContext?.requestId ?? null,
+        runEpoch: request.waitContext?.musicRunEpoch ?? null,
+        transitionId: request.waitContext?.musicProposalTransitionId ?? null
+      });
+      // Do not swallow the wait failure: the outer catch owns the generation
+      // screen restoration, lock release, candidate disposal and ownership
+      // cleanup. It distinguishes a missing music owner from a missing UI
+      // restore, so an exception before startPlayback() is restored too.
+      throw error;
+    }
+    if (!musicWait?.ready) {
+      if (musicWait?.owner) musicHostAdapter.cancelFloorPlayback(musicWait.owner);
+      return false;
+    }
+    if (!active()) {
+      if (musicWait.owner) musicHostAdapter.cancelFloorPlayback(musicWait.owner);
+      return false;
+    }
     request.committing = true;
+    if (state.generationUi && state.screen === "generation") {
+      // The shared wait screen stays visible while the durable commit runs and
+      // offers no cancellation, matching the normal Floor save phase.
+      state.generationUi.phase = "saving";
+      state.generationUi.musicDecisionNeeded = false;
+      render();
+    }
     let saved;
     try {
       // Consume any suspended encounter before admitting gameplay. If the app
@@ -14966,9 +16114,72 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
           : owner.base ? "challenge-floor-transition" : "challenge-departure"
       });
       if (!saved) throw new Error("Challenge save changed");
+      // The Floor is durable from this point on. A later music-only failure
+      // must never roll the saved Floor back.
+      durableSaved = true;
     } catch (error) {
       owner.saveFailed = true;
+      // A failed durable commit must not keep the uncommitted Floor's music
+      // ownership or its deferred playback. Decide ownership before restoring:
+      // if a newer request owns the game, only this request's own recording is
+      // released and the newer map/screen stays untouched.
+      const ownsSaveFailure = active();
+      if (musicWait.owner) {
+        musicHostAdapter.cancelFloorPlayback(musicWait.owner);
+        if (ownsSaveFailure) {
+          const previousGenerationState = musicWait.context?.previousGenerationState;
+          if (previousGenerationState) restoreFloorGenerationState(previousGenerationState);
+          else state.screen = request.screen;
+          musicHostAdapter.setPhase(musicHostPhaseForScreen(state.screen));
+        }
+      }
       throw challengeLaunchError("save-failed", error);
+    }
+    if (!deathSequence && musicWait?.owner) {
+      // Publish (or safely release) the deferred Floor only after the durable
+      // commit. A music-only failure here must not touch the saved Floor.
+      const musicCommit = await settleDurableExplorationMusic({
+        adapter: musicHostAdapter,
+        owner: musicWait.owner,
+        expectedFloorKey: musicWait.context?.musicKey ?? null,
+        mode: "challenge",
+        onDiagnostic: record => recordMusicFloorDiagnostic("challenge", {
+          ...record, ...challengeMusicCoordinates,
+          requestId: request.waitContext?.requestId ?? null,
+          runEpoch: musicWait.owner.runEpoch ?? null,
+          transitionId: musicWait.owner.transitionId ?? null
+        })
+      });
+      const settlement = evaluateDurableMusicSettlement({
+        result: musicCommit,
+        adapter: musicHostAdapter,
+        expectedFloorKey: musicWait.context?.musicKey ?? null
+      });
+      if (settlement.disposition !== "PROCEED") {
+        recordMusicFloorDiagnostic("challenge", {
+          stage: "post-commit-music-safety",
+          mode: "challenge",
+          outcome: musicCommit.outcome,
+          reason: settlement.reason,
+          released: musicCommit.released === true,
+          ...challengeMusicCoordinates,
+          requestId: request.waitContext?.requestId ?? null,
+          runEpoch: musicWait.owner.runEpoch,
+          transitionId: musicWait.owner.transitionId ?? null
+        });
+        // A newer request owns the game: this request may only release its own
+        // recording. It must not force the safe-reload screen over the newer
+        // state (the saved Floor is kept either way).
+        if (!active()) return false;
+        // The Challenge save is durable. Do not install the gameplay runtime
+        // on an unconfirmed music owner; the existing safe reload screen keeps
+        // the saved checkpoint and lock semantics intact.
+        requireDurableReload(t("challenge.notice.failed"), Object.assign(
+          new Error(`Challenge music settlement unsafe after save: ${settlement.reason}`),
+          { code: "E_MUSIC_POST_COMMIT_UNSAFE" }
+        ));
+        return false;
+      }
     }
     if (!active()) return false;
     updateSharedHero(runtime.slots.player, saved.player);
@@ -14991,10 +16202,6 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
     candidate = null;
     clearTransientInputState();
     beginFrameFaultScope(state.map);
-    if (!deathSequence) {
-      if (state.floor === 1 || request.screen !== "playing") musicHostAdapter.beginRun();
-      Promise.resolve(musicHostAdapter.floorCommitted(canonicalFloorMusicKey(), { floor: state.floor, source: "challenge" })).catch(() => {});
-    }
     musicHostAdapter.setPhase("playing");
     state.screen = "playing";
     if (!state.map.mod3) rebuildCurrentMapVisuals();
@@ -15016,12 +16223,87 @@ async function launchChallenge(payload, { deathSequence = null } = {}) {
     return true;
   } catch (error) {
     console.error(error);
+    // A wait that failed before its owner was published must not leave music
+    // ownership or the shared wait screen behind. After the durable save, the
+    // saved Floor must not be rolled back: only the music ownership is
+    // released and the host is moved to a safe phase.
+    const waitContext = request.waitContext;
+    // Ownership is decided before the recovery plan touches anything: a request
+    // that was explicitly cancelled (already restored), replaced by a newer
+    // request, or navigated away from must not rewrite the current screen, map
+    // or host phase. After the durable commit the request installs its own
+    // Challenge map with installWorkshopRuntime(), so `request.map` is then the
+    // predecessor; post-save ownership also accepts the map this request
+    // published. A foreign recovery screen is never treated as owned.
+    const ownsRecoveryContext = () => {
+      if (request.cancelled || challengePending !== request || menuNavigationEpoch !== request.epoch) return false;
+      const screen = state.screen;
+      if (screen !== "generation" && screen !== "playing" && screen !== request.screen) return false;
+      if (state.map === request.map) return true;
+      return durableSaved && publishedMap !== null && state.map === publishedMap;
+    };
+    const recovery = planChallengeStartRecovery({
+      context: waitContext,
+      durableSaved,
+      // `waitContext.cancelled` means the explicit cancel already restored the
+      // predecessor: planning a second restore would be the double restore the
+      // contract forbids.
+      ownsContext: ownsRecoveryContext() && waitContext?.cancelled !== true
+    });
+    if (recovery.cancelWait && waitContext) {
+      if (challengeMusicWait === waitContext) challengeMusicWait = null;
+      waitContext.cancelled = true;
+      waitContext.cancelMusicWait?.("challenge-error");
+    }
+    if (recovery.release === "abandon" && waitContext?.musicOwner) {
+      // The save is durable: never call cancelFloorPlayback() here (it would
+      // restore the predecessor floor). Release only the uncommitted music
+      // playback and move the host to a safe phase.
+      musicHostAdapter.abandonDeferredFloorPlayback(waitContext.musicOwner, {
+        reason: recovery.reason
+      });
+    } else if (recovery.release === "cancel" && waitContext?.musicOwner) {
+      musicHostAdapter.cancelFloorPlayback(waitContext.musicOwner);
+    }
+    // UI restoration is independent from whether a music owner exists. An
+    // exception after the generation screen opened but before startPlayback()
+    // still has to return to the predecessor screen.
+    if (recovery.restoreUi && waitContext) {
+      const previousGenerationState = waitContext.previousGenerationState;
+      if (previousGenerationState) restoreFloorGenerationState(previousGenerationState);
+      else state.screen = request.screen;
+      musicHostAdapter.setPhase(musicHostPhaseForScreen(state.screen));
+      render();
+    }
+    if (recovery.safeReload) {
+      // The save is already durable and the music settlement/exception is
+      // unsafe to continue. Reuse the existing safe reload screen instead of
+      // leaving the generation screen without an accepting context.
+      requireDurableReload(t("challenge.notice.failed"), error);
+      return false;
+    }
     if (active()) {
       showSelectionToast(t(`challenge.notice.${error?.challengeNotice ?? "failed"}`), 5);
       if (challengeRun && state.map) state.map.stairAdvanceRetryState = "awaiting-exit";
     }
     return false;
   } finally {
+    request.controller.signal.removeEventListener("abort", abortChallengeMusicPreparation);
+    // Release only this request's uncommitted proposal. A committed transition
+    // is already absent from the proposal map, so this is a no-op after Phase
+    // C; a cancelled/failed generation must leave no reservation, prefetch task
+    // or transient "transition" host phase behind.
+    abortChallengeMusicTransition({
+      transitionId: request.waitContext?.musicProposalTransitionId
+        ?? request.waitContext?.musicTransition?.transitionId ?? null
+    }, {
+      adapter: musicHostAdapter,
+      reason: "challenge-exit",
+      restorePhase: request.waitContext?.previousHostPhase ?? null,
+      runEpoch: request.waitContext?.musicRunEpoch ?? null,
+      generationRequestId: request.waitContext?.musicTransition?.generationRequestId ?? null
+    });
+    if (challengeMusicWait?.pending === request) challengeMusicWait = null;
     if (candidate && state.map !== candidate) disposeMapVisualResources(candidate, { clearChunks: true });
     if (challengeRun !== owner) owner.release?.();
     if (challengePending === request) challengePending = null;
@@ -17948,6 +19230,10 @@ function workshopPanelFocusKey(owner, panel) {
 function setWorkshopPanel(panel) {
   const owner = workshop;
   const focusByPanel = owner.focusByPanel ??= new Map();
+  // Capture the previous identity *before* the focus bookkeeping below rewrites
+  // `focusPanelKey`; otherwise the content-meaning change would be invisible.
+  const previousPanel = owner.panel;
+  const previousKey = owner.focusPanelKey;
   const key = workshopPanelFocusKey(owner, panel);
   if (key !== owner.focusPanelKey) {
     if (owner.focusPanelKey !== undefined) focusByPanel.set(owner.focusPanelKey, owner.focus);
@@ -17971,6 +19257,11 @@ function setWorkshopPanel(panel) {
     }
   }
   if (!owner.panel && ["popit", "properties"].includes(panel)) owner.focus = 0;
+  // Drop the stored drawn window when the panel or its content meaning changes
+  // (catalog category/sticker/palette, text label, character set, ...). The same
+  // panel with the same key keeps the window; returning to a panel restores its
+  // focus first and derives a fresh window from it.
+  if (menuScrollNeedsReset({ previousPanel, previousKey, panel, key })) owner.menuScroll = null;
   owner.panel = panel;
   syncWorkshopTextField();
   return true;
@@ -20250,33 +21541,113 @@ function updateWorkshopClock(dt) {
   }
 }
 
-function workshopCatalogRects(rows) {
-  const pane = { x: VIEW_WIDTH - 530, width: 500, y: 109 };
-  const columns = 2;
-  const controlCount = 4;
+// My World menus are drawn and hit-tested from one pure layout module. The
+// visible window is focus-anchored for keyboard/gamepad/wheel and scroll-anchored
+// while a touch drag owns the menu; `guideTopForWorkshopMenu()` keeps the rows
+// below the reserved player's-guide box when the DOM shortcut is on screen.
+function guideTopForWorkshopMenu(panel) {
+  const base = panel === "catalog" ? 109 : panel === "characters" ? 122 : 112;
   const touch = workshopUsesTouchLayout();
-  const visibleCount = touch ? 6 : 8;
-  const controlHeight = touch ? 82 : 51;
-  const controlGap = touch ? 5 : 4;
-  const selected = Math.max(0, workshop.focus - controlCount);
-  const first = Math.min(Math.floor(Math.max(0, rows.length - controlCount - visibleCount + 1) / columns) * columns,
-    Math.max(0, Math.floor((selected - visibleCount + columns) / columns) * columns));
-  const result = [];
-  const add = (row, index, rect) => {
-    if (!row) return;
-    const [label, action, asset] = row;
-    result.push({ label, action, asset, index, ...rect });
+  let contentX;
+  let contentWidth;
+  if (panel === "catalog") {
+    contentX = VIEW_WIDTH - 530;
+    contentWidth = 500;
+  } else if (panel === "characters") {
+    contentX = (VIEW_WIDTH - 5 * (90 + 8) + 8) / 2;
+    contentWidth = 5 * (90 + 8) - 8;
+  } else if (workshop.editor && !["pause", "result"].includes(panel)) {
+    contentWidth = touch ? 422 : 320;
+    contentX = VIEW_WIDTH - contentWidth - 28;
+  } else {
+    contentX = (VIEW_WIDTH - 520) / 2;
+    contentWidth = 520;
+  }
+  return Math.max(base, modeGuideLayoutInset(contentX, contentWidth));
+}
+
+// The drawn window is a state of the touch gesture. It is only valid while the
+// same panel/content/count/focus is drawn, the touch layout is still in use and
+// touch still owns the input; any of those changing returns the menu to the
+// historical focus-anchored window (keyboard/gamepad/wheel stay unchanged).
+function workshopMenuScrollActive(count) {
+  if (!workshop) return false;
+  const scroll = workshop.menuScroll;
+  if (!scroll) return false;
+  if (state.lastInput !== "touch") return false;
+  return menuScrollStillValid({
+    scroll, panel: workshop.panel, key: workshopPanelFocusKey(workshop, workshop.panel),
+    count, focus: workshop.focus, mode: MENU_SCROLL_INPUT_TOUCH, touch: workshopUsesTouchLayout()
+  });
+}
+
+function workshopMenuScrollStart(count) {
+  return workshopMenuScrollActive(count) ? workshop.menuScroll.start : null;
+}
+
+function workshopStoreMenuScroll(next) {
+  workshop.menuScroll = {
+    panel: workshop.panel, key: workshopPanelFocusKey(workshop, workshop.panel),
+    count: next.count, focus: next.focus, start: next.start,
+    mode: MENU_SCROLL_INPUT_TOUCH, touch: workshopUsesTouchLayout()
   };
-  const width = (pane.width - 9) / columns;
-  for (let index = 0; index < controlCount; index++) {
-    add(rows[index], index, { x: pane.x + index % columns * (width + 9), y: pane.y + Math.floor(index / columns) * (controlHeight + controlGap), w: width, h: controlHeight });
-  }
-  for (let i = 0; i < visibleCount; i++) {
-    const index = controlCount + first + i;
-    add(rows[index], index, { x: pane.x + i % columns * (width + 9), y: pane.y + 2 * (controlHeight + controlGap) + 2 + Math.floor(i / columns) * 94,
-      w: width, h: 86, card: true });
-  }
-  return result;
+}
+
+// The row list can be expensive to rebuild (catalog), so the count is taken once
+// per gesture; it cannot change while one pointer owns the menu.
+function workshopMenuDragCount(drag) {
+  if (!Number.isInteger(drag.scrollCount)) drag.scrollCount = workshopRows().length;
+  return drag.scrollCount;
+}
+
+// Touch owns the drawn window: the finger travel is resolved into whole row
+// steps, the residual survives events and the focused row only follows when it
+// would leave the window. Returns true when the drawn rows moved.
+function workshopApplyMenuSwipe(drag, oldPosition, position) {
+  const count = workshopMenuDragCount(drag);
+  const next = menuSwipeEvent({
+    panel: workshop.panel, touch: workshopUsesTouchLayout(), count,
+    focus: workshop.focus, scrollStart: workshopMenuScrollStart(count),
+    offset: drag.scrollOffset ?? 0, steps: drag.scrollSteps ?? 0, direction: drag.scrollDirection ?? 0,
+    previousY: oldPosition.y, y: position.y
+  });
+  drag.scrollOffset = next.offset;
+  drag.scrollSteps = next.steps;
+  drag.scrollDirection = next.direction;
+  if (!next.moved) return false;
+  workshop.focus = next.focus;
+  workshopStoreMenuScroll(next);
+  return true;
+}
+
+// Mouse and pen keep the historical focus step (accumulate 30 view px, move the
+// focus by ±rowStep, reset the accumulator). The touch window is dropped so the
+// menu immediately returns to the focus-anchored window of the historical path.
+function workshopApplyLegacyMenuScroll(drag, oldPosition, position) {
+  const next = legacyMenuScroll({
+    panel: workshop.panel, focus: workshop.focus, count: workshopMenuDragCount(drag),
+    offset: drag.scrollOffset ?? 0, deltaY: oldPosition.y - position.y
+  });
+  drag.scrollOffset = next.offset;
+  if (!next.moved) return false;
+  workshop.focus = next.focus;
+  workshop.menuScroll = null;
+  return true;
+}
+
+function workshopStickerFlipsMenuLeft() {
+  if (!workshop.editor || ["pause", "result"].includes(workshop.panel)) return false;
+  if (!workshopStickerPickerActive()) return false;
+  const width = workshopUsesTouchLayout() ? 422 : 320;
+  const left = VIEW_WIDTH - width - 28;
+  return workshopStickerMarkers(workshopStickerTarget()).some(marker => marker.x >= left - 17);
+}
+
+function workshopCatalogRects(rows) {
+  return workshopMenuLayout({
+    panel: "catalog", rows, focus: workshop.focus, touch: workshopUsesTouchLayout(),
+    scrollStart: workshopMenuScrollStart(rows.length), top: guideTopForWorkshopMenu("catalog")
+  });
 }
 
 function workshopUsesTouchLayout() {
@@ -20284,49 +21655,39 @@ function workshopUsesTouchLayout() {
 }
 
 function workshopCharacterRects(rows) {
-  const columns = 5;
-  const visibleCount = columns * 5;
-  const start = Math.min(Math.ceil(Math.max(0, rows.length - visibleCount) / columns) * columns,
-    Math.max(0, Math.floor((workshop.focus - visibleCount + columns) / columns) * columns));
-  const width = 90;
-  const gap = 8;
-  const height = workshopUsesTouchLayout() ? 82 : 78;
-  const left = (VIEW_WIDTH - columns * (width + gap) + gap) / 2;
-  return rows.slice(start, start + visibleCount).map(([label, action], offset) => ({
-    label, action, index: start + offset, x: left + offset % columns * (width + gap),
-    y: 122 + Math.floor(offset / columns) * 85, w: width, h: height, character: label.length === 1
-  }));
+  return workshopMenuLayout({
+    panel: "characters", rows, focus: workshop.focus, touch: workshopUsesTouchLayout(),
+    scrollStart: workshopMenuScrollStart(rows.length), top: guideTopForWorkshopMenu("characters")
+  });
 }
 
 function workshopMenuRects(rows) {
-  if (workshop.panel === "characters") return workshopCharacterRects(rows);
-  if (workshop.panel === "catalog") return workshopCatalogRects(rows);
-  const side = workshop.editor && !["pause", "result"].includes(workshop.panel);
-  const touch = workshopUsesTouchLayout();
-  const width = side ? (touch ? 422 : 320) : 520;
-  let left = side ? VIEW_WIDTH - width - 28 : (VIEW_WIDTH - width) / 2;
-  if (side && workshopStickerPickerActive() && workshopStickerMarkers(workshopStickerTarget()).some(marker => marker.x >= left - 17)) {
-    left = 28;
-  }
-  const maximum = Math.min(touch ? 6 : 9, rows.length);
-  const start = clamp(workshop.focus - maximum + 1, 0, Math.max(0, rows.length - maximum));
-  return rows.slice(start, start + maximum).map(([label, action, asset], offset) =>
-    ({ label, action, asset, index: start + offset, x: left, y: 112 + offset * (touch ? 87 : 53), w: width, h: touch ? 82 : 49 }));
+  return workshopMenuLayout({
+    panel: workshop.panel, rows, focus: workshop.focus, touch: workshopUsesTouchLayout(),
+    scrollStart: workshopMenuScrollStart(rows.length), top: guideTopForWorkshopMenu(workshop.panel),
+    side: Boolean(workshop.editor) && !["pause", "result"].includes(workshop.panel),
+    stickerLeft: workshopStickerFlipsMenuLeft()
+  });
 }
 
+// Touch scrolling owns the visible window; the selected row is only pushed when
+// it would leave the window. Returns false at either end so callers can stop.
 function workshopHudButtons() {
   if (state.lastInput === "gamepad") return [];
   const editor = workshop.editor;
   const god = editor.mode === "god" && !workshop.formal;
   const pause = [t("workshop-flow.pause"), pauseGame];
   const touch = workshopUsesTouchLayout();
+  // The DOM player's-guide shortcut overlays the HUD row on small viewports; the
+  // row is pushed below the reserved box instead of being covered (0 on desktop).
+  const hudTop = modeGuideLayoutInset(16, VIEW_WIDTH - 32);
   if (!god) {
     const entries = workshop.formal ? [pause] : [[t("workshop-flow.return-to-god"), endWorkshopLive], pause];
     const width = 156, gap = 10;
     const left = (VIEW_WIDTH - entries.length * width - (entries.length - 1) * gap) / 2;
     // The boss bar owns the row above these buttons. Leave its space in all fights.
     return entries.map(([label, action], index) => ({ label, action,
-      x: left + index * (width + gap), y: 98, w: width, h: touch ? 84 : 47 }));
+      x: left + index * (width + gap), y: Math.max(98, hudTop), w: width, h: touch ? 84 : 47 }));
   }
   const entries = [
     [t("workshop-edit.popit"), () => { editor.beginProduction(); return setWorkshopPanel(editor.selected ? "properties" : "popit"); }],
@@ -20338,7 +21699,7 @@ function workshopHudButtons() {
     ...(editor.production ? [[t("workshop-edit.finish-button"), workshopProductionComplete]] : []),
     pause
   ];
-  return entries.map(([label, action], index) => ({ label, action, x: 16 + index * 162, y: 57, w: 156, h: touch ? 84 : 47 }));
+  return entries.map(([label, action], index) => ({ label, action, x: 16 + index * 162, y: Math.max(57, hudTop), w: 156, h: touch ? 84 : 47 }));
 }
 
 function workshopCanComplete() {
@@ -20695,6 +22056,14 @@ function workshopPointerContextMatches(drag) {
     && workshop.editor === drag.editor && workshop.editor?.mode === drag.mode;
 }
 
+/** True when the release point is farther than the move slop from the press point. */
+function workshopPointerMoved(drag, event) {
+  const end = pointerPosition(event);
+  return Math.hypot(end.x - drag.origin.x, end.y - drag.origin.y) >= WORKSHOP_POINTER_MOVE_SLOP;
+}
+
+const WORKSHOP_POINTER_MOVE_SLOP = 10;
+
 function workshopPointerMove(event, position) {
   if (workshop && event.pointerType === "mouse") workshop.cursorPointerInside = true;
   if (!workshop?.pointers?.has(event.pointerId)) return false;
@@ -20721,14 +22090,15 @@ function workshopPointerMove(event, position) {
     return true;
   }
   const oldPosition = drag.previous;
-  if (Math.hypot(position.x - drag.origin.x, position.y - drag.origin.y) >= 10) drag.moved = true;
+  if (Math.hypot(position.x - drag.origin.x, position.y - drag.origin.y) >= WORKSHOP_POINTER_MOVE_SLOP) drag.moved = true;
   if (drag.scroll && drag.moved) {
-    drag.scrollOffset = (drag.scrollOffset ?? 0) + oldPosition.y - position.y;
-    if (Math.abs(drag.scrollOffset) >= 30) {
-      const length = workshopRows().length;
-      const rowStep = owner.panel === "catalog" ? 2 : owner.panel === "characters" ? 5 : 1;
-      owner.focus = clamp(owner.focus + Math.sign(drag.scrollOffset) * rowStep, 0, Math.max(0, length - 1));
-      drag.scrollOffset = 0;
+    // Input ownership is explicit: touch moves the drawn window (up swipe =
+    // later items), mouse/pen keep the historical 30 view px focus step. The
+    // gamepad, keyboard and wheel never reach this handler.
+    if (menuScrollInputMode(drag.pointerType) === MENU_SCROLL_INPUT_TOUCH) {
+      workshopApplyMenuSwipe(drag, oldPosition, position);
+    } else {
+      workshopApplyLegacyMenuScroll(drag, oldPosition, position);
     }
   }
   drag.previous = position;
@@ -20765,6 +22135,11 @@ function workshopPointerEnd(event, commit) {
     input.moveVector = { x: 0, y: 0 };
     return true;
   }
+  // A fast swipe can end before any pointermove event has passed the move slop.
+  // For a scrolling gesture the release distance counts as movement too, so
+  // ending a swipe never fires a row selection/commit. God-mode brush/grab
+  // gestures do not scroll and keep their existing release handling.
+  if (commit && drag.scroll && !drag.pan && !drag.moved && workshopPointerMoved(drag, event)) drag.moved = true;
   if (!commit || drag.pan || drag.scroll && drag.moved || !workshopPointerContextMatches(drag)) {
     if (drag.grabbing && drag.editor === owner.editor) cancelWorkshopGrab(drag.pointerType);
     return true;
@@ -20799,7 +22174,7 @@ function workshopPointerEnd(event, commit) {
     }
     if (!workshopGuard(placeWorkshopGrab)) cancelWorkshopGrab(drag.pointerType);
   } else if (!drag.moved) {
-    workshopPointAction(drag.origin, drag.world);
+    workshopPointAction(drag.origin, drag.world, drag.pointerType);
   }
   return true;
 }
@@ -21241,7 +22616,7 @@ function drawWorkshopToolAim() {
   context.restore();
 }
 
-function workshopPointAction(position, world = null) {
+function workshopPointAction(position, world = null, pointerType = null) {
   if (world) {
     workshop.cursor = world;
     return workshopGuard(() => workshopPlace(world, { pick: false }));
@@ -21253,12 +22628,20 @@ function workshopPointAction(position, world = null) {
     if (workshop.busy && !workshop.editor) return false;
     const finish = workshopPanelCompletion();
     if (finish && pausePointInRect(finish, position.x, position.y)) return workshopGuard(finish.action);
-    const row = workshopMenuRects(workshopRows()).find(rect => pausePointInRect(rect, position.x, position.y));
+    const rows = workshopRows();
+    const row = workshopMenuRects(rows).find(rect => pausePointInRect(rect, position.x, position.y));
     if (!row) {
       if (!workshopStickerPickerActive()) return false;
       const entity = workshopStickerTarget();
       const marker = workshopStickerMarkerAt(workshopStickerMarkers(entity), position, state.lastInput === "touch");
       return marker ? workshopGuard(() => workshopSelectStickerSlot(entity, marker.slot.id)) : false;
+    }
+    // A touch tap selects the row inside the swiped window; keep the drawn
+    // window where the finger left it. Any other input returns to the historical
+    // focus-anchored window.
+    if (workshop.menuScroll) {
+      if (pointerType === "touch" && workshopMenuScrollActive(rows.length)) workshop.menuScroll.focus = row.index;
+      else workshop.menuScroll = null;
     }
     workshop.focus = row.index;
     if (row.asset?.openContext && position.x >= row.x + row.w - 80) return workshopGuard(row.asset.openContext);
@@ -21594,11 +22977,21 @@ function playableModEntries(record) {
   return record?.enabled ? state.gameplayGenerationCatalog.filter(entry => entry.sourcePackId === record.id) : [];
 }
 
-function packageMenuControls(record, sandbox) {
+/**
+ * The shared fallback reserve for the package screens (title MOD manager and the
+ * Sandbox's MOD panel). Their toolbar/list layout reads it so the top row and the
+ * list move together; 0 unless the free-slot search failed for this state.
+ */
+function packageGuideInset() {
+  const x = state.screen === "sandbox" ? 285 : 285 - TITLE_MENU_OFFSET;
+  return modeGuideReserveInset(x, 970);
+}
+
+function packageMenuControls(record, sandbox, topInset = 0) {
   const targetCount = (sandbox ? mod3PreviewTargets(record) : playableModEntries(record)).length;
   const busy = Boolean(mod3ManagementQueueBusy || mod3PackageManager.managementOperation);
   const pending = mod3PackageManager.profile?.pendingStartup;
-  return packageMenuButtons(record, sandbox).map(button => ({
+  return packageMenuButtons(record, sandbox, topInset).map(button => ({
     ...button,
     label: button.action === "startup" && pending ? t(pending.status === "approved" ? "mod-bulk.startup-pending" : "mod-bulk.startup-review",
       { mode: t(`mod-bulk.startup.${pending.action}`) })
@@ -21634,7 +23027,8 @@ function updateModManagerInput(sandbox) {
 
   const menu = currentModMenu();
   const packages = mod3PackageManager.snapshot({ includeRestoreOnly: false }).packages;
-  const controls = packageMenuControls(selectedMod3Record(packages), sandbox);
+  const topInset = packageGuideInset();
+  const controls = packageMenuControls(selectedMod3Record(packages), sandbox, topInset);
   const availableRows = mod3ManagementQueueBusy || mod3PackageManager.managementOperation ? 0 : packages.length;
   if (toggleArea) {
     if (availableRows) menu.modToolsFocused = !menu.modToolsFocused;
@@ -21644,7 +23038,7 @@ function updateModManagerInput(sandbox) {
   const focused = packageMenuFocus(menu, sandbox, controls, availableRows);
   if (step || horizontal) {
     const next = packageMenuDirection(availableRows, menu.modManagerIndex, controls, focused,
-      step ? "v" : "h", step || horizontal);
+      step ? "v" : "h", step || horizontal, topInset);
     if (typeof next === "number") {
       menu.modToolsFocused = false;
       if (next !== menu.modManagerIndex) updatePackageSelection(menu, next, packages);
@@ -21661,7 +23055,7 @@ function updateModManagerInput(sandbox) {
 function activatePackageMenuAction(action, sandbox) {
   if (action == null) return false;
   const record = selectedMod3Record();
-  if (typeof action === "string" && !packageMenuControls(record, sandbox).some(button => button.action === action && button.enabled)) {
+  if (typeof action === "string" && !packageMenuControls(record, sandbox, packageGuideInset()).some(button => button.action === action && button.enabled)) {
     if (mod3ManagementQueueBusy || mod3PackageManager.managementOperation) return false;
     if (action === "launch") currentModMenu().message = t("mod-bulk.no-playable-world");
     if (action === "remove" && record?.source === "bundled") currentModMenu().message = t("mod-bulk.cannot-delete-bundled");
@@ -22934,10 +24328,6 @@ function musicLoadingFallbackPressed() {
         input.pressed.delete("Space");
         input.pointerPressed = false;
         setGameBgmSuppressed(false);
-        if (state.sequence?.phase === "awaitingMusic") {
-          state.sequence.awaitingMusicDone = true;
-          state.sequence.awaitingMusicBypassed = true;
-        }
       }
     });
     return Boolean(accepted?.accepted);
@@ -24372,8 +25762,20 @@ function drawGeneration() {
       : reason === "library-failed" ? t("travel-display.audio-load-failed")
       : reason === "WAITING_FOR_RESOURCE" ? t("travel-display.waiting-for-audio-release")
       : ["gesture-required", "WAITING_FOR_USER"].includes(reason) ? t("travel-display.audio-permission-required")
-      : ui.musicError || (receipt?.outcome === "FAILED" ? t("travel-display.user-audio-failed") : t("travel-display.waiting-for-audio"));
+      : receipt?.outcome === "FAILED" || reason === "music-start-failed" || ui.musicError
+        ? t("travel-display.user-audio-failed") : t("travel-display.waiting-for-audio");
     drawFittedText(message, 640, 345, 770, 18, 12, "#ffe29a", "center");
+    // A refused retry must say why it cannot continue instead of doing nothing.
+    const retryReason = ui.musicRetry?.blockedReason;
+    const retryMessage = retryReason === "release-pending" ? t("travel-display.waiting-for-audio-release")
+      : retryReason === "gesture-required" ? t("travel-display.audio-permission-required")
+      : retryReason === "library-unavailable" ? t("travel-display.audio-load-failed")
+      : ["stale-floor-owner", "user-stopped", "user-paused", "not-retryable", "attempt-in-flight", "wait-finished", "cancelled"].includes(retryReason)
+        ? t("travel-display.waiting-for-audio")
+      // Any other explicit refusal still reaches the UI instead of a silent
+      // no-op or a reason the UI does not know.
+      : retryReason ? t("travel-display.music-retry-refused") : null;
+    if (retryMessage) drawFittedText(retryMessage, 640, 372, 770, 16, 11, "#ffb3a7", "center");
   } else {
     drawFittedText(ui?.generationName || t("travel-display.checking-candidates"), 640, 267, 770, 17, 12, "#c7d9e8", "center");
   const stages = { eligibility: t("travel-display.checking-runtime"), draw: t("travel-display.drawing-world"),
@@ -28477,7 +29879,10 @@ function currentMusicPlayerLayout() {
     tracks: musicReadViewSnapshot("catalog")?.tracks || [],
     folders: state.musicFolders, trackIndex: state.musicTrackIndex, folderIndex: state.musicFolderIndex,
     page: state.musicPage, showFolders: state.musicShowFolders, large: state.isCoarse || window.innerWidth < 900,
-    scale: uiSizeScale()
+    scale: uiSizeScale(),
+    // Shared fallback reserve: the tab/BACK row moves below the reserved band
+    // only when the free-slot search failed (0 otherwise).
+    topInset: modeGuideReserveInset(65, 1150)
   });
 }
 
@@ -28561,7 +29966,14 @@ function drawMusicPlayer() {
     : transport.resume?.status === "WAITING_FOR_USER"
       ? musicControlOutcomeMessage("WAITING_FOR_USER")
     : "";
-  text((transport.resume?.status === "WAITING_FOR_RESOURCE" ? resumeStatus : loadingStatus || resumeStatus) || (transport.hostOutcome === "FAILED" && transport.lastError) || state.musicMessage || transport.lastError || t("music-display.keyboard-navigation"), 640, 668, 12, transport.lastError && !loadingStatus && !resumeStatus ? "#ff9ea8" : "#e5c77e", "center");
+  // DSR-05/06: a failed load keeps the track identity and its reason in the
+  // transport view; show what the user can actually do about it and let the
+  // retry control (or the play control, which turns into retry) repeat the
+  // same track. A stale failure record from a track that already auto-advanced
+  // is not advice about the audible track, so it is suppressed while playing.
+  const failureView = transport.playing ? null : musicFailureView(transport);
+  const failureStatus = failureView ? `${failureView.message}：${failureView.guidance}` : "";
+  text((transport.resume?.status === "WAITING_FOR_RESOURCE" ? resumeStatus : loadingStatus || resumeStatus) || failureStatus || (transport.hostOutcome === "FAILED" && transport.lastError) || state.musicMessage || transport.lastError || t("music-display.keyboard-navigation"), 640, 668, 12, (failureStatus || transport.lastError) && !loadingStatus && !resumeStatus ? "#ff9ea8" : "#e5c77e", "center");
 }
 
 function musicEqResponseForUi() {
@@ -28718,6 +30130,9 @@ function currentSettingsView() {
     entries, page: state.settingsPage, focus: state.settingsFocus, tabFocus: state.settingsTabFocus,
     scrollStart: state.settingsPagePositions[state.settingsPage]?.top, isSmartphone: state.isSmartphone,
     uiSize: state.settings.uiSize,
+    // The DOM player's-guide shortcut overlays this screen; keep the tab row below
+    // its measured box (0 when the button is absent or desktop geometry is ample).
+    headerReserve: modeGuideLayoutInset(SETTINGS_PANEL.x, SETTINGS_PANEL.w),
     guide, measure: measureMenuText, resolveTextSize: resolvedTextSize
   });
 }
@@ -29402,7 +30817,8 @@ function drawMod3Manager() {
   const sandbox = state.screen === "sandbox";
   const snapshot = mod3PackageManager.snapshot({ includeRestoreOnly: false });
   const selected = selectedMod3Record(snapshot.packages);
-  const buttons = packageMenuControls(selected, sandbox);
+  const topInset = packageGuideInset();
+  const buttons = packageMenuControls(selected, sandbox, topInset);
   const focused = packageMenuFocus(menu, sandbox, buttons, snapshot.packages.length);
   panel(285, 82, 970, 574, 0.98);
   drawFittedText(t("mod-manager.title"), 315, 110, 380, 23, 14, "#ffe29a");
@@ -29425,7 +30841,7 @@ function drawMod3Manager() {
       mod3BundledBoot.status === BUNDLED_BOOT_WEB_FALLBACK ? "#e8ca7b" : "#ff9eaa", "right");
   }
   panel(310, 160, 600, sandbox ? 390 : 355, 0.9);
-  for (const row of packageListRects(snapshot.packages.length, menu.modManagerIndex)) {
+  for (const row of packageListRects(snapshot.packages.length, menu.modManagerIndex, topInset)) {
     const record = snapshot.packages[row.index];
     const y = row.y + row.h / 2;
     const selected = row.index === menu.modManagerIndex;
@@ -29882,6 +31298,13 @@ function renderUnsafe() {
   mmeEntryUI.sync();
   setFrameStage("render", { screen: state.screen });
   consumeInjectedFrameFault("render");
+  // Resolve the player's-guide box before the screen draws so the layout owners
+  // (settings tabs, My World HUD/menus) reserve the same frame they paint in.
+  if (state.screen !== "diagnostic-safe") {
+    const earlyPanelId = state.screen === "mme-hub" ? "mme-entry-panel" : state.screen === "blockdim" ? "blockdim-panel" : null;
+    const earlyPanel = earlyPanelId && document.getElementById(earlyPanelId);
+    syncModeGuideButton(earlyPanel && !earlyPanel.hidden ? earlyPanel : null);
+  }
   if (state.screen !== "detail" && !detailSearchInput.hidden) {
     detailSearchInput.blur();
     detailSearchInput.hidden = true;
@@ -30512,6 +31935,15 @@ window.addEventListener("keydown", event => {
       || event.altKey || event.ctrlKey || event.metaKey) return;
   if (openContextualGuide({ gamepadProfile: null })) event.preventDefault();
 }, { capture: true });
+// Permanent developer console for the open-source release build. The
+// listener is installed only in a Tauri desktop scope; the browser build and
+// Android keep no shortcut and no IPC call. Opening the inspector is always a
+// user action, never automatic.
+installDeveloperConsoleShortcut({
+  scope: globalThis,
+  isDesktop: isTauriDesktopEnvironment,
+  onError: error => console.warn("Could not open the developer console", String(error?.message || error))
+});
 window.addEventListener("keyup", event => {
   input.keys.delete(event.code);
   input.suppressedKeys.delete(event.code);
@@ -30789,7 +32221,7 @@ function packageActionAt(position) {
   const packages = mod3PackageManager.snapshot({ includeRestoreOnly: false }).packages;
   selectedMod3Record(packages);
   return packageMenuPointer(packages, menu.modManagerIndex, sandbox,
-    position.x + (sandbox ? 0 : TITLE_MENU_OFFSET), position.y);
+    position.x + (sandbox ? 0 : TITLE_MENU_OFFSET), position.y, packageGuideInset());
 }
 
 canvas.addEventListener("pointermove", event => {
@@ -31015,7 +32447,7 @@ canvas.addEventListener("pointerup", event => {
         && selectedMod3Record()?.key === tap.key && packageActionAt(end) === tap.action) {
       const sandbox = state.screen === "sandbox";
       if (typeof tap.action === "string") {
-        const items = packageMenuControls(selectedMod3Record(), sandbox);
+        const items = packageMenuControls(selectedMod3Record(), sandbox, packageGuideInset());
         if (items.some(item => item.id === tap.action && item.enabled)) {
           currentModMenu().modToolsFocused = true;
           pauseSetFocus(menuNavigation, sandbox ? "sandbox-package-tools" : "package-tools", tap.action);
@@ -31110,6 +32542,9 @@ canvas.addEventListener("wheel", /** @param {WheelEvent} event */ (event) => {
   if (workshop && (state.screen === "workshop" || state.screen === "playing" && workshop.panel)) {
     event.preventDefault();
     if (!workshopListLoading()) {
+      // The wheel is the historical focus-following path: it never keeps the
+      // touch-scrolled window, so another input never inherits that window state.
+      workshop.menuScroll = null;
       workshop.focus = clamp(workshop.focus + Math.sign(event.deltaY), 0, Math.max(0, workshopRows().length - 1));
     }
     return;
@@ -33568,6 +35003,15 @@ window.__yuDebug = {
   getRuntimeBuildInfo() { return readRuntimeBuildInfo(); },
   get state() { return state; },
   toggleSetting(index) { toggleSetting(Number(index)); return state.settings; },
+  // DSR-03 review evidence: drive the music-effect layout state without depending
+  // on a ready audio host (headless Chrome has no audio device). Only the state the
+  // placement key must follow is touched.
+  setMusicEffectLayoutState({ detailed, focus } = {}) {
+    if (typeof detailed === "boolean") musicEffectDetailed = detailed;
+    if (Number.isInteger(focus)) musicEffectFocus = Math.max(0, focus);
+    musicEffectReset = null;
+    return { detailed: musicEffectDetailed, focus: musicEffectFocus };
+  },
   diagnoseVisualCell,
   compareVisualCellCache(x, y) {
     return diagnoseVisualCell(x, y).pixelEvidence;
@@ -33586,6 +35030,46 @@ window.__yuDebug = {
       ...coreAudioProvider.metrics(),
       backend: mod3AudioBackend.metrics(),
       music: musicPlayer.snapshot()
+    };
+  },
+  // DSR-03 review evidence: the resolved guide-shortcut state in view units plus
+  // the real DOM box mapped back onto the canvas, so the browser harness can
+  // assert that the drawn button never overlaps a hit-tested control.
+  get guideShortcut() {
+    const shell = canvas.getBoundingClientRect();
+    const scaleX = shell.width > 0 ? VIEW_WIDTH / shell.width : 0;
+    const scaleY = shell.height > 0 ? VIEW_HEIGHT / shell.height : 0;
+    const rect = modeGuideButton.getBoundingClientRect();
+    const plan = modeGuidePlan;
+    const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+    const occupied = plan ? plan.occupied.map(row => ({ x: row.x, y: row.y, w: row.w, h: row.h })) : [];
+    return {
+      hidden: modeGuideButton.hidden,
+      placement: modeGuideButton.dataset.guidePlacement ?? null,
+      dock: Boolean(modeGuideButton.dataset.guideDock),
+      label: modeGuideButton.dataset.guideLabel ?? null,
+      // Review #3 P2-01 evidence: which dependency-aware key the cached plan was
+      // resolved for, and the screen-owned layout it was collected from.
+      planKey: modeGuidePlacementKey,
+      layoutKind: modeGuideLayoutKind(),
+      musicEffectLayout: isMusicEffectPage(state.screen)
+        ? {
+          detailed: musicEffectDetailed,
+          focus: musicEffectFocus,
+          pageStart: effectMenuPageStart(state.screen, musicEffectFocus, musicEffectCssHeight),
+          cssHeight: musicEffectCssHeight
+        }
+        : null,
+      viewBox: plan?.placement ? { x: plan.placement.x, y: plan.placement.y, w: plan.placement.w, h: plan.placement.h } : null,
+      domBox: {
+        x: (rect.left - shell.left) * scaleX, y: (rect.top - shell.top) * scaleY,
+        w: rect.width * scaleX, h: rect.height * scaleY
+      },
+      plan: plan ? { passes: plan.passes, inset: Boolean(plan.inset), dock: Boolean(plan.dock), terminal: plan.terminal ?? null } : null,
+      occupied,
+      collides: plan ? plan.occupied.some(row => overlaps(plan.placement, row)) : null,
+      offScreenControls: plan ? plan.occupied.filter(row => row.x < 0 || row.y < 0
+        || row.x + row.w > VIEW_WIDTH || row.y + row.h > VIEW_HEIGHT).length : null
     };
   },
   get audioSceneOwnership() { return getMod3AudioOwnershipSnapshot(); },
@@ -33612,6 +35096,9 @@ window.__yuDebug = {
   analyzeAllMusic() { return musicPlayer.analyzeAllTracks(); },
   stopMusic() { return musicPlayer.stopCurrent(); },
   openMusicPlayer,
+  openMusicEq,
+  openMusicDeEsser,
+  openMusicLoudness,
   nextMusicAutomatic() {
     if (!musicHostAdapter.canRecover({ floor: state.floor })) return { outcome: "CANCELLED", reason: "host-not-playable" };
     return musicPlayer.next({ source: "auto-next", modal: false, userInitiated: false });

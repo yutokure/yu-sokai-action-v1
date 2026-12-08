@@ -1,6 +1,6 @@
 {
   "name": "yu-sokai-action",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "private": true,
   "type": "module",
   "scripts": {
@@ -59,7 +59,8 @@
     "mme:catalog:stage": "node tools/mme-g16/stage-product-catalog.mjs",
     "mme:catalog:verify": "node tools/mme-g16/stage-product-catalog.mjs --check",
     "mme:catalog:diagnose": "node tools/mme-catalog-completeness.mjs",
-    "mme:catalog:check": "node tools/mme-catalog-completeness.mjs --check --deep"
+    "mme:catalog:check": "node tools/mme-catalog-completeness.mjs --check --deep",
+    "assets:response-size": "node tools/asset-response-size-audit.mjs"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.11.4",

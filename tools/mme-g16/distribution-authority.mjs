@@ -34,6 +34,11 @@ export const MANAGED_CONFIG_PATH = "tools/mme-g16/distribution.v1.json";
 export const MANAGED_MANIFEST_PATH = "distribution/mme/manifest.json";
 export const RELEASE_CATALOG_PATH = "catalog.json";
 export const PRODUCT_CATALOG_PATH = "src/mme-distribution.generated.json";
+// F-1 (v1.1.2): the SHIPPED runtime artifact is the authenticated gzip original
+// itself, copied byte for byte. The expanded 322 MB catalog above is a build and
+// audit product only; it must never reach a frontend tree (see
+// tools/stage-tauri-dist.mjs and tools/asset-response-size-audit.mjs).
+export const PRODUCT_CATALOG_GZIP_PATH = "src/mme-distribution.generated.json.gz";
 
 const hashPattern = /^[a-f0-9]{64}$/;
 const sha256Hex = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -414,13 +419,62 @@ async function currentProductCatalogSha(root) {
 }
 
 /**
+ * Materialise the SHIPPED catalog artifact: the authenticated gzip original,
+ * copied byte for byte to PRODUCT_CATALOG_GZIP_PATH. Copying (never
+ * re-compressing) is what keeps the runtime asset identical to the authenticated
+ * original, and keeping it compressed is what keeps the single JNI response
+ * below the Android heap limit.
+ */
+async function stageProductCatalogGzip({ resolved, packed, authority }) {
+  const expected = authority.gzipSha256;
+  const bytes = authority.gzipBytes ?? packed.length;
+  if (packed.length !== bytes) {
+    throw new Error(`Authenticated catalog gzip original is ${packed.length} bytes but the manifest declares ${bytes}`);
+  }
+  const target = inside(resolved, PRODUCT_CATALOG_GZIP_PATH, "product catalog gzip asset");
+  let current = null;
+  try {
+    const info = await fs.lstat(target);
+    if (!info.isFile() || info.isSymbolicLink()) {
+      throw new Error(`${PRODUCT_CATALOG_GZIP_PATH} must be a regular file, not a link`);
+    }
+    current = { bytes: info.size, sha256: sha256Hex(await fs.readFile(target)) };
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+  if (current && current.bytes === bytes && current.sha256 === expected) {
+    return { path: PRODUCT_CATALOG_GZIP_PATH, action: "reused", sha256: expected, bytes };
+  }
+  await replaceAtomically(target, packed);
+  const written = await fs.lstat(target);
+  if (!written.isFile() || written.size !== bytes || sha256Hex(await fs.readFile(target)) !== expected) {
+    throw new Error(`Staged ${PRODUCT_CATALOG_GZIP_PATH} does not match the authenticated gzip original after writing`);
+  }
+  return { path: PRODUCT_CATALOG_GZIP_PATH, action: "staged", sha256: expected, bytes };
+}
+
+/**
  * Materialise the product catalog from the authenticated original. Idempotent:
  * an already-correct catalog is reused without rewriting 322 MB. This is the
  * only writer of the expanded catalog; it never regenerates Worlds.
+ *
+ * It also stages the compressed runtime artifact (PRODUCT_CATALOG_GZIP_PATH),
+ * which is what the frontend actually fetches.
  */
 export async function stageProductCatalog({ root, log = () => {} } = {}) {
   const resolved = path.resolve(root);
   const authority = await loadCatalogAuthority({ root: resolved });
+  const packed = await readRegularFile(inside(resolved, authority.catalogSourceFile, "authenticated gzip original"), "Authenticated catalog gzip original");
+  if (sha256Hex(packed) !== authority.gzipSha256) {
+    throw new Error("Authenticated catalog gzip original changed while staging");
+  }
+  const gzip = await stageProductCatalogGzip({ resolved, packed, authority });
+  const summary = {
+    worlds: authority.declaredWorlds,
+    categories: Object.keys(authority.categories).length,
+    packages: authority.packageIds.length,
+    gzip
+  };
   const current = await currentProductCatalogSha(resolved);
   if (current.present && current.sha256 === authority.catalogSha256 && current.bytes === authority.catalogBytes) {
     log(`distribution catalog: authenticated original already staged (${authority.declaredWorlds} Worlds, ${authority.catalogSha256.slice(0, 8)}…)`);
@@ -428,14 +482,8 @@ export async function stageProductCatalog({ root, log = () => {} } = {}) {
       action: "reused",
       sha256: authority.catalogSha256,
       bytes: authority.catalogBytes,
-      worlds: authority.declaredWorlds,
-      categories: Object.keys(authority.categories).length,
-      packages: authority.packageIds.length
+      ...summary
     };
-  }
-  const packed = await readRegularFile(inside(resolved, authority.catalogSourceFile, "authenticated gzip original"), "Authenticated catalog gzip original");
-  if (sha256Hex(packed) !== authority.gzipSha256) {
-    throw new Error("Authenticated catalog gzip original changed while staging");
   }
   const raw = gunzipSync(packed);
   if (raw.length !== authority.catalogBytes || sha256Hex(raw) !== authority.catalogSha256) {
@@ -454,8 +502,6 @@ export async function stageProductCatalog({ root, log = () => {} } = {}) {
     previousSha256: current.present ? current.sha256 : null,
     sha256: authority.catalogSha256,
     bytes: authority.catalogBytes,
-    worlds: authority.declaredWorlds,
-    categories: Object.keys(authority.categories).length,
-    packages: authority.packageIds.length
+    ...summary
   };
 }

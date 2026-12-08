@@ -23,10 +23,24 @@
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { assertRuntimeReleaseTree } from "./runtime-release.mjs";
+import { assertRuntimeReleaseTree, NON_RUNTIME_PRODUCT_FILES } from "./runtime-release.mjs";
 import { readManagedFile } from "./mme-g16/prepare-distribution.mjs";
 
 const MODULE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+// F-1 (v1.1.2): the expanded 322 MB MME catalog is a build/audit product. The
+// frontend ships the authenticated gzip original instead, so the expanded file
+// must never be copied into an embedded frontend tree.
+const NON_RUNTIME_PRODUCT_SET = new Set(NON_RUNTIME_PRODUCT_FILES);
+
+async function assertNoExpandedCatalog(directory, root) {
+  for (const relative of NON_RUNTIME_PRODUCT_SET) {
+    const present = await stat(join(directory, relative)).then(() => true, () => false);
+    if (present) {
+      throw new Error(`Expanded MME catalog must not be staged into a frontend tree (${root}): ${relative}`);
+    }
+  }
+}
 
 // Files/directories (relative to the repository root) that the game needs at
 // runtime. Keep in sync with the asset loading paths in src/ and sw.js.
@@ -108,14 +122,19 @@ export async function stageTauriDist({ root = MODULE_ROOT, runtimeRoot = root, l
       await writeFile(target, content);
     }
   } else {
+    const excluded = candidate => {
+      const relative = resolve(candidate).slice(resolve(root).length + 1).split("\\").join("/");
+      return !NON_RUNTIME_PRODUCT_SET.has(relative);
+    };
     for (const entry of ENTRIES) {
       const source = join(runtimeRoot, entry);
       const target = join(resolvedDist, entry);
       try { await stat(source); }
       catch { throw new Error(`Missing runtime entry: ${entry}`); }
-      await cp(source, target, { recursive: true });
+      await cp(source, target, { recursive: true, filter: excluded });
     }
   }
+  await assertNoExpandedCatalog(resolvedDist, "tauri-dist");
 
   // Bundled MOD payload ownership check (Gate R-B.4/R-B.10): frontendDist must
   // carry no pack payload, and the bootstrap catalog must stay a byte copy of
@@ -163,6 +182,7 @@ export async function stageWindowsFrontendDist({ root = MODULE_ROOT, log = conso
   await mkdir(windows, { recursive: true });
   await cp(normal, windows, { recursive: true });
   await cp(canonicalTree, join(windows, "bundled-mods"), { recursive: true });
+  await assertNoExpandedCatalog(windows, WINDOWS_FRONTEND_DIST_DIR);
   const { total, files } = await totalSize(windows);
   log(`tauri-dist-windows staged: ${files} files, ${formatBytes(total)}`);
   return { files, bytes: total };

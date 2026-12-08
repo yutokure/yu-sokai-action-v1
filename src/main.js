@@ -99,6 +99,7 @@ import { drawDigitalCoolingBase } from './worldgen45/mme-digital-cooling-render.
 import { drawDigitalCircuitBase } from './worldgen45/mme-digital-circuit-render.js';
 import { drawDigitalConfluenceBase } from './worldgen45/mme-digital-render.js';
 import { buildDistributionCatalog, resolveDistributionSelection, resolveCurrentDistributionSelection, buildCurrentDistributionPreflight, checkCurrentDistributionSelection } from "./mme-distribution-catalog.js";
+import { loadMmeDistributionSource } from "./mme-distribution-source.js";
 import { buildCurrentPoolCandidates, createCurrentPlayableEligibilityCache, currentMugenPublicationDiagnostics, drawCurrentPlayable,
   playableVisitLegacySize, retryCurrentPlayableDraft } from './mme-current-pool.js';
 import { MUGEN_PROGRESS_SCHEMA, mugenProgressDrawBasis, beginCurrentHybrid, replaceCurrentMugenVisit, validateMugenReplacementSource, completeMugenVisit, restoreLegacyVisitedBoundary, validateCurrentHybridSave, createLegacySpecialClear, validateLegacySpecialClear, CURRENT_HYBRID_SCHEMA, LEGACY_SPECIAL_CLEAR_SCHEMA } from './mme-current-hybrid.js';
@@ -33210,6 +33211,23 @@ function finishWorkshopGenerationStartup(status) {
 
 async function loadGame() {
   let legacyGenerationDegraded = false;
+  // Set when the compressed MME distribution catalog could not be expanded. It
+  // only downgrades the readiness message; the rest of the game still boots and
+  // MME actions fail with E_MME_CATALOG_LOAD_FAILED / _NOT_READY instead of
+  // hanging, so a catalog failure can never become an endless loading state.
+  let optionalMmeDistributionFailed = false;
+  // F-1 (v1.1.2): the MME distribution catalog is a compressed runtime asset
+  // (src/mme-distribution-source.js) instead of a static 322 MB JSON import, so
+  // it is fetched and expanded here, overlapped with the other boot inputs.
+  // Nothing may read the catalog before this settles: prepareModCatalogs ->
+  // buildCurrentDistributionPreflight touches it on the very next lines.
+  const mmeDistributionStartup = loadMmeDistributionSource().then(
+    () => "ready",
+    error => {
+      console.warn("MME配布カタログを読み込めませんでした", error);
+      return "failed";
+    }
+  );
   try {
     bootStatus.dataset.l10n = "shell.boot-loading-mods";
     bootStatus.textContent = t(bootStatus.dataset.l10n);
@@ -33217,6 +33235,7 @@ async function loadGame() {
       loadBlockData(),
       loadBundledLegacyAddons()
     ]);
+    if (await mmeDistributionStartup !== "ready") optionalMmeDistributionFailed = true;
     legacyGenerationDegraded = legacy.rejected.length > 0;
     refreshModStats({ settled: false });
     state.baseBlockData = blockData;
@@ -33332,6 +33351,7 @@ async function loadGame() {
     const musicStartup = initializeGameMusic();
     await musicStartup.promise;
     if (musicStartup.status === "failed") optionalInitializationFailed = true;
+    optionalInitializationFailed ||= optionalMmeDistributionFailed;
     bootStatus.dataset.l10n = optionalInitializationFailed
       ? mod3BundledBoot.status === BUNDLED_BOOT_DEGRADED
         ? "shell.boot-ready-bundled-mods-unavailable"

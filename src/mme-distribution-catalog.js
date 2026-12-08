@@ -1,4 +1,4 @@
-import { MME_DISTRIBUTION_SOURCE as document } from './mme-distribution-source.js';
+import { getMmeDistributionSource } from './mme-distribution-source.js';
 import { buildMMELogicalWorldCatalog, resolveMMELogicalWorldSelection } from './mme-catalog.js';
 import { hydrateMMEArtifact, hydrateCurrentMMEArtifact } from './worldgen45/gameplay-bridge.js';
 import { authorizeCompiledArtifact, setTrustedDependencyHistory } from './worldgen45/mme-dependency-authority.js';
@@ -7,7 +7,7 @@ import { currentPlayableError, verifyCurrentPlayableArtifact } from './worldgen4
 // Category-neutral product entry point. The generated input is the coherent
 // collection Builder's catalog; tests substitute this input only in their
 // isolated HTTP server, never in the shipped catalog.
-export function buildDistributionCatalog(runtime, source = document) {
+export function buildDistributionCatalog(runtime, source = getMmeDistributionSource()) {
   setTrustedDependencyHistory(runtime, source.dependencyHistory || []);
   const packs = new Map([...runtime.packs.values()].map(pack => [pack.id, pack]));
   const worlds = source.worlds;
@@ -24,8 +24,8 @@ export function buildDistributionCatalog(runtime, source = document) {
       return hydrateMMEArtifact(runtime, entry, structuredClone(row.artifact));
     } });
 }
-export function distributionContains(id, source = document) { return source.worlds.some(row => row.profile.logicalWorldId === id); }
-export function resolveDistributionSelection(catalog, id, source = document) {
+export function distributionContains(id, source = getMmeDistributionSource()) { return source.worlds.some(row => row.profile.logicalWorldId === id); }
+export function resolveDistributionSelection(catalog, id, source = getMmeDistributionSource()) {
   const row = source.worlds.find(row => row.profile.logicalWorldId === id);
   if (!row) throw new TypeError('Logical World is absent from this distribution');
   return resolveMMELogicalWorldSelection(catalog, id, row.selectionPlan);
@@ -72,7 +72,7 @@ export function resolveCurrentDistributionSelection(runtime, id) {
 }
 
 function resolveCurrentDistributionArtifact(runtime, id) {
-  const row = document.worlds.find(item => item.profile.logicalWorldId === id);
+  const row = getMmeDistributionSource().worlds.find(item => item.profile.logicalWorldId === id);
   if (!row) throw currentPlayableError('UNSUPPORTED_WORLD', `Logical World ${id} is absent from this distribution`);
   const { artifact, profile, selectionPlan, pin, scope } = verifyCurrentPlayableArtifact(runtime, id,
     (raw, entry, foundation) => hydrateCurrentMMEArtifact(runtime, entry, raw, foundation));

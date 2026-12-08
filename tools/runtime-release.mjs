@@ -1,8 +1,12 @@
 import { createHash } from "node:crypto";
-import { readFile, readdir, rename, writeFile } from "node:fs/promises";
+import { open, readFile, readdir, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { assertProductCatalogAuthority, declarationFilesPresent } from "./mme-g16/distribution-authority.mjs";
+import {
+  assertProductCatalogAuthority,
+  declarationFilesPresent,
+  PRODUCT_CATALOG_GZIP_PATH
+} from "./mme-g16/distribution-authority.mjs";
 
 const TOOL_PATH = fileURLToPath(import.meta.url);
 const REPOSITORY_ROOT = path.resolve(path.dirname(TOOL_PATH), "..");
@@ -39,7 +43,10 @@ const REQUIRED_INPUTS = Object.freeze([
   "sw.template.js"
 ]);
 const SCANNED_TREES = Object.freeze([
-  { root: "src", extensions: new Set([".js", ".mjs", ".json", ".html"]) },
+  // `.gz` carries the compressed MME distribution catalog (F-1, v1.1.2): the
+  // frontend fetches and expands it, so it is a sealed runtime input even though
+  // it is not a script.
+  { root: "src", extensions: new Set([".js", ".mjs", ".json", ".html", ".gz"]) },
   { root: "schemas", extensions: new Set([".json"]) },
   { root: "legacy-dungeontypes", extensions: new Set([".js"]) },
   // Runtime media is not all precached, but every local asset is fingerprinted
@@ -47,9 +54,58 @@ const SCANNED_TREES = Object.freeze([
   { root: "assets", extensions: null }
 ]);
 const PRECACHED_TREES = Object.freeze(["src/", "schemas/", "legacy-dungeontypes/", "assets/guide/"]);
+// F-1 (v1.1.2): the expanded 322 MB catalog is a build and audit product, never
+// a runtime file. The shipped catalog is the authenticated gzip original
+// (src/mme-distribution.generated.json.gz). Excluding the expanded file here is
+// what stops it from being sealed, staged, and embedded again.
+export const NON_RUNTIME_PRODUCT_FILES = Object.freeze([
+  "src/mme-distribution.generated.json"
+]);
 
 function sha256(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
+}
+
+/**
+ * Uncompressed size recorded in the gzip trailer (RFC 1952 ISIZE) without
+ * expanding the stream. Only the last four bytes are read.
+ */
+export async function gzipExpandedBytes(file) {
+  const handle = await open(file, "r");
+  try {
+    const info = await handle.stat();
+    if (info.size < 18) return null;
+    const trailer = Buffer.alloc(4);
+    await handle.read(trailer, 0, 4, info.size - 4);
+    return trailer.readUInt32LE(0);
+  } finally {
+    await handle.close();
+  }
+}
+
+// F-1 (v1.1.2): the frontend cannot fetch runtime-release.json for the catalog
+// identity, because the Service Worker fails closed on any path outside the
+// sealed generation manifest (and runtime-release.json cannot seal its own hash).
+// The identity is therefore published in the generated identity module, which
+// the worker already serves and pins.
+async function catalogIdentity(root, files, authorityStatus) {
+  const sealed = files.find(file => file.path === PRODUCT_CATALOG_GZIP_PATH);
+  if (!sealed) {
+    // A root that declares the managed distribution must ship the compressed
+    // catalog; sealing without it would silently publish MME-less binaries.
+    if (authorityStatus !== "absent") {
+      throw new Error(`${PRODUCT_CATALOG_GZIP_PATH} is missing; run npm run mme:catalog:stage before sealing`);
+    }
+    return null;
+  }
+  const expandedBytes = await gzipExpandedBytes(path.join(root, ...PRODUCT_CATALOG_GZIP_PATH.split("/")));
+  if (expandedBytes === null) throw new Error(`${PRODUCT_CATALOG_GZIP_PATH} has no readable gzip trailer`);
+  return {
+    path: PRODUCT_CATALOG_GZIP_PATH,
+    bytes: sealed.bytes,
+    sha256: sealed.sha256,
+    expandedBytes
+  };
 }
 
 function comparePaths(left, right) {
@@ -68,11 +124,12 @@ async function collectTreeFiles(root, relativeDirectory, extensions, output) {
     }
     if (!entry.isFile() || (extensions && !extensions.has(path.extname(entry.name).toLowerCase()))) continue;
     if (relativePath === IDENTITY_SOURCE) continue;
+    if (NON_RUNTIME_PRODUCT_FILES.includes(relativePath)) continue;
     output.push(relativePath);
   }
 }
 
-export async function collectRuntimeFiles({ root = REPOSITORY_ROOT, catalogBytes = null } = {}) {
+export async function collectRuntimeFiles({ root = REPOSITORY_ROOT } = {}) {
   const resolvedRoot = path.resolve(root);
   const relativePaths = new Set(REQUIRED_INPUTS);
   for (const tree of SCANNED_TREES) {
@@ -83,9 +140,7 @@ export async function collectRuntimeFiles({ root = REPOSITORY_ROOT, catalogBytes
   const sortedPaths = [...relativePaths].sort(comparePaths);
   const files = [];
   for (const relativePath of sortedPaths) {
-    const bytes = relativePath === "src/mme-distribution.generated.json" && catalogBytes !== null
-      ? Buffer.from(catalogBytes)
-      : await readFile(path.join(resolvedRoot, ...relativePath.split("/"))).catch(error => {
+    const bytes = await readFile(path.join(resolvedRoot, ...relativePath.split("/"))).catch(error => {
       if (error.code === "ENOENT") throw new Error(`Required runtime input is missing: ${relativePath}`);
       throw error;
     });
@@ -157,13 +212,15 @@ async function collectBundledPackageFiles(root) {
 // the catalog that enters the digest is first authenticated against that
 // declaration and its compressed original; an incomplete or stale catalog can
 // no longer seal itself successfully.
-export async function generateRuntimeRelease({ root = REPOSITORY_ROOT, catalogBytes = null } = {}) {
+export async function generateRuntimeRelease({ root = REPOSITORY_ROOT } = {}) {
   const resolvedRoot = path.resolve(root);
-  const catalogAuthority = await assertProductCatalogAuthority({ root: resolvedRoot, catalogBytes });
-  const files = await collectRuntimeFiles({ root: resolvedRoot, catalogBytes });
+  const catalogAuthority = await assertProductCatalogAuthority({ root: resolvedRoot });
+  const files = await collectRuntimeFiles({ root: resolvedRoot });
   const buildId = aggregateBuildId(files);
   const template = await readFile(path.join(resolvedRoot, "sw.template.js"), "utf8");
-  const generatedModule = `export const RUNTIME_BUILD_ID = "${buildId}";\n`;
+  const catalog = await catalogIdentity(resolvedRoot, files, catalogAuthority.status);
+  const generatedModule = `export const RUNTIME_BUILD_ID = "${buildId}";\n`
+    + `export const RUNTIME_MME_CATALOG = ${catalog ? `Object.freeze(${JSON.stringify(catalog)})` : "null"};\n`;
   const generatedModuleHash = sha256(Buffer.from(generatedModule, "utf8"));
   const runtimeFiles = files
     .filter(file => file.path !== "sw.template.js")

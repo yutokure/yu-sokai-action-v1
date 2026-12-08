@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import {
   MANAGED_CONFIG_PATH,
   MANAGED_MANIFEST_PATH,
+  PRODUCT_CATALOG_GZIP_PATH,
   PRODUCT_CATALOG_PATH,
   RELEASE_CATALOG_PATH,
   assertProductCatalogAuthority,
@@ -294,12 +295,20 @@ test("a complete authenticated catalog seals and reports the verified authority"
     packageVersions: { "mega-mega-expansion-t01": "1.0.0" }
   });
   addRuntimeInputs(fixture.root);
+  // F-1 (v1.1.2): the pipeline stages the compressed runtime artifact before it
+  // seals, so the seal records the gzip identity and never the expanded catalog.
+  const staged = await stageProductCatalog({ root: fixture.root });
+  assert.ok(staged.gzip, "staging must produce the compressed runtime artifact");
   const sealed = await writeRuntimeRelease({ root: fixture.root, requireCatalogAuthority: true });
   assert.equal(sealed.catalogAuthority, "verified");
   const metadata = JSON.parse(fs.readFileSync(path.join(fixture.root, "runtime-release.json"), "utf8"));
   assert.equal(metadata.buildId, sealed.buildId);
-  assert.equal(metadata.files[PRODUCT_CATALOG_PATH], sha256(fixture.catalog));
-  assert.equal(metadata.sizes[PRODUCT_CATALOG_PATH], fixture.catalog.length);
+  assert.equal(metadata.files[PRODUCT_CATALOG_GZIP_PATH], staged.gzip.sha256);
+  assert.equal(metadata.sizes[PRODUCT_CATALOG_GZIP_PATH], staged.gzip.bytes);
+  assert.equal(staged.gzip.sha256, sha256(fs.readFileSync(path.join(fixture.root, ...CATALOG_GZIP.split("/")))));
+  assert.equal(Object.hasOwn(metadata.files, PRODUCT_CATALOG_PATH), false,
+    "the expanded catalog must not be sealed as a runtime file");
+  assert.equal(Object.hasOwn(metadata.sizes, PRODUCT_CATALOG_PATH), false);
 });
 test("an incomplete declaration is not an authority and fails closed when required", async (t) => {
   const fixture = authorityFixture(t, { logicalWorldIds: worldIds(1, 2) });

@@ -12,6 +12,7 @@ import { auditStandardTilesDistribution } from "./standard-tiles-distribution.mj
 import { auditBundledResources } from "./build-bundled-resources.mjs";
 import { auditMod3SchemaParity } from "./mod3-schema-parity.mjs";
 import { diagnoseMmeCatalog } from "./mme-catalog-completeness.mjs";
+import { auditAssetResponseSizes } from "./asset-response-size-audit.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -141,6 +142,23 @@ export async function auditRuntimeDistribution({ root = ROOT, target = "all" } =
     "tauriFrontendRuntimeBuildId",
     () => auditStagedFrontend(root, runtimeBuildId, target),
     report => report.ok === true
+  );
+
+  // F-5 (v1.1.2): refuse to build while any single frontend response could not
+  // be allocated as one Java byte[] on Android. Runs against the sealed source
+  // manifest and the actually staged frontend trees.
+  await capture(
+    checks,
+    "assetResponseSizes",
+    async () => {
+      const report = await auditAssetResponseSizes({
+        root,
+        trees: target === "android" ? ["tauri-dist"] : ["tauri-dist", "tauri-dist-windows"]
+      });
+      if (!report.ok) throw new Error(`asset response size audit FAILED: ${report.errors.join("; ")}`);
+      return report;
+    },
+    () => true
   );
 
   const errors = Object.entries(checks)

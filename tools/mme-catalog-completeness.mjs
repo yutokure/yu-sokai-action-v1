@@ -32,6 +32,10 @@ const DEFAULTS = Object.freeze({
   manifestPath: "distribution/mme/manifest.json",
   releaseCatalogPath: "distribution/mme/archives/catalog.json.gz",
   productCatalogPath: "src/mme-distribution.generated.json",
+  // F-1 (v1.1.2): the frontend ships the authenticated gzip original, so the
+  // sealed catalog identity is recorded against this path. The expanded path
+  // above is the build/audit product only.
+  runtimeCatalogPath: "src/mme-distribution.generated.json.gz",
   runtimeReleasePath: "runtime-release.json",
   labelsPath: "src/mme-release-candidates.generated.json"
 });
@@ -111,8 +115,15 @@ export function diagnoseMmeCatalog(options = {}) {
     const release = readJson(root, settings.runtimeReleasePath);
     report.build.present = true;
     report.build.sealed = release.buildId || null;
-    report.build.sealedCatalogSha256 = release.files?.[settings.productCatalogPath] || null;
-    report.build.sealedCatalogBytes = release.sizes?.[settings.productCatalogPath] ?? null;
+    // The seal records the COMPRESSED runtime asset. The declared identity is
+    // the expanded SHA-256, so expand the sealed asset once and compare that.
+    report.build.sealedCatalogGzipSha256 = release.files?.[settings.runtimeCatalogPath] || null;
+    report.build.sealedCatalogGzipBytes = release.sizes?.[settings.runtimeCatalogPath] ?? null;
+    if (report.build.sealedCatalogGzipSha256 !== null && exists(root, settings.runtimeCatalogPath)) {
+      const expanded = gunzipSync(fs.readFileSync(path.join(root, ...settings.runtimeCatalogPath.split("/"))));
+      report.build.sealedCatalogSha256 = sha256(expanded);
+      report.build.sealedCatalogBytes = expanded.length;
+    }
     report.build.sealedForAnotherPath = report.build.sealedCatalogSha256 === null;
   }
 

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
+import { gunzipSync } from 'node:zlib';
 import { readManagedFile } from './managed-file.mjs';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -21,7 +22,10 @@ export function dependencyOrder(rows) {
 // The sealed runtime and collection must agree before opening any HTTP port.
 export async function openDistributionHttp({ directory, config }, { runtimeRoot, runtimeBuildId }) {
   assert.equal(config.runtimeBuildId, runtimeBuildId, 'Distribution runtime identity differs');
-  assert.equal(sha(await readManagedFile(runtimeRoot, 'src/mme-distribution.generated.json')), config.catalogSha256, 'Distribution catalog differs from sealed runtime');
+  // F-1 (v1.1.2): the sealed runtime carries the authenticated gzip original, so
+  // the identity check expands it and still compares the authoritative expanded
+  // SHA-256 that the managed declaration pins.
+  assert.equal(sha(gunzipSync(await readManagedFile(runtimeRoot, 'src/mme-distribution.generated.json.gz'))), config.catalogSha256, 'Distribution catalog differs from sealed runtime');
   const index = JSON.parse(await readManagedFile(directory, 'index.json'));
   assert.equal(index.releaseId, config.releaseId, 'Distribution release identity differs');
   const pins = new Map(config.packages.map(row => [row.id, row.sha256]));

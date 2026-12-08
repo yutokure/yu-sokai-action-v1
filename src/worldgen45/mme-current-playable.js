@@ -1,5 +1,5 @@
 import overlayCatalog from '../mme-current-overlays.generated.json' with { type: 'json' };
-import { MME_DISTRIBUTION_SOURCE } from '../mme-distribution-source.js';
+import { getMmeDistributionSource } from '../mme-distribution-source.js';
 import { MME_RELEASE_CATALOG } from '../mme-selector.js';
 import { stableStringify } from '../mods3/hash.js';
 import { MOD3_RUNTIME_VERSION, WORLDGEN45_FEATURES, WORLDGEN45_RUNTIME_VERSION } from '../mods3/constants.js';
@@ -110,7 +110,19 @@ function activePackClosure(runtime, packageId) {
 }
 
 export function buildCurrentDistributionPreflight(runtime) {
-  return Object.freeze(MME_DISTRIBUTION_SOURCE.worlds.map(row => {
+  // F-1 (v1.1.2): the catalog is loaded asynchronously at boot. This list is
+  // rebuilt on every refreshModStats(), so a catalog that is still loading (or
+  // that failed) must degrade to "no MME entries yet" instead of throwing out of
+  // the boot sequence. MME entry points still surface the typed error when the
+  // user actually asks for a World.
+  let source;
+  try {
+    source = getMmeDistributionSource();
+  } catch (error) {
+    if (error?.code !== 'E_MME_CATALOG_NOT_READY' && error?.code !== 'E_MME_CATALOG_LOAD_FAILED') throw error;
+    return Object.freeze([]);
+  }
+  return Object.freeze(source.worlds.map(row => {
     const { logicalWorldId, name, packageId, worldGeographyRef } = row.profile;
     const metadata = { logicalWorldId, displayName: name?.ja || name?.en || (typeof name === 'string' ? name : logicalWorldId) };
     try {
@@ -128,7 +140,7 @@ export function buildCurrentDistributionPreflight(runtime) {
 }
 
 export function verifyCurrentPlayableArtifact(runtime, id, hydrate) {
-  const sourceRow = MME_DISTRIBUTION_SOURCE.worlds.find(item => item.profile.logicalWorldId === id);
+  const sourceRow = getMmeDistributionSource().worlds.find(item => item.profile.logicalWorldId === id);
   if (!sourceRow) fail('UNSUPPORTED_WORLD', `Logical World ${id} is absent from this distribution`);
   const releaseId = MME_RELEASE_CATALOG.source.releaseId;
   let row = sourceRow;

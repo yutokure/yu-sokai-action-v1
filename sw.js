@@ -1,4 +1,4 @@
-const RUNTIME_BUILD_ID = "ddc7b979c84511039dad52cd191b20265ba6d2641c6372af4c868c2cf9849487";
+const RUNTIME_BUILD_ID = "dabac673c5d6ffaea059308d85d210c3eb7b8bd1100885d2cef56abd682e0c3e";
 const CACHE_VERSION = `yu-sokai-action-runtime-${RUNTIME_BUILD_ID}`;
 const RUNTIME_FILES = [
   {
@@ -2248,7 +2248,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/main.js",
-    "sha256": "b591cd63072f05734dd372db4171d4c9641ad6dd6bad12579dccd13c61b28212",
+    "sha256": "8c5e3b583682757986d730f81bd57d634d93b66d9ab27f5bea61355edf3f10f9",
     "precache": true
   },
   {
@@ -2333,17 +2333,17 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/mme-distribution-catalog.js",
-    "sha256": "9ea90da375c0a4339b36e0993d3195791183089e1e4a45b8399b43704ec8ee5d",
+    "sha256": "a1bd2dc70390a3ad654885c26cdd618bb3ec449716db65c584d74227f67b48dd",
     "precache": true
   },
   {
     "path": "./src/mme-distribution-source.js",
-    "sha256": "1d4210ed2dc80a71554071af3e08276079aaf2989af4bdbcb19f68f93e101f28",
+    "sha256": "420ce8b9f21fb22f759534f2cc38dc1ae90f615aeb792a706992e317c883b34d",
     "precache": true
   },
   {
-    "path": "./src/mme-distribution.generated.json",
-    "sha256": "be51e1984d2a0c3b586456d421f2d341b051a6565ff788b67c833ae9b9b917eb",
+    "path": "./src/mme-distribution.generated.json.gz",
+    "sha256": "063f0cc80f44204acbe0ec0234077ff2a935d4fa4ff6346089a1c84b8c387e07",
     "precache": true
   },
   {
@@ -3513,7 +3513,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/worldgen45/mme-current-playable.js",
-    "sha256": "acaa11089bea37876ca07edaf19f454f79315d9579085c5c82a7c7c966370c01",
+    "sha256": "eef485ee5602c4939dcb6e05b98a5ac052c0929193e6a97f1643165b4cb44ca6",
     "precache": true
   },
   {
@@ -4893,7 +4893,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/runtime-release.generated.js",
-    "sha256": "62f5202f93726a0fcae75e522108c756b7f8c3b561098d7cbb3867f78e4c424f",
+    "sha256": "72f23631ecd92ac49dbc9001f4fa47fa106b3fbb7d030250c2193fd416a48064",
     "precache": true
   }
 ];

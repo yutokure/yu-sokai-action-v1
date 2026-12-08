@@ -12,17 +12,28 @@ npm start
 
 ブラウザー版で Fantasy Realms などの同梱MODを使う場合は、`npm ci` の後に `npm run tauri:prepare -- --target=windows` で配布用パッケージを生成します。
 
-### MME配布カタログ（Issue #7）
+### MME配布カタログ（Issue #7 / v1.1.2）
 
-MMEの配布カタログ `src/mme-distribution.generated.json` は、認証済み原本 `distribution/mme/archives/catalog.json.gz` を展開したビルド生成物です。322 MB あり GitHub のファイルサイズ上限を超えるため、リポジトリには追跡していません（`distribution.v1.json` と `manifest.json` と圧縮原本が正本）。
+配布カタログは2つの形があります。**製品が使うのは圧縮された配信物だけ**です。
+
+| 形 | パス | 役割 |
+| --- | --- | --- |
+| 認証済み gzip 原本（追跡） | `distribution/mme/archives/catalog.json.gz` | 正本。42,759,558 バイト |
+| **配信物**（ビルド生成物） | `src/mme-distribution.generated.json.gz` | 原本のバイトコピー。フロントエンドが取得し WebView で展開する |
+| 展開物（ビルド・監査用の生成物） | `src/mme-distribution.generated.json` | 322,022,288 バイト。**製品経路には入らない** |
+
+展開物を製品へ同梱してはいけません。Tauri の Android 実装は応答本文を 1 個の Java `byte[]` として確保するため、322 MB のレスポンスはヒープ上限超過で起動時クラッシュになります（[v1.1.2 修正記録](V1_1_2_ANDROID_OOM_FIX.md)）。`writeRuntimeRelease` は展開物を封印対象から除外し、`stage-tauri-dist.mjs` はフロントエンドへコピーしません。`tools/asset-response-size-audit.mjs` が混入を検出します。
+
+どちらも GitHub のファイルサイズ上限を超えるため追跡していません。`distribution.v1.json` と `manifest.json` と圧縮原本が正本です。
 
 ```sh
-npm run mme:catalog:stage    # 認証済み原本から展開（冪等）
+npm run mme:catalog:stage    # 認証済み原本から gzip 配信物と展開物を用意（冪等）
 npm run mme:catalog:verify   # 展開物が宣言と一致するか確認
 npm run mme:catalog:check    # 完全性診断（不一致なら exit 1）
+npm run assets:response-size # 単一レスポンス最大容量の監査（128 MiB 超で exit 1）
 ```
 
-`npm start`、`npm test`、`npm run runtime:prepare`、`build-all.ps1`、`tauri build` の前処理は、いずれも最初にこの展開を行います。展開物を手で編集しないでください。封印（`writeRuntimeRelease`）は宣言SHA・World ID集合・カテゴリ・パッケージを照合し、一致しない場合は build ID を発行しません。詳細は [v1.1.1 修正記録](V1_1_1_MME_WORLD_CATALOG_FIX.md)。
+`npm start`、`npm test`、`npm run runtime:prepare`、`build-all.ps1`、`tauri build` の前処理は、いずれも最初にこの用意を行います。生成物を手で編集しないでください。封印（`writeRuntimeRelease`）は宣言SHA・World ID集合・カテゴリ・パッケージを照合し、一致しない場合は build ID を発行しません。詳細は [v1.1.1 修正記録](V1_1_1_MME_WORLD_CATALOG_FIX.md) と [v1.1.2 修正記録](V1_1_2_ANDROID_OOM_FIX.md)。
 
 ブラウザーの保存はプロファイルとアドレスに紐づきます。以前と別のアドレスを使う場合は、移行前にバックアップを取り、JSONで読み込めます。 [保存データを移す](player/SAVE_DATA.md)
 

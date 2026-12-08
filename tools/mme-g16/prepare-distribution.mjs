@@ -10,12 +10,15 @@ import { gunzipSync } from 'node:zlib';
 import { loadCollectionRelease } from '../mega-mega-expansion/collection-build.mjs';
 import { sha256 } from '../mme-foundation-batch2/regression-signature.mjs';
 import { generateRuntimeRelease, assertRuntimeReleaseFresh, assertRuntimeReleaseTree } from '../runtime-release.mjs';
+import { PRODUCT_CATALOG_GZIP_PATH } from './distribution-authority.mjs';
 
 const execute = promisify(execFile);
 const MODULE_ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const CONFIG = 'tools/mme-g16/distribution.v1.json';
 const CACHE = 'work/g16-managed-runtime';
-const CATALOG = 'src/mme-distribution.generated.json';
+// F-1 (v1.1.2): the runtime tree carries the compressed authenticated original,
+// not the expanded 322 MB catalog.
+const CATALOG = PRODUCT_CATALOG_GZIP_PATH;
 const bytes = value => Buffer.from(JSON.stringify(value, null, 2) + '\n');
 const digest = value => sha256(bytes(value));
 const hashPattern = /^[a-f0-9]{64}$/;
@@ -90,7 +93,10 @@ async function verifyGeneration(directory, identity, manifest, config) {
   for (const file of [...Object.keys(metadata.files || {}), 'sw.js', 'src/runtime-release.generated.js']) await readManagedFile(runtime, file);
   await assertRuntimeReleaseTree({ root: runtime, expectedBuildId: identity.runtimeBuildId });
   await assertRuntimeReleaseFresh({ root: runtime });
-  assert.equal(sha256(await readManagedFile(runtime, CATALOG)), config.catalogSha256);
+  const catalogRow = manifest.files.find(row => row.path === 'catalog.json');
+  assert.ok(catalogRow?.source?.sha256, 'Authenticated catalog gzip original declaration required');
+  assert.equal(sha256(await readManagedFile(runtime, CATALOG)), catalogRow.source.sha256,
+    'Runtime catalog asset differs from the authenticated gzip original');
 }
 
 /**
@@ -131,7 +137,7 @@ export async function prepareManagedDistribution({ root = MODULE_ROOT, checkpoin
     }
   }
   assert.ok(catalogBytes, 'Authenticated catalog original required');
-  const runtime = await generateRuntimeRelease({ root, catalogBytes });
+  const runtime = await generateRuntimeRelease({ root });
   assert.equal(runtime.buildId, config.runtimeBuildId, 'Runtime sources do not match the submitted managed build');
   const identity = {
     schemaVersion: 'mme-managed-runtime-generation-v1',
@@ -191,8 +197,11 @@ export async function prepareManagedDistribution({ root = MODULE_ROOT, checkpoin
       await checkpoint('release-verified');
       // Copy only fingerprinted regular runtime inputs. No work/reports/.git,
       // package source trees, user files, hardlinks, or symlinks enter the view.
+      // F-1 (v1.1.2): the catalog row IS the compressed runtime artifact, so it is
+      // read like every other input; the expanded bytes are never substituted for
+      // it (that would put 322 MB back into the served runtime tree).
       for (const row of runtime.files) {
-        const raw = row.path === CATALOG ? catalogBytes : await readManagedFile(root, row.path);
+        const raw = await readManagedFile(root, row.path);
         assert.equal(raw.length, row.bytes); assert.equal(sha256(raw), row.sha256, 'Runtime input changed during preparation');
         const target = inside(runtimeDirectory, row.path);
         await fs.mkdir(path.dirname(target), { recursive: true }); await writeFlushed(target, raw);

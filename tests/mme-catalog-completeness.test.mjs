@@ -18,6 +18,11 @@ function fixtureRoot(t, { expectedIds, productIds, declaredCatalogSha = null, se
   }));
   const productBytes = Buffer.from(JSON.stringify({ schemaVersion: "mme-distribution-catalog-v1", dependencyHistory: [], packageVersions: {}, worlds }), "utf8");
   fs.writeFileSync(path.join(root, "product.json"), productBytes);
+  // F-1 (v1.1.2): the shipped runtime artifact is the compressed catalog, so the
+  // seal records the gzip bytes and the diagnostic derives the expanded identity
+  // by expanding them. product.json remains the expanded build/audit product.
+  const packedBytes = gzipSync(productBytes);
+  fs.writeFileSync(path.join(root, "product.json.gz"), packedBytes);
   const config = {
     schemaVersion: "mme-g16-managed-distribution-v1",
     worlds: expectedIds.length,
@@ -30,8 +35,8 @@ function fixtureRoot(t, { expectedIds, productIds, declaredCatalogSha = null, se
   fs.writeFileSync(path.join(root, "runtime-release.json"), JSON.stringify({
     schemaVersion: 1,
     buildId: sealedBuildId,
-    files: { "product.json": sealedCatalogSha ?? sha256(productBytes) },
-    sizes: { "product.json": productBytes.length }
+    files: { "product.json.gz": sealedCatalogSha ?? sha256(packedBytes) },
+    sizes: { "product.json.gz": packedBytes.length }
   }, null, 2));
   return root;
 }
@@ -43,6 +48,7 @@ function diagnose(root, extra = {}) {
     manifestPath: "manifest.json",
     releaseCatalogPath: "catalog.json.gz",
     productCatalogPath: "product.json",
+    runtimeCatalogPath: "product.json.gz",
     runtimeReleasePath: "runtime-release.json",
     labelsPath: "labels.json",
     ...extra

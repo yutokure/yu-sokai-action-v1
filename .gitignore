@@ -16,6 +16,14 @@ node_modules/
 *.pdb
 *.map
 
+# Expanded MME distribution catalog (Issue #7).
+# It is the decompressed authenticated original (distribution/mme/archives/
+# catalog.json.gz, tracked) and is 322 MB / 144 Worlds, so it is staged by
+# `npm run mme:catalog:stage` and verified by the runtime seal. Never track it:
+# it exceeds the GitHub file size limit and it must not be hand-edited.
+/src/mme-distribution.generated.json
+/src/mme-distribution.generated.json.*.tmp
+
 # Local Android configuration and signing material
 local.properties
 keystore.properties

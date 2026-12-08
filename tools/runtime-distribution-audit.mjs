@@ -11,6 +11,7 @@ import { auditOfficialPackageFreshness } from "./fantasy-realms/pf04-package-fre
 import { auditStandardTilesDistribution } from "./standard-tiles-distribution.mjs";
 import { auditBundledResources } from "./build-bundled-resources.mjs";
 import { auditMod3SchemaParity } from "./mod3-schema-parity.mjs";
+import { diagnoseMmeCatalog } from "./mme-catalog-completeness.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -115,6 +116,24 @@ export async function auditRuntimeDistribution({ root = ROOT, target = "all" } =
     "expandedTauriBundledResources",
     () => auditBundledResources({ root, verifyHashes: true }),
     report => report.ok === true
+  );
+
+  // Issue #7: the release barrier must prove the shipped catalog is the
+  // declared one. The diagnostic derives every expectation from the managed
+  // declaration and the authenticated gzip original, never from the shipped
+  // file, so a self-consistent but incomplete catalog cannot pass here.
+  await capture(
+    checks,
+    "mmeCatalogCompleteness",
+    async () => {
+      const report = diagnoseMmeCatalog({ root, deep: true });
+      if (report.result !== "PASS") {
+        const failed = report.checks.filter(check => !check.ok).map(check => `${check.id}: ${check.detail}`);
+        throw new Error(`MME catalog completeness FAILED (first failed stage: ${report.firstFailedStage || "unknown"}): ${failed.join("; ")}`);
+      }
+      return report;
+    },
+    () => true
   );
 
   await capture(

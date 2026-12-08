@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile, readdir, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertProductCatalogAuthority, declarationFilesPresent } from "./mme-g16/distribution-authority.mjs";
 
 const TOOL_PATH = fileURLToPath(import.meta.url);
 const REPOSITORY_ROOT = path.resolve(path.dirname(TOOL_PATH), "..");
@@ -150,8 +151,15 @@ async function collectBundledPackageFiles(root) {
 // A managed distribution substitutes exactly one authenticated catalog input.
 // It writes its outputs to an isolated runtime tree; source/build callers keep
 // the original, explicit root contract and never discover a mutable pointer.
+//
+// Issue #7: a build ID recomputed from the tree being sealed is a receipt, not
+// an authority. When this root carries the managed distribution declaration,
+// the catalog that enters the digest is first authenticated against that
+// declaration and its compressed original; an incomplete or stale catalog can
+// no longer seal itself successfully.
 export async function generateRuntimeRelease({ root = REPOSITORY_ROOT, catalogBytes = null } = {}) {
   const resolvedRoot = path.resolve(root);
+  const catalogAuthority = await assertProductCatalogAuthority({ root: resolvedRoot, catalogBytes });
   const files = await collectRuntimeFiles({ root: resolvedRoot, catalogBytes });
   const buildId = aggregateBuildId(files);
   const template = await readFile(path.join(resolvedRoot, "sw.template.js"), "utf8");
@@ -182,7 +190,7 @@ export async function generateRuntimeRelease({ root = REPOSITORY_ROOT, catalogBy
     ["runtime-release.json", `${JSON.stringify(metadata, null, 2)}\n`],
     [IDENTITY_SOURCE, generatedModule]
   ]);
-  return { buildId, files, metadata, outputs };
+  return { buildId, files, metadata, outputs, catalogAuthority: catalogAuthority.status };
 }
 
 async function atomicWrite(filePath, content) {
@@ -191,8 +199,12 @@ async function atomicWrite(filePath, content) {
   await rename(temporaryPath, filePath);
 }
 
-export async function writeRuntimeRelease({ root = REPOSITORY_ROOT } = {}) {
+export async function writeRuntimeRelease({ root = REPOSITORY_ROOT, requireCatalogAuthority = false } = {}) {
   const resolvedRoot = path.resolve(root);
+  // Fail before hashing the whole tree: a root that is supposed to carry the
+  // managed distribution must prove its catalog first. Isolated fixture roots
+  // (and the managed runtime snapshot) have no declaration and report "absent".
+  const catalogAuthority = await assertProductCatalogAuthority({ root: resolvedRoot, require: requireCatalogAuthority });
   const release = await generateRuntimeRelease({ root: resolvedRoot });
   for (const [relativePath, content] of release.outputs) {
     await atomicWrite(path.join(resolvedRoot, ...relativePath.split("/")), content);
@@ -201,7 +213,9 @@ export async function writeRuntimeRelease({ root = REPOSITORY_ROOT } = {}) {
   return {
     buildId: release.buildId,
     cacheVersion: `yu-sokai-action-runtime-${release.buildId}`,
-    files: release.files.length
+    files: release.files.length,
+    catalogAuthority: catalogAuthority.status,
+    declaredRuntimeBuildId: catalogAuthority.declaredRuntimeBuildId ?? null
   };
 }
 
@@ -299,8 +313,13 @@ function parseMode(argv) {
 if (process.argv[1] && path.resolve(process.argv[1]) === TOOL_PATH) {
   try {
     const { mode, root } = parseMode(process.argv.slice(2));
+    // A tree that carries the managed declaration (even a damaged one) must
+    // prove its catalog; only roots without the declaration at all (isolated
+    // runtime trees) are sealed without it.
+    const requireCatalogAuthority = declarationFilesPresent(root);
+    if (requireCatalogAuthority) await assertProductCatalogAuthority({ root, require: true });
     const result = mode === "--write"
-      ? await writeRuntimeRelease({ root })
+      ? await writeRuntimeRelease({ root, requireCatalogAuthority })
       : await assertRuntimeReleaseFresh({ root });
     console.log(JSON.stringify({ ...result, mode }, null, 2));
   } catch (error) {

@@ -35,6 +35,7 @@ import { auditAndroidBundled } from "./android-bundled-harness.mjs";
 import { stageTauriDist, stageWindowsFrontendDist } from "./stage-tauri-dist.mjs";
 import { assertRuntimeReleaseFresh, assertRuntimeReleaseTree, writeRuntimeRelease } from "./runtime-release.mjs";
 import { auditRuntimeDistribution } from "./runtime-distribution-audit.mjs";
+import { stageProductCatalog } from "./mme-g16/distribution-authority.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -134,8 +135,19 @@ export function parseBundledBuildTarget(argv = process.argv.slice(2)) {
   return target;
 }
 
-export async function stageRuntimeFrontend({ root = ROOT, stage = stageTauriDist, log = () => {} } = {}) {
-  const written = await writeRuntimeRelease({ root });
+export async function stageRuntimeFrontend({ root = ROOT, stage = stageTauriDist, log = () => {}, requireDeclaredBuildId = false } = {}) {
+  const written = await writeRuntimeRelease({ root, requireCatalogAuthority: true });
+  if (written.catalogAuthority !== "verified") {
+    throw new Error(`the frontend catalog was not authenticated against the managed distribution (status: ${written.catalogAuthority})`);
+  }
+  // Release builds only: fail here, with the declared value named, instead of
+  // after both frontend trees are staged. A runtime-source change that is not
+  // the declared build must never be published as the managed release. Dev
+  // builds intentionally allow a working tree that is ahead of the pin.
+  if (requireDeclaredBuildId && written.declaredRuntimeBuildId && written.buildId !== written.declaredRuntimeBuildId) {
+    throw new Error(`runtime build ID ${written.buildId} is not the declared managed build ID ${written.declaredRuntimeBuildId}; `
+      + "the authenticated catalog is current but the runtime sources differ from the declared release");
+  }
   const fresh = await assertRuntimeReleaseFresh({ root });
   if (written.buildId !== fresh.buildId) throw new Error("runtimeBuildId changed between generation and freshness check");
   const stageResult = await stage({ root, log });
@@ -143,7 +155,7 @@ export async function stageRuntimeFrontend({ root = ROOT, stage = stageTauriDist
     root: path.join(root, "tauri-dist"),
     expectedBuildId: fresh.buildId
   });
-  return { ...stageResult, runtimeBuildId: stagedIdentity.buildId };
+  return { ...stageResult, runtimeBuildId: stagedIdentity.buildId, catalogAuthority: written.catalogAuthority };
 }
 
 export async function runReleaseRuntimeAudit({ root = ROOT, target = "all", dev = false, audit = auditRuntimeDistribution } = {}) {
@@ -167,6 +179,14 @@ export async function prepareTauriBuild({
   if (!BUNDLED_BUILD_TARGETS.includes(target)) throw new Error("unknown target (expected all|windows|android): " + target);
   const buildWindowsFrontend = target === "all" || target === "windows";
   const startedAt = Date.now();
+
+  // Issue #7: the shipped MME catalog is an expanded build product of the
+  // authenticated gzip original, never a tracked file that can silently keep an
+  // older World set. Staging is idempotent and verifies the compressed original,
+  // the declared SHA-256 and the declared World ID set before anything else runs.
+  log("distribution catalog: authenticate and stage");
+  const catalogStage = await stageProductCatalog({ root, log });
+
   if (shouldCleanBundledPackageOutputs({ dev, skipPackages })) {
     const cleaned = await cleanBundledPackageOutputs({ root });
     log("MOD packages: cleaned owned outputs (" + cleaned.length + " directories)");
@@ -204,7 +224,7 @@ export async function prepareTauriBuild({
   // being mistaken for the current release catalog.
   log("frontend: stage tauri-dist");
   log("runtime release: generate and check");
-  const stage = await stageRuntimeFrontend({ root, log });
+  const stage = await stageRuntimeFrontend({ root, log, requireDeclaredBuildId: !dev });
   log(`runtime release: ${stage.runtimeBuildId}`);
 
   log("bundled resources: audit");
@@ -259,6 +279,7 @@ export async function prepareTauriBuild({
     dev,
     target,
     durationMs: Date.now() - startedAt,
+    mmeCatalog: catalogStage,
     catalog: { packs: index.packs.length, modSetHash: audit.modSetHash },
     resources: {
       tree: expansion.tree,
@@ -271,7 +292,7 @@ export async function prepareTauriBuild({
       files: resourceAudit.resourceTree.resourceFiles,
       verifiedBytes: resourceAudit.resourceTree.verifiedBytes
     },
-    frontend: { files: stage.files, bytes: stage.bytes, payloadFiles: resourceAudit.frontendDist.payloadFiles, runtimeBuildId: stage.runtimeBuildId },
+    frontend: { files: stage.files, bytes: stage.bytes, payloadFiles: resourceAudit.frontendDist.payloadFiles, runtimeBuildId: stage.runtimeBuildId, catalogAuthority: stage.catalogAuthority },
     runtimeAudit: runtimeAuditReport,
     androidStructural: { packs: androidStructural.checks.indexEntries, resourcePaths: androidStructural.checks.resourcePaths, scope: androidStructural.scope, runtimeTransport: androidStructural.runtimeTransport },
     windowsFrontend: windowsStage === null

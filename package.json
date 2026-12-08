@@ -1,11 +1,11 @@
 {
   "name": "yu-sokai-action",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.mjs",
-    "runtime:prepare": "node tools/runtime-release.mjs --write",
+    "start": "node tools/mme-g16/stage-product-catalog.mjs && node server.mjs",
+    "runtime:prepare": "node tools/mme-g16/stage-product-catalog.mjs && node tools/runtime-release.mjs --write",
     "runtime:check": "node tools/mme-g16/check-runtime.mjs",
     "runtime:check:source": "node tools/runtime-release.mjs --check",
     "runtime:audit": "node tools/runtime-distribution-audit.mjs",
@@ -53,9 +53,13 @@
     "core-visuals:release": "node tools/core-visuals/build-catalog.mjs && node tools/standard-tiles.mjs build && node tools/standard-tiles-distribution.mjs build && node tools/core-visuals/build-showcase.mjs && node tools/core-visuals/audit.mjs",
     "test:music-effects": "node --test tests/music-effects.test.mjs tests/music-effects-menu.test.mjs tests/music-player.test.mjs tests/music-performance.test.mjs tests/gamepad.test.mjs tests/audio3.test.mjs tests/audio-manager.test.mjs tests/music-loudness.test.mjs",
     "test:tauri": "cargo test --manifest-path src-tauri/Cargo.toml --target-dir src-tauri/target",
-    "test": "npm run runtime:check && npm run schema:check && node tools/validate-assets.mjs && node tools/validate-audio-assets.mjs && node tools/validate-tile-atlases.mjs && node --test tests/*.test.mjs && npm run test:tauri",
+    "test": "node tools/mme-g16/stage-product-catalog.mjs && npm run runtime:check && npm run schema:check && node tools/validate-assets.mjs && node tools/validate-audio-assets.mjs && node tools/validate-tile-atlases.mjs && node --test tests/*.test.mjs && npm run test:tauri",
     "mme:prepare": "node tools/mme-g16/prepare-distribution.mjs",
-    "mme:g16:prepare": "npm run mme:prepare --"
+    "mme:g16:prepare": "npm run mme:prepare --",
+    "mme:catalog:stage": "node tools/mme-g16/stage-product-catalog.mjs",
+    "mme:catalog:verify": "node tools/mme-g16/stage-product-catalog.mjs --check",
+    "mme:catalog:diagnose": "node tools/mme-catalog-completeness.mjs",
+    "mme:catalog:check": "node tools/mme-catalog-completeness.mjs --check --deep"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.11.4",

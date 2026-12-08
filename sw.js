@@ -1,4 +1,4 @@
-const RUNTIME_BUILD_ID = "b91580d6858090a48c6e20de51d77e20f5f0230bab6d7bbf8d3947ee0c4428fc";
+const RUNTIME_BUILD_ID = "ddc7b979c84511039dad52cd191b20265ba6d2641c6372af4c868c2cf9849487";
 const CACHE_VERSION = `yu-sokai-action-runtime-${RUNTIME_BUILD_ID}`;
 const RUNTIME_FILES = [
   {
@@ -2343,7 +2343,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/mme-distribution.generated.json",
-    "sha256": "70476aa73e2bf135ad809a5d9fcf94e973b1b1242e1565a522e48c91e6436ae4",
+    "sha256": "be51e1984d2a0c3b586456d421f2d341b051a6565ff788b67c833ae9b9b917eb",
     "precache": true
   },
   {
@@ -4893,7 +4893,7 @@ const RUNTIME_FILES = [
   },
   {
     "path": "./src/runtime-release.generated.js",
-    "sha256": "ffa46047f883915ac37f6960c77818a497b2d78e9d84471153ed8349bdbe980d",
+    "sha256": "62f5202f93726a0fcae75e522108c756b7f8c3b561098d7cbb3867f78e4c424f",
     "precache": true
   }
 ];

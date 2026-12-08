@@ -407,7 +407,19 @@ test("R-B.4/R-B.10 the built distribution owns exactly one physical copy", async
   assert.equal(report.frontendDist.payloadFiles, 0, "frontendDist must carry no pack payload");
   assert.equal(report.frontendDist.payloadBytes, 0);
   assert.equal(report.frontendDist.bootstrapIndex, true);
-  assert.ok(report.frontendDist.frontendBytes < report.resourceTree.verifiedBytes / 3, "frontendDist must not hold a second copy of the payload");
+  // Issue #7: frontendDist now carries the single expanded MME distribution
+  // catalog (322 MB) as a runtime input. The historical ratio ("frontend is
+  // under a third of the pack payload") was a proxy for "no second payload
+  // copy"; it no longer holds now that one legitimate 322 MB input lives in the
+  // frontend. Exclude exactly that input and keep the original guarantee for
+  // every other frontend file (the pack payload assertions above stay exact).
+  const distributionCatalog = path.join(ROOT, "src", "mme-distribution.generated.json");
+  let distributionCatalogBytes = 0;
+  try { distributionCatalogBytes = (await readFile(distributionCatalog)).length; } catch { distributionCatalogBytes = 0; }
+  assert.ok(distributionCatalogBytes > 0, "the MME distribution catalog must be staged (npm run mme:catalog:stage)");
+  const frontendBytesBeyondCatalog = report.frontendDist.frontendBytes - distributionCatalogBytes;
+  assert.ok(frontendBytesBeyondCatalog < report.resourceTree.verifiedBytes / 3,
+    `frontendDist beyond the MME distribution catalog must not hold a second copy of the payload: ${frontendBytesBeyondCatalog}`);
   const frontendAudit = await auditBundledFrontendDistribution({ root: ROOT, canonicalIndexText: await readFile(path.join(ROOT, "assets", "bundled-mods-index.json"), "utf8") });
   assert.deepEqual(frontendAudit.errors, []);
 });

@@ -12,6 +12,18 @@ npm start
 
 ブラウザー版で Fantasy Realms などの同梱MODを使う場合は、`npm ci` の後に `npm run tauri:prepare -- --target=windows` で配布用パッケージを生成します。
 
+### MME配布カタログ（Issue #7）
+
+MMEの配布カタログ `src/mme-distribution.generated.json` は、認証済み原本 `distribution/mme/archives/catalog.json.gz` を展開したビルド生成物です。322 MB あり GitHub のファイルサイズ上限を超えるため、リポジトリには追跡していません（`distribution.v1.json` と `manifest.json` と圧縮原本が正本）。
+
+```sh
+npm run mme:catalog:stage    # 認証済み原本から展開（冪等）
+npm run mme:catalog:verify   # 展開物が宣言と一致するか確認
+npm run mme:catalog:check    # 完全性診断（不一致なら exit 1）
+```
+
+`npm start`、`npm test`、`npm run runtime:prepare`、`build-all.ps1`、`tauri build` の前処理は、いずれも最初にこの展開を行います。展開物を手で編集しないでください。封印（`writeRuntimeRelease`）は宣言SHA・World ID集合・カテゴリ・パッケージを照合し、一致しない場合は build ID を発行しません。詳細は [v1.1.1 修正記録](V1_1_1_MME_WORLD_CATALOG_FIX.md)。
+
 ブラウザーの保存はプロファイルとアドレスに紐づきます。以前と別のアドレスを使う場合は、移行前にバックアップを取り、JSONで読み込めます。 [保存データを移す](player/SAVE_DATA.md)
 
 ## 実装の入口

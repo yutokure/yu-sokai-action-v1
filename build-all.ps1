@@ -1,4 +1,4 @@
-<#
+﻿<#
   build-all.ps1 - Yuソーカイアクション 一括ビルド（Windows + Android）
 
   使い方:
@@ -13,6 +13,12 @@
     - Node.js / Rust（MSVC ツールチェーン）/ Visual Studio Build Tools 2022
     - Android SDK + NDK + JDK 17、Windows の「開発者モード」
     - 詳細は README.md の「デスクトップ／Android アプリ（Tauri 2）」を参照
+
+  Cargo キャッシュとチェックアウトパス:
+    共有 CARGO_TARGET_DIR には「最後にビルドしたチェックアウトの絶対パス」を
+    .yu-sokai-checkout-path.json として記録します。別の場所へ移動したツリーで
+    ビルドすると旧パスを埋め込んだビルド単位だけを自動的に無効化し、依存クレートの
+    キャッシュ（release/deps）は再利用します。-Preflight では検出と報告のみ行います。
 #>
 param(
   [switch]$WindowsOnly,
@@ -63,6 +69,11 @@ $integrityScript = Join-Path $PSScriptRoot "tools/lib/windows-integrity.ps1"
 if (Test-Path -LiteralPath $integrityScript) {
   . $integrityScript
 }
+
+# 共有Cargoキャッシュのチェックアウトパス記録・移行検出（tools/lib/cargo-target-path.ps1）。
+# path 依存クレートのビルドスクリプト出力は絶対パスを埋め込むため、ツリーを移動すると
+# 旧パスを読みに行って失敗する。このライブラリが影響単位だけを無効化する。
+. (Join-Path $PSScriptRoot "tools/lib/cargo-target-path.ps1")
 
 function Get-ReleaseIntegrityReport {
   param(
@@ -319,6 +330,41 @@ if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
 if (-not $env:CARGO_TARGET_DIR) {
   $env:CARGO_TARGET_DIR = Join-Path $env:USERPROFILE ".cargo-target"
   Write-Warn "CARGO_TARGET_DIR が未設定のため $env:CARGO_TARGET_DIR を使用します"
+}
+
+# 共有Cargoキャッシュの再利用可否。前回と別のパスでビルドすると、旧パスを埋め込んだ
+# ビルドスクリプト出力（例: tauri-plugin-fs の GLOBAL_API_SCRIPT_PATH）が原因で
+# ビルドが失敗する。記録と不一致なら該当単位だけを無効化し、依存キャッシュは残す。
+Write-Step "Cargo キャッシュの再利用可否を確認"
+$cargoPathState = Invoke-CargoCheckoutPathGuard -TargetDir $env:CARGO_TARGET_DIR -CheckoutPath $root -Apply:(-not $Preflight)
+switch ($cargoPathState.Status) {
+  "match" {
+    Write-Host ("  前回と同じチェックアウトパスです: {0}" -f $cargoPathState.CurrentPath) -ForegroundColor Green
+  }
+  "first-use" {
+    Write-Host ("  初回使用としてチェックアウトパスを記録しました: {0}" -f $cargoPathState.CurrentPath)
+    Write-Host ("  記録先: {0}" -f $cargoPathState.MarkerPath)
+  }
+  "no-target-dir" {
+    Write-Host ("  {0} は未作成です（初回ビルド時に作成します）" -f $cargoPathState.TargetDir)
+  }
+  "unknown-previous" {
+    Write-Warn ("前回のチェックアウトパスが未記録です（{0}）。ビルドが旧パス（例: C:\ysa-build\...）の読み取りで失敗する場合は、cargo clean --release -p tauri-plugin-fs -p yu-sokai-action を実行してください。" -f $cargoPathState.TargetDir)
+  }
+  "moved" {
+    if ($cargoPathState.Applied) {
+      if ($cargoPathState.Invalidated -gt 0) {
+        Write-Warn ("前回のチェックアウトパス {0} から移動しています。旧パスを埋め込んだ {1} 個のビルド単位を無効化しました（再生成 {2:N1} MB）。依存クレートのキャッシュは再利用します。" -f $cargoPathState.PreviousPath, $cargoPathState.Invalidated, ($cargoPathState.FreedBytes / 1MB))
+      } else {
+        Write-Host ("  前回のパス {0} から移動していますが、旧パスを埋め込んだキャッシュは見つかりませんでした。" -f $cargoPathState.PreviousPath)
+      }
+    } else {
+      Write-Warn ("前回のチェックアウトパス {0} と現在の {1} が異なります。ビルド時は該当する {2} 個のビルド単位を無効化します（Preflight のため変更していません）。" -f $cargoPathState.PreviousPath, $cargoPathState.CurrentPath, $cargoPathState.FoundUnits)
+    }
+  }
+  default {
+    Write-Host ("  Cargo キャッシュの状態: {0}" -f $cargoPathState.Status)
+  }
 }
 
 if ($release) {

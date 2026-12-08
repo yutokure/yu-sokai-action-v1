@@ -160,9 +160,9 @@ npm run mme:g16:prepare   # 管理配布ランタイム（trackedFilesWritten: [
 npm run mme:catalog:check
 ```
 
-## 6. Windows ビルドと成果物（Phase K/L）— **未実施**
+## 6. Windows ビルドと成果物（Phase K/L）— **成果物は未生成**
 
-**2026-12-08 のユーザー指示により、正式ビルドは実施せず、実施可能と判定できた時点で停止した。** この節はビルド結果ではなく、ビルド開始判定と、承認後に実行する手順を記録する。
+2026-12-08 のユーザー指示により本作業では正式ビルドを実行していない。その後オーナーが `-CandidateSha 9480c2e` で試行し、**Cargo 共有キャッシュの旧パス問題（§6.3）でビルドスクリプト段階で失敗**した。成果物は生成されておらず、リポジトリも無変更。原因は修復済みで、恒久対策を `build-all.ps1` に追加した（§6.3）。
 
 ### 6.1 ビルド開始判定（Phase J）
 
@@ -193,7 +193,23 @@ $sha = (git rev-parse HEAD).ToString().Trim()               # 承認済みコミ
 
 成果物は `dist/frp/v1.1.1/<sha>/windows/` に、`Yu-Sokai-Action-v1.1.1-windows-x64.exe`・`Yu-Sokai-Action-v1.1.1-windows-x64-setup.exe`・`build.json` として出力される（既存の v1.1.0 成果物は上書きしない）。ビルド中は他の重い処理（深いカタログ診断・`cargo test`）を同時に走らせないこと（診断は最大 RSS 約 2.4 GB、Tauri の brotli 圧縮・リンクと競合する）。
 
-### 6.3 成果物サイズの見込み（**推定**）
+### 6.3 ビルド試行と Cargo キャッシュ修復（2026-12-08）
+
+オーナーが `-CandidateSha 9480c2e` でビルドを試行し、次のエラーで失敗した（成果物は未生成、リポジトリは無変更）。
+
+```text
+failed to read plugin permissions: failed to read file
+  '\\?\C:\ysa-build\3aaab10\src-tauri\vendor\tauri-plugin-fs\permissions\app.toml':
+  指定されたパスが見つかりません。 (os error 3)
+```
+
+- **原因**: 共有 `CARGO_TARGET_DIR` に、v1.1.0 候補ビルド（`C:\ysa-build\3aaab10`、既に削除済み）の絶対パスを埋め込んだ `tauri-plugin-fs` のビルドスクリプト出力が残っていた。path 依存クレートのソースは未変更のためビルドスクリプトが再実行されず、キャッシュ済み `GLOBAL_API_SCRIPT_PATH` が再利用された。
+- **修復**: `tauri-plugin-fs` のキャッシュ単位（`build` 6件・`.fingerprint` 9件・`deps` 9件、計 87.1 MB）だけを無効化。依存キャッシュ（`release/deps` 約21 GB）と v1.1.0 成果物（exe `6a6b1609…`／setup `d7b0e76f…`）は無傷（前後で SHA-256 一致）。
+- **恒久対策**: `build-all.ps1` に「`CARGO_TARGET_DIR` 内へ前回のチェックアウトパスを記録し、不一致なら旧パスを含むビルド単位だけを無効化する」ガードを追加（`tools/lib/cargo-target-path.ps1`）。`-Preflight` は検出と報告のみ。詳細は [DEVELOPMENT.md](./DEVELOPMENT.md#cargo-キャッシュとチェックアウトの移動)。
+- 併せて `build-all.ps1` と同ライブラリを UTF-8 BOM 付きで保存し、Windows PowerShell 5.1（`build-all.cmd`）でも日本語を含むスクリプトが正しく解釈されるようにした（従来は BOM なしのため 5.1 では CP932 として誤読され、パースできなかった）。
+- 恒久対策の検証は PowerShell 5.1 上で 8 シナリオ（移動・一致・Preflight・記録なし・初回・未作成・Androidターゲット・大文字小文字）を実行して PASS。
+
+### 6.4 成果物サイズの見込み（**推定**）
 
 Tauri は埋め込みアセットをビルド時に brotli quality 9 で圧縮する。カタログ 322 MB の圧縮後サイズは実測 **5,375,684 B**（84 World 版は 1,255,578 B）であるため、実行ファイルとインストーラーの増加は**非圧縮の +219 MB ではなく +4 MB 前後**と推定する。`tauri-dist-windows` のステージは実測 +208.95 MB 増えるが、それはビルド中間物の容量であり配布物サイズではない。確定値はビルド後に `build.json` へ記録する。
 

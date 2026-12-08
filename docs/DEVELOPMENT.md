@@ -51,6 +51,15 @@ Windows と Android のビルドは、共有の生成先を使うため直列に
 
 Windows は実行ファイルと NSIS インストーラー、Android は直接配布用の APK とストア向けに保管する AAB を作ります。Tauri の前処理が各ターゲットの実行用ファイルと同梱MODを用意します。正式配布では、承認済みコミットを `-CandidateSha` で指定し、成果物の版・署名・ハッシュと既存出力との分離をリリース手順で確認します。 [ビルドスクリプト](../build-all.ps1)
 
+### Cargo キャッシュとチェックアウトの移動
+
+`build-all.ps1` は共有の `CARGO_TARGET_DIR`（既定 `%USERPROFILE%\.cargo-target`）を使います。path 依存クレート（`src-tauri/vendor/tauri-plugin-fs` など）のビルドスクリプト出力は**絶対パスを埋め込む**ため、ツリーを別の場所へ移動して同じキャッシュを使い回すと、次のビルドが旧パスを読みに行って失敗します（例: `failed to read plugin permissions: ... C:\ysa-build\...\permissions\app.toml`）。
+
+`build-all.ps1` は `CARGO_TARGET_DIR` 内の `.yu-sokai-checkout-path.json` に前回のチェックアウトパスを記録し、**現在のパスと一致しない場合は、旧パスを埋め込んだビルド単位（`build/<unit>` と `.fingerprint/<unit>`）だけを自動的に無効化**します。依存クレートのキャッシュ（`release/deps`）はそのまま再利用するため、フルコンパイルにはなりません。
+
+- 事前確認（`-Preflight`）では検出と報告のみ行い、キャッシュを変更しません。
+- 記録がない状態で成果物だけが残っている場合は警告を出します。その場合は `cargo clean --release -p tauri-plugin-fs -p yu-sokai-action` を実行してください。
+
 Android の正式ビルドでは、ビルドを実行するプロセス環境に署名設定を4項目まとめて渡します。
 
 - `YU_ANDROID_RELEASE_STORE_FILE` は、リポジトリ外に保管したキーストアの絶対パスです。
